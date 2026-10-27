@@ -83,8 +83,19 @@ def liveRoles():
     return {live[h]: role for h, role in AssetRoles.items() if h in live}
 
 
+Lineage = os.path.join(Repo, "Data", "Mod Downloads", "WuWa", "Jinhsi", "JinhsiHashLineage.json")
+
+
+def oldRoles():
+    """Her OLDER texture hashes (most of her mods carry them; Jinhsi2's body drew the GAME's diffuse without
+    these): each takes the role of the asset hash it resolves to (JinhsiHashLineage.json, wwmiAssetLineage.py)"""
+    with open(Lineage, encoding = "utf-8") as f:
+        lin = {k: v for k, v in json.load(f).items() if k != "_"}
+    return {old: AssetRoles[v["current"]] for old, v in lin.items() if v["current"] in AssetRoles}
+
+
 def allRoles():
-    return {**AssetRoles, **liveRoles(), **DumpOnlyRoles}
+    return {**oldRoles(), **AssetRoles, **liveRoles(), **DumpOnlyRoles}
 
 
 def rabbit(diffuse, mask = None, normal = None):

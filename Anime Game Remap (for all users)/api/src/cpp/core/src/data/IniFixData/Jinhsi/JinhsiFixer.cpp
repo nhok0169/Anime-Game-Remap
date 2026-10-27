@@ -57,7 +57,8 @@ namespace AGRemapCore {
             {"1ee363cacb104f33", {"a695e6d5f9d489cf"}},
             {"72870d1a5d90ebf4", {"5773acbe4d2a8c46"}},
             {"ed1c0f8b2ba08ac4", {"7c0b4db32cee62d3", "4ce754b5b9574b1a"}},
-            {"021a95efb2428e47", {"98b6b0d294299cd6"}},
+            // the menu draws it through 98b6b0d2, the overworld through e00b361d (a log dump with the skin worn)
+            {"021a95efb2428e47", {"98b6b0d294299cd6", "e00b361d9571c5e7"}},
             {"7f639abb370f996d", {"a434a95920c66e51"}},
             {"348ac69e57e38686", {"b3c7ad652f7a1c40"}},
             {"fa9e4d98ed0a570e", {"ceff9a81afb1de70", "c32a69851757154a"}},
@@ -68,8 +69,8 @@ namespace AGRemapCore {
         };
 
         // ---- ...and every tag NAMED. A shader holds ONE filter_index across every loaded .ini, so the
-        // shaders other pairs already tag keep their values; the two new ones take 3381.81 / .82, which no
-        // other pair uses ----
+        // shaders other pairs already tag keep their values; the three new ones take 3381.81 / .82 / .85,
+        // which no other pair uses ----
         config.filterIndices = {
             {"a695e6d5f9d489cf", "3381.91"},
             {"7c0b4db32cee62d3", "3381.76"},
@@ -85,6 +86,7 @@ namespace AGRemapCore {
             {"488d2eb256ff8c71", "3381.524"},
             {"5773acbe4d2a8c46", "3381.81"},
             {"98b6b0d294299cd6", "3381.82"},
+            {"e00b361d9571c5e7", "3381.85"},
         };
 
         // ---- source component -> target slot and the registers it binds there, in the TARGET pass's
@@ -141,10 +143,13 @@ namespace AGRemapCore {
             {"run", "commandlist\\rabbitfx\\settextures"},
         };
 
-        // ---- the shape keys are RETARGETED, in the skin's own slot order (wwmiShapeKeyOrder.py kept all
-        // 86 of hers by index) ----
+        // ---- the shape keys are RETARGETED, kept by index (both characters have 86, and wwmiShapeKeyOrder.py
+        // keeps all 86 of hers at the same slot). A batched export's dispatch height is the TARGET's (her
+        // Metadata.json's dispatch_y), or WWMI loads too few of the mod's offsets on her draws (Jinhsi10 carries
+        // Jinhsi's 1274) ----
         config.hiddenObjs = {};
         config.zeroShapeKeyStream = false;
+        config.shapeKeyDispatchSize = "1112";
         config.cleanTexcoords = true;
         config.carryByRegisterRole = true;
         config.readInisBelow = true;

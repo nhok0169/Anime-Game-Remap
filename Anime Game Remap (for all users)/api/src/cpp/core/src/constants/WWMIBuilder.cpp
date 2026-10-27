@@ -136,6 +136,14 @@ namespace AGRemapCore {
         return makeWWMIModType(ModTypeId::ChangliNymph, {"ChangliSkin1", "NymphChangli", "ChangliLaurelNymph", "LaurelNymphChangli"});
     }
 
+    ModType WWMIBuilder::jinhsi() {
+        return makeWWMIModType(ModTypeId::Jinhsi, {"Jinshi"});
+    }
+
+    ModType WWMIBuilder::jinhsiBlossom() {
+        return makeWWMIModType(ModTypeId::JinhsiBlossom, {"JinshiSkin1", "BlossomJinhsi", "JinhsiPeachBlossom", "PeachBlossomJinhsi"});
+    }
+
     std::vector<ModType> WWMIBuilder::all() {
         return {
             sanhua(),
@@ -146,6 +154,8 @@ namespace AGRemapCore {
             lynaePeppermint(),
             changli(),
             changliNymph(),
+            jinhsi(),
+            jinhsiBlossom(),
         };
     }
 }

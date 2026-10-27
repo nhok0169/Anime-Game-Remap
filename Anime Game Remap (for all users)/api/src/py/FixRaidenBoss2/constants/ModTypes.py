@@ -200,6 +200,16 @@ class ModTypes(StrEnum, DeferredEnum):
 
         Checks if the .ini file contains a section with the regex ``^\s*\[\s*textureoverride.*(jeansea)((?!cn).)*\]``
 
+    Jinhsi: :class:`ModType`
+        **Jinhsi mods** :raw-html:`<br />`
+
+        Checks if the .ini file contains a section with the character's vertex buffer hash, eg. ``hash = 243b7e59`` -- a WWMI .ini names its sections after the draw slot (``[TextureOverrideComponent0]``) rather than after the character
+
+    JinhsiBlossom: :class:`ModType`
+        **Jinhsi Peach Blossom skin mods** :raw-html:`<br />`
+
+        Checks if the .ini file contains a section with the character's vertex buffer hash, eg. ``hash = 8a382bf1`` (or her 2.1 / 2.2 meshes' ``493ff3b9`` / ``35f167aa``) -- a WWMI .ini names its sections after the draw slot (``[TextureOverrideComponent0]``) rather than after the character
+
     Kaeya: :class:`ModType`
         **Kaeya mods** :raw-html:`<br />`
 
@@ -416,6 +426,8 @@ class ModTypes(StrEnum, DeferredEnum):
     Jean = (GIBuilder.jean, )
     JeanCN = (GIBuilder.jeanCN, )
     JeanSea = (GIBuilder.jeanSea, )
+    Jinhsi = (WWMIBuilder.jinhsi, )
+    JinhsiBlossom = (WWMIBuilder.jinhsiBlossom, )
     Kaeya = (GIBuilder.kaeya, )
     KaeyaSailwind = (GIBuilder.kaeyaSailwind, )
     Keqing = (GIBuilder.keqing, )

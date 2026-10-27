@@ -362,6 +362,14 @@ namespace AGRemapCore {
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::ChangliNymph),
                   "1.4", ModTypeIdTools::getName(ModTypeId::Changli)}, IniFixBuilderFuncs::changli1_4()},
 
+                // ===== Jinhsi <-> JinhsiBlossom (2026-10-27), STUBS =====
+                // JinhsiBlossom sits at 2.3, her current mesh (a row below it would write a hash the live
+                // game no longer binds); Jinhsi's mesh has not moved since 1.1.
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::Jinhsi),
+                  "2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniFixBuilderFuncs::wwmiStub()},
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom),
+                  "1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniFixBuilderFuncs::wwmiStub()},
+
                 // ===== YelanTranquil @ toVersion 6.1 (2026-09-14) =====
                 //
                 // ONE row where the direction above needs three: a skin of several components onto

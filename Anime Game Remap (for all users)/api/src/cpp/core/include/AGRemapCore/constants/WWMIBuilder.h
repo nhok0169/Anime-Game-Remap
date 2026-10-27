@@ -76,6 +76,16 @@ namespace AGRemapCore {
             static ModType changliNymph();
 
             /**
+             * @brief Creates the :cpp:class:`ModType` for Jinhsi (WWMI-Assets' Jinshi)
+             */
+            static ModType jinhsi();
+
+            /**
+             * @brief Creates the :cpp:class:`ModType` for JinhsiBlossom (WWMI-Assets' JinshiSkin1)
+             */
+            static ModType jinhsiBlossom();
+
+            /**
              * @brief Every WuWa :cpp:class:`ModType`, freshly built on each call
              */
             static std::vector<ModType> all();

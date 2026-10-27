@@ -2022,6 +2022,25 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"2.5", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairDiffuse"}, "bfc103ef"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairMap"}, "6f7a2dab"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairStrand"}, "91eab4e8"},
+
+        // ===== WuWa: Jinhsi and JinhsiBlossom (2026-10-27) =====
+        // Jinhsi has ONE mesh generation (WWMI-Assets' Metadata.json identical from 1.3 on, and the 3.7 dump)
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "vb0"}, "243b7e59"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "cb4"}, "f02baf77"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "shapekey_offsets"}, "8fb7baf7"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "shapekey_scale"}, "4ae0a358"},
+        // JinhsiBlossom carries THREE (the lineage is the community wwmi_fix_23 hash_maps.json). 2.1: known from
+        // mods only (JinhsiBlossom5 / 6), a narrower component 3
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "vb0"}, "493ff3b9"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "cb4"}, "f02baf77"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "shapekey_offsets"}, "2ebd42ac"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "shapekey_scale"}, "1f3fe8c7"},
+        // JinhsiBlossom (2.2): WWMI-Assets' first JinshiSkin1, today's windows
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "vb0"}, "35f167aa"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "shapekey_offsets"}, "5c9d8190"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "shapekey_scale"}, "cbe0b3ad"},
+        // JinhsiBlossom (2.3 on): rehashed, the same windows and shape-key hashes; the 3.7 frame dump binds it
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "vb0"}, "8a382bf1"},
     };
     return rows;
 }

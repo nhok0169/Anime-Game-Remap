@@ -222,7 +222,8 @@ static void testTargetOnlyIdsHaveNoKeywords() {
     // The WuWa ids are built and classifiable, but by hash, not by name (2026-09-19).
     for (ModTypeId wuwa : {ModTypeId::Sanhua, ModTypeId::SanhuaExorcist, ModTypeId::Chisa, ModTypeId::ChisaParfait,
                            ModTypeId::Lynae, ModTypeId::LynaePeppermint,
-                           ModTypeId::Changli, ModTypeId::ChangliNymph}) {
+                           ModTypeId::Changli, ModTypeId::ChangliNymph,
+                           ModTypeId::Jinhsi, ModTypeId::JinhsiBlossom}) {
         check(ModTypeIdTools::getSectionKeywords(wuwa).empty(),
               ModTypeIdTools::getName(wuwa) + " has no keywords -- a WWMI .ini never names a section after the character");
     }
@@ -245,7 +246,11 @@ static void testWuWaTypesClassifyByVb0Hash() {
                           // Changli by all THREE of her mesh generations' vb0s (1.1, 1.2, 1.4 on)
                           Case{"Changli", ModTypeId::Changli, "77975500"}, Case{"Changli", ModTypeId::Changli, "5f8aac45"},
                           Case{"Changli", ModTypeId::Changli, "d14bed8b"},
-                          Case{"ChangliNymph", ModTypeId::ChangliNymph, "acbfcfec"}}) {
+                          Case{"ChangliNymph", ModTypeId::ChangliNymph, "acbfcfec"},
+                          // JinhsiBlossom by all THREE of her mesh generations' vb0s (2.1, 2.2, 2.3 on)
+                          Case{"Jinhsi", ModTypeId::Jinhsi, "243b7e59"},
+                          Case{"JinhsiBlossom", ModTypeId::JinhsiBlossom, "493ff3b9"}, Case{"JinhsiBlossom", ModTypeId::JinhsiBlossom, "35f167aa"},
+                          Case{"JinhsiBlossom", ModTypeId::JinhsiBlossom, "8a382bf1"}}) {
         std::string ini = std::string("[Constants]\nglobal $required_wwmi_version = 0.91\n\n[CommandListRegisterMod]\n$\\WWMIv1\\required_wwmi_version = $required_wwmi_version\n\n")
                           + "[TextureOverrideComponent0]\nhash = " + c.vb0 + "\nmatch_first_index = 0\n";
         AGRC::IniClassifyStats stats = classifier.classify(ini);

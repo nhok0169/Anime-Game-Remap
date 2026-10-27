@@ -161,6 +161,12 @@ namespace AGRemapCore {
                 {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli)}, IniParseBuilderFuncs::changli1_1()},
                 {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, IniParseBuilderFuncs::changliNymph2_4()},
 
+                // ===== Jinhsi and JinhsiBlossom (2026-10-27), STUBS =====
+                // Registered for their asset tables; neither has a parser yet. JinhsiBlossom sits at 2.1,
+                // her oldest mesh generation, so a mod of any of her three classifies and parses.
+                {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniParseBuilderFuncs::wwmiStub()},
+                {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniParseBuilderFuncs::wwmiStub()},
+
                 // ===== Bennett (2026-09-15) =====
                 // Two drawn objects, where every character above has three or four, and a
                 // Texcoord of stride 12.

@@ -791,6 +791,16 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The 1.1 parser for **Jinhsi**, built by :cpp:func:`makeWWMIParser`: seven draw slots on her
+             ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides by a hash
+             of their own. See ``data/IniParseData/Jinhsi/JinhsiParser.cpp``
+             @endrst
+             */
+            static IniParseBuilder::Factory jinhsi1_1();
+
+            /**
+             * @brief
+             @rst
              The 3.5 parser for **ChisaParfait**, built by :cpp:func:`makeWWMIParser`: EIGHT draw
              slots on her ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key
              overrides by a hash of their own. The version is the SKIN's, which is the one her assets

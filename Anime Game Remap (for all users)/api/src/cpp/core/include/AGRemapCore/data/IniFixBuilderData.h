@@ -379,6 +379,18 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             ``Jinhsi -> JinhsiBlossom`` at game version ``2.3``, built by :cpp:func:`makeWWMIFixer`.
+             See ``data/IniFixData/Jinhsi/JinhsiFixer.cpp``
+
+             Filed at 2.3, the version of the skin's live ``vb0``. Every remapped draw binds Jinhsi's own
+             colour ramp, whose hair rows are hers alone
+             @endrst
+             */
+            static IniFixBuilder::Factory jinhsiBlossom2_3();
+
+            /**
+             * @brief
+             @rst
              ``ChisaParfait -> Chisa`` at game version ``2.8``, built by :cpp:func:`makeWWMIFixer`.
              The FIRST fix onto a target past 256 merged bones, so it writes WWMI's own blend remap.
              See ``data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp``

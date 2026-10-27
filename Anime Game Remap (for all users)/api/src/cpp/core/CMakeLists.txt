@@ -134,6 +134,10 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/ChangliNymph/ChangliNymphSkeleton.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphThumbprints.cpp
+    src/data/IniFixData/Jinhsi/JinhsiFixer.cpp
+    src/data/IniFixData/Jinhsi/JinhsiSkeleton.cpp
+    src/data/IniFixData/Jinhsi/JinhsiTextures.cpp
+    src/data/IniFixData/Jinhsi/JinhsiThumbprints.cpp
     src/data/IniFixData/Lynae/LynaeFixer.cpp
     src/data/IniFixData/Lynae/LynaeBangsShader.cpp
     src/data/IniFixData/Lynae/LynaeFilmShader.cpp
@@ -167,6 +171,7 @@ add_library(AGRemapCore STATIC
     src/data/IniParseData/Chisa/ChisaParser.cpp
     src/data/IniParseData/Changli/ChangliParser.cpp
     src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp
+    src/data/IniParseData/Jinhsi/JinhsiParser.cpp
     src/data/IniParseData/Lynae/LynaeParser.cpp
     src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp
     src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp

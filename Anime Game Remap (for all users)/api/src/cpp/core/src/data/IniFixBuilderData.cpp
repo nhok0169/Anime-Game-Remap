@@ -362,11 +362,12 @@ namespace AGRemapCore {
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::ChangliNymph),
                   "1.4", ModTypeIdTools::getName(ModTypeId::Changli)}, IniFixBuilderFuncs::changli1_4()},
 
-                // ===== Jinhsi <-> JinhsiBlossom (2026-10-27), STUBS =====
+                // ===== Jinhsi <-> JinhsiBlossom (2026-10-27) =====
+                // Jinhsi -> JinhsiBlossom is compiled: data/IniFixData/Jinhsi/; the reverse is still a stub.
                 // JinhsiBlossom sits at 2.3, her current mesh (a row below it would write a hash the live
                 // game no longer binds); Jinhsi's mesh has not moved since 1.1.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Jinhsi),
-                  "2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniFixBuilderFuncs::wwmiStub()},
+                  "2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniFixBuilderFuncs::jinhsiBlossom2_3()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom),
                   "1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniFixBuilderFuncs::wwmiStub()},
 

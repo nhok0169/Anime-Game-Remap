@@ -884,7 +884,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              AmberCN remapped onto Amber. The standard GIMI character shape -- see
-             :cpp:func:`makeGIMICharFixer` -- with AmberCN's own choices in
+             :cpp:class:`GIMISteps` -- with AmberCN's own choices in
              ``data/IniFixData/AmberCN/AmberCNFixer.cpp``
              @endrst
              */
@@ -897,7 +897,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              Mona remapped onto MonaCN. The standard GIMI character shape -- see
-             :cpp:func:`makeGIMICharFixer` -- with Mona's own choices in
+             :cpp:class:`GIMISteps` -- with Mona's own choices in
              ``data/IniFixData/Mona/MonaFixer.cpp``
              @endrst
              */
@@ -910,7 +910,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              The ordinary CN-skin remap. The standard GIMI character shape -- see
-             :cpp:func:`makeGIMICharFixer` -- with Jean's own choices in
+             :cpp:class:`GIMISteps` -- with Jean's own choices in
              ``data/IniFixData/Jean/JeanFixer.cpp`` :raw-html:`<br />` :raw-html:`<br />`
 
              Jean is the first character with **two** fixers rather than one, because her two
@@ -927,7 +927,7 @@ namespace AGRemapCore {
 
              The same shape plus a **split**: JeanSea draws a ``dress`` Jean has no geometry for, so
              Jean's ``body`` graph is emitted once as each. See
-             :cpp:member:`GIMICharFixerConfig::objSplits` and ``data/IniFixData/Jean/JeanFixer.cpp``
+             :cpp:func:`GIMISteps::split` and ``data/IniFixData/Jean/JeanFixer.cpp``
              @endrst
              */
             static IniFixBuilder::Factory jean6_1ToJeanSea();
@@ -1066,7 +1066,7 @@ namespace AGRemapCore {
 
              The **merge**: JeanSea's ``body`` and ``dress`` both become Jean's ``body``, which takes
              a second generated ``.ini`` file. See :cpp:class:`JeanSeaFixer` and
-             :cpp:member:`GIMICharFixerConfig::objSplits`
+             :cpp:func:`GIMISteps::split`
              @endrst
              */
             static IniFixBuilder::Factory jeanSea6_1ToJean();
@@ -1086,7 +1086,7 @@ namespace AGRemapCore {
              The 6.1 fix remapping **Ningguang onto NingguangOrchid** -- **not** a stub
              :raw-html:`<br />` :raw-html:`<br />`
 
-             The standard GIMI character shape -- see :cpp:func:`makeGIMICharFixer` -- plus a
+             The standard GIMI character shape -- see :cpp:class:`GIMISteps` -- plus a
              ``ps-t3`` strip the target does not read and the ``DarkDiffuse`` head edit. Ningguang's
              own choices are in ``data/IniFixData/Ningguang/NingguangFixer.cpp``
              @endrst
@@ -1113,7 +1113,7 @@ namespace AGRemapCore {
              :cpp:func:`ganyuTwilight6_1`: Ganyu predates GI 3.x's normal maps, GanyuTwilight
              has one, so the head's registers shift **up** a slot and the fix invents the
              texture that fills the hole. See ``data/IniFixData/Ganyu/GanyuFixer.cpp`` and
-             :cpp:member:`GIMICharFixerConfig::texAdds`
+             :cpp:func:`GIMISteps::texAdd`
              @endrst
              */
             static IniFixBuilder::Factory ganyu6_1();
@@ -1150,7 +1150,7 @@ namespace AGRemapCore {
 
              The most involved fix here: a **merge** of four objects onto two, three texture edits,
              reflection sections to strip, and a register shift that belongs to only half the copies --
-             see :cpp:member:`GIMICharFixerConfig::srcObjRegRemaps` and
+             see :cpp:func:`GIMISteps::srcRemapRegs` and
              ``data/IniFixData/CherryHuTao/CherryHuTaoFixer.cpp``
              @endrst
              */
@@ -1188,7 +1188,7 @@ namespace AGRemapCore {
              A **merge**: KeqingOpulent has no ``dress``, so Keqing's dress and head both land on the
              target's head and the fix writes a second ``.ini`` file for the loser. See
              ``data/IniFixData/Keqing/KeqingFixer.cpp`` and
-             :cpp:member:`GIMICharFixerConfig::objSplits`
+             :cpp:func:`GIMISteps::split`
              @endrst
              */
             static IniFixBuilder::Factory keqing6_1();
@@ -1240,7 +1240,7 @@ namespace AGRemapCore {
              The direction that **loses a normal map**: GanyuTwilight is a post-GI-3.x model with one
              on ``ps-t0``, Ganyu predates it, so the head's registers shift down a slot. See
              ``data/IniFixData/GanyuTwilight/GanyuTwilightFixer.cpp`` and
-             :cpp:member:`GIMICharFixerConfig::objRegRemaps`
+             :cpp:func:`GIMISteps::remapRegs`
              @endrst
              */
             static IniFixBuilder::Factory ganyuTwilight6_1();
@@ -1252,7 +1252,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              MonaCN remapped onto Mona. The standard GIMI character shape -- see
-             :cpp:func:`makeGIMICharFixer` -- with MonaCN's own choices in
+             :cpp:class:`GIMISteps` -- with MonaCN's own choices in
              ``data/IniFixData/MonaCN/MonaCNFixer.cpp``
              @endrst
              */
@@ -1265,7 +1265,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              Rosaria remapped onto RosariaCN. The standard GIMI character shape -- see
-             :cpp:func:`makeGIMICharFixer` -- with Rosaria's own choices in
+             :cpp:class:`GIMISteps` -- with Rosaria's own choices in
              ``data/IniFixData/Rosaria/RosariaFixer.cpp``
              @endrst
              */
@@ -1278,7 +1278,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              RosariaCN remapped onto Rosaria. The standard GIMI character shape -- see
-             :cpp:func:`makeGIMICharFixer` -- with RosariaCN's own choices in
+             :cpp:class:`GIMISteps` -- with RosariaCN's own choices in
              ``data/IniFixData/RosariaCN/RosariaCNFixer.cpp``
              @endrst
              */

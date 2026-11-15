@@ -27,8 +27,8 @@ Where to start
 - **How a character's mods are read and remapped**: a parser (:cpp:class:`AGRemapCore::BaseIniParser`, see
   `Ini Parsers`_), a fixer (:cpp:class:`AGRemapCore::BaseIniFixer`, see `Ini Fixers`_) and a remover
   (:cpp:class:`AGRemapCore::BaseIniRemover`, see `Ini Removers`_), chosen per mod type by the builders under
-  `Ini Builders`_. Most characters' fixers are made by one of the ``make...Fixer`` factories from a config
-  struct such as :cpp:struct:`AGRemapCore::GIMICharFixerConfig`, and :cpp:class:`AGRemapCore::StrategyOverrides`
+  `Ini Builders`_. A GIMI character's fixer is a list of the steps of :cpp:class:`AGRemapCore::GIMISteps`, the
+  others are made by one of the ``make...Fixer`` factories from a config struct, and :cpp:class:`AGRemapCore::StrategyOverrides`
   replaces a mod type's parser or fixer at runtime.
 - **The edits a fixer is made of**: `Reg Edits`_ (the keys of one section), `Graph Edits`_ (one graph of
   sections linked by ``run =``) and `Graph Group Edits`_ (several graphs at once, and the files they reference).
@@ -1814,12 +1814,12 @@ BaseIniFixer
 
 :raw-html:`<br />`
 
-GIMICharFixerConfig
--------------------
+GIMISteps
+---------
 
-.. cppattributetable:: AGRemapCore::GIMICharFixerConfig
+.. cppattributetable:: AGRemapCore::GIMISteps
 
-.. doxygenstruct:: AGRemapCore::GIMICharFixerConfig
+.. doxygenclass:: AGRemapCore::GIMISteps
     :members:
     :protected-members:
 
@@ -1902,12 +1902,6 @@ IniFixingContext
 
 :raw-html:`<br />`
 
-makeGIMICharFixer
------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMICharFixer
-
-:raw-html:`<br />`
 
 makeGIMIComponentFixer
 ----------------------

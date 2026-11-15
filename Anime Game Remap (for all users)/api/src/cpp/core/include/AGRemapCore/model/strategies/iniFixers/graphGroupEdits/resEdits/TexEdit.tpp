@@ -237,7 +237,7 @@ namespace AGRemapCore {
 
             // STABLE, not fresh-per-call. The same source texture given the same edit is one
             // file, however many target objects end up pointing at it -- see the note in
-            // GIMICharFixer::buildTexEdits, and HashTools::getStableShortHashStr for why the
+            // GIMISteps::texEdit, and HashTools::getStableShortHashStr for why the
             // ordinary short hash would hand out HfW, HfW_B, HfW_C for three identical requests.
             const std::string ind = HashTools::getStableShortHashStr(baseName) + " "
                                     + HashTools::getStableShortHashStr(texName);

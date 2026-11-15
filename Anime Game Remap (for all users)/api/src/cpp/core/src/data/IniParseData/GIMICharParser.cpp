@@ -64,7 +64,7 @@ namespace AGRemapCore {
         // The face's own diffuse. It gets a mod object of its own -- rather than sharing
         // ("", "other") with the above, which is where it used to live -- because the fix reaches
         // into this graph to swap the diffuse and lightmap registers, which GI 6.x swapped under
-        // everyone's feet. See GIMICharFixer.
+        // everyone's feet. See GIMISteps.
         const std::string FaceDiffuseHashKey = "tex_face_diffuse";
         const std::string TexKeyPrefix = "tex_";
         const std::string FaceObjName = "face";

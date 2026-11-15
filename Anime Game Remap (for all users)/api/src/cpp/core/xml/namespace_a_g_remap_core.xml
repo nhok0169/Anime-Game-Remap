@@ -124,6 +124,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_fischl_highness_fixer" prot="public">AGRemapCore::FischlHighnessFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_fischl_highness_parser" prot="public">AGRemapCore::FischlHighnessParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_fischl_parser" prot="public">AGRemapCore::FischlParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_steps" prot="public">AGRemapCore::GIMISteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_shaders" prot="public">AGRemapCore::GameShaders</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_type" prot="public">AGRemapCore::GameType</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_type_id_tools" prot="public">AGRemapCore::GameTypeIdTools</innerclass>
@@ -135,7 +136,6 @@
     <innerclass refid="class_a_g_remap_core_1_1_generator" prot="public">AGRemapCore::Generator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_builder" prot="public">AGRemapCore::GIBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_api_normalizer" prot="public">AGRemapCore::GIMIApiNormalizer</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_char_fixer_config" prot="public">AGRemapCore::GIMICharFixerConfig</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_char_parser_config" prot="public">AGRemapCore::GIMICharParserConfig</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config" prot="public">AGRemapCore::GIMIComponentFixerConfig</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config" prot="public">AGRemapCore::GIMIComponentParserConfig</innerclass>
@@ -2293,57 +2293,6 @@ mod&apos;s files are
         </inbodydescription>
         <location file="src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp" bodystart="19" bodyend="95" declfile="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitTextures.h" declline="34" declcolumn="22"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a03e4a44334e80ff84e9ad65a846dc8c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::makeGIMICharFixer</definition>
-        <argsstring>(GIMICharFixerConfig config)</argsstring>
-        <name>makeGIMICharFixer</name>
-        <qualifiedname>AGRemapCore::makeGIMICharFixer</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_fixer_config" kindref="compound">GIMICharFixerConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the fixer for a character with the **standard GIMI shape**, paired with
-:cpp:func:`makeGIMICharParser` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-What it does, for a remap onto a genuinely different model (a CN skin, or a skin&apos;s base
-character):
-
-#. remaps every ``hash`` with :cpp:class:`RegAssetRemap`, and every drawn object&apos;s
-   ``match_first_index`` with a **forward** lookup -- see :cpp:class:`RegAssetRemap`&apos;s own
-   warning for why the index cannot use the same tool
-#. rebuilds the ``Blend.buf`` through :cpp:class:`VGRemapBlendReplace`
-#. swaps the face&apos;s diffuse and lightmap registers with :cpp:class:`RegRemap` -- the cure for
-   the white cheek spots, GI 6.x having swapped which register the shader reads each out of --
-   and **hides the original face section**, the one thing it hides, because a CN pair shares
-   its ``tex_face_diffuse`` hash and the two would otherwise both bind
-#. drops the mod&apos;s own ``ORFix``/``NNFix`` calls and re-issues ``NNFix`` where it belongs
-#. renames each graph with the convention belonging to **its own kind**
-
-.. note::
-   This is **not** the shape for remapping onto a boss that shares the source&apos;s geometry --
-   that keeps the source&apos;s hashes and has to hide the originals instead. Raiden has her own
-   fixer for exactly that reason
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>What this character does differently <ndash/> see <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_fixer_config" kindref="compound">GIMICharFixerConfig</ref> </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/GIMICharFixer.cpp" line="1254" column="28" bodyfile="src/data/IniFixData/GIMICharFixer.cpp" bodystart="1254" bodyend="1258" declfile="include/AGRemapCore/data/IniFixData/GIMICharFixer.h" declline="635" declcolumn="28"/>
-      </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1afa90e717a5e7edeab5e5d9188ef93001" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
         <definition>IniFixBuilder::Factory AGRemapCore::makeGIMIComponentFixer</definition>
@@ -2913,7 +2862,7 @@ each of &apos;drawnObjs&apos;     a drawn part -- ``ib`` hash **plus** its own `
 ``(&quot;&quot;, &quot;face&quot;)``        ``tex_face_diffuse`` -- tracked so the fix can swap its REGISTERS
 ======================  ====================================================================
 
-Pair it with :cpp:func:`makeGIMICharFixer`; the two agree on these names by hand, and neither
+Pair it with a :cpp:class:`GIMISteps` fixer; the two agree on these names by hand, and neither
 half makes sense alone
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>

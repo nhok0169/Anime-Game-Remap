@@ -19,7 +19,7 @@
 
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 
@@ -44,47 +44,49 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::keqing4_0() {
+        using S = GIMISteps;
         // THE 4.0 FIX for Keqing -> KeqingOpulent. Kept for the historical record: the game cannot be
         // rolled back, so an A/B against the old script at --version 4.0 --fromVersion 4.0 is
         // the whole of its verification.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
         // THE MERGE: her dress and her head both land on KeqingOpulent's head.
         //
         // The BODY is the doubled one here, not the head: keqing4_0's map is
         // {"head": ["dress", "head"]}, so the body is the object it omits, and an omitted
         // object goes into every generated file. See fischl4_0.
-        config.objSplits = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body", "body"}}};
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        const S::Splits objs = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body", "body"}}};
 
-        // BOTH sources' diffuses are made opaque, each on its own ps-t0 -- the pure-Python row
-        // names them separately (OpaqueDressDiffuse and OpaqueHeadDiffuse) precisely because a
-        // merge has two sources landing on one target, so the edit is keyed by srcObj.
-        config.texEdits = {{"head", "ps-t0", "OpaqueDressDiffuse", &makeOpaque, true, "dress"},
-                           {"head", "ps-t0", "OpaqueHeadDiffuse", &makeOpaque, true, "head"}};
-
-        // ---- the three 6.1-era defaults this row predates ----
-        //
-        // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
-        // still belongs on faceDiffuseReg.
-        config.swapFaceRegs = false;
-
-        // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
-        // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
-        // on would delete the modder's call with nothing putting it back.
-        config.removeSrcFixCalls = false;
-
-        // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
-        // for its target, including with an empty list, and it is keyed by TARGET -- a
-        // split's second copy is its own target and needs its own entry.
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        return S::fixer([objs](S::Run& run) {
+            return S::Steps{
+                S::split(run, objs),
+                S::blendRemap(run),
+                // BOTH sources' diffuses are made opaque, each on its own ps-t0 -- the pure-Python row
+                // names them separately (OpaqueDressDiffuse and OpaqueHeadDiffuse) precisely because a
+                // merge has two sources landing on one target, so the edit is keyed by srcObj.
+                S::texEdit(run, objs, {"head", "ps-t0", "OpaqueDressDiffuse", &makeOpaque, true, "dress"}),
+                S::texEdit(run, objs, {"head", "ps-t0", "OpaqueHeadDiffuse", &makeOpaque, true, "head"}),
+                S::firstIndex(run, objs),
+                // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
+                // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
+                // on would delete the modder's call with nothing putting it back.
+                // (the mod's own fix calls are kept)
+                S::rename(run, {}),                         // the split renamed the drawn objects
+                // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
+                // for its target, including with an empty list, and it is keyed by TARGET -- a
+                // split's second copy is its own target and needs its own entry.
+                S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
+                                       {"body", std::vector<std::string>{}}}),
+                S::remapHashes(run, objs)
+                // ---- the three 6.1-era defaults this row predates ----
+                //
+                // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
+                // still belongs on faceDiffuseReg.
+                // (no face swap)
+            };
+        }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::keqing6_1() {
+        using S = GIMISteps;
         // Remapped onto KeqingOpulent -- and this is the direction that MERGES, the exact mirror of
         // keqingOpulent6_1's split.
         //
@@ -93,9 +95,6 @@ namespace AGRemapCore {
         // the dress and the head both become the target's head, which is a merge -- and a merge is
         // the one thing here that produces MORE THAN ONE .ini file, since two sources cannot share
         // one section name.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
         // ORDER IS LOAD-BEARING, and this is the one line to get right. The first claimant of a
         // target keeps the mod's OWN .ini file and later ones go to generated copies, so listing
         // 'dress' first is what puts the dress in the file a reader opens and the head in
@@ -105,23 +104,30 @@ namespace AGRemapCore {
         // 'body' maps to itself and is listed anyway: objSplits is all-or-nothing, and an object
         // left out of it is dropped from the remap entirely. It claims only the first group, so the
         // generated copy carries no body at all -- exactly as the old script's own output does.
-        config.objSplits = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body"}}};
-
-        // The generated second file explains itself -- see IniComments::GIMIObjMergerPreamble.
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
-        // ONE edit, not the pure-Python row's two. It names the TARGET's object, and after the
-        // merge both of the source's graphs are sitting under the target's 'head' -- so an entry
-        // per source object is not expressible, and would not buy anything if it were: the two
-        // classmethods it would name have byte-identical bodies.
-        //
-        // The collectors are built per group, so this fires once in the mod's own file (over the
-        // graph that arrived as the dress) and once in the generated copy (over the head).
-        config.texEdits = {{"head", "ps-t0", "OpaqueDiffuse", &makeOpaque}};
+        const S::Splits objs = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body"}}};
 
         // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries that
         // switch it on.
-        return makeGIMICharFixer(std::move(config));
+        return S::fixer([objs](S::Run& run) {
+            return S::Steps{
+                S::split(run, objs),
+                S::blendRemap(run),
+                // ONE edit, not the pure-Python row's two. It names the TARGET's object, and after the
+                // merge both of the source's graphs are sitting under the target's 'head' -- so an entry
+                // per source object is not expressible, and would not buy anything if it were: the two
+                // classmethods it would name have byte-identical bodies.
+                //
+                // The collectors are built per group, so this fires once in the mod's own file (over the
+                // graph that arrived as the dress) and once in the generated copy (over the head).
+                S::texEdit(run, objs, {"head", "ps-t0", "OpaqueDiffuse", &makeOpaque}),
+                S::firstIndex(run, objs),
+                S::removeFixCalls(run, objs),
+                S::rename(run, {}),                         // the split renamed the drawn objects
+                S::fixCalls(run, objs),
+                S::remapHashes(run, objs),
+                S::faceSwap(run)
+            };
+        }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }
 
 

@@ -160,7 +160,7 @@ namespace AGRemapCore {
              download at all -- which is the usual case :raw-html:`<br />` :raw-html:`<br />`
 
              Only the 4.0-era characters that shipped one want this; a modern character's
-             normal map is invented by the fix (``GIMICharFixerConfig::texAdds``) rather than
+             normal map is invented by the fix (``GIMISteps::texAdd``) rather than
              fetched
              @endrst
              */
@@ -269,7 +269,7 @@ namespace AGRemapCore {
      ``("", "face")``        ``tex_face_diffuse`` -- tracked so the fix can swap its REGISTERS
      ======================  ====================================================================
 
-     Pair it with :cpp:func:`makeGIMICharFixer`; the two agree on these names by hand, and neither
+     Pair it with a :cpp:class:`GIMISteps` fixer; the two agree on these names by hand, and neither
      half makes sense alone
      @endrst
      *

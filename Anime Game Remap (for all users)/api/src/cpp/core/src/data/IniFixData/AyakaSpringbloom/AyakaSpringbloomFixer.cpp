@@ -20,7 +20,7 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/data/IniFixData/RegValChecks.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
@@ -84,177 +84,131 @@ namespace AGRemapCore {
         }
 
 
-        std::vector<GIMICharFixerConfig::RegRef> reflectionKeys(const std::string& obj) {
+        std::vector<GIMISteps::RegRef> reflectionKeys(const std::string& obj) {
             return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
         }
     }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom5_7() {
+        using S = GIMISteps;
+        std::vector<GIMISteps::RegRef> headRem = reflectionKeys("Head");
+        headRem.push_back({"ps-t3"});
+        std::vector<GIMISteps::RegRef> dressRem = reflectionKeys("Dress");
+        dressRem.push_back({"ps-t3"});
         // THE 5.7 FIX for AyakaSpringbloom -> Ayaka, verified only against the old script at
         // --version 5.7 --fromVersion 5.7 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
         // THE HEAD/BODY SWAP again, and the same inversion care as ayakaSpringbloom5_6: target
         // head is fed by source body TWICE, so source body has three targets.
-        config.objSplits = {{"body", {"head", "head", "body"}}, {"head", {"body"}},
-                            {"dress", {"dress", "dress"}}};
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        const S::Splits objs = {{"body", {"head", "head", "body"}}, {"head", {"body"}},
+                                 {"dress", {"dress", "dress"}}};
 
-        std::vector<GIMICharFixerConfig::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t3"});
-        std::vector<GIMICharFixerConfig::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t3"});
-
-        // NO ps-t0 REMOVAL and no shift, unlike 5.6.
-        config.objRegRemovals = {{"head", headRem}, {"body", reflectionKeys("Body")},
-                                 {"dress", dressRem}};
-
-        config.objNewRegVals = {{"head", {{"ib", "null"}}}};
-
-        // ---- the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = true;
-        config.moveDrawIndexed = true;
-
-        config.objFixCalls = {{"head", {IniKeywords::ORFixPath}},
-                              {"body", {IniKeywords::ORFixPath}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        return S::fixer([=](S::Run& run) {
+            return S::Steps{
+                S::split(run, objs),
+                S::blendRemap(run),
+                S::firstIndex(run, objs),
+                // NO ps-t0 REMOVAL and no shift, unlike 5.6.
+                S::removeRegs(run, {{"head", headRem}, {"body", reflectionKeys("Body")},
+                                   {"dress", dressRem}}),
+                S::removeFixCalls(run, objs),
+                S::rename(run, {}),                         // the split renamed the drawn objects
+                S::moveDrawIndexed(run, objs),
+                S::fixCalls(run, objs, {{"head", {IniKeywords::ORFixPath}},
+                                       {"body", {IniKeywords::ORFixPath}},
+                                       {"dress", std::vector<std::string>{}}}),
+                S::remapHashes(run, objs),
+                S::newVals(run, {{"head", {{"ib", "null"}}}})
+                // ---- the 6.1-era defaults ----
+                // (no face swap)
+            };
+        }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom5_6() {
+        using S = GIMISteps;
+        std::vector<GIMISteps::RegRef> headRem = reflectionKeys("Head");
+        headRem.push_back({"ps-t0"});
+        headRem.push_back({"ps-t3"});
+        std::vector<GIMISteps::RegRef> bodyRem = reflectionKeys("Body");
+        bodyRem.push_back({"ps-t0"});
+        std::vector<GIMISteps::RegRef> dressRem = reflectionKeys("Dress");
+        dressRem.push_back({"ps-t3"});
         // THE 5.6 FIX for AyakaSpringbloom -> Ayaka, verified only against the old script at
         // --version 5.6 --fromVersion 5.6 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
         // THE MERGE, and it is the one that SWAPS head and body: AyakaSpringbloom's body feeds
         // Ayaka's head, her head and body both feed the body. Read TARGET <- sources.
         // Its map is {"head": ["body", "body"], "body": ["head", "body"], "dress": ["dress",
         // "dress"]} -- TARGET <- sources. Target head is fed by source body TWICE, so inverting to
         // this source-keyed form gives source body three targets, not two. Dropping the repeat is
         // what leaves the head's RemapFix out of the merge's second file.
-        config.objSplits = {{"body", {"head", "head", "body"}}, {"head", {"body"}},
-                            {"dress", {"dress", "dress"}}};
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        const S::Splits objs = {{"body", {"head", "head", "body"}}, {"head", {"body"}},
+                                 {"dress", {"dress", "dress"}}};
 
-        std::vector<GIMICharFixerConfig::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
-        headRem.push_back({"ps-t3"});
-        std::vector<GIMICharFixerConfig::RegRef> bodyRem = reflectionKeys("Body");
-        bodyRem.push_back({"ps-t0"});
-        std::vector<GIMICharFixerConfig::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t3"});
-
-        config.objRegRemovals = {{"head", headRem}, {"body", bodyRem}, {"dress", dressRem}};
-
-        config.objRegRemaps = {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}},
-                               {"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
-                                         {"ps-t3", {{"ps-t2"}}, true}}}};
-
-        // ---- the 6.1-era defaults, and 5.x's own draw-call move ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = true;
-        config.removeSrcTexFxCalls = true;   // its TexFxRemove is a FOLDER match
-
-        // IbRemapData + IbDrawIndexedRename + IbTempToDrawIndexed + the postModel
-        // drawindexed removal, all four of which this flag is.
-        config.moveDrawIndexed = true;
-
-        config.objFixCalls = {{"head", {IniKeywords::TexFxTransparency0}},
-                              {"body", {IniKeywords::TexFxTransparency0}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        return S::fixer([=](S::Run& run) {
+            return S::Steps{
+                S::split(run, objs),
+                S::blendRemap(run),
+                S::firstIndex(run, objs),
+                S::removeRegs(run, {{"head", headRem}, {"body", bodyRem}, {"dress", dressRem}}),
+                S::removeFixCalls(run, objs, true, {IniKeywords::TexFxTransparency0}),
+                S::remapRegs(run, {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}},
+                                  {"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
+                                            {"ps-t3", {{"ps-t2"}}, true}}}}),
+                S::rename(run, {}),                         // the split renamed the drawn objects
+                S::fixCalls(run, objs, {{"head", {IniKeywords::TexFxTransparency0}},
+                                       {"body", {IniKeywords::TexFxTransparency0}},
+                                       {"dress", std::vector<std::string>{}}}),
+                S::remapHashes(run, objs)
+                // ---- the 6.1-era defaults, and 5.x's own draw-call move ----
+                // (no face swap)
+            };
+        }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom4_0() {
-        // THE 4.0 FIX for AyakaSpringbloom -> Ayaka, verified only against the old script at
-        // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
-        std::vector<GIMICharFixerConfig::RegRef> headRem = reflectionKeys("Head");
+        using S = GIMISteps;
+        std::vector<GIMISteps::RegRef> headRem = reflectionKeys("Head");
         headRem.push_back({"ps-t0"});
         headRem.push_back({"ps-t3"});
-
-        std::vector<GIMICharFixerConfig::RegRef> bodyRem = reflectionKeys("Body");
+        std::vector<GIMISteps::RegRef> bodyRem = reflectionKeys("Body");
         bodyRem.push_back({"ps-t0"});
         bodyRem.push_back({"ResourceRefBodyDiffuse"});
-
-        std::vector<GIMICharFixerConfig::RegRef> dressRem = reflectionKeys("Dress");
+        std::vector<GIMISteps::RegRef> dressRem = reflectionKeys("Dress");
         dressRem.push_back({"ps-t3"});
         dressRem.push_back({"ResourceRefDressDiffuse"});
+        // THE 4.0 FIX for AyakaSpringbloom -> Ayaka, verified only against the old script at
+        // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
+        const S::Splits objs = S::oneToOne({"head", "body", "dress"});
 
-        config.objRegRemovals = {{"head", headRem}, {"body", bodyRem}, {"dress", dressRem}};
-
-        // Head and body shift up into the gap ps-t0 left. The DRESS does not -- its row has no
-        // RegRemap entry at all, which is easy to add by symmetry and wrong.
-        config.objRegRemaps = {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}},
-                               {"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
-                                         {"ps-t3", {{"ps-t2"}}, true}}}};
-
-        // ---- what this row does with the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = true;
-        //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
-        config.removeSrcTexFxCalls = true;   // its TexFxRemove is a FOLDER match
-
-        // The external libraries this row re-issues, keyed by TARGET. An empty list means
-        // none, and REPLACES the template's default NNFix.
-        config.objFixCalls = {{"head", {IniKeywords::TexFxTransparency0Pre5_0}},
-                              {"body", {IniKeywords::TexFxTransparency0Pre5_0}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        return S::fixer([=](S::Run& run) {
+            return S::Steps{
+                S::blendRemap(run),
+                S::firstIndex(run, objs),
+                S::removeRegs(run, {{"head", headRem}, {"body", bodyRem}, {"dress", dressRem}}),
+                //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
+                S::removeFixCalls(run, objs),
+                // Head and body shift up into the gap ps-t0 left. The DRESS does not -- its row has no
+                // RegRemap entry at all, which is easy to add by symmetry and wrong.
+                S::remapRegs(run, {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}},
+                                  {"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
+                                            {"ps-t3", {{"ps-t2"}}, true}}}}),
+                S::rename(run, S::targetsOf(objs)),
+                S::fixCalls(run, objs),
+                S::remapHashes(run, objs)
+                // ---- what this row does with the 6.1-era defaults ----
+                // (no face swap)
+            };
+        }, {"face"});
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom6_1() {
-        // Remapped onto Ayaka -- a MERGE, and the only one in this batch. Two of the skin's objects
-        // land on one of Ayaka's, so the targets collide and the fix writes TWO .ini files which the
-        // importer overlaps. See makeGIMICharFixer and CreatingRemaps' "The merge".
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
-        // ---- the transpose, and it SWAPS head and body ----
-        //
-        // The pure-Python row is written {target: [sources]}:
-        //
-        //     {"head": ["body", "body"], "body": ["head", "body"], "dress": ["dress", "dress"]}
-        //
-        // read as "Ayaka's head is drawn from the skin's body in BOTH groups; her body from the
-        // skin's head in group 0 and from its body in group 1; her dress from the skin's dress in
-        // both". objSplits is the same fact the other way round, {source: [targets]}.
-        //
-        // ORDER IS CLAIM ORDER for a shared target, so 'head' is listed before 'body': it is what
-        // puts the skin's head into Ayaka's BODY in the file a reader opens, and the body-sourced
-        // copy in RemapFix1. Backwards still works and just hides the main object in a generated
-        // file -- see CreatingRemaps.
-        config.objSplits = {{"head", {"body"}},
-                            {"body", {"head", "head", "body"}},
-                            {"dress", {"dress", "dress"}}};
-
-        // Says why the second file exists, for whoever opens it.
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
+        using S = GIMISteps;
         // ---- what each target stops binding ----
-        std::vector<GIMICharFixerConfig::RegRef> headRemovals = reflectionKeys("Head");
+        std::vector<GIMISteps::RegRef> headRemovals = reflectionKeys("Head");
         headRemovals.push_back("ps-t3");
-
-        std::vector<GIMICharFixerConfig::RegRef> dressRemovals = reflectionKeys("Dress");
+        std::vector<GIMISteps::RegRef> dressRemovals = reflectionKeys("Dress");
         dressRemovals.push_back("ps-t3");
-
-        config.objRegRemovals = {{"head", headRemovals},
-                                 {"body", reflectionKeys("Body")},
-                                 {"dress", dressRemovals}};
-
-        // Ayaka's head index would otherwise draw the skin's head mesh a second time, on top of the
-        // copy her body draw call already puts there.
-        config.objNewRegVals = {{"head", {{IniKeywords::Ib, "null"}}}};
-
         // ---- six texture edits, every one of them CONDITIONAL ----
         //
         // Each comes in a pair -- one for the register layout the mod is in, one "Alt" for the other
@@ -282,36 +236,67 @@ namespace AGRemapCore {
         // body-sourced edits need an entry for each.
         const std::string Head = "head";
         const std::string Body = "body";
-
-        config.texEdits = {
-            // the skin's HEAD -> Ayaka's body
-            {Body, "ps-t2", "HeadShadeLightMap", &editHeadShadeLightMap, true, Head, "", &RegValChecks::isShadow},
-            {Body, "ps-t1", "HeadAltShadeLightMap", &editHeadShadeLightMap, true, Head, "", &RegValChecks::isShadow},
-
-            // the skin's BODY -> Ayaka's head AND her body
-            {Head, "ps-t1", "BodyTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap},
-            {Body, "ps-t1", "BodyTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap},
-            {Head, "ps-t0", "BodyAltTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap},
-            {Body, "ps-t0", "BodyAltTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap},
-            {Head, "ps-t2", "BodyOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow},
-            {Body, "ps-t2", "BodyOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow},
-            {Head, "ps-t1", "BodyAltOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow},
-            {Body, "ps-t1", "BodyAltOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow}};
-
-        // ---- which external library each object re-issues ----
+        // Remapped onto Ayaka -- a MERGE, and the only one in this batch. Two of the skin's objects
+        // land on one of Ayaka's, so the targets collide and the fix writes TWO .ini files which the
+        // importer overlaps. See GIMISteps and CreatingRemaps' "The merge".
+        // ---- the transpose, and it SWAPS head and body ----
         //
-        // ORFix for the head and body, NNFix for the dress -- the dress's is the default, named here
-        // only so all three read together.
-        config.objFixCalls = {{"head", {IniKeywords::ORFixPath}},
-                              {"body", {IniKeywords::ORFixPath}},
-                              {"dress", {IniKeywords::NNFixPath}}};
+        // The pure-Python row is written {target: [sources]}:
+        //
+        //     {"head": ["body", "body"], "body": ["head", "body"], "dress": ["dress", "dress"]}
+        //
+        // read as "Ayaka's head is drawn from the skin's body in BOTH groups; her body from the
+        // skin's head in group 0 and from its body in group 1; her dress from the skin's dress in
+        // both". objSplits is the same fact the other way round, {source: [targets]}.
+        //
+        // ORDER IS CLAIM ORDER for a shared target, so 'head' is listed before 'body': it is what
+        // puts the skin's head into Ayaka's BODY in the file a reader opens, and the body-sourced
+        // copy in RemapFix1. Backwards still works and just hides the main object in a generated
+        // file -- see CreatingRemaps.
+        const S::Splits objs = {{"head", {"body"}},
+                                 {"body", {"head", "head", "body"}},
+                                 {"dress", {"dress", "dress"}}};
 
-        // The row's IbRemapData / IbDrawIndexedRename / IbTempToDrawIndexed plus its per-file
-        // drawindexed removal (iniPostModelRegEditFilters, one entry per .ini file) are together
-        // what this flag does.
-        config.moveDrawIndexed = true;
-
-        return makeGIMICharFixer(std::move(config));
+        return S::fixer([=](S::Run& run) {
+            return S::Steps{
+                S::split(run, objs),
+                S::blendRemap(run),
+                S::texEdit(run, objs, // the skin's HEAD -> Ayaka's body
+                                      {Body, "ps-t2", "HeadShadeLightMap", &editHeadShadeLightMap, true, Head, "", &RegValChecks::isShadow}),
+                S::texEdit(run, objs, {Body, "ps-t1", "HeadAltShadeLightMap", &editHeadShadeLightMap, true, Head, "", &RegValChecks::isShadow}),
+                S::texEdit(run, objs, // the skin's BODY -> Ayaka's head AND her body
+                                      {Head, "ps-t1", "BodyTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap}),
+                S::texEdit(run, objs, {Body, "ps-t1", "BodyTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap}),
+                S::texEdit(run, objs, {Head, "ps-t0", "BodyAltTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap}),
+                S::texEdit(run, objs, {Body, "ps-t0", "BodyAltTransparentDiffuse", &makeBodyDiffuseTransparent, true, Body, "", &RegValChecks::isLightMap}),
+                S::texEdit(run, objs, {Head, "ps-t2", "BodyOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow}),
+                S::texEdit(run, objs, {Body, "ps-t2", "BodyOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow}),
+                S::texEdit(run, objs, {Head, "ps-t1", "BodyAltOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow}),
+                S::texEdit(run, objs, {Body, "ps-t1", "BodyAltOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow}),
+                S::firstIndex(run, objs),
+                S::removeRegs(run, {{"head", headRemovals},
+                                   {"body", reflectionKeys("Body")},
+                                   {"dress", dressRemovals}}),
+                S::removeFixCalls(run, objs),
+                S::rename(run, {}),                         // the split renamed the drawn objects
+                // The row's IbRemapData / IbDrawIndexedRename / IbTempToDrawIndexed plus its per-file
+                // drawindexed removal (iniPostModelRegEditFilters, one entry per .ini file) are together
+                // what this flag does.
+                S::moveDrawIndexed(run, objs),
+                // ---- which external library each object re-issues ----
+                //
+                // ORFix for the head and body, NNFix for the dress -- the dress's is the default, named here
+                // only so all three read together.
+                S::fixCalls(run, objs, {{"head", {IniKeywords::ORFixPath}},
+                                       {"body", {IniKeywords::ORFixPath}},
+                                       {"dress", {IniKeywords::NNFixPath}}}),
+                S::remapHashes(run, objs),
+                // Ayaka's head index would otherwise draw the skin's head mesh a second time, on top of the
+                // copy her body draw call already puts there.
+                S::newVals(run, {{"head", {{IniKeywords::Ib, "null"}}}}),
+                S::faceSwap(run)
+            };
+        }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }
 
 

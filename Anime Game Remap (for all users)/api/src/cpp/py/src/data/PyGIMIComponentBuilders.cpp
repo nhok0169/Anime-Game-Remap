@@ -769,7 +769,7 @@ Returns
     }, py::arg("config"), py::arg("component"), py::doc(R"doc(
 Builds the fixer that remaps a classic-shape GIMI mod onto ONE component of a multi-component skin
 
-The second fixer template, next to :func:`makeGIMICharFixer` (one mesh onto one mesh) and
+The second fixer template, next to :class:`GIMISteps` (one mesh onto one mesh) and
 :func:`makeGIMIMergeFixer` (several components onto one mesh). Called once per component of the
 target with the same config, each result registered for that component's own mod type
 
@@ -792,7 +792,7 @@ Returns
     }, py::arg("config"), py::doc(R"doc(
 Builds the fixer for a MULTI-COMPONENT SOURCE landing on a ONE-MESH TARGET
 
-The third fixer template, next to :func:`makeGIMICharFixer` (one mesh onto one mesh) and
+The third fixer template, next to :class:`GIMISteps` (one mesh onto one mesh) and
 :func:`makeGIMIComponentFixer` (one mesh onto several components). It merges the mod's buffers as
 one resource group, re-slots every register the target lays out differently, moves the material
 bands, and writes a single ``.ini`` group.

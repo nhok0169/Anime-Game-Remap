@@ -28,7 +28,7 @@ namespace {
 
 // One entry's asset table plus its not-found value. Two shapes are accepted because the two real
 // uses want different ones: a drawn object's hash remap writes the HashNotFound sentinel when the
-// target has no row, and the face's leaves the value alone -- see GIMICharFixer's note on why a
+// target has no row, and the face's leaves the value alone -- see GIMISteps::remapHashes' note on why a
 // missing tex_face_diffuse row is not the same kind of fact as a missing ib row.
 PyRegAssetRemap::AssetSpec parseAssetSpec(const py::object &value) {
     py::object tableObj = value;

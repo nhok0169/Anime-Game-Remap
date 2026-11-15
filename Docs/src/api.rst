@@ -25,9 +25,9 @@ You rarely need more than a handful of the classes on this page. Depending on wh
 - **Fix a single Blend.buf file**: :class:`BlendFile`.
 - **Choose which characters are fixed, and onto what**: the supported mod types are :class:`ModTypes`
   (one :class:`ModType` per character), named by :class:`ModTypeId`.
-- **Change how a character is remapped without rebuilding the library**: build a fixer with
-  :func:`makeGIMICharFixer` from a :class:`GIMICharFixerConfig` (or one of the other ``make...Fixer`` /
-  ``make...Parser`` functions) and register it with :class:`CppStrategyOverrides`.
+- **Change how a character is remapped without rebuilding the library**: build a fixer from a list of steps with
+  :meth:`GIMISteps.fixer` (or one of the ``make...Fixer`` / ``make...Parser`` functions) and register it with
+  :class:`CppStrategyOverrides`.
 - **Edit textures**: :class:`TextureFile` together with :class:`TexEditor` / :class:`TexCreator` and the texture
   filters (:class:`GammaFilter`, :class:`HueAdjust`, ...).
 
@@ -1050,12 +1050,12 @@ GIBuilder
 
 :raw-html:`<br />`
 
-GIMICharFixerConfig
-===================
+GIMISteps
+=========
 
-.. attributetable:: FixRaidenBoss2.GIMICharFixerConfig
+.. attributetable:: FixRaidenBoss2.GIMISteps
 
-.. autoclass:: FixRaidenBoss2.GIMICharFixerConfig
+.. autoclass:: FixRaidenBoss2.GIMISteps
     :members:
     :private-members:
 
@@ -1874,12 +1874,6 @@ IterGraphGroupEdit
 
 :raw-html:`<br />`
 
-makeGIMICharFixer
-=================
-
-.. autofunction:: FixRaidenBoss2.makeGIMICharFixer
-
-:raw-html:`<br />`
 
 makeGIMICharParser
 ==================

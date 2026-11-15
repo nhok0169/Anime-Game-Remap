@@ -31,7 +31,7 @@ namespace AGRemapCore {
      onto a target of ONE :raw-html:`<br />` :raw-html:`<br />`
 
      The inverse of :cpp:struct:`GIMIComponentFixerConfig`, and the third fixer template beside it
-     and :cpp:struct:`GIMICharFixerConfig`. Where that one splits a mod's single mesh across a
+     and :cpp:class:`GIMISteps`. Where that one splits a mod's single mesh across a
      skin's components, this joins a skin's components into the target's single set of buffers --
      see :cpp:class:`VGComponentMerge` for why several ``.ini`` files binding one hash cannot do it
      @endrst

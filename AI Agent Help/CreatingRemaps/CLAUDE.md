@@ -9,6 +9,77 @@ Read [Architecture](../Architecture/CLAUDE.md) first if you have never touched
 
 <br>
 
+## A CLASSIC GI FIXER IS A LIST OF `GIMISteps` NOW (2026-11-15)
+
+`makeGIMICharFixer` and `GIMICharFixerConfig` are gone. Every classic-shape GI row (115 of them, in
+`core/src/data/IniFixData/<Name>/<Name>Fixer.cpp`) returns `GIMISteps::fixer(steps, hiddenObjs, copyPreamble)`,
+where `steps` is the list the fix runs, in order. Each step function in `data/IniFixData/GIMISteps.{h,cpp}` builds ONE
+step out of the library's own edits: a `GraphGroupEdit`, a `GraphGroupRemap`, or an `IterGraphGroupEdit` making one
+`ResRegCollect` per group. A row reads like the old pure-Python one:
+
+```cpp
+using S = GIMISteps;
+const S::Splits objs = S::oneToOne({"head", "body", "dress"});
+return S::fixer([objs](S::Run& run) {
+    return S::Steps{
+        S::blendRemap(run),
+        S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
+        S::firstIndex(run, objs),
+        S::removeRegs(run, {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}}),
+        S::removeFixCalls(run, objs),
+        S::remapRegs(run, {{"head", {{"ps-t1", {"ps-t2"}}, {"ps-t0", {"ps-t0", "ps-t1"}}}}}),
+        S::rename(run, S::targetsOf(objs)),
+        S::moveDrawIndexed(run, objs),
+        S::fixCalls(run, objs, {{"head", {IniKeywords::ORFixPath}}}),
+        S::remapHashes(run, objs),
+        S::faceSwap(run),
+        S::texAdd(run, {"head", "ps-t0", "NormalMap", TexCreator(...)})};
+}, {"face"});
+```
+
+**The splits list is the ONE source of which target object each source object becomes.** A non-split row passes
+`S::oneToOne(drawn)`. A split / merge row declares `const S::Splits objs = {{"body", {"body", "dress"}}, ...}`, puts
+`S::split(run, objs)` first, and passes `S::rename(run, {})`, because the split renames the drawn objects as it copies
+them. Every step that needs to know where an object came from (`firstIndex`, `texEdit` with a `srcObj`,
+`srcRemoveRegs`, `srcRemapRegs`) takes the same `objs`.
+
+**Reading an older note that names a config field?** Each field became a step, and a switch became a step that is present or absent:
+
+| `GIMICharFixerConfig` field | step |
+| --- | --- |
+| `drawnObjs` / `objSplits` | `S::oneToOne(...)` / the splits list + `S::split` |
+| `objRegRemovals` / `srcObjRegRemovals` | `S::removeRegs` / `S::srcRemoveRegs` |
+| `objRegRemaps` / `srcObjRegRemaps` | `S::remapRegs` / `S::srcRemapRegs` |
+| `removeSrcFixCalls` / `removeSrcTexFxCalls` | `S::removeFixCalls(run, objs, libraries, reissuedPaths, folders)`, or no step |
+| `objFixCalls` | `S::fixCalls` (NNFix unless named; an empty list is none) |
+| `moveDrawIndexed` / `swapFaceRegs` | `S::moveDrawIndexed` / `S::faceSwap`, present or absent |
+| `texEdits` / `texAdds` / `positionEdit` | `S::texEdit` / `S::texAdd` / `S::positionEdit`, one step each |
+| `objNewRegVals` | `S::newVals` |
+| `copyPreamble`, the hidden face | `S::fixer`'s arguments |
+
+The ORDER is the order the old template ran its edits in, and it matters. For example, `texEdit` names a register
+where it sits before `remapRegs` moves it. The 115 rows were converted mechanically (a script that kept each
+expression and comment), and the conversion was A/B'd against the build before it: all **367** classic-character
+folders of `giSynthCorpus.py` and all **132** real classic-character mod folders on the laptop came out SAME, and the
+Integration Tester's API docs tests pass. **That a flat list equals the old per-object chains was MEASURED first** (the
+two Python lists below), not argued: the old template ran each object's edits as one chain, while the list runs each step
+over every object.
+
+**The acceptance tests are `Tools/Misc/Prototypes/amberList.py` and `ayakaList.py`**: the Amber 6.1 and Ayaka 6.1
+fixes written with only bound edits, no `GIMISteps` and no template, A/B'd by `giListAB.py`. Amber is byte-identical;
+Ayaka differs only in the names of her three edited textures, because `TexReplace.modObj` (which names an edited file)
+is not bound yet. **Python** has the same steps: `FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])` takes a Python
+function returning the list, and `overrideScript.py --ab` (GanyuTwilight) is identical to the compiled row through it.
+
+**Still a template, still to do:** the parser (`makeGIMICharParser`, whose recolour and sibling-`.ini` handling is about 600
+lines hidden in overrides), and the two multi-component templates (`makeGIMIComponentFixer`, `makeGIMIMergeFixer`).
+**Binding gaps this found**: `TexReplace.modObj`; `GIMIObjPartFilter.filter` / `hashTypeParts` return callables that
+BORROW the filter (a filter that was a local variable goes away, and the predicate silently matches nothing; call
+`fixer.keepAlive(filter)`); the `DownloadTools` helpers (`make`, `bufResourceKVPs`, `ibResourceKVPs`,
+`vertexCountOf`); and `RegFillMissing.skipWhen` only as a property, not a constructor argument.
+
+<br>
+
 ## A WUWA REMAP NOW: WHAT THE 2026 REFACTOR LEFT YOU, AND WHAT TO DO WITH IT (2026-11-13)
 
 Read this first for any WuWa remap request: a new pair, a bug in a pair, or a game update. It is the short version

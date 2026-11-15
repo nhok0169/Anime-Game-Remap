@@ -39,7 +39,7 @@ namespace AGRemapCore {
     //
     // The pure-Python row DID differ at 5.5: it added a 'texEdits' entry declaring the body's
     // ShadeLightMap edit. That edit still happens -- it moved to the FIXER, where
-    // GIMICharFixerConfig::texEdits both makes the texture and repoints the register, the two
+    // GIMISteps::texEdit both makes the texture and repoints the register, the two
     // halves the original split between the parser (which declared it) and the fixer's RegTexEdit
     // (which used it). It also only ever applied to the JeanSea remap, which is a fixer's business
     // rather than a parser's.

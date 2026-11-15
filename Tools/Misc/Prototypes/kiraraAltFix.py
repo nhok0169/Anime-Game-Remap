@@ -19,7 +19,8 @@
 #
 # The API is imported from the repo at AG_REMAP_REPO, else from its Windows path (translated to
 # /mnt/<drive>/... on Linux). It needs a core module built on or after 2026-09-17 -- the
-# GIMICharFixerConfig.RegRef / TexEdit(srcObj, toReg) bindings this uses did not exist before.
+# GIMICharFixerConfig.RegRef / TexEdit(srcObj, toReg) bindings it first used did not exist before,
+# and on or after 2026-11-15 for GIMISteps.
 #
 
 import argparse
@@ -53,9 +54,10 @@ def importAPI():
 
 
 def kiraraAltFixer(FRB):
-    RegRef = FRB.GIMICharFixerConfig.RegRef
-    RegValChecks = FRB.GIMICharFixerConfig.RegValChecks
-    TexEdit = FRB.GIMICharFixerConfig.TexEdit
+    S = FRB.GIMISteps
+    RegRef = S.RegRef
+    RegValChecks = S.RegValChecks
+    TexEdit = S.TexEdit
 
     ORFix = FRB.IniKeywords.ORFixPath
     NNFix = r"CommandList\global\ORFix\NNFix"
@@ -79,24 +81,31 @@ def kiraraAltFixer(FRB):
     def reflectionKeys(obj: str):
         return [f"ResourceRef{obj}Diffuse", f"ResourceRef{obj}LightMap", "$CharacterIB"]
 
-    config = FRB.GIMICharFixerConfig()
-    config.drawnObjs = ["head", "body", "dress"]
-
     # Kirara's body is drawn a second time as part of KiraraBoots' head, while KiraraBoots' own body is hidden
-    config.objSplits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
-    config.objNewRegVals = [("body", [("ib", "null")])]
+    objs = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
 
-    # only darken the copy of Kirara's body that is drawn as KiraraBoots' head
-    config.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
-                       TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
+    def steps(run):
+        return [S.split(run, objs),
+                S.blendRemap(run),
 
-    # ---- the rest is the same as the default fix ----
-    config.objRegRemovals = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
-    config.objRegRemaps = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
-                                      ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
-    config.objFixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+                # only darken the copy of Kirara's body that is drawn as KiraraBoots' head
+                S.texEdit(run, objs, TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body")),
+                S.texEdit(run, objs, TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")),
 
-    return FRB.makeGIMICharFixer(config)
+                # ---- the rest is the same as the default fix ----
+                S.firstIndex(run, objs),
+                S.removeRegs(run, [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")),
+                                   ("dress", reflectionKeys("Dress"))]),
+                S.removeFixCalls(run, objs, True, [TexFx]),
+                S.remapRegs(run, [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
+                                             ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]),
+                S.rename(run, []),
+                S.fixCalls(run, objs, [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]),
+                S.remapHashes(run, objs),
+                S.newVals(run, [("body", [("ib", "null")])]),
+                S.faceSwap(run)]
+
+    return S.fixer(steps, ["face"])
 
 
 def relaunchUnderWsl(folder: str) -> int:

@@ -4,7 +4,7 @@ C++ internal core of AGRemap
 from __future__ import annotations
 import collections.abc
 import typing
-__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMICharFixerConfig', 'GIMICharParserConfig', 'GIMIComponentFixerConfig', 'GIMIComponentParserConfig', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMICharFixer', 'makeGIMICharParser', 'makeGIMIComponentFixer', 'makeGIMIComponentParser', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
+__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMICharParserConfig', 'GIMIComponentFixerConfig', 'GIMIComponentParserConfig', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMICharParser', 'makeGIMIComponentFixer', 'makeGIMIComponentParser', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
 class BaseBufEditor:
     """
     
@@ -4644,7 +4644,7 @@ class CppIniFixFactory:
     
     A built fixer factory, ready to hand to :meth:`CppStrategyOverrides.setFixer`
     
-    Build it with a template's ``make...Fixer`` (:func:`makeGIMICharFixer`, :func:`makeWWMIFixer`, ...), or take a shipped one off its
+    Build it with :meth:`GIMISteps.fixer` or a template's ``make...Fixer`` (:func:`makeWWMIFixer`, ...), or take a shipped one off its
     mod type's builder (:meth:`IniFixBuilder.factoryOf`)
         
     """
@@ -7960,405 +7960,6 @@ class GIBuilder:
         """
         Creates the :class:`ModType` for YelanTranquil, the skin of three components; her component ids are fix targets only and have no factory
         """
-class GIMICharFixerConfig:
-    """
-    
-    What one character's fix does differently, for the **standard GIMI character shape**
-    
-    Everything :func:`makeGIMICharFixer` needs that is not the same for every character. Every field has
-    a default that means "the ordinary thing", so a config assigns only what its character does
-    differently.
-        
-    """
-    class RegRef:
-        """
-        
-        A register named in a :class:`GIMICharFixerConfig`, optionally conditional on what that register is
-        bound TO
-        
-        ``"ps-t2"`` on its own means every occurrence of the register. ``RegRef("ps-t2",
-        GIMICharFixerConfig.RegValChecks.isLightMap)`` means only the ones whose value looks like a
-        lightmap. Anywhere a :class:`GIMICharFixerConfig.RegRef` is expected, a plain :class:`str` is
-        accepted too
-        
-        Parameters
-        ----------
-        reg: :class:`str`
-            The register, eg. ``"ps-t2"``
-        
-        check: Optional[Callable[[:class:`str`], :class:`bool`]]
-            The test over the register's value --- a resource section name. See
-            :class:`GIMICharFixerConfig.RegValChecks` for the ready-made ones :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``None``, meaning every occurrence
-            
-        """
-        @typing.overload
-        def __init__(self, reg: str) -> None:
-            ...
-        @typing.overload
-        def __init__(self, reg: str, check: typing.Any) -> None:
-            ...
-        @property
-        def reg(self) -> str:
-            """
-            :class:`str`: The register
-            """
-        @reg.setter
-        def reg(self, arg0: str) -> None:
-            ...
-    class RegRemapRule:
-        """
-        
-        One register rename inside :attr:`GIMICharFixerConfig.objRegRemaps`
-        
-        Anywhere a :class:`GIMICharFixerConfig.RegRemapRule` is expected, a ``(from, [to, ...])`` or
-        ``(from, [to, ...], keepIfNoneMatch)`` tuple is accepted too
-        
-        Parameters
-        ----------
-        from_: :class:`str`
-            The register being renamed
-        
-        to: List[Union[:class:`str`, :class:`GIMICharFixerConfig.RegRef`]]
-            What it becomes --- one entry per register it ends up on
-        
-        keepIfNoneMatch: :class:`bool`
-            Whether an occurrence that no conditional target matched keeps its ORIGINAL register, rather than
-            being deleted. Only meaningful when ``to`` carries checks :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``False``
-            
-        """
-        @typing.overload
-        def __init__(self, from_: str, to: collections.abc.Sequence[GIMICharFixerConfig.RegRef], keepIfNoneMatch: bool = False) -> None:
-            ...
-        @typing.overload
-        def __init__(self, rule: tuple) -> None:
-            ...
-        @property
-        def from_(self) -> str:
-            """
-            :class:`str`: The register being renamed
-            """
-        @from_.setter
-        def from_(self, arg0: str) -> None:
-            ...
-        @property
-        def keepIfNoneMatch(self) -> bool:
-            """
-            :class:`bool`: Whether an occurrence no conditional target matched keeps its original register
-            """
-        @keepIfNoneMatch.setter
-        def keepIfNoneMatch(self, arg0: bool) -> None:
-            ...
-        @property
-        def to(self) -> list[GIMICharFixerConfig.RegRef]:
-            """
-            List[:class:`GIMICharFixerConfig.RegRef`]: What it becomes
-            """
-        @to.setter
-        def to(self, arg0: collections.abc.Sequence[GIMICharFixerConfig.RegRef]) -> None:
-            ...
-    class RegValChecks:
-        """
-        
-        The ready-made tests a :class:`GIMICharFixerConfig.RegRef` can be conditional on --- each one takes
-        a register's value (a resource section name) and says whether it names that kind of texture
-        
-        What they are for is a mod that has ALREADY been fixed by hand: a rename conditional on
-        :meth:`isDiffuse` leaves a register alone when the author already moved the diffuse there
-            
-        """
-        @staticmethod
-        def isDiffuse(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a diffuse texture
-            """
-        @staticmethod
-        def isLightMap(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a lightmap
-            """
-        @staticmethod
-        def isMetalMap(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a metal map
-            """
-        @staticmethod
-        def isNormalMap(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a normal map
-            """
-        @staticmethod
-        def isShadow(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a shadow ramp
-            """
-    class TexEdit:
-        """
-        
-        One texture the fix rewrites, and the register it repoints at the rewritten copy
-        
-        Parameters
-        ----------
-        obj: :class:`str`
-            The **target** object whose graph holds the register
-        
-        reg: :class:`str`
-            The register the texture hangs off, eg. ``"ps-t1"``
-        
-        name: :class:`str`
-            The name the rewritten texture is filed under
-        
-        filter: Callable[[:class:`CppTextureFile`], ``None``]
-            What the edit does to the texture. It is handed the texture itself, not a copy, so edit it in
-            place --- eg. through :meth:`CppTextureFile.getPixels` / :meth:`CppTextureFile.setPixels`, or a
-            filter's ``transform``
-        
-        compress: :class:`bool`
-            Whether the written ``.dds`` is compressed :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``True``
-        
-        srcObj: :class:`str`
-            Which **source** object's copy this edit belongs to, or ``""`` for every copy of 'obj'. Only
-            meaningful under a **merge**, where several sources land on one target :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``""``
-        
-        toReg: :class:`str`
-            The register to bind the EDITED texture to when it should sit alongside the original rather
-            than replace it, or ``""`` to rebind 'reg' itself. A PRE-edit register, exactly like 'reg'
-            :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``""``
-        
-        check: Optional[Callable[[:class:`str`], :class:`bool`]]
-            A test over what 'reg' is bound to, so the edit fires only on the occurrences that match
-            :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``None``, meaning every occurrence
-            
-        """
-        def __init__(self, obj: str, reg: str, name: str, filter: collections.abc.Callable[[...], None], compress: bool = True, srcObj: str = '', toReg: str = '', check: typing.Any = None) -> None:
-            ...
-        @property
-        def compress(self) -> bool:
-            """
-            :class:`bool`: Whether the written ``.dds`` is compressed. **Default**: ``True``
-            """
-        @compress.setter
-        def compress(self, arg0: bool) -> None:
-            ...
-        @property
-        def name(self) -> str:
-            """
-            :class:`str`: The name the rewritten texture is filed under
-            """
-        @name.setter
-        def name(self, arg0: str) -> None:
-            ...
-        @property
-        def obj(self) -> str:
-            """
-            :class:`str`: The **target** object whose graph holds the register
-            """
-        @obj.setter
-        def obj(self, arg0: str) -> None:
-            ...
-        @property
-        def reg(self) -> str:
-            """
-            :class:`str`: The register the texture hangs off, eg. ``"ps-t1"``
-            """
-        @reg.setter
-        def reg(self, arg0: str) -> None:
-            ...
-        @property
-        def srcObj(self) -> str:
-            """
-            :class:`str`: Which **source** object's copy this edit belongs to, or ``""`` for every copy
-            """
-        @srcObj.setter
-        def srcObj(self, arg0: str) -> None:
-            ...
-        @property
-        def toReg(self) -> str:
-            """
-            :class:`str`: The register the edited copy is bound to, or ``""`` to rebind :attr:`reg` itself
-            """
-        @toReg.setter
-        def toReg(self, arg0: str) -> None:
-            ...
-    def __init__(self) -> None:
-        ...
-    @property
-    def copyPreamble(self) -> str:
-        """
-        :class:`str`: What the extra ``.ini`` file a **merge** produces says about itself
-        """
-    @copyPreamble.setter
-    def copyPreamble(self, arg0: str) -> None:
-        ...
-    @property
-    def drawnObjs(self) -> list[str]:
-        """
-        List[:class:`str`]: The objects that actually draw, lowercase --- **the SOURCE's**, not the
-        target's, and it must match the paired :attr:`GIMICharParserConfig.drawnObjs` exactly
-        
-        Where the target draws a different set, see :attr:`objSplits`
-        """
-    @drawnObjs.setter
-    def drawnObjs(self, arg0: collections.abc.Sequence[str]) -> None:
-        ...
-    @property
-    def faceDiffuseReg(self) -> str:
-        """
-        :class:`str`: The register the face's diffuse hangs off. **Default**: ``"ps-t0"``
-        """
-    @faceDiffuseReg.setter
-    def faceDiffuseReg(self, arg0: str) -> None:
-        ...
-    @property
-    def faceLightMapReg(self) -> str:
-        """
-        :class:`str`: The register the face's lightmap hangs off. **Default**: ``"ps-t1"``
-        
-        The fix swaps this with :attr:`faceDiffuseReg`, which is what removes the white shiny cheek spots ---
-        GI 6.x swapped which register the shader reads the two out of
-        """
-    @faceLightMapReg.setter
-    def faceLightMapReg(self, arg0: str) -> None:
-        ...
-    @property
-    def moveDrawIndexed(self) -> bool:
-        """
-        :class:`bool`: Whether the shared ``drawindexed`` is taken off ``("", "ib")`` and re-issued per drawn
-        object
-        
-        **Default**: ``False``
-        """
-    @moveDrawIndexed.setter
-    def moveDrawIndexed(self, arg0: bool) -> None:
-        ...
-    @property
-    def objFixCalls(self) -> list[tuple[str, list[str]]]:
-        """
-        List[Tuple[:class:`str`, List[:class:`str`]]]: Which external library calls one target object
-        re-issues, in order
-        
-        An object not named here re-issues ``NNFix``, which is the common case. The mod's own calls to the
-        three libraries are stripped first, so this is a re-issue rather than an addition
-        """
-    @objFixCalls.setter
-    def objFixCalls(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> None:
-        ...
-    @property
-    def objNewRegVals(self) -> list[tuple[str, list[tuple[str, str]]]]:
-        """
-        List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]: Register values forced onto one
-        target object
-        
-        Replaces a value that is already there; a part with no such register does not grow one
-        """
-    @objNewRegVals.setter
-    def objNewRegVals(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[tuple[str, str]]]]) -> None:
-        ...
-    @property
-    def objRegRemaps(self) -> list[tuple[str, list[GIMICharFixerConfig.RegRemapRule]]]:
-        """
-        List[Tuple[:class:`str`, List[Tuple[:class:`str`, List[:class:`str`]]]]]: Registers **renamed** on
-        one target object's parts --- ``[("head", [("ps-t1", ["ps-t0"]), ("ps-t2", ["ps-t1"])])]``
-        
-        All of an object's renames are applied in **one pass**, so a shift and a swap are both expressible
-        and neither re-reads its own output. Naming two targets duplicates the value into both
-        """
-    @objRegRemaps.setter
-    def objRegRemaps(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMICharFixerConfig.RegRemapRule]]]) -> None:
-        ...
-    @property
-    def objRegRemovals(self) -> list[tuple[str, list[GIMICharFixerConfig.RegRef]]]:
-        """
-        List[Tuple[:class:`str`, List[Union[:class:`str`, :class:`GIMICharFixerConfig.RegRef`]]]]: Registers
-        stripped from one **target** object's parts entirely --- ``[("head", ["ps-t3"])]``
-        """
-    @objRegRemovals.setter
-    def objRegRemovals(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMICharFixerConfig.RegRef]]]) -> None:
-        ...
-    @property
-    def objSplits(self) -> list[tuple[str, list[str]]]:
-        """
-        List[Tuple[:class:`str`, List[:class:`str`]]]: Which of the target's drawn objects each of the
-        source's becomes --- **empty (the default) means one-to-one**
-        
-        A split is ``[("head", ["head"]), ("body", ["body", "dress"])]``; a merge names the same target
-        twice. A source object left out is dropped from the remap entirely
-        """
-    @objSplits.setter
-    def objSplits(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> None:
-        ...
-    @property
-    def removeSrcFixCalls(self) -> bool:
-        """
-        :class:`bool`: Whether a remapped section drops the MOD'S OWN ``ORFix``/``NNFix`` calls. **Default**: ``True``
-        
-        True because the fix re-issues those itself, so a survivor of the mod's own would duplicate. A row
-        that re-issues nothing --- every pre-6.x one --- must set this ``False``, or the removal deletes the
-        modder's call and puts nothing back
-        """
-    @removeSrcFixCalls.setter
-    def removeSrcFixCalls(self, arg0: bool) -> None:
-        ...
-    @property
-    def removeSrcTexFxCalls(self) -> bool:
-        """
-        :class:`bool`: Whether to drop EVERY call under the TexFx folder, not just the re-issued ones. **Default**: ``False``
-        
-        False because a folder match deletes modder content -- a call to a sub-command this fix does not
-        re-issue duplicates nothing. Several pre-5.0 rows do ask for it
-        """
-    @removeSrcTexFxCalls.setter
-    def removeSrcTexFxCalls(self, arg0: bool) -> None:
-        ...
-    @property
-    def srcObjRegRemaps(self) -> list[tuple[str, list[GIMICharFixerConfig.RegRemapRule]]]:
-        """
-        List[Tuple[:class:`str`, List[:class:`GIMICharFixerConfig.RegRemapRule`]]]: Registers renamed on the
-        copies that came from ONE **source** object --- the merge counterpart of :attr:`objRegRemaps`
-        """
-    @srcObjRegRemaps.setter
-    def srcObjRegRemaps(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMICharFixerConfig.RegRemapRule]]]) -> None:
-        ...
-    @property
-    def srcObjRegRemovals(self) -> list[tuple[str, list[GIMICharFixerConfig.RegRef]]]:
-        """
-        List[Tuple[:class:`str`, List[Union[:class:`str`, :class:`GIMICharFixerConfig.RegRef`]]]]: Registers
-        stripped from the copies that came from ONE **source** object --- the merge counterpart of
-        :attr:`objRegRemovals`
-        """
-    @srcObjRegRemovals.setter
-    def srcObjRegRemovals(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMICharFixerConfig.RegRef]]]) -> None:
-        ...
-    @property
-    def swapFaceRegs(self) -> bool:
-        """
-        :class:`bool`: Whether to perform that swap at all. **Default**: ``True``
-        
-        Set it ``False`` only for a fix transcribed from a PRE-6.x row: the swap corrects something GI 6.x
-        did to the shader, so at 4.0 it moves a correct binding to the wrong register
-        """
-    @swapFaceRegs.setter
-    def swapFaceRegs(self, arg0: bool) -> None:
-        ...
-    @property
-    def texEdits(self) -> list[GIMICharFixerConfig.TexEdit]:
-        """
-        List[:class:`GIMICharFixerConfig.TexEdit`]: The textures this fix rewrites
-        """
-    @texEdits.setter
-    def texEdits(self, arg0: collections.abc.Sequence[GIMICharFixerConfig.TexEdit]) -> None:
-        ...
 class GIMICharParserConfig:
     """
     
@@ -10782,6 +10383,409 @@ class GIMISectionClassifier:
     @version.setter
     def version(self, arg0: typing.Any) -> None:
         ...
+class GIMISteps:
+    """
+    
+    The steps of a GIMI character's fix, one function per step: each builds ONE step of a fixer's list out of the library's
+    own edits -- a :class:`GraphGroupEdit`, a :class:`GraphGroupRemap`, or an :class:`IterGraphGroupEdit` making one
+    :class:`ResRegCollect` per group -- named after the step (:attr:`BaseIniGraphGroupEdit.name`)
+    
+    A character's fix is the list of these that the function handed to :meth:`fixer` returns, eg. Ayaka onto
+    AyakaSpringbloom:
+    
+    .. code-block:: python
+    
+        S = GIMISteps
+        objs = S.oneToOne(["head", "body", "dress"])
+    
+        def steps(run):
+            return [S.blendRemap(run),
+                    S.texEdit(run, objs, S.TexEdit("head", "ps-t0", "TransparentDiffuse", makeTransparent)),
+                    S.firstIndex(run, objs),
+                    S.removeRegs(run, [("head", ["ps-t2"]), ("body", ["ps-t3"])]),
+                    ...]
+    
+        CppStrategyOverrides.setFixer("Ayaka", "AyakaSpringBloom", S.fixer(steps, ["face"]))
+    
+    The steps edit the TARGET's objects. Which source object each one comes from is the row's splits
+    (``[(source, [targets...]), ...]``), handed to every step that needs it, and :meth:`split` is the step that moves the
+    graphs there. A list may hold any other edit the library binds as well. Every edit a step builds is owned by the fixer
+    it runs in
+        
+    """
+    class RegRef:
+        """
+        
+        A register, optionally only where its value passes a check: ``RegRef("ps-t2", GIMISteps.RegValChecks.isLightMap)``.
+        Anywhere a :class:`GIMISteps.RegRef` is expected, a plain :class:`str` (every occurrence) is accepted too
+        
+        Parameters
+        ----------
+        reg: :class:`str`
+            The register
+        check: Optional[Callable[[:class:`str`], :class:`bool`]]
+            A test of the register's value. **Default**: ``None``, every occurrence
+            
+        """
+        def __init__(self, reg: str, check: typing.Any = None) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+    class RegRemapRule:
+        """
+        
+        One register renamed to one or more registers, as :meth:`GIMISteps.remapRegs` takes them. Anywhere a
+        :class:`GIMISteps.RegRemapRule` is expected, a ``(from, [to, ...])`` or ``(from, [to, ...], keepIfNoneMatch)`` tuple is
+        accepted too
+        
+        Parameters
+        ----------
+        from_: :class:`str`
+            The register being renamed
+        to: List[Union[:class:`str`, :class:`GIMISteps.RegRef`]]
+            What it becomes --- one entry per register it ends up on
+        keepIfNoneMatch: :class:`bool`
+            Whether an occurrence no conditional target takes keeps its ORIGINAL register, rather than being dropped. Only
+            meaningful when ``to`` carries checks :raw-html:`<br />` :raw-html:`<br />`
+            **Default**: ``False``
+            
+        """
+        @typing.overload
+        def __init__(self, from_: str, to: collections.abc.Sequence[GIMISteps.RegRef], keepIfNoneMatch: bool = False) -> None:
+            ...
+        @typing.overload
+        def __init__(self, rule: tuple) -> None:
+            ...
+        @property
+        def from_(self) -> str:
+            """
+            :class:`str`: The register being renamed
+            """
+        @from_.setter
+        def from_(self, arg0: str) -> None:
+            ...
+        @property
+        def keepIfNoneMatch(self) -> bool:
+            """
+            :class:`bool`: Whether an occurrence no conditional target takes keeps its original register
+            """
+        @keepIfNoneMatch.setter
+        def keepIfNoneMatch(self, arg0: bool) -> None:
+            ...
+        @property
+        def to(self) -> list[GIMISteps.RegRef]:
+            """
+            List[:class:`GIMISteps.RegRef`]: What it becomes
+            """
+        @to.setter
+        def to(self, arg0: collections.abc.Sequence[GIMISteps.RegRef]) -> None:
+            ...
+    class RegValChecks:
+        """
+        
+        The ready-made tests a :class:`GIMISteps.RegRef` can be conditional on --- each one takes a register's value (a
+        resource section name) and says whether it names that kind of texture
+        
+        What they are for is a mod that has ALREADY been fixed by hand: a rename conditional on :meth:`isDiffuse` leaves a
+        register alone when the author already moved the diffuse there
+            
+        """
+        @staticmethod
+        def isDiffuse(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a diffuse texture
+            """
+        @staticmethod
+        def isLightMap(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a lightmap
+            """
+        @staticmethod
+        def isMetalMap(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a metal map
+            """
+        @staticmethod
+        def isNormalMap(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a normal map
+            """
+        @staticmethod
+        def isShadow(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a shadow ramp
+            """
+    class Run:
+        """
+        
+        What the steps of one fix are built for: the fixer they run in, the ``.ini`` file and source mod type it fixes, and the
+        mod it fixes to. :meth:`GIMISteps.fixer` hands one to the function that builds the list; it lives as long as its fixer
+            
+        """
+        def fromModName(self) -> str:
+            """
+            :class:`str`: The name of the mod type being fixed (the source), or ``""`` when it is not known
+            """
+        def toVersion(self) -> FixRaidenBoss2.core.Version | None:
+            """
+            Optional[:class:`Version`]: The game version the fix is made for: the ``.ini`` file's ``toVersion``
+            """
+        @property
+        def toModName(self) -> str:
+            """
+            :class:`str`: The mod the fix fixes to
+            """
+    class TexAdd:
+        """
+        
+        A texture made from nothing and bound at one target object's register -- what :meth:`GIMISteps.texAdd` takes
+        
+        Parameters
+        ----------
+        obj: :class:`str`
+            The **target** object
+        reg: :class:`str`
+            The register it is bound at
+        name: :class:`str`
+            What the texture is called
+        creator: :class:`CppTexCreator`
+            What makes it (its size and colour)
+            
+        """
+        def __init__(self, obj: str, reg: str, name: str, creator: ...) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: What the texture is called
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> str:
+            """
+            :class:`str`: The **target** object
+            """
+        @obj.setter
+        def obj(self, arg0: str) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register it is bound at
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+    class TexEdit:
+        """
+        
+        The texture one target object binds at one register, edited -- what :meth:`GIMISteps.texEdit` takes
+        
+        Parameters
+        ----------
+        obj: :class:`str`
+            The **target** object whose register is read
+        reg: :class:`str`
+            The register, where the texture sits BEFORE any register edit of the list, eg. ``"ps-t1"``
+        name: :class:`str`
+            What the edit is called: the edited copy's file name carries it
+        filter: Callable[[:class:`CppTextureFile`], ``None``]
+            The edit. It is handed the texture itself, so it edits in place --- eg. through
+            :meth:`CppTextureFile.getPixels` / :meth:`CppTextureFile.setPixels`, or a filter's ``transform``
+        compress: :class:`bool`
+            Whether the copy is saved block-compressed. **Default**: ``True``
+        srcObj: :class:`str`
+            Only where 'obj' came from this **source** object (a merge lands several on one target), or ``""`` for every
+            copy. **Default**: ``""``
+        toReg: :class:`str`
+            The register the copy is bound at, when it sits beside the original rather than replacing it, or ``""`` to rebind
+            'reg' itself. **Default**: ``""``
+        check: Optional[Callable[[:class:`str`], :class:`bool`]]
+            Only an occurrence whose value passes it is edited. **Default**: ``None``, every occurrence
+            
+        """
+        def __init__(self, obj: str, reg: str, name: str, filter: collections.abc.Callable[[...], None], compress: bool = True, srcObj: str = '', toReg: str = '', check: typing.Any = None) -> None:
+            ...
+        @property
+        def compress(self) -> bool:
+            """
+            :class:`bool`: Whether the copy is compressed
+            """
+        @compress.setter
+        def compress(self, arg0: bool) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: What the edit is called
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> str:
+            """
+            :class:`str`: The **target** object whose register is read
+            """
+        @obj.setter
+        def obj(self, arg0: str) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register, before any register edit
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def srcObj(self) -> str:
+            """
+            :class:`str`: Only where :attr:`obj` came from this source object, or ``""``
+            """
+        @srcObj.setter
+        def srcObj(self, arg0: str) -> None:
+            ...
+        @property
+        def toReg(self) -> str:
+            """
+            :class:`str`: The register the copy is bound at, or ``""`` for :attr:`reg`
+            """
+        @toReg.setter
+        def toReg(self, arg0: str) -> None:
+            ...
+    @staticmethod
+    def blendRemap(run: GIMISteps.Run) -> ...:
+        """
+        ``blendRemap``: the mod's blend buffer (``vb1`` of the section carrying a ``blend_vb`` hash), remapped onto the target's
+        vertex groups by a :class:`VGRemapBlendReplace` -- in each group
+        """
+    @staticmethod
+    def faceSwap(run: GIMISteps.Run, diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1') -> ...:
+        """
+        ``faceSwap``: the face's diffuse and light map registers swapped (GI 6.x reads them the other way round)
+        """
+    @staticmethod
+    def firstIndex(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
+        """
+        ``firstIndex``: each target object's ``match_first_index``, the target's, looked up forward in the source's index table at
+        :meth:`GIMISteps.Run.toVersion`. Only the KVPs of the window of the source object it came from are edited
+        (:class:`GIMIObjPartFilter`)
+        """
+    @staticmethod
+    def fixCalls(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], objPaths: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]] = []) -> ...:
+        """
+        ``fixCalls``: each target object's fix library calls -- ``NNFix`` unless 'objPaths' names others for it (an empty list:
+        none). ``ORFix`` / ``NNFix`` are called once on each path before its draw (a :class:`RegDelimitedAdd`, per path); a
+        `TexFx`_ call where the mod binds ``ps-t69`` / ``ps-t70`` (a :class:`RegSurroundedAdd`)
+        """
+    @staticmethod
+    def fixer(steps: collections.abc.Callable, hiddenObjs: collections.abc.Sequence[str] = [], copyPreamble: str = '') -> PyIniFixFactory:
+        """
+        A fixer factory whose fixer runs the list 'steps' builds for it, and nothing else. Its fixer also writes the sibling
+        recolour state the parser carried into every file it writes
+        
+        :param steps: Callable[[:class:`GIMISteps.Run`], List[:class:`BaseIniGraphGroupEdit`]]: builds the list for one run.
+            Every step must be an edit the library binds (a Python subclass of an edit does not run in a compiled fix)
+        :param hiddenObjs: List[:class:`str`]: the objects whose original sections the fix comments out, because its own copy
+            replaces them (eg. ``"face"``). **Default**: none
+        :param copyPreamble: :class:`str`: what a generated copy of the ``.ini`` opens with. **Default**: ``""``
+        :returns: :class:`CppIniFixFactory`, for :meth:`CppStrategyOverrides.setFixer`
+        """
+    @staticmethod
+    def moveDrawIndexed(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
+        """
+        ``moveDrawIndexed``: the shared ``drawindexed`` goes from the ``ib`` sections and a ``drawindexed = auto`` is filled into
+        each target object's (a :class:`RegFillMissing`; a part with ``handling = skip`` is left alone)
+        """
+    @staticmethod
+    def newVals(run: GIMISteps.Run, objVals: collections.abc.Sequence[tuple[str, collections.abc.Sequence[tuple[str, str]]]]) -> ...:
+        """
+        ``newVals``: registers forced onto each target object's parts (eg. ``[("dress", [("ib", "null")])]``): an existing value
+        is replaced, a part without the register gets none (a :class:`RegNewVals`)
+        """
+    @staticmethod
+    def oneToOne(drawnObjs: collections.abc.Sequence[str]) -> list[tuple[str, list[str]]]:
+        """
+        List[Tuple[str, List[str]]]: The splits of a fix whose drawn objects each stay themselves
+        """
+    @staticmethod
+    def positionEdit(run: GIMISteps.Run, filter: collections.abc.Callable) -> ...:
+        """
+        ``positionEdit``: the mod's position buffer (``vb0`` of ``position``), each line edited by 'filter' (as
+        :meth:`BufFile.fix` takes one) -- in each group
+        """
+    @staticmethod
+    def remapHashes(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
+        """
+        ``remapHashes``: every ``hash`` the target's (a :class:`RegAssetRemap` over the source's hash table) -- in each target
+        object and in ``ib`` / ``blend`` / ``position`` / ``texcoord`` / ``other`` a hash with no target becomes
+        ``HashNotFound``; the face keeps a hash with no target
+        """
+    @staticmethod
+    def remapRegs(run: GIMISteps.Run, objRemaps: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRemapRule]]]) -> ...:
+        """
+        ``remapRegs``: each target object's registers renamed together in one pass (a :class:`RegRemap`)
+        """
+    @staticmethod
+    def removeFixCalls(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], libraries: bool = True, paths: collections.abc.Sequence[str] = [], folders: collections.abc.Sequence[str] = []) -> ...:
+        """
+        ``removeFixCalls``: the mod's own ``run =`` calls each target object makes go, so the fix can issue them again
+        (:meth:`fixCalls`): of ``ORFix`` and ``NNFix`` when 'libraries', of each of 'paths', and of any path under one of
+        'folders'
+        """
+    @staticmethod
+    def removeRegs(run: GIMISteps.Run, objRegs: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRef]]]) -> ...:
+        """
+        ``removeRegs``: every line of each register named for each target object goes (a :class:`RegRemove`)
+        """
+    @staticmethod
+    def rename(run: GIMISteps.Run, drawnObjs: collections.abc.Sequence[str]) -> ...:
+        """
+        ``rename``: every copied section takes its remap name -- each of 'drawnObjs', ``other`` and ``face`` by
+        :meth:`IniNamingTools.getRemapFixName`, ``ib`` / ``blend`` / ``position`` / ``texcoord`` by their own naming convention.
+        A fix with a :meth:`split` names no drawn object: the split renamed them
+        """
+    @staticmethod
+    def split(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
+        """
+        ``split``: each source object's graph moved to its targets (a :class:`GraphGroupRemap`, renaming each section as it copies
+        it). When a target is claimed more than once, the ``ib`` / ``blend`` / ``position`` / ``texcoord`` / ``other`` / ``face``
+        graphs go into every group too
+        """
+    @staticmethod
+    def srcRemapRegs(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], srcObjRemaps: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRemapRule]]]) -> ...:
+        """
+        ``srcRemapRegs``: as :meth:`remapRegs`, keyed by the SOURCE object a target came from
+        """
+    @staticmethod
+    def srcRemoveRegs(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], srcObjRegs: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRef]]]) -> ...:
+        """
+        ``srcRemoveRegs``: as :meth:`removeRegs`, keyed by the SOURCE object a target came from
+        """
+    @staticmethod
+    def targetsOf(splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> list[str]:
+        """
+        List[str]: The target's objects 'splits' lands on, in order of their first claim
+        """
+    @staticmethod
+    def texAdd(run: GIMISteps.Run, add: GIMISteps.TexAdd) -> ...:
+        """
+        ``texAdd``: the texture of 'add' (a :class:`TexCreate`) -- in each group
+        """
+    @staticmethod
+    def texEdit(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], edit: GIMISteps.TexEdit) -> ...:
+        """
+        ``texEdit``: the texture of 'edit' (a :class:`TexReplace`) -- in each group where its object came from its source object
+        """
 class GameShaders(ModMappedAssets):
     """
     
@@ -38643,25 +38647,6 @@ def appendAllToOrderedMultiMap(target: IOrderedMultiMap, items: collections.abc.
     items: List[Tuple[Any, Any]]
         The key-value pairs to append, in order
     """
-def makeGIMICharFixer(config: GIMICharFixerConfig) -> CppIniFixFactory:
-    """
-    Builds the fixer for a character with the **standard GIMI shape**
-    
-    The counterpart of :func:`makeGIMICharParser`, and the same factory the compiled-in characters use.
-    It builds every graph and register edit the fix needs --- the renames per resource kind, the hash
-    remap, the ``match_first_index`` rewrite and its `KVP`_ window, the `blend`_ collector, the external
-    library re-issues and their placement, and the face's register swap --- from the config alone.
-    
-    Parameters
-    ----------
-    config: :class:`GIMICharFixerConfig`
-        What this character's fix does differently
-    
-    Returns
-    -------
-    :class:`CppIniFixFactory`
-        The factory, for :meth:`CppStrategyOverrides.setFixer`
-    """
 def makeGIMICharParser(config: GIMICharParserConfig) -> CppIniParseFactory:
     """
     Builds the parser for a character with the **standard GIMI shape**
@@ -38688,7 +38673,7 @@ def makeGIMIComponentFixer(config: GIMIComponentFixerConfig, component: str) -> 
     """
     Builds the fixer that remaps a classic-shape GIMI mod onto ONE component of a multi-component skin
     
-    The second fixer template, next to :func:`makeGIMICharFixer` (one mesh onto one mesh) and
+    The second fixer template, next to :class:`GIMISteps` (one mesh onto one mesh) and
     :func:`makeGIMIMergeFixer` (several components onto one mesh). Called once per component of the
     target with the same config, each result registered for that component's own mod type
     
@@ -38729,7 +38714,7 @@ def makeGIMIMergeFixer(config: GIMIMergeFixerConfig) -> CppIniFixFactory:
     """
     Builds the fixer for a MULTI-COMPONENT SOURCE landing on a ONE-MESH TARGET
     
-    The third fixer template, next to :func:`makeGIMICharFixer` (one mesh onto one mesh) and
+    The third fixer template, next to :class:`GIMISteps` (one mesh onto one mesh) and
     :func:`makeGIMIComponentFixer` (one mesh onto several components). It merges the mod's buffers as
     one resource group, re-slots every register the target lays out differently, moves the material
     bands, and writes a single ``.ini`` group.
@@ -38756,7 +38741,7 @@ def makeWWMIFixer(config: WWMIFixerConfig) -> CppIniFixFactory:
     Builds the fixer that remaps a mod of one Wuthering Waves character onto another -- see
     :class:`WWMIFixerConfig`
     
-    The fourth fixer template, next to :func:`makeGIMICharFixer`, :func:`makeGIMIComponentFixer` and
+    The fourth fixer template, next to :class:`GIMISteps`, :func:`makeGIMIComponentFixer` and
     :func:`makeGIMIMergeFixer`, and the first for a game other than Genshin: one fixer for the pair,
     every source component of the mod's ``.ini`` handled by it, the target's components being draw
     slots rather than mod types of their own

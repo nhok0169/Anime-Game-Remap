@@ -100,7 +100,7 @@ namespace AGRemapCore {
         using Collector = ResRegCollect<>;
         using ObjGroupEdit = GraphGroupEdit<>;
 
-        // NOT 'GroupRemap': GIMIFixer inherits an alias of that name -- see GIMICharFixer
+        // NOT 'GroupRemap': GIMIFixer inherits an alias of that name -- see RaidenFixer
         using ObjGroupRemap = GraphGroupRemap<>;
 
         using ZZMIModObjs::HashKinds;

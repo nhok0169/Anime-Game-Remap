@@ -213,6 +213,21 @@ It is in `model/`, not `model/iftemplate/`: that whole directory is deliberately
 keyword knowledge -- nothing in it includes `constants/IniKeywords.h` -- and this needs
 `IniKeywords::Run` for its run config. `model/IniNamingTools.h` is the neighbour it belongs with.
 
+## A STRUCT HOLDING A CONTEXT IS NOT COPYABLE, AND PYBIND11 WILL NOT BELIEVE IT UNTIL YOU SAY SO (2026-11-15)
+
+`GIMISteps::Run` holds an `IniFileFixContext`, whose graph groups are a `std::deque<std::unique_ptr<...>>`. Bound with
+`py::class_<Run>`, it failed to compile deep inside `<xmemory>` (`C2672: 'std::construct_at': no matching overloaded
+function`), because `std::is_copy_constructible<std::deque<std::unique_ptr<T>>>` is TRUE: the deque declares a copy
+constructor whose body cannot compile. pybind11 trusts the trait and instantiates it. **Delete the copy constructor
+and copy assignment of any bound struct that holds such a member**, and construct it in place
+(`std::make_shared<Run>(args...)`, not `make_shared<Run>(Run{...})`, which needs a copy or a move).
+
+Two more from the same session, on MSVC 18 **Community** (the laptop), which code built on the other machine had never met:
+`self.Core::edit(...)` where `self` IS a `Core` (not a subclass) is rejected (`'Core': is not a class or namespace
+name`; write `self.edit(...)` when the class has no trampoline), and a lambda nested inside a binding's lambda in a long
+init function crashed the compiler (`C1001`) on the same line twice -- a named function in an anonymous namespace
+compiles. Neither is memory: the build repeats it.
+
 ## C++ core conventions (`api/src/cpp/core`)
 - `AGRemapCore` has zero Python/pybind11 dependency — it's meant to be usable as a standalone
   C++ library too (`-e core` build mode, see [Building](../Building/CLAUDE.md)). Keep it that

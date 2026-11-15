@@ -789,7 +789,7 @@ def makeFixer(component: str, components: List[str]):
                 #   * a mod that binds ps-t0 needs the move, a mod already on ps-t1 needs nothing,
                 #     and a mod binding BOTH is a real case (some carry a light map too) -- that one
                 #     wants the swap, since its ps-t0 really is a diffuse in the old convention;
-                #   * it belongs in the shipped GIMICharFixerConfig (swapFaceRegs) as well, not just
+                #   * it belongs in the shipped GIMISteps (faceSwap) as well, not just
                 #     here, because every one of the 44 compiled characters carries the same swap.
                 group[("", "face")] = [rename, hashRemap, FRB.RegRemap({"ps-t0": ["ps-t1"], "ps-t1": ["ps-t0"]})]
             perGroup.append(group)

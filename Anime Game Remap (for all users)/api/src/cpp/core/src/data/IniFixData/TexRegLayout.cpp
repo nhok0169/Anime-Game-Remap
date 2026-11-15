@@ -65,7 +65,7 @@ namespace AGRemapCore {
 
         // One rule per register a mod may have bound, each listing every role's destination:
         // IfContentPart::remapKeys consults the rules once per ORIGINAL key in a single pass, so a
-        // rotation cannot re-read its own output (the property GIMICharFixer's two-way face swap
+        // rotation cannot re-read its own output (the property GIMISteps::faceSwap's two-way swap
         // relies on as well).
         std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>> remaps;
         remaps.reserve(fromRegs.size());

@@ -330,11 +330,10 @@ class PythonParityTest(unittest.TestCase):
 
         def rewrite(steps):
             seen.extend(step.name for step in steps)
-            at = seen.index("fixSections")
             add = FRB.GraphGroupEdit([{body: [FRB.RegAdd([("run", "CommandListTweak")])]}])
             collect = FRB.ResRegCollect({(0,) + body: "ps-t0"},
                                         {"tex": FRB.TexReplace((0, "", "tweakTex"), FRB.CppTexEditor(), resSubType = "Tweak")})
-            return steps[:at] + [add, collect] + steps[at:]
+            return steps + [add, collect]
 
         amberCN = FRB.ModTypes["AmberCN"].value
         FRB.CppStrategyOverrides.setFixer("AmberCN", "Amber", amberCN.iniFixBuilder.factoryOf("AmberCN", "Amber").withList(rewrite))
@@ -344,8 +343,9 @@ class PythonParityTest(unittest.TestCase):
         finally:
             FRB.CppStrategyOverrides.clear()
 
-        # the list handed over is the whole fix: the step that writes the fix's own sections is in it
-        self.assertIn("fixSections", seen)
+        # the list handed over is the whole fix: the GIMISteps the row is made of, by name
+        self.assertEqual(seen, ["blendRemap", "firstIndex", "removeFixCalls", "rename", "moveDrawIndexed", "fixCalls",
+                                "remapHashes", "faceSwap"])
         self.assertEqual(dict(service.stats.ini.skipped), {})
         with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as file:
             text = file.read()

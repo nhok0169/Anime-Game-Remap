@@ -10,9 +10,10 @@ import FixRaidenBoss2 as FRB
 
 iniRunPath = FRB.FileService.parseOSPath(os.path.dirname(os.path.abspath(__file__)))
 
-RegRef = FRB.GIMICharFixerConfig.RegRef
-RegValChecks = FRB.GIMICharFixerConfig.RegValChecks
-TexEdit = FRB.GIMICharFixerConfig.TexEdit
+S = FRB.GIMISteps
+RegRef = S.RegRef
+RegValChecks = S.RegValChecks
+TexEdit = S.TexEdit
 
 ORFix = FRB.IniKeywords.ORFixPath
 NNFix = r"CommandList\global\ORFix\NNFix"
@@ -33,24 +34,30 @@ def reflectionKeys(obj: str):
 
 # ==== Override how Kirara is fixed ======
 
-config = FRB.GIMICharFixerConfig()
-config.drawnObjs = ["head", "body", "dress"]
-
 # Kirara's body is drawn a second time as part of KiraraBoots' head, while KiraraBoots' own body is hidden
-config.objSplits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
-config.objNewRegVals = [("body", [("ib", "null")])]
+objs = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
 
-# Edit Kirara's body so that her body's skin tone matches with her face
-config.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
-                   TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
+def steps(run):
+    return [S.split(run, objs),
+            S.blendRemap(run),
 
-# ---- the rest is the same as the default fix ----
-config.objRegRemovals = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
-config.objRegRemaps = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
-                                  ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
-config.objFixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+            # Edit Kirara's body so that her body's skin tone matches with her face
+            S.texEdit(run, objs, TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body")),
+            S.texEdit(run, objs, TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")),
 
-FRB.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", FRB.makeGIMICharFixer(config))
+            # ---- the rest is the same as the default fix ----
+            S.firstIndex(run, objs),
+            S.removeRegs(run, [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]),
+            S.removeFixCalls(run, objs, True, [TexFx]),
+            S.remapRegs(run, [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
+                                         ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]),
+            S.rename(run, []),
+            S.fixCalls(run, objs, [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]),
+            S.remapHashes(run, objs),
+            S.newVals(run, [("body", [("ib", "null")])]),
+            S.faceSwap(run)]
+
+FRB.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", S.fixer(steps, ["face"]))
 
 # ========================================
 

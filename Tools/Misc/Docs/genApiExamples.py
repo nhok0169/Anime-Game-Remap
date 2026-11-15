@@ -188,9 +188,10 @@ def folderSection(test, rootRel, rootName, scriptRel, code, resultIntro, inputFr
 
 IMPORT = "import AnimeGameRemap as AGR\n\n"
 
-KIRARA_CODE = IMPORT + '''RegRef = AGR.GIMICharFixerConfig.RegRef
-RegValChecks = AGR.GIMICharFixerConfig.RegValChecks
-TexEdit = AGR.GIMICharFixerConfig.TexEdit
+KIRARA_CODE = IMPORT + '''S = AGR.GIMISteps
+RegRef = S.RegRef
+RegValChecks = S.RegValChecks
+TexEdit = S.TexEdit
 
 ORFix = AGR.IniKeywords.ORFixPath
 NNFix = r"CommandList\\global\\ORFix\\NNFix"
@@ -217,25 +218,33 @@ def reflectionKeys(obj: str):
 
 
 # ==== Override how Kirara is fixed ======
-
-config = AGR.GIMICharFixerConfig()
-config.drawnObjs = ["head", "body", "dress"]
+#
+# The fix is a list of steps, run in order: each one edits the copied sections of one or more objects
 
 # Kirara's body is drawn a second time as part of KiraraBoots' head, while KiraraBoots' own body is hidden
-config.objSplits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
-config.objNewRegVals = [("body", [("ib", "null")])]
+objs = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
 
-# only darken the copy of Kirara's body that is drawn as KiraraBoots' head
-config.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
-                   TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
+def steps(run):
+    return [S.split(run, objs),
+            S.blendRemap(run),
 
-# ---- the rest is the same as the default fix ----
-config.objRegRemovals = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
-config.objRegRemaps = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
-                                  ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
-config.objFixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+            # only darken the copy of Kirara's body that is drawn as KiraraBoots' head
+            S.texEdit(run, objs, TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body")),
+            S.texEdit(run, objs, TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")),
 
-AGR.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", AGR.makeGIMICharFixer(config))
+            # ---- the rest is the same as the default fix ----
+            S.firstIndex(run, objs),
+            S.removeRegs(run, [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]),
+            S.removeFixCalls(run, objs, True, [TexFx]),
+            S.remapRegs(run, [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
+                                         ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]),
+            S.rename(run, []),
+            S.fixCalls(run, objs, [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]),
+            S.remapHashes(run, objs),
+            S.newVals(run, [("body", [("ib", "null")])]),
+            S.faceSwap(run)]
+
+AGR.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", S.fixer(steps, ["face"]))
 
 # ========================================
 

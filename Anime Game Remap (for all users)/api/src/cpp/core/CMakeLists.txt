@@ -55,7 +55,7 @@ add_library(AGRemapCore STATIC
     src/data/IniParseData/Raiden/RaidenParser.cpp
     src/data/IniParseData/Amber/AmberParser.cpp
     src/data/IniFixData/AmberCN/AmberCNFixer.cpp
-    src/data/IniFixData/GIMICharFixer.cpp
+    src/data/IniFixData/GIMISteps.cpp
     src/data/IniFixData/MonaCN/MonaCNFixer.cpp
     src/data/IniFixData/Mona/MonaFixer.cpp
     src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp
@@ -485,7 +485,7 @@ set(AGREMAP_UNITY_EXCLUDE
     "src/data/IniFixBuilderData.cpp"
     "src/data/IniParseBuilderData.cpp"
     "src/data/IniRemoveBuilderData.cpp"
-    "src/data/IniFixData/GIMICharFixer.cpp"
+    "src/data/IniFixData/GIMISteps.cpp"
     "src/data/IniFixData/Raiden/RaidenFixer.cpp"
     "src/data/IniParseData/GIMICharParser.cpp"
     "src/data/IniParseData/Raiden/RaidenParser.cpp"

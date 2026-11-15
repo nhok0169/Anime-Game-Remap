@@ -590,6 +590,16 @@ deleted the new file (500 of 2000 calls, measured). `IniFile` is watched and `py
 both lends by reference and creates by owning return is exposed the same way. See
 [Architecture](AI%20Agent%20Help/Architecture/CLAUDE.md)'s "A pybind11 wrapper for a raw, non-owning pointer".
 
+**THE CLASSIC GI FIXER IS A LIST NOW (2026-11-15): `makeGIMICharFixer` AND `GIMICharFixerConfig` ARE GONE.** All 115
+classic-shape GI rows return `GIMISteps::fixer(...)` with their steps written out in order (`S::blendRemap`,
+`S::texEdit`, `S::firstIndex`, `S::removeRegs`, `S::remapRegs`, `S::rename`, `S::fixCalls`, `S::remapHashes`,
+`S::faceSwap`, ...). Each step is ONE step built from bound edits, and the row's splits list is the one source of where
+each object goes. Bound to Python the same way (`FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])`). A/B'd SAME on 367
+synthetic and 132 real classic-character folders; the literal acceptance lists are `Tools/Misc/Prototypes/amberList.py`
+and `ayakaList.py`. The GI PARSER and the two multi-component templates are still templates. See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS A LIST OF `GIMISteps` NOW",
+which also maps every old config field to its step for reading older notes.
+
 **A FIXER IS A LIST OF EDITS, NOT A PROGRAM (the maintainer, 2026-10-27 -- the SECOND time they have had to say
 it, after the Chisa remap).** The intended shape of every fixer, template or not, is a composition of the
 library's `BaseIniPartEdit`s -- `GraphGroupEdit`s, `GraphEdit`s and `RegEdit`s -- as simple as the Kirara example

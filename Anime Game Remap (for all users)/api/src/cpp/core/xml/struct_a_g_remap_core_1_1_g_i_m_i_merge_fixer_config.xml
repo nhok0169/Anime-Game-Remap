@@ -433,7 +433,7 @@ What :cpp:func:`makeGIMIMergeFixer` needs: a mod built for a skin of SEVERAL com
 onto a target of ONE :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 The inverse of :cpp:struct:`GIMIComponentFixerConfig`, and the third fixer template beside it
-and :cpp:struct:`GIMICharFixerConfig`. Where that one splits a mod&apos;s single mesh across a
+and :cpp:class:`GIMISteps`. Where that one splits a mod&apos;s single mesh across a
 skin&apos;s components, this joins a skin&apos;s components into the target&apos;s single set of buffers --
 see :cpp:class:`VGComponentMerge` for why several ``.ini`` files binding one hash cannot do it
 </verbatim> </para>

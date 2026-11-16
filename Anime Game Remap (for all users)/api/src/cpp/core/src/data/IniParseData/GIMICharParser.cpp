@@ -33,9 +33,15 @@
 #include "AGRemapCore/constants/GlobalIniClassifiers.h"
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
 #include "AGRemapCore/model/files/IniFile.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegFillMissing.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h"
+#include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/data/IniParseData/GIMITemplateParser.h"
 #include "AGRemapCore/tools/DownloadTools.h"
 #include "AGRemapCore/tools/StringTools.h"
@@ -260,7 +266,7 @@ namespace AGRemapCore {
                         });
 
                     buildDownloads(config, vertexCount);
-                    allDownloads_ = this->downloads;
+                    allDownloads_ = downloads_;
                 }
 
                 // A MOD THAT ONLY REPLACES TEXTURES (2026-10-07). A recolour may be nothing but
@@ -280,7 +286,7 @@ namespace AGRemapCore {
                 // only its own sections. So does a recolour whose mesh is drawn by a SIBLING .ini of
                 // the folder: the sibling binds the recolour instead (readTextureOverrides).
                 void getSectionTargets() override {
-                    this->downloads = allDownloads_;
+                    downloads_ = allDownloads_;
                     recolourOnly_ = false;
                     readTextureOverrides();
                     findGivenAwayObjs();
@@ -297,21 +303,215 @@ namespace AGRemapCore {
                     if (!needsSourceModel_ || (ownTextureOverrides_ && siblingDrawsMesh())) {
                         textureBindings_.clear();
                         condBindings_.clear();
-                        carriedSections_.clear();
-                        this->downloads.clear();
+                        carried_.clear();
+                        downloads_.clear();
                         return;
                     }
                     recolourOnly_ = true;
                 }
 
             protected:
+                // THE DOWNLOADS ARE STEPS (2026-11-15). Where the mod leaves out one of the game's files the parser
+                // references it (RegFillMissing); an object the mod has no section for gets one carrying what matches
+                // its draw and its references (GraphCreate); and the parse files what it referenced
+                // (GIMISteps::DownloadsVar) for the fixer's declareDownloads to declare and fetch.
+                void fillDownloads() {
+                    downloadSteps_.clear();
+                    fills_.clear();
+                    fillParts_.clear();
+                    IniFile* iniFile = this->getIniFile();
+                    if (iniFile == nullptr || iniFile->downloadMode == DownloadMode::Disabled) {
+                        return;
+                    }
+
+                    const std::string modName = ctx_.modTypeName();
+                    std::vector<GIMISteps::Download> referenced;
+                    std::vector<GIMISteps::Download> invented;
+
+                    auto recordOf = [&](const ModObj& modObj, const std::string& reg, const Parser::DownloadData& data) {
+                        GIMISteps::Download download;
+                        download.obj = modObj;
+                        download.reg = reg;
+                        download.name = data.name();
+                        download.resource = IniNamingTools::getRemapDLResourceName(
+                            TextTools::capitalize(modName) + TextTools::capitalize(data.name()));
+                        if (const auto* typed = dynamic_cast<const DownloadTools::Download*>(&data)) {
+                            download.keys = typed->resourceKVPs();
+                        }
+                        const auto source = sources_.find({modObj, reg});
+                        if (source != sources_.end()) {
+                            download.url = source->second.first;
+                            download.file = source->second.second;
+                        }
+                        return download;
+                    };
+
+                    auto refKVPsOf = [](const Parser::DownloadData& data) {
+                        const auto* typed = dynamic_cast<const DownloadTools::Download*>(&data);
+                        return typed == nullptr ? std::vector<std::pair<std::string, std::string>>() : typed->downloadRefKVPs();
+                    };
+
+                    // the objects the mod has no section for, asked before any is given one
+                    std::set<ModObj> missing;
+                    for (const auto& entry : downloads_) {
+                        Graph* graph = this->getCommandGraph(entry.first);
+                        if (graph != nullptr && graph->isEmpty()) {
+                            missing.insert(entry.first);
+                        }
+                    }
+
+                    // an object the mod has no section for: one carrying what matches its draw and the references to
+                    // its files, in the order the parser always wrote them -- the first reference, what identifies the
+                    // object at the front, then each later one at the front (once per section) or after the rest
+                    for (const auto& [modObj, regs] : downloads_) {
+                        Graph* graph = this->getCommandGraph(modObj);
+                        if (graph == nullptr || missing.count(modObj) == 0 || regs.empty()) {
+                            continue;
+                        }
+                        const std::vector<std::pair<std::string, std::string>> identity = classifier_->identityOf(modObj, modName);
+                        if (identity.empty()) {
+                            continue;
+                        }
+
+                        std::vector<std::pair<std::string, std::string>> lines;
+                        bool first = true;
+                        for (const auto& [reg, data] : regs) {
+                            if (data == nullptr) {
+                                continue;
+                            }
+                            GIMISteps::Download download = recordOf(modObj, reg, *data);
+                            if (first) {
+                                lines = identity;
+                                lines.emplace_back(reg, download.resource);
+                                first = false;
+                            } else if (data->refToSection()) {
+                                lines.insert(lines.begin(), {reg, download.resource});
+                            } else {
+                                lines.emplace_back(reg, download.resource);
+                                const auto extra = refKVPsOf(*data);
+                                lines.insert(lines.end(), extra.begin(), extra.end());
+                            }
+                            invented.push_back(std::move(download));
+                        }
+
+                        const std::string name = IniNamingTools::getTextureOverrideRemapFix(modObj.first, modObj.second, modName);
+                        Section* section = ctx_.addSection(name,
+                            std::make_unique<Section>(std::vector<std::unique_ptr<IfTemplatePart>>{}, this->config().runConfig, name));
+                        if (section == nullptr) {
+                            continue;
+                        }
+                        section->addKVPsToFront(lines);
+
+                        // the object's graph is the section itself, not a copy: the recolour bindings after this edit
+                        // the section the .ini holds
+                        graph->build(std::unordered_map<std::string, Section*>{{name, section}}, std::vector<std::string>{name});
+                    }
+
+                    // every other file, referenced where the mod leaves it out
+                    GraphGroupEdit<>::IniEdits perObj;
+                    perObj.edits = {};
+                    auto addFill = [&](const ModObj& modObj, const std::string& reg,
+                                       std::vector<std::pair<std::string, std::string>> kvps, bool perSection,
+                                       std::vector<std::string> coverRegs) {
+                        const RegFillMissingMode mode = perSection ? RegFillMissingMode::TopdownCover : RegFillMissingMode::FillMissing;
+                        auto fill = std::make_unique<RegFillMissing<>>(
+                            reg, RegFillMissing<>::makeFillMissing(std::move(kvps), perSection), mode, true);
+                        fill->coverOnlyUncovered = perSection;
+                        // a file referenced per part goes on every part that lacks it, each branch included
+                        fill->everyMissingPart = !perSection;
+                        fill->coverRegs = std::move(coverRegs);
+                        fillParts_.push_back(std::make_unique<GraphPartEdit<>>(fill.get()));
+                        perObj.edits[modObj].push_back(fillParts_.back().get());
+                        fills_.push_back(std::move(fill));
+                    };
+
+                    for (const auto& [modObj, regs] : downloads_) {
+                        Graph* graph = this->getCommandGraph(modObj);
+                        if (graph == nullptr || missing.count(modObj) != 0) {
+                            continue;
+                        }
+
+                        // The textures of an object with cover registers are ONE set: a section binding any cover
+                        // register brings its own, one binding none gets all of them. So they are one fill -- a fill
+                        // per texture would see the textures an earlier one referenced as the mod's own. Referenced
+                        // in the order separate fills to the front would leave them (the last one first).
+                        std::string setReg;
+                        std::vector<std::pair<std::string, std::string>> setKVPs;
+                        std::vector<std::string> setCovers;
+
+                        // the set's fill goes where its LAST texture's would have
+                        std::string lastSetReg;
+                        for (const auto& [reg, data] : regs) {
+                            if (data != nullptr && data->refToSection() && coverRegs_.count({modObj, reg}) != 0) {
+                                lastSetReg = reg;
+                            }
+                        }
+
+                        for (const auto& [reg, data] : regs) {
+                            if (data == nullptr) {
+                                continue;
+                            }
+                            GIMISteps::Download download = recordOf(modObj, reg, *data);
+                            const bool perSection = data->refToSection();
+                            const auto covers = coverRegs_.find({modObj, reg});
+
+                            if (perSection && covers != coverRegs_.end()) {
+                                if (setReg.empty()) {
+                                    setReg = reg;
+                                }
+                                setKVPs.insert(setKVPs.begin(), {reg, download.resource});
+                                for (const std::string& cover : covers->second) {
+                                    if (cover != setReg && std::find(setCovers.begin(), setCovers.end(), cover) == setCovers.end()) {
+                                        setCovers.push_back(cover);
+                                    }
+                                }
+                                if (reg != setReg && std::find(setCovers.begin(), setCovers.end(), reg) == setCovers.end()) {
+                                    setCovers.push_back(reg);
+                                }
+                                referenced.push_back(std::move(download));
+                                if (reg == lastSetReg) {
+                                    addFill(modObj, setReg, std::move(setKVPs), true, std::move(setCovers));
+                                }
+                                continue;
+                            }
+
+                            std::vector<std::pair<std::string, std::string>> kvps{{reg, download.resource}};
+                            if (!perSection) {
+                                const auto extra = refKVPsOf(*data);
+                                kvps.insert(kvps.end(), extra.begin(), extra.end());
+                            }
+                            addFill(modObj, reg, std::move(kvps), perSection,
+                                    covers != coverRegs_.end() ? covers->second : std::vector<std::string>{});
+                            referenced.push_back(std::move(download));
+                        }
+
+                    }
+                    downloadSteps_.push_back(std::make_unique<GraphGroupEdit<>>(std::vector<GraphGroupEdit<>::IniEdits>{std::move(perObj)}));
+
+                    for (const auto& step : downloadSteps_) {
+                        step->editFromIni(ctx_.graphGroups(), iniFile, nullptr, modName);
+                    }
+
+                    referenced.insert(referenced.end(), std::make_move_iterator(invented.begin()), std::make_move_iterator(invented.end()));
+                    this->parseData().variables().setObject(GIMISteps::DownloadsVar, std::move(referenced));
+                }
+
                 void editCommands() override {
+                    fillDownloads();
                     // what the fixer needs from all of the above -- see IniParseData::isRecolourOnly
                     // and IniParseData::carriedSections
                     this->parseData().setRecolourOnly(recolourOnly_);
-                    this->parseData().setCarriedSections(std::string(StringTools::rstrip(carriedSections_)));
-                    bindTextureOverrides();
-                    declareSiblingRefs();
+                    // the copies of a sibling's toggles: the fix declares them in every .ini it writes -- its carryToggles step
+                    this->parseData().variables().setObject(GIMISteps::CarriedVar, carried_);
+                    fileRecolours();
+                    bindRecolours();
+                    // the fix declares them, after the downloads -- its declareDownloads step
+                    declareSiblingRefs(false);
+                    std::vector<GIMISteps::Ref> refs;
+                    for (auto& [name, keys] : siblingRefDecls_) {
+                        refs.push_back(GIMISteps::Ref{name, keys});
+                    }
+                    this->parseData().variables().setObject(GIMISteps::RefsVar, std::move(refs));
                     if (recolourOnly_) {
                         inventSection(ModObj("", "ib"), "IB", {{IniKeywords::Handling, "skip"}});
                         if (vertexCount_ > 0) {
@@ -436,7 +636,7 @@ namespace AGRemapCore {
                 void readTextureOverrides() {
                     textureBindings_.clear();
                     condBindings_.clear();
-                    carriedSections_.clear();
+                    carried_.clear();
                     siblingRefs_.clear();
                     ownTextureOverrides_ = false;
                     needsSourceModel_ = false;
@@ -544,8 +744,8 @@ namespace AGRemapCore {
                             continue;
                         }
 
-                        auto objDownloads = this->downloads.find(target.first);
-                        if (objDownloads != this->downloads.end()) {
+                        auto objDownloads = downloads_.find(target.first);
+                        if (objDownloads != downloads_.end()) {
                             objDownloads.value().erase(target.second);
                         }
                         textureBindings_[target.first].emplace_back(target.second, binding.resource);
@@ -603,7 +803,7 @@ namespace AGRemapCore {
                     for (const std::string& obj : config_.drawnObjs) {
                         const ModObj modObj("", obj);
                         if (sectionsOf(modObj) == nullptr) {
-                            this->downloads.erase(modObj);
+                            downloads_.erase(modObj);
                         }
                     }
                 }
@@ -623,12 +823,12 @@ namespace AGRemapCore {
                     }
 
                     for (const std::string& kind : {"blend", "position", "texcoord"}) {
-                        this->downloads.erase(ModObj("", kind));
+                        downloads_.erase(ModObj("", kind));
                     }
                     for (const std::string& obj : config_.drawnObjs) {
                         auto found = this->sectionTargets().find(ModObj("", obj));
                         if (found == this->sectionTargets().end() || found->second.empty()) {
-                            this->downloads.erase(ModObj("", obj));
+                            downloads_.erase(ModObj("", obj));
                         }
                     }
                 }
@@ -797,9 +997,9 @@ namespace AGRemapCore {
 
                     for (const std::string& obj : config_.drawnObjs) {
                         const ModObj modObj("", obj);
-                        auto objDownloads = this->downloads.find(modObj);
+                        auto objDownloads = downloads_.find(modObj);
                         const std::vector<std::string> sections = sectionsOf(modObj);
-                        if (objDownloads == this->downloads.end() || sections.empty()) {
+                        if (objDownloads == downloads_.end() || sections.empty()) {
                             continue;
                         }
 
@@ -809,114 +1009,196 @@ namespace AGRemapCore {
                         const Z3Predicate gameDraws = vb0 & !skip;
 
                         if (!(ib | draws | gameDraws).isSatisfiable()) {
-                            this->downloads.erase(modObj);
+                            downloads_.erase(modObj);
                         } else if (!(!ib & (draws | gameDraws)).isSatisfiable()) {
                             objDownloads.value().erase(IniKeywords::Ib);
                         }
                     }
                 }
 
-                // At the TOP of the object's entry section, where a download is bound too: a GIMI
-                // TextureOverride binds for its whole draw, and one the mod wrote itself that binds
-                // the register as well keeps the last word.
-                void bindTextureOverrides() {
-                    GIMITemplateParser::bindTextureOverrides();
-
-                    condBound_.clear();
-                    for (const auto& [modObj, bindings] : condBindings_) {
-                        bindConditionally(modObj, bindings);
+                // The recolours readTextureOverrides read (GIMISteps::RecoloursVar): each object's plain ones, then its toggled
+                // ones, in the order they are bound
+                void fileRecolours() {
+                    std::vector<GIMISteps::Recolour> recolours;
+                    for (const auto& [modObj, bindings] : textureBindings_) {
+                        for (const auto& [reg, resource] : bindings) {
+                            recolours.push_back(GIMISteps::Recolour{modObj, reg, resource, ""});
+                        }
                     }
+                    for (const auto& [modObj, bindings] : condBindings_) {
+                        for (const CondBinding& binding : bindings) {
+                            recolours.push_back(GIMISteps::Recolour{modObj, binding.reg, binding.resource, binding.condition});
+                        }
+                    }
+                    this->parseData().variables().setObject(GIMISteps::RecoloursVar, std::move(recolours));
                 }
 
-                // A toggled recolour (see readTextureOverrides), at the top of the object's entry
-                // section: the download for the register first, then the recolour under the
-                // override's own `if` blocks --
+                // THE RECOLOURS ARE BOUND BY STEPS (2026-11-16), built from GIMISteps::RecoloursVar and run after the
+                // download fills, at the TOP of the object's entry section, where a download is bound too: a GIMI
+                // TextureOverride binds for its whole draw, and one the mod wrote itself that binds the register as well
+                // keeps the last word.
+                //
+                // A plain recolour is a RegIfTemplateAdd of its line. A toggled one replaces the object's download for the
+                // register: a RegRemove of the download line, and a RegIfTemplateAdd of the download first, then the
+                // recolour under the override's own `if` blocks --
                 //
                 //     ps-t1 = Resource<Mod>HeadDiffuseRemapDL
                 //     if $colorRemapRef == 0
                 //         ps-t1 = ResourceHuTaoCherryHeadDiffuseRemapRef
                 //     endif
                 //
-                // -- so whichever branch the toggle is in, the register is bound before the section
-                // draws, and every later register edit sees both. A register with no download there
-                // is one the mod binds itself, which a `this =` never reaches on the source either.
-                void bindConditionally(const ModObj& modObj, const std::vector<CondBinding>& bindings) {
-                    Graph* graph = this->getCommandGraph(modObj);
-                    if (graph == nullptr || graph->isEmpty() || graph->roots().empty()) {
+                // -- so whichever branch the toggle is in, the register is bound before the section draws, and every
+                // later register edit sees both. A register with no download there is one the mod binds itself, which a
+                // `this =` never reaches on the source either.
+                void bindRecolours() {
+                    recolourSteps_.clear();
+                    recolourParts_.clear();
+                    recolourAdds_.clear();
+                    recolourRemoves_.clear();
+                    recolourTemplates_.clear();
+                    condBound_.clear();
+
+                    IniFile* iniFile = this->getIniFile();
+                    const auto* recolours = this->parseData().variables().template find<std::vector<GIMISteps::Recolour>>(
+                        GIMISteps::RecoloursVar);
+                    if (iniFile == nullptr || recolours == nullptr || recolours->empty()) {
                         return;
                     }
-                    Section* section = ctx_.getSection(graph->roots().front());
-                    if (section == nullptr || section->parts().empty()) {
-                        return;
-                    }
-                    auto* first = dynamic_cast<ContentPart*>(section->parts().front().get());
-                    if (first == nullptr) {
-                        return;
+                    if (recolourZ3_ == nullptr) {
+                        recolourZ3_ = std::make_unique<Z3Context>();
                     }
 
                     using Kvps = std::vector<std::pair<std::string, std::string>>;
-                    Kvps downloaded;
-                    std::vector<std::pair<std::string, Kvps>> groups;
-                    for (const CondBinding& binding : bindings) {
-                        std::optional<std::string> download;
-                        for (const std::string& val : first->getVals(binding.reg)) {
-                            const std::string stripped(StringTools::strip(val));
-                            if (StringTools::endsWith(stripped, IniKeywords::RemapDL)) {
-                                download = stripped;
-                                break;
+
+                    // the object's entry section: where its downloads are bound
+                    auto rootOf = [this](const ModObj& modObj) -> std::string {
+                        Graph* graph = this->getCommandGraph(modObj);
+                        return (graph == nullptr || graph->isEmpty() || graph->roots().empty()) ? std::string() : graph->roots().front();
+                    };
+                    auto onRoot = [](const std::string& root) {
+                        return [root](const std::string& name, const Section&) { return name == root; };
+                    };
+                    auto addTemplate = [&](GraphGroupEdit<>::IniEdits& perObj, const ModObj& modObj, const std::string& root,
+                                           std::vector<std::unique_ptr<IfTemplatePart>> parts) {
+                        recolourTemplates_.push_back(std::make_unique<Section>(std::move(parts), this->config().runConfig, root));
+                        auto add = std::make_unique<RegIfTemplateAdd<>>(recolourTemplates_.back().get(), RegIfTemplateAdd<>::Position::Top);
+                        add->sectionFilter = onRoot(root);
+                        recolourParts_.push_back(std::make_unique<GraphPartEdit<>>(add.get()));
+                        perObj.edits[modObj].push_back(recolourParts_.back().get());
+                        recolourAdds_.push_back(std::move(add));
+                    };
+
+                    // the plain recolours, each object's in one block
+                    GraphGroupEdit<>::IniEdits plain;
+                    plain.edits = {};
+                    std::vector<std::pair<ModObj, Kvps>> plainOf;
+                    // the toggled ones, by object, in the order read
+                    std::vector<std::pair<ModObj, std::vector<const GIMISteps::Recolour*>>> toggledOf;
+                    for (const GIMISteps::Recolour& recolour : *recolours) {
+                        const ModObj modObj(recolour.obj.first, recolour.obj.second);
+                        if (recolour.condition.empty()) {
+                            auto found = std::find_if(plainOf.begin(), plainOf.end(), [&](const auto& e) { return e.first == modObj; });
+                            if (found == plainOf.end()) {
+                                plainOf.emplace_back(modObj, Kvps{});
+                                found = std::prev(plainOf.end());
                             }
+                            found->second.emplace_back(recolour.reg, recolour.resource);
+                            continue;
                         }
-                        if (!download.has_value()) {
+                        auto found = std::find_if(toggledOf.begin(), toggledOf.end(), [&](const auto& e) { return e.first == modObj; });
+                        if (found == toggledOf.end()) {
+                            toggledOf.emplace_back(modObj, std::vector<const GIMISteps::Recolour*>{});
+                            found = std::prev(toggledOf.end());
+                        }
+                        found->second.push_back(&recolour);
+                    }
+
+                    for (auto& [modObj, kvps] : plainOf) {
+                        const std::string root = rootOf(modObj);
+                        if (root.empty()) {
+                            continue;
+                        }
+                        std::vector<std::unique_ptr<IfTemplatePart>> parts;
+                        parts.push_back(std::make_unique<ContentPart>(kvps, 0));
+                        addTemplate(plain, modObj, root, std::move(parts));
+                    }
+
+                    // the toggled ones: which registers carry a download is read off the entry section's first part,
+                    // where the fills referenced it
+                    GraphGroupEdit<>::IniEdits toggled;
+                    toggled.edits = {};
+                    for (const auto& [modObj, bindings] : toggledOf) {
+                        const std::string root = rootOf(modObj);
+                        Section* section = root.empty() ? nullptr : ctx_.getSection(root);
+                        auto* first = (section == nullptr || section->parts().empty())
+                                    ? nullptr : dynamic_cast<ContentPart*>(section->parts().front().get());
+                        if (first == nullptr) {
                             continue;
                         }
 
-                        const std::string downloadName = *download;
-                        first->removeKey(binding.reg, std::nullopt, [&downloadName](long long, const std::string& val) {
-                            return std::string(StringTools::strip(val)) == downloadName;
-                        });
-                        downloaded.emplace_back(binding.reg, downloadName);
+                        Kvps downloaded;
+                        std::vector<std::pair<std::string, Kvps>> groups;
+                        std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> removals;
+                        for (const GIMISteps::Recolour* binding : bindings) {
+                            std::optional<std::string> download;
+                            for (const std::string& val : first->getVals(binding->reg)) {
+                                const std::string stripped(StringTools::strip(val));
+                                if (StringTools::endsWith(stripped, IniKeywords::RemapDL)) {
+                                    download = stripped;
+                                    break;
+                                }
+                            }
+                            if (!download.has_value()) {
+                                continue;
+                            }
 
-                        auto group = std::find_if(groups.begin(), groups.end(),
-                            [&binding](const auto& g) { return g.first == binding.condition; });
-                        if (group == groups.end()) {
-                            groups.emplace_back(binding.condition, Kvps{});
-                            group = std::prev(groups.end());
+                            removals.emplace_back(binding->reg, RegRemove<>::RemoveKeyCheck(
+                                [downloadName = *download](long long, const std::string& val) {
+                                    return std::string(StringTools::strip(val)) == downloadName;
+                                }));
+                            downloaded.emplace_back(binding->reg, *download);
+
+                            auto group = std::find_if(groups.begin(), groups.end(),
+                                [&binding](const auto& g) { return g.first == binding->condition; });
+                            if (group == groups.end()) {
+                                groups.emplace_back(binding->condition, Kvps{});
+                                group = std::prev(groups.end());
+                            }
+                            group->second.emplace_back(binding->reg, binding->resource);
+                            condBound_.insert(binding->resource);
                         }
-                        group->second.emplace_back(binding.reg, binding.resource);
-                        condBound_.insert(binding.resource);
-                    }
-                    if (groups.empty()) {
-                        return;
-                    }
-
-                    std::optional<Z3Context> fallbackZ3Ctx;
-                    Z3Context* z3Ctx = graph->z3Ctx();
-                    if (z3Ctx == nullptr) {
-                        fallbackZ3Ctx.emplace();
-                        z3Ctx = &(*fallbackZ3Ctx);
-                    }
-
-                    std::vector<std::unique_ptr<IfTemplatePart>> front;
-                    front.push_back(std::make_unique<ContentPart>(downloaded, 0));
-                    for (const auto& [condition, binds] : groups) {
-                        const int depth = condition.empty() ? 0 : 1;
-                        if (depth > 0) {
-                            front.push_back(std::make_unique<IfPredPart>(
-                                IfPredPartTypeTools::getName(IfPredPartType::If) + " " + condition, IfPredPartType::If, *z3Ctx));
+                        if (groups.empty()) {
+                            continue;
                         }
-                        front.push_back(std::make_unique<ContentPart>(binds, depth));
-                        if (depth > 0) {
-                            front.push_back(std::make_unique<IfPredPart>(
-                                IfPredPartTypeTools::getName(IfPredPartType::EndIf), IfPredPartType::EndIf, *z3Ctx));
+
+                        auto remove = std::make_unique<RegRemove<>>(std::move(removals));
+                        recolourParts_.push_back(std::make_unique<RegPartEdit<>>(remove.get(),
+                            [root](const std::string& name) { return name == root; }));
+                        toggled.edits[modObj].push_back(recolourParts_.back().get());
+                        recolourRemoves_.push_back(std::move(remove));
+
+                        std::vector<std::unique_ptr<IfTemplatePart>> parts;
+                        parts.push_back(std::make_unique<ContentPart>(downloaded, 0));
+                        for (const auto& [condition, binds] : groups) {
+                            const int depth = condition.empty() ? 0 : 1;
+                            if (depth > 0) {
+                                parts.push_back(std::make_unique<IfPredPart>(
+                                    IfPredPartTypeTools::getName(IfPredPartType::If) + " " + condition, IfPredPartType::If, *recolourZ3_));
+                            }
+                            parts.push_back(std::make_unique<ContentPart>(binds, depth));
+                            if (depth > 0) {
+                                parts.push_back(std::make_unique<IfPredPart>(
+                                    IfPredPartTypeTools::getName(IfPredPartType::EndIf), IfPredPartType::EndIf, *recolourZ3_));
+                            }
                         }
+                        addTemplate(toggled, modObj, root, std::move(parts));
                     }
 
-                    auto& parts = section->parts();
-                    if (first->size() == 0) {
-                        parts.erase(parts.begin());
+                    recolourSteps_.push_back(std::make_unique<GraphGroupEdit<>>(std::vector<GraphGroupEdit<>::IniEdits>{std::move(plain)}));
+                    recolourSteps_.push_back(std::make_unique<GraphGroupEdit<>>(std::vector<GraphGroupEdit<>::IniEdits>{std::move(toggled)}));
+                    for (const auto& step : recolourSteps_) {
+                        step->editFromIni(ctx_.graphGroups(), iniFile, nullptr, ctx_.modTypeName());
                     }
-                    parts.insert(parts.begin(), std::make_move_iterator(front.begin()), std::make_move_iterator(front.end()));
-                    section->rebuild();
                 }
 
                 // Whether a `[Key...]` section of 'templates' sets the variable 'var' (lowercased)
@@ -979,7 +1261,7 @@ namespace AGRemapCore {
                         visible.insert(StringTools::toLower(entry.second));
                     }
 
-                    std::string constants;
+                    std::vector<std::pair<std::string, std::string>> constants;
                     for (const auto& entry : sibling) {
                         if (entry.second == nullptr || StringTools::toLower(entry.first) != ConstantsSection) {
                             continue;
@@ -992,13 +1274,14 @@ namespace AGRemapCore {
                             for (const auto& kvp : content->entries()) {
                                 const std::string var = declaredVar(kvp.first);
                                 if (carried.count(var) != 0 && carriedNames.insert("$" + var).second) {
-                                    constants += iniLine(renameVars(std::string(StringTools::strip(kvp.first)), carried), kvp.second) + "\n";
+                                    constants.emplace_back(renameVars(std::string(StringTools::strip(kvp.first)), carried),
+                                                           std::string(StringTools::strip(kvp.second)));
                                 }
                             }
                         }
                     }
                     if (!constants.empty()) {
-                        carriedSections_ += "[Constants]\n" + constants + "\n";
+                        carried_.push_back(GIMISteps::Ref{"Constants", std::move(constants)});
                     }
 
                     for (const auto& entry : sibling) {
@@ -1006,7 +1289,7 @@ namespace AGRemapCore {
                             continue;
                         }
 
-                        std::string body;
+                        std::vector<std::pair<std::string, std::string>> body;
                         bool setsCarried = false;
                         for (const auto& part : entry.second->parts()) {
                             const auto* content = dynamic_cast<const IfTemplate<std::string, std::string>::ContentPart*>(part.get());
@@ -1018,7 +1301,7 @@ namespace AGRemapCore {
                                 if (StringTools::startsWith(key, "$")) {
                                     auto found = carried.find(StringTools::toLower(key.substr(1)));
                                     if (found != carried.end()) {
-                                        body += iniLine("$" + found->second, kvp.second) + "\n";
+                                        body.emplace_back("$" + found->second, std::string(StringTools::strip(kvp.second)));
                                         setsCarried = true;
                                     }
                                     continue;
@@ -1030,16 +1313,16 @@ namespace AGRemapCore {
                                     if (!std::all_of(vars.begin(), vars.end(), [&visible](const std::string& var) { return visible.count(var) != 0; })) {
                                         continue;
                                     }
-                                    body += iniLine(key, condition) + "\n";
+                                    body.emplace_back(key, std::string(StringTools::strip(condition)));
                                     continue;
                                 }
-                                body += iniLine(key, kvp.second) + "\n";
+                                body.emplace_back(key, std::string(StringTools::strip(kvp.second)));
                             }
                         }
 
                         const std::string name = entry.first + IniKeywords::RemapRef;
                         if (setsCarried && carriedNames.insert(StringTools::toLower(name)).second) {
-                            carriedSections_ += "[" + name + "]\n" + body + "\n";
+                            carried_.push_back(GIMISteps::Ref{name, std::move(body)});
                         }
                     }
                 }
@@ -1125,7 +1408,7 @@ namespace AGRemapCore {
                                         alts.push_back(cover);
                                     }
                                 }
-                                this->setDownloadAltRegs({"", obj}, reg, std::move(alts));
+                                coverRegs_[{ModObj("", obj), reg}] = std::move(alts);
                             }
                         }
                     }
@@ -1178,8 +1461,12 @@ namespace AGRemapCore {
                           const std::string& kind, const std::string& file, const std::string& ext,
                           DownloadTools::KVPs resourceKVPs = {}, DownloadTools::KVPs downloadRefKVPs = {},
                           bool refToSection = false) {
+                    sources_[{modObj, reg}] = {DownloadTools::downloadFolder() + "/" + DownloadTools::urlPath(
+                                                     config.downloadCharFolder, config.downloadVersionFolder,
+                                                     config.downloadPrefix, file, ext),
+                                                 DownloadTools::fixedFileName(config.downloadPrefix, file, ext)};
                     downloadStore_.add(
-                        this->downloads, modObj, reg,
+                        downloads_, modObj, reg,
                         DownloadTools::make(kind,
                                              DownloadTools::urlPath(config.downloadCharFolder,
                                                                      config.downloadVersionFolder,
@@ -1200,6 +1487,19 @@ namespace AGRemapCore {
                 // replaces, and the next parse of the same file starts from all of them again.
                 Parser::Downloads allDownloads_;
 
+                // The downloads this parse references -- allDownloads_ less what the parse drops. The parser's own
+                // download stage gets none: they are steps (fillDownloads)
+                Parser::Downloads downloads_;
+
+                // (object, register) -> other registers that cover its download, and where its file comes from
+                std::map<std::pair<ModObj, std::string>, std::vector<std::string>> coverRegs_;
+                std::map<std::pair<ModObj, std::string>, std::pair<std::string, std::string>> sources_;
+
+                // the download steps and what they are built from, kept as long as the parser
+                std::vector<std::unique_ptr<BaseIniGraphGroupEdit<>>> downloadSteps_;
+                std::vector<std::unique_ptr<RegFillMissing<>>> fills_;
+                std::vector<std::unique_ptr<GraphPartEdit<>>> fillParts_;
+
                 std::set<std::string> givenAway_;      // objects of this file a sibling binding the buffers adopts
 
                 // Whether any of the character's textures this file overrides is one the target does not draw itself
@@ -1209,8 +1509,17 @@ namespace AGRemapCore {
                 std::map<ModObj, std::vector<CondBinding>> condBindings_;
                 std::set<std::string> condBound_;
 
-                // What carriedSections() hands the fixer
-                std::string carriedSections_;
+                // The copies of a sibling's toggles, filed for the fixer (GIMISteps::CarriedVar)
+                std::vector<GIMISteps::Ref> carried_;
+
+                // the recolour steps and what they are built from, kept as long as the parser; the context first, so
+                // the templates' `if` parts go before it
+                std::unique_ptr<Z3Context> recolourZ3_;
+                std::vector<std::unique_ptr<Section>> recolourTemplates_;
+                std::vector<std::unique_ptr<RegIfTemplateAdd<>>> recolourAdds_;
+                std::vector<std::unique_ptr<RegRemove<>>> recolourRemoves_;
+                std::vector<std::unique_ptr<GraphGroupEdit<>::PartEdit>> recolourParts_;
+                std::vector<std::unique_ptr<BaseIniGraphGroupEdit<>>> recolourSteps_;
 
                 bool recolourOnly_ = false;
         };

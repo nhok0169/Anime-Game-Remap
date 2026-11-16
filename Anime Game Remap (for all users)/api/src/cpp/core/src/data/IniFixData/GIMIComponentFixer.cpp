@@ -50,6 +50,8 @@
 #include "AGRemapCore/model/iftemplate/IfTemplate.h"
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
 #include "AGRemapCore/model/iniresources/RemapIniResource.h"
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/tools/files/FileDownload.h"
 #include "AGRemapCore/model/iniresources/VGSplitGroupResource.h"
 #include "AGRemapCore/model/stats/CachedFileStats.h"
 #include "AGRemapCore/model/strategies/ModType.h"
@@ -294,6 +296,12 @@ namespace AGRemapCore {
                     buildEdits();
 
                     this->graphGroupEdits.clear();
+
+                    // the game files the parser referenced, declared and fetched -- first, as in a classic fix's list
+                    run_ = std::make_shared<GIMISteps::Run>(*this, IniFileFixContext(ctx_.getIniFile(), modTypeId), toModName);
+                    this->keepAlive(run_);
+                    this->graphGroupEdits.push_back(GIMISteps::declareDownloads(*run_));
+
                     this->graphGroupEdits.push_back(slotRemap_.get());
 
                     // Per drawn object, in the prototype's order: the diffuse edit, the lightmap
@@ -360,10 +368,23 @@ namespace AGRemapCore {
                     const std::string folder = iniFile->getFolder();
                     const auto& templates = iniFile->getIfTemplates();
 
+                    // A resource the .ini declares, or one the parser referenced (a game file or a sibling's): its
+                    // section is declared by the fix's declareDownloads step, after this reading
+                    const auto* parser = this->getParser();
+                    auto parsedKeyOf = [&](const std::string& resource, const std::string& key) -> std::optional<std::string> {
+                        const auto keys = (parser == nullptr || resource.empty()) ? std::nullopt
+                                        : GIMISteps::parsedResource(parser->parseData(), resource);
+                        for (const auto& [k, v] : keys.value_or(std::vector<std::pair<std::string, std::string>>{})) {
+                            if (StringTools::equalsIgnoreCase(k, key)) {
+                                return v;
+                            }
+                        }
+                        return std::nullopt;
+                    };
                     auto fileOf = [&](const std::string& resource) {
                         const auto found = resource.empty() ? templates.end() : templates.find(resource);
-                        const std::optional<std::string> file = (found == templates.end() || found->second == nullptr)
-                            ? std::nullopt : found->second->firstVal(IniKeywords::Filename);
+                        std::optional<std::string> file = (found == templates.end() || found->second == nullptr)
+                            ? parsedKeyOf(resource, IniKeywords::Filename) : found->second->firstVal(IniKeywords::Filename);
                         return (!file.has_value() || file->empty()) ? std::string() : FileService::absPathOfRelPath(*file, folder);
                     };
 
@@ -372,7 +393,8 @@ namespace AGRemapCore {
                     auto bytesPerIndexOf = [&](const std::string& resource) -> std::size_t {
                         const auto found = resource.empty() ? templates.end() : templates.find(resource);
                         if (found == templates.end() || found->second == nullptr) {
-                            return 4;
+                            const std::optional<std::string> format = parsedKeyOf(resource, IniKeywords::Format);
+                            return format.has_value() ? IbFile::bytesPerIndexOf(*format) : 4;
                         }
                         return IbFile::bytesPerIndexOf(found->second->firstVal(IniKeywords::Format).value_or(""));
                     };
@@ -695,37 +717,39 @@ namespace AGRemapCore {
                     return authored;
                 }
 
-                // Fetches every download the parser registered for this .ini that is not on disk yet,
-                // into the path its resource section names. fixResources fetches them again later
+                // The game files the parser referenced for this .ini (GIMISteps::DownloadsVar), or none
+                const std::vector<GIMISteps::Download>* parsedDownloads() const {
+                    const auto* parser = this->getParser();
+                    return parser == nullptr ? nullptr
+                         : parser->parseData().variables().find<std::vector<GIMISteps::Download>>(GIMISteps::DownloadsVar);
+                }
+
+                // Fetches every game file the parser referenced for this .ini that is not on disk yet, into the path
+                // its resource section names. The fix's declareDownloads step fetches them again in fixResources
                 // (each download does not know this one ran), which is the same file.
                 bool fetchDownloads() {
                     IniFile* iniFile = ctx_.getIniFile();
-                    if (iniFile == nullptr) {
+                    const std::vector<GIMISteps::Download>* downloads = parsedDownloads();
+                    if (iniFile == nullptr || downloads == nullptr || downloads->empty()) {
                         return false;
                     }
 
-                    bool any = false;
-                    for (const std::unique_ptr<IniResource>& resource : iniFile->getFileDownloads()) {
-                        auto* download = dynamic_cast<RemapIniDownload*>(resource.get());
-                        if (download == nullptr || download->download == nullptr) {
-                            continue;
-                        }
-
-                        any = true;
+                    for (const GIMISteps::Download& entry : *downloads) {
+                        RemapIniDownload download(iniFile->getFolder(), entry.file, std::make_unique<FileDownload>(entry.url, entry.file));
                         std::error_code error;
-                        if (std::filesystem::exists(FileService::strToPath(download->srcPath), error)) {
+                        if (std::filesystem::exists(FileService::strToPath(download.srcPath), error)) {
                             continue;
                         }
 
                         try {
                             CachedFileStats scratch;
-                            download->fix(scratch);
+                            download.fix(scratch);
                         } catch (const std::exception& e) {
-                            ctx_.log("could not download " + download->srcPath + " for the recolour: " + e.what());
+                            ctx_.log("could not download " + download.srcPath + " for the recolour: " + e.what());
                             return false;
                         }
                     }
-                    return any;
+                    return true;
                 }
 
                 // ---- the split, once, to know what this component draws ----
@@ -2373,6 +2397,7 @@ namespace AGRemapCore {
                 std::unique_ptr<GraphPartEdit<>> vertexCountFillAdapter_;
                 std::unique_ptr<RegNewVals<>> blendDraw_;
                 std::unique_ptr<RegNewVals<>> nullDownloadSplits_;
+                std::shared_ptr<GIMISteps::Run> run_;
                 std::unique_ptr<RegPartEdit<>> nullDownloadSplitsAdapter_;
                 std::unique_ptr<RegRestrict<>> trimRegisters_;
                 std::unique_ptr<RegPartEdit<>> trimRegistersAdapter_;

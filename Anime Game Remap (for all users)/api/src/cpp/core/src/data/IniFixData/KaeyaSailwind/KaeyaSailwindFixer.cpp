@@ -40,6 +40,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -52,7 +53,8 @@ namespace AGRemapCore {
                                   {"ps-t3", {{"ps-t2"}}, true}}}}),
                 S::rename(run, {}),                         // the split renamed the drawn objects
                 S::fixCalls(run, objs),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -78,6 +80,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -90,7 +93,8 @@ namespace AGRemapCore {
                                   {"ps-t3", {{"ps-t2"}}, true}}}}),
                 S::rename(run, {}),                         // the split renamed the drawn objects
                 S::fixCalls(run, objs),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -107,6 +111,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -140,7 +145,8 @@ namespace AGRemapCore {
                 // has put it back there (TN.0). The mirror of kaeya6_1's TN.1.
                 S::fixCalls(run, objs, {{"body", {IniKeywords::NNFixPath, IniKeywords::TexFxTransparency0}}}),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

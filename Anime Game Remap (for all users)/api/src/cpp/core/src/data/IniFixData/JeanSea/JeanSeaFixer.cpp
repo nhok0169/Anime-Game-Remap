@@ -45,6 +45,7 @@ namespace AGRemapCore {
             // RegTexEdit either. No moveDrawIndexed, as for the rest of the Jean family.
             return S::fixer([objs](S::Run& run) {
                 return S::Steps{
+                    S::declareDownloads(run),
                     S::split(run, objs),
                     S::blendRemap(run),
                     S::firstIndex(run, objs),
@@ -52,7 +53,8 @@ namespace AGRemapCore {
                     S::rename(run, {}),                         // the split renamed the drawn objects
                     S::fixCalls(run, objs),
                     S::remapHashes(run, objs),
-                    S::faceSwap(run)
+                    S::faceSwap(run),
+                    S::carryToggles(run)
                 };
             // The generated second file explains itself -- see IniComments::GIMIObjMergerPreamble,
             // which is the paragraph the pure-Python merge wrote for exactly this.
@@ -80,6 +82,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -93,7 +96,8 @@ namespace AGRemapCore {
                 // split's second copy is its own target and needs its own entry.
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the three 6.1-era defaults this row predates ----
                 //
                 // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse

@@ -60,6 +60,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 // One edit per SOURCE, both onto the merged body's ps-t0.
@@ -76,7 +77,8 @@ namespace AGRemapCore {
                 // split's second copy is its own target and needs its own entry.
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the three 6.1-era defaults this row predates ----
                 //
                 // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
@@ -96,6 +98,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 // One edit per SOURCE, both onto the merged body's ps-t0.
@@ -121,7 +124,8 @@ namespace AGRemapCore {
                 // split's second copy is its own target and needs its own entry.
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the three 6.1-era defaults this row predates ----
                 //
                 // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
@@ -142,6 +146,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 // TWO EDITS OF ONE TARGET, TOLD APART BY SOURCE. Both write to Diluc's body ps-t0, because
@@ -157,7 +162,8 @@ namespace AGRemapCore {
                 S::moveDrawIndexed(run, objs),
                 S::fixCalls(run, objs),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }

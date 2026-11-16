@@ -33,6 +33,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // The head diffuse, blanked and gamma-corrected. The 4.0 row's whole body is this one
                 // RegTexEdit -- none of the ps-t3 stripping her 6.1 row adds.
@@ -49,7 +50,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the three 6.1-era defaults this row predates ----
                 //
                 // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
@@ -68,6 +70,7 @@ namespace AGRemapCore {
         // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries.
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // The head diffuse, blanked and gamma-corrected -- see DarkDiffuse for what the two halves
                 // are for. Declared on the head's ps-t0 in the pure-Python parser row and repointed at the
@@ -82,7 +85,8 @@ namespace AGRemapCore {
                 S::rename(run, S::targetsOf(objs)),
                 S::fixCalls(run, objs),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

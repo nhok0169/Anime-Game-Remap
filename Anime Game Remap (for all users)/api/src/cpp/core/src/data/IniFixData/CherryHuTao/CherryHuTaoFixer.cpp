@@ -96,6 +96,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 // One edit per SOURCE object, which is what a merge needs -- all three land on the
@@ -113,7 +114,8 @@ namespace AGRemapCore {
                                   {"dress", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}}}),
                 S::rename(run, {}),                         // the split renamed the drawn objects
                 S::fixCalls(run, objs),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -160,6 +162,7 @@ namespace AGRemapCore {
         // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries.
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 // ---- the three texture edits ----
@@ -184,7 +187,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", {IniKeywords::NNFixPath, IniKeywords::TexFxTransparency0}},
                                        {"body", {IniKeywords::NNFixPath, IniKeywords::TexFxTransparency0}}}),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }

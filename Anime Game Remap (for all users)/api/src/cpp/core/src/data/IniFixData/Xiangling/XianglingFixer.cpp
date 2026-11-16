@@ -90,6 +90,7 @@ namespace AGRemapCore {
         // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries.
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::positionEdit(run, [OffsetY, OffsetZ](const BufLineData& line, long long, double, long long) {
@@ -143,7 +144,8 @@ namespace AGRemapCore {
                 // declares one for every source object, and the collectors are built per group, so one
                 // entry produces one texture per source -- named after that source's own resource.
                 S::texAdd(run, {"head", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}),
+                               S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }

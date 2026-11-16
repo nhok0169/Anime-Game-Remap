@@ -50,6 +50,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -61,7 +62,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -78,6 +80,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -96,7 +99,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"head", "ps-t0", "NormMap",
                                TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
                 S::texAdd(run, {"body", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
+                               S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }
@@ -114,6 +118,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -144,7 +149,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"head", "ps-t0", "NormMap",
                                TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)}),
                 S::texAdd(run, {"body", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }
@@ -158,6 +164,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -218,7 +225,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
                                TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
                 S::texAdd(run, {"body", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
+                               S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }

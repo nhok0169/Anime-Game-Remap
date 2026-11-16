@@ -39,6 +39,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -48,7 +49,8 @@ namespace AGRemapCore {
                                        {"dress", std::vector<std::string>{}}}),
                 S::remapHashes(run, objs),
                 // The head copies draw no geometry of their own.
-                S::newVals(run, {{"head", {{"ib", "null"}}}})
+                S::newVals(run, {{"head", {{"ib", "null"}}}}),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -67,6 +69,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -76,7 +79,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -121,6 +125,7 @@ namespace AGRemapCore {
         // switch it on.
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -136,7 +141,8 @@ namespace AGRemapCore {
                 // Existing values are replaced and a part with no 'ib' does not grow one, so this is a
                 // no-op on a mod that never bound one.
                 S::newVals(run, {{"head", {{IniKeywords::Ib, "null"}}}}),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }

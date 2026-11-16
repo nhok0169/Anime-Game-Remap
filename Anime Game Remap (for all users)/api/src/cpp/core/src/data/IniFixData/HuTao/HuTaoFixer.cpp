@@ -50,6 +50,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
@@ -72,7 +73,8 @@ namespace AGRemapCore {
                 // ---- the 6.1-era defaults, and 5.x's own draw-call move ----
                 // (no face swap)
                 S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -87,6 +89,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
@@ -112,7 +115,8 @@ namespace AGRemapCore {
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
                 S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -130,6 +134,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 // Declared against ps-t0, which is where the diffuse sits when the collectors run -- they
@@ -193,7 +198,8 @@ namespace AGRemapCore {
                 S::faceSwap(run),
                 // ...and the normal map the dress copy needs, which nothing in a HuTao mod carries.
                 S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }

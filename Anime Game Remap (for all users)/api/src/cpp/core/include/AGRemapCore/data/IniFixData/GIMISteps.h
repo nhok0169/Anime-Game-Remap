@@ -30,6 +30,7 @@
 
 
 namespace AGRemapCore {
+    class IniParseData;
 
     /**
      * @brief
@@ -146,6 +147,99 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             One of the game's own files a mod may leave out, which the parser references where it does (``RemapDL``) and
+             :cpp:func:`declareDownloads` declares and fetches
+             @endrst
+             */
+            struct Download {
+                std::pair<std::string, std::string> obj;          //!< the mod object referencing it, eg. ``("", "head")``
+                std::string reg;                                  //!< the register it is bound at
+                std::string name;                                 //!< its name, eg. ``"HeadDiffuse"``: its graph is ``(IniGraphModObjKeywords::Download, name)``
+                std::string resource;                             //!< the ``[Resource...RemapDL]`` `section`_ naming it
+                std::vector<std::pair<std::string, std::string>> keys;  //!< that `section`_'s `KVPs`_ besides ``filename``
+                std::string file;                                 //!< its file, relative to the ``.ini``
+                std::string url;                                  //!< where it is downloaded from
+            };
+
+            /**
+             * @brief
+             @rst
+             The parse-data variable (:cpp:func:`IniParseData::variables`) a parser files the downloads it references
+             in, in the order their resources are declared: a ``std::vector`` of :cpp:struct:`Download`
+             @endrst
+             */
+            static inline const std::string DownloadsVar = "downloads";
+
+            /**
+             * @brief
+             @rst
+             A `section`_ naming one of the mod's own files that no `section`_ of the ``.ini`` declares -- a texture a
+             sibling ``.ini`` names, which the parser binds -- and :cpp:func:`declareDownloads` declares after the
+             downloads. Its name carries ``RemapRef``, so an undo keeps the file
+             @endrst
+             */
+            struct Ref {
+                std::string name;                                       //!< the `section`_'s name: its graph is ``(IniGraphModObjKeywords::Download, name)``
+                std::vector<std::pair<std::string, std::string>> keys;  //!< its `KVPs`_, ``filename`` included
+            };
+
+            /**
+             * @brief
+             @rst
+             The parse-data variable a parser files the :cpp:struct:`Ref`\ s it binds in, in the order they are declared:
+             a ``std::vector`` of :cpp:struct:`Ref`
+             @endrst
+             */
+            static inline const std::string RefsVar = "refs";
+
+            /**
+             * @brief
+             @rst
+             The parse-data variable a parser files the copies of a sibling ``.ini``'s toggles in -- a ``[Constants]``
+             declaring each copied variable and a copy of each key `section`_ that sets one -- for
+             :cpp:func:`carryToggles` to declare in every ``.ini`` the fix writes: a ``std::vector`` of
+             :cpp:struct:`Ref`, in the order they are declared
+             @endrst
+             */
+            static inline const std::string CarriedVar = "carried";
+
+            /**
+             * @brief
+             @rst
+             A recolour the parser binds: a ``this =`` override of one of the character's textures, bound on the
+             object that draws it, at the register its download would be bound at
+             @endrst
+             */
+            struct Recolour {
+                std::pair<std::string, std::string> obj;    //!< the mod object drawing the texture, eg. ``("", "head")``
+                std::string reg;                            //!< the register it is bound at
+                std::string resource;                       //!< the resource bound there
+                std::string condition;                      //!< the override's own ``if`` blocks, as one condition; empty: always
+            };
+
+            /**
+             * @brief
+             @rst
+             The parse-data variable a parser files the :cpp:struct:`Recolour`\ s it binds in, in the order they are
+             bound: a ``std::vector`` of :cpp:struct:`Recolour`
+             @endrst
+             */
+            static inline const std::string RecoloursVar = "recolours";
+
+            /**
+             * @brief
+             @rst
+             The `KVPs`_ of the resource `section`_ named 'resource' that the parser referenced for the fix to declare --
+             a :cpp:struct:`Download` (``filename`` first) or a :cpp:struct:`Ref` -- or ``std::nullopt`` when it
+             referenced none of that name. For a reading that runs before :cpp:func:`declareDownloads` declares them
+             @endrst
+             */
+            static std::optional<std::vector<std::pair<std::string, std::string>>> parsedResource(
+                const IniParseData& data, const std::string& resource);
+
+            /**
+             * @brief
+             @rst
              What the steps of one fix are built for: the fixer they run in, the ``.ini`` file and source mod type it
              fixes (:cpp:class:`IniFileFixContext`), and the mod it fixes to
              @endrst
@@ -221,6 +315,29 @@ namespace AGRemapCore {
              @endrst
              */
             static Step* blendRemap(Run& run);
+
+            /**
+             * @brief
+             @rst
+             ``declareDownloads``: each game file the parser referenced (:cpp:member:`DownloadsVar`) declared as its
+             ``[Resource...RemapDL]`` `section`_ and fetched -- a :cpp:class:`ResRegCollect` and a
+             :cpp:class:`FileDownloadCreate` per file -- then each of the mod's files it bound that the ``.ini`` does not
+             declare (:cpp:member:`RefsVar`), a :cpp:class:`GraphCreate` of its `section`_. Each `section`_ is filed under
+             ``(IniGraphModObjKeywords::Download, <its name>)`` in group 0, so every ``.ini`` the fix writes that references
+             it declares it too. First in the list, before anything renames or splits the objects
+             @endrst
+             */
+            static Step* declareDownloads(Run& run);
+
+            /**
+             * @brief
+             @rst
+             ``carryToggles``: the copies of a sibling ``.ini``'s toggles the parser filed (:cpp:member:`CarriedVar`),
+             each a :cpp:class:`GraphCreate` of its `section`_ in every group, so every ``.ini`` the fix writes declares
+             them. Last in the list, once every group exists
+             @endrst
+             */
+            static Step* carryToggles(Run& run);
 
             /**
              * @brief ``positionEdit``: the mod's position buffer (``vb0`` of ``position``), edited by 'filter' -- in each group

@@ -105,6 +105,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -118,7 +119,8 @@ namespace AGRemapCore {
                                        {"body", {IniKeywords::ORFixPath}},
                                        {"dress", std::vector<std::string>{}}}),
                 S::remapHashes(run, objs),
-                S::newVals(run, {{"head", {{"ib", "null"}}}})
+                S::newVals(run, {{"head", {{"ib", "null"}}}}),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -147,6 +149,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -159,7 +162,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", {IniKeywords::TexFxTransparency0}},
                                        {"body", {IniKeywords::TexFxTransparency0}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults, and 5.x's own draw-call move ----
                 // (no face swap)
             };
@@ -183,6 +187,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", headRem}, {"body", bodyRem}, {"dress", dressRem}}),
@@ -195,7 +200,8 @@ namespace AGRemapCore {
                                             {"ps-t3", {{"ps-t2"}}, true}}}}),
                 S::rename(run, S::targetsOf(objs)),
                 S::fixCalls(run, objs),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -259,6 +265,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::texEdit(run, objs, // the skin's HEAD -> Ayaka's body
@@ -294,7 +301,8 @@ namespace AGRemapCore {
                 // Ayaka's head index would otherwise draw the skin's head mesh a second time, on top of the
                 // copy her body draw call already puts there.
                 S::newVals(run, {{"head", {{IniKeywords::Ib, "null"}}}}),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"}, IniComments::GIMIObjMergerPreamble);
     }

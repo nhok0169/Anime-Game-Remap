@@ -238,8 +238,9 @@ namespace AGRemapCore {
         return false;
     }
 
-    void GIMITemplateParser::declareSiblingRefs() {
+    void GIMITemplateParser::declareSiblingRefs(bool declare) {
             refGraphs_.clear();
+            siblingRefDecls_.clear();
             std::set<std::string> bound;
             for (const auto& [modObj, bindings] : textureBindings_) {
                 for (const auto& binding : bindings) {
@@ -257,11 +258,27 @@ namespace AGRemapCore {
                 // An existing one is the PREVIOUS fix's, read before its undo, and is the right
                 // section to render again -- skipping it declared nothing on every later run.
                 Section* section = ctx_.getSection(name);
+                std::vector<std::pair<std::string, std::string>> kvps;
+                if (section != nullptr) {
+                    for (const auto& part : section->parts()) {
+                        if (const auto* content = dynamic_cast<const ContentPart*>(part.get())) {
+                            const auto entries = content->entries();
+                            kvps.insert(kvps.end(), entries.begin(), entries.end());
+                        }
+                    }
+                } else {
+                    kvps = adopted != adoptedRefs_.end() ? adopted->second
+                         : std::vector<std::pair<std::string, std::string>>{{IniKeywords::Filename, file}};
+                }
+                siblingRefDecls_.emplace_back(name, kvps);
+                if (!declare) {
+                    continue;
+                }
+
                 if (section == nullptr) {
                     section = ctx_.addSection(name,
                         std::make_unique<Section>(std::vector<std::unique_ptr<IfTemplatePart>>{}, this->config().runConfig, name));
-                    section->addKVPsToFront(adopted != adoptedRefs_.end() ? adopted->second
-                        : std::vector<std::pair<std::string, std::string>>{{IniKeywords::Filename, file}});
+                    section->addKVPsToFront(kvps);
                 }
 
                 Graph* graph = ctx_.graphGroups().createGraph({}, {}, false, nullptr);

@@ -55,6 +55,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // The WHOLE row: two normal-map edits, one per object, both on ps-t0. No removals, no
                 // shifts, no re-issues. arlecchino5_7 is what adds the rest.
@@ -65,7 +66,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -78,6 +80,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // HER NORMAL MAPS GO YELLOW, and the two objects go yellow DIFFERENTLY -- the head keeps
                 // everything that is not purple, the body is repainted wholesale. Both sit on ps-t0 and both
@@ -116,7 +119,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", {IniKeywords::ORFixPath}},
                                        {"body", {IniKeywords::ORFixPath}}}),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

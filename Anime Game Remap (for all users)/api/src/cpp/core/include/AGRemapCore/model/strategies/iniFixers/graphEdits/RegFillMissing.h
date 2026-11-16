@@ -238,6 +238,49 @@ namespace AGRemapCore {
              * @brief
              @rst
              Whether a COVER (:cpp:enumerator:`RegFillMissingMode::TopdownCover` /
+             :cpp:enumerator:`RegFillMissingMode::BottomCover`) fills only the roots that do not bind \ref reg on every
+             path through them :raw-html:`<br />` :raw-html:`<br />`
+
+             A cover otherwise fills EVERY root once some root lacks the register. With this on, a root that already
+             binds it on every path is left as it is -- eg. the fallback for a file a mod leaves out, referenced only
+             from the `sections`_ that do not bring their own. :cpp:enumerator:`RegFillMissingMode::FillMissing` is not
+             affected. **Default**: ``false``
+             @endrst
+             */
+            bool coverOnlyUncovered = false;
+
+            /**
+             * @brief
+             @rst
+             Whether :cpp:enumerator:`RegFillMissingMode::FillMissing` fills EVERY part that lacks \ref reg itself,
+             each in place, rather than only the parts the fill bubbles up to. **Default**: ``false``
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             By default a fill that every branch of a section needs is placed once, in the part that holds those
+             branches, and a part of matching settings followed by one guarded branch is filled at the end of that
+             branch. With this on, each part :cpp:func:`IniSectionGraph::getKeyMissingParts` reports gets its own
+             line where it is -- eg. a game file referenced from the `section`_ and from each branch of the
+             ``CommandList`` it runs. Covers are not affected
+             @endrst
+             */
+            bool everyMissingPart = false;
+
+            /**
+             * @brief
+             @rst
+             Other registers ANY of which, bound on every path through a root, count as binding \ref reg there too --
+             for a COVER only. **Default**: empty, only \ref reg counts :raw-html:`<br />` :raw-html:`<br />`
+
+             For a register whose role the mods of one character write at different registers: a texture bound at
+             either layout's register means the mod brings its own, and the fallback is not wanted
+             @endrst
+             */
+            std::vector<K> coverRegs;
+
+            /**
+             * @brief
+             @rst
+             Whether a COVER (:cpp:enumerator:`RegFillMissingMode::TopdownCover` /
              :cpp:enumerator:`RegFillMissingMode::BottomCover`) also counts an ``if`` / ``else if``
              chain with no ``else`` as leaving a path without \ref reg -- the path where none of its
              conditions holds (see :cpp:func:`IniSectionGraph::isKeyFullyCover`). Without it, a root
@@ -440,11 +483,12 @@ namespace AGRemapCore {
              * @param reg The register to search
              * @param fillMissing The function to modify the parts that are missing the desired register
              * @param selection Which of the missing parts may be filled. **Default**: accept every part
+             * @param everyPart Whether every part missing 'reg' is filled in place -- see \ref everyMissingPart. **Default**: ``false``
              *
              * @return The same graph that was passed in, with its missing parts filled
              */
             static Graph& fillMissingGraph(Graph& graph, const K& reg, const FillMissingFunc& fillMissing,
-                                            const PartSelection& selection = {});
+                                            const PartSelection& selection = {}, bool everyPart = false);
 
             /**
              * @brief

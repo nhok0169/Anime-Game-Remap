@@ -38,6 +38,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
@@ -51,7 +52,8 @@ namespace AGRemapCore {
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
                 S::texAdd(run, {"body", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -72,6 +74,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
@@ -85,7 +88,8 @@ namespace AGRemapCore {
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
                 S::texAdd(run, {"body", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -96,6 +100,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs, true, {IniKeywords::TexFxTransparency1}),
@@ -125,7 +130,8 @@ namespace AGRemapCore {
                 S::remapHashes(run, objs),
                 S::faceSwap(run),
                 S::texAdd(run, {"body", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }

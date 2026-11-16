@@ -33,6 +33,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"body", "ps-t1", "ShadeLightMap", &JeanShading::liftLowAlpha}),
@@ -44,7 +45,8 @@ namespace AGRemapCore {
                 S::remapHashes(run, objs),
                 // WHAT 5.5 ADDS over jean4_0ToJeanSea, and it is all on this target: the split's dress
                 // copy gets a null ib, and the body's lightmap gets JeanSea's shading lift.
-                S::newVals(run, {{"dress", {{"ib", "null"}}}})
+                S::newVals(run, {{"dress", {{"ib", "null"}}}}),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -59,12 +61,14 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::rename(run, S::targetsOf(objs)),
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // A plain one-to-one remap, exactly as at 4.0 -- the MultiModFixer hands this target a
                 // bare GIMIObjRegEditFixer with empty kwargs.
 
@@ -83,6 +87,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
@@ -95,7 +100,8 @@ namespace AGRemapCore {
                 // split's second copy is its own target and needs its own entry.
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // A plain one-to-one remap -- the pure-Python MultiModFixer hands this target a bare
                 // GIMIObjRegEditFixer with no arguments at all. No split: JeanCN draws what Jean draws.
 
@@ -118,6 +124,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -132,7 +139,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the three 6.1-era defaults this row predates ----
                 //
                 // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
@@ -152,13 +160,15 @@ namespace AGRemapCore {
         // entries Amber's does.
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs),
                 S::rename(run, S::targetsOf(objs)),
                 S::fixCalls(run, objs),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -176,6 +186,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 // The body's lightmap, shaded so JeanSea's cape does not read as a hard edge against the
@@ -195,7 +206,8 @@ namespace AGRemapCore {
                 // The dress copy inherited Jean's body 'ib', which is not its own. The pure-Python row
                 // writes "null" over it and so does this.
                 S::newVals(run, {{"dress", {{IniKeywords::Ib, "null"}}}}),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

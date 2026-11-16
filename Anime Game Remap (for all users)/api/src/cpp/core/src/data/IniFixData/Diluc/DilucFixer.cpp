@@ -37,6 +37,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -56,7 +57,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // AND NO FACE REGISTER SWAP. That swap corrects something GI 6.x did to the shader; at
                 // 4.0 the diffuse still belongs on ps-t0, so applying it moves a correct binding to the
                 // wrong register. It has no pure-Python equivalent and the old script produces none.
@@ -73,6 +75,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -101,7 +104,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // AND NO FACE REGISTER SWAP. That swap corrects something GI 6.x did to the shader; at
                 // 4.0 the diffuse still belongs on ps-t0, so applying it moves a correct binding to the
                 // wrong register. It has no pure-Python equivalent and the old script produces none.
@@ -126,6 +130,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -136,7 +141,8 @@ namespace AGRemapCore {
                 S::moveDrawIndexed(run, objs),
                 S::fixCalls(run, objs),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

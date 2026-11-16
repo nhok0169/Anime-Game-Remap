@@ -29,6 +29,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -46,7 +47,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the three 6.1-era defaults this row predates ----
                 //
                 // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
@@ -65,6 +67,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -95,7 +98,8 @@ namespace AGRemapCore {
                 // AND ONE THING fischlHighness4_0 DOES NOT DO: the split's dress copy gets a null ib.
                 // It draws no geometry of its own, so leaving it bound to the source's index buffer has
                 // it draw the body again. The 4.0 row carries no such RegNewVals.
-                S::newVals(run, {{"dress", {{"ib", "null"}}}})
+                S::newVals(run, {{"dress", {{"ib", "null"}}}}),
+                S::carryToggles(run)
                 // ---- the three 6.1-era defaults this row predates ----
                 //
                 // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
@@ -112,6 +116,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -128,7 +133,8 @@ namespace AGRemapCore {
                 // RegNewVals({"dress": {"ib": "null"}}). This is the Jean-style null that most splits do
                 // NOT have; it is here because the row has it.
                 S::newVals(run, {{"dress", {{"ib", "null"}}}}),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

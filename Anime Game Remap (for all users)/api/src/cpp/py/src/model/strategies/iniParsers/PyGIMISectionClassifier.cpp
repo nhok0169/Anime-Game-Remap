@@ -326,6 +326,35 @@ List[Tuple[:class:`str`, :class:`str`]]
     The classified mod objects
         )doc"))
 
+        .def("identityOf", [](PyGIMISectionClassifier &self, const py::object &modObj, const std::string &modName) {
+            self.refresh();
+            const py::tuple obj = py::reinterpret_borrow<py::tuple>(modObj);
+            py::list result;
+            for (const auto &[key, value] : self.identityOf({py::str(obj[0]).cast<std::string>(), py::str(obj[1]).cast<std::string>()}, modName)) {
+                result.append(py::make_tuple(key, value));
+            }
+            return result;
+        }, py::arg("modObj"), py::arg("modName"), py::doc(R"doc(
+What a `section`_ of 'modObj' carries for this classifier to find it: the ``hash`` of its type and, for an object
+:attr:`indexKeyToModObj` tells apart by index, its ``match_first_index`` -- each read from :attr:`hashes` /
+:attr:`indices` at :attr:`version` for the mod type 'modName'. The `KVPs`_ of a `section`_ made for an object a mod does
+not have, so it matches the game's own draw
+
+Parameters
+----------
+modObj: Tuple[:class:`str`, :class:`str`]
+    The mod object
+
+modName: :class:`str`
+    The name of the mod type whose rows to read, eg. ``"Amber"``
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The ``hash`` and ``match_first_index`` `KVPs`_, each left out when its table has no row; empty for an object this
+    classifier does not find
+        )doc"))
+
         .def("__call__", [](PyGIMISectionClassifier &self, const py::object &parser, const std::string &sectionName,
                              const py::object &section, bool disjoint, const py::object &part, const py::object &kvps) {
             (void)parser;

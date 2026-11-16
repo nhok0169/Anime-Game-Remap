@@ -238,15 +238,16 @@ namespace AGRemapCore {
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::Graph& RegFillMissing<K, V, KeyHash, KeyEqual>::fillMissingGraph(
-            Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection) {
+            Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection, bool everyPart) {
         if (!fillMissing) {
             return graph;
         }
 
-        // Targets only. getKeyMissingParts also reports the sections whose verdict a parent
-        // superseded by bubbling the fill up to itself, and filling those too gives one placement
-        // per section instead of one per graph.
-        std::unordered_map<std::string, std::set<ContentPart*>> parts = graph.targetsGetKeyMissingParts(reg);
+        // Targets only, unless every part is asked for. getKeyMissingParts also reports the sections
+        // whose verdict a parent superseded by bubbling the fill up to itself, and filling those too
+        // gives one placement per section instead of one per graph.
+        std::unordered_map<std::string, std::set<ContentPart*>> parts =
+            everyPart ? graph.getKeyMissingParts(reg) : graph.targetsGetKeyMissingParts(reg);
 
         // The same part can be reachable from more than one section, and getKeyMissingParts reports
         // it under each -- fill it exactly once, matching the pure-Python original's own
@@ -256,7 +257,7 @@ namespace AGRemapCore {
             Section* section = graph.getSection(entry.first);
             for (ContentPart* part : entry.second) {
                 if (part != nullptr) {
-                    missing.insert(guardedBranchEnd(section, part));
+                    missing.insert(everyPart ? part : guardedBranchEnd(section, part));
                 }
             }
         }
@@ -558,6 +559,27 @@ namespace AGRemapCore {
         if (onlyWhenAbsent && fillMode != RegFillMissingMode::FillMissing) {
             skipRoots = rootsWithReg(graph, reg, selection);
         }
+
+        // What counts as covering a root: the register, or any of coverRegs -- see coverRegs and coverOnlyUncovered
+        if (fillMode != RegFillMissingMode::FillMissing && (coverOnlyUncovered || !coverRegs.empty())) {
+            std::unordered_map<std::string, bool> covered = graph.rootsAreFullyCovered(reg, countMissingElse);
+            for (const K& cover : coverRegs) {
+                for (const auto& [root, byCover] : graph.rootsAreFullyCovered(cover, countMissingElse)) {
+                    covered[root] = covered[root] || byCover;
+                }
+            }
+
+            bool anyUncovered = false;
+            for (const auto& [root, isCovered] : covered) {
+                anyUncovered = anyUncovered || !isCovered;
+                if (isCovered && coverOnlyUncovered) {
+                    skipRoots.insert(root);
+                }
+            }
+            if (!anyUncovered) {
+                return graph;
+            }
+        }
         const std::unordered_set<std::string>* skip = skipRoots.empty() ? nullptr : &skipRoots;
 
         // A part carrying skipWhen's KVP is never handed to the filler.
@@ -575,7 +597,7 @@ namespace AGRemapCore {
         } else if (fillMode == RegFillMissingMode::BottomCover) {
             addBottomCover(graph, reg, fill, selection, skip, countMissingElse);
         } else if (fillMode == RegFillMissingMode::FillMissing) {
-            fillMissingGraph(graph, reg, fill, selection);
+            fillMissingGraph(graph, reg, fill, selection, everyMissingPart);
         }
 
         return graph;

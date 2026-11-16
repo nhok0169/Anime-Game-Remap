@@ -19,6 +19,8 @@
 #include <utility>
 #include <vector>
 
+#include <pybind11/stl.h>
+
 #include "../../../iftemplate/PyIfContentPart.h"
 #include "../../../../constants/PyConstantEnums.h"
 #include "../regEdits/PyBaseRegEdit.h"  // reuses PyPartRanges (the "a bound Ranges, or a raw list
@@ -294,6 +296,36 @@ fill in the :class:`IfContentPart`\s with their corresponding values
 roots and every section they ``run`` -- has the register at all. A cover otherwise lands on every path of a
 section that draws on some of them (an ``if`` / ``else if`` chain with no ``else``), each variant's draw
 included. ``FillMissing`` is not affected. **Default**: ``False``
+    )doc"));
+
+    cls.def_property("coverOnlyUncovered", [](const PyRegFillMissing &self) {
+        return self.coverOnlyUncovered;
+    }, [](PyRegFillMissing &self, bool coverOnlyUncovered) {
+        self.coverOnlyUncovered = coverOnlyUncovered;
+    }, py::doc(R"doc(
+:class:`bool`: Whether a cover (``TopdownCover`` / ``BottomCover``) fills only the roots that do not bind the register
+on every path through them. A cover otherwise fills EVERY root once some root lacks it. ``FillMissing`` is not affected.
+**Default**: ``False``
+    )doc"));
+
+    cls.def_property("everyMissingPart", [](const PyRegFillMissing &self) {
+        return self.everyMissingPart;
+    }, [](PyRegFillMissing &self, bool everyMissingPart) {
+        self.everyMissingPart = everyMissingPart;
+    }, py::doc(R"doc(
+:class:`bool`: Whether ``FillMissing`` fills EVERY part that lacks the register itself, each in place, rather than only
+the parts the fill bubbles up to (one part holding all the branches that lack it, or the end of a guarded branch). Covers
+are not affected. **Default**: ``False``
+    )doc"));
+
+    cls.def_property("coverRegs", [](const PyRegFillMissing &self) {
+        return self.coverRegs;
+    }, [](PyRegFillMissing &self, std::vector<std::string> coverRegs) {
+        self.coverRegs = std::move(coverRegs);
+    }, py::doc(R"doc(
+List[:class:`str`]: Other registers ANY of which, bound on every path through a root, count as binding the register
+there too -- for a cover only. For a role the mods of one character write at different registers: a texture bound at
+either layout's register means the mod brings its own. **Default**: empty
     )doc"));
 
     cls.def_property("countMissingElse", [](const PyRegFillMissing &self) {

@@ -401,6 +401,21 @@ graphs go into every group too
 ``blendRemap``: the mod's blend buffer (``vb1`` of the section carrying a ``blend_vb`` hash), remapped onto the target's
 vertex groups by a :class:`VGRemapBlendReplace` -- in each group
         )doc")
+        .def_static("declareDownloads", &AGRC::GIMISteps::declareDownloads, py::arg("run"), ref, R"doc(
+``declareDownloads``: each game file the parser referenced (the parse-data variable :attr:`DownloadsVar`) declared as its
+``[Resource...RemapDL]`` section and fetched -- a :class:`ResRegCollect` and a :class:`FileDownloadCreate` per file --
+then each of the mod's files it bound that the .ini does not declare (:attr:`RefsVar`), a :class:`GraphCreate` of its
+section. Each is filed under ``(IniGraphModObjKeywords.Download, <its name>)`` in group 0 so every .ini the fix writes
+that references it declares it too. First in the list, before anything renames or splits the objects
+        )doc")
+        .def_readonly_static("DownloadsVar", &AGRC::GIMISteps::DownloadsVar, R"doc(
+:class:`str`: The parse-data variable a parser files the game files it references in, in the order their resources are
+declared
+        )doc")
+        .def_readonly_static("RefsVar", &AGRC::GIMISteps::RefsVar, R"doc(
+:class:`str`: The parse-data variable a parser files the mod's own files it binds and the .ini does not declare in (a
+texture a sibling .ini names), in the order they are declared
+        )doc")
         .def_static("positionEdit", [](AGRC::GIMISteps::Run& run, const py::function& filter) {
             return AGRC::GIMISteps::positionEdit(run, parseFilter(filter));
         }, py::arg("run"), py::arg("filter"), ref, R"doc(

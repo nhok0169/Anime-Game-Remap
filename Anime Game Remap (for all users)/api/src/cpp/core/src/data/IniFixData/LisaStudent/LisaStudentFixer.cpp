@@ -28,6 +28,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -43,7 +44,8 @@ namespace AGRemapCore {
                                   {"dress", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}}}),
                 S::rename(run, {}),                         // the split renamed the drawn objects
                 S::fixCalls(run, objs),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -66,6 +68,7 @@ namespace AGRemapCore {
         // because that direction gains a normal map and ORFix is the library that reads one.
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -107,7 +110,8 @@ namespace AGRemapCore {
                 S::rename(run, {}),                         // the split renamed the drawn objects
                 S::fixCalls(run, objs),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

@@ -117,6 +117,46 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<std::pair<K, V>> GIMISectionClassifier<K, V, KeyHash, KeyEqual>::identityOf(const ModObj& modObj,
+                                                                                               const K& modName) const {
+        std::vector<std::pair<K, V>> kvps;
+
+        // An object told apart by index first: the hash it shares with the others AND its own index. Asked before the
+        // hash-only map, which may hold the same hash type for the section with no index at all
+        for (const auto& [hashKey, objs] : indexKeyToModObj) {
+            for (const auto& [indexKey, obj] : objs) {
+                if (obj != modObj) {
+                    continue;
+                }
+                if (hashes_ != nullptr) {
+                    if (std::optional<V> hash = hashes_->get({modName, hashKey}, version, false)) {
+                        kvps.emplace_back(config_.hashKey, *hash);
+                    }
+                }
+                if (indices_ != nullptr) {
+                    if (std::optional<V> index = indices_->get({modName, indexKey.first, indexKey.second}, version, false)) {
+                        kvps.emplace_back(config_.matchFirstIndexKey, *index);
+                    }
+                }
+                return kvps;
+            }
+        }
+
+        for (const auto& [hashKey, obj] : hashKeyOnlyToModObj) {
+            if (obj != modObj || hashes_ == nullptr) {
+                continue;
+            }
+            if (std::optional<V> hash = hashes_->get({modName, hashKey}, version, false)) {
+                kvps.emplace_back(config_.hashKey, *hash);
+            }
+            return kvps;
+        }
+
+        return kvps;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::vector<typename GIMISectionClassifier<K, V, KeyHash, KeyEqual>::ModObj> GIMISectionClassifier<K, V, KeyHash, KeyEqual>::classify(
             const std::string& sectionName, Section* section, const Colouring& partKeys) const {
         // 'section' was unused in the pure-Python original's body; it is read now for a

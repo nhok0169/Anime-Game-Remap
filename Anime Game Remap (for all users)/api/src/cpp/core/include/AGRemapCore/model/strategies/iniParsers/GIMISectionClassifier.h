@@ -271,6 +271,24 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             What a `section`_ of 'modObj' carries for this classifier to find it: the ``hash`` of its type and, for an
+             object #indexKeyToModObj tells apart by index, its ``match_first_index`` -- each read from #hashes /
+             #indices at #version for the mod type 'modName' :raw-html:`<br />` :raw-html:`<br />`
+
+             The `KVPs`_ of a `section`_ made for an object a mod does not have, so it matches the game's own draw
+             @endrst
+             *
+             * @param modObj The mod object
+             * @param modName The name of the mod type whose rows to read, eg. ``"Amber"``
+             *
+             * @return The ``hash`` and ``match_first_index`` `KVPs`_, each left out when its table has no row; empty for an
+             *    object this classifier does not find
+             */
+            std::vector<std::pair<K, V>> identityOf(const ModObj& modObj, const K& modName) const;
+
+            /**
+             * @brief
+             @rst
              Makes a ``K`` out of one of the hash data table's own ``std::string`` keys -- the one
              thing #buildDefaultHashKeyOnlyToModObj can't do for itself, since ``K`` is not
              ``std::string`` for every instantiation (the same reason #ClassifierConfig exists)

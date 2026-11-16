@@ -61,6 +61,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", reflectionKeys("Head")},
@@ -79,7 +80,8 @@ namespace AGRemapCore {
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
                 S::texAdd(run, {"head", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -92,6 +94,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 // The dress makes room at ps-t0 for an invented normal map: ps-t0 is DUPLICATED onto
@@ -108,7 +111,8 @@ namespace AGRemapCore {
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
                 S::texAdd(run, {"dress", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -125,6 +129,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", reflectionKeys("Head")},
@@ -161,7 +166,8 @@ namespace AGRemapCore {
                 S::remapHashes(run, objs),
                 S::faceSwap(run),
                 // ...and the normal map Kirara reads on ps-t0, which this skin never had.
-                S::texAdd(run, {"head", "ps-t0", "NormMap", TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                S::texAdd(run, {"head", "ps-t0", "NormMap", TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

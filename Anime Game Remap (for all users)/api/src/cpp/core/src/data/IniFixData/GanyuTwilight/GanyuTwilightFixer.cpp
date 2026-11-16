@@ -45,6 +45,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", headRem},
@@ -59,7 +60,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", {IniKeywords::TexFxTransparency0}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -78,6 +80,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", headRem},
@@ -87,7 +90,8 @@ namespace AGRemapCore {
                 S::remapRegs(run, {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}}}),
                 S::rename(run, S::targetsOf(objs)),
                 S::fixCalls(run, objs),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -106,6 +110,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 // The head's normal map goes -- Ganyu has no slot for it -- along with the reflection
@@ -130,7 +135,8 @@ namespace AGRemapCore {
                 // that the shift has put it there (TN.0 rather than TN.1).
                 S::fixCalls(run, objs, {{"head", {IniKeywords::NNFixPath, IniKeywords::TexFxTransparency0}}}),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

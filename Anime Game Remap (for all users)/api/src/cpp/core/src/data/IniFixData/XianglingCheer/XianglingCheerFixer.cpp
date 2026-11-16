@@ -58,6 +58,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
@@ -71,7 +72,8 @@ namespace AGRemapCore {
                                        {"dress", std::vector<std::string>{}}}),
                 S::remapHashes(run, objs),
                 // The split's head copy keeps no index buffer of its own.
-                S::newVals(run, {{"head", {{"ib", "null"}}}})
+                S::newVals(run, {{"head", {{"ib", "null"}}}}),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -118,6 +120,7 @@ namespace AGRemapCore {
         // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries.
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::positionEdit(run, [OffsetY, OffsetZ](const BufLineData& line, long long, double, long long) {
@@ -154,7 +157,8 @@ namespace AGRemapCore {
                 // copy above, and letting the head index range draw it as well puts a second copy of the
                 // same triangles in the same place.
                 S::newVals(run, {{"head", {{IniKeywords::Ib, "null"}}}}),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

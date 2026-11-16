@@ -19,6 +19,7 @@
 #include <tuple>
 #include <unordered_set>
 
+#include "AGRemapCore/constants/IniGraphModObjKeywords.h"
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/constants/RegDelimitedAddMode.h"
 #include "AGRemapCore/model/IniNamingTools.h"
@@ -30,11 +31,13 @@
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegFillMissing.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegSurroundedAdd.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCreate.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IterGraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResRegCollect.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileDownloadEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/PositionEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/TexEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h"
@@ -43,6 +46,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 #include "AGRemapCore/model/strategies/iniParsers/BaseIniParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
 #include "AGRemapCore/tools/StringTools.h"
 
 
@@ -171,10 +175,6 @@ namespace AGRemapCore {
         return [steps = std::move(steps), hiddenObjs = std::move(hiddenObjs), copyPreamble = std::move(copyPreamble)](
                    BaseIniParser<>* parser, const std::string& toModName, std::optional<int> modTypeId) {
             auto fixer = std::make_shared<TemplateFixer>(parser, toModName, modTypeId);
-            if (parser != nullptr && !parser->parseData().carriedSections().empty()) {
-                fixer->appendedSections = parser->parseData().carriedSections();
-                fixer->appendedSectionsInCopies = true;
-            }
             for (const std::string& obj : hiddenObjs) {
                 fixer->hiddenModObjs.insert(objOf(obj));
             }
@@ -258,6 +258,104 @@ namespace AGRemapCore {
         });
         step->name = "blendRemap";
         return keep(run, std::move(step));
+    }
+
+
+    GIMISteps::Step* GIMISteps::declareDownloads(Run& run) {
+        // read when the step runs: the parser has filed them by then
+        auto step = std::make_unique<EachGroup>([&run](std::size_t group, EachGroup::GraphGroups&) {
+            EachGroup::GroupEdits edits;
+            const auto* parser = run.fixer.getParser();
+            const auto* downloads = parser == nullptr ? nullptr
+                                  : parser->parseData().variables().find<std::vector<Download>>(DownloadsVar);
+            if (group != 0 || parser == nullptr) {
+                return edits;
+            }
+
+            for (const Download& download : downloads == nullptr ? std::vector<Download>{} : *downloads) {
+                FileDownloadCreate<>::File file;
+                file.keys = download.keys;
+                file.file = download.file;
+                file.url = download.url;
+                auto* create = keep(run, std::make_unique<FileDownloadCreate<>>(
+                    GraphId(0, IniGraphModObjKeywords::Download, download.name),
+                    std::unordered_map<std::string, FileDownloadCreate<>::File>{{download.resource, std::move(file)}},
+                    TemplateFixer::resEditConfig()));
+
+                const GraphId src(0, download.obj.first, download.obj.second);
+                auto collect = std::make_unique<Collector>();
+                collect->srcRegs = {{src, download.reg}};
+                collect->resEdits = {{"download", create}};
+                collect->resPredicates[src] = [resource = download.resource](const std::string&, const std::string& val,
+                                                                             const Collector::IterData&) {
+                    return StringTools::strip(val) == resource;
+                };
+                edits.borrowed.push_back(keep(run, std::move(collect)));
+            }
+
+            // then the mod's own files the parser bound and no section declares
+            const auto* refs = parser->parseData().variables().find<std::vector<Ref>>(RefsVar);
+            for (const Ref& ref : refs == nullptr ? std::vector<Ref>{} : *refs) {
+                TemplateFixer::Section* section = keep(run, TemplateFixer::makeSection(ref.name, ref.keys));
+                auto create = std::make_unique<GraphCreate<>>(GraphId(0, IniGraphModObjKeywords::Download, ref.name), nullptr);
+                create->runConfig = TemplateFixer::sectionRunConfig();
+                create->sectionsOf = [section](std::size_t group) {
+                    return group == 0 ? std::vector<TemplateFixer::Section*>{section} : std::vector<TemplateFixer::Section*>{};
+                };
+                edits.borrowed.push_back(keep(run, std::move(create)));
+            }
+            return edits;
+        });
+        step->name = "declareDownloads";
+        return keep(run, std::move(step));
+    }
+
+
+    GIMISteps::Step* GIMISteps::carryToggles(Run& run) {
+        // read when the step runs: the parser has filed them by then, and every group exists
+        auto step = std::make_unique<EachGroup>([&run](std::size_t group, EachGroup::GraphGroups&) {
+            EachGroup::GroupEdits edits;
+            const auto* parser = run.fixer.getParser();
+            if (group != 0 || parser == nullptr) {
+                return edits;
+            }
+
+            const auto* carried = parser->parseData().variables().find<std::vector<Ref>>(CarriedVar);
+            std::size_t ind = 0;
+            for (const Ref& ref : carried == nullptr ? std::vector<Ref>{} : *carried) {
+                TemplateFixer::Section* section = keep(run, TemplateFixer::makeSection(ref.name, ref.keys));
+                auto create = std::make_unique<GraphCreate<>>(
+                    GraphId(0, "", "carriedRemap" + std::to_string(ind++)), nullptr);
+                create->runConfig = TemplateFixer::sectionRunConfig();
+                create->sectionsOf = [section](std::size_t) { return std::vector<TemplateFixer::Section*>{section}; };
+                edits.borrowed.push_back(keep(run, std::move(create)));
+            }
+            return edits;
+        });
+        step->name = "carryToggles";
+        return keep(run, std::move(step));
+    }
+
+
+    std::optional<std::vector<std::pair<std::string, std::string>>> GIMISteps::parsedResource(
+            const IniParseData& data, const std::string& resource) {
+        if (const auto* downloads = data.variables().find<std::vector<Download>>(DownloadsVar)) {
+            for (const Download& download : *downloads) {
+                if (download.resource == resource) {
+                    std::vector<std::pair<std::string, std::string>> keys{{IniKeywords::Filename, download.file}};
+                    keys.insert(keys.end(), download.keys.begin(), download.keys.end());
+                    return keys;
+                }
+            }
+        }
+        if (const auto* refs = data.variables().find<std::vector<Ref>>(RefsVar)) {
+            for (const Ref& ref : *refs) {
+                if (ref.name == resource) {
+                    return ref.keys;
+                }
+            }
+        }
+        return std::nullopt;
     }
 
 

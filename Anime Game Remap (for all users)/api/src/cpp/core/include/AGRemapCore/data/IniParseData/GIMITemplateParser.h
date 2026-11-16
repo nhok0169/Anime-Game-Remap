@@ -194,10 +194,11 @@ namespace AGRemapCore {
              @rst
              Declares each sibling texture a binding names as a resource of this file's own: those #textureBindings (or
              #addBound) name, and every one an adopted `section`_ needs (#adoptedRefs). A resource the file already
-             declares -- a previous fix's, read before its undo -- is kept as it is
+             declares -- a previous fix's, read before its undo -- is kept as it is. Each one's name and `KVPs`_ go in
+             #siblingRefDecls_; with 'declare' false that is all, for a fix that declares them itself
              @endrst
              */
-            void declareSiblingRefs();
+            void declareSiblingRefs(bool declare = true);
 
             /**
              * @brief
@@ -243,6 +244,11 @@ namespace AGRemapCore {
              * @brief The graphs #declareSiblingRefs built of the resources it declared
              */
             std::vector<std::pair<std::string, Graph*>> refGraphs_;
+
+            /**
+             * @brief Each resource #declareSiblingRefs found the mod binds, as its name and `KVPs`_, in order
+             */
+            std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>> siblingRefDecls_;
 
             /**
              * @brief Whether the file overrides one of the character's textures by hash itself

@@ -80,6 +80,7 @@ namespace AGRemapCore {
 
         return S::fixer([=](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", reflectionKeys("Head")},
@@ -91,7 +92,8 @@ namespace AGRemapCore {
                                              {"ps-t2", {{"ps-t1", &RegValChecks::isLightMap}}, true}}}}),
                 S::rename(run, S::targetsOf(objs)),
                 S::fixCalls(run, objs),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -106,6 +108,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"dress", "ps-t2", "WhitenLightMap", &whitenLightMap}),
                 S::firstIndex(run, objs),
@@ -121,7 +124,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -136,6 +140,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // ---- the face keeps its diffuse AND gets an alpha-1 copy beside it ----
                 //
@@ -180,7 +185,8 @@ namespace AGRemapCore {
                                        {"body", {IniKeywords::ORFixPath, IniKeywords::TexFxTransparency0}},
                                        {"dress", {IniKeywords::NNFixPath, IniKeywords::TexFxTransparency0}}}),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

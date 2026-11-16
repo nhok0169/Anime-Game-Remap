@@ -47,6 +47,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // Declared against ps-t0, the register the diffuse sits on BEFORE the shift -- the
                 // collectors run before the register edits. See ganyu6_1.
@@ -65,7 +66,8 @@ namespace AGRemapCore {
                 // ---- the 6.1-era defaults, and 5.x's own draw-call move ----
                 // (no face swap)
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -78,6 +80,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // ps-t1 now holds what ps-t0 held, and that copy is the one darkened.
                 S::texEdit(run, objs, {"head", "ps-t1", "DarkDiffuse", &DarkDiffuse::edit}),
@@ -94,7 +97,8 @@ namespace AGRemapCore {
                 // ---- what this row does with the 6.1-era defaults ----
                 // (no face swap)
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -112,6 +116,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // The head's diffuse is darkened on the way over. Declared against ps-t0, which is where it
                 // sits when the collectors run -- they go before the register edits, so this names the
@@ -143,7 +148,8 @@ namespace AGRemapCore {
                 S::faceSwap(run),
                 // ...and the normal map that fills the slot the shift vacated.
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }

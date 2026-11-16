@@ -344,8 +344,8 @@ class PythonParityTest(unittest.TestCase):
             FRB.CppStrategyOverrides.clear()
 
         # the list handed over is the whole fix: the GIMISteps the row is made of, by name
-        self.assertEqual(seen, ["blendRemap", "firstIndex", "removeFixCalls", "rename", "moveDrawIndexed", "fixCalls",
-                                "remapHashes", "faceSwap"])
+        self.assertEqual(seen, ["declareDownloads", "blendRemap", "firstIndex", "removeFixCalls", "rename", "moveDrawIndexed", "fixCalls",
+                                "remapHashes", "faceSwap", "carryToggles"])
         self.assertEqual(dict(service.stats.ini.skipped), {})
         with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as file:
             text = file.read()

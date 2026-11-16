@@ -49,6 +49,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 // Three removals, and that is the entire row. Everything nilouBreeze5_4 does -- the
@@ -58,7 +59,8 @@ namespace AGRemapCore {
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
                                        {"body", std::vector<std::string>{}},
                                        {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs)
+                S::remapHashes(run, objs),
+                S::carryToggles(run)
                 // ---- the 6.1-era defaults ----
                 // (no face swap)
             };
@@ -73,6 +75,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", {"ps-t3"}}, {"body", {"ps-t3"}}, {"dress", {"ps-t3"}}}),
@@ -95,7 +98,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"body", "ps-t0", "NormMap",
                                TexCreator(NormalMapSize5_4, NormalMapSize5_4, Colours::NormalMapPurple2)}),
                 S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize5_4, NormalMapSize5_4, Colours::NormalMapPurple2)})
+                               TexCreator(NormalMapSize5_4, NormalMapSize5_4, Colours::NormalMapPurple2)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -108,6 +112,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 // All three the same: drop ps-t3, then make room at ps-t0 for a normal map by
@@ -132,7 +137,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"body", "ps-t0", "NormMap",
                                TexCreator(NormalMapSize4x, NormalMapSize4x, Colours::NormalMapYellow)}),
                 S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize4x, NormalMapSize4x, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize4x, NormalMapSize4x, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -153,6 +159,7 @@ namespace AGRemapCore {
         // stripping the mod's own ORFix/NNFix calls first (the row's ORFixCompleteRemoval).
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::firstIndex(run, objs),
                 // Nilou does not read ps-t3 on any of the three. NilouBreeze binds one, and a register the
@@ -162,7 +169,8 @@ namespace AGRemapCore {
                 S::rename(run, S::targetsOf(objs)),
                 S::fixCalls(run, objs),
                 S::remapHashes(run, objs),
-                S::faceSwap(run)
+                S::faceSwap(run),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

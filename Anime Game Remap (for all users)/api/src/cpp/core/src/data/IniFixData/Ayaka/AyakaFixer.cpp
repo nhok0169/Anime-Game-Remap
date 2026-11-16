@@ -90,6 +90,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),
@@ -114,7 +115,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
                                TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
                 S::texAdd(run, {"body", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -130,6 +132,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),
@@ -152,7 +155,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
                                TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
                 S::texAdd(run, {"body", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -167,6 +171,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),
@@ -187,7 +192,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
                                TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
                 S::texAdd(run, {"body", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)})
+                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -203,6 +209,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),
                 // Three edits, all named separately by the pure-Python row's single RegTexEdit.
                 // One edit per OBJECT, as ayaka4_0's PARSE row declares them -- head/ps-t0,
@@ -229,7 +236,8 @@ namespace AGRemapCore {
                 S::texAdd(run, {"head", "ps-t0", "NormalMap",
                                TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)}),
                 S::texAdd(run, {"body", "ps-t0", "NormalMap",
-                               TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)})
+                               TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)}),
+                               S::carryToggles(run)
             };
         }, {"face"});
     }
@@ -241,6 +249,7 @@ namespace AGRemapCore {
 
         return S::fixer([objs](S::Run& run) {
             return S::Steps{
+                S::declareDownloads(run),
                 S::blendRemap(run),                         // her blend buffer onto AyakaSpringbloom's vertex groups
 
                 // three texture edits, on the registers they sit at BEFORE the register shift below
@@ -265,7 +274,8 @@ namespace AGRemapCore {
 
                 // the flat normal map the skin reads on ps-t0, which Ayaka never had
                 S::texAdd(run, {"head", "ps-t0", "NormalMap", TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
-                S::texAdd(run, {"body", "ps-t0", "NormalMap", TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)})
+                S::texAdd(run, {"body", "ps-t0", "NormalMap", TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}),
+                S::carryToggles(run)
             };
         }, {"face"});
     }

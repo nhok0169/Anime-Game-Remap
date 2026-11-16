@@ -596,9 +596,18 @@ classic-shape GI rows return `GIMISteps::fixer(...)` with their steps written ou
 `S::faceSwap`, ...). Each step is ONE step built from bound edits, and the row's splits list is the one source of where
 each object goes. Bound to Python the same way (`FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])`). A/B'd SAME on 367
 synthetic and 132 real classic-character folders; the literal acceptance lists are `Tools/Misc/Prototypes/amberList.py`
-and `ayakaList.py`. The GI PARSER and the two multi-component templates are still templates. See
+and `ayakaList.py`. See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS A LIST OF `GIMISteps` NOW",
 which also maps every old config field to its step for reading older notes.
+**AND SO IS THE CLASSIC GI PARSER (2026-11-16): `makeGIMICharParser`, `GIMICharParserConfig` and `GIMICharParser.{h,cpp}`
+ARE GONE.** All 57 classic parse rows return `GIMIParseSteps::parser(...)` with eight literal steps (`readRecolours`,
+`readAdoptions`, `adopt`, `chooseDownloads`, `fillDownloads`, `bindRecolours`, `declareRefs`, `recolourDraw`) over a
+downloads table from `GIMIParseSteps::standardDownloads`. A step that DECIDES files a record in the parse data
+(`GraphVarApply`); a step that EDITS builds library edits (`RegFillMissing`, `RegIfTemplateAdd`, `GraphCreate`) from
+those records; the fixer reads the same records (`DownloadsVar`, `RefsVar`, `RecoloursVar`, `RecolourOnlyVar`, ...).
+Bound as `FixRaidenBoss2.GIMIParseSteps`; SAME on the linked, 503-folder synthetic and 132-folder real sweeps with
+downloads ON. The two multi-component templates are still templates. See Creating Remaps' "A CLASSIC GI PARSER IS A
+LIST OF `GIMIParseSteps` NOW".
 
 **A FIXER IS A LIST OF EDITS, NOT A PROGRAM (the maintainer, 2026-10-27 -- the SECOND time they have had to say
 it, after the Chisa remap).** The intended shape of every fixer, template or not, is a composition of the

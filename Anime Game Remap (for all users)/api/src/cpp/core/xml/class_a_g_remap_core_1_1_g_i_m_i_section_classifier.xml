@@ -162,7 +162,7 @@ thing #buildDefaultHashKeyOnlyToModObj can&apos;t do for itself, since ``K`` is 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="279" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="279" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="297" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="297" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -225,7 +225,7 @@ thing #buildDefaultHashKeyOnlyToModObj can&apos;t do for itself, since ``K`` is 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="343" column="20" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="343" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="361" column="20" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="361" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a23970d616cfd7bfa1ba5d09f13fc98fa" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
@@ -239,7 +239,7 @@ thing #buildDefaultHashKeyOnlyToModObj can&apos;t do for itself, since ``K`` is 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="344" column="20" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="344" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="362" column="20" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="362" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af05e85730385f11cc9c82ee1540a75e9" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::optional&lt; K &gt; &gt;</type>
@@ -253,7 +253,7 @@ thing #buildDefaultHashKeyOnlyToModObj can&apos;t do for itself, since ``K`` is 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="345" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="345" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="363" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="363" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aadbf0a2c6066cbfa5d3a52f06ccca954" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::optional&lt; K &gt; &gt;</type>
@@ -267,7 +267,7 @@ thing #buildDefaultHashKeyOnlyToModObj can&apos;t do for itself, since ``K`` is 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="346" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="346" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="364" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="364" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a2589263d7a7e425c5434c367c043d867" prot="private" static="no" mutable="no">
         <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_section_classifier_1_1_classifier_config" kindref="compound">ClassifierConfig</ref></type>
@@ -281,7 +281,7 @@ thing #buildDefaultHashKeyOnlyToModObj can&apos;t do for itself, since ``K`` is 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="347" column="30" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="347" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="365" column="30" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="365" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -330,7 +330,7 @@ keys run through &apos;makeKey&apos;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="290" column="39"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="308" column="39"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aaeb5425d59dc23cc0a1b3286ef7088f0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_map&lt; K, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a8364eb1b4c35b71889e6dbf6a50a5ea9" kindref="member">IndexModObjs</ref>, KeyHash, KeyEqual &gt;</type>
@@ -362,7 +362,7 @@ keys and its inner #IndexKey\\s run through &apos;makeKey&apos;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="301" column="39"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="319" column="39"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a94b7cbfa32e2ff54c9f3c3ed0ce43ec3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a6aa747225c042bc4e18dc9a59b74a3ad" kindref="member">GIMISectionClassifier</ref>&lt; K, V, KeyHash, KeyEqual &gt; &gt;</type>
@@ -446,7 +446,7 @@ reached
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="329" column="36"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="347" column="36"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a81c12542ed0e94390fc60597b24ea9af" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a6aa747225c042bc4e18dc9a59b74a3ad" kindref="member">GIMISectionClassifier</ref>&lt; K, V, KeyHash, KeyEqual &gt; &gt;</type>
@@ -488,7 +488,7 @@ reached
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="339" column="36"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="357" column="36"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -806,6 +806,55 @@ Classifies which mod objects a particular :cpp:class:`IfContentPart` belongs to
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="269" column="25"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ac03a5043285a13d52c57a98bdfd2fe7a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::pair&lt; K, V &gt; &gt;</type>
+        <definition>std::vector&lt; std::pair&lt; K, V &gt; &gt; AGRemapCore::GIMISectionClassifier&lt; K, V, KeyHash, KeyEqual &gt;::identityOf</definition>
+        <argsstring>(const ModObj &amp;modObj, const K &amp;modName) const</argsstring>
+        <name>identityOf</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier::identityOf</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &amp;</type>
+          <declname>modObj</declname>
+        </param>
+        <param>
+          <type>const K &amp;</type>
+          <declname>modName</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What a `section`_ of &apos;modObj&apos; carries for this classifier to find it: the ``hash`` of its type and, for an
+object #indexKeyToModObj tells apart by index, its ``match_first_index`` -- each read from #hashes /
+#indices at #version for the mod type &apos;modName&apos; :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The `KVPs`_ of a `section`_ made for an object a mod does not have, so it matches the game&apos;s own draw
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modObj</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>modName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the mod type whose rows to read, eg. <computeroutput>"Amber"</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The <computeroutput>hash</computeroutput> and <computeroutput>match_first_index</computeroutput> <computeroutput>KVPs</computeroutput>_, each left out when its table has no row; empty for an object this classifier does not find </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="287" column="25"/>
+      </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1afb64bee6016cd849fe5f584761b90d41" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -832,7 +881,7 @@ Classifies which mod objects a particular :cpp:class:`IfContentPart` belongs to
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="353" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="371" column="25"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -922,7 +971,7 @@ the `section`_ is *called*&quot;) is the fallback used when there&apos;s nothing
         <link refid="class_a_g_remap_core_1_1_mod_mapped_assets"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="75" column="5" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="75" bodyend="355"/>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="75" column="5" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="75" bodyend="373"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>Assets</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a94b7cbfa32e2ff54c9f3c3ed0ce43ec3" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>buildDefaultClassifier</name></member>
@@ -940,6 +989,7 @@ the `section`_ is *called*&quot;) is the fallback used when there&apos;s nothing
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1adccc0e512b019106f2d275dd41ea2e63" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>hashKeyOnlyToModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ab8f5b205590fc586d68d67a9eda07188" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>hashNonVersionVals</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af05e85730385f11cc9c82ee1540a75e9" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>hashNonVersionVals_</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ac03a5043285a13d52c57a98bdfd2fe7a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>identityOf</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af8c9fa63ba0f843e5cad4e06403f6379" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>IndexKey</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad69547d9c69f2693d84673ff48317dcb" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>indexKeyToModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a8364eb1b4c35b71889e6dbf6a50a5ea9" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISectionClassifier</scope><name>IndexModObjs</name></member>

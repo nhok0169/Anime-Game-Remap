@@ -71,12 +71,71 @@ Ayaka differs only in the names of her three edited textures, because `TexReplac
 is not bound yet. **Python** has the same steps: `FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])` takes a Python
 function returning the list, and `overrideScript.py --ab` (GanyuTwilight) is identical to the compiled row through it.
 
-**Still a template, still to do:** the parser (`makeGIMICharParser`, whose recolour and sibling-`.ini` handling is about 600
-lines hidden in overrides), and the two multi-component templates (`makeGIMIComponentFixer`, `makeGIMIMergeFixer`).
+**Still a template, still to do:** the two multi-component templates (`makeGIMIComponentFixer`, `makeGIMIMergeFixer`).
+The parser is a list since 2026-11-16 -- see the next section.
 **Binding gaps this found**: `TexReplace.modObj`; `GIMIObjPartFilter.filter` / `hashTypeParts` return callables that
 BORROW the filter (a filter that was a local variable goes away, and the predicate silently matches nothing; call
 `fixer.keepAlive(filter)`); the `DownloadTools` helpers (`make`, `bufResourceKVPs`, `ibResourceKVPs`,
 `vertexCountOf`); and `RegFillMissing.skipWhen` only as a property, not a constructor argument.
+
+<br>
+
+## A CLASSIC GI PARSER IS A LIST OF `GIMIParseSteps` NOW (2026-11-16)
+
+`makeGIMICharParser`, `GIMICharParserConfig` and `GIMICharParser.{h,cpp}` are gone. Every classic-shape GI parse row (57
+functions in `core/src/data/IniParseData/<Name>/<Name>Parser.cpp`) is now this, with only the `StandardFiles` values
+differing per character:
+
+```cpp
+GIMIParseSteps::StandardFiles config{};
+config.modTypeId = ModTypeId::AmberCN;
+config.folder = "AmberCN";  config.version = "4_0";  config.prefix = "AmberCN";
+config.drawnObjs = {"head", "body"};
+config.texcoordStride = 12;
+
+using P = GIMIParseSteps;
+const P::Files files = P::standardDownloads(config);
+return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+    return P::Steps{
+        P::readRecolours(run, files), P::readAdoptions(run), P::adopt(run),
+        P::chooseDownloads(run, files), P::fillDownloads(run), P::bindRecolours(run),
+        P::declareRefs(run), P::recolourDraw(run)};
+});
+```
+
+**Two kinds of step.** A DECISION (`readRecolours`, `readAdoptions`, `chooseDownloads`, `declareRefs`) is a
+`GraphVarApply` that reads the `.ini` and files a record in `IniParseData::variables()`. An EDIT (`adopt`,
+`fillDownloads`, `bindRecolours`, `recolourDraw`) is an `IterGraphGroupEdit` that builds the library's edits for group 0
+from those records when it runs. The records are the contract with the fixer: `GIMISteps::DownloadsVar` / `RefsVar` /
+`CarriedVar` / `RecoloursVar` / `AdoptedVar` / `GivenAwayVar`, and `GIMIParseSteps::FilesVar` (the `File`s this parse
+references) / `RecolourOnlyVar` (a `bool`, read by the component fixer -- it replaced `IniParseData::isRecolourOnly`, and
+`CarriedVar` replaced `IniParseData::carriedSections`). **The give-away (an object a sibling `.ini` draws) is still a
+CLASSIFICATION rule**, filed in `getSectionTargets` before classifying, not a step: it decides which graphs exist.
+
+**The downloads are a TABLE, not flags.** `standardDownloads` writes one `File` per (object, register) -- per drawn object
+its normal map (if `objRegs` names one), diffuse, light map (unless in `objsWithoutLightMap`) and `ib`; then the face
+diffuse; then blend / position / texcoord. A character that differs edits the table (`P::find`, `P::drop`) before the
+list. Old config fields, for reading older notes:
+
+| `GIMICharParserConfig` field | now |
+| --- | --- |
+| `downloadCharFolder` / `downloadVersionFolder` / `downloadPrefix` | `StandardFiles::folder` / `version` / `prefix` |
+| `drawnObjs`, `texcoordStride`, `positionStride`, `blendStride`, `objsWithoutLightMap` | same names on `StandardFiles` |
+| `objDownloadRegs` (`ObjDownloadRegs`, its `coverRegs`) | `StandardFiles::objRegs` (`ObjRegs`, its `coverRegs`) |
+| `faceDownload` / `faceDownloadVersionFolder` / `faceDownloadPrefix` | `face` / `faceVersion` / `facePrefix` |
+
+The old helpers (`dropUndrawnObjDownloads`, `dropUnneededObjDownloads`, `carryCondition`, ...) are methods of the
+file-local `GIMIParseSteps::Parser` in `GIMIParseSteps.cpp` under the same names; `adoptSiblingObjs` became
+`readAdoptions` + `adopt` (adoption runs AFTER classification since the same refactor).
+
+**Python:** `FixRaidenBoss2.GIMIParseSteps.parser(modTypeId, drawnObjs, steps)` takes a Python function returning the
+list, exactly as `GIMISteps.fixer` does; `test_PythonParity.py` builds AmberCN's parser that way and matches the compiled
+row, and the component prototypes build their classic half with `GIMIParseSteps.standardDownloads`. **A lambda nested
+inside a pybind binding lambda crashed MSVC (C1001) in `PyGIMICharBuilders.cpp`** -- the bodies are named functions bound
+with `std::bind`; do the same when adding to that file. Checked with downloads ON (`regressBuilds.py --download normal`):
+the linked corpus, 503 synthetic and 132 real folders SAME but JeanSeaRecolour's known section order; Unit Tester 3007 OK;
+Integration Tester its 7 baseline failures. `amberList.py` / `ayakaList.py` keep their own generic-edit parser lists on
+purpose (they test the fixer side without any template).
 
 <br>
 
@@ -10005,6 +10064,10 @@ geometry and hides the originals, is written by hand:
 
 - `data/IniParseData/GIMICharParser.h` — `makeGIMICharParser(GIMICharParserConfig)`
 - `data/IniFixData/GIMICharFixer.h` — `makeGIMICharFixer(GIMICharFixerConfig)`
+
+(**Both are gone** -- the parser is `GIMIParseSteps` since 2026-11-16 and the fixer `GIMISteps` since 2026-11-15; see
+the first two sections of this file. The config below is the old shape; its fields map one to one onto
+`GIMIParseSteps::StandardFiles`.)
 
 All 43 use `makeGIMICharParser`; 42 of them use `makeGIMICharFixer`, and the forty-third (Yelan)
 uses its multi-component sibling `makeGIMIComponentFixer` on the fix side while still taking the

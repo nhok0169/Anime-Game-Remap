@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMISteps::Download</compoundname>
+    <includes refid="_g_i_m_i_steps_8h" local="no">GIMISteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a5fba5e8dc17164fe876b5c94a397ac8a" prot="public" static="no" mutable="no">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>std::pair&lt;std::string, std::string&gt; AGRemapCore::GIMISteps::Download::obj</definition>
+        <argsstring></argsstring>
+        <name>obj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Download::obj</qualifiedname>
+        <briefdescription>
+<para>the mod object referencing it, eg. <computeroutput>("", "head")</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="155" column="27" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a9afdd16458c7b7d1bf2674da78a74c9a" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Download::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Download::reg</qualifiedname>
+        <briefdescription>
+<para>the register it is bound at </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="156" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1add6d83f2fea41bac2557155c92b319b7" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Download::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Download::name</qualifiedname>
+        <briefdescription>
+<para>its name, eg. <computeroutput>"HeadDiffuse"</computeroutput>: its graph is <computeroutput>(<ref refid="class_a_g_remap_core_1_1_ini_graph_mod_obj_keywords_1a730b5a74cd6f071e06c3b05246ebf547" kindref="member">IniGraphModObjKeywords::Download</ref>, <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1add6d83f2fea41bac2557155c92b319b7" kindref="member">name</ref>)</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="157" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a13a9c6a28ee40999bf78cf6c59b207b5" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Download::resource</definition>
+        <argsstring></argsstring>
+        <name>resource</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Download::resource</qualifiedname>
+        <briefdescription>
+<para>the <computeroutput>[Resource...RemapDL]</computeroutput> <computeroutput>section</computeroutput>_ naming it </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="158" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a5d6e7a367d1dca359fdddec558dc1029" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::GIMISteps::Download::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Download::keys</qualifiedname>
+        <briefdescription>
+<para>that <computeroutput>section</computeroutput>_&apos;s <computeroutput>KVPs</computeroutput>_ besides <computeroutput>filename</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="159" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a42284bb244e2188bf3a14d8da476a70d" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Download::file</definition>
+        <argsstring></argsstring>
+        <name>file</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Download::file</qualifiedname>
+        <briefdescription>
+<para>its file, relative to the <computeroutput>.ini</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="160" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1af780c3a33c9a0ce5ff427124ada5f84c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Download::url</definition>
+        <argsstring></argsstring>
+        <name>url</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Download::url</qualifiedname>
+        <briefdescription>
+<para>where it is downloaded from </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="161" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+One of the game&apos;s own files a mod may leave out, which the parser references where it does (``RemapDL``) and
+:cpp:func:`declareDownloads` declares and fetches
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="154" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="154" bodyend="162"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a42284bb244e2188bf3a14d8da476a70d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Download</scope><name>file</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a5d6e7a367d1dca359fdddec558dc1029" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Download</scope><name>keys</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1add6d83f2fea41bac2557155c92b319b7" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Download</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a5fba5e8dc17164fe876b5c94a397ac8a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Download</scope><name>obj</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a9afdd16458c7b7d1bf2674da78a74c9a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Download</scope><name>reg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1a13a9c6a28ee40999bf78cf6c59b207b5" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Download</scope><name>resource</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download_1af780c3a33c9a0ce5ff427124ada5f84c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Download</scope><name>url</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

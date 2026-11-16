@@ -124,7 +124,6 @@
     <innerclass refid="class_a_g_remap_core_1_1_fischl_highness_fixer" prot="public">AGRemapCore::FischlHighnessFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_fischl_highness_parser" prot="public">AGRemapCore::FischlHighnessParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_fischl_parser" prot="public">AGRemapCore::FischlParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_steps" prot="public">AGRemapCore::GIMISteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_shaders" prot="public">AGRemapCore::GameShaders</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_type" prot="public">AGRemapCore::GameType</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_type_id_tools" prot="public">AGRemapCore::GameTypeIdTools</innerclass>
@@ -136,14 +135,15 @@
     <innerclass refid="class_a_g_remap_core_1_1_generator" prot="public">AGRemapCore::Generator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_builder" prot="public">AGRemapCore::GIBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_api_normalizer" prot="public">AGRemapCore::GIMIApiNormalizer</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_char_parser_config" prot="public">AGRemapCore::GIMICharParserConfig</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config" prot="public">AGRemapCore::GIMIComponentFixerConfig</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config" prot="public">AGRemapCore::GIMIComponentParserConfig</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_fixer" prot="public">AGRemapCore::GIMIFixer</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config" prot="public">AGRemapCore::GIMIMergeFixerConfig</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter" prot="public">AGRemapCore::GIMIObjPartFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_parser" prot="public">AGRemapCore::GIMIParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_parse_steps" prot="public">AGRemapCore::GIMIParseSteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier" prot="public">AGRemapCore::GIMISectionClassifier</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_steps" prot="public">AGRemapCore::GIMISteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser" prot="public">AGRemapCore::GIMITemplateParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_ini_classifiers" prot="public">AGRemapCore::GlobalIniClassifiers</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_ini_remove_builders" prot="public">AGRemapCore::GlobalIniRemoveBuilders</innerclass>
@@ -344,6 +344,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_reg_delimited_add" prot="public">AGRemapCore::RegDelimitedAdd</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_fill_missing" prot="public">AGRemapCore::RegFillMissing</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_if_template_add" prot="public">AGRemapCore::RegIfTemplateAdd</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_region_filter" prot="public">AGRemapCore::RegionFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_new_vals" prot="public">AGRemapCore::RegNewVals</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_part_edit" prot="public">AGRemapCore::RegPartEdit</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_remap" prot="public">AGRemapCore::RegRemap</innerclass>
@@ -2247,7 +2248,7 @@ the mod is being fixed onto
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" line="20" column="22" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" bodystart="20" bodyend="122" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphTextures.h" declline="34" declcolumn="22"/>
+        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" line="20" column="22" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" bodystart="20" bodyend="123" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphTextures.h" declline="34" declcolumn="22"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1af9d959b1e6776f8f06ff2455c63126f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
@@ -2339,7 +2340,7 @@ keyed by that component&apos;s own :cpp:enum:`ModTypeId`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/GIMIComponentFixer.cpp" line="2401" column="28" bodyfile="src/data/IniFixData/GIMIComponentFixer.cpp" bodystart="2401" bodyend="2405" declfile="include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h" declline="803" declcolumn="28"/>
+        <location file="src/data/IniFixData/GIMIComponentFixer.cpp" line="2457" column="28" bodyfile="src/data/IniFixData/GIMIComponentFixer.cpp" bodystart="2457" bodyend="2461" declfile="include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h" declline="803" declcolumn="28"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a6b7f466c05086ab110d37ffdefb77645" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2713,7 +2714,7 @@ mod&apos;s files are
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" bodystart="19" bodyend="94" declfile="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaTextures.h" declline="34" declcolumn="22"/>
+        <location file="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" bodystart="19" bodyend="96" declfile="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaTextures.h" declline="34" declcolumn="22"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a0b98826622962dae0367d431c7e7a700" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
@@ -2780,7 +2781,7 @@ as one step -- then ``shaderFiles``, ``fixFiles``, ``latch`` and ``texEdits``. C
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/WWMIFixer.cpp" line="4622" column="28" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="4622" bodyend="4624" declfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" declline="2375" declcolumn="28"/>
+        <location file="src/data/IniFixData/WWMIFixer.cpp" line="4087" column="28" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="4087" bodyend="4089" declfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" declline="2534" declcolumn="28"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1add108ea30a6b29f945e77947f8fa7577" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2829,57 +2830,6 @@ target component&apos;s own :cpp:enum:`ModTypeId`
         </inbodydescription>
         <location file="src/data/IniFixData/ZZMIFixer.cpp" line="1488" column="28" bodyfile="src/data/IniFixData/ZZMIFixer.cpp" bodystart="1488" bodyend="1492" declfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" declline="332" declcolumn="28"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a938d3c6bc885d2a0d0f811dccbc91d6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::makeGIMICharParser</definition>
-        <argsstring>(GIMICharParserConfig config)</argsstring>
-        <name>makeGIMICharParser</name>
-        <qualifiedname>AGRemapCore::makeGIMICharParser</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_parser_config" kindref="compound">GIMICharParserConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the parser for a character with the **standard GIMI shape**: drawn objects sharing one
-``ib`` and separated by ``match_first_index``, plus `blend`_/position/texcoord/ib named
-outright by their own hashes, plus ``(&quot;&quot;, &quot;other&quot;)`` and ``(&quot;&quot;, &quot;face&quot;)``
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Every mod object it produces:
-
-======================  ====================================================================
-Mod object              What it is
-======================  ====================================================================
-each of &apos;drawnObjs&apos;     a drawn part -- ``ib`` hash **plus** its own ``match_first_index``
-``(&quot;&quot;, &quot;ib&quot;)``          the shared draw call -- the ``ib`` hash and **no** index
-``(&quot;&quot;, &quot;blend&quot;)``       the ``Blend.buf`` the fix remaps
-``(&quot;&quot;, &quot;position&quot;)``
-``(&quot;&quot;, &quot;texcoord&quot;)``
-``(&quot;&quot;, &quot;other&quot;)``       ``draw_vb`` -- VertexLimitRaise, a hash swap and nothing else
-``(&quot;&quot;, &quot;face&quot;)``        ``tex_face_diffuse`` -- tracked so the fix can swap its REGISTERS
-======================  ====================================================================
-
-Pair it with a :cpp:class:`GIMISteps` fixer; the two agree on these names by hand, and neither
-half makes sense alone
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>What this character does differently <ndash/> see <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_parser_config" kindref="compound">GIMICharParserConfig</ref> </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/GIMICharParser.cpp" line="1220" column="30" bodyfile="src/data/IniParseData/GIMICharParser.cpp" bodystart="1220" bodyend="1277" declfile="include/AGRemapCore/data/IniParseData/GIMICharParser.h" declline="278" declcolumn="30"/>
-      </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a584e65cf26c955c00926e1dcbcfa8933" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
         <definition>IniParseBuilder::Factory AGRemapCore::makeGIMIComponentParser</definition>
@@ -2897,7 +2847,7 @@ half makes sense alone
 Builds the parser for a mod of a skin made of SEVERAL components :raw-html:`&lt;br /&gt;`
 :raw-html:`&lt;br /&gt;`
 
-:cpp:func:`makeGIMICharParser` cannot express one: its mod objects are all ``(&quot;&quot;, obj)``, its
+:cpp:func:`GIMIParseSteps::parser` cannot express one: its mod objects are all ``(&quot;&quot;, obj)``, its
 index map has the single key ``ib``, and its hash filter names one mod type -- while a
 multi-component skin files each component&apos;s hashes under that COMPONENT&apos;s mod type name. So this
 builds **one classifier per component**, each filtered to its own name, and a section is offered
@@ -2943,7 +2893,7 @@ Builds the parser for a mod of one Wuthering Waves character -- see :cpp:struct:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/WWMIParser.cpp" line="890" column="30" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="890" bodyend="892" declfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" declline="296" declcolumn="30"/>
+        <location file="src/data/IniParseData/WWMIParser.cpp" line="560" column="30" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="560" bodyend="562" declfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" declline="471" declcolumn="30"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1aad3c3e3d2d3d9a180071dc09ae8b1565" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>

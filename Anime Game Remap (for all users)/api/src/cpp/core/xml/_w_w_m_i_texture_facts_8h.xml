@@ -57,6 +57,9 @@
       <node id="131">
         <label>BiMap.tpp</label>
       </node>
+      <node id="84">
+        <label>CallGraph.tpp</label>
+      </node>
       <node id="12">
         <label>AGRemapCore/constants/FileExt.h</label>
         <link refid="_file_ext_8h"/>
@@ -1480,9 +1483,6 @@
         </childnode>
         <childnode refid="90" relation="include">
         </childnode>
-      </node>
-      <node id="84">
-        <label>CallGraph.tpp</label>
       </node>
       <node id="103">
         <label>Generator.tpp</label>

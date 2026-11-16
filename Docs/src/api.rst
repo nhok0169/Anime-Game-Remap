@@ -26,7 +26,8 @@ You rarely need more than a handful of the classes on this page. Depending on wh
 - **Choose which characters are fixed, and onto what**: the supported mod types are :class:`ModTypes`
   (one :class:`ModType` per character), named by :class:`ModTypeId`.
 - **Change how a character is remapped without rebuilding the library**: build a fixer from a list of steps with
-  :meth:`GIMISteps.fixer` (or one of the ``make...Fixer`` / ``make...Parser`` functions) and register it with
+  :meth:`GIMISteps.fixer` and a parser with :meth:`GIMIParseSteps.parser` (or one of the ``make...Fixer`` /
+  ``make...Parser`` functions) and register it with
   :class:`CppStrategyOverrides`.
 - **Edit textures**: :class:`TextureFile` together with :class:`TexEditor` / :class:`TexCreator` and the texture
   filters (:class:`GammaFilter`, :class:`HueAdjust`, ...).
@@ -1061,12 +1062,12 @@ GIMISteps
 
 :raw-html:`<br />`
 
-GIMICharParserConfig
-====================
+GIMIParseSteps
+==============
 
-.. attributetable:: FixRaidenBoss2.GIMICharParserConfig
+.. attributetable:: FixRaidenBoss2.GIMIParseSteps
 
-.. autoclass:: FixRaidenBoss2.GIMICharParserConfig
+.. autoclass:: FixRaidenBoss2.GIMIParseSteps
     :members:
     :private-members:
 
@@ -1874,13 +1875,6 @@ IterGraphGroupEdit
 
 :raw-html:`<br />`
 
-
-makeGIMICharParser
-==================
-
-.. autofunction:: FixRaidenBoss2.makeGIMICharParser
-
-:raw-html:`<br />`
 
 makeGIMIComponentFixer
 ======================

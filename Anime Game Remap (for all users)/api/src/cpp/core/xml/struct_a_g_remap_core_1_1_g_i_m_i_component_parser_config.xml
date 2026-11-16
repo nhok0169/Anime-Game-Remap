@@ -155,7 +155,7 @@ is untouched. Read off the section itself, not through ``run =``. **Default**: `
     <detaileddescription>
 <para><verbatim>embed:rst 
 What :cpp:func:`makeGIMIComponentParser` needs to read a mod built for a skin of SEVERAL
-components -- the parser counterpart of :cpp:struct:`GIMICharParserConfig`
+components -- the parser counterpart of :cpp:class:`GIMIParseSteps`
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniParseData/GIMIComponentParser.h" line="29" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMIComponentParser.h" bodystart="29" bodyend="202"/>

@@ -126,6 +126,14 @@ namespace AGRemapCore {
             return false;
         }
 
+        for (auto& [name, section] : adoptedCopies(sibling, root)) {
+            ctx_.addSection(name, std::move(section));
+        }
+        return true;
+    }
+
+    std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> GIMITemplateParser::adoptedCopies(
+            IniFile& sibling, const std::string& root) {
         const IfTemplates& templates = sibling.getIfTemplates();
         auto graph = sibling.sectionGraph(root);
         const auto& reached = graph.sections();
@@ -200,11 +208,7 @@ namespace AGRemapCore {
             }
             copies.emplace_back(entry.first, std::move(copy));
         }
-
-        for (auto& [name, section] : copies) {
-            ctx_.addSection(name, std::move(section));
-        }
-        return true;
+        return copies;
     }
 
     bool GIMITemplateParser::bindsPosition(IniFile& ini) {

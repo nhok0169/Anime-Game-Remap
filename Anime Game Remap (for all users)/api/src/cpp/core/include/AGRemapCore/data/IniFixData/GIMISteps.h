@@ -229,6 +229,38 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             An object a mod draws from a sibling ``.ini`` of its folder, which the file binding the character's
+             buffers adopts: the sibling's `section`_ for it, and every `section`_ that reaches through ``run =``,
+             copied into the object's graph after the ``.ini`` is classified
+             @endrst
+             */
+            struct Adoption {
+                std::string obj;        //!< the object, eg. ``"dress"``
+                std::string root;       //!< the sibling's `section`_ for it
+                std::string sibling;    //!< the sibling ``.ini``'s path
+            };
+
+            /**
+             * @brief
+             @rst
+             The parse-data variable a parser files the :cpp:struct:`Adoption`\ s of the ``.ini`` in: a
+             ``std::vector`` of :cpp:struct:`Adoption`
+             @endrst
+             */
+            static inline const std::string AdoptedVar = "adopted";
+
+            /**
+             * @brief
+             @rst
+             The parse-data variable a parser files the objects of the ``.ini`` a sibling adopts in -- the objects it
+             leaves out of its own classification, so they are drawn once: a ``std::vector`` of object names
+             @endrst
+             */
+            static inline const std::string GivenAwayVar = "givenAway";
+
+            /**
+             * @brief
+             @rst
              The `KVPs`_ of the resource `section`_ named 'resource' that the parser referenced for the fix to declare --
              a :cpp:struct:`Download` (``filename`` first) or a :cpp:struct:`Ref` -- or ``std::nullopt`` when it
              referenced none of that name. For a reading that runs before :cpp:func:`declareDownloads` declares them

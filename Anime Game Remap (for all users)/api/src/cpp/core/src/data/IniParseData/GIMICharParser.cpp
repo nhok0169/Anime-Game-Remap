@@ -35,6 +35,7 @@
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegFillMissing.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCreate.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h"
@@ -259,9 +260,13 @@ namespace AGRemapCore {
                             // An object the file that binds the buffers adopts is that file's to draw
                             // -- see adoptSiblingObjs. Drawn here as well, it would draw twice.
                             std::vector<ModObj> objs = classifier->classify(sectionName, section, *kvps);
-                            objs.erase(std::remove_if(objs.begin(), objs.end(), [this](const ModObj& modObj) {
-                                return givenAway_.count(modObj.second) != 0;
-                            }), objs.end());
+                            const auto* givenAway = this->parseData().variables().template find<std::vector<std::string>>(
+                                GIMISteps::GivenAwayVar);
+                            if (givenAway != nullptr) {
+                                objs.erase(std::remove_if(objs.begin(), objs.end(), [givenAway](const ModObj& modObj) {
+                                    return std::find(givenAway->begin(), givenAway->end(), modObj.second) != givenAway->end();
+                                }), objs.end());
+                            }
                             return objs;
                         });
 
@@ -290,9 +295,11 @@ namespace AGRemapCore {
                     recolourOnly_ = false;
                     readTextureOverrides();
                     findGivenAwayObjs();
-                    adoptSiblingObjs();
                     Parser::getSectionTargets();
+                }
 
+                // Which of the game's files this parse references, once the objects are classified and adopted
+                void decideDownloads() {
                     if (targetsBindSomething()) {
                         dropUndrawnObjDownloads();
                         dropSiblingSuppliedDownloads();
@@ -497,6 +504,9 @@ namespace AGRemapCore {
                 }
 
                 void editCommands() override {
+                    readAdoptions();
+                    adoptSiblingObjs();
+                    decideDownloads();
                     fillDownloads();
                     // what the fixer needs from all of the above -- see IniParseData::isRecolourOnly
                     // and IniParseData::carriedSections
@@ -802,7 +812,7 @@ namespace AGRemapCore {
 
                     for (const std::string& obj : config_.drawnObjs) {
                         const ModObj modObj("", obj);
-                        if (sectionsOf(modObj) == nullptr) {
+                        if (sectionsOf(modObj) == nullptr && adoptedObjs_.count(obj) == 0) {
                             downloads_.erase(modObj);
                         }
                     }
@@ -877,7 +887,12 @@ namespace AGRemapCore {
                 // The objects of THIS file that a sibling binding the buffers adopts -- asked exactly as
                 // that sibling's adoptSiblingObjs asks it, so the two files cannot disagree.
                 void findGivenAwayObjs() {
-                    givenAway_.clear();
+                    std::vector<std::string> givenAway;
+                    fileGivenAway(givenAway);
+                    this->parseData().variables().setObject(GIMISteps::GivenAwayVar, std::move(givenAway));
+                }
+
+                void fileGivenAway(std::vector<std::string>& givenAway) {
                     IniFile* iniFile = this->getIniFile();
                     if (iniFile == nullptr || !iniFile->getFile().has_value() || bindsPosition(*iniFile)) {
                         return;
@@ -897,39 +912,93 @@ namespace AGRemapCore {
                                 continue;
                             }
                             const std::string root = sectionWith(own, id);
-                            if (!root.empty() && adoptable(self, root, theirs)) {
-                                givenAway_.insert(obj);
+                            if (!root.empty() && adoptable(self, root, theirs)
+                                    && std::find(givenAway.begin(), givenAway.end(), obj) == givenAway.end()) {
+                                givenAway.push_back(obj);
                             }
                         }
                     }
                 }
 
+                // The objects this file adopts (GIMISteps::AdoptedVar): asked of the sibling exactly as its
+                // findGivenAwayObjs asks it. An object whose sections an earlier adoption already brings is left to it.
+                void readAdoptions() {
+                    std::vector<GIMISteps::Adoption> adoptions;
+                    IniFile* iniFile = this->getIniFile();
+                    if (iniFile != nullptr && this->objIdentityKVPs && bindsPosition(*iniFile)) {
+                        const IfTemplates& own = iniFile->getIfTemplates();
+                        std::set<std::string> taken;
+                        for (const std::string& obj : config_.drawnObjs) {
+                            const std::pair<std::string, std::string> id = objIdentity(obj);
+                            if (id.first.empty() || id.second.empty() || !sectionWith(own, id).empty()) {
+                                continue;
+                            }
+
+                            for (IniFile* linked : iniFile->linkedInis()) {
+                                IniFile& sibling = *linked;
+                                const std::string root = sectionWith(sibling.getIfTemplates(), id);
+                                if (root.empty() || !sibling.getFile().has_value() || !adoptable(sibling, root, own)) {
+                                    continue;
+                                }
+                                auto graph = sibling.sectionGraph(root);
+                                if (std::any_of(graph.sections().begin(), graph.sections().end(),
+                                                [&taken](const auto& entry) { return taken.count(entry.first) != 0; })) {
+                                    continue;
+                                }
+                                for (const auto& entry : graph.sections()) {
+                                    taken.insert(entry.first);
+                                }
+                                adoptions.push_back(GIMISteps::Adoption{obj, root, *sibling.getFile()});
+                                break;
+                            }
+                        }
+                    }
+                    this->parseData().variables().setObject(GIMISteps::AdoptedVar, std::move(adoptions));
+                }
+
+                // THE ADOPTION IS A STEP (2026-11-16): the sibling's sections, renamed (adoptedCopies), copied into the
+                // object's graph by a GraphCreate -- after the .ini is classified, so nothing is put in the .ini for
+                // the classifier to find
                 void adoptSiblingObjs() {
                     adoptedRefs_.clear();
+                    adoptedObjs_.clear();
+                    adoptSteps_.clear();
+                    adoptedGraphs_.clear();
+                    adoptedSections_.clear();
+
                     IniFile* iniFile = this->getIniFile();
-                    if (iniFile == nullptr || !this->objIdentityKVPs || !bindsPosition(*iniFile)) {
+                    const auto* adoptions = this->parseData().variables().template find<std::vector<GIMISteps::Adoption>>(
+                        GIMISteps::AdoptedVar);
+                    if (iniFile == nullptr || adoptions == nullptr) {
                         return;
                     }
 
-                    const IfTemplates& own = iniFile->getIfTemplates();
-                    const std::vector<IniFile*> siblings = iniFile->linkedInis();
-                    for (const std::string& obj : config_.drawnObjs) {
-                        const std::pair<std::string, std::string> id = objIdentity(obj);
-                        if (id.first.empty() || id.second.empty() || !sectionWith(own, id).empty()) {
+                    for (const GIMISteps::Adoption& adoption : *adoptions) {
+                        IniFile* sibling = nullptr;
+                        for (IniFile* linked : iniFile->linkedInis()) {
+                            if (linked->getFile().has_value() && *linked->getFile() == adoption.sibling) {
+                                sibling = linked;
+                                break;
+                            }
+                        }
+                        if (sibling == nullptr) {
                             continue;
                         }
 
-                        for (IniFile* linked : siblings) {
-                            IniFile& sibling = *linked;
-                            const std::string root = sectionWith(sibling.getIfTemplates(), id);
-                            if (root.empty()) {
-                                continue;
-                            }
-                            if (!adoptSection(sibling, root, own)) {
-                                continue;
-                            }
-                            break;
+                        std::unordered_map<std::string, Section*> byName;
+                        for (auto& [name, section] : adoptedCopies(*sibling, adoption.root)) {
+                            byName.emplace(name, section.get());
+                            adoptedSections_.push_back(std::move(section));
                         }
+                        adoptedGraphs_.push_back(std::make_unique<Graph>(std::move(byName), std::vector<std::string>{adoption.root},
+                                                                         this->config().runConfig, true, false, ctx_.z3Ctx()));
+                        adoptSteps_.push_back(std::make_unique<GraphCreate<>>(
+                            typename GraphCreate<>::GraphId(0, "", adoption.obj), adoptedGraphs_.back().get()));
+                        adoptedObjs_.insert(adoption.obj);
+                    }
+
+                    for (const auto& step : adoptSteps_) {
+                        step->editFromIni(ctx_.graphGroups(), iniFile, nullptr, ctx_.modTypeName());
                     }
                 }
 
@@ -995,17 +1064,36 @@ namespace AGRemapCore {
                     const Z3Predicate sharedDraws = anyOf(ibSections, IniKeywords::DrawIndexed, any) | anyOf(ibSections, "draw", any);
                     const Z3Predicate sharedSkip = anyOf(ibSections, IniKeywords::Handling, isSkip);
 
+                    // an adopted object's sections are in its graph, not in the .ini
+                    auto anyOfGraph = [&](Graph& graph, const std::string& key, const std::function<bool(const std::string&)>& accept) {
+                        Z3Predicate result = Z3Predicate::falseValue(z3);
+                        for (const auto& value : GraphCollect<>::rowsOf(graph, key)) {
+                            if (!accept(value.value)) {
+                                continue;
+                            }
+                            if (!value.condition.has_value()) {
+                                return Z3Predicate::trueValue(z3);
+                            }
+                            result = result | *value.condition;
+                        }
+                        return result;
+                    };
+
                     for (const std::string& obj : config_.drawnObjs) {
                         const ModObj modObj("", obj);
                         auto objDownloads = downloads_.find(modObj);
                         const std::vector<std::string> sections = sectionsOf(modObj);
-                        if (objDownloads == downloads_.end() || sections.empty()) {
+                        Graph* adopted = adoptedObjs_.count(obj) != 0 ? this->getCommandGraph(modObj) : nullptr;
+                        if (objDownloads == downloads_.end() || (sections.empty() && adopted == nullptr)) {
                             continue;
                         }
+                        auto objAnyOf = [&](const std::string& key, const std::function<bool(const std::string&)>& accept) {
+                            return adopted != nullptr ? anyOfGraph(*adopted, key, accept) : anyOf(sections, key, accept);
+                        };
 
-                        const Z3Predicate ib = anyOf(sections, IniKeywords::Ib, any);
-                        const Z3Predicate draws = sharedDraws | anyOf(sections, IniKeywords::DrawIndexed, any) | anyOf(sections, "draw", any);
-                        const Z3Predicate skip = sharedSkip | anyOf(sections, IniKeywords::Handling, isSkip);
+                        const Z3Predicate ib = objAnyOf(IniKeywords::Ib, any);
+                        const Z3Predicate draws = sharedDraws | objAnyOf(IniKeywords::DrawIndexed, any) | objAnyOf("draw", any);
+                        const Z3Predicate skip = sharedSkip | objAnyOf(IniKeywords::Handling, isSkip);
                         const Z3Predicate gameDraws = vb0 & !skip;
 
                         if (!(ib | draws | gameDraws).isSatisfiable()) {
@@ -1129,7 +1217,8 @@ namespace AGRemapCore {
                     toggled.edits = {};
                     for (const auto& [modObj, bindings] : toggledOf) {
                         const std::string root = rootOf(modObj);
-                        Section* section = root.empty() ? nullptr : ctx_.getSection(root);
+                        Graph* objGraph = this->getCommandGraph(modObj);
+                        Section* section = (root.empty() || objGraph == nullptr) ? nullptr : objGraph->getSection(root, false);
                         auto* first = (section == nullptr || section->parts().empty())
                                     ? nullptr : dynamic_cast<ContentPart*>(section->parts().front().get());
                         if (first == nullptr) {
@@ -1500,7 +1589,12 @@ namespace AGRemapCore {
                 std::vector<std::unique_ptr<RegFillMissing<>>> fills_;
                 std::vector<std::unique_ptr<GraphPartEdit<>>> fillParts_;
 
-                std::set<std::string> givenAway_;      // objects of this file a sibling binding the buffers adopts
+                // the objects this file adopts, and the adoption steps with what they are built from, kept as long
+                // as the parser: the copies first, so the graphs borrowing them go before them
+                std::set<std::string> adoptedObjs_;
+                std::vector<std::unique_ptr<Section>> adoptedSections_;
+                std::vector<std::unique_ptr<Graph>> adoptedGraphs_;
+                std::vector<std::unique_ptr<BaseIniGraphGroupEdit<>>> adoptSteps_;
 
                 // Whether any of the character's textures this file overrides is one the target does not draw itself
                 bool needsSourceModel_ = false;

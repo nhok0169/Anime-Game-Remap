@@ -51,6 +51,7 @@
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
 #include "AGRemapCore/model/iniresources/RemapIniResource.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
 #include "AGRemapCore/tools/files/FileDownload.h"
 #include "AGRemapCore/model/iniresources/VGSplitGroupResource.h"
 #include "AGRemapCore/model/stats/CachedFileStats.h"
@@ -420,7 +421,27 @@ namespace AGRemapCore {
 
                     std::unordered_map<std::string, ModObjectFiles> objects;
 
+                    // The .ini's sections, then the root of each object the parser adopted from a sibling .ini
+                    // (GIMISteps::AdoptedVar): those are in the object's graph, not in the .ini, and are read from it
+                    std::vector<std::pair<std::string, const Template*>> sections;
                     for (const auto& entry : templates) {
+                        sections.emplace_back(entry.first, entry.second.get());
+                    }
+                    adoptedRoots_.clear();
+                    if (auto* gimiParser = dynamic_cast<GIMIParser<>*>(this->getParser())) {
+                        const auto* adoptions = gimiParser->parseData().variables().find<std::vector<GIMISteps::Adoption>>(
+                            GIMISteps::AdoptedVar);
+                        for (const GIMISteps::Adoption& adoption : adoptions == nullptr ? std::vector<GIMISteps::Adoption>{} : *adoptions) {
+                            GIMIParser<>::Graph* graph = gimiParser->getCommandGraph(GIMIParser<>::ModObj("", adoption.obj));
+                            const Template* root = graph == nullptr ? nullptr : graph->getSection(adoption.root, false);
+                            if (root != nullptr) {
+                                sections.emplace_back(adoption.root, root);
+                                adoptedRoots_[adoption.root] = graph;
+                            }
+                        }
+                    }
+
+                    for (const auto& entry : sections) {
                         if (entry.second == nullptr) {
                             continue;
                         }
@@ -2305,6 +2326,10 @@ namespace AGRemapCore {
                     if (iniFile == nullptr) {
                         return {};
                     }
+                    const auto adopted = adoptedRoots_.find(section);
+                    if (adopted != adoptedRoots_.end() && adopted->second != nullptr) {
+                        return GraphCollect<>::rowsOf(*adopted->second, key);
+                    }
                     auto graph = iniFile->sectionGraph(section);
                     return GraphCollect<>::rowsOf(graph, key);
                 }
@@ -2318,6 +2343,9 @@ namespace AGRemapCore {
                 GIMIComponentFixerConfig config_;
                 std::string componentName_;
                 GIMIComponentFixerConfig::Component component_;
+
+                // The root of each object the parser adopted from a sibling .ini, and the parser's graph of it
+                std::unordered_map<std::string, GIMIParser<>::Graph*> adoptedRoots_;
 
                 ModFiles files_;
                 std::vector<VGComponentSpec> specs_;

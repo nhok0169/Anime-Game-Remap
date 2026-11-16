@@ -185,6 +185,22 @@ namespace AGRemapCore {
             bool adoptSection(IniFile& sibling, const std::string& root, const IfTemplates& own);
 
             /**
+             * @brief
+             @rst
+             The copies #adoptSection adds: every `section`_ the graph of 'root' of 'sibling' reaches through
+             ``run =``, in the sibling's order, each resource of the sibling a value names renamed with ``RemapRef``
+             and declared for #declareSiblingRefs (#siblingRefs, #adoptedRefs)
+             @endrst
+             *
+             * @param sibling The other ``.ini`` file
+             * @param root The `section`_ of 'sibling' to adopt
+             *
+             * @return Each copy, with its name
+             */
+            std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> adoptedCopies(
+                IniFile& sibling, const std::string& root);
+
+            /**
              * @brief Whether a sibling ``.ini`` (#linkedInis) binds the character's position buffer -- see #bindsPosition
              */
             bool siblingBindsPosition();

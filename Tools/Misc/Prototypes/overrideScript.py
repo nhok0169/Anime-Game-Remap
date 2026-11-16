@@ -43,14 +43,30 @@ NN_FIX = "CommandList\\global\\ORFix\\NNFix"
 TN_0 = "CommandList\\TexFx\\TN.0"
 
 
+def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
+    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
+    P = FRB.GIMIParseSteps
+    files = P.standardDownloads(standard)
+    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
+        P.readRecolours(run, files),
+        P.readAdoptions(run),
+        P.adopt(run),
+        P.chooseDownloads(run, files),
+        P.fillDownloads(run),
+        P.bindRecolours(run),
+        P.declareRefs(run),
+        P.recolourDraw(run),
+    ])
+
+
 def parserConfig():
     """What GanyuTwilight's .ini file looks like."""
-    config = FRB.GIMICharParserConfig()
+    config = FRB.GIMIParseSteps.StandardFiles()
     config.modTypeId = modTypeOf(MOD).modTypeId
     config.drawnObjs = OBJS
-    config.downloadCharFolder = MOD
-    config.downloadVersionFolder = "4_4"
-    config.downloadPrefix = MOD
+    config.folder = MOD
+    config.version = "4_4"
+    config.prefix = MOD
 
     # Per character, and worth checking rather than copying -- Amber and Mona are 12.
     config.texcoordStride = 20
@@ -111,7 +127,7 @@ def runFix(folder, override):
     FRB.CppStrategyOverrides.clear()
 
     if (override):
-        FRB.CppStrategyOverrides.setParser(MOD, FRB.makeGIMICharParser(parserConfig()))
+        FRB.CppStrategyOverrides.setParser(MOD, standardParser(parserConfig()))
         FRB.CppStrategyOverrides.setFixer(MOD, TARGET, fixer())
 
     service = FRB.RemapService(path = folder, keepBackups = False)

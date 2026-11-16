@@ -33,7 +33,7 @@ namespace AGRC = AGRemapCore;
 
 namespace {
 
-// A factory built by makeGIMICharParser/GIMISteps::fixer is used AS-IS. Wrapping it in the
+// A factory built by GIMIParseSteps::parser/GIMISteps::fixer is used AS-IS. Wrapping it in the
 // Python-callable path instead would send a C++-constructed strategy out to Python and back
 // through holdPyStrategy for no reason -- nothing in Python ever touches it.
 AGRC::IniParseBuilder::Factory parseFactoryOf(py::object factory) {
@@ -106,7 +106,7 @@ Registers a parser factory for a mod
 :type modName: :class:`str`
 
 :param factory:
-    Either a :class:`CppIniParseFactory` from :func:`makeGIMICharParser`, or a callable invoked
+    Either a :class:`CppIniParseFactory` from :meth:`GIMIParseSteps.parser`, or a callable invoked
     as ``factory(iniFile, modTypeId)`` returning a parser
 :type factory: Union[:class:`CppIniParseFactory`, Callable[[:class:`CppIniFile`, Optional[:class:`int`]], :class:`BaseIniParser`]]
 

@@ -218,50 +218,6 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Whether the ``.ini`` file is a RECOLOUR and nothing else: it draws none of the
-             character's mesh, no other ``.ini`` file beside it does, and it overrides a texture of the
-             character that the target does not draw. Its whole model then comes from downloads, with
-             the mod's textures bound in place of the downloaded ones -- so a fixer that reads the
-             mod's buffers while it is being built has to fetch those downloads first
-             :raw-html:`<br />` :raw-html:`<br />`
-             **Default**: ``false``
-             @endrst
-             */
-            bool isRecolourOnly() const;
-
-            /**
-             * @brief Sets #isRecolourOnly
-             *
-             * @param recolourOnly Whether the file is a recolour and nothing else
-             */
-            void setRecolourOnly(bool recolourOnly);
-
-            /**
-             * @brief
-             @rst
-             `Sections`_ a fix writes into every ``.ini`` file it generates, so a SIBLING's toggle keeps
-             working there: a ``[Constants]`` declaring a copy of each variable a carried recolour's
-             condition reads, and a copy of each sibling ``[Key...]`` section that cycles one, both
-             under the copy's name :raw-html:`<br />` :raw-html:`<br />`
-
-             A file with no ``namespace =`` is named after its PATH, so a variable of one ``.ini``
-             cannot be read from another. The copy is driven by the same key under the same
-             condition, so the two keep in step :raw-html:`<br />` :raw-html:`<br />`
-             **Default**: empty -- nothing to carry
-             @endrst
-             */
-            const std::string& carriedSections() const;
-
-            /**
-             * @brief Sets #carriedSections
-             *
-             * @param sections The `sections`_, as ``.ini`` text
-             */
-            void setCarriedSections(std::string sections);
-
-            /**
-             * @brief
-             @rst
              Whether the mod leaves a mod object UNDRAWN -- on its own character the game never draws
              it, so a fix must not draw a download of it over the mod's own buffers
              @endrst
@@ -1361,8 +1317,6 @@ namespace AGRemapCore {
             RoleFileData& rolesToWrite();
 
             bool remappable_ = true;
-            bool recolourOnly_ = false;
-            std::string carriedSections_;
             GraphEditVariables variables_;
 
             // A collect's rows by section, in written order -- built on the first ask, rebuilt when the variable holds

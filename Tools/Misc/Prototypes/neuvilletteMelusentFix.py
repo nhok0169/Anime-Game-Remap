@@ -2,7 +2,7 @@
 # ===== neuvilletteMelusentFix (prototype) =====
 #
 # Neuvillette -> NeuvilletteMelusent ("Melusent Gift", 6.3), as NOTHING BUT A CONFIG: a
-# GIMICharParserConfig and a GIMIComponentFixerConfig handed to the bound makeGIMICharParser /
+# GIMIParseSteps.StandardFiles and a GIMIComponentFixerConfig handed to the bound GIMIParseSteps.parser /
 # makeGIMIComponentFixer -- the same factories the compiled rows will call -- registered on
 # CppStrategyOverrides and run by RemapService. So the port is a transcription of the two configs.
 #
@@ -100,12 +100,28 @@ Skin = "NeuvilletteMelusent"
 MainSlots = {"Head": "0", "Body": "46620", "Dress": "71025"}
 
 
-def parserConfig() -> "FRB.GIMICharParserConfig":
-    config = FRB.GIMICharParserConfig()
+def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
+    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
+    P = FRB.GIMIParseSteps
+    files = P.standardDownloads(standard)
+    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
+        P.readRecolours(run, files),
+        P.readAdoptions(run),
+        P.adopt(run),
+        P.chooseDownloads(run, files),
+        P.fillDownloads(run),
+        P.bindRecolours(run),
+        P.declareRefs(run),
+        P.recolourDraw(run),
+    ])
+
+
+def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
+    config = FRB.GIMIParseSteps.StandardFiles()
     config.modTypeId = int(FRB.ModTypeId.Neuvillette)
-    config.downloadCharFolder = "Neuvillette"
-    config.downloadVersionFolder = "4_0"
-    config.downloadPrefix = "Neuvillette"
+    config.folder = "Neuvillette"
+    config.version = "4_0"
+    config.prefix = "Neuvillette"
     config.drawnObjs = ["head", "body", "dress"]
     config.texcoordStride = 20       # NeuvilletteTexcoord.buf: 495240 / 24762
     # His head and dress are the plain layout (diffuse ps-t0, light map ps-t1); his body the normal-map
@@ -116,12 +132,12 @@ def parserConfig() -> "FRB.GIMICharParserConfig":
     # Neuvillette8's head and put his head DIFFUSE in the normal-map slot (his hair ribbon drew flat green
     # and dark red, 2026-09-24). coverRegs: a section binding any texture register brings its own set.
     cover = ["ps-t0", "ps-t1", "ps-t2"]
-    config.objDownloadRegs = [FRB.GIMICharParserConfig.ObjDownloadRegs("head", "ps-t0", "ps-t1", "", cover),
-                              FRB.GIMICharParserConfig.ObjDownloadRegs("body", "ps-t1", "ps-t2", "ps-t0", cover),
-                              FRB.GIMICharParserConfig.ObjDownloadRegs("dress", "ps-t0", "ps-t1", "", cover)]
+    config.objRegs = [FRB.GIMIParseSteps.ObjRegs("head", "ps-t0", "ps-t1", "", cover),
+                              FRB.GIMIParseSteps.ObjRegs("body", "ps-t1", "ps-t2", "ps-t0", cover),
+                              FRB.GIMIParseSteps.ObjRegs("dress", "ps-t0", "ps-t1", "", cover)]
     # The face meshes are shared and a face section exists only because a mod overrides the face: the
-    # download could only ever fire wrongly (Citlali's reasoning, GIMICharParserConfig::faceDownload).
-    config.faceDownload = False
+    # download could only ever fire wrongly (Citlali's reasoning, GIMIParseSteps::StandardFiles::face).
+    config.face = False
     return config
 
 
@@ -303,7 +319,7 @@ def main():
         applyVgMoves(TailsInMain, "")
     config = fixerConfig(args.dressSlot)
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMICharParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, standardParser(parserConfig()))
     for component in config.components:
         FRB.CppStrategyOverrides.setFixer(SrcName, component.modTypeName, FRB.makeGIMIComponentFixer(config, component.name))
 

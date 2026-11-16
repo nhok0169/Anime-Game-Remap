@@ -13,6 +13,7 @@
 
 #include "PyGIMICharBuilders.h"
 
+#include <functional>
 #include <memory>
 #include <string>
 #include <utility>
@@ -27,7 +28,7 @@
 #include "../model/files/PyBufFile.h"   // parseFilter
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/data/IniFixData/RegValChecks.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 #include "../model/strategies/texEditors/PyTexEditor.h"   // toTexFilter
 
 // TexEditor::Filter is std::function<void(TextureFile&)>, and pybind11/functional.h needs the
@@ -43,7 +44,8 @@ namespace {
     // A Python list of steps as the C++ list a fixer runs, its Python objects kept alive by 'fixer'. 'who' names the
     // caller in the error a step that is a Python class raises: a Python subclass's override has no C++ vtable entry, so
     // a compiled fix would run the base's no-op
-    std::vector<AGRC::BaseIniGraphGroupEdit<>*> stepsOf(const char* who, py::object result, AGRC::TemplateFixer& fixer) {
+    std::vector<AGRC::BaseIniGraphGroupEdit<>*> stepsOf(const char* who, py::object result,
+                                                        const std::function<void(std::shared_ptr<void>)>& keep) {
         std::vector<AGRC::BaseIniGraphGroupEdit<>*> steps;
         for (auto item : result) {
             const py::detail::type_info* registered = py::detail::get_type_info(Py_TYPE(item.ptr()));
@@ -53,7 +55,7 @@ namespace {
             }
             steps.push_back(item.cast<AGRC::BaseIniGraphGroupEdit<>*>());
         }
-        fixer.keepAlive(std::shared_ptr<void>(new py::object(std::move(result)), [](void* object) {
+        keep(std::shared_ptr<void>(new py::object(std::move(result)), [](void* object) {
             py::gil_scoped_acquire gil;
             delete static_cast<py::object*>(object);
         }));
@@ -75,115 +77,206 @@ namespace {
                 for (AGRC::BaseIniGraphGroupEdit<>* step : steps) {
                     given.append(py::cast(step, py::return_value_policy::reference));
                 }
-                return stepsOf("withList", (*held)(given), fixer);
+                return stepsOf("withList", (*held)(given), [&fixer](std::shared_ptr<void> object) { fixer.keepAlive(std::move(object)); });
             })};
     }
 }
 
 
+namespace {
+    // GIMIParseSteps.parser: a named function rather than a lambda nested in the binding's lambda, which MSVC 18 crashes on
+    // with C1001 inside this file's one long init function (see withListOf)
+    void keepOnFixer(AGRC::TemplateFixer& fixer, std::shared_ptr<void> object) {
+        fixer.keepAlive(std::move(object));
+    }
+
+    void keepOnParser(AGRC::GIMIParseSteps::Run& run, std::shared_ptr<void> object) {
+        AGRC::GIMIParseSteps::keepAlive(run, std::move(object));
+    }
+
+    std::vector<AGRC::BaseIniGraphGroupEdit<>*> parseStepsOf(const std::shared_ptr<py::object>& held, AGRC::GIMIParseSteps::Run& run) {
+        py::gil_scoped_acquire gil;
+        AGRC::GIMIParseSteps::Run* runPtr = &run;
+        return stepsOf("GIMIParseSteps.parser", (*held)(py::cast(runPtr, py::return_value_policy::reference)),
+                       std::bind(&keepOnParser, std::ref(run), std::placeholders::_1));
+    }
+
+    PyIniParseFactory parseStepsParser(int modTypeId, std::vector<std::string> drawnObjs, py::function makeSteps) {
+        auto held = std::shared_ptr<py::object>(new py::object(std::move(makeSteps)), [](py::object* object) {
+            py::gil_scoped_acquire gil;
+            delete object;
+        });
+        return PyIniParseFactory{AGRC::GIMIParseSteps::parser(static_cast<AGRC::ModTypeId>(modTypeId), std::move(drawnObjs),
+            std::bind(&parseStepsOf, held, std::placeholders::_1))};
+    }
+}
+
+
 void initCppGIMICharBuilders(pybind11::module_ &m) {
-    // ------------------------------------------------------------------- the parser config
-    py::class_<AGRC::GIMICharParserConfig>(m, "GIMICharParserConfig", R"doc(
-What one character's ``.ini`` file looks like, for the **standard GIMI character shape**
+    // ------------------------------------------------------------------- the parser: GIMIParseSteps
+    py::class_<AGRC::GIMIParseSteps> parseSteps(m, "GIMIParseSteps", R"doc(
+The steps of a GIMI character's PARSER, one function per step -- the parser counterpart of :class:`GIMISteps`
 
-Everything :func:`makeGIMICharParser` needs that is not the same for every character. Deliberately
-small: if you find yourself wanting a field for something only one character does, that character
-probably wants a parser of its own instead.
+A character's parser sorts the .ini's sections into its objects by their hashes (its drawn objects share one ``ib`` hash
+and are told apart by ``match_first_index``; ``blend`` / ``position`` / ``texcoord`` / ``ib`` / ``other`` / ``face``
+each have a hash of their own), and then runs the list it is given, eg. Amber's:
 
-Every field is writable, and all but :attr:`drawnObjs` and :attr:`texcoordStride` have a sensible
-default, so the usual shape is to construct one and assign what differs.
+.. code-block:: python
+
+    P = GIMIParseSteps
+    files = P.standardDownloads(P.StandardFiles(ModTypeIds.Amber, "Amber", "4_0", "Amber", ["head", "body"], 12))
+    factory = P.parser(ModTypeIds.Amber, ["head", "body"], lambda run: [
+        P.readRecolours(run, files), P.readAdoptions(run), P.adopt(run), P.chooseDownloads(run, files),
+        P.fillDownloads(run), P.bindRecolours(run), P.declareRefs(run), P.recolourDraw(run)])
+
+A step that DECIDES something reads the .ini and files a record in the parse data (:meth:`IniParseData.variables`): it
+is a :class:`GraphVarApply`. A step that EDITS the graphs builds the library's edits from those records when it runs.
+The records are what the fixer reads: :attr:`FilesVar`, :attr:`RecolourOnlyVar` and :class:`GIMISteps`' variables
+    )doc");
+
+    py::class_<AGRC::GIMIParseSteps::File>(parseSteps, "File", R"doc(
+One of the game's own files a mod may leave out: where the parser references it, and where it is fetched from
+(``Data/Mod Downloads/GI/<folder>/<version>/<prefix><file><ext>``)
     )doc")
         .def(py::init<>())
+        .def_readwrite("obj", &AGRC::GIMIParseSteps::File::obj, py::doc(":class:`str`: The mod object it is for"))
+        .def_readwrite("reg", &AGRC::GIMIParseSteps::File::reg, py::doc(":class:`str`: The register it is referenced at"))
+        .def_readwrite("role", &AGRC::GIMIParseSteps::File::role, py::doc(
+            ":class:`str`: What it is: ``diffuse``, ``lightmap``, ``normalmap``, ``ib``, ``blend``, ``position`` or ``texcoord``"))
+        .def_readwrite("name", &AGRC::GIMIParseSteps::File::name, py::doc(
+            ":class:`str`: What the .ini calls it: ``Resource<Mod><name>RemapDL``"))
+        .def_readwrite("file", &AGRC::GIMIParseSteps::File::file, py::doc(":class:`str`: The middle of its file name"))
+        .def_readwrite("ext", &AGRC::GIMIParseSteps::File::ext, py::doc(":class:`str`: Its extension"))
+        .def_readwrite("folder", &AGRC::GIMIParseSteps::File::folder, py::doc(":class:`str`: The character's folder"))
+        .def_readwrite("version", &AGRC::GIMIParseSteps::File::version, py::doc(":class:`str`: The version folder"))
+        .def_readwrite("prefix", &AGRC::GIMIParseSteps::File::prefix, py::doc(":class:`str`: The prefix of its file name"))
+        .def_readwrite("resourceKVPs", &AGRC::GIMIParseSteps::File::resourceKVPs, py::doc(
+            "List[Tuple[:class:`str`, :class:`str`]]: The KVPs of its resource section besides ``filename``"))
+        .def_readwrite("refKVPs", &AGRC::GIMIParseSteps::File::refKVPs, py::doc(
+            "List[Tuple[:class:`str`, :class:`str`]]: The KVPs written after a reference to it (the blend's draw)"))
+        .def_readwrite("perSection", &AGRC::GIMIParseSteps::File::perSection, py::doc(
+            ":class:`bool`: Whether it is referenced once at the top of each root section that does not bind it on every path"))
+        .def_readwrite("covers", &AGRC::GIMIParseSteps::File::covers, py::doc(
+            "List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself"))
+        .def("urlPath", &AGRC::GIMIParseSteps::File::urlPath, ":class:`str`: Its path under the download folder")
+        .def("fixedName", &AGRC::GIMIParseSteps::File::fixedName, ":class:`str`: The name it is saved under in the mod's folder");
 
-        .def_property("modTypeId",
-            [](const AGRC::GIMICharParserConfig &self) { return static_cast<int>(self.modTypeId); },
-            [](AGRC::GIMICharParserConfig &self, int modTypeId) {
-                self.modTypeId = static_cast<AGRC::ModTypeId>(modTypeId);
-            }, py::doc(R"doc(
-:class:`int`: Which mod type this parses -- a :attr:`ModType.modTypeId`. Used for the vertex count
-lookup the downloaded `blend`_ needs
-            )doc"))
-
-        .def_readwrite("downloadCharFolder", &AGRC::GIMICharParserConfig::downloadCharFolder,
-            py::doc(":class:`str`: The character's folder under ``Data/Mod Downloads/GI/``, eg. ``\"Amber\"``"))
-
-        .def_readwrite("downloadVersionFolder", &AGRC::GIMICharParserConfig::downloadVersionFolder,
-            py::doc(":class:`str`: The version subfolder within it, eg. ``\"4_0\"``"))
-
-        .def_readwrite("downloadPrefix", &AGRC::GIMICharParserConfig::downloadPrefix, py::doc(R"doc(
-:class:`str`: The prefix every file in that folder carries, eg. ``"Amber"``
-
-.. note::
-    Not always the character's name --- ``Raiden/`` holds ``RaidenShogun``-prefixed files, and one
-    character's version subfolders can disagree with each other. Read it off the folder's contents
-        )doc"))
-
-        .def_readwrite("drawnObjs", &AGRC::GIMICharParserConfig::drawnObjs, py::doc(R"doc(
-List[:class:`str`]: The objects that actually draw, lowercase and **in the order the game draws
-them** --- eg. ``["head", "body", "dress"]``
-
-They all share one ``ib`` hash and are told apart by the ``match_first_index`` that follows it
-        )doc"))
-
-        .def_readwrite("texcoordStride", &AGRC::GIMICharParserConfig::texcoordStride, py::doc(R"doc(
-:class:`int`: The byte size of one texcoord vertex --- **per character**, and worth checking rather
-than copying: Amber and Mona are ``12`` where Rosaria is ``20``
-        )doc"))
-
-        .def_readwrite("positionStride", &AGRC::GIMICharParserConfig::positionStride,
-            py::doc(":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
-
-        .def_readwrite("blendStride", &AGRC::GIMICharParserConfig::blendStride,
-            py::doc(":class:`int`: The byte size of one `blend`_ vertex. **Default**: ``32``"))
-
-        // Bound 2026-09-23 with the rest of the fields a new character's parse row sets, so a parse
-        // row can be prototyped as a config too (Charlotte's needed objDownloadRegs and faceDownload).
-        .def_readwrite("objsWithoutLightMap", &AGRC::GIMICharParserConfig::objsWithoutLightMap, py::doc(R"doc(
-List[:class:`str`]: The drawn objects whose download folder has no light map, so none is registered
-for them --- a download whose file is not in the folder writes a reference nothing will ever fetch
-        )doc"))
-        .def_readwrite("objDownloadRegs", &AGRC::GIMICharParserConfig::objDownloadRegs, py::doc(R"doc(
-List[:class:`GIMICharParserConfig.ObjDownloadRegs`]: Per object, the registers its downloaded
-textures go to, where they differ from ``ps-t0`` diffuse / ``ps-t1`` light map --- a character on the
-normal-map layout reads its diffuse from ``ps-t1`` and its light map from ``ps-t2``. Every object not
-named keeps the defaults
-        )doc"))
-        .def_readwrite("faceDownloadVersionFolder", &AGRC::GIMICharParserConfig::faceDownloadVersionFolder,
-            py::doc(":class:`str`: The version subfolder the face diffuse download is in, or ``\"\"`` for :attr:`downloadVersionFolder`"))
-        .def_readwrite("faceDownloadPrefix", &AGRC::GIMICharParserConfig::faceDownloadPrefix,
-            py::doc(":class:`str`: The face diffuse download's file prefix, or ``\"\"`` for :attr:`downloadPrefix`"))
-        .def_readwrite("faceDownload", &AGRC::GIMICharParserConfig::faceDownload, py::doc(R"doc(
-:class:`bool`: Whether the face diffuse is downloaded for a face `section`_ that does not bind it
-
-``False`` for a character whose face section binds its diffuse at ``ps-t1`` (GI 6.x), which the
-``ps-t0`` download would read as missing and fetch a texture the mod already has
-
-**Default**: ``True``
-        )doc"));
-
-    py::class_<AGRC::GIMICharParserConfig::ObjDownloadRegs>(m.attr("GIMICharParserConfig"), "ObjDownloadRegs", R"doc(
-Where one object's downloaded textures are bound, for :attr:`GIMICharParserConfig.objDownloadRegs`
+    py::class_<AGRC::GIMIParseSteps::ObjRegs>(parseSteps, "ObjRegs", R"doc(
+Which registers ONE object's downloaded textures hang off, when they are not the usual ``ps-t0`` / ``ps-t1``
     )doc")
         .def(py::init([](std::string obj, std::string diffuseReg, std::string lightMapReg, std::string normalMapReg,
-                         std::optional<std::vector<std::string>> coverRegs) {
-            return AGRC::GIMICharParserConfig::ObjDownloadRegs{std::move(obj), std::move(diffuseReg), std::move(lightMapReg), std::move(normalMapReg),
-                                                               coverRegs.value_or(std::vector<std::string>{})};
-        }), py::arg("obj"), py::arg("diffuseReg") = "ps-t0", py::arg("lightMapReg") = "ps-t1", py::arg("normalMapReg") = "",
-            py::arg("coverRegs") = py::none())
-        .def_readwrite("obj", &AGRC::GIMICharParserConfig::ObjDownloadRegs::obj,
-            py::doc(":class:`str`: The drawn object, lowercase"))
-        .def_readwrite("diffuseReg", &AGRC::GIMICharParserConfig::ObjDownloadRegs::diffuseReg,
-            py::doc(":class:`str`: The register its diffuse download is bound to. **Default**: ``\"ps-t0\"``"))
-        .def_readwrite("lightMapReg", &AGRC::GIMICharParserConfig::ObjDownloadRegs::lightMapReg,
-            py::doc(":class:`str`: The register its light map download is bound to. **Default**: ``\"ps-t1\"``"))
-        .def_readwrite("normalMapReg", &AGRC::GIMICharParserConfig::ObjDownloadRegs::normalMapReg,
-            py::doc(":class:`str`: The register its normal map download is bound to, or ``\"\"`` for none. **Default**: ``\"\"``"))
-        .def_readwrite("coverRegs", &AGRC::GIMICharParserConfig::ObjDownloadRegs::coverRegs, py::doc(R"doc(
-List[:class:`str`]: Registers ANY of which, bound in the object's `section`_, mean its textures are the mod's own, so
-none of its texture downloads fires -- for a character whose mods write one object in more than one register layout
-(Neuvillette's head: plain ``ps-t0``/``ps-t1`` or normal-map ``ps-t1``/``ps-t2``). **Default**: empty, each download's
-own one-register test
-        )doc"));
+                         std::vector<std::string> coverRegs) {
+            return AGRC::GIMIParseSteps::ObjRegs{std::move(obj), std::move(diffuseReg), std::move(lightMapReg),
+                                                 std::move(normalMapReg), std::move(coverRegs)};
+        }), py::arg("obj") = "", py::arg("diffuseReg") = "ps-t0", py::arg("lightMapReg") = "ps-t1",
+            py::arg("normalMapReg") = "", py::arg("coverRegs") = std::vector<std::string>{})
+        .def_readwrite("obj", &AGRC::GIMIParseSteps::ObjRegs::obj, py::doc(":class:`str`: The drawn object"))
+        .def_readwrite("diffuseReg", &AGRC::GIMIParseSteps::ObjRegs::diffuseReg, py::doc(":class:`str`: Where its diffuse hangs off"))
+        .def_readwrite("lightMapReg", &AGRC::GIMIParseSteps::ObjRegs::lightMapReg, py::doc(":class:`str`: Where its light map hangs off"))
+        .def_readwrite("normalMapReg", &AGRC::GIMIParseSteps::ObjRegs::normalMapReg, py::doc(
+            ":class:`str`: Where its normal map hangs off, or empty for none"))
+        .def_readwrite("coverRegs", &AGRC::GIMIParseSteps::ObjRegs::coverRegs, py::doc(
+            "List[:class:`str`]: Registers any of which, bound in the object's section, mean its textures are the mod's own"));
+
+    py::class_<AGRC::GIMIParseSteps::StandardFiles>(parseSteps, "StandardFiles", R"doc(
+What :meth:`GIMIParseSteps.standardDownloads` builds a character's table from: where its files are published, which
+objects it draws, and the few ways a character's files differ from the usual set
+    )doc")
+        .def(py::init([](int modTypeId, std::string folder, std::string version, std::string prefix,
+                         std::vector<std::string> drawnObjs, int texcoordStride) {
+            AGRC::GIMIParseSteps::StandardFiles standard{};
+            standard.modTypeId = static_cast<AGRC::ModTypeId>(modTypeId);
+            standard.folder = std::move(folder);
+            standard.version = std::move(version);
+            standard.prefix = std::move(prefix);
+            standard.drawnObjs = std::move(drawnObjs);
+            standard.texcoordStride = texcoordStride;
+            return standard;
+        }), py::arg("modTypeId") = 0, py::arg("folder") = "", py::arg("version") = "", py::arg("prefix") = "",
+            py::arg("drawnObjs") = std::vector<std::string>{}, py::arg("texcoordStride") = 0)
+        .def_property("modTypeId",
+            [](const AGRC::GIMIParseSteps::StandardFiles& self) { return static_cast<int>(self.modTypeId); },
+            [](AGRC::GIMIParseSteps::StandardFiles& self, int modTypeId) { self.modTypeId = static_cast<AGRC::ModTypeId>(modTypeId); },
+            py::doc(":class:`int`: The character, for the vertex count the downloaded blend is drawn with"))
+        .def_readwrite("folder", &AGRC::GIMIParseSteps::StandardFiles::folder, py::doc(
+            ":class:`str`: The character's folder under ``Data/Mod Downloads/GI/``"))
+        .def_readwrite("version", &AGRC::GIMIParseSteps::StandardFiles::version, py::doc(":class:`str`: The version folder inside it"))
+        .def_readwrite("prefix", &AGRC::GIMIParseSteps::StandardFiles::prefix, py::doc(
+            ":class:`str`: The prefix every file in that folder carries -- not always the folder's name"))
+        .def_readwrite("drawnObjs", &AGRC::GIMIParseSteps::StandardFiles::drawnObjs, py::doc(
+            "List[:class:`str`]: The objects that draw, in the order the game draws them"))
+        .def_readwrite("texcoordStride", &AGRC::GIMIParseSteps::StandardFiles::texcoordStride, py::doc(
+            ":class:`int`: The byte size of one texcoord vertex"))
+        .def_readwrite("objRegs", &AGRC::GIMIParseSteps::StandardFiles::objRegs, py::doc(
+            "List[:class:`GIMIParseSteps.ObjRegs`]: The objects whose textures are not at ``ps-t0`` / ``ps-t1``"))
+        .def_readwrite("objsWithoutLightMap", &AGRC::GIMIParseSteps::StandardFiles::objsWithoutLightMap, py::doc(
+            "List[:class:`str`]: Drawn objects with no light map to download"))
+        .def_readwrite("face", &AGRC::GIMIParseSteps::StandardFiles::face, py::doc(
+            ":class:`bool`: Whether the face diffuse is downloaded at all. **Default**: ``True``"))
+        .def_readwrite("faceVersion", &AGRC::GIMIParseSteps::StandardFiles::faceVersion, py::doc(
+            ":class:`str`: The face diffuse's version folder, when not :attr:`version`"))
+        .def_readwrite("facePrefix", &AGRC::GIMIParseSteps::StandardFiles::facePrefix, py::doc(
+            ":class:`str`: The face diffuse's file prefix, when not :attr:`prefix`"))
+        .def_readwrite("positionStride", &AGRC::GIMIParseSteps::StandardFiles::positionStride, py::doc(
+            ":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
+        .def_readwrite("blendStride", &AGRC::GIMIParseSteps::StandardFiles::blendStride, py::doc(
+            ":class:`int`: The byte size of one blend vertex. **Default**: ``32``"));
+
+    py::class_<AGRC::GIMIParseSteps::Run>(parseSteps, "Run", R"doc(
+What the steps of one parser are built for: the parser they run in, the character it parses and the objects it draws.
+:meth:`GIMIParseSteps.parser` hands one to the function that builds the list; it lives as long as its parser
+    )doc")
+        .def_property_readonly("modTypeId", [](const AGRC::GIMIParseSteps::Run& self) { return static_cast<int>(self.modTypeId); },
+            py::doc(":class:`int`: The character parsed"))
+        .def_property_readonly("drawnObjs", [](const AGRC::GIMIParseSteps::Run& self) { return self.drawnObjs; },
+            py::doc("List[:class:`str`]: The objects it draws"))
+        .def_property_readonly("vertexCount", [](const AGRC::GIMIParseSteps::Run& self) { return self.vertexCount; },
+            py::doc(":class:`int`: The game model's vertex count"));
+
+    const auto stepRef = py::return_value_policy::reference;
+    parseSteps
+        .def_property_readonly_static("FilesVar", [](py::object) { return AGRC::GIMIParseSteps::FilesVar; },
+            ":class:`str`: The parse-data variable :meth:`chooseDownloads` files the files the parse references in")
+        .def_property_readonly_static("RecolourOnlyVar", [](py::object) { return AGRC::GIMIParseSteps::RecolourOnlyVar; },
+            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`chooseDownloads` files whether the .ini is a recolour in")
+        .def_static("standardDownloads", &AGRC::GIMIParseSteps::standardDownloads, py::arg("standard"), R"doc(
+List[:class:`GIMIParseSteps.File`]: The usual table: per drawn object its normal map (where :class:`GIMIParseSteps.ObjRegs`
+names one), diffuse, light map and index buffer; then the face diffuse; then the blend, position and texcoord buffers
+        )doc")
+        .def_static("drop", [](AGRC::GIMIParseSteps::Files files, const std::string& obj, const std::string& reg) {
+            AGRC::GIMIParseSteps::drop(files, obj, reg);
+            return files;
+        }, py::arg("files"), py::arg("obj"), py::arg("reg") = "",
+            "List[:class:`GIMIParseSteps.File`]: 'files' less the file of (obj, reg), or every file of 'obj' when 'reg' is empty")
+        .def_static("parser", &parseStepsParser, py::arg("modTypeId"), py::arg("drawnObjs"), py::arg("steps"), R"doc(
+A parser factory for a character drawing 'drawnObjs' (lowercase, in the order the game draws them), whose parser
+classifies the .ini and then runs the list 'steps' builds for it
+
+:param modTypeId: :class:`int`: the character parsed
+:param drawnObjs: List[:class:`str`]: the objects it draws
+:param steps: Callable[[:class:`GIMIParseSteps.Run`], List[:class:`BaseIniGraphGroupEdit`]]: builds the list for one
+    parser. Every step must be an edit the library binds
+:returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        )doc")
+        .def_static("readRecolours", &AGRC::GIMIParseSteps::readRecolours, py::arg("run"), py::arg("files"), stepRef,
+            "``readRecolours``: the ``this =`` overrides of the character's own textures, bound at the register 'files' "
+            "references each texture at (``RecoloursVar``, ``CarriedVar``)")
+        .def_static("readAdoptions", &AGRC::GIMIParseSteps::readAdoptions, py::arg("run"), stepRef,
+            "``readAdoptions``: each drawn object a linked .ini has a section for and this file, which binds the position "
+            "buffer, does not (``AdoptedVar``)")
+        .def_static("adopt", &AGRC::GIMIParseSteps::adopt, py::arg("run"), stepRef,
+            "``adopt``: each adopted object's sections copied from its .ini, renamed, into the object's graph")
+        .def_static("chooseDownloads", &AGRC::GIMIParseSteps::chooseDownloads, py::arg("run"), py::arg("files"), stepRef,
+            "``chooseDownloads``: which of 'files' this parse references (:attr:`FilesVar`, :attr:`RecolourOnlyVar`)")
+        .def_static("fillDownloads", &AGRC::GIMIParseSteps::fillDownloads, py::arg("run"), stepRef,
+            "``fillDownloads``: each file of :attr:`FilesVar` referenced where the mod leaves it out (``DownloadsVar``)")
+        .def_static("bindRecolours", &AGRC::GIMIParseSteps::bindRecolours, py::arg("run"), stepRef,
+            "``bindRecolours``: each recolour bound at the top of its object's entry section")
+        .def_static("declareRefs", &AGRC::GIMIParseSteps::declareRefs, py::arg("run"), stepRef,
+            "``declareRefs``: the resources of a linked .ini the recolours and adoptions name (``RefsVar``)")
+        .def_static("recolourDraw", &AGRC::GIMIParseSteps::recolourDraw, py::arg("run"), py::arg("positionStride") = 40, stepRef,
+            "``recolourDraw``: for a recolour, the sections that turn the game's draw off -- the ib skipped and the vertex "
+            "limit raised");
 
     // ------------------------------------------------------------------- the fixer: GIMISteps
     py::class_<AGRC::GIMISteps> steps(m, "GIMISteps", R"doc(
@@ -375,7 +468,8 @@ mod it fixes to. :meth:`GIMISteps.fixer` hands one to the function that builds t
             });
             return PyIniFixFactory{AGRC::GIMISteps::fixer([held](AGRC::GIMISteps::Run& run) {
                 py::gil_scoped_acquire gil;
-                return stepsOf("GIMISteps.fixer", (*held)(py::cast(&run, py::return_value_policy::reference)), run.fixer);
+                return stepsOf("GIMISteps.fixer", (*held)(py::cast(&run, py::return_value_policy::reference)),
+                               std::bind(&keepOnFixer, std::ref(run.fixer), std::placeholders::_1));
             }, std::move(hiddenObjs), std::move(copyPreamble))};
         }, py::arg("steps"), py::arg("hiddenObjs") = std::vector<std::string>{}, py::arg("copyPreamble") = "", R"doc(
 A fixer factory whose fixer runs the list 'steps' builds for it, and nothing else. Its fixer also writes the sibling
@@ -479,7 +573,7 @@ is replaced, a part without the register gets none (a :class:`RegNewVals`)
     py::class_<PyIniParseFactory>(m, "CppIniParseFactory", R"doc(
 A built parser factory, ready to hand to :meth:`CppStrategyOverrides.setParser`
 
-Opaque: there is nothing to read off one. Build it with :func:`makeGIMICharParser`
+Opaque: there is nothing to read off one. Build it with :meth:`GIMIParseSteps.parser`
     )doc");
 
     py::class_<PyIniFixFactory>(m, "CppIniFixFactory", R"doc(
@@ -502,28 +596,4 @@ be an edit the library binds (a Python subclass of an edit does not run in a com
     list, the list to run instead
 :returns: :class:`CppIniFixFactory`
         )doc");
-
-    m.def("makeGIMICharParser", [](const AGRC::GIMICharParserConfig &config) {
-        return PyIniParseFactory{AGRC::makeGIMICharParser(config)};
-    }, py::arg("config"), py::doc(R"doc(
-Builds the parser for a character with the **standard GIMI shape**
-
-That shape is: drawn objects sharing one ``ib`` hash and separated by ``match_first_index``, plus
-`blend`_/position/texcoord/ib named outright by their own hashes, plus ``("", "other")`` for the
-``VertexLimitRaise`` and ``("", "face")`` for the face diffuse. It also builds every default
-download a modder may have left out.
-
-This is the same factory the compiled-in characters use, so a mod type overridden with it is parsed
-exactly as one of them would be.
-
-Parameters
-----------
-config: :class:`GIMICharParserConfig`
-    What this character does differently
-
-Returns
--------
-:class:`CppIniParseFactory`
-    The factory, for :meth:`CppStrategyOverrides.setParser`
-    )doc"));
 }

@@ -46,7 +46,7 @@ What one SKIN OF SEVERAL COMPONENTS looks like, for :func:`makeGIMIComponentPars
 
 A skin like ``YelanTranquil`` is a ``Body``, a ``Bang`` and an ``Eye`` with separate `blend`_,
 position, texcoord and ``ib`` buffers, and the asset tables file each component's hashes under that
-COMPONENT's mod type name. :func:`makeGIMICharParser` cannot express that --- its mod objects are
+COMPONENT's mod type name. :meth:`GIMIParseSteps.parser` cannot express that --- its mod objects are
 all ``("", obj)``, its index map has the single key ``ib``, and its hash filter names one mod type.
 
 The mod objects this produces are ``(component, kind)`` --- ``("Body", "blend")``,

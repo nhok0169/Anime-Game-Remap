@@ -194,7 +194,7 @@ def componentSpecs(components: List[str]) -> List[FRB.VGComponentSpec]:
 
 def makeParser(modType: FRB.ModType):
     """
-    The same parser makeGIMICharParser builds, assembled from Python so the fixer can reach its
+    The same parser GIMIParseSteps.parser builds, assembled from Python so the fixer can reach its
     IniFile: a GIMIParser whose sections are sorted by the API's hash / index classifier -- the
     drawn objects by the shared ib hash plus their match_first_index, everything else by a hash of
     its own

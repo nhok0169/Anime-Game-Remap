@@ -305,7 +305,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              A fixer factory whose fixer runs the list 'steps' builds for it, and nothing else. Its fixer also writes
-             the sibling recolour state the parser carried (:cpp:func:`IniParseData::carriedSections`) into every file it
+             the sibling recolour state the parser carried (``CarriedVar``, its :cpp:func:`carryToggles` step) into every file it
              writes
              @endrst
              * @param steps Builds the list for one run

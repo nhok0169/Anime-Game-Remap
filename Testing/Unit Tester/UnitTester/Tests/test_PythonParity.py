@@ -316,6 +316,61 @@ class PythonParityTest(unittest.TestCase):
         with self.assertRaises(TypeError):
             FRB.makeWWMIFixer(config, [FRB.GraphGroupEdit([])])
 
+    def test_gimiParseSteps_theStandardTable_inTheOrderTheFixDeclaresIt(self):
+        P = FRB.GIMIParseSteps
+        standard = P.StandardFiles(int(FRB.ModTypeId.Kirara), "Kirara", "4_0", "Kirara", ["head", "body"], 20)
+        standard.objRegs = [P.ObjRegs("head", "ps-t1", "ps-t2", "ps-t0")]
+        files = P.standardDownloads(standard)
+        self.assertEqual([(file.obj, file.reg, file.role) for file in files],
+                         [("head", "ps-t0", "normalmap"), ("head", "ps-t1", "diffuse"), ("head", "ps-t2", "lightmap"), ("head", "ib", "ib"),
+                          ("body", "ps-t0", "diffuse"), ("body", "ps-t1", "lightmap"), ("body", "ib", "ib"),
+                          ("face", "ps-t0", "diffuse"), ("blend", "vb1", "blend"), ("position", "vb0", "position"),
+                          ("texcoord", "vb1", "texcoord")])
+        self.assertEqual(files[1].urlPath(), "GI/Kirara/4_0/KiraraHeadDiffuse.dds")
+        self.assertEqual(files[1].name, "HeadDiffuse")
+        self.assertTrue(files[1].perSection)
+        self.assertFalse(files[-1].perSection)
+        self.assertEqual([file.obj for file in P.drop(files, "face")].count("face"), 0)
+        self.assertEqual(len(P.drop(files, "head", "ib")), len(files) - 1)
+
+    def test_gimiParseSteps_aParserBuiltInPython_parsesAsTheCompiledRow(self):
+        # AmberCN's parser written out as its list in Python fixes a mod exactly as the shipped row does
+        mod = ("[TextureOverrideAmberCNBody]\nhash = b41d4d94\nmatch_first_index = 5670\n"
+               "ib = ResourceAmberCNBodyIB\nps-t0 = ResourceAmberCNBodyDiffuse\n\n"
+               "[ResourceAmberCNBodyIB]\ntype = Buffer\nformat = DXGI_FORMAT_R32_UINT\nfilename = AmberCNBody.ib\n\n"
+               "[ResourceAmberCNBodyDiffuse]\nfilename = AmberCNBodyDiffuse.dds\n")
+        P = FRB.GIMIParseSteps
+        names = []
+
+        def steps(run):
+            files = P.standardDownloads(P.StandardFiles(run.modTypeId, "AmberCN", "4_0", "AmberCN", run.drawnObjs, 12))
+            result = [P.readRecolours(run, files), P.readAdoptions(run), P.adopt(run), P.chooseDownloads(run, files),
+                      P.fillDownloads(run), P.bindRecolours(run), P.declareRefs(run), P.recolourDraw(run)]
+            names[:] = [step.name for step in result]
+            return result
+
+        def fixed(parser):
+            folder = tempfile.mkdtemp(prefix = "AGRemapParity")
+            with open(os.path.join(folder, "mod.ini"), "w", encoding = "utf-8") as file:
+                file.write(mod)
+            if parser is not None:
+                FRB.CppStrategyOverrides.setParser("AmberCN", parser)
+            try:
+                service = FRB.RemapService(path = folder, downloadMode = FRB.DownloadMode.Disabled, toModTypeIds = {FRB.ModTypeId.Amber})
+                service.fix()
+            finally:
+                FRB.CppStrategyOverrides.clear()
+            self.assertEqual(dict(service.stats.ini.skipped), {})
+            with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as file:
+                return file.read()
+
+        compiled = fixed(None)
+        listed = fixed(P.parser(int(FRB.ModTypeId.AmberCN), ["head", "body"], steps))
+        self.assertEqual(names, ["readRecolours", "readAdoptions", "adopt", "chooseDownloads", "fillDownloads", "bindRecolours",
+                                 "declareRefs", "recolourDraw"])
+        self.assertIn("[TextureOverrideAmberCNBodyAmberRemapFix]", listed)
+        self.assertEqual(listed, compiled)
+
     def test_withList_theWholeListRunsWithEditsBuiltInPython(self):
         # the shipped AmberCN -> Amber fix, its list rewritten with edits built in Python: they run in the compiled fix
         folder = tempfile.mkdtemp(prefix = "AGRemapParity")

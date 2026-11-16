@@ -17,21 +17,21 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     namespace {
-        GIMICharParserConfig kiraraBase() {
-            GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles kiraraBase() {
+            GIMIParseSteps::StandardFiles config{};
             config.modTypeId = ModTypeId::Kirara;
-            config.downloadCharFolder = "Kirara";
+            config.folder = "Kirara";
 
             // 4_0 for both versions -- the 5.7 entry in the pure-Python table points at the same
             // folder. Only the registers moved.
-            config.downloadVersionFolder = "4_0";
-            config.downloadPrefix = "Kirara";
+            config.version = "4_0";
+            config.prefix = "Kirara";
             config.drawnObjs = {"head", "body", "dress"};
             config.texcoordStride = 20;
 
@@ -40,24 +40,37 @@ namespace AGRemapCore {
 
         // Her head and body shipped a NORMAL MAP, which is what pushes their diffuse and lightmap
         // up a slot. Most characters here have none and the fix invents one instead (texAdds).
-        const GIMICharParserConfig::ObjDownloadRegs WithNormalMap(const std::string& obj) {
+        const GIMIParseSteps::ObjRegs WithNormalMap(const std::string& obj) {
             return {obj, "ps-t1", "ps-t2", "ps-t0"};
         }
     }
 
 
     IniParseBuilder::Factory IniParseBuilderFuncs::kirara4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what Kirara does differently lives here.
-        GIMICharParserConfig config = kiraraBase();
+        GIMIParseSteps::StandardFiles config = kiraraBase();
 
         // THREE DIFFERENT LAYOUTS IN ONE CHARACTER, which is why these are per object rather than
         // per version: head and body carry a normal map on ps-t0 and sit a slot higher, the dress
         // sits a slot higher with no normal map at all.
-        config.objDownloadRegs = {WithNormalMap("head"), WithNormalMap("body"),
+        config.objRegs = {WithNormalMap("head"), WithNormalMap("body"),
                                   {"dress", "ps-t1", "ps-t2"}};
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 
@@ -66,10 +79,23 @@ namespace AGRemapCore {
         // and the pure-Python row says so by reaching back into FileDownloadData[4.0] for it while
         // taking the other two from [5.7]. Getting this wrong is silent: the head's diffuse would
         // be fetched onto the slot its normal map is still bound to.
-        GIMICharParserConfig config = kiraraBase();
-        config.objDownloadRegs = {WithNormalMap("head")};
+        GIMIParseSteps::StandardFiles config = kiraraBase();
+        config.objRegs = {WithNormalMap("head")};
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

@@ -15,27 +15,40 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::fischl4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what Fischl does differently lives here.
 
         // Fischl is the one WITH the dress here and FischlHighness is the one without -- the opposite
         // way round from the Diluc pair, and the reason her 6.1 row is a merge where his is a split.
 
-        GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles config{};
         config.modTypeId = ModTypeId::Fischl;
-        config.downloadCharFolder = "Fischl";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Fischl";
+        config.folder = "Fischl";
+        config.version = "4_0";
+        config.prefix = "Fischl";
         config.drawnObjs = {"head", "body", "dress"};
         config.texcoordStride = 20;
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

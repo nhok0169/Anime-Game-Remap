@@ -1,8 +1,8 @@
 #
 # ===== aetherHeavenFix (prototype) =====
 #
-# Aether -> AetherHeaven ("As Heaven and Earth Are Made Anew", 6.3), as NOTHING BUT A CONFIG: a GIMICharParserConfig
-# and a GIMIComponentFixerConfig handed to the bound makeGIMICharParser / makeGIMIComponentFixer -- the same factories
+# Aether -> AetherHeaven ("As Heaven and Earth Are Made Anew", 6.3), as NOTHING BUT A CONFIG: a GIMIParseSteps.StandardFiles
+# and a GIMIComponentFixerConfig handed to the bound GIMIParseSteps.parser / makeGIMIComponentFixer -- the same factories
 # the compiled rows will call -- registered on CppStrategyOverrides and run by RemapService. So the port is a
 # transcription of the two configs. The Lumine -> LumineHeaven prototype (lumineHeavenFix.py) is the template: the
 # two Travelers' skins are one outfit set, the same shape (an unnamed main mesh, a Bang, an Eye), and Aether is Lumine
@@ -87,21 +87,37 @@ Skin = "AetherHeaven"
 MainSlots = {"Head": "0", "Body": "31407"}
 
 
-def parserConfig() -> "FRB.GIMICharParserConfig":
-    config = FRB.GIMICharParserConfig()
+def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
+    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
+    P = FRB.GIMIParseSteps
+    files = P.standardDownloads(standard)
+    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
+        P.readRecolours(run, files),
+        P.readAdoptions(run),
+        P.adopt(run),
+        P.chooseDownloads(run, files),
+        P.fillDownloads(run),
+        P.bindRecolours(run),
+        P.declareRefs(run),
+        P.recolourDraw(run),
+    ])
+
+
+def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
+    config = FRB.GIMIParseSteps.StandardFiles()
     config.modTypeId = int(FRB.ModTypeId.Aether)
-    config.downloadCharFolder = "Aether"
-    config.downloadVersionFolder = "4_0"
-    config.downloadPrefix = "Aether"
+    config.folder = "Aether"
+    config.version = "4_0"
+    config.prefix = "Aether"
     config.drawnObjs = ["head", "body"]
     config.texcoordStride = 12       # AetherTexcoord.buf: 154752 / 12896
     # Both of his objects are the plain layout (diffuse ps-t0, light map ps-t1 in a mod). A mod that writes one on the
     # normal-map layout brings its own set: a section binding ANY of the three registers downloads nothing.
     cover = ["ps-t0", "ps-t1", "ps-t2"]
-    config.objDownloadRegs = [FRB.GIMICharParserConfig.ObjDownloadRegs(obj, "ps-t0", "ps-t1", "", cover)
+    config.objRegs = [FRB.GIMIParseSteps.ObjRegs(obj, "ps-t0", "ps-t1", "", cover)
                               for obj in ("head", "body")]
     # A face section exists only because a mod overrides the face: the download could only ever fire wrongly.
-    config.faceDownload = False
+    config.face = False
     return config
 
 
@@ -337,7 +353,7 @@ def main():
                          [o for o in args.mirror.split(",") if o and o != "none"], args.mirrorBackedReach,
                          args.coolGlow, args.coolGlowGain, not args.noBangSeam, not args.noBetweenBands, not args.noCoolBands)
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMICharParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, standardParser(parserConfig()))
     for component in config.components:
         FRB.CppStrategyOverrides.setFixer(SrcName, component.modTypeName, FRB.makeGIMIComponentFixer(config, component.name))
 

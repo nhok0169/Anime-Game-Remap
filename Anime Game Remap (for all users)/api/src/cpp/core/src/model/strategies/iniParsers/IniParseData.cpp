@@ -471,8 +471,6 @@ namespace AGRemapCore {
 
     void IniParseData::clear() {
         remappable_ = true;
-        recolourOnly_ = false;
-        carriedSections_.clear();
         variables_ = GraphEditVariables();
         sectionIndexes_.clear();
         fill_ = nullptr;
@@ -484,22 +482,6 @@ namespace AGRemapCore {
 
     void IniParseData::setRemappableContent(bool remappable) {
         remappable_ = remappable;
-    }
-
-    bool IniParseData::isRecolourOnly() const {
-        return recolourOnly_;
-    }
-
-    void IniParseData::setRecolourOnly(bool recolourOnly) {
-        recolourOnly_ = recolourOnly;
-    }
-
-    const std::string& IniParseData::carriedSections() const {
-        return carriedSections_;
-    }
-
-    void IniParseData::setCarriedSections(std::string sections) {
-        carriedSections_ = std::move(sections);
     }
 
     bool IniParseData::isUndrawn(const ModObj& modObj) const {

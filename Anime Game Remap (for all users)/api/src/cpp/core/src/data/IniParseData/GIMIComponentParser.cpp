@@ -298,7 +298,7 @@ namespace AGRemapCore {
                     // the same hashes the first file binds the mod's merged buffers on -- so one of the two
                     // drew over the wrong vertices. A merge needs every component's buffers in one file, so
                     // such a file is left as its author wrote it; the slot it carries is not drawn on the
-                    // target. GIMICharParser's dropSiblingSuppliedDownloads is the classic counterpart.
+                    // target. GIMIParseSteps::chooseDownloads is the classic counterpart.
                     if (bindsSomething && !ownsPositionBuffer() && siblingBindsPosition()) {
                         data.setRemappableContent(false);
                     }
@@ -875,7 +875,7 @@ namespace AGRemapCore {
                     }
 
                     // NO face-diffuse download, deliberately -- and this is the one place this
-                    // parser differs from makeGIMICharParser rather than generalising it.
+                    // parser differs from GIMIParseSteps::parser rather than generalising it.
                     //
                     // A download is keyed by (mod object, REGISTER) and fires when that one
                     // register is uncovered, which works for the classic shape because every mod of

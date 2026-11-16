@@ -17,18 +17,18 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     namespace {
-        GIMICharParserConfig kiraraBootsBase() {
-            GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles kiraraBootsBase() {
+            GIMIParseSteps::StandardFiles config{};
             config.modTypeId = ModTypeId::KiraraBoots;
-            config.downloadCharFolder = "KiraraBoots";
-            config.downloadVersionFolder = "4_8";
-            config.downloadPrefix = "KiraraBoots";
+            config.folder = "KiraraBoots";
+            config.version = "4_8";
+            config.prefix = "KiraraBoots";
             config.drawnObjs = {"head", "body", "dress"};
             config.texcoordStride = 20;
 
@@ -38,16 +38,29 @@ namespace AGRemapCore {
 
 
     IniParseBuilder::Factory IniParseBuilderFuncs::kiraraBoots4_8() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what KiraraBoots does differently lives here.
         //
         // A normal map on ps-t0 for the head and body, pushing their diffuse and lightmap up a
         // slot. The dress has no normal map and is NOT a slot higher: see kiraraBoots5_7.
-        GIMICharParserConfig config = kiraraBootsBase();
-        config.objDownloadRegs = {{"head", "ps-t1", "ps-t2", "ps-t0"},
+        GIMIParseSteps::StandardFiles config = kiraraBootsBase();
+        config.objRegs = {{"head", "ps-t1", "ps-t2", "ps-t0"},
                                   {"body", "ps-t1", "ps-t2", "ps-t0"}};
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 
@@ -63,9 +76,22 @@ namespace AGRemapCore {
         // size of her body diffuse. Every KiraraBoots fix row keeps the dress's diffuse on ps-t0
         // (6.1 drops the ramp on ps-t2), so the old {ps-t1, ps-t2} here left the downloaded diffuse
         // on Kirara's lightmap slot and deleted the lightmap as the ramp.
-        GIMICharParserConfig config = kiraraBootsBase();
+        GIMIParseSteps::StandardFiles config = kiraraBootsBase();
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

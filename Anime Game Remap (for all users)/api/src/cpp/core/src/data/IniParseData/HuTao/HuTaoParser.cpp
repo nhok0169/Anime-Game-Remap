@@ -15,25 +15,38 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::hutao4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what HuTao does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles config{};
         config.modTypeId = ModTypeId::HuTao;
-        config.downloadCharFolder = "HuTao";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "HuTao";
+        config.folder = "HuTao";
+        config.version = "4_0";
+        config.prefix = "HuTao";
         config.drawnObjs = {"head", "body"};
 
         // 12, where her skin is 28 -- the pair does not share a stride.
         config.texcoordStride = 12;
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

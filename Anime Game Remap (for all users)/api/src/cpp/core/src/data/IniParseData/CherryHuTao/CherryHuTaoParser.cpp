@@ -15,19 +15,19 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::cherryHutao5_3() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what CherryHuTao does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles config{};
         config.modTypeId = ModTypeId::CherryHuTao;
-        config.downloadCharFolder = "CherryHuTao";
-        config.downloadVersionFolder = "5_3";
-        config.downloadPrefix = "CherryHuTao";
+        config.folder = "CherryHuTao";
+        config.version = "5_3";
+        config.prefix = "CherryHuTao";
         config.drawnObjs = {"head", "body", "dress", "extra"};
 
         // Her glasses have a diffuse and no lightmap -- the only object in the whole download tree
@@ -45,9 +45,22 @@ namespace AGRemapCore {
         // Left on the default slots, a downloaded head or dress diffuse was deleted as the "normal
         // map" and its lightmap shifted into HuTao's diffuse slot.
         // Seen in game on CherryHutao6 remapped onto Hu Tao (2026-10-07): head and dress green before, right after.
-        config.objDownloadRegs = {{"head", "ps-t1", "ps-t2"}, {"dress", "ps-t1", "ps-t2"}};
+        config.objRegs = {{"head", "ps-t1", "ps-t2"}, {"dress", "ps-t1", "ps-t2"}};
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

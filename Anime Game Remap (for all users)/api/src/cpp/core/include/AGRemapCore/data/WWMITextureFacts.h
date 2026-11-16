@@ -117,7 +117,7 @@ namespace AGRemapCore {
          at all :raw-html:`<br />` :raw-html:`<br />`
 
          Beside the roles rather than on the fixer's config for the reason
-         :cpp:member:`GIMICharParserConfig::downloadCharFolder` is: they describe the character a
+         :cpp:member:`GIMIParseSteps::StandardFiles::folder` is: they describe the character a
          mod was made FOR, so a second target for the same source would otherwise repeat them
          @endrst
          */

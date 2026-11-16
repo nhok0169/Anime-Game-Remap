@@ -2,7 +2,7 @@
 # ===== ayakaList =====
 #
 # Ayaka -> AyakaSpringbloom at GI 6.1, written as a PARSER and a FIXER that are each nothing but a list of the API's
-# own edits -- no makeGIMICharParser / GIMISteps, no template subclass. The second acceptance test of the GI
+# own edits -- no GIMIParseSteps / GIMISteps, no template subclass. The second acceptance test of the GI
 # refactor, after amberList.py: the same fix, plus the texture work Ayaka's skin needs.
 #
 #   py -3 ayakaList.py <mod folder> [<mod folder> ...]    A/B: the compiled fix against this list, file by file

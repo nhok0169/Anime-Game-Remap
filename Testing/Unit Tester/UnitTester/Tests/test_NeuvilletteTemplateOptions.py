@@ -17,10 +17,10 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
     """
 
     def test_objDownloadRegs_coverRegs(self):
-        regs = FRB.GIMICharParserConfig.ObjDownloadRegs("head")
+        regs = FRB.GIMIParseSteps.ObjRegs("head")
         self.assertEqual(regs.coverRegs, [])
 
-        regs = FRB.GIMICharParserConfig.ObjDownloadRegs("head", "ps-t0", "ps-t1", "", ["ps-t0", "ps-t1", "ps-t2"])
+        regs = FRB.GIMIParseSteps.ObjRegs("head", "ps-t0", "ps-t1", "", ["ps-t0", "ps-t1", "ps-t2"])
         self.assertEqual(regs.coverRegs, ["ps-t0", "ps-t1", "ps-t2"])
         regs.coverRegs = ["ps-t1"]
         self.assertEqual(regs.coverRegs, ["ps-t1"])

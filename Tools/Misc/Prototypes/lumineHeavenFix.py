@@ -1,8 +1,8 @@
 #
 # ===== lumineHeavenFix (prototype) =====
 #
-# Lumine -> LumineHeaven ("As Heaven and Earth Are Made Anew", 6.3), as NOTHING BUT A CONFIG: a GIMICharParserConfig
-# and a GIMIComponentFixerConfig handed to the bound makeGIMICharParser / makeGIMIComponentFixer -- the same factories
+# Lumine -> LumineHeaven ("As Heaven and Earth Are Made Anew", 6.3), as NOTHING BUT A CONFIG: a GIMIParseSteps.StandardFiles
+# and a GIMIComponentFixerConfig handed to the bound GIMIParseSteps.parser / makeGIMIComponentFixer -- the same factories
 # the compiled rows will call -- registered on CppStrategyOverrides and run by RemapService. So the port is a
 # transcription of the two configs. The Yaoyao -> YaoyaoBamboo prototype is the template (the skin is the same shape:
 # an unnamed main mesh, a Bang, an Eye), with Neuvillette's face handling (the skin has its OWN face meshes and face
@@ -91,23 +91,39 @@ Skin = "LumineHeaven"
 MainSlots = {"Head": "0", "Body": "57141"}
 
 
-def parserConfig() -> "FRB.GIMICharParserConfig":
-    config = FRB.GIMICharParserConfig()
+def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
+    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
+    P = FRB.GIMIParseSteps
+    files = P.standardDownloads(standard)
+    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
+        P.readRecolours(run, files),
+        P.readAdoptions(run),
+        P.adopt(run),
+        P.chooseDownloads(run, files),
+        P.fillDownloads(run),
+        P.bindRecolours(run),
+        P.declareRefs(run),
+        P.recolourDraw(run),
+    ])
+
+
+def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
+    config = FRB.GIMIParseSteps.StandardFiles()
     config.modTypeId = int(FRB.ModTypeId.Lumine)
-    config.downloadCharFolder = "Lumine"
-    config.downloadVersionFolder = "4_0"
-    config.downloadPrefix = "Lumine"
+    config.folder = "Lumine"
+    config.version = "4_0"
+    config.prefix = "Lumine"
     config.drawnObjs = ["head", "body", "dress"]
     config.texcoordStride = 20       # LumineTexcoord.buf: 240440 / 12022
     # All three of her objects are the plain layout (diffuse ps-t0, light map ps-t1). A mod that writes one on the
     # normal-map layout brings its own set: a section binding ANY of the three registers downloads nothing
     # (Neuvillette's point 1).
     cover = ["ps-t0", "ps-t1", "ps-t2"]
-    config.objDownloadRegs = [FRB.GIMICharParserConfig.ObjDownloadRegs(obj, "ps-t0", "ps-t1", "", cover)
+    config.objRegs = [FRB.GIMIParseSteps.ObjRegs(obj, "ps-t0", "ps-t1", "", cover)
                               for obj in ("head", "body", "dress")]
     # A face section exists only because a mod overrides the face: the download could only ever fire wrongly
-    # (Citlali's reasoning, GIMICharParserConfig::faceDownload).
-    config.faceDownload = False
+    # (Citlali's reasoning, GIMIParseSteps::StandardFiles::face).
+    config.face = False
     return config
 
 
@@ -282,7 +298,7 @@ def main():
                          [o for o in args.mirror.split(",") if o and o != "none"], args.mirrorBackedReach,
                          None if args.darkCloth < 0 else args.darkCloth, args.darkClothMid, args.coolGlow, args.coolGlowGain)
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMICharParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, standardParser(parserConfig()))
     for component in config.components:
         FRB.CppStrategyOverrides.setFixer(SrcName, component.modTypeName, FRB.makeGIMIComponentFixer(config, component.name))
 

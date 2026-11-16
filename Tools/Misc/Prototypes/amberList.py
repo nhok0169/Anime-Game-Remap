@@ -2,7 +2,7 @@
 # ===== amberList =====
 #
 # Amber -> AmberCN at GI 6.1, written as a PARSER and a FIXER that are each nothing but a list of the API's own edits --
-# no makeGIMICharParser / GIMISteps, no template subclass. It is the acceptance test of the GI refactor: an API
+# no GIMIParseSteps / GIMISteps, no template subclass. It is the acceptance test of the GI refactor: an API
 # user reads this file top to bottom and knows what the fix does, and changes it by changing one step.
 #
 #   py -3 amberList.py <mod folder> [<mod folder> ...]    A/B: the compiled fix against this list, file by file

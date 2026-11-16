@@ -15,13 +15,13 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::yelan4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what Yelan does differently lives here.
         //
         // Four drawn objects, in draw order: her identity mod (the game's own model, built from
@@ -31,15 +31,28 @@ namespace AGRemapCore {
         //
         // The downloads are that identity: Data/Mod Downloads/GI/Yelan/4_0 holds the game's own
         // buffers and textures, so a mod that names no lightmap for an object still draws with one.
-        GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles config{};
         config.modTypeId = ModTypeId::Yelan;
-        config.downloadCharFolder = "Yelan";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Yelan";
+        config.folder = "Yelan";
+        config.version = "4_0";
+        config.prefix = "Yelan";
         config.drawnObjs = {"head", "body", "dress", "extra"};
         config.texcoordStride = 20;
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

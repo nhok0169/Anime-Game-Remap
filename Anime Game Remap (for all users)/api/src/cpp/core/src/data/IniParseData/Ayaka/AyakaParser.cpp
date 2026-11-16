@@ -17,27 +17,40 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::ayaka4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what Ayaka does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles config{};
         config.modTypeId = ModTypeId::Ayaka;
-        config.downloadCharFolder = "Ayaka";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Ayaka";
+        config.folder = "Ayaka";
+        config.version = "4_0";
+        config.prefix = "Ayaka";
         config.drawnObjs = {"head", "body", "dress"};
         config.texcoordStride = 20;
 
-        // No objDownloadRegs: alone in this batch, Ayaka's own downloads are already on the modern
+        // No objRegs: alone in this batch, Ayaka's own downloads are already on the modern
         // ps-t0/ps-t1. It is her SKIN that sits a slot higher -- see AyakaSpringbloomParser -- and
         // the shift between the two is what her fixer spends most of its length on.
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

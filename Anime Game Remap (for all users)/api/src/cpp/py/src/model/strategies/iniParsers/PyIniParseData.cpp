@@ -222,47 +222,6 @@ Parameters
 remappable: :class:`bool`
     Whether the file carries anything to remap
        )doc")
-       .def("isRecolourOnly", &AGRC::IniParseData::isRecolourOnly, R"doc(
-Whether the .ini file is a RECOLOUR and nothing else: it draws none of the character's mesh, no other
-.ini file beside it does, and it overrides a texture of the character that the target does not draw.
-Its whole model then comes from downloads, with the mod's textures bound in place of the downloaded
-ones :raw-html:`<br />` :raw-html:`<br />`
-
-**Default**: ``False``
-
-Returns
--------
-:class:`bool`
-    Whether the file is a recolour and nothing else
-       )doc")
-       .def("setRecolourOnly", &AGRC::IniParseData::setRecolourOnly, py::arg("recolourOnly"), R"doc(
-Sets :meth:`isRecolourOnly`
-
-Parameters
-----------
-recolourOnly: :class:`bool`
-    Whether the file is a recolour and nothing else
-       )doc")
-       .def("carriedSections", &AGRC::IniParseData::carriedSections, R"doc(
-`Sections`_ a fix writes into every .ini file it generates, so a SIBLING's toggle keeps working there:
-a ``[Constants]`` declaring a copy of each variable a carried recolour's condition reads, and a copy of
-each sibling ``[Key...]`` section that cycles one, both under the copy's name
-
-**Default**: empty -- nothing to carry
-
-Returns
--------
-:class:`str`
-    The `sections`_, as .ini text
-       )doc")
-       .def("setCarriedSections", &AGRC::IniParseData::setCarriedSections, py::arg("sections"), R"doc(
-Sets :meth:`carriedSections`
-
-Parameters
-----------
-sections: :class:`str`
-    The `sections`_, as .ini text
-       )doc")
        .def("isUndrawn", &AGRC::IniParseData::isUndrawn, py::arg("modObj"), R"doc(
 Whether the mod leaves a mod object UNDRAWN -- on its own character the game never draws it, so a fix
 must not draw a download of it over the mod's own buffers

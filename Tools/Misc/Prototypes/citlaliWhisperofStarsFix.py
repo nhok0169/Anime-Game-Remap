@@ -227,7 +227,7 @@ def componentSpecs(components: List[str]) -> List[FRB.VGComponentSpec]:
 # ============================================================================== the parser
 
 def makeParser(modType: FRB.ModType):
-    """A GIMIParser sorted by the API's hash / index classifier, as makeGIMICharParser builds one"""
+    """A GIMIParser sorted by the API's hash / index classifier, as GIMIParseSteps.parser builds one"""
     drawnObjs = [("", name) for name in Citlali["objects"].values()]
     hashOnly = {"ib": ("", "ib"), "blend_vb": ("", "blend"), "position_vb": ("", "position"), "texcoord_vb": ("", "texcoord"),
                 "draw_vb": ("", "other"), "tex_face_diffuse": ("", "face")}

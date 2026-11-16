@@ -15,25 +15,38 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::xingqiuBamboo4_4() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
         // every mod object this produces. Only what XingqiuBamboo does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles config{};
         config.modTypeId = ModTypeId::XingqiuBamboo;
-        config.downloadCharFolder = "XingqiuBamboo";
-        config.downloadVersionFolder = "4_4";
-        config.downloadPrefix = "XingqiuBamboo";
+        config.folder = "XingqiuBamboo";
+        config.version = "4_4";
+        config.prefix = "XingqiuBamboo";
         config.drawnObjs = {"head", "body", "dress"};
 
         // 20, where Xingqiu himself is 12 -- the pair does not share a stride.
         config.texcoordStride = 20;
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

@@ -15,17 +15,17 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
 
 
 namespace AGRemapCore {
 
     namespace {
-        GIMICharParserConfig lisaStudentBase() {
-            GIMICharParserConfig config{};
+        GIMIParseSteps::StandardFiles lisaStudentBase() {
+            GIMIParseSteps::StandardFiles config{};
             config.modTypeId = ModTypeId::LisaStudent;
-            config.downloadCharFolder = "LisaStudent";
-            config.downloadPrefix = "LisaStudent";
+            config.folder = "LisaStudent";
+            config.prefix = "LisaStudent";
             config.drawnObjs = {"head", "body"};
             config.texcoordStride = 20;
 
@@ -35,8 +35,8 @@ namespace AGRemapCore {
             // in 4_0. Without this the 4.0 and 5.7 parsers ask for it in their own folder and get a
             // flat 404, which is what happened the first time this batch was run.
             //
-            // Same filing quirk as AyakaSpringbloom and Nilou; see faceDownloadVersionFolder.
-            config.faceDownloadVersionFolder = "5_4";
+            // Same filing quirk as AyakaSpringbloom and Nilou; see faceVersion.
+            config.faceVersion = "5_4";
 
             return config;
         }
@@ -54,20 +54,33 @@ namespace AGRemapCore {
         // relabel rather than a move -- and both real LisaStudent mods bind a normal map on ps-t0
         // and her lightmap on ps-t2, whatever they name them. lisaStudent6_1ToLisa shifts ps-t1 /
         // ps-t2 down on that basis, so a download on any other slot is shifted into the wrong one.
-        const GIMICharParserConfig::ObjDownloadRegs Shifted(const std::string& obj) {
+        const GIMIParseSteps::ObjRegs Shifted(const std::string& obj) {
             return {obj, "ps-t1", "ps-t2"};
         }
     }
 
 
     IniParseBuilder::Factory IniParseBuilderFuncs::lisaStudent4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser. Only what LisaStudent does
+        // The standard GIMI character shape -- see GIMIParseSteps. Only what LisaStudent does
         // differently lives here.
-        GIMICharParserConfig config = lisaStudentBase();
-        config.downloadVersionFolder = "4_0";
-        config.objDownloadRegs = {Shifted("head"), Shifted("body")};
+        GIMIParseSteps::StandardFiles config = lisaStudentBase();
+        config.version = "4_0";
+        config.objRegs = {Shifted("head"), Shifted("body")};
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 
@@ -76,11 +89,24 @@ namespace AGRemapCore {
         // while leaving the shifted layout alone -- the same filing quirk AyakaSpringbloom and Nilou
         // have, and a raw GitHub URL is case- and path-sensitive, so pointing at 4_0 here is a 404
         // rather than a near miss.
-        GIMICharParserConfig config = lisaStudentBase();
-        config.downloadVersionFolder = "5_4";
-        config.objDownloadRegs = {Shifted("head"), Shifted("body")};
+        GIMIParseSteps::StandardFiles config = lisaStudentBase();
+        config.version = "5_4";
+        config.objRegs = {Shifted("head"), Shifted("body")};
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 
@@ -92,11 +118,24 @@ namespace AGRemapCore {
         // down. Transcribed as written, a mod missing an object had its downloaded diffuse DELETED
         // as the "normal map" and its lightmap shifted into Lisa's diffuse slot. So this row keeps
         // her shifted registers like the 4.0 and 5.4 ones.
-        GIMICharParserConfig config = lisaStudentBase();
-        config.downloadVersionFolder = "4_0";
-        config.objDownloadRegs = {Shifted("head"), Shifted("body")};
+        GIMIParseSteps::StandardFiles config = lisaStudentBase();
+        config.version = "4_0";
+        config.objRegs = {Shifted("head"), Shifted("body")};
 
-        return makeGIMICharParser(std::move(config));
+        using P = GIMIParseSteps;
+        const P::Files files = P::standardDownloads(config);
+        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
+            return P::Steps{
+                P::readRecolours(run, files),
+                P::readAdoptions(run),
+                P::adopt(run),
+                P::chooseDownloads(run, files),
+                P::fillDownloads(run),
+                P::bindRecolours(run),
+                P::declareRefs(run),
+                P::recolourDraw(run),
+            };
+        });
     }
 
 

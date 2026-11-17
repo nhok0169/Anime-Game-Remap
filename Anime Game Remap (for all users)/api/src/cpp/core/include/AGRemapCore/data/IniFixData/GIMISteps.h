@@ -297,6 +297,21 @@ namespace AGRemapCore {
                  * @brief The game version the fix is made for: the ``.ini`` file's ``toVersion``
                  */
                 std::optional<Version> toVersion() const;
+
+                /**
+                 * @brief The game version the mod was made for: the ``.ini`` file's ``fromVersion``
+                 */
+                std::optional<Version> fromVersion() const;
+
+                /**
+                 * @brief The mod type being fixed (the source), or ``nullptr`` when it is not known
+                 */
+                const ModType* modType() const;
+
+                /**
+                 * @brief Keeps 'object' alive as long as the fixer -- eg. a part filter the list's edits borrow
+                 */
+                void keepAlive(std::shared_ptr<void> object);
             };
 
             GIMISteps() = delete;

@@ -71,6 +71,7 @@ from .test_PythonParity import PythonParityTest
 from .test_ObjectLifetime import ObjectLifetimeTest, IniFileLifetimeTest, GraphKeeperTest
 from .test_GameDataTables import GameDataTablesTest
 from .test_BranchedValues import BranchedValuesTest, ElseConditionTest, TemplateValuesTest
+from .test_CopyGraph import CopyGraphTest
 from .test_ListValue import ListValueTest, IbFileRemapDrawRangeTest, SectionTextTest
 from .test_DownloadData import DownloadDataTest, LoadedInisTest, IniSharedStateTest
 from .test_ResCollects import ResCollectsTest
@@ -187,7 +188,7 @@ __all__ += ["ModTypesTest", "ModTypeTest", "RemapServiceCLITest", "GIMIFixerTest
 __all__ += ["TrieTest", "AlgoTest", "PyWrapAhoCorasickDFATest", "DFATest", "AhoCorasickDFATest", "IniClassifierTest", "IfTemplateTreeTest"]
 __all__ += ["ColourRangeTest", "VersionSetTest", "IntToolsTest", "IfContentPartTest", "IfPredTokenizerTest", "SLR1ParserTest", "IfPredParserTest", "IfPredPartTest", "IfPredLogicGeneratorTest", "IniSectionGraphTest"]
 __all__ += ["ModAssetsTest", "ModDictAssetsTest", "ModMappedAssetsTest", "HashesTest", "IndicesTest", "VertexCountsTest", "VGRemapsTest", "GraphGroupRemapTest", "GraphInheritTest", "GraphRemoveTest", "GraphGroupRemoveTest", "IterGraphGroupEditTest", "GraphRenameTest", "ResRegCollectTest", "GraphCollectTest", "ResGroupCollectTest", "VGComponentSplitTest", "VGSplitGroupResourceTest", "BufReplaceTest", "SympyTokenizerTest", "SympyParserTest"]
-__all__ += ["BaseIniGraphGroupEditTest", "GraphGroupEditTest", "BaseResEditTest", "ResEditsTest", "HeldResEditsTest", "HeldTexEditorsTest", "IniNamingToolsTest", "BranchedValuesTest", "ElseConditionTest", "TemplateValuesTest", "ListValueTest", "IbFileRemapDrawRangeTest", "SectionTextTest", "DownloadDataTest", "LoadedInisTest", "IniSharedStateTest", "ResCollectsTest"]
+__all__ += ["BaseIniGraphGroupEditTest", "GraphGroupEditTest", "BaseResEditTest", "ResEditsTest", "HeldResEditsTest", "HeldTexEditorsTest", "IniNamingToolsTest", "BranchedValuesTest", "ElseConditionTest", "TemplateValuesTest", "CopyGraphTest", "ListValueTest", "IbFileRemapDrawRangeTest", "SectionTextTest", "DownloadDataTest", "LoadedInisTest", "IniSharedStateTest", "ResCollectsTest"]
 __all__ += ["BaseIniGraphEditTest", "RegFillMissingTest"]
 __all__ += ["SympyIfPredGeneratorTest", "CppAhoCorasickDFATest", "CppTrieTest"]
 __all__ += ["ModTypeIdDataTest", "ModTypeTest", "GIBuilderTest", "ModTypeIdTest", "GameTypeIdTest", "GameTypesTest"]

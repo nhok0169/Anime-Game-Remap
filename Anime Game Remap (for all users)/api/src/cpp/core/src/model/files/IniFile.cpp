@@ -22,6 +22,8 @@
 #include <fstream>
 #include <filesystem>
 #include <iterator>
+#include <map>
+#include <set>
 #include <sstream>
 #include <unordered_map>
 #include <unordered_set>
@@ -36,6 +38,8 @@
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/model/files/GIMIApiNormalizer.h"
+#include "AGRemapCore/model/iftemplate/ListValue.h"
+#include "AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h"
 #include "AGRemapCore/model/strategies/iniClassifiers/IniClassifyStats.h"
 #include "AGRemapCore/model/strategies/iniFixers/BaseIniFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h"
@@ -947,6 +951,83 @@ namespace AGRemapCore {
 
     Z3Context* IniFile::getZ3Ctx() {
         return &z3Ctx_;
+    }
+
+
+    IniFile::GraphCopy IniFile::copyGraph(const std::string& root, const std::string& resourceSuffix) {
+        using Section = IfTemplate<std::string, std::string>;
+        GraphCopy result;
+        const auto& templates = getIfTemplates();
+        auto graph = sectionGraph(root);
+        const auto& reached = graph.sections();
+
+        // A value naming a resource of this file: `ref X`, `X`, or a field of `X, Y`
+        auto resourceOf = [&templates](const std::string& field) -> std::string {
+            const std::string name = IniNamingTools::removeRefPrefix(field);
+            auto found = templates.find(name);
+            return (found != templates.end() && found->second != nullptr
+                    && found->second->firstVal(IniKeywords::Filename).has_value()) ? name : std::string();
+        };
+
+        std::map<std::string, std::string> renames;
+        std::map<std::string, std::vector<std::pair<std::string, std::string>>> resources;
+        for (const auto& entry : templates) {
+            if (entry.second == nullptr || reached.find(entry.first) == reached.end()) {
+                continue;
+            }
+
+            std::unique_ptr<Section> copy = entry.second->deepcopy();
+            for (auto& part : copy->parts()) {
+                auto* content = dynamic_cast<Section::ContentPart*>(part.get());
+                if (content == nullptr) {
+                    continue;
+                }
+
+                std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>> vals;
+                std::set<std::string> renamedKeys;
+                for (const auto& [key, value] : content->entries()) {
+                    for (const std::string& field : ListValue(value).fields()) {
+                        const std::string resource = resourceOf(field);
+                        if (resource.empty()) {
+                            continue;
+                        }
+                        if (renames.emplace(resource, resource + resourceSuffix).second) {
+                            std::vector<std::pair<std::string, std::string>> kvps;
+                            for (const auto& resPart : templates.at(resource)->parts()) {
+                                if (const auto* resContent = dynamic_cast<const Section::ContentPart*>(resPart.get())) {
+                                    for (const auto& kvp : resContent->entries()) {
+                                        kvps.emplace_back(kvp.first, std::string(StringTools::strip(kvp.second)));
+                                    }
+                                }
+                            }
+                            resources[resource + resourceSuffix] = std::move(kvps);
+                        }
+                        if (renamedKeys.insert(key).second) {
+                            vals.emplace_back(key, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
+                                [&renames, &resourceOf](const std::string& old, const ModType*) {
+                                    ListValue renamed(old);
+                                    for (std::size_t i = 0; i < renamed.size(); ++i) {
+                                        const std::string field = *renamed.at(static_cast<long long>(i));
+                                        const std::string resource = resourceOf(field);
+                                        if (!resource.empty()) {
+                                            renamed.set(static_cast<long long>(i),
+                                                        field.substr(0, field.size() - resource.size()) + renames.at(resource));
+                                        }
+                                    }
+                                    return renamed.str();
+                                })));
+                        }
+                    }
+                }
+                if (!vals.empty()) {
+                    RegNewVals<>(std::move(vals)).edit(*content, entry.first);
+                }
+            }
+            result.sections.emplace_back(entry.first, std::move(copy));
+        }
+
+        result.resources.assign(std::make_move_iterator(resources.begin()), std::make_move_iterator(resources.end()));
+        return result;
     }
 
 

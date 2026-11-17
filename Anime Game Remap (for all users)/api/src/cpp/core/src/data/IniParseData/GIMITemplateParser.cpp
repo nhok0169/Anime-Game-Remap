@@ -134,81 +134,16 @@ namespace AGRemapCore {
 
     std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> GIMITemplateParser::adoptedCopies(
             IniFile& sibling, const std::string& root) {
-        const IfTemplates& templates = sibling.getIfTemplates();
-        auto graph = sibling.sectionGraph(root);
-        const auto& reached = graph.sections();
-
-        // A value naming a resource of the sibling: `ref X`, `X`, or a field of `X, Y`
-        auto resourceOf = [&templates](const std::string& field) -> std::string {
-            const std::string name = IniNamingTools::removeRefPrefix(field);
-            auto found = templates.find(name);
-            return (found != templates.end() && found->second != nullptr
-                    && found->second->firstVal(IniKeywords::Filename).has_value()) ? name : std::string();
-        };
-
-        std::map<std::string, std::string> renames;
-        std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> copies;
-        for (const auto& entry : templates) {
-            if (entry.second == nullptr || reached.find(entry.first) == reached.end()) {
-                continue;
-            }
-
-            std::unique_ptr<IfTemplate<std::string, std::string>> copy = entry.second->deepcopy();
-            for (auto& part : copy->parts()) {
-                auto* content = dynamic_cast<IfTemplate<std::string, std::string>::ContentPart*>(part.get());
-                if (content == nullptr) {
-                    continue;
-                }
-
-                std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>> vals;
-                std::set<std::string> renamedKeys;
-                for (const auto& [key, value] : content->entries()) {
-                    for (const std::string& field : ListValue(value).fields()) {
-                        const std::string resource = resourceOf(field);
-                        if (resource.empty()) {
-                            continue;
-                        }
-                        if (renames.emplace(resource, resource + IniKeywords::RemapRef).second) {
-                            std::vector<std::pair<std::string, std::string>> kvps;
-                            for (const auto& resPart : templates.at(resource)->parts()) {
-                                if (const auto* resContent = dynamic_cast<const IfTemplate<std::string, std::string>::ContentPart*>(resPart.get())) {
-                                    for (const auto& kvp : resContent->entries()) {
-                                        kvps.emplace_back(kvp.first, std::string(StringTools::strip(kvp.second)));
-                                    }
-                                }
-                            }
-                            const std::string name = resource + IniKeywords::RemapRef;
-                            for (const auto& [resKey, resValue] : kvps) {
-                                if (resKey == IniKeywords::Filename) {
-                                    siblingRefs_.emplace(name, resValue);
-                                }
-                            }
-                            adoptedRefs_[name] = std::move(kvps);
-                        }
-                        if (renamedKeys.insert(key).second) {
-                            vals.emplace_back(key, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
-                                [&renames, &resourceOf](const std::string& old, const ModType*) {
-                                    ListValue renamed(old);
-                                    for (std::size_t i = 0; i < renamed.size(); ++i) {
-                                        const std::string field = *renamed.at(static_cast<long long>(i));
-                                        const std::string resource = resourceOf(field);
-                                        if (!resource.empty()) {
-                                            renamed.set(static_cast<long long>(i),
-                                                        field.substr(0, field.size() - resource.size()) + renames.at(resource));
-                                        }
-                                    }
-                                    return renamed.str();
-                                })));
-                        }
-                    }
-                }
-                if (!vals.empty()) {
-                    RegNewVals<>(std::move(vals)).edit(*content, entry.first);
+        IniFile::GraphCopy copy = sibling.copyGraph(root, IniKeywords::RemapRef);
+        for (auto& [name, kvps] : copy.resources) {
+            for (const auto& [key, value] : kvps) {
+                if (key == IniKeywords::Filename) {
+                    siblingRefs_.emplace(name, value);
                 }
             }
-            copies.emplace_back(entry.first, std::move(copy));
+            adoptedRefs_[name] = std::move(kvps);
         }
-        return copies;
+        return std::move(copy.sections);
     }
 
     bool GIMITemplateParser::bindsPosition(IniFile& ini) {

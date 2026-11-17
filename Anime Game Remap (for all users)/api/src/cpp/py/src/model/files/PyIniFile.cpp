@@ -519,6 +519,39 @@ List[:class:`str`]
     The names of the `sections`_
         )doc"))
 
+        .def("copyGraph", [](AGRC::IniFile& self, const std::string& root, const std::string& resourceSuffix) {
+            AGRC::IniFile::GraphCopy copy = self.copyGraph(root, resourceSuffix);
+            py::list sections;
+            for (auto& [name, section] : copy.sections) {
+                sections.append(py::make_tuple(name, py::cast(std::move(section))));
+            }
+            return py::make_tuple(sections, py::cast(copy.resources));
+        }, py::arg("root"), py::arg("resourceSuffix") = "RemapRef", py::doc(R"doc(
+A copy of the call graph from the `section`_ 'root' (:meth:`sectionGraph`), to paste into another .ini file
+
+The copies are deep: editing them never touches this file. Each value naming one of this file's resources
+(``ResourceX``, ``ref ResourceX``, or a field of a list of them) is renamed to the resource's name followed by
+'resourceSuffix', and each such resource comes back under that name with every `KVP`_ it has here -- another file
+cannot name this one's resources, so it declares them again as its own. With ``RemapRef`` (the default) as the suffix,
+an undo leaves the files they name alone. A 'root' the file does not have gives an empty copy
+
+Parameters
+----------
+root: :class:`str`
+    The `section`_ to start from
+
+resourceSuffix: :class:`str`
+    What each copied resource's name is followed by :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``"RemapRef"``
+
+Returns
+-------
+Tuple[List[Tuple[:class:`str`, :class:`IfTemplate`]], List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]]
+    Every `section`_ of the graph, deep-copied, with its name, in this file's order; and each resource of this file the
+    copies name, under its new name and with all its `KVPs`_, by name
+        )doc"))
+
         .def("sectionGraph", [](AGRC::IniFile& self, const std::string& root) {
             return std::make_unique<PyIniSectionGraph>(self.sectionGraph(root));
         }, py::arg("root"), py::keep_alive<0, 1>(), py::doc(R"doc(

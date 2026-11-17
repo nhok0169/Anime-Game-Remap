@@ -65,10 +65,38 @@ Integration Tester's API docs tests pass. **That a flat list equals the old per-
 two Python lists below), not argued: the old template ran each object's edits as one chain, while the list runs each step
 over every object.
 
-**The acceptance tests are `Tools/Misc/Prototypes/amberList.py` and `ayakaList.py`**: the Amber 6.1 and Ayaka 6.1
-fixes written with only bound edits, no `GIMISteps` and no template, A/B'd by `giListAB.py`. Amber is byte-identical;
-Ayaka differs only in the names of her three edited textures, because `TexReplace.modObj` (which names an edited file)
-is not bound yet. **Python** has the same steps: `FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])` takes a Python
+**The acceptance test is `Tools/Misc/Prototypes/amberList.py`** (2026-11-17), the maintainer's shape for the easiest
+remap (no object remapping), from the API ALONE -- it imports `FixRaidenBoss2` and nothing else (an acceptance test that
+leans on a helper file of its own proves nothing about the API). What Amber -> AmberCN needs, in the maintainer's words:
+replace hashes / indices, remap the blend, fix GI 6.1's face texture swap and call NNFix, and fix the draws.
+
+* **Parser = classification + downloads.** A `GIMIParser` over `GIMISectionClassifier.buildDefaultClassifier` (one line
+  names the six objects by their own hash type; the default holds EVERY character's hash types, and a texture hash type
+  stays an object). Its `commandEdits`: adopt an object a linked `.ini` draws, collect the rows, then which game files the
+  mod needs as four one-rule `GraphVarApply` filters (draws her mesh / not recoloured / not undrawn / not supplied by a
+  sibling), a `GraphCreate` per missing object (carrying `classifier.identityOf`) and a `RegFillMissing` per file.
+* **Fixer = the maintainer's six steps** (`RegRemove` of ORFix / NNFix, `RegAssetRemap` on hash and
+  `match_first_index`, the face `RegRemap`, `ResRegCollect` + `VGRemapBlendReplace`, `RegDelimitedAdd` NNFix PerPath, the
+  drawindexed fill / removal), plus declaring the downloads and the renames.
+* **A `this =` recolour is CLASSIFIED BY ITS TEXTURE HASH and its hash remapped** like any object (the maintainer: "classify
+  by the hash, and remap the this") -- no binding into the object's section, no `RemapRef`, no toggle copy; a sibling
+  recolour `.ini` keeps its own toggle because it is fixed on its own, and BOTH branches of a toggled `this` are carried
+  (the compiled fix reads only the first). The one recolour rule kept: a texture the mod recolours by hash is not
+  downloaded, or the object's section would bind the download and the override would never fire. This DIFFERS from the
+  compiled fix on the two recolour shapes, on purpose.
+* **Adoption** (an object drawn from a LINKED `.ini` moves to the file that binds the buffers): the sibling's classifier
+  leaves it out, and the buffers file copies it with `IniFile.copyGraph(root)` -- every section the root reaches, deep
+  copies, each resource it names renamed `<name>RemapRef` and returned with all its keys to declare (it replaced
+  `GIMITemplateParser::adoptedCopies`' body). Siblings are only what `IniFile.linkedInis` links: a shared resource file
+  or a namespace reference, never folder layout.
+* **Measured, not argued:** the Z3 "unneeded ib" rule changed no shape and is gone from the list. On 10 synthetic Amber
+  shapes and the real Amber mod, downloads on and off, everything is byte-identical to the compiled fix except the two
+  recolour shapes. `Tools/Misc/Diagnostics/listAB.py <list file> <folders>` is the A/B.
+
+**API gaps the list found:** a Python step run by a COMPILED fixer (`GIMISteps.fixer`) sees no `EditScope` (no `.ini`,
+no parse data), so the list uses the Python `GIMIFixer`; and a Python fixer reaches its parser's file only through the
+property `GIMIParser._iniFile`. `ayakaList.py` is still the earlier, longer shape. **Python**
+has the same steps: `FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])` takes a Python
 function returning the list, and `overrideScript.py --ab` (GanyuTwilight) is identical to the compiled row through it.
 
 **Still a template, still to do:** the two multi-component templates (`makeGIMIComponentFixer`, `makeGIMIMergeFixer`).
@@ -139,8 +167,8 @@ alias is `DownloadList`. And **a lambda nested inside a pybind binding lambda cr
 
 **Checked** with downloads ON (`regressBuilds.py --download normal`, old build against new): 552 synthetic and 132 real
 folders SAME; Unit Tester 3007 OK; Integration Tester its 7 baseline `MixedModsTest` failures, no new ones. The Python
-mirror is `Tools/Misc/Prototypes/giClassicList.py` (the same parser written in generic edits, which `amberList.py` /
-`ayakaList.py` run).
+lists (`amberList.py`, `ayakaList.py`) no longer use it: they classify in the parser and read in the fixer, the shape
+the C++ is moving to.
 
 <br>
 

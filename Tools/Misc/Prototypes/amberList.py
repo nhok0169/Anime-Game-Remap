@@ -1,114 +1,260 @@
 #
 # ===== amberList =====
 #
-# Amber -> AmberCN at GI 6.1, written as a PARSER and a FIXER that are each nothing but a list of the API's own edits --
-# no GIMIClassicParser / GIMISteps, no template subclass. It is the acceptance test of the GI refactor: an API
-# user reads this file top to bottom and knows what the fix does, and changes it by changing one edit.
+# Amber -> AmberCN at GI 6.1, from the API alone. What the remap needs:
 #
-#   py -3 amberList.py <mod folder> [<mod folder> ...]    A/B: the compiled fix against this list, file by file
+#   * replace the hashes and indices -- a texture override's (`hash = <her texture>` / `this = ...`) included
+#   * remap the blend
+#   * fix the face's texture swap from GI 6.1, and call NNFix
+#   * fix the draws: keeping the original drawindexed scheme breaks mods
 #
-# What the fix does, in the order the lists run it:
+# and, so a mod that leaves out one of Amber's files still has it, her game files downloaded where it does.
 #
-#   parser: the classic parser every classic character shares (giClassicList.py), over Amber's table below
-#
-#   fixer
-#     1. declare and fetch each game file the parser referenced, and declare each linked file it bound
-#     2. remap the blend buffer onto AmberCN's vertex groups
-#     3. point each object's match_first_index at AmberCN's
-#     4. drop the mod's own ORFix / NNFix calls
-#     5. rename every copied section to its remap name
-#     6. move the shared drawindexed off the ib section and onto each drawn object
-#     7. call NNFix before each draw
-#     8. point every hash at AmberCN's
-#     9. swap the face's diffuse and light map registers (GI 6.x reads them the other way round)
-#    10. write the copies of a sibling's toggles the recolours read
+#   py -3 amberList.py <mod folder>          fixes the folder with this parser and fixer
+#   (Tools/Misc/Diagnostics/listAB.py compares it with the compiled fix)
 #
 
 import sys
 
-from giListAB import FRB, modTypeOf, runAB
-from giClassicList import (K, N, IB, BLEND, POSITION, TEXCOORD, OTHER, FACE, Character, standardFiles, declareFiles,
-                           declareRefs, carryToggles, edits)
-import giClassicList
+import FixRaidenBoss2 as FRB
 
 
+K, N = FRB.IniKeywords, FRB.IniNamingTools
 SOURCE, TARGET = "Amber", "AmberCN"
-DRAWN = [("", "head"), ("", "body")]                                       # the objects Amber draws, in draw order
+FRB.CppGlobalModTypes.registerAll()
+AMBER = next(modType for modType in FRB.CppGlobalModTypes.all() if modType.name == SOURCE)
 
-# Amber's table: her game files published under GI/Amber/4_0, her texcoord 12 bytes a vertex
-VERTICES = modTypeOf(SOURCE).getVertexCount(FRB.Version.parse("4.0"))
-AMBER = Character(SOURCE, DRAWN, standardFiles(DRAWN, blendStride = 32, texcoordStride = 12, vertices = VERTICES),
-                  folder = "Amber", version = "4_0", prefix = "Amber")
+# Amber's objects: the drawn ones by ib + match_first_index, the rest by a hash type of their own -- a texture's
+# included, so a texture override is an object too
+HEAD, BODY = DRAWN = [("", "head"), ("", "body")]
+IB, BLEND, POSITION, TEXCOORD, OTHER, FACE = [("", obj) for obj in ("ib", "blend", "position", "texcoord", "other", "face")]
+HASH_OBJECTS = {"ib": IB, "blend_vb": BLEND, "position_vb": POSITION, "texcoord_vb": TEXCOORD, "draw_vb": OTHER,
+                "tex_face_diffuse": FACE}
+TEXTURES = [obj for key, obj in FRB.GIMISectionClassifier.buildDefaultClassifier(AMBER).hashKeyOnlyToModObj.items()
+            if key.startswith("tex_") and key not in HASH_OBJECTS]
+OBJS = DRAWN + [IB, BLEND, POSITION, TEXCOORD, OTHER, FACE] + TEXTURES
+graph = lambda obj: (0, *obj)
+
+# Amber's game files, published under GI/Amber/4_0: (object, register, the texture hash type it stands for, its name in
+# the .ini, file, extension, its resource's keys, keys after a reference to it, referenced once per section)
+BUFFER = lambda stride: [("type", "Buffer"), ("stride", str(stride))]
+INDEX_BUFFER = [("type", "Buffer"), ("format", "DXGI_FORMAT_R32_UINT")]
+BLEND_DRAW = FRB.DownloadData.blendRefKVPs(AMBER.getVertexCount(FRB.Version.parse("4.0")))
+FILES = [(HEAD, "ps-t0", "tex_head_diffuse", "HeadDiffuse", "HeadDiffuse", ".dds", [], [], True),
+         (HEAD, "ps-t1", "tex_head_lightmap", "HeadLightMap", "HeadLightMap", ".dds", [], [], True),
+         (HEAD, K.Ib, None, "HeadIb", "Head", ".ib", INDEX_BUFFER, [], True),
+         (BODY, "ps-t0", "tex_body_diffuse", "BodyDiffuse", "BodyDiffuse", ".dds", [], [], True),
+         (BODY, "ps-t1", "tex_body_lightmap", "BodyLightMap", "BodyLightMap", ".dds", [], [], True),
+         (BODY, K.Ib, None, "BodyIb", "Body", ".ib", INDEX_BUFFER, [], True),
+         (FACE, "ps-t0", "tex_face_diffuse", "FaceDiffuse", "FaceDiffuse", ".dds", [], [], False),
+         (BLEND, K.Vb1, None, K.Blend, "Blend", ".buf", BUFFER(32), BLEND_DRAW, False),
+         (POSITION, K.Vb0, None, K.Position, "Position", ".buf", BUFFER(40), [], False),
+         (TEXCOORD, K.Vb1, None, K.Texcoord, "Texcoord", ".buf", BUFFER(12), [], False)]
+OBJ, REG, TEX, NAME, FILE, EXT, RES_KEYS, REF_KEYS, PER_SECTION = range(9)
+RESOURCE = lambda name: N.getRemapDLResourceName(SOURCE + name)       # Resource<Mod><Name>RemapDL
+
+Z3 = FRB.Z3Context()                                                  # outlives every section a list makes
+var = lambda name: FRB.EditScope.parseData().variables()[name]
+edits = lambda perObj: FRB.GraphGroupEdit([perObj])
+onGroup0 = lambda make: FRB.IterGraphGroupEdit(lambda group, groups: make() if group == 0 else [])
 
 
 # ======================================================================================================== parser
 
 def makeParser(iniFile, modTypeId):
-    return giClassicList.makeParser(iniFile, modTypeId, AMBER)
+    classifier = FRB.GIMISectionClassifier.buildDefaultClassifier(AMBER, iniFile.fromVersion)
+    classifier.hashKeyOnlyToModObj = {**classifier.hashKeyOnlyToModObj, **HASH_OBJECTS}
+
+    # what the mod writes for each object, each line with the `if` it sits under
+    rows = lambda obj, key = None: [r for r in var(FRB.IniParseRows.Objs) if tuple(r.graphId[1:]) == obj
+                                    and (key is None or r.key.strip().lower() == key)]
+    hashOf = lambda section: next(iter(AMBER.hashes.getKeys(section.firstVal(K.Hash).strip().lower(), iniFile.fromVersion,
+                                                            [SOURCE, None])), (None, None))[1]
+    bindsPosition = lambda f: any(hashOf(s) == "position_vb" and FRB.GraphCollect.rowsOf(f.sectionGraph(n), K.Vb0)
+                                  for n, s in f.getIfTemplates().items() if s.firstVal(K.Hash) is not None)
+
+    # ---- AN OBJECT DRAWN FROM A LINKED .INI MOVES TO THE FILE THAT BINDS THE BUFFERS: adopted there, given away here.
+    #      An object is found by what its section carries (hash and match_first_index); a section moves only when none
+    #      of the sections it reaches is named in the other file too
+    identity = lambda obj: dict(classifier.identityOf(obj, SOURCE))
+    sectionWith = lambda f, ident: next((n for n, s in f.getIfTemplates().items()
+                                         if (s.firstVal(K.Hash) or "").strip().lower() == ident[K.Hash].lower()
+                                         and (s.firstVal(K.MatchFirstIndex) or "").strip() == ident[K.MatchFirstIndex]), "")
+    reached = lambda f, root: set(f.sectionGraph(root).sections.keys())
+    movable = lambda f, root, other: not reached(f, root) & set(other.getIfTemplates().keys())
+
+    def givenAway():
+        """this file's objects a linked .ini that binds the buffers adopts -- asked as that file's adoptions() asks it"""
+        if iniFile.file is None or bindsPosition(iniFile):
+            return []
+        own = FRB.IniFile(iniFile.file)
+        return [obj for obj in DRAWN if any(bindsPosition(s) and not sectionWith(s, identity(obj)) and sectionWith(own, identity(obj))
+                                            and movable(own, sectionWith(own, identity(obj)), s) for s in iniFile.linkedInis())]
+
+    given = []
+    def classify(*args):
+        if not given:
+            given.append(givenAway())
+        return [obj for obj in classifier(*args) if tuple(obj) not in given[0]]
+
+    def adoptions():
+        """(object, the sibling's section of it, the sibling) for each object this file, which binds the buffers, lacks"""
+        if not bindsPosition(iniFile):
+            return []
+        found, taken = [], set()
+        for obj in DRAWN:
+            if sectionWith(iniFile, identity(obj)):
+                continue
+            for s in iniFile.linkedInis():
+                root = sectionWith(s, identity(obj))
+                if root and s.file is not None and movable(s, root, iniFile) and not reached(s, root) & taken:
+                    taken |= reached(s, root)
+                    found.append((obj, root, s))
+                    break
+        return found
+
+    def adopt():
+        """each adopted section, with every section it reaches, copied out of the linked .ini into the object's graph --
+        the resources they bind renamed <name>RemapRef, for the fix to declare here (IniFile.copyGraph)"""
+        result, refs = [], []
+        for obj, root, sibling in var("adoptions"):
+            sections, resources = sibling.copyGraph(root)
+            copies = [section for _, section in sections]
+            refs += resources
+            result.append(FRB.GraphCreate(graph(obj), z3 = Z3, sectionsOf = lambda group, copies = copies: copies if group == 0 else []))
+        FRB.EditScope.parseData().variables()["adoptedRefs"] = sorted(refs)
+        return result
+
+    # ---- which of Amber's game files the mod needs, one rule at a time
+    def drawsMesh(files):
+        """a file drawing none of her mesh (icons, a watcher, a recolour by texture hash) downloads nothing"""
+        return files if any(rows(obj) for obj in DRAWN + [IB, BLEND, POSITION, TEXCOORD]) else []
+
+    def notRecoloured(files):
+        """a texture the mod recolours by hash is left to the game, where the remapped override replaces it"""
+        recoloured = {key for key, obj in {**{obj[1]: obj for obj in TEXTURES}, "tex_face_diffuse": FACE}.items() if rows(obj, K.This)}
+        return [f for f in files if f[TEX] not in recoloured]
+
+    def notUndrawn(files):
+        """an object the mod skips the game's draw for and has no section of: the game's ib over its vertices is shards"""
+        skips = [r for r in rows(IB, K.Handling) if r.value.strip().lower() == K.Skip]
+        return [f for f in files if not (f[OBJ] in DRAWN and not rows(f[OBJ]) and rows(POSITION) and skips)]
+
+    def notSiblingSupplied(files):
+        """a file whose buffers a linked .ini binds: only its own objects"""
+        if rows(POSITION) or not any(bindsPosition(s) for s in FRB.EditScope.ini().linkedInis()):
+            return files
+        return [f for f in files if f[OBJ] not in (BLEND, POSITION, TEXCOORD) and rows(f[OBJ])]
+
+    # ---- each needed file referenced: an object with no section gets one, carrying its hash (and match_first_index)
+    def invented(obj):
+        lines = []
+        for i, f in enumerate([f for f in var("files") if f[OBJ] == obj]):
+            ref = [(f[REG], RESOURCE(f[NAME]))]
+            lines = list(classifier.identityOf(obj, SOURCE)) + ref if i == 0 else \
+                    (ref + lines if f[PER_SECTION] else lines + ref + list(f[REF_KEYS]))
+        return lines
+
+    invent = [FRB.GraphCreate(graph(obj), z3 = Z3, sectionsOf = lambda group, obj = obj: [
+                 FRB.SectionText(Z3, N.getTextureOverrideRemapFix(*obj, SOURCE)).keys(invented(obj)).build()]
+                 if group == 0 and not rows(obj) and invented(obj) else []) for obj in OBJS]
+
+    def fill(f):
+        """referenced where the mod leaves it out: at the top of each section (a texture, an ib), or on every part (a buffer)"""
+        mode = FRB.RegFillMissingMode.TopdownCover if f[PER_SECTION] else FRB.RegFillMissingMode.FillMissing
+        edit = FRB.RegFillMissing(f[REG], [(f[REG], RESOURCE(f[NAME]))] + ([] if f[PER_SECTION] else list(f[REF_KEYS])), mode, True)
+        edit.coverOnlyUncovered = f[PER_SECTION]
+        edit.everyMissingPart = not f[PER_SECTION]
+        return edit
+
+    fills = onGroup0(lambda: [edits({obj: [fill(f) for f in var("files") if f[OBJ] == obj] for obj in OBJS if rows(obj)})])
+
+    downloads = iniFile.downloadMode != FRB.DownloadMode.Disabled
+    return FRB.GIMIParser(iniFile, modObjs = OBJS, objTargetFuncs = [classify], disjointModObjs = False, modTypeId = modTypeId,
+        commandEdits = [
+            FRB.GraphVarApply([], adoptions, "adoptions"),
+            onGroup0(adopt),
+            FRB.GraphCollect({graph(obj): lambda key: True for obj in OBJS}, name = FRB.IniParseRows.Objs, withConditions = True),
+            FRB.GraphVarApply([], lambda: list(FILES), "files"),
+            FRB.GraphVarApply(["files"], drawsMesh, "files"),
+            FRB.GraphVarApply(["files"], notRecoloured, "files"),
+            FRB.GraphVarApply(["files"], notUndrawn, "files"),
+            FRB.GraphVarApply(["files"], notSiblingSupplied, "files"),
+            *(invent + [fills] if downloads else [])])
 
 
 # ========================================================================================================= fixer
 
 def makeFixer(parser, toModName, modTypeId):
-    source = modTypeOf(SOURCE)
-    ini = parser._iniFile
-    fromVersion, toVersion = ini.fromVersion, ini.toVersion
-    objFilter = FRB.GIMIObjPartFilter(source.hashes, source.indices, {"ib"}, fromVersion)
+    fromVersion, toVersion = parser._iniFile.fromVersion, parser._iniFile.toVersion
 
-    # ---- 1. each game file the parser referenced: declared and fetched; then each linked .ini's file it bound ----
-    declare = declareFiles(AMBER) + [declareRefs()]
+    # 0. each game file the parser referenced, declared and fetched
+    declare = [FRB.ResRegCollect(
+                   srcRegs = {graph(f[OBJ]): f[REG]},
+                   resEdits = {"download": FRB.FileDownloadCreate((0, FRB.IniGraphModObjKeywords.Download, f[NAME]), {
+                       RESOURCE(f[NAME]): FRB.FileDownloadCreate.File(
+                           f[RES_KEYS], FRB.DownloadTools.fixedFileName("Amber", f[FILE], f[EXT]),
+                           FRB.DownloadTools.url("GI", "Amber", "4_0", "Amber", f[FILE], f[EXT]))})},
+                   resPredicates = {graph(f[OBJ]): lambda reg, value, d, name = f[NAME]: value.strip() == RESOURCE(name)})
+               for f in FILES]
 
-    # ---- 2. the blend buffer, remapped onto AmberCN's vertex groups ----
-    blendRemap = FRB.ResRegCollect(
-        srcRegs = {(0, "", "blend"): K.Vb1},
-        resEdits = {K.Blend: FRB.VGRemapBlendReplace((0, "", "blendRemapBlend"), source, fromVersion, toVersion)},
-        partPredicates = {(0, "", "blend"): objFilter.hashTypeParts("blend_vb")},
-        trackKeys = {(0, "", "blend"): True}, keysToTrack = {(0, "", "blend"): {K.Hash}})
+    # ... then each resource an adopted section binds, declared here
+    declare.append(onGroup0(lambda: [FRB.GraphCreate((0, FRB.IniGraphModObjKeywords.Download, name), z3 = Z3,
+                                                     sectionsOf = lambda group, name = name, keys = keys: [
+                                                         FRB.SectionText(Z3, name).keys(keys).build()])
+                                     for name, keys in var("adoptedRefs")]))
 
-    # ---- 3. each drawn object's match_first_index, AmberCN's ----
-    firstIndex = edits({obj: [FRB.RegNewVals({K.MatchFirstIndex: source.indices.get([TARGET, *obj], toVersion, False)})]
-                        for obj in DRAWN},
-                       keyFilters = {obj: [objFilter.filter(obj)] for obj in DRAWN},
-                       trackKeys = True, keysToTrack = {obj: objFilter.keysToTrack() for obj in DRAWN})
+    # 1. every ORFix / NNFix call of the mod goes: step 5 calls NNFix again, once before each draw
+    removeFixCalls = edits({obj: [FRB.RegRemove({K.Run: lambda _i, val: val.strip() in (K.ORFixPath, K.NNFixPath)})]
+                            for obj in DRAWN})
 
-    # ---- 4. the mod's own ORFix / NNFix calls go: step 7 issues them again ----
-    removeFixCalls = edits({obj: [FRB.RegRemove({K.Run: lambda _i, val: val.strip().lower() in
-                                                 (K.ORFixPath.lower(), K.NNFixPath.lower())})] for obj in DRAWN})
+    # 2. every hash and index, AmberCN's -- a texture AmberCN has no counterpart of keeps its hash
+    remap = lambda notFound: FRB.RegAssetRemap({K.Hash: (AMBER.hashes, notFound), K.MatchFirstIndex: (AMBER.indices, notFound)},
+                                               toModName, SOURCE, fromVersion, toVersion)
+    remapAssets = edits({**{obj: [remap(K.HashNotFound)] for obj in DRAWN + [IB, BLEND, POSITION, TEXCOORD, OTHER]},
+                         **{obj: [remap(None)] for obj in [FACE] + TEXTURES}})
 
-    # ---- 5. every copied section takes its remap name ----
-    rename = edits({**{obj: [FRB.GraphRename(lambda name: N.getRemapFixName(name, toModName))]
-                       for obj in DRAWN + [OTHER, FACE]},
-                    IB: [FRB.GraphRename(lambda name: N.getRemapIbName(name, toModName))],
-                    BLEND: [FRB.GraphRename(lambda name: N.getRemapBlendName(name, toModName))],
-                    POSITION: [FRB.GraphRename(lambda name: N.getRemapPositionName(name, toModName))],
-                    TEXCOORD: [FRB.GraphRename(lambda name: N.getRemapTexcoordName(name, toModName))]})
+    # 3. the face: GI 6.1 reads its diffuse at ps-t1 and its light map at ps-t0
+    faceSwap = edits({FACE: [FRB.RegRemap({"ps-t0": ["ps-t1"], "ps-t1": ["ps-t0"]})]})
 
-    # ---- 6. the shared drawindexed moves off the ib section and onto each drawn object ----
-    fillDrawIndexed = FRB.RegFillMissing(K.DrawIndexed, "auto")
-    fillDrawIndexed.skipWhen = (K.Handling, "skip")
-    moveDrawIndexed = edits({**{obj: [fillDrawIndexed] for obj in DRAWN}, IB: [FRB.RegRemove({K.DrawIndexed: None})]})
+    # 4. the blend, onto AmberCN's vertex groups
+    blendRemap = FRB.ResRegCollect(srcRegs = {graph(BLEND): K.Vb1},
+                                   resEdits = {K.Blend: FRB.VGRemapBlendReplace((0, "", "blendRemapBlend"), AMBER, fromVersion, toVersion)})
 
-    # ---- 7. NNFix, once on each path before its draw ----
+    # 5. NNFix, once on each path before its draw
     nnFix = edits({obj: [FRB.RegDelimitedAdd([(K.Run, K.NNFixPath)], {K.DrawIndexed: []}, pathEndOnlyWhenUndelimited = True,
                                              mode = FRB.RegDelimitedAddMode.PerPath)] for obj in DRAWN})
 
-    # ---- 8. every hash, AmberCN's (the face keeps a hash AmberCN does not have) ----
-    hashes = lambda notFound: FRB.RegAssetRemap({K.Hash: (source.hashes, notFound)}, toModName, SOURCE, fromVersion, toVersion)
-    remapHashes = edits({**{obj: [hashes(K.HashNotFound)] for obj in AMBER.every if obj != FACE}, FACE: [hashes(None)]})
+    # 6. the draws: the shared drawindexed off the ib section, and one on each drawn object that has none
+    fillDraw = FRB.RegFillMissing(K.DrawIndexed, "auto")
+    fillDraw.skipWhen = (K.Handling, K.Skip)
+    draws = edits({**{obj: [fillDraw] for obj in DRAWN}, IB: [FRB.RegRemove({K.DrawIndexed: None})]})
 
-    # ---- 9. the face: GI 6.x reads its diffuse at ps-t1 and its light map at ps-t0 ----
-    faceSwap = edits({FACE: [FRB.RegRemap({"ps-t0": ["ps-t1"], "ps-t1": ["ps-t0"]})]})
+    # 7. every copied section takes its remap name
+    rename = lambda name: [FRB.GraphRename(lambda section: name(section, toModName))]
+    renames = edits({**{obj: rename(N.getRemapFixName) for obj in DRAWN + [OTHER, FACE] + TEXTURES}, IB: rename(N.getRemapIbName),
+                     BLEND: rename(N.getRemapBlendName), POSITION: rename(N.getRemapPositionName),
+                     TEXCOORD: rename(N.getRemapTexcoordName)})
 
-    # ---- 10. the copies of a sibling's toggles the recolours read, in every .ini the fix writes ----
-    toggles = carryToggles()
-
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = declare + [blendRemap, firstIndex, removeFixCalls, rename,
-                                                               moveDrawIndexed, nnFix, remapHashes, faceSwap, toggles],
+    fixer = FRB.GIMIFixer(parser, graphGroupEdits = declare + [removeFixCalls, remapAssets, faceSwap, blendRemap, nnFix,
+                                                               draws, renames],
                           modsToFix = [toModName])
-    fixer.hiddenModObjs = {FACE}      # the mod's original face sections are commented out: the fix's copy replaces them
-    fixer.keepAlive(objFilter)        # its part filters (steps 2 and 3) borrow it
+    fixer.hiddenModObjs = {FACE}      # the mod's own face sections are commented out: the fix's copy replaces them
     return fixer
 
 
+def fix(folder, downloadMode = FRB.DownloadMode.Normal):
+    """Fixes the mods under 'folder' from Amber to AmberCN with this parser and fixer"""
+    FRB.CppStrategyOverrides.setParser(SOURCE, makeParser)
+    FRB.CppStrategyOverrides.setFixer(SOURCE, TARGET, makeFixer)
+    try:
+        service = FRB.RemapService(path = folder, keepBackups = False, downloadMode = downloadMode,
+                                   fromModTypeIds = {AMBER.modTypeId}, toModTypeIds = {FRB.ModTypeId.AmberCN})
+        service.fix()
+        return service.stats
+    finally:
+        FRB.CppStrategyOverrides.clear()
+
+
 if __name__ == "__main__":
-    sys.exit(runAB(SOURCE, TARGET, makeParser, makeFixer, sys.argv[1:], download = "Normal"))
+    print(dict(fix(sys.argv[1]).ini.skipped))

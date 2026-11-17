@@ -161,6 +161,18 @@ namespace AGRemapCore {
         return ini == nullptr ? std::nullopt : ini->toVersion;
     }
 
+    std::optional<Version> GIMISteps::Run::fromVersion() const {
+        return ctx.version();
+    }
+
+    const ModType* GIMISteps::Run::modType() const {
+        return ctx.modType();
+    }
+
+    void GIMISteps::Run::keepAlive(std::shared_ptr<void> object) {
+        fixer.keepAlive(std::move(object));
+    }
+
 
     template <typename T>
     T* GIMISteps::keep(Run& run, std::unique_ptr<T> object) {

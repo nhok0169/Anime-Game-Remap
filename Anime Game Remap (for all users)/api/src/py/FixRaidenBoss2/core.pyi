@@ -10720,6 +10720,18 @@ class GIMISteps:
             """
             :class:`str`: The name of the mod type being fixed (the source), or ``""`` when it is not known
             """
+        def fromVersion(self) -> FixRaidenBoss2.core.Version | None:
+            """
+            Optional[:class:`Version`]: The game version the mod was made for: the ``.ini`` file's ``fromVersion``
+            """
+        def keepAlive(self, object: typing.Any) -> None:
+            """
+            Keeps 'object' alive as long as the fixer -- eg. a part filter the list's edits borrow
+            """
+        def modType(self) -> ModType:
+            """
+            Optional[:class:`ModType`]: The mod type being fixed (the source)
+            """
         def toVersion(self) -> FixRaidenBoss2.core.Version | None:
             """
             Optional[:class:`Version`]: The game version the fix is made for: the ``.ini`` file's ``toVersion``
@@ -18243,6 +18255,32 @@ class IniFile:
             :raw-html:`<br />`
         
             **Default**: ``False``
+        """
+    def copyGraph(self, root: str, resourceSuffix: str = 'RemapRef') -> tuple[list, typing.Any]:
+        """
+        A copy of the call graph from the `section`_ 'root' (:meth:`sectionGraph`), to paste into another .ini file
+        
+        The copies are deep: editing them never touches this file. Each value naming one of this file's resources
+        (``ResourceX``, ``ref ResourceX``, or a field of a list of them) is renamed to the resource's name followed by
+        'resourceSuffix', and each such resource comes back under that name with every `KVP`_ it has here -- another file
+        cannot name this one's resources, so it declares them again as its own. With ``RemapRef`` (the default) as the suffix,
+        an undo leaves the files they name alone. A 'root' the file does not have gives an empty copy
+        
+        Parameters
+        ----------
+        root: :class:`str`
+            The `section`_ to start from
+        
+        resourceSuffix: :class:`str`
+            What each copied resource's name is followed by :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``"RemapRef"``
+        
+        Returns
+        -------
+        Tuple[List[Tuple[:class:`str`, :class:`IfTemplate`]], List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]]
+            Every `section`_ of the graph, deep-copied, with its name, in this file's order; and each resource of this file the
+            copies name, under its new name and with all its `KVPs`_, by name
         """
     def disableIni(self, makeCopy: bool = False) -> str | None:
         """

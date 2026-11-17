@@ -646,6 +646,42 @@ namespace AGRemapCore {
             IniSectionGraph<std::string, std::string> sectionGraph(const std::string& root);
 
             /**
+             * @brief What #copyGraph copies out of a file
+             */
+            struct GraphCopy {
+                /**
+                 * @brief Every `section`_ of the graph, deep-copied, with its name, in this file's order
+                 */
+                std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> sections;
+
+                /**
+                 * @brief Each resource of this file the copies name, under its new name and with all its `KVPs`_, by name
+                 */
+                std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>> resources;
+            };
+
+            /**
+             * @brief
+             @rst
+             A copy of the call graph from the `section`_ 'root' (#sectionGraph), to paste into another ``.ini`` file
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             The copies are deep: editing them never touches this file. Each value naming one of this file's resources
+             (``ResourceX``, ``ref ResourceX``, or a field of a list of them) is renamed to the resource's name followed
+             by 'resourceSuffix', and each such resource comes back under that name with every `KVP`_ it has here --
+             another file cannot name this one's resources, so it declares them again as its own. With ``RemapRef`` (the
+             default) as the suffix, an undo leaves the files they name alone. A 'root' the file does not have gives an
+             empty copy
+             @endrst
+             *
+             * @param root The `section`_ to start from
+             * @param resourceSuffix What each copied resource's name is followed by. **Default**: ``RemapRef``
+             *
+             * @return The copied `sections`_ and the resources they name
+             */
+            GraphCopy copyGraph(const std::string& root, const std::string& resourceSuffix = "RemapRef");
+
+            /**
              * @brief
              @rst
              Adds a `section`_, replacing any already stored under 'name' :raw-html:`<br />`

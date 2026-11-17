@@ -90,6 +90,14 @@ namespace {
         fixer.keepAlive(std::move(object));
     }
 
+    // GIMISteps.Run.keepAlive: a Python object kept as long as the fixer, released with the GIL held
+    void keepPyOnRun(AGRC::GIMISteps::Run& run, py::object object) {
+        run.keepAlive(std::shared_ptr<void>(new py::object(std::move(object)), [](void* held) {
+            py::gil_scoped_acquire gil;
+            delete static_cast<py::object*>(held);
+        }));
+    }
+
     // GIMIClassicParser.parser's rewrite: the parser's list handed to the Python function, its result as the list to run
     std::vector<AGRC::BaseIniGraphGroupEdit<>*> rewriteParseList(const std::shared_ptr<py::object>& held,
                                                                  std::vector<AGRC::BaseIniGraphGroupEdit<>*> steps,
@@ -448,7 +456,13 @@ mod it fixes to. :meth:`GIMISteps.fixer` hands one to the function that builds t
         .def("fromModName", &AGRC::GIMISteps::Run::fromModName,
             py::doc(":class:`str`: The name of the mod type being fixed (the source), or ``\"\"`` when it is not known"))
         .def("toVersion", &AGRC::GIMISteps::Run::toVersion,
-            py::doc("Optional[:class:`Version`]: The game version the fix is made for: the ``.ini`` file's ``toVersion``"));
+            py::doc("Optional[:class:`Version`]: The game version the fix is made for: the ``.ini`` file's ``toVersion``"))
+        .def("fromVersion", &AGRC::GIMISteps::Run::fromVersion,
+            py::doc("Optional[:class:`Version`]: The game version the mod was made for: the ``.ini`` file's ``fromVersion``"))
+        .def("modType", &AGRC::GIMISteps::Run::modType, py::return_value_policy::reference,
+            py::doc("Optional[:class:`ModType`]: The mod type being fixed (the source)"))
+        .def("keepAlive", &keepPyOnRun, py::arg("object"),
+            py::doc("Keeps 'object' alive as long as the fixer -- eg. a part filter the list's edits borrow"));
 
     const auto ref = py::return_value_policy::reference;
     steps

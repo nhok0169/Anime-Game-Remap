@@ -162,8 +162,8 @@ library wherever possible, and note anything the library cannot do yet: those ga
 -----------------------------------------
 This part indicates how the .ini files of a character will be parsed:
 which sections belong to which object of the character, and which files to download from step 1
-(for a one-mesh GIMI character, a list of the steps of :cpp:class:`AGRemapCore::GIMIParseSteps`, handed to
-:cpp:func:`AGRemapCore::GIMIParseSteps::parser`).
+(for a one-mesh GIMI character, its data table -- a :cpp:struct:`AGRemapCore::GIMIClassicParser::Table` -- handed to
+:cpp:func:`AGRemapCore::GIMIClassicParser::parser`).
 
 a. Add the parser to the character's folder at `core/src/data/IniParseData`_ (and its header in `core/include/AGRemapCore/data/IniParseData`_)
 b. Add a row for the character and the game version at `IniParseBuilderData.cpp`_

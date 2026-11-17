@@ -599,15 +599,18 @@ synthetic and 132 real classic-character folders; the literal acceptance lists a
 and `ayakaList.py`. See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS A LIST OF `GIMISteps` NOW",
 which also maps every old config field to its step for reading older notes.
-**AND SO IS THE CLASSIC GI PARSER (2026-11-16): `makeGIMICharParser`, `GIMICharParserConfig` and `GIMICharParser.{h,cpp}`
-ARE GONE.** All 57 classic parse rows return `GIMIParseSteps::parser(...)` with eight literal steps (`readRecolours`,
-`readAdoptions`, `adopt`, `chooseDownloads`, `fillDownloads`, `bindRecolours`, `declareRefs`, `recolourDraw`) over a
-downloads table from `GIMIParseSteps::standardDownloads`. A step that DECIDES files a record in the parse data
-(`GraphVarApply`); a step that EDITS builds library edits (`RegFillMissing`, `RegIfTemplateAdd`, `GraphCreate`) from
-those records; the fixer reads the same records (`DownloadsVar`, `RefsVar`, `RecoloursVar`, `RecolourOnlyVar`, ...).
-Bound as `FixRaidenBoss2.GIMIParseSteps`; SAME on the linked, 503-folder synthetic and 132-folder real sweeps with
-downloads ON. The two multi-component templates are still templates. See Creating Remaps' "A CLASSIC GI PARSER IS A
-LIST OF `GIMIParseSteps` NOW".
+**AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
+`GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
+maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a
+`GIMIClassicParser::Table` and `return GIMIClassicParser::parser(config);`, and the parser's constructor writes ONE list
+of twenty named steps, one rule each (`readRecolours`, `readAdoptions`, `adopt`, `everyFile`, `notRecoloured`,
+`notUndrawn`, `notSiblingSupplied`, `notUnneeded`, `noFiles`, `noRecolours`, `noCarried`, `recolourOnly`, `invent`,
+`fill`, `toggledBound`, `bindPlain`, `bindToggled`, `declareRefs`, `skipGameDraw`, `raiseVertexLimit`). A DECISION is a
+`GraphVarApply` (its inputs, the rule, the variable it files); an EDIT builds library edits from those variables; steps
+hand each other data only through `IniParseData::variables()`. `parser(table, rewrite)` hands the list to a rewrite
+(bound: `FixRaidenBoss2.GIMIClassicParser.parser(table, lambda steps: ...)`). SAME on 552 synthetic and 132 real
+folders with downloads ON. The two multi-component templates are still templates. See Creating Remaps' "A CLASSIC GI
+PARSER IS ONE LIST NOW".
 
 **A FIXER IS A LIST OF EDITS, NOT A PROGRAM (the maintainer, 2026-10-27 -- the SECOND time they have had to say
 it, after the Chisa remap).** The intended shape of every fixer, template or not, is a composition of the

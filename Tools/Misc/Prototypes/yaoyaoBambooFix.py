@@ -1,8 +1,8 @@
 #
 # ===== yaoyaoBambooFix (prototype) =====
 #
-# Yaoyao -> YaoyaoBamboo ("Rainlit Bamboo Reverie", 6.3), as NOTHING BUT A CONFIG: a GIMIParseSteps.StandardFiles and a
-# GIMIComponentFixerConfig handed to the bound GIMIParseSteps.parser / makeGIMIComponentFixer -- the same factories the
+# Yaoyao -> YaoyaoBamboo ("Rainlit Bamboo Reverie", 6.3), as NOTHING BUT A CONFIG: a GIMIClassicParser.Table and a
+# GIMIComponentFixerConfig handed to the bound GIMIClassicParser.parser / makeGIMIComponentFixer -- the same factories the
 # compiled rows will call -- registered on CppStrategyOverrides and run by RemapService. So the port is a
 # transcription of the two configs. The Neuvillette -> NeuvilletteMelusent prototype is the template: the skin is the
 # same shape (an unnamed main mesh, a Bang, an Eye), with no Coat and no Dress.
@@ -109,24 +109,13 @@ Skin = "YaoyaoBamboo"
 MainSlots = {"Head": "0", "Body": "43092"}
 
 
-def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
-    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
-    P = FRB.GIMIParseSteps
-    files = P.standardDownloads(standard)
-    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
-        P.readRecolours(run, files),
-        P.readAdoptions(run),
-        P.adopt(run),
-        P.chooseDownloads(run, files),
-        P.fillDownloads(run),
-        P.bindRecolours(run),
-        P.declareRefs(run),
-        P.recolourDraw(run),
-    ])
+def standardParser(standard: "FRB.GIMIClassicParser.Table") -> "FRB.CppIniParseFactory":
+    """The parser of the classic GIMI character shape, as the compiled rows build it"""
+    return FRB.GIMIClassicParser.parser(standard)
 
 
-def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
-    config = FRB.GIMIParseSteps.StandardFiles()
+def parserConfig() -> "FRB.GIMIClassicParser.Table":
+    config = FRB.GIMIClassicParser.Table()
     config.modTypeId = int(FRB.ModTypeId.Yaoyao)
     config.folder = "Yaoyao"
     config.version = "4_0"
@@ -136,10 +125,10 @@ def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
     # Both her objects are the plain layout (diffuse ps-t0, light map ps-t1). A mod that writes one on the normal-map
     # layout brings its own set: a section binding ANY of the three registers downloads nothing (Neuvillette's point 1).
     cover = ["ps-t0", "ps-t1", "ps-t2"]
-    config.objRegs = [FRB.GIMIParseSteps.ObjRegs("head", "ps-t0", "ps-t1", "", cover),
-                              FRB.GIMIParseSteps.ObjRegs("body", "ps-t0", "ps-t1", "", cover)]
+    config.objRegs = [FRB.GIMIClassicParser.ObjRegs("head", "ps-t0", "ps-t1", "", cover),
+                              FRB.GIMIClassicParser.ObjRegs("body", "ps-t0", "ps-t1", "", cover)]
     # The face meshes are shared and a face section exists only because a mod overrides the face: the download could
-    # only ever fire wrongly (Citlali's reasoning, GIMIParseSteps::StandardFiles::face).
+    # only ever fire wrongly (Citlali's reasoning, GIMIClassicParser::Table::face).
     config.face = False
     return config
 

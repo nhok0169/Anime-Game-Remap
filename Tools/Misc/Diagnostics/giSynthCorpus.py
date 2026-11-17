@@ -27,6 +27,9 @@ Per character, one folder each:
   <Name>RecolourOwn the same recolour inside the mesh's own `.ini`
   <Name>Split      the identity with its last object's section and resources in a sibling `Side.ini`, which the
                    file binding the buffers adopts (only when that mesh has more than one object)
+  <Name>SplitLinked the same, with `Side.ini` LINKED to the main file (it declares the main file's position buffer,
+                   so the two name one resource file) and drawing its object through a `run =` command list --
+                   the shape a linked sibling's adoption and give-away actually run on
 
 None of these is a real mod, and none replaces one: they cover the STRUCTURAL axes (branches, ranges, widths,
 absences) on every character at once, which is what a change to the templates' shared code moves. `--list`
@@ -227,6 +230,22 @@ def split(ps):
     return main, side
 
 
+def splitLinked(ps):
+    """split(), with the side file linked to the main one and its object drawn through a command list"""
+    main, _side = split(ps)
+    p = ps[-1]
+    o = p.objs[-1]
+    body = objSection(p, o)
+    head, rest = body[:3], [line for line in body[3:] if line]
+    side = head + ["run = CommandList%s%sSide" % (p.prefix, o), "", "[CommandList%s%sSide]" % (p.prefix, o)] + rest + [""]
+    side += ["[Resource%s%sIB]" % (p.prefix, o), "type = Buffer", "format = DXGI_FORMAT_R32_UINT",
+             "filename = %s%s.ib" % (p.prefix, o), ""]
+    for role, _ in p.textures(o):
+        side += ["[Resource%s%s%s]" % (p.prefix, o, role), "filename = %s%s%s.dds" % (p.prefix, o, role), ""]
+    side += ["[Resource%sPosition]" % p.prefix, "type = Buffer", "stride = 40", "filename = %sPosition.buf" % p.prefix, ""]
+    return main, side
+
+
 def identity(ps, dropLast = False):
     ps = ps[:-1] if dropLast and len(ps) > 1 else ps
     lines = []
@@ -351,6 +370,10 @@ def build(name, root):
     if len(ps[-1].objs) > 1:
         main, side = split(ps)
         out = os.path.join(root, name + "Split")
+        write(out, name, folder, main, ps, siblings = {"Side.ini": side})
+        made.append(out)
+        main, side = splitLinked(ps)
+        out = os.path.join(root, name + "SplitLinked")
         write(out, name, folder, main, ps, siblings = {"Side.ini": side})
         made.append(out)
     return made, "%d folders, %s" % (len(made), " + ".join("%s(%s)" % (p.prefix, ",".join(p.objs)) for p in ps))

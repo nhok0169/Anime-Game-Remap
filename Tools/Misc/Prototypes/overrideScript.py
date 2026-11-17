@@ -43,25 +43,14 @@ NN_FIX = "CommandList\\global\\ORFix\\NNFix"
 TN_0 = "CommandList\\TexFx\\TN.0"
 
 
-def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
-    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
-    P = FRB.GIMIParseSteps
-    files = P.standardDownloads(standard)
-    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
-        P.readRecolours(run, files),
-        P.readAdoptions(run),
-        P.adopt(run),
-        P.chooseDownloads(run, files),
-        P.fillDownloads(run),
-        P.bindRecolours(run),
-        P.declareRefs(run),
-        P.recolourDraw(run),
-    ])
+def standardParser(standard: "FRB.GIMIClassicParser.Table") -> "FRB.CppIniParseFactory":
+    """The parser of the classic GIMI character shape, as the compiled rows build it"""
+    return FRB.GIMIClassicParser.parser(standard)
 
 
 def parserConfig():
     """What GanyuTwilight's .ini file looks like."""
-    config = FRB.GIMIParseSteps.StandardFiles()
+    config = FRB.GIMIClassicParser.Table()
     config.modTypeId = modTypeOf(MOD).modTypeId
     config.drawnObjs = OBJS
     config.folder = MOD

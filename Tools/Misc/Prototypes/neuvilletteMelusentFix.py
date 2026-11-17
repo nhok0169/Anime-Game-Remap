@@ -2,7 +2,7 @@
 # ===== neuvilletteMelusentFix (prototype) =====
 #
 # Neuvillette -> NeuvilletteMelusent ("Melusent Gift", 6.3), as NOTHING BUT A CONFIG: a
-# GIMIParseSteps.StandardFiles and a GIMIComponentFixerConfig handed to the bound GIMIParseSteps.parser /
+# GIMIClassicParser.Table and a GIMIComponentFixerConfig handed to the bound GIMIClassicParser.parser /
 # makeGIMIComponentFixer -- the same factories the compiled rows will call -- registered on
 # CppStrategyOverrides and run by RemapService. So the port is a transcription of the two configs.
 #
@@ -100,24 +100,13 @@ Skin = "NeuvilletteMelusent"
 MainSlots = {"Head": "0", "Body": "46620", "Dress": "71025"}
 
 
-def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
-    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
-    P = FRB.GIMIParseSteps
-    files = P.standardDownloads(standard)
-    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
-        P.readRecolours(run, files),
-        P.readAdoptions(run),
-        P.adopt(run),
-        P.chooseDownloads(run, files),
-        P.fillDownloads(run),
-        P.bindRecolours(run),
-        P.declareRefs(run),
-        P.recolourDraw(run),
-    ])
+def standardParser(standard: "FRB.GIMIClassicParser.Table") -> "FRB.CppIniParseFactory":
+    """The parser of the classic GIMI character shape, as the compiled rows build it"""
+    return FRB.GIMIClassicParser.parser(standard)
 
 
-def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
-    config = FRB.GIMIParseSteps.StandardFiles()
+def parserConfig() -> "FRB.GIMIClassicParser.Table":
+    config = FRB.GIMIClassicParser.Table()
     config.modTypeId = int(FRB.ModTypeId.Neuvillette)
     config.folder = "Neuvillette"
     config.version = "4_0"
@@ -132,11 +121,11 @@ def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
     # Neuvillette8's head and put his head DIFFUSE in the normal-map slot (his hair ribbon drew flat green
     # and dark red, 2026-09-24). coverRegs: a section binding any texture register brings its own set.
     cover = ["ps-t0", "ps-t1", "ps-t2"]
-    config.objRegs = [FRB.GIMIParseSteps.ObjRegs("head", "ps-t0", "ps-t1", "", cover),
-                              FRB.GIMIParseSteps.ObjRegs("body", "ps-t1", "ps-t2", "ps-t0", cover),
-                              FRB.GIMIParseSteps.ObjRegs("dress", "ps-t0", "ps-t1", "", cover)]
+    config.objRegs = [FRB.GIMIClassicParser.ObjRegs("head", "ps-t0", "ps-t1", "", cover),
+                              FRB.GIMIClassicParser.ObjRegs("body", "ps-t1", "ps-t2", "ps-t0", cover),
+                              FRB.GIMIClassicParser.ObjRegs("dress", "ps-t0", "ps-t1", "", cover)]
     # The face meshes are shared and a face section exists only because a mod overrides the face: the
-    # download could only ever fire wrongly (Citlali's reasoning, GIMIParseSteps::StandardFiles::face).
+    # download could only ever fire wrongly (Citlali's reasoning, GIMIClassicParser::Table::face).
     config.face = False
     return config
 

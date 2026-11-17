@@ -15,15 +15,15 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::amber4_0() {
-        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what Amber does differently lives here.
-        GIMIParseSteps::StandardFiles config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Amber;
         config.folder = "Amber";
         config.version = "4_0";
@@ -31,20 +31,7 @@ namespace AGRemapCore {
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 

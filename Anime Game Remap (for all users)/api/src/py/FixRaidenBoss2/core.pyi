@@ -4,7 +4,7 @@ C++ internal core of AGRemap
 from __future__ import annotations
 import collections.abc
 import typing
-__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIComponentFixerConfig', 'GIMIComponentParserConfig', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParseSteps', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMIComponentFixer', 'makeGIMIComponentParser', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
+__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIComponentFixerConfig', 'GIMIComponentParserConfig', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMIComponentFixer', 'makeGIMIComponentParser', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
 class BaseBufEditor:
     """
     
@@ -4677,7 +4677,7 @@ class CppIniParseFactory:
     
     A built parser factory, ready to hand to :meth:`CppStrategyOverrides.setParser`
     
-    Opaque: there is nothing to read off one. Build it with :meth:`GIMIParseSteps.parser`
+    Opaque: there is nothing to read off one. Build it with :meth:`GIMIClassicParser.parser`
         
     """
 class CppIniRemoveBuilderArgs:
@@ -5292,7 +5292,7 @@ class CppStrategyOverrides:
         :type modName: :class:`str`
         
         :param factory:
-            Either a :class:`CppIniParseFactory` from :meth:`GIMIParseSteps.parser`, or a callable invoked
+            Either a :class:`CppIniParseFactory` from :meth:`GIMIClassicParser.parser`, or a callable invoked
             as ``factory(iniFile, modTypeId)`` returning a parser
         :type factory: Union[:class:`CppIniParseFactory`, Callable[[:class:`CppIniFile`, Optional[:class:`int`]], :class:`BaseIniParser`]]
         
@@ -7960,6 +7960,361 @@ class GIBuilder:
         """
         Creates the :class:`ModType` for YelanTranquil, the skin of three components; her component ids are fix targets only and have no factory
         """
+class GIMIClassicParser:
+    """
+    
+    The PARSER of a classic-shape GI character (one mesh, its drawn objects told apart by ``ib`` + ``match_first_index``), as
+    ONE list of the library's edits over the character's data table
+    
+    Every classic character parses the same way; only its :class:`GIMIClassicParser.Table` differs -- where its game files
+    are published, which objects it draws, its buffer strides:
+    
+    .. code-block:: python
+    
+        C = GIMIClassicParser
+        factory = C.parser(C.Table(ModTypeIds.Amber, "Amber", "4_0", "Amber", ["head", "body"], 12))
+    
+    The parser sorts the .ini's sections into the character's objects by their hashes, then runs its list, each step named
+    (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: ``readRecolours``, ``readAdoptions``, ``adopt``,
+    ``everyFile``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``, ``notUnneeded``, ``noFiles``, ``noRecolours``,
+    ``noCarried``, ``recolourOnly``, ``invent``, ``fill``, ``toggledBound``, ``bindPlain``, ``bindToggled``, ``declareRefs``,
+    ``skipGameDraw``, ``raiseVertexLimit``. A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
+    (:meth:`IniParseData.variables`); a step that EDITS builds the library's edits from them when it runs. To change a rule,
+    give :meth:`parser` a rewrite of the list, eg. an object the mod leaves undrawn still referencing the game's files:
+    
+    .. code-block:: python
+    
+        factory = C.parser(table, lambda steps: [s for s in steps if s.name != "notUndrawn"])
+        
+    """
+    class File:
+        """
+        
+        One of the game's own files a mod may leave out: where the parser references it, and where it is fetched from
+        (``Data/Mod Downloads/GI/<folder>/<version>/<prefix><file><ext>``)
+            
+        """
+        def __init__(self) -> None:
+            ...
+        def fixedName(self) -> str:
+            """
+            :class:`str`: The name it is saved under in the mod's folder
+            """
+        def urlPath(self) -> str:
+            """
+            :class:`str`: Its path under the download folder
+            """
+        @property
+        def covers(self) -> list[str]:
+            """
+            List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself
+            """
+        @covers.setter
+        def covers(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def ext(self) -> str:
+            """
+            :class:`str`: Its extension
+            """
+        @ext.setter
+        def ext(self, arg0: str) -> None:
+            ...
+        @property
+        def file(self) -> str:
+            """
+            :class:`str`: The middle of its file name
+            """
+        @file.setter
+        def file(self, arg0: str) -> None:
+            ...
+        @property
+        def folder(self) -> str:
+            """
+            :class:`str`: The character's folder
+            """
+        @folder.setter
+        def folder(self, arg0: str) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: What the .ini calls it: ``Resource<Mod><name>RemapDL``
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> str:
+            """
+            :class:`str`: The mod object it is for
+            """
+        @obj.setter
+        def obj(self, arg0: str) -> None:
+            ...
+        @property
+        def perSection(self) -> bool:
+            """
+            :class:`bool`: Whether it is referenced once at the top of each root section that does not bind it on every path
+            """
+        @perSection.setter
+        def perSection(self, arg0: bool) -> None:
+            ...
+        @property
+        def prefix(self) -> str:
+            """
+            :class:`str`: The prefix of its file name
+            """
+        @prefix.setter
+        def prefix(self, arg0: str) -> None:
+            ...
+        @property
+        def refKVPs(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: The KVPs written after a reference to it (the blend's draw)
+            """
+        @refKVPs.setter
+        def refKVPs(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register it is referenced at
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def resourceKVPs(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: The KVPs of its resource section besides ``filename``
+            """
+        @resourceKVPs.setter
+        def resourceKVPs(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def role(self) -> str:
+            """
+            :class:`str`: What it is: ``diffuse``, ``lightmap``, ``normalmap``, ``ib``, ``blend``, ``position`` or ``texcoord``
+            """
+        @role.setter
+        def role(self, arg0: str) -> None:
+            ...
+        @property
+        def version(self) -> str:
+            """
+            :class:`str`: The version folder
+            """
+        @version.setter
+        def version(self, arg0: str) -> None:
+            ...
+    class ObjRegs:
+        """
+        
+        Which registers ONE object's downloaded textures hang off, when they are not the usual ``ps-t0`` / ``ps-t1``
+            
+        """
+        def __init__(self, obj: str = '', diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1', normalMapReg: str = '', coverRegs: collections.abc.Sequence[str] = []) -> None:
+            ...
+        @property
+        def coverRegs(self) -> list[str]:
+            """
+            List[:class:`str`]: Registers any of which, bound in the object's section, mean its textures are the mod's own
+            """
+        @coverRegs.setter
+        def coverRegs(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def diffuseReg(self) -> str:
+            """
+            :class:`str`: Where its diffuse hangs off
+            """
+        @diffuseReg.setter
+        def diffuseReg(self, arg0: str) -> None:
+            ...
+        @property
+        def lightMapReg(self) -> str:
+            """
+            :class:`str`: Where its light map hangs off
+            """
+        @lightMapReg.setter
+        def lightMapReg(self, arg0: str) -> None:
+            ...
+        @property
+        def normalMapReg(self) -> str:
+            """
+            :class:`str`: Where its normal map hangs off, or empty for none
+            """
+        @normalMapReg.setter
+        def normalMapReg(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> str:
+            """
+            :class:`str`: The drawn object
+            """
+        @obj.setter
+        def obj(self, arg0: str) -> None:
+            ...
+    class Table:
+        """
+        
+        A classic character's data table: where its files are published, which objects it draws, and the few ways a
+        character's files differ from the usual set
+            
+        """
+        def __init__(self, modTypeId: typing.SupportsInt | typing.SupportsIndex = 0, folder: str = '', version: str = '', prefix: str = '', drawnObjs: collections.abc.Sequence[str] = [], texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0) -> None:
+            ...
+        @property
+        def blendStride(self) -> int:
+            """
+            :class:`int`: The byte size of one blend vertex. **Default**: ``32``
+            """
+        @blendStride.setter
+        def blendStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def drawnObjs(self) -> list[str]:
+            """
+            List[:class:`str`]: The objects that draw, in the order the game draws them
+            """
+        @drawnObjs.setter
+        def drawnObjs(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def face(self) -> bool:
+            """
+            :class:`bool`: Whether the face diffuse is downloaded at all. **Default**: ``True``
+            """
+        @face.setter
+        def face(self, arg0: bool) -> None:
+            ...
+        @property
+        def facePrefix(self) -> str:
+            """
+            :class:`str`: The face diffuse's file prefix, when not :attr:`prefix`
+            """
+        @facePrefix.setter
+        def facePrefix(self, arg0: str) -> None:
+            ...
+        @property
+        def faceVersion(self) -> str:
+            """
+            :class:`str`: The face diffuse's version folder, when not :attr:`version`
+            """
+        @faceVersion.setter
+        def faceVersion(self, arg0: str) -> None:
+            ...
+        @property
+        def folder(self) -> str:
+            """
+            :class:`str`: The character's folder under ``Data/Mod Downloads/GI/``
+            """
+        @folder.setter
+        def folder(self, arg0: str) -> None:
+            ...
+        @property
+        def modTypeId(self) -> int:
+            """
+            :class:`int`: The character, for the vertex count the downloaded blend is drawn with
+            """
+        @modTypeId.setter
+        def modTypeId(self, arg1: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def objRegs(self) -> list[GIMIClassicParser.ObjRegs]:
+            """
+            List[:class:`GIMIClassicParser.ObjRegs`]: The objects whose textures are not at ``ps-t0`` / ``ps-t1``
+            """
+        @objRegs.setter
+        def objRegs(self, arg0: collections.abc.Sequence[GIMIClassicParser.ObjRegs]) -> None:
+            ...
+        @property
+        def objsWithoutLightMap(self) -> list[str]:
+            """
+            List[:class:`str`]: Drawn objects with no light map to download
+            """
+        @objsWithoutLightMap.setter
+        def objsWithoutLightMap(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def positionStride(self) -> int:
+            """
+            :class:`int`: The byte size of one position vertex. **Default**: ``40``
+            """
+        @positionStride.setter
+        def positionStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def prefix(self) -> str:
+            """
+            :class:`str`: The prefix every file in that folder carries -- not always the folder's name
+            """
+        @prefix.setter
+        def prefix(self, arg0: str) -> None:
+            ...
+        @property
+        def texcoordStride(self) -> int:
+            """
+            :class:`int`: The byte size of one texcoord vertex
+            """
+        @texcoordStride.setter
+        def texcoordStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def version(self) -> str:
+            """
+            :class:`str`: The version folder inside it
+            """
+        @version.setter
+        def version(self, arg0: str) -> None:
+            ...
+    class Toggled:
+        """
+        
+        A toggled recolour that replaces a download: the recolour, and the download it replaces
+            
+        """
+        @property
+        def download(self) -> str:
+            """
+            :class:`str`: The ``RemapDL`` resource bound at its register before it
+            """
+        @download.setter
+        def download(self, arg0: str) -> None:
+            ...
+        @property
+        def recolour(self) -> ...:
+            """
+            :class:`GIMISteps.Recolour`: The recolour
+            """
+        @recolour.setter
+        def recolour(self, arg0: ...) -> None:
+            ...
+    FilesVar: typing.ClassVar[str] = 'files'
+    InventedVar: typing.ClassVar[str] = 'invented'
+    NeedsModelVar: typing.ClassVar[str] = 'needsModel'
+    OwnOverridesVar: typing.ClassVar[str] = 'ownOverrides'
+    RecolourOnlyVar: typing.ClassVar[str] = 'recolourOnly'
+    ToggledBoundVar: typing.ClassVar[str] = 'toggledBound'
+    @staticmethod
+    def files(table: GIMIClassicParser.Table) -> list[GIMIClassicParser.File]:
+        """
+        List[:class:`GIMIClassicParser.File`]: The game files of 'table': per drawn object its normal map (where
+        :class:`GIMIClassicParser.ObjRegs` names one), diffuse, light map and index buffer; then the face diffuse; then the
+        blend, position and texcoord buffers -- in the order the fix declares them
+        """
+    @staticmethod
+    def parser(table: GIMIClassicParser.Table, rewrite: typing.Any = None) -> PyIniParseFactory:
+        """
+        A parser factory for the character of 'table': its parser classifies the .ini and runs the classic list -- or the list
+        'rewrite' makes of it
+        
+        :param table: :class:`GIMIClassicParser.Table`: the character's data table
+        :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
+            a parser's list (each step named), the list to run instead. Every step must be an edit the library binds
+        :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        """
 class GIMIComponentFixerConfig:
     """
     
@@ -8545,7 +8900,7 @@ class GIMIComponentParserConfig:
     
     A skin like ``YelanTranquil`` is a ``Body``, a ``Bang`` and an ``Eye`` with separate `blend`_,
     position, texcoord and ``ib`` buffers, and the asset tables file each component's hashes under that
-    COMPONENT's mod type name. :meth:`GIMIParseSteps.parser` cannot express that --- its mod objects are
+    COMPONENT's mod type name. :meth:`GIMIClassicParser.parser` cannot express that --- its mod objects are
     all ``("", obj)``, its index map has the single key ``ib``, and its hash filter names one mod type.
     
     The mod objects this produces are ``(component, kind)`` --- ``("Body", "blend")``,
@@ -9576,397 +9931,6 @@ class GIMIObjPartFilter:
     @indexHashKeys.setter
     def indexHashKeys(self, arg0: collections.abc.Set[str]) -> None:
         ...
-class GIMIParseSteps:
-    """
-    
-    The steps of a GIMI character's PARSER, one function per step -- the parser counterpart of :class:`GIMISteps`
-    
-    A character's parser sorts the .ini's sections into its objects by their hashes (its drawn objects share one ``ib`` hash
-    and are told apart by ``match_first_index``; ``blend`` / ``position`` / ``texcoord`` / ``ib`` / ``other`` / ``face``
-    each have a hash of their own), and then runs the list it is given, eg. Amber's:
-    
-    .. code-block:: python
-    
-        P = GIMIParseSteps
-        files = P.standardDownloads(P.StandardFiles(ModTypeIds.Amber, "Amber", "4_0", "Amber", ["head", "body"], 12))
-        factory = P.parser(ModTypeIds.Amber, ["head", "body"], lambda run: [
-            P.readRecolours(run, files), P.readAdoptions(run), P.adopt(run), P.chooseDownloads(run, files),
-            P.fillDownloads(run), P.bindRecolours(run), P.declareRefs(run), P.recolourDraw(run)])
-    
-    A step that DECIDES something reads the .ini and files a record in the parse data (:meth:`IniParseData.variables`): it
-    is a :class:`GraphVarApply`. A step that EDITS the graphs builds the library's edits from those records when it runs.
-    The records are what the fixer reads: :attr:`FilesVar`, :attr:`RecolourOnlyVar` and :class:`GIMISteps`' variables
-        
-    """
-    class File:
-        """
-        
-        One of the game's own files a mod may leave out: where the parser references it, and where it is fetched from
-        (``Data/Mod Downloads/GI/<folder>/<version>/<prefix><file><ext>``)
-            
-        """
-        def __init__(self) -> None:
-            ...
-        def fixedName(self) -> str:
-            """
-            :class:`str`: The name it is saved under in the mod's folder
-            """
-        def urlPath(self) -> str:
-            """
-            :class:`str`: Its path under the download folder
-            """
-        @property
-        def covers(self) -> list[str]:
-            """
-            List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself
-            """
-        @covers.setter
-        def covers(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-        @property
-        def ext(self) -> str:
-            """
-            :class:`str`: Its extension
-            """
-        @ext.setter
-        def ext(self, arg0: str) -> None:
-            ...
-        @property
-        def file(self) -> str:
-            """
-            :class:`str`: The middle of its file name
-            """
-        @file.setter
-        def file(self, arg0: str) -> None:
-            ...
-        @property
-        def folder(self) -> str:
-            """
-            :class:`str`: The character's folder
-            """
-        @folder.setter
-        def folder(self, arg0: str) -> None:
-            ...
-        @property
-        def name(self) -> str:
-            """
-            :class:`str`: What the .ini calls it: ``Resource<Mod><name>RemapDL``
-            """
-        @name.setter
-        def name(self, arg0: str) -> None:
-            ...
-        @property
-        def obj(self) -> str:
-            """
-            :class:`str`: The mod object it is for
-            """
-        @obj.setter
-        def obj(self, arg0: str) -> None:
-            ...
-        @property
-        def perSection(self) -> bool:
-            """
-            :class:`bool`: Whether it is referenced once at the top of each root section that does not bind it on every path
-            """
-        @perSection.setter
-        def perSection(self, arg0: bool) -> None:
-            ...
-        @property
-        def prefix(self) -> str:
-            """
-            :class:`str`: The prefix of its file name
-            """
-        @prefix.setter
-        def prefix(self, arg0: str) -> None:
-            ...
-        @property
-        def refKVPs(self) -> list[tuple[str, str]]:
-            """
-            List[Tuple[:class:`str`, :class:`str`]]: The KVPs written after a reference to it (the blend's draw)
-            """
-        @refKVPs.setter
-        def refKVPs(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
-            ...
-        @property
-        def reg(self) -> str:
-            """
-            :class:`str`: The register it is referenced at
-            """
-        @reg.setter
-        def reg(self, arg0: str) -> None:
-            ...
-        @property
-        def resourceKVPs(self) -> list[tuple[str, str]]:
-            """
-            List[Tuple[:class:`str`, :class:`str`]]: The KVPs of its resource section besides ``filename``
-            """
-        @resourceKVPs.setter
-        def resourceKVPs(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
-            ...
-        @property
-        def role(self) -> str:
-            """
-            :class:`str`: What it is: ``diffuse``, ``lightmap``, ``normalmap``, ``ib``, ``blend``, ``position`` or ``texcoord``
-            """
-        @role.setter
-        def role(self, arg0: str) -> None:
-            ...
-        @property
-        def version(self) -> str:
-            """
-            :class:`str`: The version folder
-            """
-        @version.setter
-        def version(self, arg0: str) -> None:
-            ...
-    class ObjRegs:
-        """
-        
-        Which registers ONE object's downloaded textures hang off, when they are not the usual ``ps-t0`` / ``ps-t1``
-            
-        """
-        def __init__(self, obj: str = '', diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1', normalMapReg: str = '', coverRegs: collections.abc.Sequence[str] = []) -> None:
-            ...
-        @property
-        def coverRegs(self) -> list[str]:
-            """
-            List[:class:`str`]: Registers any of which, bound in the object's section, mean its textures are the mod's own
-            """
-        @coverRegs.setter
-        def coverRegs(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-        @property
-        def diffuseReg(self) -> str:
-            """
-            :class:`str`: Where its diffuse hangs off
-            """
-        @diffuseReg.setter
-        def diffuseReg(self, arg0: str) -> None:
-            ...
-        @property
-        def lightMapReg(self) -> str:
-            """
-            :class:`str`: Where its light map hangs off
-            """
-        @lightMapReg.setter
-        def lightMapReg(self, arg0: str) -> None:
-            ...
-        @property
-        def normalMapReg(self) -> str:
-            """
-            :class:`str`: Where its normal map hangs off, or empty for none
-            """
-        @normalMapReg.setter
-        def normalMapReg(self, arg0: str) -> None:
-            ...
-        @property
-        def obj(self) -> str:
-            """
-            :class:`str`: The drawn object
-            """
-        @obj.setter
-        def obj(self, arg0: str) -> None:
-            ...
-    class Run:
-        """
-        
-        What the steps of one parser are built for: the parser they run in, the character it parses and the objects it draws.
-        :meth:`GIMIParseSteps.parser` hands one to the function that builds the list; it lives as long as its parser
-            
-        """
-        @property
-        def drawnObjs(self) -> list[str]:
-            """
-            List[:class:`str`]: The objects it draws
-            """
-        @property
-        def modTypeId(self) -> int:
-            """
-            :class:`int`: The character parsed
-            """
-        @property
-        def vertexCount(self) -> int:
-            """
-            :class:`int`: The game model's vertex count
-            """
-    class StandardFiles:
-        """
-        
-        What :meth:`GIMIParseSteps.standardDownloads` builds a character's table from: where its files are published, which
-        objects it draws, and the few ways a character's files differ from the usual set
-            
-        """
-        def __init__(self, modTypeId: typing.SupportsInt | typing.SupportsIndex = 0, folder: str = '', version: str = '', prefix: str = '', drawnObjs: collections.abc.Sequence[str] = [], texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0) -> None:
-            ...
-        @property
-        def blendStride(self) -> int:
-            """
-            :class:`int`: The byte size of one blend vertex. **Default**: ``32``
-            """
-        @blendStride.setter
-        def blendStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
-            ...
-        @property
-        def drawnObjs(self) -> list[str]:
-            """
-            List[:class:`str`]: The objects that draw, in the order the game draws them
-            """
-        @drawnObjs.setter
-        def drawnObjs(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-        @property
-        def face(self) -> bool:
-            """
-            :class:`bool`: Whether the face diffuse is downloaded at all. **Default**: ``True``
-            """
-        @face.setter
-        def face(self, arg0: bool) -> None:
-            ...
-        @property
-        def facePrefix(self) -> str:
-            """
-            :class:`str`: The face diffuse's file prefix, when not :attr:`prefix`
-            """
-        @facePrefix.setter
-        def facePrefix(self, arg0: str) -> None:
-            ...
-        @property
-        def faceVersion(self) -> str:
-            """
-            :class:`str`: The face diffuse's version folder, when not :attr:`version`
-            """
-        @faceVersion.setter
-        def faceVersion(self, arg0: str) -> None:
-            ...
-        @property
-        def folder(self) -> str:
-            """
-            :class:`str`: The character's folder under ``Data/Mod Downloads/GI/``
-            """
-        @folder.setter
-        def folder(self, arg0: str) -> None:
-            ...
-        @property
-        def modTypeId(self) -> int:
-            """
-            :class:`int`: The character, for the vertex count the downloaded blend is drawn with
-            """
-        @modTypeId.setter
-        def modTypeId(self, arg1: typing.SupportsInt | typing.SupportsIndex) -> None:
-            ...
-        @property
-        def objRegs(self) -> list[GIMIParseSteps.ObjRegs]:
-            """
-            List[:class:`GIMIParseSteps.ObjRegs`]: The objects whose textures are not at ``ps-t0`` / ``ps-t1``
-            """
-        @objRegs.setter
-        def objRegs(self, arg0: collections.abc.Sequence[GIMIParseSteps.ObjRegs]) -> None:
-            ...
-        @property
-        def objsWithoutLightMap(self) -> list[str]:
-            """
-            List[:class:`str`]: Drawn objects with no light map to download
-            """
-        @objsWithoutLightMap.setter
-        def objsWithoutLightMap(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-        @property
-        def positionStride(self) -> int:
-            """
-            :class:`int`: The byte size of one position vertex. **Default**: ``40``
-            """
-        @positionStride.setter
-        def positionStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
-            ...
-        @property
-        def prefix(self) -> str:
-            """
-            :class:`str`: The prefix every file in that folder carries -- not always the folder's name
-            """
-        @prefix.setter
-        def prefix(self, arg0: str) -> None:
-            ...
-        @property
-        def texcoordStride(self) -> int:
-            """
-            :class:`int`: The byte size of one texcoord vertex
-            """
-        @texcoordStride.setter
-        def texcoordStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
-            ...
-        @property
-        def version(self) -> str:
-            """
-            :class:`str`: The version folder inside it
-            """
-        @version.setter
-        def version(self, arg0: str) -> None:
-            ...
-    FilesVar: typing.ClassVar[str] = 'files'
-    RecolourOnlyVar: typing.ClassVar[str] = 'recolourOnly'
-    @staticmethod
-    def adopt(run: GIMIParseSteps.Run) -> ...:
-        """
-        ``adopt``: each adopted object's sections copied from its .ini, renamed, into the object's graph
-        """
-    @staticmethod
-    def bindRecolours(run: GIMIParseSteps.Run) -> ...:
-        """
-        ``bindRecolours``: each recolour bound at the top of its object's entry section
-        """
-    @staticmethod
-    def chooseDownloads(run: GIMIParseSteps.Run, files: collections.abc.Sequence[GIMIParseSteps.File]) -> ...:
-        """
-        ``chooseDownloads``: which of 'files' this parse references (:attr:`FilesVar`, :attr:`RecolourOnlyVar`)
-        """
-    @staticmethod
-    def declareRefs(run: GIMIParseSteps.Run) -> ...:
-        """
-        ``declareRefs``: the resources of a linked .ini the recolours and adoptions name (``RefsVar``)
-        """
-    @staticmethod
-    def drop(files: collections.abc.Sequence[GIMIParseSteps.File], obj: str, reg: str = '') -> list[GIMIParseSteps.File]:
-        """
-        List[:class:`GIMIParseSteps.File`]: 'files' less the file of (obj, reg), or every file of 'obj' when 'reg' is empty
-        """
-    @staticmethod
-    def fillDownloads(run: GIMIParseSteps.Run) -> ...:
-        """
-        ``fillDownloads``: each file of :attr:`FilesVar` referenced where the mod leaves it out (``DownloadsVar``)
-        """
-    @staticmethod
-    def parser(modTypeId: typing.SupportsInt | typing.SupportsIndex, drawnObjs: collections.abc.Sequence[str], steps: collections.abc.Callable) -> PyIniParseFactory:
-        """
-        A parser factory for a character drawing 'drawnObjs' (lowercase, in the order the game draws them), whose parser
-        classifies the .ini and then runs the list 'steps' builds for it
-        
-        :param modTypeId: :class:`int`: the character parsed
-        :param drawnObjs: List[:class:`str`]: the objects it draws
-        :param steps: Callable[[:class:`GIMIParseSteps.Run`], List[:class:`BaseIniGraphGroupEdit`]]: builds the list for one
-            parser. Every step must be an edit the library binds
-        :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
-        """
-    @staticmethod
-    def readAdoptions(run: GIMIParseSteps.Run) -> ...:
-        """
-        ``readAdoptions``: each drawn object a linked .ini has a section for and this file, which binds the position buffer, does not (``AdoptedVar``)
-        """
-    @staticmethod
-    def readRecolours(run: GIMIParseSteps.Run, files: collections.abc.Sequence[GIMIParseSteps.File]) -> ...:
-        """
-        ``readRecolours``: the ``this =`` overrides of the character's own textures, bound at the register 'files' references each texture at (``RecoloursVar``, ``CarriedVar``)
-        """
-    @staticmethod
-    def recolourDraw(run: GIMIParseSteps.Run, positionStride: typing.SupportsInt | typing.SupportsIndex = 40) -> ...:
-        """
-        ``recolourDraw``: for a recolour, the sections that turn the game's draw off -- the ib skipped and the vertex limit raised
-        """
-    @staticmethod
-    def standardDownloads(standard: GIMIParseSteps.StandardFiles) -> list[GIMIParseSteps.File]:
-        """
-        List[:class:`GIMIParseSteps.File`]: The usual table: per drawn object its normal map (where :class:`GIMIParseSteps.ObjRegs`
-        names one), diffuse, light map and index buffer; then the face diffuse; then the blend, position and texcoord buffers
-        """
 class GIMIParser(BaseIniParser):
     """
     
@@ -32245,9 +32209,16 @@ class TexReplace(BaseResEdit):
         The name of the subtype of the resource :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    modObj: :class:`str`
+        The mod object the edit belongs to, which the edited file's name carries (``<Mod><ModObj>RemapTex...``), so two
+        edits of different objects never write one file. Empty builds the name from the source resource
+        instead :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
         
     """
-    def __init__(self, resModObj: typing.Any, texEditor: typing.Any, resType: str = 'resourceRemapTexEdit', fixFunc: typing.Any = None, resSubType: typing.Any = None) -> None:
+    def __init__(self, resModObj: typing.Any, texEditor: typing.Any, resType: str = 'resourceRemapTexEdit', fixFunc: typing.Any = None, resSubType: typing.Any = None, modObj: str = '') -> None:
         ...
     def buildResModel(self, resType: str, ini: typing.Any, srcPath: str, fixedPath: str, modType: typing.Any = None, *args, modName: str = '', **kwargs) -> typing.Any:
         """
@@ -32287,6 +32258,15 @@ class TexReplace(BaseResEdit):
         """
     @fixFunc.setter
     def fixFunc(self, arg1: typing.Any) -> None:
+        ...
+    @property
+    def modObj(self) -> str:
+        """
+        :class:`str`: The mod object the edit belongs to, which the edited file's name carries -- empty builds the name from the
+        source resource
+        """
+    @modObj.setter
+    def modObj(self, arg1: str) -> None:
         ...
     @property
     def texEditor(self) -> typing.Any:

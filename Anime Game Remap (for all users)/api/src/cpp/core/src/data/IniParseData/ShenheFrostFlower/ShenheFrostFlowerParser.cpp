@@ -15,15 +15,15 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::shenheFrostFlower4_4() {
-        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what ShenheFrostFlower does differently lives here.
-        GIMIParseSteps::StandardFiles config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::ShenheFrostFlower;
         config.folder = "ShenheFrostFlower";
         config.version = "4_4";
@@ -31,20 +31,7 @@ namespace AGRemapCore {
         config.drawnObjs = {"head", "body", "dress", "extra"};
         config.texcoordStride = 20;
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 

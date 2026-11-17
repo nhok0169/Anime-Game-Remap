@@ -51,7 +51,7 @@
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
 #include "AGRemapCore/model/iniresources/RemapIniResource.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
 #include "AGRemapCore/tools/files/FileDownload.h"
 #include "AGRemapCore/model/iniresources/VGSplitGroupResource.h"
@@ -276,7 +276,7 @@ namespace AGRemapCore {
                     }
 
                     const bool* recolourOnly = parser == nullptr ? nullptr
-                        : parser->parseData().variables().find<bool>(GIMIParseSteps::RecolourOnlyVar);
+                        : parser->parseData().variables().find<bool>(GIMIClassicParser::RecolourOnlyVar);
                     recolourOnly_ = recolourOnly != nullptr && *recolourOnly;
 
                     // Nothing to build without the mod's own files: every edit below is keyed by
@@ -724,7 +724,7 @@ namespace AGRemapCore {
                     // ...UNLESS IT IS A RECOLOUR (2026-10-07). A mod that only replaces the character's
                     // textures by hash has no mesh to split and still has something to remap: its
                     // look is the GAME's model in its textures, and the parser has bound those in place
-                    // of the downloaded ones (GIMIParseSteps::RecolourOnlyVar). So the downloads ARE the mesh to
+                    // of the downloaded ones (GIMIClassicParser::RecolourOnlyVar). So the downloads ARE the mesh to
                     // split, and they are fetched here, ahead of fixResources, because the split reads
                     // them now. A file whose textures the target draws too, or whose mesh a sibling
                     // .ini draws, is not a recolour in this sense and still gets nothing.

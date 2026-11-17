@@ -11,8 +11,8 @@
 
 // ##### EndCredits
 
-#ifndef AGRemapCore_GIMIParseSteps_H
-#define AGRemapCore_GIMIParseSteps_H
+#ifndef AGRemapCore_GIMIClassicParser_H
+#define AGRemapCore_GIMIClassicParser_H
 
 #include <functional>
 #include <memory>
@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "AGRemapCore/constants/ModTypeId.h"
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h"
 
@@ -30,41 +31,62 @@ namespace AGRemapCore {
     /**
      * @brief
      @rst
-     The steps of a GIMI character's PARSER, one function per step -- the parser counterpart of :cpp:class:`GIMISteps`
+     The PARSER of a classic-shape GI character (one mesh, its drawn objects told apart by ``ib`` +
+     ``match_first_index``), as ONE list of the library's edits over the character's data table
      :raw-html:`<br />` :raw-html:`<br />`
 
-     A character's parser sorts the ``.ini``'s `sections`_ into its objects by their hashes (its drawn objects share
-     one ``ib`` hash and are told apart by ``match_first_index``; ``blend`` / ``position`` / ``texcoord`` / ``ib`` /
-     ``other`` / ``face`` each have a hash of their own), and then runs the list its row returns, eg. Amber's:
+     Every classic character parses the same way; only its :cpp:struct:`Table` differs -- where its game files are
+     published, which objects it draws, its buffer strides. A row is the table and nothing else:
 
      .. code-block:: cpp
 
-        using P = GIMIParseSteps;
-        P::StandardFiles amber{ModTypeId::Amber, "Amber", "4_0", "Amber", {"head", "body"}, 12};
-        const P::Files files = P::standardDownloads(amber);
+        GIMIClassicParser::Table amber{};
+        amber.modTypeId = ModTypeId::Amber;
+        amber.folder = "Amber";
+        amber.version = "4_0";
+        amber.prefix = "Amber";
+        amber.drawnObjs = {"head", "body"};
+        amber.texcoordStride = 12;
+        return GIMIClassicParser::parser(amber);
 
-        return P::parser(amber.modTypeId, amber.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+     The parser first sorts the ``.ini``'s `sections`_ into the character's objects by their hashes, and then runs
+     its list, each step named (:cpp:member:`BaseIniGraphGroupEdit::name`) and each rule a step of its own:
 
-     A step that DECIDES something reads the ``.ini`` and files a record in the parse data
-     (:cpp:func:`IniParseData::variables`): it is a :cpp:class:`GraphVarApply`. A step that EDITS the graphs builds
-     the library's edits from those records -- :cpp:class:`RegFillMissing`, :cpp:class:`RegIfTemplateAdd`,
-     :cpp:class:`RegRemove`, :cpp:class:`GraphCreate` -- when it runs. The records are what the fixer reads
-     (:cpp:class:`GIMISteps`): ``DownloadsVar``, ``RefsVar``, ``CarriedVar``, ``RecoloursVar``, ``AdoptedVar``,
-     ``GivenAwayVar``, and this class's #FilesVar and #RecolourOnlyVar
+     ==================== ================================================================================================
+     step                 what it does
+     ==================== ================================================================================================
+     readRecolours        the ``this =`` overrides of the character's textures (``RecoloursVar``, ``CarriedVar``,
+                          #NeedsModelVar, #OwnOverridesVar)
+     readAdoptions        the objects a linked ``.ini`` draws that this file, which binds the buffers, adopts
+                          (``AdoptedVar``)
+     adopt                each adopted object's `sections`_ copied into its graph
+     everyFile            every game file of the table (#FilesVar)
+     notRecoloured        less a texture a plain recolour replaces
+     notUndrawn           less an object the mod leaves undrawn (it skips the game's draw and has no section for it)
+     notSiblingSupplied   less the model's files, when a linked ``.ini`` binds the buffers
+     notUnneeded          less an object's ib no state of the mod draws without (all its files, if it never draws)
+     noFiles              none, for a file with nothing of the character to remap
+     noRecolours          no recolours, for the same file
+     noCarried            no carried toggles, for the same file
+     recolourOnly         whether the file is a recolour, whose downloads ARE the mesh it draws (#RecolourOnlyVar)
+     invent               a `section`_ for each object the mod has none for, referencing its files (#InventedVar)
+     fill                 each game file referenced where the mod leaves it out (``DownloadsVar``)
+     bindPlain            each plain recolour at the top of its object's entry `section`_
+     toggledBound         which toggled recolours replace a download (#ToggledBoundVar)
+     bindToggled          each of those in place of the download, under its own ``if``
+     declareRefs          the linked ``.ini``'s resources this file binds, for the fix to declare (``RefsVar``)
+     skipGameDraw         for a recolour: the game's draw turned off (its ``ib`` skipped)
+     raiseVertexLimit     for a recolour: the vertex limit raised
+     ==================== ================================================================================================
+
+     A step that DECIDES is a :cpp:class:`GraphVarApply`, reading and filing the parse data's variables
+     (:cpp:func:`IniParseData::variables`); a step that EDITS builds the library's edits (:cpp:class:`RegFillMissing`,
+     :cpp:class:`RegIfTemplateAdd`, :cpp:class:`RegRemove`, :cpp:class:`GraphCreate`) from those variables when it runs.
+     The variables named ``...Var`` of :cpp:class:`GIMISteps` are what the fixer reads. To change a rule, hand
+     :cpp:func:`parser` a rewrite of the list
      @endrst
      */
-    class GIMIParseSteps {
+    class GIMIClassicParser {
         public:
             using Step = BaseIniGraphGroupEdit<std::string, std::string>;
             using Steps = std::vector<Step*>;
@@ -145,11 +167,11 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             What :cpp:func:`standardDownloads` builds a character's table from: where its files are published, which
-             objects it draws, and the few ways a character's files differ from the usual set
+             A classic character's data table: where its files are published, which objects it draws, and the few
+             ways a character's files differ from the usual set
              @endrst
              */
-            struct StandardFiles {
+            struct Table {
                 ModTypeId modTypeId;                       //!< the character, for the vertex count the downloaded blend is drawn with
                 std::string folder;                        //!< the character's folder under ``Data/Mod Downloads/GI/``, eg. ``"Amber"``
                 std::string version;                       //!< the version folder inside it, eg. ``"4_0"``
@@ -168,157 +190,90 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The usual table: per drawn object its normal map (where #ObjRegs names one), diffuse, light map and index
-             buffer; then the face diffuse; then the blend, position and texcoord buffers -- in the order the fix
-             declares them
+             The game files of 'table': per drawn object its normal map (where #ObjRegs names one), diffuse, light map
+             and index buffer; then the face diffuse; then the blend, position and texcoord buffers -- in the order the
+             fix declares them
              @endrst
              */
-            static Files standardDownloads(const StandardFiles& standard);
+            static Files files(const Table& table);
 
             /**
-             * @brief The file of 'files' for (obj, reg), or ``nullptr``
-             */
-            static File* find(Files& files, const std::string& obj, const std::string& reg);
-
-            /**
-             * @brief Removes from 'files' the file of (obj, reg), or every file of 'obj' when 'reg' is empty
-             */
-            static void drop(Files& files, const std::string& obj, const std::string& reg = "");
-
-            /**
-             * @brief
-             @rst
-             The parse-data variable :cpp:func:`chooseDownloads` files the :cpp:struct:`File`\ s this parse references
-             in, for :cpp:func:`fillDownloads`
-             @endrst
+             * @brief The parse-data variable the ``everyFile`` .. ``noFiles`` steps file the files this parse references in
              */
             static inline const std::string FilesVar = "files";
 
             /**
              * @brief
              @rst
-             The parse-data variable (a ``bool``) :cpp:func:`chooseDownloads` files whether the ``.ini`` is a RECOLOUR in:
+             The parse-data variable (a ``bool``) the ``recolourOnly`` step files whether the ``.ini`` is a RECOLOUR in:
              it overrides textures of the character and draws none of its mesh, so the downloads ARE the mesh it draws
              @endrst
              */
             static inline const std::string RecolourOnlyVar = "recolourOnly";
 
-            class Parser;
+            /**
+             * @brief
+             @rst
+             The parse-data variable (a ``bool``) ``readRecolours`` files whether one of the file's own recolours is of a
+             texture only this character draws -- so a file with nothing else needs the character's model
+             @endrst
+             */
+            static inline const std::string NeedsModelVar = "needsModel";
+
+            /**
+             * @brief The parse-data variable (a ``bool``) ``readRecolours`` files whether the file overrides any of the character's textures itself
+             */
+            static inline const std::string OwnOverridesVar = "ownOverrides";
 
             /**
              * @brief
              @rst
-             What the steps of one parser are built for: the parser they run in, the character it parses and the
-             objects it draws. One per parser, which owns it
+             The parse-data variable the ``invent`` step files the downloads of the `sections`_ it invented in, for
+             ``fill`` to leave those objects alone and file after its own: a ``std::vector`` of
+             :cpp:struct:`GIMISteps::Download`
              @endrst
              */
-            struct Run {
-                Run(Parser& parser, ModTypeId modTypeId, std::vector<std::string> drawnObjs, long long vertexCount):
-                    parser(parser), modTypeId(modTypeId), drawnObjs(std::move(drawnObjs)), vertexCount(vertexCount) {}
+            static inline const std::string InventedVar = "invented";
 
-                Run(const Run&) = delete;
-                Run& operator=(const Run&) = delete;
+            /**
+             * @brief
+             @rst
+             The parse-data variable the ``toggledBound`` step files the toggled recolours that replace a download in:
+             a ``std::vector`` of :cpp:struct:`Toggled`
+             @endrst
+             */
+            static inline const std::string ToggledBoundVar = "toggledBound";
 
-                Parser& parser;
-                ModTypeId modTypeId;
-                std::vector<std::string> drawnObjs;
-                long long vertexCount;               //!< the game model's vertex count
+            /**
+             * @brief A toggled recolour that replaces a download: the recolour, and the download it replaces
+             */
+            struct Toggled {
+                GIMISteps::Recolour recolour;      //!< the recolour
+                std::string download;              //!< the ``RemapDL`` resource bound at its register before it
             };
 
-            GIMIParseSteps() = delete;
+            /**
+             * @brief
+             @rst
+             A rewrite of a parser's list: given the list (each step named) and a function keeping an object alive as
+             long as the parser, the list to run instead
+             @endrst
+             */
+            using Rewrite = std::function<Steps(Steps steps, const std::function<void(std::shared_ptr<void>)>& keepAlive)>;
+
+            GIMIClassicParser() = delete;
 
             /**
              * @brief
              @rst
-             A parser factory for a character drawing 'drawnObjs' (lowercase, in the order the game draws them),
-             whose parser classifies the ``.ini`` and then runs the list 'steps' builds for it
+             A parser factory for the character of 'table': its parser classifies the ``.ini`` and runs the list above --
+             or the list 'rewrite' makes of it
              @endrst
              */
-            static IniParseBuilder::Factory parser(ModTypeId modTypeId, std::vector<std::string> drawnObjs,
-                                                   std::function<Steps(Run& run)> steps);
+            static IniParseBuilder::Factory parser(Table table, Rewrite rewrite = nullptr);
 
-            /**
-             * @brief Keeps 'object' alive as long as the parser 'run' is for -- eg. the `Python`_ objects of a list built in `Python`_
-             */
-            static void keepAlive(Run& run, std::shared_ptr<void> object);
-
-            /**
-             * @brief
-             @rst
-             ``readRecolours``: the ``this =`` overrides of the character's own textures, this file's and -- for a
-             file that draws the mesh -- its linked ``.ini`` files'. Each override is bound at the register 'files'
-             references its texture at, plain or under its own ``if`` blocks (a sibling's toggle is carried under a
-             copy of its variable). Files ``RecoloursVar`` and ``CarriedVar``
-             @endrst
-             */
-            static Step* readRecolours(Run& run, Files files);
-
-            /**
-             * @brief
-             @rst
-             ``readAdoptions``: for a file that binds the position buffer, each drawn object it has no `section`_ for
-             and a linked ``.ini`` does -- which this file adopts. Files ``AdoptedVar``
-             @endrst
-             */
-            static Step* readAdoptions(Run& run);
-
-            /**
-             * @brief
-             @rst
-             ``adopt``: each adopted object's `sections`_ copied from its ``.ini``, renamed, into the object's graph
-             (a :cpp:class:`GraphCreate`)
-             @endrst
-             */
-            static Step* adopt(Run& run);
-
-            /**
-             * @brief
-             @rst
-             ``chooseDownloads``: which of 'files' this parse references -- less a texture a plain recolour replaces,
-             an object the mod leaves undrawn, the buffers a sibling binds, and what no state of the mod draws
-             without. A file with nothing of the character to remap references none and binds no recolour. Files
-             #FilesVar and #RecolourOnlyVar
-             @endrst
-             */
-            static Step* chooseDownloads(Run& run, Files files);
-
-            /**
-             * @brief
-             @rst
-             ``fillDownloads``: each file of #FilesVar referenced where the mod leaves it out (a
-             :cpp:class:`RegFillMissing`), and a `section`_ for an object the mod has none for. Files ``DownloadsVar``
-             for the fixer to declare and fetch
-             @endrst
-             */
-            static Step* fillDownloads(Run& run);
-
-            /**
-             * @brief
-             @rst
-             ``bindRecolours``: each recolour of ``RecoloursVar`` bound at the top of its object's entry `section`_
-             (a :cpp:class:`RegIfTemplateAdd`); a toggled one in place of the download for its register, under its
-             ``if`` blocks
-             @endrst
-             */
-            static Step* bindRecolours(Run& run);
-
-            /**
-             * @brief
-             @rst
-             ``declareRefs``: the resources of a linked ``.ini`` the recolours and adoptions name, for the fixer to
-             declare as this file's own. Files ``RefsVar``
-             @endrst
-             */
-            static Step* declareRefs(Run& run);
-
-            /**
-             * @brief
-             @rst
-             ``recolourDraw``: for a recolour (#RecolourOnlyVar), the `sections`_ that turn the game's draw off, as a
-             mesh mod writes them -- the ``ib`` skipped and the vertex limit raised
-             @endrst
-             */
-            static Step* recolourDraw(Run& run, int positionStride = 40);
+        private:
+            class Parser;
     };
 }
 

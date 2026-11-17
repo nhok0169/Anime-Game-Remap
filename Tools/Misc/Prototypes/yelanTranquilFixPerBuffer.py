@@ -9,7 +9,7 @@
 #   py -3 yelanTranquilFix.py <mod folder> --noMatchHair   leave the body-painted hair its own colour
 #   py -3 yelanTranquilFix.py <mod folder> --keepBackups   keep the .ini backups the API makes
 #
-# What the API does: classify the mod's sections by hash (the shared GIMIParseSteps parser, on hash / index
+# What the API does: classify the mod's sections by hash (the shared GIMIClassicParser, on hash / index
 # rows registered at runtime for Yelan and three pseudo targets YelanTranquilBody / Bang / Eye), copy
 # each drawn object's graph onto the target component's draw slot (GraphGroupRemap -- a second object
 # on the same slot lands in a second .ini file, the API's merge shape), rewrite the hash
@@ -128,7 +128,7 @@ def registerYelan(components: List[str]) -> FRB.ModType:
 
 def makeParser(modType: FRB.ModType):
     """
-    The same parser GIMIParseSteps.parser builds, assembled from Python so the fixer can reach its
+    The same parser GIMIClassicParser.parser builds, assembled from Python so the fixer can reach its
     IniFile: a GIMIParser whose sections are sorted by the API's hash / index classifier -- the
     drawn objects by the shared ib hash plus their match_first_index, everything else by a hash of
     its own

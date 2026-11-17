@@ -2,19 +2,17 @@
 # ===== ayakaList =====
 #
 # Ayaka -> AyakaSpringbloom at GI 6.1, written as a PARSER and a FIXER that are each nothing but a list of the API's
-# own edits -- no GIMIParseSteps / GIMISteps, no template subclass. The second acceptance test of the GI
+# own edits -- no GIMIClassicParser / GIMISteps, no template subclass. The second acceptance test of the GI
 # refactor, after amberList.py: the same fix, plus the texture work Ayaka's skin needs.
 #
 #   py -3 ayakaList.py <mod folder> [<mod folder> ...]    A/B: the compiled fix against this list, file by file
 #
 # What the fix does, in the order the list runs it:
 #
-#   parser
-#     1. sort the .ini's sections into Ayaka's objects (head / body / dress by their ib + match_first_index, and the
-#        blend / position / texcoord / ib / draw / face sections by their hash)
-#     2. prepare the downloads Ayaka's parts fall back on (each object's textures and ib, the face, the buffers)
+#   parser: the classic parser every classic character shares (giClassicList.py), over Ayaka's table below
 #
 #   fixer
+#     0. declare and fetch each game file the parser referenced, and declare each linked file it bound
 #     1. remap the blend buffer onto AyakaSpringbloom's vertex groups
 #     2. edit three textures: the head's diffuse nearly transparent (alpha 1), the body's light map brighter
 #        (alpha - 78), the dress's diffuse opaque (alpha 177)
@@ -29,26 +27,24 @@
 #    10. point every hash at AyakaSpringbloom's
 #    11. swap the face's diffuse and light map registers (GI 6.x reads them the other way round)
 #    12. give the head and body the flat normal map the skin reads on ps-t0
+#    13. write the copies of a sibling's toggles the recolours read
 #
 
 import sys
 
 from giListAB import FRB, modTypeOf, runAB
+from giClassicList import (K, N, IB, BLEND, POSITION, TEXCOORD, OTHER, FACE, Character, standardFiles, declareFiles,
+                           declareRefs, carryToggles)
+import giClassicList
 
 
 SOURCE, TARGET = "Ayaka", "AyakaSpringBloom"
-K = FRB.IniKeywords
-N = FRB.IniNamingTools
+HEAD, BODY, DRESS = DRAWN = [("", "head"), ("", "body"), ("", "dress")]   # the objects Ayaka draws, in draw order
 
-HEAD, BODY, DRESS = DRAWN = [("", "head"), ("", "body"), ("", "dress")]   # the objects Ayaka draws
-IB, BLEND, POSITION, TEXCOORD, OTHER, FACE = [("", obj) for obj in ("ib", "blend", "position", "texcoord", "other", "face")]
-
-# the hash types that name each object on their own
-HASH_ONLY = {"ib": IB, "blend_vb": BLEND, "position_vb": POSITION, "texcoord_vb": TEXCOORD, "draw_vb": OTHER,
-             "tex_face_diffuse": FACE}
-
-# the strides of Ayaka's buffers
-POSITION_STRIDE, BLEND_STRIDE, TEXCOORD_STRIDE = 40, 32, 20
+# Ayaka's table: her game files published under GI/Ayaka/4_0, her texcoord 20 bytes a vertex
+VERTICES = modTypeOf(SOURCE).getVertexCount(FRB.Version.parse("4.0"))
+AYAKA = Character(SOURCE, DRAWN, standardFiles(DRAWN, blendStride = 32, texcoordStride = 20, vertices = VERTICES),
+                  folder = "Ayaka", version = "4_0", prefix = "Ayaka")
 
 GAMMA = 1 / 2.2                  # the gamma an edited texture is saved with
 
@@ -64,37 +60,7 @@ def setAlpha(alpha):
 # ======================================================================================================== parser
 
 def makeParser(iniFile, modTypeId):
-    source = modTypeOf(SOURCE)
-    version = iniFile.fromVersion
-
-    # ---- 1. classify: head, body and dress share the 'ib' hash and differ by match_first_index; the rest by hash ----
-    classifier = FRB.GIMISectionClassifier(HASH_ONLY, source.hashes, {"ib": {obj: obj for obj in DRAWN}}, source.indices,
-                                           version, hashNonVersionVals = [SOURCE, None])
-
-    # ---- 2. the downloads: where a mod leaves a part out, the game's own file stands in ----
-    # (GI/Ayaka/4_0 is the folder Ayaka's assets are published under)
-    def download(kind, file, ext, resourceKVPs = None, downloadRefKVPs = None, refToSection = False):
-        url = FRB.DownloadTools.url("GI", SOURCE, "4_0", SOURCE, file, ext)
-        return FRB.DownloadData(kind, FRB.FileDownload(url, FRB.DownloadTools.fixedFileName(SOURCE, file, ext)),
-                                refToSection, downloadRefKVPs or [], resourceKVPs or [])
-
-    buffer = lambda stride: [("type", "Buffer"), ("stride", str(stride))]
-    indexBuffer = [("type", "Buffer"), ("format", "DXGI_FORMAT_R32_UINT")]
-    downloads = {}
-    for obj in DRAWN:
-        name = obj[1].capitalize()
-        downloads[obj] = {"ps-t0": download(name + "Diffuse", name + "Diffuse", ".dds", refToSection = True),
-                          "ps-t1": download(name + "LightMap", name + "LightMap", ".dds", refToSection = True),
-                          K.Ib: download(name + "Ib", name, ".ib", indexBuffer, refToSection = True)}
-    downloads[FACE] = {"ps-t0": download("FaceDiffuse", "FaceDiffuse", ".dds")}
-    downloads[BLEND] = {K.Vb1: download(K.Blend, "Blend", ".buf", buffer(BLEND_STRIDE),
-                                        FRB.DownloadData.blendRefKVPs(source.getVertexCount(FRB.Version.parse("4.0"))))}
-    downloads[POSITION] = {K.Vb0: download(K.Position, "Position", ".buf", buffer(POSITION_STRIDE))}
-    downloads[TEXCOORD] = {K.Vb1: download(K.Texcoord, "Texcoord", ".buf", buffer(TEXCOORD_STRIDE))}
-
-    return FRB.GIMIParser(iniFile, modObjs = DRAWN + [IB, BLEND, POSITION, TEXCOORD, OTHER, FACE],
-                          objTargetFuncs = [classifier], downloads = downloads, disjointModObjs = False,
-                          modTypeId = modTypeId)
+    return giClassicList.makeParser(iniFile, modTypeId, AYAKA)
 
 
 # ========================================================================================================= fixer
@@ -104,9 +70,11 @@ def makeFixer(parser, toModName, modTypeId):
     ini = parser._iniFile
     fromVersion, toVersion = ini.fromVersion, ini.toVersion
     objFilter = FRB.GIMIObjPartFilter(source.hashes, source.indices, {"ib"}, fromVersion)
-    everyObj = DRAWN + [IB, BLEND, POSITION, TEXCOORD, OTHER, FACE]
     edits = lambda perObj, **kwargs: FRB.GraphGroupEdit([perObj], **kwargs)
     graph = lambda obj: (0, *obj)
+
+    # ---- 0. each game file the parser referenced: declared and fetched; then each linked .ini's file it bound ----
+    declare = declareFiles(AYAKA) + [declareRefs()]
 
     # ---- 1. the blend buffer, remapped onto AyakaSpringbloom's vertex groups ----
     blendRemap = FRB.ResRegCollect(
@@ -120,7 +88,8 @@ def makeFixer(parser, toModName, modTypeId):
         editor = FRB.TexEditor(filters = [filter])
         return FRB.ResRegCollect(srcRegs = {graph(obj): reg},
                                  resEdits = {obj[1]: FRB.TexReplace((0, "", obj[1] + "RemapTex" + name), editor,
-                                                                    "resourceRemapTexEdit", resSubType = name)})
+                                                                    "resourceRemapTexEdit", resSubType = name,
+                                                                    modObj = obj[1])})
 
     headDiffuse = texEdit(HEAD, "ps-t0", "TransparentDiffuse", setAlpha(1))
     bodyLightMap = texEdit(BODY, "ps-t1", "BrightLightMap", FRB.CppTransparencyAdjustFilter(-78).transform)
@@ -163,7 +132,7 @@ def makeFixer(parser, toModName, modTypeId):
 
     # ---- 10. every hash, AyakaSpringbloom's (the face keeps a hash the skin does not have) ----
     hashes = lambda notFound: FRB.RegAssetRemap({K.Hash: (source.hashes, notFound)}, toModName, SOURCE, fromVersion, toVersion)
-    remapHashes = edits({**{obj: [hashes(K.HashNotFound)] for obj in everyObj if obj != FACE}, FACE: [hashes(None)]})
+    remapHashes = edits({**{obj: [hashes(K.HashNotFound)] for obj in AYAKA.every if obj != FACE}, FACE: [hashes(None)]})
 
     # ---- 11. the face: GI 6.x reads its diffuse at ps-t1 and its light map at ps-t0 ----
     faceSwap = edits({FACE: [FRB.RegRemap({"ps-t0": ["ps-t1"], "ps-t1": ["ps-t0"]})]})
@@ -174,9 +143,13 @@ def makeFixer(parser, toModName, modTypeId):
                                FRB.CppTexCreator(1024, 1024, FRB.Colours.NormalMapPurple1))
         return FRB.ResRegCollect(srcRegs = {graph(obj): "ps-t0"}, resEdits = {obj[1]: create})
 
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = [blendRemap, headDiffuse, bodyLightMap, dressDiffuse, firstIndex,
-                                                     removeRegs, removeFixCalls, remapRegs, rename, moveDrawIndexed,
-                                                     fixCalls, remapHashes, faceSwap, normalMap(HEAD), normalMap(BODY)],
+    # ---- 13. the copies of a sibling's toggles the recolours read, in every .ini the fix writes ----
+    toggles = carryToggles()
+
+    fixer = FRB.GIMIFixer(parser, graphGroupEdits = declare + [blendRemap, headDiffuse, bodyLightMap, dressDiffuse,
+                                                               firstIndex, removeRegs, removeFixCalls, remapRegs, rename,
+                                                               moveDrawIndexed, fixCalls, remapHashes, faceSwap,
+                                                               normalMap(HEAD), normalMap(BODY), toggles],
                           modsToFix = [toModName])
     fixer.hiddenModObjs = {FACE}      # the mod's original face sections are commented out: the fix's copy replaces them
     fixer.keepAlive(objFilter)        # its part filters (steps 1 and the index step) borrow it
@@ -184,4 +157,4 @@ def makeFixer(parser, toModName, modTypeId):
 
 
 if __name__ == "__main__":
-    sys.exit(runAB(SOURCE, TARGET, makeParser, makeFixer, sys.argv[1:]))
+    sys.exit(runAB(SOURCE, TARGET, makeParser, makeFixer, sys.argv[1:], download = "Normal"))

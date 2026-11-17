@@ -23,7 +23,7 @@ namespace AGRemapCore {
      * @brief
      @rst
      What :cpp:func:`makeGIMIComponentParser` needs to read a mod built for a skin of SEVERAL
-     components -- the parser counterpart of :cpp:class:`GIMIParseSteps`
+     components -- the parser counterpart of :cpp:class:`GIMIClassicParser`
      @endrst
      */
     struct GIMIComponentParserConfig {
@@ -207,7 +207,7 @@ namespace AGRemapCore {
      Builds the parser for a mod of a skin made of SEVERAL components :raw-html:`<br />`
      :raw-html:`<br />`
 
-     :cpp:func:`GIMIParseSteps::parser` cannot express one: its mod objects are all ``("", obj)``, its
+     :cpp:func:`GIMIClassicParser::parser` cannot express one: its mod objects are all ``("", obj)``, its
      index map has the single key ``ib``, and its hash filter names one mod type -- while a
      multi-component skin files each component's hashes under that COMPONENT's mod type name. So this
      builds **one classifier per component**, each filtered to its own name, and a section is offered

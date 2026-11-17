@@ -25,7 +25,7 @@ namespace AGRemapCore {
      CitlaliWhisperofStars' own parsers :raw-html:`<br />` :raw-html:`<br />`
 
      A skin of THREE components -- a Body of four draw slots, a Bangs and an Eyes -- so it is built
-     by :cpp:func:`makeGIMIComponentParser` rather than :cpp:func:`GIMIParseSteps::parser`. Pair this
+     by :cpp:func:`makeGIMIComponentParser` rather than :cpp:func:`GIMIClassicParser::parser`. Pair this
      with :cpp:class:`CitlaliWhisperofStarsFixer`
      @endrst
      */

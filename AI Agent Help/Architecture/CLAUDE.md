@@ -2352,7 +2352,7 @@ Two things about it that were got wrong first and are worth not repeating:
 ### Overriding a character: the config route first (2026-09-09)
 
 (**Superseded:** all four are gone -- the classic fixer is a list of `GIMISteps` (2026-11-15) and the classic parser a
-list of `GIMIParseSteps` (2026-11-16), both bound; see Creating Remaps' first two sections. Kept for history.)
+list of edits, `GIMIClassicParser` (2026-11-16), both bound; see Creating Remaps' first two sections. Kept for history.)
 **`GIMICharParserConfig`, `GIMICharFixerConfig`, `makeGIMICharParser` and `makeGIMICharFixer`
 are bound.** For a character of the standard GIMI shape --- drawn objects sharing one `ib` and
 separated by `match_first_index` --- overriding the fix is now a config declaration of about

@@ -33,7 +33,7 @@ namespace AGRemapCore {
      @rst
      This class inherits from :cpp:class:`TemplateParser`
 
-     The base of the two GIMI template parsers -- :cpp:func:`GIMIParseSteps::parser` and
+     The base of the two GIMI template parsers -- :cpp:func:`GIMIClassicParser::parser` and
      :cpp:func:`makeGIMIComponentParser` -- holding the steps both take: whether a ``.ini`` (or a sibling ``.ini`` of the
      mod's folder) draws the character's mesh or binds its position buffer, the texture bindings a texture override
      carries onto an object's entry section, the sibling textures declared as this file's own resources, and whether the

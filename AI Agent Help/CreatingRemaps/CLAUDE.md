@@ -80,62 +80,67 @@ BORROW the filter (a filter that was a local variable goes away, and the predica
 
 <br>
 
-## A CLASSIC GI PARSER IS A LIST OF `GIMIParseSteps` NOW (2026-11-16)
+## A CLASSIC GI PARSER IS ONE LIST NOW: `GIMIClassicParser` (2026-11-16)
 
-`makeGIMICharParser`, `GIMICharParserConfig` and `GIMICharParser.{h,cpp}` are gone. Every classic-shape GI parse row (57
-functions in `core/src/data/IniParseData/<Name>/<Name>Parser.cpp`) is now this, with only the `StandardFiles` values
-differing per character:
+`makeGIMICharParser`, `GIMICharParserConfig`, `GIMICharParser.{h,cpp}` and then `GIMIParseSteps` are gone. Every
+classic-shape GI parse row (57 functions in `core/src/data/IniParseData/<Name>/<Name>Parser.cpp`) is its table and
+nothing else:
 
 ```cpp
-GIMIParseSteps::StandardFiles config{};
+GIMIClassicParser::Table config{};
 config.modTypeId = ModTypeId::AmberCN;
 config.folder = "AmberCN";  config.version = "4_0";  config.prefix = "AmberCN";
 config.drawnObjs = {"head", "body"};
 config.texcoordStride = 12;
-
-using P = GIMIParseSteps;
-const P::Files files = P::standardDownloads(config);
-return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-    return P::Steps{
-        P::readRecolours(run, files), P::readAdoptions(run), P::adopt(run),
-        P::chooseDownloads(run, files), P::fillDownloads(run), P::bindRecolours(run),
-        P::declareRefs(run), P::recolourDraw(run)};
-});
+return GIMIClassicParser::parser(config);
 ```
 
-**Two kinds of step.** A DECISION (`readRecolours`, `readAdoptions`, `chooseDownloads`, `declareRefs`) is a
-`GraphVarApply` that reads the `.ini` and files a record in `IniParseData::variables()`. An EDIT (`adopt`,
-`fillDownloads`, `bindRecolours`, `recolourDraw`) is an `IterGraphGroupEdit` that builds the library's edits for group 0
-from those records when it runs. The records are the contract with the fixer: `GIMISteps::DownloadsVar` / `RefsVar` /
-`CarriedVar` / `RecoloursVar` / `AdoptedVar` / `GivenAwayVar`, and `GIMIParseSteps::FilesVar` (the `File`s this parse
-references) / `RecolourOnlyVar` (a `bool`, read by the component fixer -- it replaced `IniParseData::isRecolourOnly`, and
-`CarriedVar` replaced `IniParseData::carriedSections`). **The give-away (an object a sibling `.ini` draws) is still a
-CLASSIFICATION rule**, filed in `getSectionTargets` before classifying, not a step: it decides which graphs exist.
+**Why not `GIMIParseSteps`.** Its eight step functions (`chooseDownloads`, `fillDownloads`, `bindRecolours`, ...) each
+hid several rules behind one name, and the maintainer's rule is that a parser IS a list of edits. Every row ran the
+same eight, so the list now lives ONCE, written out in `GIMIClassicParser::Parser::list()` (`GIMIClassicParser.cpp`),
+one rule per step, each named (`BaseIniGraphGroupEdit::name`):
 
-**The downloads are a TABLE, not flags.** `standardDownloads` writes one `File` per (object, register) -- per drawn object
-its normal map (if `objRegs` names one), diffuse, light map (unless in `objsWithoutLightMap`) and `ib`; then the face
-diffuse; then blend / position / texcoord. A character that differs edits the table (`P::find`, `P::drop`) before the
-list. Old config fields, for reading older notes:
+| step | kind | does |
+| --- | --- | --- |
+| `readRecolours` | decide | `RecoloursVar`; also files `CarriedVar`, `NeedsModelVar`, `OwnOverridesVar` |
+| `readAdoptions` / `adopt` | decide / edit | `AdoptedVar`; each adoption's sections copied into its graph (`GraphCreate`) |
+| `everyFile` | decide | `FilesVar` = the table's files (`GIMIClassicParser::files(table)`) |
+| `notRecoloured`, `notUndrawn`, `notSiblingSupplied`, `notUnneeded` | decide | `FilesVar` -> `FilesVar`, one drop rule each |
+| `noFiles`, `noRecolours`, `noCarried` | decide | empty for a file with nothing of the character to remap |
+| `recolourOnly` | decide | `RecolourOnlyVar` (read by the component fixer too) |
+| `invent` / `fill` | edit | a section for an object the mod has none for (`InventedVar`); `RegFillMissing` per file; `DownloadsVar` |
+| `toggledBound` | decide | `ToggledBoundVar`: each toggled recolour with the download it replaces -- read BEFORE `bindPlain` adds to the section |
+| `bindPlain` / `bindToggled` | edit | `RegIfTemplateAdd` at the top of the entry section; `RegRemove` + `RegIfTemplateAdd` under the `if` |
+| `declareRefs` | decide | `RefsVar` |
+| `skipGameDraw` / `raiseVertexLimit` | edit | for a recolour, the ib skipped and the vertex limit raised |
 
-| `GIMICharParserConfig` field | now |
+The records are the contract with the fixer (`GIMISteps::DownloadsVar` / `RefsVar` / `CarriedVar` / `RecoloursVar` /
+`AdoptedVar` / `GivenAwayVar`). **The give-away (an object a sibling `.ini` draws) is still a CLASSIFICATION rule**, filed
+in `getSectionTargets` before classifying: it decides which graphs exist. The one state left outside the variables is the
+base's `siblingRefs_` / `adoptedRefs_` (shared with the component parser's `declareSiblingRefs`). **Changing a rule** is
+a rewrite of the list: `GIMIClassicParser::parser(table, rewrite)`, in Python
+`FixRaidenBoss2.GIMIClassicParser.parser(table, lambda steps: [s for s in steps if s.name != "notUndrawn"])`.
+
+**The table.** `files(table)` writes one `File` per (object, register): per drawn object its normal map (if `objRegs`
+names one), diffuse, light map (unless in `objsWithoutLightMap`) and `ib`; the face diffuse; blend / position / texcoord.
+Old config fields, for reading older notes:
+
+| `GIMICharParserConfig` / `GIMIParseSteps::StandardFiles` field | now |
 | --- | --- |
-| `downloadCharFolder` / `downloadVersionFolder` / `downloadPrefix` | `StandardFiles::folder` / `version` / `prefix` |
-| `drawnObjs`, `texcoordStride`, `positionStride`, `blendStride`, `objsWithoutLightMap` | same names on `StandardFiles` |
-| `objDownloadRegs` (`ObjDownloadRegs`, its `coverRegs`) | `StandardFiles::objRegs` (`ObjRegs`, its `coverRegs`) |
+| `downloadCharFolder` / `downloadVersionFolder` / `downloadPrefix` | `Table::folder` / `version` / `prefix` |
+| `drawnObjs`, `texcoordStride`, `positionStride`, `blendStride`, `objsWithoutLightMap` | same names on `Table` |
+| `objDownloadRegs` (`ObjDownloadRegs`, its `coverRegs`) | `Table::objRegs` (`ObjRegs`, its `coverRegs`) |
 | `faceDownload` / `faceDownloadVersionFolder` / `faceDownloadPrefix` | `face` / `faceVersion` / `facePrefix` |
 
-The old helpers (`dropUndrawnObjDownloads`, `dropUnneededObjDownloads`, `carryCondition`, ...) are methods of the
-file-local `GIMIParseSteps::Parser` in `GIMIParseSteps.cpp` under the same names; `adoptSiblingObjs` became
-`readAdoptions` + `adopt` (adoption runs AFTER classification since the same refactor).
+**Two traps from the move.** A file-local alias named `Downloads` inside the parser class is shadowed by
+`GIMIParser::Downloads` (an `ordered_map`), and MSVC reports it as `push_back is not a member of tsl::ordered_map` -- the
+alias is `DownloadList`. And **a lambda nested inside a pybind binding lambda crashed MSVC (C1001) in
+`PyGIMICharBuilders.cpp`**: the rewrite is a named function bound with `std::bind`; do the same when adding to that file.
 
-**Python:** `FixRaidenBoss2.GIMIParseSteps.parser(modTypeId, drawnObjs, steps)` takes a Python function returning the
-list, exactly as `GIMISteps.fixer` does; `test_PythonParity.py` builds AmberCN's parser that way and matches the compiled
-row, and the component prototypes build their classic half with `GIMIParseSteps.standardDownloads`. **A lambda nested
-inside a pybind binding lambda crashed MSVC (C1001) in `PyGIMICharBuilders.cpp`** -- the bodies are named functions bound
-with `std::bind`; do the same when adding to that file. Checked with downloads ON (`regressBuilds.py --download normal`):
-the linked corpus, 503 synthetic and 132 real folders SAME but JeanSeaRecolour's known section order; Unit Tester 3007 OK;
-Integration Tester its 7 baseline failures. `amberList.py` / `ayakaList.py` keep their own generic-edit parser lists on
-purpose (they test the fixer side without any template).
+**Checked** with downloads ON (`regressBuilds.py --download normal`, old build against new): 552 synthetic and 132 real
+folders SAME; Unit Tester 3007 OK; Integration Tester its 7 baseline `MixedModsTest` failures, no new ones. The Python
+mirror is `Tools/Misc/Prototypes/giClassicList.py` (the same parser written in generic edits, which `amberList.py` /
+`ayakaList.py` run).
 
 <br>
 
@@ -10065,9 +10070,9 @@ geometry and hides the originals, is written by hand:
 - `data/IniParseData/GIMICharParser.h` — `makeGIMICharParser(GIMICharParserConfig)`
 - `data/IniFixData/GIMICharFixer.h` — `makeGIMICharFixer(GIMICharFixerConfig)`
 
-(**Both are gone** -- the parser is `GIMIParseSteps` since 2026-11-16 and the fixer `GIMISteps` since 2026-11-15; see
+(**Both are gone** -- the parser is `GIMIClassicParser` since 2026-11-16 and the fixer `GIMISteps` since 2026-11-15; see
 the first two sections of this file. The config below is the old shape; its fields map one to one onto
-`GIMIParseSteps::StandardFiles`.)
+`GIMIClassicParser::Table`.)
 
 All 43 use `makeGIMICharParser`; 42 of them use `makeGIMICharFixer`, and the forty-third (Yelan)
 uses its multi-component sibling `makeGIMIComponentFixer` on the fix side while still taking the

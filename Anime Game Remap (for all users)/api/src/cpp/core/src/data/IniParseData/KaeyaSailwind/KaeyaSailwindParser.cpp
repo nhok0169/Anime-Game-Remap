@@ -15,19 +15,19 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::kaeyaSailwind4_0() {
-        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what KaeyaSailwind does differently lives here.
 
         // Same three objects as Kaeya. The asymmetry is entirely on the fix side: his model has a
         // fourth index to fill and hers does not.
 
-        GIMIParseSteps::StandardFiles config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::KaeyaSailwind;
         config.folder = "KaeyaSailwind";
         config.version = "4_0";
@@ -45,20 +45,7 @@ namespace AGRemapCore {
         // lines -- and nothing on ps-t1.
         config.objRegs = {{"body", "ps-t1", "ps-t2"}};
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 

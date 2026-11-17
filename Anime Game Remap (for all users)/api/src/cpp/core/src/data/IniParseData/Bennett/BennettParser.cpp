@@ -17,13 +17,13 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::bennett4_0() {
-        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what Bennett does differently lives here.
         //
         // TWO drawn objects, in draw order, where Yelan has four. His eyes are not one of them:
@@ -40,7 +40,7 @@ namespace AGRemapCore {
         //
         // The downloads are his identity: Data/Mod Downloads/GI/Bennett/4_0 holds the game's own
         // buffers and textures, so a mod that names no lightmap for an object still draws with one.
-        GIMIParseSteps::StandardFiles config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Bennett;
         config.folder = "Bennett";
         config.version = "4_0";
@@ -48,20 +48,7 @@ namespace AGRemapCore {
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 
@@ -74,7 +61,7 @@ namespace AGRemapCore {
 // KNOWN, NOT BENNETT'S: the face diffuse is only ever looked for at ps-t0 (2026-09-15)
 // ==========================================================================================
 //
-// GIMIParseSteps::parser registers the face download against ONE register:
+// GIMIClassicParser::parser registers the face download against ONE register:
 //
 //     add(faceConfig, {"", "face"}, "ps-t0", "FaceDiffuse", "FaceDiffuse", ".dds");
 //
@@ -94,6 +81,6 @@ namespace AGRemapCore {
 // worse failure and the one to watch for if a character's assets are ever unpublished again.
 //
 // NOT fixed here because it is not Bennett's to fix: the register is hardcoded in the SHARED parser
-// and GIMIParseSteps::StandardFiles has no field for it, so the change lands on every classic character at
+// and GIMIClassicParser::Table has no field for it, so the change lands on every classic character at
 // once and wants an A/B across them. Tools/Misc/Prototypes/bennettAdventureFix.py reads BOTH
 // registers and says why.

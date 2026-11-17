@@ -2,7 +2,7 @@
 # ===== charlotteHurlockFix (prototype) =====
 #
 # Charlotte -> CharlotteHurlock ("Hurlock Variations", 6.7), as NOTHING BUT A CONFIG: a
-# GIMIParseSteps.StandardFiles and a GIMIComponentFixerConfig handed to the bound GIMIParseSteps.parser /
+# GIMIClassicParser.Table and a GIMIComponentFixerConfig handed to the bound GIMIClassicParser.parser /
 # makeGIMIComponentFixer -- the same factories the compiled rows will call -- registered on
 # CppStrategyOverrides and run by RemapService. So the port is a transcription of the two configs.
 #
@@ -52,7 +52,7 @@
 # ---- Library gaps this found (each filled in the library, not here) ----
 #
 #   * GIMIComponentFixerConfig / makeGIMIComponentFixer had no binding (bound 2026-09-23), and
-#     GIMIParseSteps.StandardFiles was missing objDownloadRegs, faceDownload and three more (bound too).
+#     GIMIClassicParser.Table was missing objDownloadRegs, faceDownload and three more (bound too).
 #   * A PLAIN slot reached by a NORMAL-MAP-layout object (Charlotte onto the skin's Eyes) left the
 #     normal map where the plain shader reads the diffuse. The template now drops it and shifts the
 #     diffuse / light map down (GIMIComponentFixer's buildPlainSlotShift) -- the merge template's rule.
@@ -83,24 +83,13 @@ Skin = "CharlotteHurlock"
 BodySlots = {"A": "0", "B": "53529", "C": "99756", "D": "103914", "E": "104172"}
 
 
-def standardParser(standard: "FRB.GIMIParseSteps.StandardFiles") -> "FRB.CppIniParseFactory":
-    """The parser of the standard GIMI character shape, as the compiled rows write it: classify, then the list"""
-    P = FRB.GIMIParseSteps
-    files = P.standardDownloads(standard)
-    return P.parser(standard.modTypeId, standard.drawnObjs, lambda run: [
-        P.readRecolours(run, files),
-        P.readAdoptions(run),
-        P.adopt(run),
-        P.chooseDownloads(run, files),
-        P.fillDownloads(run),
-        P.bindRecolours(run),
-        P.declareRefs(run),
-        P.recolourDraw(run),
-    ])
+def standardParser(standard: "FRB.GIMIClassicParser.Table") -> "FRB.CppIniParseFactory":
+    """The parser of the classic GIMI character shape, as the compiled rows build it"""
+    return FRB.GIMIClassicParser.parser(standard)
 
 
-def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
-    config = FRB.GIMIParseSteps.StandardFiles()
+def parserConfig() -> "FRB.GIMIClassicParser.Table":
+    config = FRB.GIMIClassicParser.Table()
     config.modTypeId = int(FRB.ModTypeId.Charlotte)
     config.folder = "Charlotte"
     config.version = "4_0"
@@ -108,11 +97,11 @@ def parserConfig() -> "FRB.GIMIParseSteps.StandardFiles":
     config.drawnObjs = ["head", "body"]
     config.texcoordStride = 12       # CharlottePosition.buf / Texcoord.buf: 213480 / 17790
     # Both objects on the normal-map layout: diffuse ps-t1, light map ps-t2, normal map ps-t0.
-    config.objRegs = [FRB.GIMIParseSteps.ObjRegs("head", "ps-t1", "ps-t2", "ps-t0"),
-                              FRB.GIMIParseSteps.ObjRegs("body", "ps-t1", "ps-t2", "ps-t0")]
+    config.objRegs = [FRB.GIMIClassicParser.ObjRegs("head", "ps-t1", "ps-t2", "ps-t0"),
+                              FRB.GIMIClassicParser.ObjRegs("body", "ps-t1", "ps-t2", "ps-t0")]
     # Her face and the skin's are the same mesh and the same diffuse (58d9859b), both read at ps-t1:
     # a face section only exists because a mod overrides the face, so the ps-t0 download could only
-    # ever fire wrongly (Citlali's reasoning, GIMIParseSteps::StandardFiles::face).
+    # ever fire wrongly (Citlali's reasoning, GIMIClassicParser::Table::face).
     config.face = False
     return config
 

@@ -316,11 +316,11 @@ class PythonParityTest(unittest.TestCase):
         with self.assertRaises(TypeError):
             FRB.makeWWMIFixer(config, [FRB.GraphGroupEdit([])])
 
-    def test_gimiParseSteps_theStandardTable_inTheOrderTheFixDeclaresIt(self):
-        P = FRB.GIMIParseSteps
-        standard = P.StandardFiles(int(FRB.ModTypeId.Kirara), "Kirara", "4_0", "Kirara", ["head", "body"], 20)
-        standard.objRegs = [P.ObjRegs("head", "ps-t1", "ps-t2", "ps-t0")]
-        files = P.standardDownloads(standard)
+    def test_gimiClassicParser_theTable_inTheOrderTheFixDeclaresIt(self):
+        P = FRB.GIMIClassicParser
+        table = P.Table(int(FRB.ModTypeId.Kirara), "Kirara", "4_0", "Kirara", ["head", "body"], 20)
+        table.objRegs = [P.ObjRegs("head", "ps-t1", "ps-t2", "ps-t0")]
+        files = P.files(table)
         self.assertEqual([(file.obj, file.reg, file.role) for file in files],
                          [("head", "ps-t0", "normalmap"), ("head", "ps-t1", "diffuse"), ("head", "ps-t2", "lightmap"), ("head", "ib", "ib"),
                           ("body", "ps-t0", "diffuse"), ("body", "ps-t1", "lightmap"), ("body", "ib", "ib"),
@@ -330,24 +330,20 @@ class PythonParityTest(unittest.TestCase):
         self.assertEqual(files[1].name, "HeadDiffuse")
         self.assertTrue(files[1].perSection)
         self.assertFalse(files[-1].perSection)
-        self.assertEqual([file.obj for file in P.drop(files, "face")].count("face"), 0)
-        self.assertEqual(len(P.drop(files, "head", "ib")), len(files) - 1)
 
-    def test_gimiParseSteps_aParserBuiltInPython_parsesAsTheCompiledRow(self):
-        # AmberCN's parser written out as its list in Python fixes a mod exactly as the shipped row does
+    def test_gimiClassicParser_itsListRewritten_parsesAsItIsToldTo(self):
+        # AmberCN's parser, its list handed to Python and given back as it is, fixes a mod exactly as the shipped row does
         mod = ("[TextureOverrideAmberCNBody]\nhash = b41d4d94\nmatch_first_index = 5670\n"
                "ib = ResourceAmberCNBodyIB\nps-t0 = ResourceAmberCNBodyDiffuse\n\n"
                "[ResourceAmberCNBodyIB]\ntype = Buffer\nformat = DXGI_FORMAT_R32_UINT\nfilename = AmberCNBody.ib\n\n"
                "[ResourceAmberCNBodyDiffuse]\nfilename = AmberCNBodyDiffuse.dds\n")
-        P = FRB.GIMIParseSteps
+        P = FRB.GIMIClassicParser
+        table = P.Table(int(FRB.ModTypeId.AmberCN), "AmberCN", "4_0", "AmberCN", ["head", "body"], 12)
         names = []
 
-        def steps(run):
-            files = P.standardDownloads(P.StandardFiles(run.modTypeId, "AmberCN", "4_0", "AmberCN", run.drawnObjs, 12))
-            result = [P.readRecolours(run, files), P.readAdoptions(run), P.adopt(run), P.chooseDownloads(run, files),
-                      P.fillDownloads(run), P.bindRecolours(run), P.declareRefs(run), P.recolourDraw(run)]
-            names[:] = [step.name for step in result]
-            return result
+        def same(steps):
+            names[:] = [step.name for step in steps]
+            return steps
 
         def fixed(parser):
             folder = tempfile.mkdtemp(prefix = "AGRemapParity")
@@ -365,9 +361,11 @@ class PythonParityTest(unittest.TestCase):
                 return file.read()
 
         compiled = fixed(None)
-        listed = fixed(P.parser(int(FRB.ModTypeId.AmberCN), ["head", "body"], steps))
-        self.assertEqual(names, ["readRecolours", "readAdoptions", "adopt", "chooseDownloads", "fillDownloads", "bindRecolours",
-                                 "declareRefs", "recolourDraw"])
+        listed = fixed(P.parser(table, same))
+        self.assertEqual(names, ["readRecolours", "readAdoptions", "adopt", "everyFile", "notRecoloured", "notUndrawn",
+                                 "notSiblingSupplied", "notUnneeded", "noFiles", "noRecolours", "noCarried", "recolourOnly",
+                                 "invent", "fill", "toggledBound", "bindPlain", "bindToggled", "declareRefs", "skipGameDraw",
+                                 "raiseVertexLimit"])
         self.assertIn("[TextureOverrideAmberCNBodyAmberRemapFix]", listed)
         self.assertEqual(listed, compiled)
 

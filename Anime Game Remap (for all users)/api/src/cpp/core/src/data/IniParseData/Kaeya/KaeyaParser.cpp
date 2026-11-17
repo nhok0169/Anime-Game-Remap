@@ -15,20 +15,20 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::kaeya4_0() {
-        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what Kaeya does differently lives here.
 
         // THREE drawn objects, and FOUR indices. IndexData gives Kaeya an 'extra' at 47727 that no
         // Kaeya .ini file ever declares -- it exists only as the second half of KaeyaSailwind's dress
         // split, which is why it is not listed here. See KaeyaSailwindFixer.
 
-        GIMIParseSteps::StandardFiles config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Kaeya;
         config.folder = "Kaeya";
         config.version = "4_0";
@@ -36,20 +36,7 @@ namespace AGRemapCore {
         config.drawnObjs = {"head", "body", "dress"};
         config.texcoordStride = 20;
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 

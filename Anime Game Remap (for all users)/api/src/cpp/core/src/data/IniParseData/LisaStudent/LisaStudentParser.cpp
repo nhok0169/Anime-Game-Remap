@@ -15,14 +15,14 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     namespace {
-        GIMIParseSteps::StandardFiles lisaStudentBase() {
-            GIMIParseSteps::StandardFiles config{};
+        GIMIClassicParser::Table lisaStudentBase() {
+            GIMIClassicParser::Table config{};
             config.modTypeId = ModTypeId::LisaStudent;
             config.folder = "LisaStudent";
             config.prefix = "LisaStudent";
@@ -54,33 +54,20 @@ namespace AGRemapCore {
         // relabel rather than a move -- and both real LisaStudent mods bind a normal map on ps-t0
         // and her lightmap on ps-t2, whatever they name them. lisaStudent6_1ToLisa shifts ps-t1 /
         // ps-t2 down on that basis, so a download on any other slot is shifted into the wrong one.
-        const GIMIParseSteps::ObjRegs Shifted(const std::string& obj) {
+        const GIMIClassicParser::ObjRegs Shifted(const std::string& obj) {
             return {obj, "ps-t1", "ps-t2"};
         }
     }
 
 
     IniParseBuilder::Factory IniParseBuilderFuncs::lisaStudent4_0() {
-        // The standard GIMI character shape -- see GIMIParseSteps. Only what LisaStudent does
+        // The standard GIMI character shape -- see GIMIClassicParser. Only what LisaStudent does
         // differently lives here.
-        GIMIParseSteps::StandardFiles config = lisaStudentBase();
+        GIMIClassicParser::Table config = lisaStudentBase();
         config.version = "4_0";
         config.objRegs = {Shifted("head"), Shifted("body")};
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 
@@ -89,24 +76,11 @@ namespace AGRemapCore {
         // while leaving the shifted layout alone -- the same filing quirk AyakaSpringbloom and Nilou
         // have, and a raw GitHub URL is case- and path-sensitive, so pointing at 4_0 here is a 404
         // rather than a near miss.
-        GIMIParseSteps::StandardFiles config = lisaStudentBase();
+        GIMIClassicParser::Table config = lisaStudentBase();
         config.version = "5_4";
         config.objRegs = {Shifted("head"), Shifted("body")};
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 
@@ -118,24 +92,11 @@ namespace AGRemapCore {
         // down. Transcribed as written, a mod missing an object had its downloaded diffuse DELETED
         // as the "normal map" and its lightmap shifted into Lisa's diffuse slot. So this row keeps
         // her shifted registers like the 4.0 and 5.4 ones.
-        GIMIParseSteps::StandardFiles config = lisaStudentBase();
+        GIMIClassicParser::Table config = lisaStudentBase();
         config.version = "4_0";
         config.objRegs = {Shifted("head"), Shifted("body")};
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 

@@ -17,14 +17,14 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIParseSteps.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     namespace {
-        GIMIParseSteps::StandardFiles springbloomBase() {
-            GIMIParseSteps::StandardFiles config{};
+        GIMIClassicParser::Table springbloomBase() {
+            GIMIClassicParser::Table config{};
             config.modTypeId = ModTypeId::AyakaSpringbloom;
 
             // "AyakaSpringbloom" here (the download FOLDER) but "AyakaSpringBloom" for her assets --
@@ -47,76 +47,37 @@ namespace AGRemapCore {
 
         // Her head and body sit a slot higher through 5.6; only the dress is already on the modern
         // layout. See NilouParser for what that is about.
-        const GIMIParseSteps::ObjRegs OldLayout(const std::string& obj) {
+        const GIMIClassicParser::ObjRegs OldLayout(const std::string& obj) {
             return {obj, "ps-t1", "ps-t2"};
         }
     }
 
 
     IniParseBuilder::Factory IniParseBuilderFuncs::ayakaSpringbloom4_0() {
-        // The standard GIMI character shape -- see GIMIParseSteps for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what AyakaSpringbloom does differently lives here.
-        GIMIParseSteps::StandardFiles config = springbloomBase();
+        GIMIClassicParser::Table config = springbloomBase();
         config.objRegs = {OldLayout("head"), OldLayout("body")};
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 
     IniParseBuilder::Factory IniParseBuilderFuncs::ayakaSpringbloom5_6() {
         // Same downloads as 4.0. The version exists because her TEXTURE EDITS changed, and those
         // live on the fixer side -- see AyakaSpringbloomFixer.
-        GIMIParseSteps::StandardFiles config = springbloomBase();
+        GIMIClassicParser::Table config = springbloomBase();
         config.objRegs = {OldLayout("head"), OldLayout("body")};
 
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        return GIMIClassicParser::parser(config);
     }
 
 
     IniParseBuilder::Factory IniParseBuilderFuncs::ayakaSpringbloom5_7() {
         // By 5.7 her head and body have moved down to ps-t0/ps-t1 -- the default -- so this row
         // names no registers at all.
-        const GIMIParseSteps::StandardFiles config = springbloomBase();
-        using P = GIMIParseSteps;
-        const P::Files files = P::standardDownloads(config);
-        return P::parser(config.modTypeId, config.drawnObjs, [files](P::Run& run) {
-            return P::Steps{
-                P::readRecolours(run, files),
-                P::readAdoptions(run),
-                P::adopt(run),
-                P::chooseDownloads(run, files),
-                P::fillDownloads(run),
-                P::bindRecolours(run),
-                P::declareRefs(run),
-                P::recolourDraw(run),
-            };
-        });
+        const GIMIClassicParser::Table config = springbloomBase();
+        return GIMIClassicParser::parser(config);
     }
 
 

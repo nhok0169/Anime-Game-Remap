@@ -362,12 +362,19 @@ class PythonParityTest(unittest.TestCase):
 
         compiled = fixed(None)
         listed = fixed(P.parser(table, same))
+        # downloads are off, so the list stops before the invented sections, the fills and the downloads
+        self.assertEqual(names, ["adoptions", "adoptedRefs", "adopt", "collect", "everyFile", "drawsMesh", "notRecoloured",
+                                 "notUndrawn", "notSiblingSupplied", "notUnneeded"])
+        self.assertIn("[TextureOverrideAmberCNBodyAmberRemapFix]", listed)
+        self.assertEqual(listed, compiled)
+
+        # the earlier list, kept for the multi-component sources, takes a rewrite the same way
+        bound = fixed(P.bindingParser(table, same))
         self.assertEqual(names, ["readRecolours", "readAdoptions", "adopt", "everyFile", "notRecoloured", "notUndrawn",
                                  "notSiblingSupplied", "notUnneeded", "noFiles", "noRecolours", "noCarried", "recolourOnly",
                                  "invent", "fill", "toggledBound", "bindPlain", "bindToggled", "declareRefs", "skipGameDraw",
                                  "raiseVertexLimit"])
-        self.assertIn("[TextureOverrideAmberCNBodyAmberRemapFix]", listed)
-        self.assertEqual(listed, compiled)
+        self.assertEqual(bound, compiled)
 
     def test_withList_theWholeListRunsWithEditsBuiltInPython(self):
         # the shipped AmberCN -> Amber fix, its list rewritten with edits built in Python: they run in the compiled fix

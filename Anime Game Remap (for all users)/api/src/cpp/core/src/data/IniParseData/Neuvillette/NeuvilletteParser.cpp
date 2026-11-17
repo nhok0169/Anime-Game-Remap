@@ -53,7 +53,7 @@ namespace AGRemapCore {
         // GIMIClassicParser::Table::face.
         config.face = false;
 
-        return GIMIClassicParser::parser(config);
+        return GIMIClassicParser::bindingParser(config);
     }
 
 

@@ -110,16 +110,26 @@ namespace {
         return stepsOf("GIMIClassicParser.parser", (*held)(given), keep);
     }
 
-    PyIniParseFactory classicParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
+    using ClassicFactory = AGRC::IniParseBuilder::Factory (*)(AGRC::GIMIClassicParser::Table, AGRC::GIMIClassicParser::Rewrite);
+
+    PyIniParseFactory classicParserOf(ClassicFactory make, AGRC::GIMIClassicParser::Table table, py::object rewrite) {
         if (rewrite.is_none()) {
-            return PyIniParseFactory{AGRC::GIMIClassicParser::parser(std::move(table))};
+            return PyIniParseFactory{make(std::move(table), nullptr)};
         }
         auto held = std::shared_ptr<py::object>(new py::object(std::move(rewrite)), [](py::object* object) {
             py::gil_scoped_acquire gil;
             delete object;
         });
-        return PyIniParseFactory{AGRC::GIMIClassicParser::parser(std::move(table),
+        return PyIniParseFactory{make(std::move(table),
             std::bind(&rewriteParseList, held, std::placeholders::_1, std::placeholders::_2))};
+    }
+
+    PyIniParseFactory classicParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
+        return classicParserOf(&AGRC::GIMIClassicParser::parser, std::move(table), std::move(rewrite));
+    }
+
+    PyIniParseFactory classicBindingParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
+        return classicParserOf(&AGRC::GIMIClassicParser::bindingParser, std::move(table), std::move(rewrite));
     }
 }
 
@@ -267,9 +277,23 @@ List[:class:`GIMIClassicParser.File`]: The game files of 'table': per drawn obje
 :class:`GIMIClassicParser.ObjRegs` names one), diffuse, light map and index buffer; then the face diffuse; then the
 blend, position and texcoord buffers -- in the order the fix declares them
         )doc")
+        .def_static("bindingParser", &classicBindingParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
+The parser of the earlier shape, which binds each recolour in place of the download it replaces: for a character whose
+fix is a multi-component template, which reads the bound recolours rather than remapping their hashes. Takes the same
+arguments as :meth:`parser`
+
+:param table: :class:`GIMIClassicParser.Table`: the character's data table
+:param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
+    a parser's list (each step named), the list to run instead
+:returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        )doc")
         .def_static("parser", &classicParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
-A parser factory for the character of 'table': its parser classifies the .ini and runs the classic list -- or the list
-'rewrite' makes of it
+A parser factory for the character of 'table': a plain parser whose classifier is the default one, with this
+character's names for its shared objects, and ONE list of the library's edits -- ``adoptions``, ``adoptedRefs``,
+``adopt``, ``collect``, ``everyFile``, ``drawsMesh``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``,
+``notUnneeded``, then with downloads on an ``invent`` per object, ``fill`` and ``downloads`` -- or the list 'rewrite'
+makes of it. A texture override is an object of its own, named by its hash type, for the fix to remap its hash.
+``Tools/Misc/Prototypes/amberList.py`` is this list in Python
 
 :param table: :class:`GIMIClassicParser.Table`: the character's data table
 :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given

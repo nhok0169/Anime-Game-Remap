@@ -130,6 +130,30 @@ config.texcoordStride = 12;
 return GIMIClassicParser::parser(config);
 ```
 
+**`parser` IS THE ACCEPTANCE LISTS' SHAPE SINCE 2026-11-17; THE TWENTY-STEP LIST BELOW IS `bindingParser`.** `parser`
+builds a plain `TemplateParser` (no subclass): the default classifier with the character's names for its shared objects
+(`ib`, `blend_vb`, `position_vb`, `texcoord_vb`, `draw_vb` -> `other`, `tex_face_diffuse` -> `face`) and a hash lookup
+only among her own rows (`setHashNonVersionVals`), each texture hash type an object of its own (`("", "tex_<obj>_<role>")`,
+sorted), and ONE list -- `adoptions`, `adoptedRefs`, `adopt`, `collect`, `everyFile`, `drawsMesh`, `notRecoloured`,
+`notUndrawn`, `notSiblingSupplied`, `notUnneeded`, then with downloads on an `invent` per object, `fill` and
+`downloads` -- step for step `Tools/Misc/Prototypes/amberList.py`'s. It binds NO recolour: a texture override keeps its
+`this =`, and the fixer remaps its hash (`GIMISteps`' `remapHashes` / `rename` reach the parser's `tex_` objects through
+`textureObjsOf`). `TemplateParser`'s `ownClassifier` / `ownStep` / `ownResEdit` / `addCommandEdit` are public for it,
+with `keepAlive` for data the steps share.
+**`bindingParser` keeps the old list for the EIGHT multi-component sources** (Aether, Bennett, Charlotte, Citlali, Lumine,
+Neuvillette, Yaoyao, Yelan): `GIMIComponentFixer` reads `RecolourOnlyVar` / `AdoptedVar` / `DownloadsVar`, and a component
+skin has only `tex_a_` / `tex_b_` hash types, so a hash remap cannot carry a recolour there. It goes when the component
+fixer carries recolours itself.
+**What moved, measured** (552 synthetic + 132 real folders, downloads on, old build against new; everything else SAME):
+the recolour shapes of every classic character (the override is no longer also bound at the object's register); a
+face whose own section is a `this =` override (HuTao7, Kaeya1, Klee5, Diluc2, Ningguang2, Rosaria2: the `ps-t1 =` copy
+of it is gone), and a face toggled in every branch (Fischl2, Kaeya2: no face download, which no branch showed); and
+CherryHutao6's `textures.ini`, a position WATCHER with recolours, which the old list drew a second downloaded vanilla
+model in -- the watcher rule (`drawsMesh` asks whether a file BINDS a mesh) keeps only its recolours. RosariaSplit
+differed once and was SAME re-run: the "before" side's downloads had failed. Ayaka's two recolour shapes still differ
+from `ayakaList.py`, and that is FIXER work: the list's fixer also edits a recolour of a texture it edits (her
+transparent head diffuse, at the override's `this`), and the compiled `texEdit` does not yet.
+
 **Why not `GIMIParseSteps`.** Its eight step functions (`chooseDownloads`, `fillDownloads`, `bindRecolours`, ...) each
 hid several rules behind one name, and the maintainer's rule is that a parser IS a list of edits. Every row ran the
 same eight, so the list now lives ONCE, written out in `GIMIClassicParser::Parser::list()` (`GIMIClassicParser.cpp`),

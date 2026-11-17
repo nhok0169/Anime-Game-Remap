@@ -266,11 +266,48 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             A parser factory for the character of 'table': its parser classifies the ``.ini`` and runs the list above --
-             or the list 'rewrite' makes of it
+             A parser factory for the character of 'table': a plain parser whose classifier is the default one
+             (:cpp:func:`GIMISectionClassifier::buildDefaultClassifier`), with this character's names for its shared
+             objects, and ONE list of the library's edits -- or the list 'rewrite' makes of it:
+
+             ================== ==================================================================================================
+             step               what it does
+             ================== ==================================================================================================
+             adoptions          the objects a linked ``.ini`` draws that this file, which binds the buffers, adopts: each one's
+                                `sections`_ copied out of that file (:cpp:func:`IniFile::copyGraph`)
+             adoptedRefs        the resources those `sections`_ bind, for the fix to declare (:cpp:member:`GIMISteps::RefsVar`)
+             adopt              each adopted object's `sections`_ put in its graph
+             collect            every line of every object, with the ``if`` it sits under (:cpp:member:`IniParseRows::Objs`)
+             everyFile          every game file of the table (#FilesVar)
+             drawsMesh          none, for a file that binds none of the character's mesh (icons, a watcher, a recolour)
+             notRecoloured      less a texture the mod recolours by hash: left to the game, where the remapped override
+                                replaces it
+             notUndrawn         less an object the mod leaves undrawn (it skips the game's draw and has no section for it)
+             notSiblingSupplied less the model's files, when a linked ``.ini`` binds the buffers
+             notUnneeded        less an object's ib no state of the mod draws without (all its files, if it never draws)
+             invent             a `section`_ for each object the mod has none for, carrying its hash (and
+                                ``match_first_index``) and the references to its files -- one step per object
+             fill               each game file referenced where the mod leaves it out (:cpp:class:`RegFillMissing`)
+             downloads          what the fix declares and fetches (:cpp:member:`GIMISteps::DownloadsVar`)
+             ================== ==================================================================================================
+
+             The last three run only when downloads are on. A texture override (``hash = <her texture>`` / ``this =``)
+             is an object of its own, named by its hash type, for the fix to remap its hash. ``Tools/Misc/Prototypes/
+             amberList.py`` is this list in `Python`_
              @endrst
              */
             static IniParseBuilder::Factory parser(Table table, Rewrite rewrite = nullptr);
+
+            /**
+             * @brief
+             @rst
+             The parser of the earlier shape, which binds each recolour in place of the download it replaces (the
+             ``readRecolours`` .. ``raiseVertexLimit`` steps of the table above): for a character whose fix is a
+             multi-component template (:cpp:func:`makeGIMIComponentFixer`), which reads the bound recolours rather than
+             remapping their hashes
+             @endrst
+             */
+            static IniParseBuilder::Factory bindingParser(Table table, Rewrite rewrite = nullptr);
 
         private:
             class Parser;

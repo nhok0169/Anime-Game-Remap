@@ -27,8 +27,11 @@
 #include "AGRemapCore/constants/GlobalIniClassifiers.h"
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/data/HashToModObjData.h"
 #include "AGRemapCore/data/IniParseData/GIMITemplateParser.h"
+#include "AGRemapCore/data/IniParseData/TemplateParser.h"
 #include "AGRemapCore/model/IniNamingTools.h"
+#include "AGRemapCore/model/IniSectionText.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegFillMissing.h"
@@ -43,6 +46,7 @@
 #include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
+#include "AGRemapCore/model/strategies/iniParsers/IniParseRows.h"
 #include "AGRemapCore/tools/DownloadTools.h"
 #include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/tools/TextTools.h"
@@ -1472,7 +1476,7 @@ namespace AGRemapCore {
     };
 
 
-    IniParseBuilder::Factory GIMIClassicParser::parser(Table table, Rewrite rewrite) {
+    IniParseBuilder::Factory GIMIClassicParser::bindingParser(Table table, Rewrite rewrite) {
         // FOUR kinds of mod object:
         //
         //  * the drawn objects all share one 'ib' and are told apart by the match_first_index that follows it -- each
@@ -1522,6 +1526,543 @@ namespace AGRemapCore {
                 steps = rewrite(std::move(steps), [raw](std::shared_ptr<void> object) { raw->keepAlive(std::move(object)); });
             }
             parser->setList(steps);
+            return std::shared_ptr<BaseIniParser<>>(parser);
+        };
+    }
+
+
+    // ============================================================================================== THE LIST
+    //
+    // A classic character's parser: a plain parser (TemplateParser, which only owns what the list borrows) whose
+    // classifier is the default one, and ONE list of the library's edits. A DECISION is a GraphVarApply (its inputs,
+    // the rule, the variable it files); an EDIT builds library edits from those variables when it runs. The rules
+    // read the rows the collect files (IniParseRows::Objs), as Tools/Misc/Prototypes/amberList.py does.
+    IniParseBuilder::Factory GIMIClassicParser::parser(Table table, Rewrite rewrite) {
+        const Files tableFiles = files(table);
+
+        // The objects: the drawn ones by ib + match_first_index, the rest by a hash type of their own -- a texture's
+        // included, so a texture override is an object too (the fix remaps its hash)
+        std::vector<ModObj> drawn;
+        for (const std::string& obj : table.drawnObjs) {
+            drawn.emplace_back("", obj);
+        }
+        const std::vector<std::pair<std::string, ModObj>> hashObjects = {
+            {IbHashKey, {"", "ib"}}, {BlendHashKey, {"", "blend"}}, {PositionHashKey, {"", "position"}},
+            {TexcoordHashKey, {"", "texcoord"}}, {DrawHashKey, {"", "other"}}, {FaceDiffuseHashKey, {"", FaceObjName}}};
+
+        std::vector<ModObj> textures;
+        for (const auto& [key, obj] : Data::getHashKeyOnlyToModObj()) {
+            const bool named = std::any_of(hashObjects.begin(), hashObjects.end(), [&key](const auto& e) { return e.first == key; });
+            if (StringTools::startsWith(key, TexKeyPrefix) && !named) {
+                textures.push_back(obj);
+            }
+        }
+        std::sort(textures.begin(), textures.end());
+
+        std::vector<ModObj> objs = drawn;
+        for (const auto& entry : hashObjects) {
+            objs.push_back(entry.second);
+        }
+        objs.insert(objs.end(), textures.begin(), textures.end());
+
+        return [table, tableFiles, rewrite, drawn, hashObjects, textures, objs](IniFile* iniFile, std::optional<int> modTypeId) {
+            using Row = IniParseData::CollectedRow;
+            using GraphId = Step::GraphId;
+            using Fill = RegFillMissing<>;
+            using PartEdits = GraphGroupEdit<>::IniEdits;
+
+            const ModObj IB("", "ib"), BLEND("", "blend"), POSITION("", "position"), TEXCOORD("", "texcoord"),
+                         FACE("", FaceObjName);
+            const std::string AdoptionsVar = "adoptions";
+
+            auto parser = std::make_shared<TemplateParser>(iniFile, modTypeId, objs);
+            TemplateParser* p = parser.get();
+            IniParseContext<>* ctx = p->ctx();
+            const std::string source = ctx->modTypeName();
+            Z3Context* z3 = ctx->z3Ctx();
+            p->disjointModObjs = false;                // one section may name several objects (see RaidenParser)
+
+            // ---- the classifier: the default one, with this character's names for the shared objects; a hash lookup
+            //      only among its own rows (a YelanTranquil section in a Yelan mod's folder is not hers)
+            Classifier* classifier = &p->ownClassifier(Classifier::buildDefaultClassifier(
+                ctx->modTypeHashes(), ctx->modTypeIndices(), ctx->version()));
+            for (const auto& [key, obj] : hashObjects) {
+                classifier->hashKeyOnlyToModObj[key] = obj;
+            }
+            if (!source.empty()) {
+                classifier->setHashNonVersionVals({source, std::nullopt});
+            }
+
+            // what the mod writes for each object, each line with the `if` it sits under
+            auto rows = [p](const ModObj& obj, const std::string& key) {
+                std::vector<const Row*> found;
+                for (const Row& row : p->parseData().collected(IniParseRows::Objs)) {
+                    if (row.graphId.iniIndex == 0 && row.graphId.modObj == obj
+                            && (key.empty() || StringTools::toLower(std::string(StringTools::strip(row.key))) == key)) {
+                        found.push_back(&row);
+                    }
+                }
+                return found;
+            };
+            auto filesOf = [](const Files& files, const ModObj& obj) {
+                std::vector<const File*> found;
+                for (const File& file : files) {
+                    if (obj.first.empty() && file.obj == obj.second) {
+                        found.push_back(&file);
+                    }
+                }
+                return found;
+            };
+
+            // the hash type a section's hash is, among this character's rows
+            auto hashType = [ctx, source](Section& section) {
+                const std::optional<std::string> hash = section.firstVal(IniKeywords::Hash);
+                if (!hash.has_value() || ctx->modTypeHashes() == nullptr) {
+                    return std::string();
+                }
+                const std::optional<std::vector<std::string>> key = ctx->modTypeHashes()->getKey(
+                    StringTools::toLower(std::string(StringTools::strip(*hash))), ctx->version(),
+                    std::vector<std::optional<std::string>>{source, std::nullopt}, false);
+                return (!key.has_value() || key->empty()) ? std::string() : key->back();
+            };
+            auto bindsPosition = [hashType](IniFile& ini) {
+                for (const auto& [name, section] : ini.getIfTemplates()) {
+                    if (section != nullptr && hashType(*section) == PositionHashKey) {
+                        auto graph = ini.sectionGraph(name);
+                        if (!GraphCollect<>::rowsOf(graph, IniKeywords::Vb0).empty()) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            };
+
+            // ---- AN OBJECT DRAWN FROM A LINKED .INI MOVES TO THE FILE THAT BINDS THE BUFFERS: adopted there, given
+            //      away here. An object is found by what its section carries (hash and match_first_index); a section
+            //      moves only when none of the sections it reaches is named in the other file too
+            auto identity = [classifier, source](const ModObj& obj) {
+                std::pair<std::string, std::string> id;
+                for (const auto& [key, value] : classifier->identityOf(obj, source)) {
+                    if (key == IniKeywords::Hash) {
+                        id.first = StringTools::toLower(value);
+                    } else if (key == IniKeywords::MatchFirstIndex) {
+                        id.second = value;
+                    }
+                }
+                return id;
+            };
+            auto sectionWith = [](IniFile& ini, const std::pair<std::string, std::string>& id) {
+                if (id.first.empty() || id.second.empty()) {
+                    return std::string();
+                }
+                for (const auto& [name, section] : ini.getIfTemplates()) {
+                    if (section == nullptr) {
+                        continue;
+                    }
+                    const std::optional<std::string> hash = section->firstVal(IniKeywords::Hash);
+                    const std::optional<std::string> index = section->firstVal(IniKeywords::MatchFirstIndex);
+                    if (hash.has_value() && index.has_value()
+                            && StringTools::toLower(std::string(StringTools::strip(*hash))) == id.first
+                            && std::string(StringTools::strip(*index)) == id.second) {
+                        return name;
+                    }
+                }
+                return std::string();
+            };
+            auto reached = [](IniFile& ini, const std::string& root) {
+                std::set<std::string> names;
+                auto graph = ini.sectionGraph(root);
+                for (const auto& entry : graph.sections()) {
+                    names.insert(entry.first);
+                }
+                return names;
+            };
+            auto movable = [reached](IniFile& ini, const std::string& root, IniFile& other) {
+                const IfTemplates& theirs = other.getIfTemplates();
+                for (const std::string& name : reached(ini, root)) {
+                    if (theirs.find(name) != theirs.end()) {
+                        return false;
+                    }
+                }
+                return true;
+            };
+
+            // this file's objects a linked .ini that binds the buffers adopts -- asked as that file's adoptions asks it
+            auto givenAway = [iniFile, drawn, bindsPosition, identity, sectionWith, movable]() {
+                std::vector<std::string> given;
+                if (iniFile == nullptr || !iniFile->getFile().has_value() || bindsPosition(*iniFile)) {
+                    return given;
+                }
+                IniFile own(*iniFile->getFile());
+                for (const ModObj& obj : drawn) {
+                    const auto id = identity(obj);
+                    const std::string root = sectionWith(own, id);
+                    if (root.empty()) {
+                        continue;
+                    }
+                    for (IniFile* sibling : iniFile->linkedInis()) {
+                        if (bindsPosition(*sibling) && sectionWith(*sibling, id).empty() && movable(own, root, *sibling)) {
+                            given.push_back(obj.second);
+                            break;
+                        }
+                    }
+                }
+                return given;
+            };
+            auto given = std::make_shared<std::optional<std::vector<std::string>>>();
+            p->objTargetFuncs.emplace_back([classifier, given, givenAway](GIMIParser<>&, const std::string& name, Section* section,
+                                                                          bool, ContentPart*, const TemplateParser::Colouring* kvps) {
+                if (kvps == nullptr) {
+                    return std::vector<ModObj>();
+                }
+                if (!given->has_value()) {
+                    *given = givenAway();
+                }
+                std::vector<ModObj> found = classifier->classify(name, section, *kvps);
+                found.erase(std::remove_if(found.begin(), found.end(), [&given](const ModObj& obj) {
+                    return std::find((*given)->begin(), (*given)->end(), obj.second) != (*given)->end();
+                }), found.end());
+                return found;
+            });
+
+            // (object, its sections and the resources they bind) for each object this file, which binds the buffers,
+            // lacks: the sibling's section of it with every section it reaches, copied out of the linked .ini -- the
+            // resources renamed <name>RemapRef, for the fix to declare here (IniFile::copyGraph)
+            struct Adopted {
+                std::string obj;
+                std::shared_ptr<IniFile::GraphCopy> copy;
+            };
+            auto adoptions = [iniFile, drawn, bindsPosition, identity, sectionWith, movable, reached]() {
+                std::vector<Adopted> found;
+                if (iniFile == nullptr || !bindsPosition(*iniFile)) {
+                    return found;
+                }
+                std::set<std::string> taken;
+                for (const ModObj& obj : drawn) {
+                    const auto id = identity(obj);
+                    if (id.first.empty() || id.second.empty() || !sectionWith(*iniFile, id).empty()) {
+                        continue;
+                    }
+                    for (IniFile* sibling : iniFile->linkedInis()) {
+                        const std::string root = sectionWith(*sibling, id);
+                        if (root.empty() || !sibling->getFile().has_value() || !movable(*sibling, root, *iniFile)) {
+                            continue;
+                        }
+                        const std::set<std::string> names = reached(*sibling, root);
+                        if (std::any_of(names.begin(), names.end(), [&taken](const std::string& n) { return taken.count(n) != 0; })) {
+                            continue;
+                        }
+                        taken.insert(names.begin(), names.end());
+                        found.push_back(Adopted{obj.second, std::make_shared<IniFile::GraphCopy>(sibling->copyGraph(root))});
+                        break;
+                    }
+                }
+                return found;
+            };
+
+            // ---- which of the character's game files the mod needs, one rule at a time
+            auto drawsMesh = [rows, drawn, IB, BLEND, POSITION, TEXCOORD](const Files& files) {
+                // a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash)
+                // downloads nothing
+                std::vector<ModObj> mesh = drawn;
+                mesh.insert(mesh.end(), {IB, BLEND, POSITION, TEXCOORD});
+                for (const ModObj& obj : mesh) {
+                    for (const std::string& key : {IniKeywords::Vb0, IniKeywords::Vb1, std::string("vb2"), IniKeywords::Ib,
+                                                   IniKeywords::DrawIndexed, std::string("draw"), std::string("ps-t0"),
+                                                   std::string("ps-t1"), std::string("ps-t2"), std::string("ps-t3")}) {
+                        if (!rows(obj, key).empty()) {
+                            return files;
+                        }
+                    }
+                }
+                return Files{};
+            };
+            auto notRecoloured = [rows, textures, FACE](Files files) {
+                // a texture the mod recolours by hash is left to the game, where the remapped override replaces it
+                std::set<std::string> recoloured;
+                for (const ModObj& texture : textures) {
+                    if (!rows(texture, IniKeywords::This).empty()) {
+                        recoloured.insert(texture.second);
+                    }
+                }
+                if (!rows(FACE, IniKeywords::This).empty()) {
+                    recoloured.insert(FaceDiffuseHashKey);
+                }
+                files.erase(std::remove_if(files.begin(), files.end(), [&recoloured](const File& file) {
+                    return recoloured.count(TexKeyPrefix + file.obj + "_" + file.role) != 0;
+                }), files.end());
+                return files;
+            };
+            auto skips = [rows](const ModObj& obj) {
+                std::vector<const Row*> found;
+                for (const Row* row : rows(obj, IniKeywords::Handling)) {
+                    if (StringTools::toLower(std::string(StringTools::strip(row->value))) == IniKeywords::Skip) {
+                        found.push_back(row);
+                    }
+                }
+                return found;
+            };
+            auto notUndrawn = [rows, skips, table, IB, POSITION](Files files) {
+                // an object the mod skips the game's draw for and has no section of: the game's ib over its vertices
+                // is shards
+                const bool skipped = !skips(IB).empty() && !rows(POSITION, "").empty();
+                files.erase(std::remove_if(files.begin(), files.end(), [&](const File& file) {
+                    const bool isDrawn = std::find(table.drawnObjs.begin(), table.drawnObjs.end(), file.obj) != table.drawnObjs.end();
+                    return skipped && isDrawn && rows(ModObj("", file.obj), "").empty();
+                }), files.end());
+                return files;
+            };
+            auto notSiblingSupplied = [rows, iniFile, bindsPosition, POSITION](Files files) {
+                // a file whose buffers a linked .ini binds: only its own objects
+                if (!rows(POSITION, "").empty() || iniFile == nullptr) {
+                    return files;
+                }
+                const std::vector<IniFile*> linked = iniFile->linkedInis();
+                if (!std::any_of(linked.begin(), linked.end(), [&](IniFile* sibling) { return bindsPosition(*sibling); })) {
+                    return files;
+                }
+                files.erase(std::remove_if(files.begin(), files.end(), [&](const File& file) {
+                    return file.obj == "blend" || file.obj == "position" || file.obj == "texcoord"
+                        || rows(ModObj("", file.obj), "").empty();
+                }), files.end());
+                return files;
+            };
+            auto notUnneeded = [rows, skips, filesOf, drawn, iniFile, IB, POSITION](Files files) {
+                // an object's game ib only where some state of the mod draws without the mod's own, and none of its
+                // files where no state draws it --
+                //   drawn without the mod's ib  =  !ib && (draws || (vb0 && !skip))
+                // (a merged master's variant that switches the mod off)
+                if (rows(POSITION, "").empty() || iniFile == nullptr || iniFile->getZ3Ctx() == nullptr) {
+                    return files;
+                }
+                Z3Context& z3 = *iniFile->getZ3Ctx();
+                auto anyOf = [&z3](const std::vector<const Row*>& found) {
+                    Z3Predicate result = Z3Predicate::falseValue(z3);
+                    for (const Row* row : found) {
+                        if (!row->condition.has_value()) {
+                            return Z3Predicate::trueValue(z3);
+                        }
+                        result = result | *row->condition;
+                    }
+                    return result;
+                };
+                const Z3Predicate vb0 = anyOf(rows(POSITION, IniKeywords::Vb0));
+                const Z3Predicate sharedSkip = anyOf(skips(IB));
+                const Z3Predicate sharedDraws = anyOf(rows(IB, IniKeywords::DrawIndexed)) | anyOf(rows(IB, "draw"));
+                for (const ModObj& obj : drawn) {
+                    if (rows(obj, "").empty() || filesOf(files, obj).empty()) {
+                        continue;
+                    }
+                    const Z3Predicate ib = anyOf(rows(obj, IniKeywords::Ib));
+                    const Z3Predicate draws = sharedDraws | anyOf(rows(obj, IniKeywords::DrawIndexed)) | anyOf(rows(obj, "draw"));
+                    const Z3Predicate gameDraws = vb0 & !(sharedSkip | anyOf(skips(obj)));
+                    if (!(ib | draws | gameDraws).isSatisfiable()) {
+                        drop(files, obj.second);
+                    } else if (!(!ib & (draws | gameDraws)).isSatisfiable()) {
+                        drop(files, obj.second, IniKeywords::Ib);
+                    }
+                }
+                return files;
+            };
+
+            // ---- each needed file referenced: an object with no section gets one, carrying what matches its draw
+            auto resourceOf = [source](const File& file) {
+                return IniNamingTools::getRemapDLResourceName(TextTools::capitalize(source) + TextTools::capitalize(file.name));
+            };
+            auto filesVar = [p]() {
+                const Files* files = p->parseData().variables().find<Files>(FilesVar);
+                return files == nullptr ? Files{} : *files;
+            };
+            auto invented = [classifier, source, filesOf, filesVar, resourceOf](const ModObj& obj) {
+                KVPs lines;
+                const KVPs identityKVPs = classifier->identityOf(obj, source);
+                if (identityKVPs.empty()) {
+                    return lines;
+                }
+                const Files files = filesVar();
+                bool first = true;
+                for (const File* file : filesOf(files, obj)) {
+                    const std::pair<std::string, std::string> ref{file->reg, resourceOf(*file)};
+                    if (first) {
+                        lines = identityKVPs;
+                        lines.push_back(ref);
+                        first = false;
+                    } else if (file->perSection) {
+                        lines.insert(lines.begin(), ref);
+                    } else {
+                        lines.push_back(ref);
+                        lines.insert(lines.end(), file->refKVPs.begin(), file->refKVPs.end());
+                    }
+                }
+                return lines;
+            };
+            auto fill = [resourceOf](const File& file) {
+                // referenced where the mod leaves it out: at the top of each section (a texture, an ib), or on every
+                // part (a buffer)
+                KVPs kvps{{file.reg, resourceOf(file)}};
+                if (!file.perSection) {
+                    kvps.insert(kvps.end(), file.refKVPs.begin(), file.refKVPs.end());
+                }
+                auto edit = std::make_unique<Fill>(file.reg, Fill::makeFillMissing(std::move(kvps), file.perSection),
+                    file.perSection ? RegFillMissingMode::TopdownCover : RegFillMissingMode::FillMissing, true);
+                edit->coverOnlyUncovered = file.perSection;
+                edit->everyMissingPart = !file.perSection;
+                return edit;
+            };
+            auto recordOf = [resourceOf](const File& file) {
+                GIMISteps::Download download;
+                download.obj = ModObj("", file.obj);
+                download.reg = file.reg;
+                download.name = file.name;
+                download.resource = resourceOf(file);
+                download.keys = file.resourceKVPs;
+                download.url = DownloadTools::downloadFolder() + "/" + file.urlPath();
+                download.file = file.fixedName();
+                return download;
+            };
+
+            // ---- the list's two kinds of step
+            auto decide = [p](const std::string& name, std::vector<std::string> inputs, const std::string& into,
+                              std::function<Value(const std::vector<const Value*>&)> rule) -> Step* {
+                auto step = std::make_unique<GraphVarApply>(std::move(inputs),
+                    [rule = std::move(rule)](const std::vector<const Value*>& in) -> std::optional<Value> { return rule(in); }, into);
+                step->name = name;
+                return &p->ownStep(std::move(step));
+            };
+            auto onGroup0 = [p](const std::string& name, std::function<EachGroup::GroupEdits()> make) -> Step* {
+                auto step = std::make_unique<EachGroup>([make = std::move(make)](std::size_t iniIndex, EachGroup::GraphGroups&) {
+                    return iniIndex == 0 ? make() : EachGroup::GroupEdits{};
+                });
+                step->name = name;
+                return &p->ownStep(std::move(step));
+            };
+            auto filter = [decide](const std::string& name, std::function<Files(Files)> rule) {
+                return decide(name, {FilesVar}, FilesVar, [rule = std::move(rule)](const auto& in) {
+                    return Value::of(rule(input<Files>(in, 0))); });
+            };
+
+            auto collect = std::make_unique<GraphCollect<>>();
+            for (const ModObj& obj : objs) {
+                collect->keyMatches[GraphId(0, obj.first, obj.second)] = [](const std::string&) { return true; };
+            }
+            collect->name = IniParseRows::Objs;
+            collect->withConditions = true;
+            Step* collectStep = &p->ownStep(std::move(collect));
+            collectStep->name = "collect";
+
+            Steps steps = {
+                // the adoptions, and the resources they bind (for the fix to declare)
+                decide("adoptions", {}, AdoptionsVar, [adoptions](const auto&) { return Value::of(adoptions()); }),
+                decide("adoptedRefs", {AdoptionsVar}, GIMISteps::RefsVar, [](const auto& in) {
+                    std::vector<std::pair<std::string, KVPs>> found;
+                    for (const Adopted& adopted : input<std::vector<Adopted>>(in, 0)) {
+                        found.insert(found.end(), adopted.copy->resources.begin(), adopted.copy->resources.end());
+                    }
+                    std::sort(found.begin(), found.end());
+                    std::vector<GIMISteps::Ref> refs;
+                    for (auto& [name, keys] : found) {
+                        refs.push_back(GIMISteps::Ref{name, keys});
+                    }
+                    return Value::of(std::move(refs));
+                }),
+                onGroup0("adopt", [p, z3, AdoptionsVar]() {
+                    EachGroup::GroupEdits edits;
+                    const auto* found = p->parseData().variables().find<std::vector<Adopted>>(AdoptionsVar);
+                    for (const Adopted& adopted : found == nullptr ? std::vector<Adopted>{} : *found) {
+                        auto create = std::make_unique<GraphCreate<>>(GraphId(0, "", adopted.obj), nullptr);
+                        create->z3 = z3;
+                        create->sectionsOf = [copy = adopted.copy](std::size_t group) {
+                            std::vector<Section*> sections;
+                            for (auto& entry : copy->sections) {
+                                if (group == 0) {
+                                    sections.push_back(entry.second.get());
+                                }
+                            }
+                            return sections;
+                        };
+                        edits.edits.push_back(std::move(create));
+                    }
+                    return edits;
+                }),
+
+                // what the mod writes for each object
+                collectStep,
+
+                // which of the game's files this mod needs, one rule at a time
+                decide("everyFile", {}, FilesVar, [tableFiles](const auto&) { return Value::of(tableFiles); }),
+                filter("drawsMesh", drawsMesh),
+                filter("notRecoloured", notRecoloured),
+                filter("notUndrawn", notUndrawn),
+                filter("notSiblingSupplied", notSiblingSupplied),
+                filter("notUnneeded", notUnneeded)};
+
+            if (iniFile != nullptr && iniFile->downloadMode != DownloadMode::Disabled) {
+                // an object the mod has no section for gets one, carrying its hash (and match_first_index) and the
+                // references to its files
+                auto sections = std::make_shared<std::vector<std::unique_ptr<Section>>>();
+                p->keepAlive(sections);
+                for (const ModObj& obj : objs) {
+                    auto create = std::make_unique<GraphCreate<>>(GraphId(0, obj.first, obj.second), nullptr);
+                    create->z3 = z3;
+                    create->sectionsOf = [obj, rows, invented, sections, z3, source](std::size_t group) {
+                        std::vector<Section*> made;
+                        if (group != 0 || !rows(obj, "").empty() || z3 == nullptr) {
+                            return made;
+                        }
+                        const KVPs lines = invented(obj);
+                        if (lines.empty()) {
+                            return made;
+                        }
+                        sections->push_back(SectionText(*z3, IniNamingTools::getTextureOverrideRemapFix(obj.first, obj.second, source))
+                                                .keys(lines).build());
+                        made.push_back(sections->back().get());
+                        return made;
+                    };
+                    Step* step = &p->ownStep(std::move(create));
+                    step->name = "invent";
+                    steps.push_back(step);
+                }
+
+                // each file referenced where the mod leaves it out
+                auto fills = std::make_shared<std::vector<std::shared_ptr<void>>>();
+                p->keepAlive(fills);
+                steps.push_back(onGroup0("fill", [rows, objs, filesOf, filesVar, fill, fills]() {
+                    EachGroup::GroupEdits edits;
+                    fills->clear();
+                    PartEdits perObj;
+                    perObj.edits = {};
+                    const Files files = filesVar();
+                    for (const ModObj& obj : objs) {
+                        if (rows(obj, "").empty()) {
+                            continue;
+                        }
+                        for (const File* file : filesOf(files, obj)) {
+                            std::shared_ptr<Fill> edit = fill(*file);
+                            auto part = std::make_shared<GraphPartEdit<>>(edit.get());
+                            perObj.edits[obj].push_back(part.get());
+                            fills->push_back(edit);
+                            fills->push_back(part);
+                        }
+                    }
+                    edits.edits.push_back(std::make_unique<GraphGroupEdit<>>(std::vector<PartEdits>{std::move(perObj)}));
+                    return edits;
+                }));
+
+                // what the fix declares and fetches: each referenced file -- the filled objects', then the invented ones'
+                steps.push_back(decide("downloads", {FilesVar}, GIMISteps::DownloadsVar, [rows, recordOf](const auto& in) {
+                    std::vector<GIMISteps::Download> filled, made;
+                    for (const File& file : input<Files>(in, 0)) {
+                        (rows(ModObj("", file.obj), "").empty() ? made : filled).push_back(recordOf(file));
+                    }
+                    filled.insert(filled.end(), made.begin(), made.end());
+                    return Value::of(std::move(filled));
+                }));
+            }
+
+            if (rewrite) {
+                steps = rewrite(std::move(steps), [p](std::shared_ptr<void> object) { p->keepAlive(std::move(object)); });
+            }
+            p->commandEdits.assign(steps.begin(), steps.end());
             return std::shared_ptr<BaseIniParser<>>(parser);
         };
     }

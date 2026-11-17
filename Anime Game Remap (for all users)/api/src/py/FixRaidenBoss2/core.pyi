@@ -8298,6 +8298,18 @@ class GIMIClassicParser:
     RecolourOnlyVar: typing.ClassVar[str] = 'recolourOnly'
     ToggledBoundVar: typing.ClassVar[str] = 'toggledBound'
     @staticmethod
+    def bindingParser(table: GIMIClassicParser.Table, rewrite: typing.Any = None) -> PyIniParseFactory:
+        """
+        The parser of the earlier shape, which binds each recolour in place of the download it replaces: for a character whose
+        fix is a multi-component template, which reads the bound recolours rather than remapping their hashes. Takes the same
+        arguments as :meth:`parser`
+        
+        :param table: :class:`GIMIClassicParser.Table`: the character's data table
+        :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
+            a parser's list (each step named), the list to run instead
+        :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        """
+    @staticmethod
     def files(table: GIMIClassicParser.Table) -> list[GIMIClassicParser.File]:
         """
         List[:class:`GIMIClassicParser.File`]: The game files of 'table': per drawn object its normal map (where
@@ -8307,8 +8319,12 @@ class GIMIClassicParser:
     @staticmethod
     def parser(table: GIMIClassicParser.Table, rewrite: typing.Any = None) -> PyIniParseFactory:
         """
-        A parser factory for the character of 'table': its parser classifies the .ini and runs the classic list -- or the list
-        'rewrite' makes of it
+        A parser factory for the character of 'table': a plain parser whose classifier is the default one, with this
+        character's names for its shared objects, and ONE list of the library's edits -- ``adoptions``, ``adoptedRefs``,
+        ``adopt``, ``collect``, ``everyFile``, ``drawsMesh``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``,
+        ``notUnneeded``, then with downloads on an ``invent`` per object, ``fill`` and ``downloads`` -- or the list 'rewrite'
+        makes of it. A texture override is an object of its own, named by its hash type, for the fix to remap its hash.
+        ``Tools/Misc/Prototypes/amberList.py`` is this list in Python
         
         :param table: :class:`GIMIClassicParser.Table`: the character's data table
         :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given

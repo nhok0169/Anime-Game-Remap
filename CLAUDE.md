@@ -609,7 +609,10 @@ of twenty named steps, one rule each (`readRecolours`, `readAdoptions`, `adopt`,
 `GraphVarApply` (its inputs, the rule, the variable it files); an EDIT builds library edits from those variables; steps
 hand each other data only through `IniParseData::variables()`. `parser(table, rewrite)` hands the list to a rewrite
 (bound: `FixRaidenBoss2.GIMIClassicParser.parser(table, lambda steps: ...)`). SAME on 552 synthetic and 132 real
-folders with downloads ON. The two multi-component templates are still templates. See Creating Remaps' "A CLASSIC GI
+folders with downloads ON. The two multi-component templates are still templates. **Since 2026-11-17 `parser` is
+`amberList.py`'s shape** -- a plain `TemplateParser`, texture overrides classified as objects of their own, NO recolour
+bound (the fixer remaps the override's hash) -- and that twenty-step list is `bindingParser`, kept for the eight
+multi-component sources, whose component fixer reads the bound recolours. See Creating Remaps' "A CLASSIC GI
 PARSER IS ONE LIST NOW".
 
 **A FIXER IS A LIST OF EDITS, NOT A PROGRAM (the maintainer, 2026-10-27 -- the SECOND time they have had to say

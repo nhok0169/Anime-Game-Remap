@@ -34,8 +34,9 @@ namespace AGRemapCore {
      The base of a plain-C++ parser that parses one :cpp:class:`AGRemapCore::IniFile` by its classifiers and a list of
      steps -- the parser counterpart of :cpp:class:`TemplateFixer` :raw-html:`<br />` :raw-html:`<br />`
 
-     A subclass sets up its classifiers and steps in its constructor. This class supplies what every such parser needs
-     and none of them is about:
+     A subclass sets up its classifiers and steps in its constructor -- or a factory builds one and hands it its list,
+     as :cpp:func:`GIMIClassicParser::parser` does. This class supplies what every such parser needs and none of them
+     is about:
 
      * the parse context: an :cpp:class:`IniFileParseContext` over the ``.ini`` file, owned here and installed as the
        parser's context
@@ -69,7 +70,6 @@ namespace AGRemapCore {
             TemplateParser(const TemplateParser&) = delete;
             TemplateParser& operator=(const TemplateParser&) = delete;
 
-        protected:
             /**
              * @brief Keeps 'classifier' alive as long as the parser
              *
@@ -107,11 +107,21 @@ namespace AGRemapCore {
             GroupEdit& addCommandEdit(std::unique_ptr<GroupEdit> step);
 
             /**
+             * @brief Keeps 'object' alive as long as the parser -- for what its steps borrow (a `section`_, a graph, a
+             * `Z3`_ context)
+             *
+             * @param object The object
+             */
+            void keepAlive(std::shared_ptr<void> object);
+
+        protected:
+            /**
              * @brief The parse context over the .ini file being parsed
              */
             IniFileParseContext ctx_;
 
         private:
+            std::vector<std::shared_ptr<void>> kept_;
 
             std::vector<std::unique_ptr<Classifier>> classifiers_;
             std::vector<std::unique_ptr<GroupEdit>> steps_;

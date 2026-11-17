@@ -46,6 +46,10 @@ namespace AGRemapCore {
         return *resEdits_.back();
     }
 
+    void TemplateParser::keepAlive(std::shared_ptr<void> object) {
+        kept_.push_back(std::move(object));
+    }
+
     TemplateParser::GroupEdit& TemplateParser::addCommandEdit(std::unique_ptr<GroupEdit> step) {
         GroupEdit& owned = ownStep(std::move(step));
         this->commandEdits.push_back(&owned);

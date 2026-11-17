@@ -46,6 +46,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 #include "AGRemapCore/model/strategies/iniParsers/BaseIniParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
 #include "AGRemapCore/tools/StringTools.h"
 
@@ -67,6 +68,22 @@ namespace AGRemapCore {
 
         ModObj objOf(const std::string& obj) {
             return ModObj("", obj);
+        }
+
+        // The texture overrides the parser classified: each an object named by its texture's hash type (tex_<obj>_<role>)
+        std::vector<std::string> textureObjsOf(GIMISteps::Run& run) {
+            static const std::string texPrefix = "tex_";
+            std::vector<std::string> found;
+            const auto* parser = dynamic_cast<const GIMIParser<>*>(run.fixer.getParser());
+            if (parser == nullptr) {
+                return found;
+            }
+            for (const ModObj& obj : parser->modObjs()) {
+                if (obj.first.empty() && StringTools::startsWith(obj.second, texPrefix)) {
+                    found.push_back(obj.second);
+                }
+            }
+            return found;
         }
 
         // (source object, target object, group): which group each claim of a target lands in -- the first claim
@@ -543,6 +560,9 @@ namespace AGRemapCore {
         edits.edits[objOf("texcoord")] = {renamer(&IniNamingTools::getRemapTexcoordName)};
         edits.edits[objOf("other")] = {fixName};
         edits.edits[objOf("face")] = {fixName};
+        for (const std::string& obj : textureObjsOf(run)) {
+            edits.edits[objOf(obj)] = {fixName};
+        }
         for (const auto& entry : edits.edits) {
             edits.trackKeys[entry.first] = false;
         }
@@ -621,7 +641,12 @@ namespace AGRemapCore {
         for (const std::string& obj : {"ib", "blend", "position", "texcoord", "other"}) {
             edits.edits[objOf(obj)] = {remap};
         }
-        edits.edits[objOf("face")] = {hashes(std::nullopt)};
+        // the face, and each texture override: a texture the target has no counterpart of keeps its hash
+        PartEdit* keepUnmatched = hashes(std::nullopt);
+        edits.edits[objOf("face")] = {keepUnmatched};
+        for (const std::string& obj : textureObjsOf(run)) {
+            edits.edits[objOf(obj)] = {keepUnmatched};
+        }
         for (const auto& entry : edits.edits) {
             edits.trackKeys[entry.first] = false;
         }

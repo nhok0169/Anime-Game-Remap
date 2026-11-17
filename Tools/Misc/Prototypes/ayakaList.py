@@ -33,8 +33,8 @@ HEAD, BODY, DRESS = DRAWN = [("", "head"), ("", "body"), ("", "dress")]
 IB, BLEND, POSITION, TEXCOORD, OTHER, FACE = [("", obj) for obj in ("ib", "blend", "position", "texcoord", "other", "face")]
 HASH_OBJECTS = {"ib": IB, "blend_vb": BLEND, "position_vb": POSITION, "texcoord_vb": TEXCOORD, "draw_vb": OTHER,
                 "tex_face_diffuse": FACE}
-TEXTURES = [obj for key, obj in FRB.GIMISectionClassifier.buildDefaultClassifier(AYAKA).hashKeyOnlyToModObj.items()
-            if key.startswith("tex_") and key not in HASH_OBJECTS]
+TEXTURES = sorted(obj for key, obj in FRB.GIMISectionClassifier.buildDefaultClassifier(AYAKA).hashKeyOnlyToModObj.items()
+                  if key.startswith("tex_") and key not in HASH_OBJECTS)
 OBJS = DRAWN + [IB, BLEND, POSITION, TEXCOORD, OTHER, FACE] + TEXTURES
 graph = lambda obj: (0, *obj)
 
@@ -69,6 +69,7 @@ onGroup0 = lambda make: FRB.IterGraphGroupEdit(lambda group, groups: make() if g
 def makeParser(iniFile, modTypeId):
     classifier = FRB.GIMISectionClassifier.buildDefaultClassifier(AYAKA, iniFile.fromVersion)
     classifier.hashKeyOnlyToModObj = {**classifier.hashKeyOnlyToModObj, **HASH_OBJECTS}
+    classifier.hashNonVersionVals = {"name": SOURCE}      # a hash lookup only among the source's own rows
 
     # the variables the steps file, in this parser's own parse data (the parser is made at the end of this function)
     var = lambda name: parser.parseData.variables()[name]
@@ -182,6 +183,8 @@ def makeParser(iniFile, modTypeId):
     # ---- each needed file referenced: an object with no section gets one, carrying its hash (and match_first_index)
     def invented(obj):
         lines = []
+        if not identity(obj):
+            return lines
         for i, f in enumerate([f for f in var("files") if f[OBJ] == obj]):
             ref = [(f[REG], RESOURCE(f[NAME]))]
             lines = list(classifier.identityOf(obj, SOURCE)) + ref if i == 0 else \

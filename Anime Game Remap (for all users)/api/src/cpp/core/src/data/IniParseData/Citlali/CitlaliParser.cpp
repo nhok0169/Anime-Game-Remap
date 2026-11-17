@@ -50,7 +50,7 @@ namespace AGRemapCore {
         // 404s and leaves a dangling reference. See GIMIClassicParser::Table::face.
         config.face = false;
 
-        return GIMIClassicParser::parser(config);
+        return GIMIClassicParser::bindingParser(config);
     }
 
 

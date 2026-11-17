@@ -48,7 +48,7 @@ namespace AGRemapCore {
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
 
-        return GIMIClassicParser::parser(config);
+        return GIMIClassicParser::bindingParser(config);
     }
 
 

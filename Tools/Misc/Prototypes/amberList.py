@@ -14,6 +14,7 @@
 #   (Tools/Misc/Diagnostics/listAB.py compares it with the compiled fix)
 #
 
+import functools
 import sys
 
 import FixRaidenBoss2 as FRB
@@ -127,8 +128,9 @@ def makeParser(iniFile, modTypeId):
 
     # ---- which of Amber's game files the mod needs, one rule at a time
     def drawsMesh(files):
-        """a file drawing none of her mesh (icons, a watcher, a recolour by texture hash) downloads nothing"""
-        return files if any(rows(obj) for obj in DRAWN + [IB, BLEND, POSITION, TEXCOORD]) else []
+        """a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing"""
+        binds = (K.Vb0, K.Vb1, "vb2", K.Ib, K.DrawIndexed, "draw", "ps-t0", "ps-t1", "ps-t2", "ps-t3")
+        return files if any(rows(obj, key) for obj in DRAWN + [IB, BLEND, POSITION, TEXCOORD] for key in binds) else []
 
     def notRecoloured(files):
         """a texture the mod recolours by hash is left to the game, where the remapped override replaces it"""
@@ -139,6 +141,36 @@ def makeParser(iniFile, modTypeId):
         """an object the mod skips the game's draw for and has no section of: the game's ib over its vertices is shards"""
         skips = [r for r in rows(IB, K.Handling) if r.value.strip().lower() == K.Skip]
         return [f for f in files if not (f[OBJ] in DRAWN and not rows(f[OBJ]) and rows(POSITION) and skips)]
+
+    # the condition any of 'rows' holds under: True when one has no `if`, False when there are none
+    anyOf = lambda rs: True if any(r.condition is None for r in rs) else \
+        (False if not rs else functools.reduce(lambda a, b: a | b, [r.condition for r in rs]))
+    both = lambda a, b: False if a is False or b is False else b if a is True else a if b is True else a & b
+    either = lambda a, b: True if a is True or b is True else b if a is False else a if b is False else a | b
+    negate = lambda a: (not a) if isinstance(a, bool) else ~a
+    holds = lambda a: a if isinstance(a, bool) else a.isSatisfiable()
+
+    def notUnneeded(files):
+        """an object's game ib only where some state of the mod draws without the mod's own, and none of its files where
+        no state draws it -- drawn without the mod's ib  =  !ib && (draws || (vb0 && !skip)) (a merged master's variant
+        that switches the mod off)"""
+        if not rows(POSITION):
+            return files
+        skip = lambda obj: [r for r in rows(obj, K.Handling) if r.value.strip().lower() == K.Skip]
+        vb0, sharedSkip = anyOf(rows(POSITION, K.Vb0)), anyOf(skip(IB))
+        sharedDraws = either(anyOf(rows(IB, K.DrawIndexed)), anyOf(rows(IB, "draw")))
+        drop = set()
+        for obj in DRAWN:
+            if not rows(obj) or not any(f[OBJ] == obj for f in files):
+                continue
+            ib = anyOf(rows(obj, K.Ib))
+            draws = either(sharedDraws, either(anyOf(rows(obj, K.DrawIndexed)), anyOf(rows(obj, "draw"))))
+            gameDraws = both(vb0, negate(either(sharedSkip, anyOf(skip(obj)))))
+            if not holds(either(ib, either(draws, gameDraws))):
+                drop |= {(obj, f[REG]) for f in files if f[OBJ] == obj}
+            elif not holds(both(negate(ib), either(draws, gameDraws))):
+                drop.add((obj, K.Ib))
+        return [f for f in files if (f[OBJ], f[REG]) not in drop]
 
     def notSiblingSupplied(files):
         """a file whose buffers a linked .ini binds: only its own objects"""
@@ -180,6 +212,7 @@ def makeParser(iniFile, modTypeId):
             FRB.GraphVarApply(["files"], notRecoloured, "files"),
             FRB.GraphVarApply(["files"], notUndrawn, "files"),
             FRB.GraphVarApply(["files"], notSiblingSupplied, "files"),
+            FRB.GraphVarApply(["files"], notUnneeded, "files"),
             *(invent + [fills] if downloads else [])])
 
 

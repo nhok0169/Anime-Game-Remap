@@ -55,7 +55,6 @@ OBJ, REG, TEX, NAME, FILE, EXT, RES_KEYS, REF_KEYS, PER_SECTION = range(9)
 RESOURCE = lambda name: N.getRemapDLResourceName(SOURCE + name)       # Resource<Mod><Name>RemapDL
 
 Z3 = FRB.Z3Context()                                                  # outlives every section a list makes
-var = lambda name: FRB.EditScope.parseData().variables()[name]
 edits = lambda perObj: FRB.GraphGroupEdit([perObj])
 onGroup0 = lambda make: FRB.IterGraphGroupEdit(lambda group, groups: make() if group == 0 else [])
 
@@ -65,6 +64,9 @@ onGroup0 = lambda make: FRB.IterGraphGroupEdit(lambda group, groups: make() if g
 def makeParser(iniFile, modTypeId):
     classifier = FRB.GIMISectionClassifier.buildDefaultClassifier(AMBER, iniFile.fromVersion)
     classifier.hashKeyOnlyToModObj = {**classifier.hashKeyOnlyToModObj, **HASH_OBJECTS}
+
+    # the variables the steps file, in this parser's own parse data (the parser is made at the end of this function)
+    var = lambda name: parser.parseData.variables()[name]
 
     # what the mod writes for each object, each line with the `if` it sits under
     rows = lambda obj, key = None: [r for r in var(FRB.IniParseRows.Objs) if tuple(r.graphId[1:]) == obj
@@ -99,7 +101,9 @@ def makeParser(iniFile, modTypeId):
         return [obj for obj in classifier(*args) if tuple(obj) not in given[0]]
 
     def adoptions():
-        """(object, the sibling's section of it, the sibling) for each object this file, which binds the buffers, lacks"""
+        """(object, its sections, the resources they bind) for each object this file, which binds the buffers, lacks:
+        the sibling's section of it, with every section it reaches, copied out of the linked .ini -- the resources renamed
+        <name>RemapRef, for the fix to declare here (IniFile.copyGraph)"""
         if not bindsPosition(iniFile):
             return []
         found, taken = [], set()
@@ -110,21 +114,13 @@ def makeParser(iniFile, modTypeId):
                 root = sectionWith(s, identity(obj))
                 if root and s.file is not None and movable(s, root, iniFile) and not reached(s, root) & taken:
                     taken |= reached(s, root)
-                    found.append((obj, root, s))
+                    found.append((obj, *s.copyGraph(root)))
                     break
         return found
 
-    def adopt():
-        """each adopted section, with every section it reaches, copied out of the linked .ini into the object's graph --
-        the resources they bind renamed <name>RemapRef, for the fix to declare here (IniFile.copyGraph)"""
-        result, refs = [], []
-        for obj, root, sibling in var("adoptions"):
-            sections, resources = sibling.copyGraph(root)
-            copies = [section for _, section in sections]
-            refs += resources
-            result.append(FRB.GraphCreate(graph(obj), z3 = Z3, sectionsOf = lambda group, copies = copies: copies if group == 0 else []))
-        FRB.EditScope.parseData().variables()["adoptedRefs"] = sorted(refs)
-        return result
+    adopt = onGroup0(lambda: [FRB.GraphCreate(graph(obj), z3 = Z3, sectionsOf = lambda group, sections = sections:
+                                              [section for _, section in sections] if group == 0 else [])
+                              for obj, sections, _ in var("adoptions")])
 
     # ---- which of Amber's game files the mod needs, one rule at a time
     def drawsMesh(files):
@@ -174,7 +170,7 @@ def makeParser(iniFile, modTypeId):
 
     def notSiblingSupplied(files):
         """a file whose buffers a linked .ini binds: only its own objects"""
-        if rows(POSITION) or not any(bindsPosition(s) for s in FRB.EditScope.ini().linkedInis()):
+        if rows(POSITION) or not any(bindsPosition(s) for s in iniFile.linkedInis()):
             return files
         return [f for f in files if f[OBJ] not in (BLEND, POSITION, TEXCOORD) and rows(f[OBJ])]
 
@@ -202,10 +198,12 @@ def makeParser(iniFile, modTypeId):
     fills = onGroup0(lambda: [edits({obj: [fill(f) for f in var("files") if f[OBJ] == obj] for obj in OBJS if rows(obj)})])
 
     downloads = iniFile.downloadMode != FRB.DownloadMode.Disabled
-    return FRB.GIMIParser(iniFile, modObjs = OBJS, objTargetFuncs = [classify], disjointModObjs = False, modTypeId = modTypeId,
+    parser = FRB.GIMIParser(iniFile, modObjs = OBJS, objTargetFuncs = [classify], disjointModObjs = False, modTypeId = modTypeId,
         commandEdits = [
             FRB.GraphVarApply([], adoptions, "adoptions"),
-            onGroup0(adopt),
+            FRB.GraphVarApply(["adoptions"], lambda found: sorted(r for _, _, resources in found or [] for r in resources),
+                              "adoptedRefs"),
+            adopt,
             FRB.GraphCollect({graph(obj): lambda key: True for obj in OBJS}, name = FRB.IniParseRows.Objs, withConditions = True),
             FRB.GraphVarApply([], lambda: list(FILES), "files"),
             FRB.GraphVarApply(["files"], drawsMesh, "files"),
@@ -214,6 +212,7 @@ def makeParser(iniFile, modTypeId):
             FRB.GraphVarApply(["files"], notSiblingSupplied, "files"),
             FRB.GraphVarApply(["files"], notUnneeded, "files"),
             *(invent + [fills] if downloads else [])])
+    return parser
 
 
 # ========================================================================================================= fixer
@@ -235,7 +234,7 @@ def makeFixer(parser, toModName, modTypeId):
     declare.append(onGroup0(lambda: [FRB.GraphCreate((0, FRB.IniGraphModObjKeywords.Download, name), z3 = Z3,
                                                      sectionsOf = lambda group, name = name, keys = keys: [
                                                          FRB.SectionText(Z3, name).keys(keys).build()])
-                                     for name, keys in var("adoptedRefs")]))
+                                     for name, keys in parser.parseData.variables()["adoptedRefs"]]))
 
     # 1. every ORFix / NNFix call of the mod goes: step 5 calls NNFix again, once before each draw
     removeFixCalls = edits({obj: [FRB.RegRemove({K.Run: lambda _i, val: val.strip() in (K.ORFixPath, K.NNFixPath)})]

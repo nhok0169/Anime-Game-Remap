@@ -20,6 +20,7 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 
@@ -65,6 +66,9 @@ namespace AGRemapCore {
                 // merge has two sources landing on one target, so the edit is keyed by srcObj.
                 S::texEdit(run, objs, {"head", "ps-t0", "OpaqueDressDiffuse", &makeOpaque, true, "dress"}),
                 S::texEdit(run, objs, {"head", "ps-t0", "OpaqueHeadDiffuse", &makeOpaque, true, "head"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "OpaqueDressDiffuse", &makeOpaque, true}),
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "OpaqueHeadDiffuse", &makeOpaque, true}),
                 S::firstIndex(run, objs),
                 // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
                 // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
@@ -123,6 +127,8 @@ namespace AGRemapCore {
                 // The collectors are built per group, so this fires once in the mod's own file (over the
                 // graph that arrived as the dress) and once in the generated copy (over the head).
                 S::texEdit(run, objs, {"head", "ps-t0", "OpaqueDiffuse", &makeOpaque}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeOpaque}),
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs),
                 S::rename(run, {}),                         // the split renamed the drawn objects

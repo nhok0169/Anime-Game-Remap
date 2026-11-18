@@ -19,6 +19,7 @@
 
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/TransparencyAdjustFilter.h"
 #include "AGRemapCore/model/textures/Colour.h"
@@ -76,6 +77,8 @@ namespace AGRemapCore {
                 S::blendRemap(run),
                 // Her head's lightmap loses its reflections. Same edit as her 6.1 row.
                 S::texEdit(run, objs, {"head", "ps-t1", "NonReflectiveLightMap", &removeReflections}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_lightmap", IniKeywords::This, "NonReflectiveLightMap", &removeReflections}),
                 S::firstIndex(run, objs),
                 // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
                 // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
@@ -126,6 +129,8 @@ namespace AGRemapCore {
                 // because that is where a lightmap hangs, and against 'head' only: the pure-Python row
                 // names the head and nothing else.
                 S::texEdit(run, objs, {"head", "ps-t1", "NonReflectiveLightMap", &removeReflections}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_lightmap", IniKeywords::This, "NonReflectiveLightMap", &removeReflections}),
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs),
                 S::rename(run, {}),                         // the split renamed the drawn objects

@@ -150,9 +150,19 @@ face whose own section is a `this =` override (HuTao7, Kaeya1, Klee5, Diluc2, Ni
 of it is gone), and a face toggled in every branch (Fischl2, Kaeya2: no face download, which no branch showed); and
 CherryHutao6's `textures.ini`, a position WATCHER with recolours, which the old list drew a second downloaded vanilla
 model in -- the watcher rule (`drawsMesh` asks whether a file BINDS a mesh) keeps only its recolours. RosariaSplit
-differed once and was SAME re-run: the "before" side's downloads had failed. Ayaka's two recolour shapes still differ
-from `ayakaList.py`, and that is FIXER work: the list's fixer also edits a recolour of a texture it edits (her
-transparent head diffuse, at the override's `this`), and the compiled `texEdit` does not yet.
+differed once and was SAME re-run: the "before" side's downloads had failed.
+**A texture edit edits that texture's recolour too (2026-11-17), as a second visible step, not a rule.** With no recolour
+bound at a register, an `S::texEdit` on `("head", "ps-t0")` no longer reaches a mod's `hash = <her head diffuse>` /
+`this = ...` override, so each classic row writes the twin after its edits, the shape `ayakaList.py` has:
+`S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentDiffuse", &makeHeadTransparent})` -- the
+texture's own object (`tex_<source object>_<role>`, the role the register holds in the parse table) at `this`, NO
+`srcObj` (claims cover drawn objects only, so a guarded twin edits nothing). Fourteen characters carry them; Arlecchino
+and AyakaSpringbloom have no texture hash types. Three traps: **a twin named like its edit makes the same graph and
+takes over its file** (Kirara's face twin, on the `face` object itself, is `OpaqueFaceRecolour`, or every Kirara mod's
+edited face file changed); **two objects sharing one texture hash both classify its override**, so CherryHuTao and
+DilucFlamme (dress diffuse = body diffuse) keep only the BODY's twin -- one texture, one recolour, one edit (DilucFlamme's
+two edits differ at alpha 125-130); and a register's role is the TABLE's, not the edit's name, though here they agree.
+Both lists now match the compiled fix on all 84 folders, downloads on and off.
 
 **Why not `GIMIParseSteps`.** Its eight step functions (`chooseDownloads`, `fillDownloads`, `bindRecolours`, ...) each
 hid several rules behind one name, and the maintainer's rule is that a parser IS a list of edits. Every row ran the

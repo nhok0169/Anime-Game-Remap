@@ -54,6 +54,8 @@ namespace AGRemapCore {
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent}),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", {"ps-t2"}},
                                    {"body", {"ps-t2", "ps-t3"}},
@@ -93,6 +95,8 @@ namespace AGRemapCore {
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent}),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", {"ps-t2"}},
                                    {"body", {"ps-t2", "ps-t3"}},
@@ -146,6 +150,8 @@ namespace AGRemapCore {
                 // texture from an earlier run, not this fix's output. A screenshot is evidence about the
                 // GAME's state, and the game's state includes its caches.
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent}),
                 S::firstIndex(run, objs),
                 // ---- what each target ends up binding ----
                 //

@@ -104,6 +104,10 @@ namespace AGRemapCore {
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentBodyDiffuse", &invertAlpha, true, "body"}),
                 S::texEdit(run, objs, {"body", "ps-t1", "TransparentyDressDiffuse", &invertAlpha, true, "dress"}),
                 S::texEdit(run, objs, {"body", "ps-t1", "OpaqueBodyLightMap", &flattenEmission, true, "body"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_diffuse", IniKeywords::This, "TransparentBodyDiffuse", &invertAlpha, true}),
+                // (her dress shares her body's diffuse: one texture, one recolour, so it takes ONE edit -- the body's)
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "OpaqueBodyLightMap", &flattenEmission, true}),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", headRem},
                                    {"body", reflectionKeys("Body")},
@@ -175,6 +179,10 @@ namespace AGRemapCore {
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentBodyDiffuse", &invertAlpha, true, "body"}),
                 S::texEdit(run, objs, {"body", "ps-t1", "OpaqueBodyLightMap", &flattenEmission, true, "body"}),
                 S::texEdit(run, objs, {"body", "ps-t1", "TransparentyDressDiffuse", &invertAlpha, true, "dress"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_diffuse", IniKeywords::This, "TransparentBodyDiffuse", &invertAlpha, true}),
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "OpaqueBodyLightMap", &flattenEmission, true}),
+                // (her dress shares her body's diffuse: one texture, one recolour, so it takes ONE edit -- the body's)
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", headRemovals}, {"body", bodyRemovals}}),
                 S::srcRemoveRegs(run, objs, {{"head", {"ps-t0"}}, {"dress", {"ps-t0"}}}),

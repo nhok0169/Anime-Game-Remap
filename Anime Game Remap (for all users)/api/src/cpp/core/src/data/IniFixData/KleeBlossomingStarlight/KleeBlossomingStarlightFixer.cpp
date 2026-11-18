@@ -16,6 +16,7 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/InvertAlphaFilter.h"
 
@@ -48,6 +49,8 @@ namespace AGRemapCore {
                 S::blendRemap(run),
                 // Her body diffuse's alpha is inverted.
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentDiffuse", &invertAlpha}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_diffuse", IniKeywords::This, "TransparentDiffuse", &invertAlpha}),
                 S::firstIndex(run, objs),
                 // Her head drops ps-t2 and pulls ps-t3 into its place.
                 S::removeRegs(run, {{"head", {"ps-t2"}}}),
@@ -93,6 +96,8 @@ namespace AGRemapCore {
                 // wrong texture -- the mistake that rendered AyakaSpringbloom's neck pale.
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentDiffuse", &invertAlpha,
                                       true, "dress"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "TransparentDiffuse", &invertAlpha, true}),
                 S::firstIndex(run, objs),
                 // Her head binds a ps-t2 Klee has no use for, and its ps-t3 takes that slot instead.
                 S::removeRegs(run, {{"head", {"ps-t2"}}}),

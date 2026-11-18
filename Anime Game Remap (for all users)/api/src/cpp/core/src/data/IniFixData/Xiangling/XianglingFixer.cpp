@@ -120,6 +120,8 @@ namespace AGRemapCore {
                 // copies too; the old script's RemapFix1 and RemapFix2 point at the untouched
                 // ...BodyDiffuse.0 and ...DressDiffuse.0.
                 S::texEdit(run, objs, {"head", "ps-t0", "DarkDiffuse", &darkenDiffuse, true, "head"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "DarkDiffuse", &darkenDiffuse, true}),
                 S::firstIndex(run, objs),
                 // ---- the registers each source object arrives with ----
                 //

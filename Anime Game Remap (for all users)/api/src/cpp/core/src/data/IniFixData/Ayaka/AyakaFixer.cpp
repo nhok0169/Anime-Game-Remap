@@ -95,6 +95,10 @@ namespace AGRemapCore {
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),
                 S::texEdit(run, objs, {"dress", "ps-t0", "OpaqueDiffuse", &makeDressOpaque}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentDiffuse", &makeHeadTransparent}),
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "BrightLightMap", &brightenLightMap}),
+                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeDressOpaque}),
                 S::firstIndex(run, objs),
                 // NO REGISTER SHIFT, and that is the whole difference from ayaka5_6. By 5.7 the normal
                 // map binds straight at ps-t0 with no ps-t0 -> ps-t1 duplication; ayaka6_1 then puts the
@@ -137,6 +141,10 @@ namespace AGRemapCore {
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),
                 S::texEdit(run, objs, {"dress", "ps-t0", "OpaqueDiffuse", &makeDressOpaque}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentDiffuse", &makeHeadTransparent}),
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "BrightLightMap", &brightenLightMap}),
+                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeDressOpaque}),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}}),
                 S::remapRegs(run, {{"head", {{"ps-t1", {{"ps-t2"}}, true},
@@ -176,6 +184,10 @@ namespace AGRemapCore {
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),
                 S::texEdit(run, objs, {"dress", "ps-t0", "OpaqueDiffuse", &makeDressOpaque}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentDiffuse", &makeHeadTransparent}),
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "BrightLightMap", &brightenLightMap}),
+                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeDressOpaque}),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}}),
                 S::remapRegs(run, {{"head", {{"ps-t1", {{"ps-t2"}}, true},
@@ -219,6 +231,10 @@ namespace AGRemapCore {
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),
                 S::texEdit(run, objs, {"dress", "ps-t0", "OpaqueDiffuse", &makeDressOpaque}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentDiffuse", &makeHeadTransparent}),
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "BrightLightMap", &brightenLightMap}),
+                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeDressOpaque}),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}}),
                 //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
@@ -256,7 +272,10 @@ namespace AGRemapCore {
                 S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),   // alpha 1
                 S::texEdit(run, objs, {"body", "ps-t1", "BrightLightMap", &brightenLightMap}),          // alpha - 78
                 S::texEdit(run, objs, {"dress", "ps-t0", "OpaqueDiffuse", &makeDressOpaque}),           // alpha 177
-
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentDiffuse", &makeHeadTransparent}),
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "BrightLightMap", &brightenLightMap}),
+                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeDressOpaque}),
                 S::firstIndex(run, objs),                  // each object's match_first_index, AyakaSpringbloom's
                 S::removeRegs(run, {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}}),   // registers the skin does not read
                 S::removeFixCalls(run, objs),              // the mod's own ORFix / NNFix calls go...

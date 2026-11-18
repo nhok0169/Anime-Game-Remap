@@ -52,6 +52,8 @@ namespace AGRemapCore {
                 // Declared against ps-t0, the register the diffuse sits on BEFORE the shift -- the
                 // collectors run before the register edits. See ganyu6_1.
                 S::texEdit(run, objs, {"head", "ps-t0", "DarkDiffuse", &DarkDiffuse::edit}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "DarkDiffuse", &DarkDiffuse::edit}),
                 S::firstIndex(run, objs),
                 // The same shift as ganyu4_0 and 6_1: the diffuse is duplicated onto ps-t1 and stays on
                 // ps-t0 for the texAdd below to overwrite, and the lightmap moves up to ps-t2. This row
@@ -84,6 +86,8 @@ namespace AGRemapCore {
                 S::blendRemap(run),
                 // ps-t1 now holds what ps-t0 held, and that copy is the one darkened.
                 S::texEdit(run, objs, {"head", "ps-t1", "DarkDiffuse", &DarkDiffuse::edit}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "DarkDiffuse", &DarkDiffuse::edit}),
                 S::firstIndex(run, objs),
                 //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
                 // (the mod's own fix calls are kept)
@@ -122,6 +126,8 @@ namespace AGRemapCore {
                 // sits when the collectors run -- they go before the register edits, so this names the
                 // register BEFORE the shift, not the ps-t1 the pure-Python row names after it.
                 S::texEdit(run, objs, {"head", "ps-t0", "DarkDiffuse", &DarkDiffuse::edit}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "DarkDiffuse", &DarkDiffuse::edit}),
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs, true, {IniKeywords::TexFxTransparency1}),
                 // TWO TARGETS ON ps-t0, and that duplication is what makes room for the normal map: the

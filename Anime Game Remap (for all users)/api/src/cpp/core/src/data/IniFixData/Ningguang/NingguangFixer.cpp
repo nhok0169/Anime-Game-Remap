@@ -20,6 +20,7 @@
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/DarkDiffuse.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 
 
 namespace AGRemapCore {
@@ -38,6 +39,8 @@ namespace AGRemapCore {
                 // The head diffuse, blanked and gamma-corrected. The 4.0 row's whole body is this one
                 // RegTexEdit -- none of the ps-t3 stripping her 6.1 row adds.
                 S::texEdit(run, objs, {"head", "ps-t0", "DarkDiffuse", &DarkDiffuse::edit}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "DarkDiffuse", &DarkDiffuse::edit}),
                 S::firstIndex(run, objs),
                 // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
                 // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
@@ -76,6 +79,8 @@ namespace AGRemapCore {
                 // are for. Declared on the head's ps-t0 in the pure-Python parser row and repointed at the
                 // same register by the fixer's RegTexEdit, so unlike Jean's there is no shift to follow.
                 S::texEdit(run, objs, {"head", "ps-t0", "DarkDiffuse", &DarkDiffuse::edit}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "DarkDiffuse", &DarkDiffuse::edit}),
                 S::firstIndex(run, objs),
                 // NingguangOrchid does not read ps-t3 on any of the three. Ningguang binds one, and a
                 // register the target's shader never samples is at best ignored and at worst read as

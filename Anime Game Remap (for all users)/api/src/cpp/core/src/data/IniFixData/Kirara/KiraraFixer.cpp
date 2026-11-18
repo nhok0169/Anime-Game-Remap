@@ -111,6 +111,8 @@ namespace AGRemapCore {
                 S::declareDownloads(run),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"dress", "ps-t2", "WhitenLightMap", &whitenLightMap}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_dress_lightmap", IniKeywords::This, "WhitenLightMap", &whitenLightMap}),
                 S::firstIndex(run, objs),
                 // Her dress drops ps-t0, and its ps-t1 becomes BOTH ps-t0 and ps-t1 -- a duplicate
                 // rather than a move, which is what a one-to-many entry means here.
@@ -153,6 +155,10 @@ namespace AGRemapCore {
                 // ps-t0, and the original read from ps-t0 is the one that comes out on ps-t1 -- which is
                 // exactly the arrangement asked for.
                 S::texEdit(run, objs, {"face", "ps-t0", "OpaqueFaceDiffuse", &makeFaceOpaque, true, "", "ps-t1"}),
+                // ... and the same edit on a recolour of her face (`hash = <her face diffuse>` / `this = ...`), which is
+                // the face's own section. Its own name: a second edit named like the first makes the same graph,
+                // and takes over the first one's file
+                S::texEdit(run, objs, {"face", IniKeywords::This, "OpaqueFaceRecolour", &makeFaceOpaque, true}),
                 S::firstIndex(run, objs),
                 S::removeRegs(run, {{"head", reflectionKeys("Head")},
                                    {"body", reflectionKeys("Body")},

@@ -37,6 +37,8 @@ namespace AGRemapCore {
                 S::split(run, objs),
                 S::blendRemap(run),
                 S::texEdit(run, objs, {"body", "ps-t1", "ShadeLightMap", &JeanShading::liftLowAlpha}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "ShadeLightMap", &JeanShading::liftLowAlpha}),
                 S::firstIndex(run, objs),
                 S::rename(run, {}),                         // the split renamed the drawn objects
                 S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
@@ -198,6 +200,8 @@ namespace AGRemapCore {
                 // the body section points at ...ShadeLightMapJeanSeaRemapTex0 and the dress section at the
                 // original ...BodyLightMap.
                 S::texEdit(run, objs, {"body", "ps-t1", "ShadeLightMap", &JeanShading::liftLowAlpha}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "ShadeLightMap", &JeanShading::liftLowAlpha}),
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs),
                 S::rename(run, {}),                         // the split renamed the drawn objects

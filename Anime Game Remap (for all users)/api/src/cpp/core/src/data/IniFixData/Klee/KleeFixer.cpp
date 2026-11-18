@@ -15,6 +15,7 @@
 
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ColourReplaceFilter.h"
 
@@ -57,6 +58,8 @@ namespace AGRemapCore {
                 // preRegEditOldObj, so its dress copy inherits the EDITED lightmap; this one does not,
                 // so only the body carries the edit and the dress keeps the original.
                 S::texEdit(run, objs, {"body", "ps-t1", "GreenLightMap", &greenLightMap}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "GreenLightMap", &greenLightMap}),
                 S::firstIndex(run, objs),
                 // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
                 // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
@@ -116,6 +119,8 @@ namespace AGRemapCore {
                 // that flag before copying either one.
                 S::texEdit(run, objs, {"body", "ps-t1", "GreenLightMap", &greenLightMap}),
                 S::texEdit(run, objs, {"dress", "ps-t1", "GreenLightMap", &greenLightMap, true, "body"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_lightmap", IniKeywords::This, "GreenLightMap", &greenLightMap}),
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs),
                 // ...and her head's ps-t2 moves up to ps-t3 to make room, which the template's own

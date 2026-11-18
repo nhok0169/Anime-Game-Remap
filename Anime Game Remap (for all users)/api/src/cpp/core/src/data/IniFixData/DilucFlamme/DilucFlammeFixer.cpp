@@ -16,6 +16,7 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ColourReplaceFilter.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/InvertAlphaFilter.h"
@@ -66,6 +67,9 @@ namespace AGRemapCore {
                 // One edit per SOURCE, both onto the merged body's ps-t0.
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentBodyDiffuse", &transparentBodyDiffuse, true, "body"}),
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentDressDiffuse", &transparentDressDiffuse, true, "dress"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_diffuse", IniKeywords::This, "TransparentBodyDiffuse", &transparentBodyDiffuse, true}),
+                // (her dress shares her body's diffuse: one texture, one recolour, so it takes ONE edit -- the body's)
                 S::firstIndex(run, objs),
                 // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
                 // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
@@ -104,6 +108,9 @@ namespace AGRemapCore {
                 // One edit per SOURCE, both onto the merged body's ps-t0.
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentBodyDiffuse", &transparentBodyDiffuse, true, "body"}),
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentDressDiffuse", &transparentDressDiffuse, true, "dress"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_diffuse", IniKeywords::This, "TransparentBodyDiffuse", &transparentBodyDiffuse, true}),
+                // (her dress shares her body's diffuse: one texture, one recolour, so it takes ONE edit -- the body's)
                 S::firstIndex(run, objs),
                 // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
                 // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
@@ -155,6 +162,9 @@ namespace AGRemapCore {
                 // merge, which is exactly what srcObj means here.
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentBodyDiffuse", &transparentBodyDiffuse, true, "body"}),
                 S::texEdit(run, objs, {"body", "ps-t0", "TransparentDressDiffuse", &transparentDressDiffuse, true, "dress"}),
+                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+                S::texEdit(run, objs, {"tex_body_diffuse", IniKeywords::This, "TransparentBodyDiffuse", &transparentBodyDiffuse, true}),
+                // (her dress shares her body's diffuse: one texture, one recolour, so it takes ONE edit -- the body's)
                 S::firstIndex(run, objs),
                 S::removeFixCalls(run, objs),
                 S::rename(run, {}),                         // the split renamed the drawn objects

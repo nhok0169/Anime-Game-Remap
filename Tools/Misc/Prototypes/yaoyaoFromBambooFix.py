@@ -1,8 +1,8 @@
 #
 # ===== yaoyaoFromBambooFix (prototype) =====
 #
-# YaoyaoBamboo ("Rainlit Bamboo Reverie", 6.3) -> Yaoyao, as NOTHING BUT A CONFIG: a GIMIComponentParserConfig and a
-# GIMIMergeFixerConfig handed to the bound makeGIMIComponentParser / makeGIMIMergeFixer -- the same factories the
+# YaoyaoBamboo ("Rainlit Bamboo Reverie", 6.3) -> Yaoyao, as NOTHING BUT A CONFIG: a GIMIComponentParser.Table and a
+# GIMIMergeFixerConfig handed to the bound GIMIComponentParser.parser / makeGIMIMergeFixer -- the same factories the
 # compiled rows will call -- registered on CppStrategyOverrides and run by RemapService. The reverse of
 # yaoyaoBambooFix.py, and the same shape as neuvilletteFromMelusentFix.py (a skin of an unnamed main mesh, a Bang and
 # an Eye merged onto a one-mesh character); the port is a transcription of the two configs.
@@ -74,8 +74,8 @@ Components = {"": (27836, 12), "Bang": (2829, 12), "Eye": (238, 12)}
 ModTypeNames = {"": "YaoyaoBambooMain", "Bang": "YaoyaoBambooBang", "Eye": "YaoyaoBambooEye"}
 
 
-def parserConfig() -> "FRB.GIMIComponentParserConfig":
-    config = FRB.GIMIComponentParserConfig()
+def parserConfig() -> "FRB.GIMIComponentParser.Table":
+    config = FRB.GIMIComponentParser.Table()
     config.modTypeId = FRB.ModTypeId.YaoyaoBamboo
     config.downloadCharFolder = "YaoyaoBamboo"
     config.downloadVersionFolder = "6_3"
@@ -83,7 +83,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
 
     components = []
     for name, (vertexCount, texcoordStride) in Components.items():
-        component = FRB.GIMIComponentParserConfig.Component()
+        component = FRB.GIMIComponentParser.Component()
         component.name = name
         component.modTypeName = ModTypeNames[name]
         component.texcoordStride = texcoordStride
@@ -93,7 +93,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
         for comp, slotName, index, layout, _, _, donor in Slots:
             if (comp != name):
                 continue
-            slot = FRB.GIMIComponentParserConfig.Slot()
+            slot = FRB.GIMIComponentParser.Slot()
             slot.name = slotName
             slot.index = index
             if (layout == "normal"):
@@ -182,7 +182,7 @@ def main():
     args = parser.parse_args()
 
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMIComponentParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, FRB.GIMIComponentParser.parser(parserConfig()))
     FRB.CppStrategyOverrides.setFixer(SrcName, DstName, FRB.makeGIMIMergeFixer(fixerConfig()))
 
     folder = os.path.abspath(args.mod)

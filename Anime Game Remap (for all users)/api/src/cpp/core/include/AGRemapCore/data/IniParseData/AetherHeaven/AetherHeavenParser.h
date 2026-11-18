@@ -25,7 +25,7 @@ namespace AGRemapCore {
      @rst
      AetherHeaven's own ``.ini`` parsers :raw-html:`<br />` :raw-html:`<br />`
 
-     A skin of three components -- an unnamed main mesh, a Bang and an Eye. See :cpp:func:`makeGIMIComponentParser`.
+     A skin of three components -- an unnamed main mesh, a Bang and an Eye. See :cpp:func:`GIMIComponentParser::parser`.
      Pair this with :cpp:class:`AetherHeavenFixer`
      @endrst
      */

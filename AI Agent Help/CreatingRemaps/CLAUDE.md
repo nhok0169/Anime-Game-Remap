@@ -129,6 +129,61 @@ BORROW the filter (a filter that was a local variable goes away, and the predica
 
 <br>
 
+## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
+
+`makeGIMIComponentParser` and `GIMIComponentParserConfig` are gone. The parser of a GI skin of several components (the
+eight sources of `makeGIMIMergeFixer`: YelanTranquil, BennettAdventure, CharlotteHurlock, CitlaliWhisperofStars,
+NeuvilletteMelusent, YaoyaoBamboo, LumineHeaven, AetherHeaven) is `GIMIComponentParser::parser(table, rewrite)` over a
+`GIMIComponentParser::Table` -- the old config's fields, unchanged, so the eight rows changed only their type names. It
+classifies as before (one classifier per component, a slot by the component's ib hash and its literal index), then runs
+ONE list: `readRecolours`, `readAdoptions`, `adopt`, `everyFile`, `notRecoloured`, `byName` (present only with
+`Table::downloadsByName`), `noRecolours`, `remappable`, `noFiles`, `notUndrawn`, with downloads on `invent`, `fill`,
+`downloads`, then `bindRecolours`, `declareRefs`, `skipGameDraw`, `raiseVertexLimit`. **The last four come AFTER the
+files are referenced, as in `bindingParser`**: the old path added its downloads before it bound recolours, so a recolour
+sits ABOVE the download lines and is bound on an invented section too, and the component IB / vertex-limit sections find
+their owner among the invented slots (a recolour-only `tex.ini`); put first, the sweep moved 15 skin folders. It files the same contract as the
+classic parser (`GIMISteps`' `DownloadsVar`, `RefsVar`, `RecoloursVar`, `AdoptedVar` -- an `Adoption` names its
+`component` now) plus `IniParseData::hasRemappableContent` / `isUndrawn`, which the merge reads. The download records are
+`GIMIClassicParser::File`s with `component` set. The old `GIMITemplateParser` download machinery (`this->downloads`,
+`getDownloads` / `addDownloads`, a parser writing sections INTO the `.ini`) is no longer used by any GI parser of a list.
+
+**What the merge fixer had to learn, and it is the component fixer's shape:** `GIMISteps::declareDownloads` first in its
+list (and in the watcher's), a resource looked up through `GIMISteps::parsedResource` when the `.ini` does not declare it,
+and its section walk reads every ROOT the parser's graphs hold that the `.ini` does not -- an adopted slot, an invented
+section -- after the `.ini`'s own (`graphRoots_`, the component fixer's `adoptedRoots_` generalised). So the parser
+invents with `GraphCreate` + `SectionText` like the classic list, and nothing a parser makes is put in the `.ini`.
+
+**ONE RESOURCE, ONE DECLARATION.** A slot with no textures of its own downloads its DONOR's (Bangs A borrows Body A's), and
+the donor's download has the donor slot's own name: `...BodyADiffuseRemapDL` is Body A's record AND Bangs A's. Deduped by
+name, the record kept was Body A's, which the mod's own Body A texture never references -- nothing was collected and the
+borrowing slots' lines dangled (every skin folder of the sweep). `declareDownloads` now makes one collect per RESOURCE over
+every object a record names, one `FileDownloadCreate`, declared only where something references it; a classic character
+never has two records for one resource, so its output cannot move. **The first version of that grouping kept pointers
+into `cond ? std::vector<Download>{} : *downloads` -- a temporary COPY -- and declared nothing for anyone, classic
+characters included.** A synthetic classic mod with one texture removed from its own section (so the fill lands in an
+existing section, not an invented one) is what caught it; the corpus has no such classic mod, so build one when touching
+`declareDownloads`.
+
+**`RegFillMissing::bindBefore` is the old `GIMIParser::ParserConfig::drawKey` as a general cover option**: a binding
+counts as covering a root only if it comes before this key (`drawindexed`), so a slot that draws before it binds gets the
+download at its top (Citlali's gloves, boots and hat on a CitlaliWhisperofStars mod; CharlotteHurlock2's Body A, which
+binds its textures after `drawindexed`). 0 of 2715 sections in the 684-folder sweep corpus do this -- **that corpus holds
+no real skin mod**, which is why the skin corpus (the eight skins' synthetic folders plus every real skin mod under
+`Importer/GIMI`) has to be swept too. **And a cover re-tested the register itself** (`addCover` / `addBottomCover`
+returned early when every root bound it somewhere), so the first version filled nothing; `coverDecided` now passes the
+caller's decision through, which without `bindBefore` is never looser than the plain test.
+
+**The acceptance tests are `Tools/Misc/Prototypes/yelanList.py` (written out, from the API alone) and `yelanTable.py`
+(the table through the convenience class)**, YelanTranquil -> Yelan's PARSER only: both leave the compiled merge fixer in
+place, so they compare the parser and nothing else. They need the records bound (`GIMISteps.Download` / `Ref` /
+`Recolour` / `Adoption`): a non-empty Python list of one of them filed as a variable crosses as the C++ vector the fixer
+reads. Three traps the written-out list hit: **a `GraphCollect`'s `name` IS the variable its rows are filed in** --
+renaming the step (`step.name = "collect"`) filed them under `collect` and every rule saw no rows; read them with
+`IniParseData.collected`; **a bound `GIMIParser` takes no new attributes** (`parser._kept = ...` raised inside the factory,
+and the fix was skipped with nothing logged -- keep what edits borrow in the closures); and **`listAB.py` needs
+`--processes` for a merge**: the merge names its merged buffers uniquely within a process, so the second fix of one mod in
+the same process writes `<name>_B.buf` and the compiled fix differs from itself.
+
 ## A CLASSIC GI PARSER IS ONE LIST NOW: `GIMIClassicParser` (2026-11-16)
 
 `makeGIMICharParser`, `GIMICharParserConfig`, `GIMICharParser.{h,cpp}` and then `GIMIParseSteps` are gone. Every
@@ -2937,7 +2992,7 @@ surprises you.
 | **dark shards or wedges in LAYERED hair** (long hair of two-sided sheets, a fringe over a fringe) that turn with the camera, while the same mod's texture and bones check out | "YAOYAO <-> YAOYAOBAMBOO", point 8. It is the outline shell of the INNER faces, drawn in front of the outer ones. Confirm with `if vs != 037730.0` around the draw (shards gone, so it is the outline), locate it with `Tools/Misc/Diagnostics/outlinePaint.py`, then fix with `Component::innerOutlineObjs`. Lowering the outline width does NOT shrink them, and that is the test that rules out "the shell sits too far out" |
 | **white cheeks** on the remap, **and on the BASE outfit too** | "The face diffuse" below (a `ps-t0` <-> `ps-t1` swap). A remap corrects the base as well; the maintainer calls this a GI 6.1 break, not the mod's fault. If the output has **no remapped face section at all**, the swap never ran: see "YAOYAO <-> YAOYAOBAMBOO", point 9 (a face hash two characters share, and the versionless lookup). Check the face in the SHOP PREVIEW at full-resolution crops over several frames, because a single frame can catch a blink |
 | **the face washes out / loses its lashes** after a remap onto (or from) a skin, the eyes themselves right | "LUMINE <-> LUMINEHEAVEN", point 2: the two characters draw DIFFERENT face meshes and a face atlas does not move between them. Compare the face-shader draws' ib hashes in both frame dumps; if they differ, carry no face (`Component::face = false`, the merge's `faceReg = ""`) |
-| **one slot's texture is wrong only on the TARGET of a merge** (dark eyes, a light map colouring a part), the mod right on its own skin | "LUMINE <-> LUMINEHEAVEN", point 5: the mod binds that slot in the GAME's register order and a per-register download doubled a role. Read the fixed `.ini`'s member block for two textures of one role; `GIMIComponentParserConfig::downloadsByName` |
+| **one slot's texture is wrong only on the TARGET of a merge** (dark eyes, a light map colouring a part), the mod right on its own skin | "LUMINE <-> LUMINEHEAVEN", point 5: the mod binds that slot in the GAME's register order and a per-register download doubled a role. Read the fixed `.ini`'s member block for two textures of one role; `GIMIComponentParser::Table::downloadsByName` |
 | a **GLOW looks wrong on the target** -- gold / orange where the source glows blue, or a glowing part DARKER than on the source | "LUMINE <-> LUMINEHEAVEN", point 7. A diffuse alpha of 255 is "glow" on most GI body shaders, and the target's shader may tint every glow its own colour. Paint the glow white on both sides to see the tint, then clear the alpha of the pixels the tint ruins AND bake the lost brightness into their colour, tapered, or bright parts clip to cyan. Then "A FIX LIBRARY DECIDES WHAT A PASS READS" for any TexFx glow, whose variant follows the section's layout |
 | the **inside of a skirt / coat** shows the OUTSIDE's texture, or black, where the source shows a pattern | "LUMINE <-> LUMINEHEAVEN", point 7: the source's shader is two-sided and textures back faces through `TEXCOORD1`. `Component::mirrorBackUV` on the mirrored layer |
 | **grey / brown polygons poking through** a coat or skirt that models its own lining | "LUMINE <-> LUMINEHEAVEN", point 4: mirrored twins landing in front of the lining. `Component::mirrorBackedReach` |
@@ -3974,8 +4029,8 @@ from the table. A one-line `std::printf` of the three sizes settled all of it in
 
 ## CitlaliWhisperofStars -> Citlali: the reverse, PROTOTYPED AS NOTHING BUT A CONFIG (2026-09-22)
 
-`Tools/Misc/Prototypes/citlaliFromWhisperFix.py` is a `GIMIComponentParserConfig` and a
-`GIMIMergeFixerConfig` handed to the bound `makeGIMIComponentParser` / `makeGIMIMergeFixer` and
+`Tools/Misc/Prototypes/citlaliFromWhisperFix.py` is a `GIMIComponentParser.Table` and a
+`GIMIMergeFixerConfig` handed to the bound `GIMIComponentParser.parser` / `makeGIMIMergeFixer` and
 registered on `CppStrategyOverrides` -- the first prototype with no hand-rolled `.ini` step at all.
 Its only custom code is the light map band move, because `MaterialBandRemapFilter` has no binding.
 Everything else it needed went into the library, each default-off (1588 files over ten mods, five
@@ -3985,7 +4040,7 @@ through the merge template, byte-identical before and after):
   every source normal map under `NNFix`. Citlali reads normal map / diffuse / light map at
   `ps-t0/1/2` under `ORFix`, the skin's own layout: `TargetLayout::NormalMap` passes it through,
   shifts a plain slot UP, and issues `ORFix`. `downloadPrefix` is bound too.
-* **`GIMIComponentParserConfig::Slot::donorNormalMap`.** A texture-borrowing slot (the Bangs, the
+* **`GIMIComponentParser::Slot::donorNormalMap`.** A texture-borrowing slot (the Bangs, the
   Eyes) downloaded its donor's diffuse and light map only, so on a normal-map target it read
   whatever normal map the game had bound.
 * **A merged member is compared with what is BOUND before it**, not with the representative's
@@ -5170,7 +5225,7 @@ redrawn since (`d298f0bc`, filed at 6.3). Prototypes: `Tools/Misc/Prototypes/lum
    LumineHeaven1's Eye binds only `ps-t1 = ...Diffuse` -- right on the skin's own 6.x eye shader, which reads the diffuse
    there. The parser saw `ps-t0` empty and downloaded the game's eye diffuse into it, so the Eye member carried TWO textures
    named a diffuse; the merge's `texRegsByName` rightly believed neither, read by position, and the mod's diffuse became the
-   light map: dark brown eyes on Lumine. `GIMIComponentParserConfig::downloadsByName` (new, off by default): when a slot's
+   light map: dark brown eyes on Lumine. `GIMIComponentParser::Table::downloadsByName` (new, off by default): when a slot's
    own section binds under names that are believed, a role it binds gets no download and a missing role whose register is
    taken is downloaded onto a free one -- the Eye now carries the mod's diffuse and the GAME's eye light map, amber again.
    Decided before `Parser::getSectionTargets` applies the downloads, off the slot's own section only (not through `run =`).
@@ -5251,7 +5306,7 @@ redrawn since (`d298f0bc`, filed at 6.3). Prototypes: `Tools/Misc/Prototypes/lum
 `YelanTranquil -> Yelan` is the **third fixer template**: `GIMIMergeFixerConfig` +
 `makeGIMIMergeFixer(config)` in `data/IniFixData/GIMIMergeFixer.{h,cpp}`, with YelanTranquil's own
 choices in `data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp` and a
-`makeGIMIComponentParser` row in `data/IniParseData/YelanTranquil/YelanTranquilParser.cpp`. One
+`GIMIComponentParser::parser` row in `data/IniParseData/YelanTranquil/YelanTranquilParser.cpp`. One
 `.ini` group out, always -- the target draws through ONE set of buffer hashes, so unlike the
 split there is nothing to write a second file for.
 
@@ -5313,7 +5368,7 @@ bindings of the same register, the download last. **The modder's face was silent
 stock one.**
 
 There is no "either register" form of a download need (`GIMIParser::getDownloads` checks one at a
-time), so `makeGIMIComponentParser` registers **no** face download at all, with a comment saying
+time), so `GIMIComponentParser::parser` registers **no** face download at all, with a comment saying
 why. Before adding a download, ask whether the register it keys on is the same in every mod of that
 character.
 
@@ -5460,7 +5515,7 @@ each looked like success on its own:
    it the section has no `hash`, which means no draw call matches it AND the merge's own file
    discovery (which walks the sections looking each one's `hash` up) cannot find it either. The
    measured symptom was four `RemapDL` resources fetched, written, referenced by nothing, and paid
-   for. `makeGIMIComponentParser` answers it from the same tables its classifiers use, exactly as
+   for. `GIMIComponentParser::parser` answers it from the same tables its classifiers use, exactly as
    `makeGIMICharParser` does.
 2. **`IniFile::fix` runs BEFORE `RemapService::fixResources`,** so nothing that needs a downloaded
    file's BYTES can measure it while the `.ini` is being written -- and the vertex count of every
@@ -5498,7 +5553,7 @@ Two consequences, each of which was shipped as a bug first:
 - **A textureless slot must be given the GAME's textures, not a sibling slot's.** The first fix
   "borrowed" the mod's own body texture for a textureless eye, which is right for exactly one mod
   and wrong for the four others -- their eye UVs address the game's eye atlas, not the mod's body
-  one. `Slot::textureDonor` in `GIMIComponentParserConfig` names where a textureless slot's
+  one. `Slot::textureDonor` in `GIMIComponentParser` names where a textureless slot's
   textures come from, and the answer is a download of the game's, not a peer.
 - **A GATE on "the mod is missing the whole component" is an over-fit.** It was built, it made the
   NSFW mod correct, and the maintainer's next two downloads broke on it anyway: a mod can HAVE the

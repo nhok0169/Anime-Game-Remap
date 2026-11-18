@@ -26,7 +26,7 @@ namespace AGRemapCore {
 
      The FIRST parser for a skin of several components -- a ``Body`` drawing three slots, a ``Bang``
      and an ``Eye``, each with its own buffers and its own hashes. See
-     :cpp:func:`makeGIMIComponentParser`. Pair this with :cpp:class:`YelanTranquilFixer`
+     :cpp:func:`GIMIComponentParser::parser`. Pair this with :cpp:class:`YelanTranquilFixer`
      @endrst
      */
     class YelanTranquilParser {

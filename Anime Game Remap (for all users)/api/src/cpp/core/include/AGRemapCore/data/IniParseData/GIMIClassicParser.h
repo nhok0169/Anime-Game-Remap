@@ -126,6 +126,15 @@ namespace AGRemapCore {
                 std::vector<std::string> covers;
 
                 /**
+                 * @brief
+                 @rst
+                 The component of a skin of several components whose object #obj is (:cpp:class:`GIMIComponentParser`):
+                 the mod object is ``(component, obj)``. Empty for a classic character, whose objects are ``("", obj)``
+                 @endrst
+                 */
+                std::string component;
+
+                /**
                  * @brief Its path under the download folder: ``GI/<folder>/<version>/<prefix><file><ext>``
                  */
                 std::string urlPath() const;

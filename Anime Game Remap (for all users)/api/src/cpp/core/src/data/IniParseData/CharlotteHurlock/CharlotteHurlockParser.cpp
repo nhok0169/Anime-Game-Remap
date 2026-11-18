@@ -23,7 +23,7 @@
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::charlotteHurlock6_7() {
-        // The fourth parser for a skin of SEVERAL components -- see makeGIMIComponentParser. Every
+        // The fourth parser for a skin of SEVERAL components -- see GIMIComponentParser::parser. Every
         // value was read off the prototype (Tools/Misc/Prototypes/charlotteFromHurlockFix.py), which
         // stays the oracle, and it off the skin's 6.7 frame dump
         // (FrameAnalysis-CharlotteHurlock-2026-09-23-195553 through giDrawTable.py):
@@ -46,13 +46,13 @@ namespace AGRemapCore {
         // lens) and the whole Camera component, an accessory rather than part of her (the
         // maintainer, 2026-09-23). Base Charlotte's own camera is a separate mesh the game draws on
         // her anyway.
-        GIMIComponentParserConfig config{};
+        GIMIComponentParser::Table config{};
         config.modTypeId = ModTypeId::CharlotteHurlock;
         config.downloadCharFolder = "CharlotteHurlock";
         config.downloadVersionFolder = "6_7";
         config.downloadPrefix = "CharlotteHurlock";
 
-        GIMIComponentParserConfig::Component body{};
+        GIMIComponentParser::Component body{};
         body.name = "Body";
         body.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBody);
         body.texcoordStride = 20;
@@ -62,14 +62,14 @@ namespace AGRemapCore {
                       {"C", "99756", "ps-t0", "ps-t1", "", true, "Body;B", true},
                       {"D", "103914", "ps-t1", "ps-t2", "ps-t0", true, "Body;A", true}};
 
-        GIMIComponentParserConfig::Component bangs{};
+        GIMIComponentParser::Component bangs{};
         bangs.name = "Bangs";
         bangs.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBangs);
         bangs.texcoordStride = 12;
         bangs.vertexCount = 1840;
         bangs.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, "Body;A", true}};
 
-        GIMIComponentParserConfig::Component eyes{};
+        GIMIComponentParser::Component eyes{};
         eyes.name = "Eyes";
         eyes.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockEyes);
         eyes.texcoordStride = 12;
@@ -78,7 +78,7 @@ namespace AGRemapCore {
 
         config.components = {std::move(body), std::move(bangs), std::move(eyes)};
 
-        return makeGIMIComponentParser(std::move(config));
+        return GIMIComponentParser::parser(std::move(config));
     }
 
 

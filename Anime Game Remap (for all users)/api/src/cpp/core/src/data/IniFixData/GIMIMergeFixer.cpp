@@ -10,6 +10,8 @@
 // ##### EndCredits
 
 #include "AGRemapCore/data/IniFixData/GIMIMergeFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
 
 #include "AGRemapCore/data/IniFixData/RegValChecks.h"
 #include "AGRemapCore/data/IniFixData/SideMeshes.h"
@@ -331,6 +333,10 @@ namespace AGRemapCore {
 
                     this->graphGroupEdits.clear();
 
+                    // the game files and the linked .ini's files the parser referenced, declared and fetched -- before
+                    // anything renames or merges the objects that reference them
+                    this->graphGroupEdits.push_back(GIMISteps::declareDownloads(*this));
+
                     // FIRST OF ALL: every carried binding onto the register its name says, on each
                     // slot's OWN graph. Before the collects (which look a register up to find the
                     // light map) and before the remap (which folds these graphs into the target's),
@@ -499,7 +505,7 @@ namespace AGRemapCore {
                     }
                     mainEdits_ = ObjGroupEdit(std::move(perGroup), false);
 
-                    this->graphGroupEdits = {slotRemap_.get(), &mainEdits_};
+                    this->graphGroupEdits = {GIMISteps::declareDownloads(*this), slotRemap_.get(), &mainEdits_};
                     this->copyPreamble = config_.copyPreamble;
                     ctx_.log("only watches the skin, so the merge carries its own sections onto " + toModName_
                               + "'s hashes and draws nothing");
@@ -523,10 +529,24 @@ namespace AGRemapCore {
                     const auto& templates = iniFile->getIfTemplates();
 
                     const auto resourceOf = &IniNamingTools::boundResource;
+
+                    // A resource the .ini declares, or one the parser referenced (a game file or a linked .ini's): its
+                    // section is declared by the fix's declareDownloads step, after this reading
+                    const auto* parser = this->getParser();
+                    auto parsedKeyOf = [&](const std::string& resource, const std::string& key) -> std::optional<std::string> {
+                        const auto keys = (parser == nullptr || resource.empty()) ? std::nullopt
+                                        : GIMISteps::parsedResource(parser->parseData(), resource);
+                        for (const auto& [k, v] : keys.value_or(std::vector<std::pair<std::string, std::string>>{})) {
+                            if (StringTools::equalsIgnoreCase(k, key)) {
+                                return v;
+                            }
+                        }
+                        return std::nullopt;
+                    };
                     auto fileOf = [&](const std::string& resource) {
                         const auto found = resource.empty() ? templates.end() : templates.find(resource);
                         const std::optional<std::string> file = (found == templates.end() || found->second == nullptr)
-                            ? std::nullopt : found->second->firstVal(IniKeywords::Filename);
+                            ? parsedKeyOf(resource, IniKeywords::Filename) : found->second->firstVal(IniKeywords::Filename);
                         return (!file.has_value() || file->empty()) ? std::string() : FileService::absPathOfRelPath(*file, folder);
                     };
 
@@ -535,15 +555,41 @@ namespace AGRemapCore {
                     auto bytesPerIndexOf = [&](const std::string& resource) -> std::size_t {
                         const auto found = resource.empty() ? templates.end() : templates.find(resource);
                         if (found == templates.end() || found->second == nullptr) {
-                            return 4;
+                            const std::optional<std::string> format = parsedKeyOf(resource, IniKeywords::Format);
+                            return format.has_value() ? IbFile::bytesPerIndexOf(*format) : 4;
                         }
                         return IbFile::bytesPerIndexOf(found->second->firstVal(IniKeywords::Format).value_or(""));
                     };
 
+                    // The .ini's sections, then each root the parser's graphs hold that the .ini does not -- a slot it
+                    // adopted from a sibling .ini (GIMISteps::AdoptedVar), a section it invented for an object the mod
+                    // has none for -- in the order of its objects. Those are read from the graph that holds them
+                    std::vector<std::pair<std::string, const Template*>> sections;
+                    for (const auto& entry : templates) {
+                        sections.emplace_back(entry.first, entry.second.get());
+                    }
+                    graphRoots_.clear();
+                    if (const auto* parser = this->getParser()) {
+                        for (const auto& [modObj, graph] : parser->commandGraphs()) {
+                            if (graph == nullptr) {
+                                continue;
+                            }
+                            for (const std::string& rootName : graph->roots()) {
+                                const Template* root = graph->getSection(rootName, false);
+                                if (root == nullptr || templates.find(rootName) != templates.end()
+                                        || graphRoots_.count(rootName) != 0) {
+                                    continue;
+                                }
+                                sections.emplace_back(rootName, root);
+                                graphRoots_[rootName] = graph;
+                            }
+                        }
+                    }
+
                     for (const GIMIMergeFixerConfig::Component& component : config_.components) {
                         ComponentFiles files;
 
-                        for (const auto& entry : templates) {
+                        for (const auto& entry : sections) {
                             if (entry.second == nullptr) {
                                 continue;
                             }
@@ -2594,7 +2640,7 @@ namespace AGRemapCore {
                         // member's -- right while every member reads the same textures. A component
                         // A member that binds no textures of its own breaks it: the game draws such
                         // a slot with the game's own atlas, so the parser downloads that donor
-                        // (GIMIComponentParserConfig::Slot::textureDonor) and the member ends up on
+                        // (GIMIComponentParser::Slot::textureDonor) and the member ends up on
                         // a different texture from the representative. Binding the representative's
                         // for both aimed one mod's eye UVs at a repainted 4096x2048 atlas and
                         // another mod's hair at a bunny costume (2026-09-14).
@@ -3171,9 +3217,17 @@ namespace AGRemapCore {
                     if (iniFile == nullptr) {
                         return {};
                     }
+                    const auto inGraph = graphRoots_.find(section);
+                    if (inGraph != graphRoots_.end() && inGraph->second != nullptr) {
+                        return GraphCollect<>::rowsOf(*inGraph->second, key);
+                    }
                     auto graph = iniFile->sectionGraph(section);
                     return GraphCollect<>::rowsOf(graph, key);
                 }
+
+                // Each root the parser's graphs hold that the .ini does not (an adopted slot, an invented section),
+                // and the graph holding it
+                std::unordered_map<std::string, GIMIParser<>::Graph*> graphRoots_;
 
                 // The first of #valsThroughRun's values
                 std::optional<std::string> firstValThroughRun(const std::string& section, const std::string& key) {

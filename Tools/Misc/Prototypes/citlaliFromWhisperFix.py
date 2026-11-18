@@ -2,8 +2,8 @@
 # ===== citlaliFromWhisperFix (prototype v1) =====
 #
 # CitlaliWhisperofStars -> Citlali: a skin of THREE components (Body, Bangs, Eyes) back onto a
-# character of one mesh. Built FROM the library -- the whole fix is a GIMIComponentParserConfig
-# handed to makeGIMIComponentParser and a GIMIMergeFixerConfig handed to makeGIMIMergeFixer, the
+# character of one mesh. Built FROM the library -- the whole fix is a GIMIComponentParser.Table
+# handed to GIMIComponentParser.parser and a GIMIMergeFixerConfig handed to makeGIMIMergeFixer, the
 # factories YelanTranquil -> Yelan and BennettAdventure -> Bennett are compiled from, registered
 # through CppStrategyOverrides and run by RemapService. So the port is a transcription of the two
 # configs below into IniParseData/CitlaliWhisperofStars/ and IniFixData/CitlaliWhisperofStars/.
@@ -23,7 +23,7 @@
 #     slot (Body D) UP, and issues ORFix. Default Plain: 1588 files over ten mods, five of them through
 #     this template, byte-identical before and after.
 #   * GIMIMergeFixerConfig::downloadPrefix is bound (it was only reachable from C++).
-#   * GIMIComponentParserConfig::Slot::donorNormalMap: a borrowing slot (the Bangs, the Eyes) fetched
+#   * GIMIComponentParser::Slot::donorNormalMap: a borrowing slot (the Bangs, the Eyes) fetched
 #     only its donor's diffuse and light map, so on a normal-map target it drew with whatever normal
 #     map the game had bound.
 #   * A merged member is compared with the textures BOUND before it, not the representative's: the
@@ -164,8 +164,8 @@ def bandMove(diffusePath: str):
     return edit
 
 
-def parserConfig() -> "FRB.GIMIComponentParserConfig":
-    config = FRB.GIMIComponentParserConfig()
+def parserConfig() -> "FRB.GIMIComponentParser.Table":
+    config = FRB.GIMIComponentParser.Table()
     config.modTypeId = FRB.ModTypeId.CitlaliWhisperofStars
     config.downloadCharFolder = "CitlaliWhisperofStars"
     config.downloadVersionFolder = "6_7"
@@ -173,7 +173,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
 
     components = []
     for name, (vertexCount, texcoordStride) in Components.items():
-        component = FRB.GIMIComponentParserConfig.Component()
+        component = FRB.GIMIComponentParser.Component()
         component.name = name
         component.modTypeName = SrcName + name
         component.texcoordStride = texcoordStride
@@ -183,7 +183,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
         for comp, slotName, index, layout, _, _, donor in Slots:
             if (comp != name):
                 continue
-            slot = FRB.GIMIComponentParserConfig.Slot()
+            slot = FRB.GIMIComponentParser.Slot()
             slot.name = slotName
             slot.index = index
             if (layout == "normal"):
@@ -266,7 +266,7 @@ def main():
     args = parser.parse_args()
 
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMIComponentParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, FRB.GIMIComponentParser.parser(parserConfig()))
     FRB.CppStrategyOverrides.setFixer(SrcName, DstName, FRB.makeGIMIMergeFixer(fixerConfig(not args.noBands)))
 
     folder = os.path.abspath(args.mod)

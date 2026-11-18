@@ -24,7 +24,7 @@ namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::bennettAdventure5_7() {
         // The second parser for a skin of SEVERAL components, and the same shape as YelanTranquil's
-        // -- see makeGIMIComponentParser. Only what BennettAdventure does differently lives here.
+        // -- see GIMIComponentParser::parser. Only what BennettAdventure does differently lives here.
         //
         // Every value below was read off her own identity mod (the game's model as a mod, built by
         // Tools/Misc/Prototypes/identityMod.py) and her asset dump, and each component's hashes are
@@ -40,7 +40,7 @@ namespace AGRemapCore {
         // sections both bind Body slot A's diffuse and lightmap -- so a mod may leave those sections
         // with an ib and nothing else, and downloading a texture for them would bind one the game
         // never had there. Hence the "Body;A" donor on both.
-        GIMIComponentParserConfig config{};
+        GIMIComponentParser::Table config{};
         config.modTypeId = ModTypeId::BennettAdventure;
         config.downloadCharFolder = "BennettAdventure";
         config.downloadVersionFolder = "5_7";
@@ -50,7 +50,7 @@ namespace AGRemapCore {
         // 833824 / 32, 79744 / 32 and 6464 / 32. They are what a mod MISSING the component is fixed
         // from -- IniFile::fix runs before the downloads are fetched, so the count cannot be
         // measured then. An NSFW body edit measured on 2026-09-15 carries no Eye sections at all.
-        GIMIComponentParserConfig::Component body{};
+        GIMIComponentParser::Component body{};
         body.name = "Body";
         body.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureBody);
         body.texcoordStride = 20;
@@ -61,14 +61,14 @@ namespace AGRemapCore {
         // Stride 12, not 20: her Bang and her Eye carry no second UV set where her Body does
         // (29904 / 2492 and 2424 / 202, against the Body's 521140 / 26057). Getting this wrong is
         // invisible in the output and renders as blank white -- every UV read 8 bytes late.
-        GIMIComponentParserConfig::Component bang{};
+        GIMIComponentParser::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureBang);
         bang.texcoordStride = 12;
         bang.vertexCount = 2492;
         bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, "Body;A"}};
 
-        GIMIComponentParserConfig::Component eye{};
+        GIMIComponentParser::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureEye);
         eye.texcoordStride = 12;
@@ -77,7 +77,7 @@ namespace AGRemapCore {
 
         config.components = {std::move(body), std::move(bang), std::move(eye)};
 
-        return makeGIMIComponentParser(std::move(config));
+        return GIMIComponentParser::parser(std::move(config));
     }
 
 

@@ -55,6 +55,7 @@ from .test_ParseSteps import ParseStepsTest
 from .test_IniBuilders import IniParseBuilderTest, IniFixBuilderTest, IniRemoveBuilderTest
 from .test_StrategyOverrides import StrategyOverridesTest
 from .test_GIMIClassicFixer import GIMIClassicFixerTest
+from .test_GIMIComponentParser import GIMIComponentParserTest
 from .test_GIMIComponentBuilders import GIMIComponentBuildersTest
 from .test_GIMISectionClassifier import GIMISectionClassifierTest
 from .test_GIMIObjPartFilter import GIMIObjPartFilterTest
@@ -214,6 +215,7 @@ __all__ += ["BaseIniParserTest", "GIMISectionClassifierTest", "GIMIObjPartFilter
 __all__ += ["IniParseBuilderTest", "IniFixBuilderTest", "IniRemoveBuilderTest"]
 __all__ += ["StrategyOverridesTest"]
 __all__ += ["GIMIClassicFixerTest"]
+__all__ += ["GIMIComponentParserTest"]
 __all__ += ["GIMIComponentBuildersTest"]
 __all__ += ["BaseIniFixerTest"]
 __all__ += ["NeuvilletteTemplateOptionsTest"]

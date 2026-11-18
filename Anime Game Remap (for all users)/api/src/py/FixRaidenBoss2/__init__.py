@@ -194,9 +194,8 @@ from .core import IniNamingTools
 from .core import GIMIClassicFixer
 from .core import GIMIClassicParser
 from .core import GIMISteps
-from .core import GIMIComponentParserConfig
+from .core import GIMIComponentParser
 from .core import GIMIMergeFixerConfig
-from .core import makeGIMIComponentParser
 from .core import makeGIMIMergeFixer
 from .core import SideMeshes
 from .core import WWMITextureFacts
@@ -418,7 +417,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "BaseIniPartEdit", "BaseIniGraphPartEdit", "BaseRegEdit", "RegAdd", "RegAssetRemap", "RegNewVals", "RegRemap", "RegRemove",
            "GIMIObjPartFilter", "IniNamingTools",
            "GIMIClassicFixer", "GIMIClassicParser", "GIMISteps",
-           "GIMIComponentParserConfig", "GIMIMergeFixerConfig", "makeGIMIComponentParser", "makeGIMIMergeFixer", "SideMeshes",
+           "GIMIComponentParser", "GIMIMergeFixerConfig", "makeGIMIMergeFixer", "SideMeshes",
            "WWMITextureFacts", "WWMINames", "LynaeData", "WWMIParserConfig", "WWMIFixerConfig", "makeWWMIParser", "makeWWMIFixer", "CppIniFixFactory", "CppIniParseFactory",
            "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
            "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",

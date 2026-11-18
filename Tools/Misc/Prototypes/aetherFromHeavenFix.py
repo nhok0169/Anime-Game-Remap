@@ -2,7 +2,7 @@
 # ===== aetherFromHeavenFix (prototype) =====
 #
 # AetherHeaven ("As Heaven and Earth Are Made Anew", 6.3) -> Aether, as NOTHING BUT A CONFIG: a
-# GIMIComponentParserConfig and a GIMIMergeFixerConfig handed to the bound makeGIMIComponentParser /
+# GIMIComponentParser.Table and a GIMIMergeFixerConfig handed to the bound GIMIComponentParser.parser /
 # makeGIMIMergeFixer -- the same factories the compiled rows will call -- registered on CppStrategyOverrides and run by
 # RemapService. The reverse of aetherHeavenFix.py, and lumineFromHeavenFix.py with one target object fewer (Aether has
 # no dress); the port is a transcription of the two configs.
@@ -102,8 +102,8 @@ CoatRadialExtra = [103, 104]
 SplitSlots = [("Head#hair", "Head", [(0, 40)], "head")]
 
 
-def parserConfig() -> "FRB.GIMIComponentParserConfig":
-    config = FRB.GIMIComponentParserConfig()
+def parserConfig() -> "FRB.GIMIComponentParser.Table":
+    config = FRB.GIMIComponentParser.Table()
     config.modTypeId = FRB.ModTypeId.AetherHeaven
     config.downloadCharFolder = "AetherHeaven"
     config.downloadVersionFolder = "6_3"
@@ -111,7 +111,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
 
     components = []
     for name, (vertexCount, texcoordStride) in Components.items():
-        component = FRB.GIMIComponentParserConfig.Component()
+        component = FRB.GIMIComponentParser.Component()
         component.name = name
         component.modTypeName = ModTypeNames[name]
         component.texcoordStride = texcoordStride
@@ -121,7 +121,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
         for comp, slotName, index, layout, _, _, donor in Slots:
             if (comp != name):
                 continue
-            slot = FRB.GIMIComponentParserConfig.Slot()
+            slot = FRB.GIMIComponentParser.Slot()
             slot.name = slotName
             slot.index = index
             if (layout == "normal"):
@@ -139,7 +139,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
     config.components = components
 
     # A slot written in the GAME's register order (an Eye binding only `ps-t1 = ...Diffuse`) is read by its names --
-    # LumineHeaven's dark eyes, GIMIComponentParserConfig::downloadsByName.
+    # LumineHeaven's dark eyes, GIMIComponentParser::Table::downloadsByName.
     config.downloadsByName = True
     return config
 
@@ -317,7 +317,7 @@ def main():
     SidePull = args.sidePull
 
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMIComponentParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, FRB.GIMIComponentParser.parser(parserConfig()))
     FRB.CppStrategyOverrides.setFixer(SrcName, DstName, FRB.makeGIMIMergeFixer(
         fixerConfig(args.headAlpha, args.headHairBand, args.bodyBand, not args.noSplitHair)))
 

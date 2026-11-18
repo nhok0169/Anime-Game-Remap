@@ -312,6 +312,36 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             A key a binding has to come BEFORE to cover a root -- for a COVER only. **Default**: ``std::nullopt``, a
+             binding anywhere on a path covers it :raw-html:`<br />` :raw-html:`<br />`
+
+             The usual one is ``drawindexed``: a `section`_ that DRAWS before it binds a texture draws with whatever
+             was bound before it, so for that draw the texture is missing however the section continues. With this
+             set, a root whose first part holding either key has this key first (or this key and no binding) counts as
+             uncovered, and the cover lands at its top, where the section's own binding still overrides it for the
+             draws after it. Read off each root's own `section`_, part by part, as \ref coverRegs are
+             @endrst
+             */
+            std::optional<K> bindBefore;
+
+            /**
+             * @brief
+             @rst
+             Whether 'section' reaches 'key' before it binds 'reg' -- the test \ref bindBefore makes: in the first of
+             its parts holding either, 'key' comes first (within the part too)
+             @endrst
+             *
+             * @param section The `section`_ to walk
+             * @param reg The register
+             * @param key The key the binding has to come before
+             *
+             * @return Whether 'key' comes before the binding
+             */
+            static bool reachesBefore(const Section& section, const K& reg, const K& key);
+
+            /**
+             * @brief
+             @rst
              Whether 'part' carries 'kvp' -- the test \ref skipWhen makes: its key with a value equal to
              the `KVP`_'s, stripped and case-insensitively for ``std::string`` values
              @endrst
@@ -563,13 +593,18 @@ namespace AGRemapCore {
              *
              * @param skipRoots Roots never to cover, eg. \ref rootsWithReg for \ref onlyWhenAbsent. **Default**: ``nullptr``, none
              * @param countMissingElse See \ref countMissingElse. **Default**: ``false``
+             * @param coverDecided Whether the caller has already decided which roots the register leaves
+             *        uncovered (\ref coverOnlyUncovered, \ref coverRegs, \ref bindBefore) and passed the covered
+             *        ones as 'skipRoots': the cover then fills every other root, without testing the register
+             *        again. **Default**: ``false``
              *
              * @return The same graph that was passed in, with its roots covered
              */
             static Graph& addCover(Graph& graph, const K& reg, const FillMissingFunc& fillMissing,
                                     const PartSelection& selection = {},
                                     const std::unordered_set<std::string>* skipRoots = nullptr,
-                                    bool countMissingElse = false);
+                                    bool countMissingElse = false,
+                                    bool coverDecided = false);
 
             /**
              * @brief
@@ -597,13 +632,18 @@ namespace AGRemapCore {
              *
              * @param skipRoots Roots never to cover, eg. \ref rootsWithReg for \ref onlyWhenAbsent. **Default**: ``nullptr``, none
              * @param countMissingElse See \ref countMissingElse. **Default**: ``false``
+             * @param coverDecided Whether the caller has already decided which roots the register leaves
+             *        uncovered (\ref coverOnlyUncovered, \ref coverRegs, \ref bindBefore) and passed the covered
+             *        ones as 'skipRoots': the cover then fills every other root, without testing the register
+             *        again. **Default**: ``false``
              *
              * @return The same graph that was passed in, with its roots covered
              */
             static Graph& addBottomCover(Graph& graph, const K& reg, const FillMissingFunc& fillMissing,
                                           const PartSelection& selection = {},
                                           const std::unordered_set<std::string>* skipRoots = nullptr,
-                                          bool countMissingElse = false);
+                                          bool countMissingElse = false,
+                                          bool coverDecided = false);
 
             /**
              * @brief

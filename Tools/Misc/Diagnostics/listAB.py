@@ -5,7 +5,11 @@
 # of each mod folder -- one with the library's own fix, one with the list file's `fix(folder, downloadMode)` -- and
 # compares every file the two leave behind, byte for byte.
 #
-#   py -3 listAB.py <list file> <mod folder> [<mod folder> ...] [--download Normal|Disabled] [--keep]
+#   py -3 listAB.py <list file> <mod folder> [<mod folder> ...] [--download Normal|Disabled] [--keep] [--processes]
+#
+# --processes fixes each side of each folder in a process of its own. A fix of a multi-component skin onto its one-mesh
+# character (makeGIMIMergeFixer) names its merged buffers uniquely WITHIN a process -- the second fix of the same mod
+# writes `<name>_B.buf` -- so without it the compiled fix differs from itself.
 #
 # The list file uses nothing but the API; this harness only puts the repo's built API first on the path (or
 # AG_REMAP_REPO's, set to an api/src/py folder) and imports the list file. A list file gives SOURCE and TARGET (mod type
@@ -15,9 +19,11 @@
 import argparse
 import filecmp
 import importlib.util
+import json
 import os
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 
@@ -50,18 +56,44 @@ def _compiled(folder, listFile, downloadMode):
     return service.stats
 
 
+class _Stats:
+    """what a fix in another process reported: its fixed and skipped .ini files"""
+    class Ini:
+        def __init__(self, fixed, skipped):
+            self.fixed, self.skipped = fixed, skipped
+
+    def __init__(self, data):
+        self.ini = _Stats.Ini(data["fixed"], data["skipped"])
+
+
+def _inProcess(side, listFile, folder, download):
+    """fixes 'folder' with 'side' ("compiled" or "list") in a process of its own"""
+    out = subprocess.run([sys.executable, os.path.abspath(__file__), listFile, folder, "--download", download,
+                          "--side", side], capture_output = True, text = True)
+    if out.returncode != 0:
+        raise RuntimeError("the {} fix of {} failed:\n{}".format(side, folder, out.stderr))
+    return _Stats(json.loads(out.stdout.strip().splitlines()[-1]))
+
+
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("listFile")
     args.add_argument("folders", nargs = "+")
     args.add_argument("--download", default = "Normal")
     args.add_argument("--keep", action = "store_true")
+    args.add_argument("--processes", action = "store_true")
+    args.add_argument("--side", default = None)          # internal: fix the one folder with one side, print its stats
     args = args.parse_args()
 
     spec = importlib.util.spec_from_file_location("listFile", args.listFile)
     listFile = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(listFile)
     downloadMode = getattr(FRB.DownloadMode, args.download)
+
+    if args.side is not None:
+        stats = (_compiled if args.side == "compiled" else lambda f, _l, d: listFile.fix(f, d))(args.folders[0], listFile, downloadMode)
+        print(json.dumps({"fixed": list(stats.ini.fixed), "skipped": {k: str(v) for k, v in stats.ini.skipped.items()}}))
+        return 0
 
     work = tempfile.mkdtemp(prefix = "listAB_")
     failed = 0
@@ -71,8 +103,12 @@ def main():
         for copy in copies:
             shutil.copytree(folder, copy)
 
-        compiled = _compiled(copies[0], listFile, downloadMode)
-        listed = listFile.fix(copies[1], downloadMode)
+        if args.processes:
+            compiled = _inProcess("compiled", args.listFile, copies[0], args.download)
+            listed = _inProcess("list", args.listFile, copies[1], args.download)
+        else:
+            compiled = _compiled(copies[0], listFile, downloadMode)
+            listed = listFile.fix(copies[1], downloadMode)
         for stats, side in ((compiled, "compiled"), (listed, "list")):
             for path, err in list(stats.ini.skipped.items()):
                 print("      SKIPPED ({}) {}: {}".format(side, os.path.basename(path), err))

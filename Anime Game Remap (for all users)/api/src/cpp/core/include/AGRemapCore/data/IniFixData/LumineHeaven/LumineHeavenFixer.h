@@ -28,7 +28,7 @@ namespace AGRemapCore {
      The SEVENTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
      :cpp:class:`LumineFixer`'s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
      :cpp:class:`LumineHeavenParser`. One parser option came out of it -- downloads that follow a slot's resource
-     names (``GIMIComponentParserConfig::downloadsByName``)
+     names (``GIMIComponentParser::Table::downloadsByName``)
      @endrst
      */
     class LumineHeavenFixer {

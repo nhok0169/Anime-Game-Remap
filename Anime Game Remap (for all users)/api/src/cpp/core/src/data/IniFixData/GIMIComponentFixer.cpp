@@ -429,11 +429,16 @@ namespace AGRemapCore {
                         sections.emplace_back(entry.first, entry.second.get());
                     }
                     adoptedRoots_.clear();
-                    if (auto* gimiParser = dynamic_cast<GIMIParser<>*>(this->getParser())) {
-                        const auto* adoptions = gimiParser->parseData().variables().find<std::vector<GIMISteps::Adoption>>(
+                    if (const auto* parser = this->getParser()) {
+                        // the parser's graphs through the base, so a parser built in Python is read too
+                        const auto graphs = parser->commandGraphs();
+                        const auto* adoptions = parser->parseData().variables().find<std::vector<GIMISteps::Adoption>>(
                             GIMISteps::AdoptedVar);
                         for (const GIMISteps::Adoption& adoption : adoptions == nullptr ? std::vector<GIMISteps::Adoption>{} : *adoptions) {
-                            GIMIParser<>::Graph* graph = gimiParser->getCommandGraph(GIMIParser<>::ModObj("", adoption.obj));
+                            const auto found = std::find_if(graphs.begin(), graphs.end(), [&adoption](const auto& entry) {
+                                return entry.first == GIMIParser<>::ModObj(adoption.component, adoption.obj);
+                            });
+                            GIMIParser<>::Graph* graph = found == graphs.end() ? nullptr : found->second;
                             const Template* root = graph == nullptr ? nullptr : graph->getSection(adoption.root, false);
                             if (root != nullptr) {
                                 sections.emplace_back(adoption.root, root);

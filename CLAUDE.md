@@ -228,7 +228,7 @@ downloads). The two characters draw DIFFERENT face meshes, so a face atlas canno
 either way (the lashes vanished when it was). Yaoyao's head fix was half right here: the diffuse alpha (orange hair
 without it) yes, the band move (it gilded her hair) no. Older mods' metal map at `ps-t2` needs `SourceLayout::Plain`. And a
 skin mod written in the game's register order got a doubled role from a per-register download (dark eyes on Lumine):
-`GIMIComponentParserConfig::downloadsByName`, new and off by default. **The maintainer's first check (2026-09-30) found
+`GIMIComponentParser::Table::downloadsByName`, new and off by default. **The maintainer's first check (2026-09-30) found
 two more, both general:** a mirrored inner layer pokes through a coat that models its own lining (grey polygons;
 `Component::mirrorBackedReach` gives a triangle with a layer facing the other way right behind it no twin), and a skin
 slot holding cloth beside hair went to her head draw, which shades everything as hair (white sleeves yellow in shade;
@@ -602,6 +602,14 @@ as CONVENIENCE classes on the condition that each has an acceptance test USING i
 compared with the literal ones (all identical to the compiled fix, 2026-11-18). See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS ONE LIST OVER A TABLE", which also
 maps every old config field and step to its table field for reading older notes.
+**AND THE SKIN PARSER (2026-11-18): `GIMIComponentParser`, one list over a table, for the eight multi-component GI
+sources.** `makeGIMIComponentParser` / `GIMIComponentParserConfig` are gone; the merge fixer now declares the parser's
+downloads itself (`GIMISteps::declareDownloads`) and reads the roots the parser's graphs hold, so no parser writes into the
+`.ini`. `declareDownloads` declares a resource ONCE over every object naming it (a donor slot's download is the borrowing
+slots' too), and `RegFillMissing::bindBefore` replaced the parser's draw-before-bind rule. Acceptance:
+`Tools/Misc/Prototypes/yelanList.py` / `yelanTable.py` (YelanTranquil -> Yelan's parser, compiled fixer), compared with
+`listAB.py --processes`. See [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "THE SKIN PARSER IS ONE LIST
+TOO".
 **AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
 `GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
 maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a
@@ -1609,7 +1617,7 @@ binding -- `parseIniReplaceVals` walked a reference into a temporary, silent on 
 under GCC 13 -- fixed; see Architecture's pybind gotchas. **Confirmed in game on 2026-09-13.**
 **AND SO IS THE REVERSE (2026-09-14): `YelanTranquil -> Yelan` IS THE THIRD FIXER TEMPLATE.**
 `makeGIMIMergeFixer` is to a multi-component SOURCE on a one-mesh target what
-`makeGIMIComponentFixer` is to the other direction, with `makeGIMIComponentParser` beside it and
+`makeGIMIComponentFixer` is to the other direction, with `GIMIComponentParser::parser` beside it and
 `VGComponentMerge` / `VGMergeGroupResource` / `VGMergeGroupResBuilder` mirroring the split trio
 in core. Always ONE `.ini` group out. Four findings are written up in Creating Remaps' "The
 reverse direction is COMPILED TOO", and the first is the one to read before any of it:

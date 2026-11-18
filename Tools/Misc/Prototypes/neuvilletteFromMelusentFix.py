@@ -1,8 +1,8 @@
 #
 # ===== neuvilletteFromMelusentFix (prototype) =====
 #
-# NeuvilletteMelusent ("Melusent Gift", 6.3) -> Neuvillette, as NOTHING BUT A CONFIG: a GIMIComponentParserConfig
-# and a GIMIMergeFixerConfig handed to the bound makeGIMIComponentParser / makeGIMIMergeFixer -- the same factories
+# NeuvilletteMelusent ("Melusent Gift", 6.3) -> Neuvillette, as NOTHING BUT A CONFIG: a GIMIComponentParser.Table
+# and a GIMIMergeFixerConfig handed to the bound GIMIComponentParser.parser / makeGIMIMergeFixer -- the same factories
 # the compiled rows will call -- registered on CppStrategyOverrides and run by RemapService. The reverse of
 # neuvilletteMelusentFix.py; the port is a transcription of the two configs.
 #
@@ -79,8 +79,8 @@ ModTypeNames = {"": "NeuvilletteMelusentMain", "Coat": "NeuvilletteMelusentCoat"
                 "Bang": "NeuvilletteMelusentBang", "Eye": "NeuvilletteMelusentEye"}
 
 
-def parserConfig() -> "FRB.GIMIComponentParserConfig":
-    config = FRB.GIMIComponentParserConfig()
+def parserConfig() -> "FRB.GIMIComponentParser.Table":
+    config = FRB.GIMIComponentParser.Table()
     config.modTypeId = FRB.ModTypeId.NeuvilletteMelusent
     config.downloadCharFolder = "NeuvilletteMelusent"
     config.downloadVersionFolder = "6_3"
@@ -88,7 +88,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
 
     components = []
     for name, (vertexCount, texcoordStride) in Components.items():
-        component = FRB.GIMIComponentParserConfig.Component()
+        component = FRB.GIMIComponentParser.Component()
         component.name = name
         component.modTypeName = ModTypeNames[name]
         component.texcoordStride = texcoordStride
@@ -98,7 +98,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
         for comp, slotName, index, layout, _, _, donor in Slots:
             if (comp != name):
                 continue
-            slot = FRB.GIMIComponentParserConfig.Slot()
+            slot = FRB.GIMIComponentParser.Slot()
             slot.name = slotName
             slot.index = index
             if (layout == "normal"):
@@ -218,7 +218,7 @@ def main():
         applyVgMoves(MainCuffsOnForearm, "")
 
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMIComponentParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, FRB.GIMIComponentParser.parser(parserConfig()))
     FRB.CppStrategyOverrides.setFixer(SrcName, DstName, FRB.makeGIMIMergeFixer(fixerConfig()))
 
     folder = os.path.abspath(args.mod)

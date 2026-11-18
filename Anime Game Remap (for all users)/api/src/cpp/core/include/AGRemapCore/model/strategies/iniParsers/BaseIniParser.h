@@ -151,6 +151,19 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The graph of each mod object the parser sorted the ``.ini`` into, with the `sections`_ its steps made or
+             adopted that the ``.ini`` itself does not hold -- a borrowed view, for a fixer reading what the parser left.
+             None by default; :cpp:func:`GIMIParser::commandGraphs` gives a GIMI parser's, whether it was built in C++ or
+             in `Python`_
+             @endrst
+             */
+            virtual std::vector<std::pair<typename GraphGroup::ModObj, typename GraphGroup::Graph*>> commandGraphs() const {
+                return {};
+            }
+
+            /**
+             * @brief
+             @rst
              What this parser learned about its ``.ini`` file that a fixer needs -- see
              :cpp:class:`IniParseData`. A parser that records nothing leaves its defaults
              @endrst

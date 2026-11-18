@@ -63,6 +63,28 @@ namespace AGRemapCore {
     }
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    bool RegFillMissing<K, V, KeyHash, KeyEqual>::reachesBefore(const Section& section, const K& reg, const K& key) {
+        for (const auto& part : section.parts()) {
+            const auto* content = dynamic_cast<const ContentPart*>(part.get());
+            if (content == nullptr) {
+                continue;
+            }
+
+            // within the part too: a section that draws and then binds writes both in one part
+            const auto bindings = content->getValsWithInds(reg);
+            const auto reached = content->getValsWithInds(key);
+            if (!reached.empty() && (bindings.empty() || reached.front().first < bindings.front().first)) {
+                return true;
+            }
+            if (!bindings.empty()) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     bool RegFillMissing<K, V, KeyHash, KeyEqual>::partHasKVP(const ContentPart& part, const std::pair<K, V>& kvp) {
         for (const V& val : part.getVals(kvp.first)) {
             if constexpr (std::is_same_v<V, std::string>) {
@@ -317,7 +339,7 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::Graph& RegFillMissing<K, V, KeyHash, KeyEqual>::addCover(
             Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection,
-            const std::unordered_set<std::string>* skipRoots, bool countMissingElse) {
+            const std::unordered_set<std::string>* skipRoots, bool countMissingElse, bool coverDecided) {
         if (!fillMissing) {
             return graph;
         }
@@ -332,7 +354,8 @@ namespace AGRemapCore {
             }
         }
 
-        if (!needCover) {
+        // a caller that decided coverage itself (bindBefore can call a root uncovered that binds the register)
+        if (!needCover && !coverDecided) {
             return graph;
         }
 
@@ -450,7 +473,7 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::Graph& RegFillMissing<K, V, KeyHash, KeyEqual>::addBottomCover(
             Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection,
-            const std::unordered_set<std::string>* skipRoots, bool countMissingElse) {
+            const std::unordered_set<std::string>* skipRoots, bool countMissingElse, bool coverDecided) {
         if (!fillMissing) {
             return graph;
         }
@@ -465,7 +488,8 @@ namespace AGRemapCore {
             }
         }
 
-        if (!needCover) {
+        // a caller that decided coverage itself (bindBefore can call a root uncovered that binds the register)
+        if (!needCover && !coverDecided) {
             return graph;
         }
 
@@ -560,12 +584,24 @@ namespace AGRemapCore {
             skipRoots = rootsWithReg(graph, reg, selection);
         }
 
-        // What counts as covering a root: the register, or any of coverRegs -- see coverRegs and coverOnlyUncovered
-        if (fillMode != RegFillMissingMode::FillMissing && (coverOnlyUncovered || !coverRegs.empty())) {
-            std::unordered_map<std::string, bool> covered = graph.rootsAreFullyCovered(reg, countMissingElse);
+        // What counts as covering a root: the register, or any of coverRegs -- see coverRegs and coverOnlyUncovered --
+        // bound before bindBefore when that is set
+        if (fillMode != RegFillMissingMode::FillMissing && (coverOnlyUncovered || !coverRegs.empty() || bindBefore.has_value())) {
+            const auto boundInTime = [&graph, this](const std::string& root, const K& bound) {
+                if (!bindBefore.has_value()) {
+                    return true;
+                }
+                const Section* section = graph.getSection(root, false);
+                return section == nullptr || !reachesBefore(*section, bound, *bindBefore);
+            };
+
+            std::unordered_map<std::string, bool> covered;
+            for (const auto& [root, byReg] : graph.rootsAreFullyCovered(reg, countMissingElse)) {
+                covered[root] = byReg && boundInTime(root, reg);
+            }
             for (const K& cover : coverRegs) {
                 for (const auto& [root, byCover] : graph.rootsAreFullyCovered(cover, countMissingElse)) {
-                    covered[root] = covered[root] || byCover;
+                    covered[root] = covered[root] || (byCover && boundInTime(root, cover));
                 }
             }
 
@@ -582,6 +618,10 @@ namespace AGRemapCore {
         }
         const std::unordered_set<std::string>* skip = skipRoots.empty() ? nullptr : &skipRoots;
 
+        // the coverage decided above, by coverOnlyUncovered / coverRegs / bindBefore, which the cover does not test again
+        const bool coverDecided = fillMode != RegFillMissingMode::FillMissing
+                                  && (coverOnlyUncovered || !coverRegs.empty() || bindBefore.has_value());
+
         // A part carrying skipWhen's KVP is never handed to the filler.
         FillMissingFunc fill = fillMissing;
         if (skipWhen.has_value() && fill) {
@@ -593,9 +633,9 @@ namespace AGRemapCore {
         }
 
         if (fillMode == RegFillMissingMode::TopdownCover) {
-            addCover(graph, reg, fill, selection, skip, countMissingElse);
+            addCover(graph, reg, fill, selection, skip, countMissingElse, coverDecided);
         } else if (fillMode == RegFillMissingMode::BottomCover) {
-            addBottomCover(graph, reg, fill, selection, skip, countMissingElse);
+            addBottomCover(graph, reg, fill, selection, skip, countMissingElse, coverDecided);
         } else if (fillMode == RegFillMissingMode::FillMissing) {
             fillMissingGraph(graph, reg, fill, selection, everyMissingPart);
         }

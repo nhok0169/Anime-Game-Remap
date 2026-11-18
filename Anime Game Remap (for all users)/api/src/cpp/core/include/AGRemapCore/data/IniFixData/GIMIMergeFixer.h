@@ -185,7 +185,7 @@ namespace AGRemapCore {
              skin's name followed by :cpp:member:`name`, which is how :cpp:enum:`ModTypeId` names
              every component so far :raw-html:`<br />` :raw-html:`<br />`
 
-             The same field as ``GIMIComponentParserConfig::Component::modTypeName``, for a component
+             The same field as ``GIMIComponentParser::Component::modTypeName``, for a component
              that is not named that way: NeuvilletteMelusent's main mesh is the UNNAMED component
              ``""`` (its files are ``NeuvilletteMelusentHead.ib``, ``NeuvilletteMelusentBlend.buf``)
              and is filed as ``NeuvilletteMelusentMain``. Derived, the name would be the skin's own,
@@ -222,7 +222,7 @@ namespace AGRemapCore {
              component that is missing AND has no download to fall back on
 
              .. note::
-                The same number as the parse-side ``GIMIComponentParserConfig::Component::vertexCount``,
+                The same number as the parse-side ``GIMIComponentParser::Component::vertexCount``,
                 and for the same reason -- see that field for why it is not in :cpp:class:`VertexCounts`
              @endrst
              */
@@ -328,7 +328,7 @@ namespace AGRemapCore {
          * @brief
          @rst
          The source character's download prefix -- the same string the parse row gives
-         ``GIMIComponentParserConfig::downloadPrefix``, eg. ``"BennettAdventure"``
+         ``GIMIComponentParser::Table::downloadPrefix``, eg. ``"BennettAdventure"``
          :raw-html:`<br />` :raw-html:`<br />`
 
          A mod may carry none of a component at all: an NSFW body edit has no reason to touch a

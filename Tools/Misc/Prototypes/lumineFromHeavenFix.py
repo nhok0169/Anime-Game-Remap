@@ -2,7 +2,7 @@
 # ===== lumineFromHeavenFix (prototype) =====
 #
 # LumineHeaven ("As Heaven and Earth Are Made Anew", 6.3) -> Lumine, as NOTHING BUT A CONFIG: a
-# GIMIComponentParserConfig and a GIMIMergeFixerConfig handed to the bound makeGIMIComponentParser /
+# GIMIComponentParser.Table and a GIMIMergeFixerConfig handed to the bound GIMIComponentParser.parser /
 # makeGIMIMergeFixer -- the same factories the compiled rows will call -- registered on CppStrategyOverrides and run by
 # RemapService. The reverse of lumineHeavenFix.py, and the same shape as yaoyaoFromBambooFix.py (a skin of an unnamed
 # main mesh, a Bang and an Eye merged onto a one-mesh character); the port is a transcription of the two configs.
@@ -79,8 +79,8 @@ Components = {"": (31179, 12), "Bang": (2740, 12), "Eye": (246, 12)}
 ModTypeNames = {"": "LumineHeavenMain", "Bang": "LumineHeavenBang", "Eye": "LumineHeavenEye"}
 
 
-def parserConfig() -> "FRB.GIMIComponentParserConfig":
-    config = FRB.GIMIComponentParserConfig()
+def parserConfig() -> "FRB.GIMIComponentParser.Table":
+    config = FRB.GIMIComponentParser.Table()
     config.modTypeId = FRB.ModTypeId.LumineHeaven
     config.downloadCharFolder = "LumineHeaven"
     config.downloadVersionFolder = "6_3"
@@ -88,7 +88,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
 
     components = []
     for name, (vertexCount, texcoordStride) in Components.items():
-        component = FRB.GIMIComponentParserConfig.Component()
+        component = FRB.GIMIComponentParser.Component()
         component.name = name
         component.modTypeName = ModTypeNames[name]
         component.texcoordStride = texcoordStride
@@ -98,7 +98,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
         for comp, slotName, index, layout, _, _, donor in Slots:
             if (comp != name):
                 continue
-            slot = FRB.GIMIComponentParserConfig.Slot()
+            slot = FRB.GIMIComponentParser.Slot()
             slot.name = slotName
             slot.index = index
             if (layout == "normal"):
@@ -118,7 +118,7 @@ def parserConfig() -> "FRB.GIMIComponentParserConfig":
     # A slot written in the GAME's register order: LumineHeaven1's Eye binds only `ps-t1 = ...Diffuse`, where the skin's
     # 6.x eye shader reads the diffuse, and a download decided per register put the game's eye diffuse at ps-t0 beside it
     # -- read by position on Lumine, the game's iris drew and the mod's became the light map (dark eyes, 2026-09-29).
-    # LIBRARY GAP, filled: GIMIComponentParserConfig::downloadsByName.
+    # LIBRARY GAP, filled: GIMIComponentParser::Table::downloadsByName.
     config.downloadsByName = True
     return config
 
@@ -228,7 +228,7 @@ def main():
     Slots[2] = Slots[2][:4] + (args.bangTo,) + Slots[2][5:]
 
     FRB.CppStrategyOverrides.clear()
-    FRB.CppStrategyOverrides.setParser(SrcName, FRB.makeGIMIComponentParser(parserConfig()))
+    FRB.CppStrategyOverrides.setParser(SrcName, FRB.GIMIComponentParser.parser(parserConfig()))
     FRB.CppStrategyOverrides.setFixer(SrcName, DstName, FRB.makeGIMIMergeFixer(fixerConfig(args.headAlpha, args.headHairBand, not args.noSplitHair)))
 
     folder = os.path.abspath(args.mod)

@@ -23,7 +23,7 @@
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::yaoyaoBamboo6_3() {
-        // The sixth parser for a skin of SEVERAL components -- see makeGIMIComponentParser. Every value was read
+        // The sixth parser for a skin of SEVERAL components -- see GIMIComponentParser::parser. Every value was read
         // off the prototype (Tools/Misc/Prototypes/yaoyaoFromBambooFix.py), which stays the oracle, and it off the
         // skin's frame dump (FrameAnalysis-YaoyaoBamboo-2026-09-27-093332, giDrawTable.py):
         //
@@ -37,13 +37,13 @@ namespace AGRemapCore {
         // so a slot borrowing its textures names its donor ";Head", and its hashes are filed under YaoyaoBambooMain
         // (Component::modTypeName). Yaoyao reads no normal map, so a borrowing slot takes none of its donor's.
         // Counts off the download folder (Data/Mod Downloads/GI/YaoyaoBamboo/6_3); every Texcoord is 12 bytes.
-        GIMIComponentParserConfig config{};
+        GIMIComponentParser::Table config{};
         config.modTypeId = ModTypeId::YaoyaoBamboo;
         config.downloadCharFolder = "YaoyaoBamboo";
         config.downloadVersionFolder = "6_3";
         config.downloadPrefix = "YaoyaoBamboo";
 
-        GIMIComponentParserConfig::Component main{};
+        GIMIComponentParser::Component main{};
         main.name = "";
         main.modTypeName = ModTypeIdTools::getName(ModTypeId::YaoyaoBambooMain);
         main.texcoordStride = 12;
@@ -51,14 +51,14 @@ namespace AGRemapCore {
         main.slots = {{"Head", "0", "ps-t1", "ps-t2", "ps-t0", false},
                       {"Body", "43092", "ps-t1", "ps-t2", "ps-t0", false}};
 
-        GIMIComponentParserConfig::Component bang{};
+        GIMIComponentParser::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::YaoyaoBambooBang);
         bang.texcoordStride = 12;
         bang.vertexCount = 2829;
         bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, ";Head", false}};
 
-        GIMIComponentParserConfig::Component eye{};
+        GIMIComponentParser::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::YaoyaoBambooEye);
         eye.texcoordStride = 12;
@@ -67,7 +67,7 @@ namespace AGRemapCore {
 
         config.components = {std::move(main), std::move(bang), std::move(eye)};
 
-        return makeGIMIComponentParser(std::move(config));
+        return GIMIComponentParser::parser(std::move(config));
     }
 
 

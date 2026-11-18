@@ -328,6 +328,24 @@ there too -- for a cover only. For a role the mods of one character write at dif
 either layout's register means the mod brings its own. **Default**: empty
     )doc"));
 
+    cls.def_property("bindBefore", [](const PyRegFillMissing &self) -> py::object {
+        if (!self.bindBefore.has_value()) {
+            return py::none();
+        }
+        return py::str(*self.bindBefore);
+    }, [](PyRegFillMissing &self, const py::object &bindBefore) {
+        if (bindBefore.is_none()) {
+            self.bindBefore = std::nullopt;
+            return;
+        }
+        self.bindBefore = py::str(bindBefore).cast<std::string>();
+    }, py::doc(R"doc(
+Optional[:class:`str`]: A key a binding has to come BEFORE to cover a root -- for a cover only. The usual one is
+``"drawindexed"``: a `section`_ that draws before it binds a texture draws with whatever was bound before it, so a root
+whose first part holding either key has this key first counts as uncovered, and the cover lands at its top (where the
+section's own binding still overrides it for the draws after). **Default**: ``None``, a binding anywhere covers
+    )doc"));
+
     cls.def_property("countMissingElse", [](const PyRegFillMissing &self) {
         return self.countMissingElse;
     }, [](PyRegFillMissing &self, bool countMissingElse) {

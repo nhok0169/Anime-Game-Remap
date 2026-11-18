@@ -1435,7 +1435,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         // tex_<slot>_<role>. Here for a mod that recolours the skin by texture hash alone (`this = ...`),
         // which the classifier also knows the skin by (a texture hash one character alone claims
         // identifies it, see GlobalIniClassifiers) -- see
-        // GIMIComponentParserConfig, whose parser binds such an override in place of the
+        // GIMIComponentParser::Table, whose parser binds such an override in place of the
         // download for that slot.
         {{"6.7", "CharlotteHurlockBody", "tex_a_diffuse"}, "ef84e3a2"},
         {{"6.7", "CharlotteHurlockBody", "tex_a_lightmap"}, "568b4633"},

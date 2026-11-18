@@ -40,26 +40,42 @@ namespace AGRC = AGRemapCore;
 
 
 void initCppGIMIComponentBuilders(pybind11::module_ &m) {
-    // ------------------------------------------------------------------- the parser config
-    py::class_<AGRC::GIMIComponentParserConfig> parserConfig(m, "GIMIComponentParserConfig", R"doc(
-What one SKIN OF SEVERAL COMPONENTS looks like, for :func:`makeGIMIComponentParser`
+    // ------------------------------------------------------------------- the parser: GIMIComponentParser
+    py::class_<AGRC::GIMIComponentParser> parser(m, "GIMIComponentParser", R"doc(
+The PARSER of a GI skin made of SEVERAL components (``YelanTranquil``, ``BennettAdventure``, ...), as ONE list of the
+library's edits over the skin's data table -- the counterpart of :class:`GIMIClassicParser` for the skin, which
+:func:`makeGIMIMergeFixer` remaps back onto its one-mesh character
 
-A skin like ``YelanTranquil`` is a ``Body``, a ``Bang`` and an ``Eye`` with separate `blend`_,
-position, texcoord and ``ib`` buffers, and the asset tables file each component's hashes under that
-COMPONENT's mod type name. :meth:`GIMIClassicParser.parser` cannot express that --- its mod objects are
-all ``("", obj)``, its index map has the single key ``ib``, and its hash filter names one mod type.
+A skin like ``YelanTranquil`` is a ``Body``, a ``Bang`` and an ``Eye`` with separate `blend`_, position, texcoord and
+``ib`` buffers, and the asset tables file each component's hashes under that COMPONENT's mod type name. The mod objects
+are ``(component, kind)`` --- ``("Body", "blend")`` --- and ``(component, slot)`` for a drawn slot, one classifier per
+component. A row is the :class:`GIMIComponentParser.Table`:
 
-The mod objects this produces are ``(component, kind)`` --- ``("Body", "blend")``,
-``("Bang", "position")`` --- and ``(component, slot)`` for a drawn object.
+.. code-block:: python
+
+    P = GIMIComponentParser
+    factory = P.parser(table)
+
+The parser sorts the .ini's sections into the skin's objects, then runs its list, each step named
+(:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: ``readRecolours``, ``readAdoptions``, ``adopt``,
+``everyFile``, ``notRecoloured``, ``byName`` (only with :attr:`GIMIComponentParser.Table.downloadsByName`),
+``noRecolours``, ``remappable``, ``noFiles``, ``notUndrawn``, with downloads on ``invent``, ``fill`` and ``downloads``,
+then ``bindRecolours``, ``declareRefs``, ``skipGameDraw`` and ``raiseVertexLimit``. A step that DECIDES is a
+:class:`GraphVarApply` over the parse data's variables (:meth:`IniParseData.variables`); a step that EDITS builds the
+library's edits from them when it runs. To change a rule, give :meth:`parser` a rewrite of the list:
+
+.. code-block:: python
+
+    factory = P.parser(table, lambda steps: [s for s in steps if s.name != "notUndrawn"])
     )doc");
 
-    py::class_<AGRC::GIMIComponentParserConfig::Slot>(parserConfig, "Slot", R"doc(
+    py::class_<AGRC::GIMIComponentParser::Slot>(parser, "Slot", R"doc(
 One drawn slot of a component --- a range of its ``ib``, told apart by ``match_first_index``
     )doc")
         .def(py::init<>())
-        .def_readwrite("name", &AGRC::GIMIComponentParserConfig::Slot::name,
+        .def_readwrite("name", &AGRC::GIMIComponentParser::Slot::name,
                         py::doc(":class:`str`: The slot's name, eg. ``A``"))
-        .def_readwrite("index", &AGRC::GIMIComponentParserConfig::Slot::index, py::doc(R"doc(
+        .def_readwrite("index", &AGRC::GIMIComponentParser::Slot::index, py::doc(R"doc(
 :class:`str`: The slot's ``match_first_index``, as a literal
 
 Kept here rather than in :class:`Indices` because that table's reverse lookup buckets every row
@@ -67,18 +83,18 @@ holding a value by version and searches only the newest bucket at or below the v
 slot filed as ``"0"`` at 5.7 would make the 5.7 bucket *the* bucket for ``"0"``, and every classic
 character's head would resolve to a slot named ``A``
         )doc"))
-        .def_readwrite("diffuseReg", &AGRC::GIMIComponentParserConfig::Slot::diffuseReg,
+        .def_readwrite("diffuseReg", &AGRC::GIMIComponentParser::Slot::diffuseReg,
                         py::doc(":class:`str`: The register this slot's diffuse is bound to. **Default**: ``\"ps-t0\"``"))
-        .def_readwrite("lightMapReg", &AGRC::GIMIComponentParserConfig::Slot::lightMapReg,
+        .def_readwrite("lightMapReg", &AGRC::GIMIComponentParser::Slot::lightMapReg,
                         py::doc(":class:`str`: The register this slot's light map is bound to. **Default**: ``\"ps-t1\"``"))
-        .def_readwrite("normalMapReg", &AGRC::GIMIComponentParserConfig::Slot::normalMapReg,
+        .def_readwrite("normalMapReg", &AGRC::GIMIComponentParser::Slot::normalMapReg,
                         py::doc(":class:`str`: The register this slot's normal map is bound to, or ``\"\"`` for a slot without one"))
-        .def_readwrite("noTextures", &AGRC::GIMIComponentParserConfig::Slot::noTextures, py::doc(R"doc(
+        .def_readwrite("noTextures", &AGRC::GIMIComponentParser::Slot::noTextures, py::doc(R"doc(
 :class:`bool`: Whether this slot has no textures of its own and reads another slot's
 
 **Default**: ``False``
         )doc"))
-        .def_readwrite("textureDonor", &AGRC::GIMIComponentParserConfig::Slot::textureDonor, py::doc(R"doc(
+        .def_readwrite("textureDonor", &AGRC::GIMIComponentParser::Slot::textureDonor, py::doc(R"doc(
 :class:`str`: The ``<Component>;<Slot>`` whose textures the GAME draws this slot with, for a slot
 that binds none of its own --- ``""`` for a slot that always has them
 
@@ -87,56 +103,58 @@ slot whose own `section`_ declares no ``ps-t`` renders with whatever the GAME ha
 thoroughly the mod repainted its own copy of the donor's atlas. Naming the donor here is what lets
 those textures be DOWNLOADED rather than read out of the mod
         )doc"))
-        .def_readwrite("donorNormalMap", &AGRC::GIMIComponentParserConfig::Slot::donorNormalMap, py::doc(R"doc(
+        .def_readwrite("donorNormalMap", &AGRC::GIMIComponentParser::Slot::donorNormalMap, py::doc(R"doc(
 :class:`bool`: Whether the donor's NORMAL MAP is downloaded too, at :attr:`normalMapReg` --- for a
 target that reads normal maps. **Default**: ``False``
         )doc"));
 
-    py::class_<AGRC::GIMIComponentParserConfig::Component>(parserConfig, "Component", R"doc(
+    py::class_<AGRC::GIMIComponentParser::Component>(parser, "Component", R"doc(
 One component of the skin --- its own buffers, its own slots, its own mod type name
     )doc")
         .def(py::init<>())
-        .def_readwrite("name", &AGRC::GIMIComponentParserConfig::Component::name,
+        .def_readwrite("name", &AGRC::GIMIComponentParser::Component::name,
                         py::doc(":class:`str`: The component's name, eg. ``Body``"))
-        .def_readwrite("modTypeName", &AGRC::GIMIComponentParserConfig::Component::modTypeName, py::doc(R"doc(
+        .def_readwrite("modTypeName", &AGRC::GIMIComponentParser::Component::modTypeName, py::doc(R"doc(
 :class:`str`: The mod type NAME this component's hashes are filed under, eg. ``YelanTranquilBody``
 
 Each classifier is filtered to its own component's name, because a hash value is unique to one
 character and so exactly one classifier can answer for any `section`_
         )doc"))
-        .def_readwrite("slots", &AGRC::GIMIComponentParserConfig::Component::slots,
-                        py::doc("List[:class:`GIMIComponentParserConfig.Slot`]: The component's drawn slots"))
-        .def_readwrite("texcoordStride", &AGRC::GIMIComponentParserConfig::Component::texcoordStride, py::doc(R"doc(
+        .def_readwrite("slots", &AGRC::GIMIComponentParser::Component::slots,
+                        py::doc("List[:class:`GIMIComponentParser.Slot`]: The component's drawn slots"))
+        .def_readwrite("texcoordStride", &AGRC::GIMIComponentParser::Component::texcoordStride, py::doc(R"doc(
 :class:`int`: This component's texcoord stride --- they need not agree across a skin
 
 **Default**: ``20``
         )doc"))
-        .def_readwrite("vertexCount", &AGRC::GIMIComponentParserConfig::Component::vertexCount, py::doc(R"doc(
+        .def_readwrite("vertexCount", &AGRC::GIMIComponentParser::Component::vertexCount, py::doc(R"doc(
 :class:`int`: The GAME model's vertex count for this component, for a downloaded `blend`_'s ``draw``
 line --- ``0`` leaves the line out
 
 **Default**: ``0``
         )doc"));
 
-    parserConfig
+    py::class_<AGRC::GIMIComponentParser::Table>(parser, "Table", R"doc(
+A skin's data table: where its game files are published, and its components and their slots
+    )doc")
         .def(py::init<>())
-        .def_readwrite("modTypeId", &AGRC::GIMIComponentParserConfig::modTypeId,
+        .def_readwrite("modTypeId", &AGRC::GIMIComponentParser::Table::modTypeId,
                         py::doc(":class:`ModTypeId`: The skin this parses"))
-        .def_readwrite("downloadCharFolder", &AGRC::GIMIComponentParserConfig::downloadCharFolder,
+        .def_readwrite("downloadCharFolder", &AGRC::GIMIComponentParser::Table::downloadCharFolder,
                         py::doc(":class:`str`: The character folder the default downloads come from"))
-        .def_readwrite("downloadVersionFolder", &AGRC::GIMIComponentParserConfig::downloadVersionFolder,
+        .def_readwrite("downloadVersionFolder", &AGRC::GIMIComponentParser::Table::downloadVersionFolder,
                         py::doc(":class:`str`: The version folder the default downloads come from, eg. ``5_7``"))
-        .def_readwrite("downloadPrefix", &AGRC::GIMIComponentParserConfig::downloadPrefix,
+        .def_readwrite("downloadPrefix", &AGRC::GIMIComponentParser::Table::downloadPrefix,
                         py::doc(":class:`str`: The prefix every downloaded file's name starts with"))
-        .def_readwrite("components", &AGRC::GIMIComponentParserConfig::components,
-                        py::doc("List[:class:`GIMIComponentParserConfig.Component`]: Every component of the skin"))
-        .def_readwrite("positionStride", &AGRC::GIMIComponentParserConfig::positionStride,
+        .def_readwrite("components", &AGRC::GIMIComponentParser::Table::components,
+                        py::doc("List[:class:`GIMIComponentParser.Component`]: Every component of the skin"))
+        .def_readwrite("positionStride", &AGRC::GIMIComponentParser::Table::positionStride,
                         py::doc(":class:`int`: The position stride, shared by every component. **Default**: ``40``"))
-        .def_readwrite("blendStride", &AGRC::GIMIComponentParserConfig::blendStride,
+        .def_readwrite("blendStride", &AGRC::GIMIComponentParser::Table::blendStride,
                         py::doc(":class:`int`: The `blend`_ stride, shared by every component. **Default**: ``32``"))
-        .def_readwrite("downloadsByName", &AGRC::GIMIComponentParserConfig::downloadsByName, py::doc(R"doc(
-:class:`bool`: Whether a slot's texture downloads follow the resource NAMES its own `section`_ binds, rather than
-the registers
+        .def_readwrite("downloadsByName", &AGRC::GIMIComponentParser::Table::downloadsByName, py::doc(R"doc(
+:class:`bool`: Whether the list has the ``byName`` step: a slot's texture downloads follow the resource NAMES its own
+`section`_ binds, rather than the registers
 
 A mod written in the GAME's register order binds its textures somewhere other than the slot's registers:
 eg. a LumineHeaven mod whose Eye binds only ``ps-t1 = ...Diffuse``. Decided per register, the slot would get the
@@ -148,6 +166,34 @@ free. A slot binding nothing, or in the slot's own order, is untouched.
 
 **Default**: ``False``
         )doc"));
+
+    parser
+        .def_property_readonly_static("FilesVar", [](py::object) { return AGRC::GIMIComponentParser::FilesVar; },
+            ":class:`str`: The parse-data variable the ``everyFile`` .. ``notUndrawn`` steps file the files this parse "
+            "references in (List[:class:`GIMIClassicParser.File`])")
+        .def_property_readonly_static("RemappableVar", [](py::object) { return AGRC::GIMIComponentParser::RemappableVar; },
+            ":class:`str`: The parse-data variable (a :class:`bool`) the ``remappable`` step files whether the .ini has "
+            "anything of the skin to remap in")
+        .def_property_readonly_static("OwnOverridesVar", [](py::object) { return AGRC::GIMIComponentParser::OwnOverridesVar; },
+            ":class:`str`: The parse-data variable (a :class:`bool`) ``readRecolours`` files whether the file overrides "
+            "any of the skin's textures itself in")
+        .def_static("files", &AGRC::GIMIComponentParser::files, py::arg("table"), R"doc(
+List[:class:`GIMIClassicParser.File`]: The game files of 'table', per component: for each slot its textures (its
+donor's, for a slot with none of its own) and its index buffer, then the component's blend, position and texcoord
+buffers -- in the order the fix declares them. Each file's :attr:`GIMIClassicParser.File.component` names its
+component. No face diffuse
+        )doc")
+        .def_static("parser", [](AGRC::GIMIComponentParser::Table table, py::object rewrite) {
+            return PyIniParseFactory{AGRC::GIMIComponentParser::parser(std::move(table),
+                                                                        pyParseRewrite(std::move(rewrite), "GIMIComponentParser.parser"))};
+        }, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
+A parser factory for the skin of 'table': its list, or the list 'rewrite' makes of it
+
+:param table: :class:`GIMIComponentParser.Table`: the skin's data table
+:param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
+    the parser's list (each step named), the list to run instead. Every step must be an edit the library binds
+:returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        )doc");
 
     // ------------------------------------------------------------------- the merge fixer config
     py::class_<AGRC::GIMIMergeFixerConfig> fixerConfig(m, "GIMIMergeFixerConfig", R"doc(
@@ -356,7 +402,7 @@ a binding naming none is left alone, and this subsumes
         )doc"))
         .def_readwrite("downloadPrefix", &AGRC::GIMIMergeFixerConfig::downloadPrefix, py::doc(R"doc(
 :class:`str`: The source character's download prefix --- the same string the parse row gives
-:attr:`GIMIComponentParserConfig.downloadPrefix`
+:attr:`GIMIComponentParser.Table.downloadPrefix`
 
 A mod may carry none of a component, and the merge then reads that component out of its downloads,
 which land under this prefix. Empty disables the fallback
@@ -481,7 +527,7 @@ One component of the TARGET skin, and how the mod is drawn through it
         .def_readwrite("slotIndex", &AGRC::GIMIComponentFixerConfig::Component::slotIndex, py::doc(R"doc(
 :class:`str`: The slot's ``match_first_index`` on the target, as a literal, eg. ``"0"``
 
-Held here rather than in :class:`Indices` for the reason :attr:`GIMIComponentParserConfig.Slot.index`
+Held here rather than in :class:`Indices` for the reason :attr:`GIMIComponentParser.Slot.index`
 records. Empty falls back to the table
         )doc"))
         .def_readwrite("slotIndices", &AGRC::GIMIComponentFixerConfig::Component::slotIndices, py::doc(R"doc(
@@ -742,28 +788,6 @@ otherwise draws every variant at once (see :attr:`RegFillMissing.onlyWhenAbsent`
                         py::doc(":class:`str`: The comment written at the top of each generated `section`_ group"));
 
     // ------------------------------------------------------------------- the factories
-    m.def("makeGIMIComponentParser", [](const AGRC::GIMIComponentParserConfig &config) {
-        return PyIniParseFactory{AGRC::makeGIMIComponentParser(config)};
-    }, py::arg("config"), py::doc(R"doc(
-Builds the parser for a mod of a SKIN MADE OF SEVERAL COMPONENTS
-
-One classifier per component, each filtered to that component's own mod type name, and a `section`_
-offered to each in turn --- a hash value is unique to one character, so at most one answers. The
-slot a drawn `section`_ belongs to is resolved from the config's literal ``match_first_index``
-rather than by a reverse lookup, for the reason
-:attr:`GIMIComponentParserConfig.Slot.index` records.
-
-Parameters
-----------
-config: :class:`GIMIComponentParserConfig`
-    What this skin's components are
-
-Returns
--------
-:class:`CppIniParseFactory`
-    The factory, for :meth:`CppStrategyOverrides.setParser`
-    )doc"));
-
     m.def("makeGIMIComponentFixer", [](const AGRC::GIMIComponentFixerConfig &config, const std::string &component) {
         return PyIniFixFactory{AGRC::makeGIMIComponentFixer(config, component)};
     }, py::arg("config"), py::arg("component"), py::doc(R"doc(

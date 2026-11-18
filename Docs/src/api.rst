@@ -1095,12 +1095,12 @@ GIMIComponentFixerConfig
 
 :raw-html:`<br />`
 
-GIMIComponentParserConfig
-=========================
+GIMIComponentParser
+===================
 
-.. attributetable:: FixRaidenBoss2.GIMIComponentParserConfig
+.. attributetable:: FixRaidenBoss2.GIMIComponentParser
 
-.. autoclass:: FixRaidenBoss2.GIMIComponentParserConfig
+.. autoclass:: FixRaidenBoss2.GIMIComponentParser
     :members:
     :private-members:
 
@@ -1891,13 +1891,6 @@ makeGIMIComponentFixer
 ======================
 
 .. autofunction:: FixRaidenBoss2.makeGIMIComponentFixer
-
-:raw-html:`<br />`
-
-makeGIMIComponentParser
-=======================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIComponentParser
 
 :raw-html:`<br />`
 

@@ -315,6 +315,43 @@ class RegFillMissingTest(BaseUnitTest):
 
         self.compareList(self.entries(graph), [("z", "9"), ("x", "1")])
 
+    # ================================================
+    # ============ bindBefore ==========================
+
+    # a root that DRAWS before it binds the register: covered by the unordered test, not by a binding that has to come
+    # first (a slot drawn with whatever was bound before it -- CharlotteHurlock2's Body A)
+    def makeDrawFirstGraph(self) -> FRB.IniSectionGraph:
+        return self.makeGraph(src = {"drawindexed": [(0, "auto")], "ps-t0": [(1, "ResourceMod")]})
+
+    def test_bindBefore_defaultsToNone(self):
+        self.assertIsNone(FRB.RegFillMissing("z", "9").bindBefore)
+
+    def test_edit_topdownCover_drawBeforeBinding_coveredWithoutBindBefore(self):
+        graph = self.makeDrawFirstGraph()
+        edit = FRB.RegFillMissing("ps-t0", "ResourceGame", fillMode = FRB.RegFillMissingMode.TopdownCover)
+        edit.coverOnlyUncovered = True
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("drawindexed", "auto"), ("ps-t0", "ResourceMod")])
+
+    def test_edit_topdownCover_bindBefore_drawBeforeBinding_coveredAtTheFront(self):
+        graph = self.makeDrawFirstGraph()
+        edit = FRB.RegFillMissing("ps-t0", "ResourceGame", fillMode = FRB.RegFillMissingMode.TopdownCover)
+        edit.coverOnlyUncovered = True
+        edit.bindBefore = "drawindexed"
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("ps-t0", "ResourceGame"), ("drawindexed", "auto"), ("ps-t0", "ResourceMod")])
+
+    def test_edit_topdownCover_bindBefore_bindingBeforeTheDraw_nothingAdded(self):
+        graph = self.makeGraph(src = {"ps-t0": [(0, "ResourceMod")], "drawindexed": [(1, "auto")]})
+        edit = FRB.RegFillMissing("ps-t0", "ResourceGame", fillMode = FRB.RegFillMissingMode.TopdownCover)
+        edit.coverOnlyUncovered = True
+        edit.bindBefore = "drawindexed"
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("ps-t0", "ResourceMod"), ("drawindexed", "auto")])
+
     def test_onlyWhenAbsent_defaultsToFalse(self):
         self.assertFalse(FRB.RegFillMissing("z", "9").onlyWhenAbsent)
 

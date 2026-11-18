@@ -20,6 +20,7 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h"
@@ -81,6 +82,17 @@ List[:class:`IniGraphGroup`]
         py::object object;
     };
 
+    // A list of 'T' (a record the binding knows) as the C++ vector, or nothing when one of its items is not a 'T'
+    template <typename T>
+    std::optional<Value> recordsFromPy(const py::handle& object) {
+        for (auto item : object) {
+            if (!py::isinstance<T>(item)) {
+                return std::nullopt;
+            }
+        }
+        return Value::of<std::vector<T>>(object.cast<std::vector<T>>());
+    }
+
     // A value as Python sees it: the C++ types the binding knows cross as their Python types (a sections variable by
     // reference, kept alive by 'owner' when one is given), a Python object as itself. 'name' names it in an error
     py::object valueToPy(const Value& value, const py::handle& owner, const std::string& name) {
@@ -115,6 +127,20 @@ List[:class:`IniGraphGroup`]
         if (auto* roles = value.as<AGRC::IniParseData::RoleFileData>()) {
             return py::cast(*roles);
         }
+
+        // the records a GI parser files for its fixer (GIMISteps)
+        if (auto* downloads = value.as<std::vector<AGRC::GIMISteps::Download>>()) {
+            return py::cast(*downloads);
+        }
+        if (auto* refs = value.as<std::vector<AGRC::GIMISteps::Ref>>()) {
+            return py::cast(*refs);
+        }
+        if (auto* recolours = value.as<std::vector<AGRC::GIMISteps::Recolour>>()) {
+            return py::cast(*recolours);
+        }
+        if (auto* adoptions = value.as<std::vector<AGRC::GIMISteps::Adoption>>()) {
+            return py::cast(*adoptions);
+        }
         throw py::type_error("the variable '" + name + "' holds a C++ value Python cannot read");
     }
 
@@ -146,6 +172,14 @@ List[:class:`IniGraphGroup`]
             }
             if (allRows) {
                 return Value::of<Rows>(object.cast<Rows>());
+            }
+
+            // a list of one of the records a GI parser files for its fixer, as the C++ vector the fixer reads
+            for (auto fromPy : {&recordsFromPy<AGRC::GIMISteps::Download>, &recordsFromPy<AGRC::GIMISteps::Ref>,
+                                &recordsFromPy<AGRC::GIMISteps::Recolour>, &recordsFromPy<AGRC::GIMISteps::Adoption>}) {
+                if (std::optional<Value> records = fromPy(object)) {
+                    return std::move(*records);
+                }
             }
         }
         return Value::make<PyHeld>(py::reinterpret_borrow<py::object>(object));

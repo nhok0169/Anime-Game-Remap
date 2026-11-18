@@ -25,7 +25,7 @@ namespace AGRemapCore {
      NeuvilletteMelusent's own ``.ini`` parsers :raw-html:`<br />` :raw-html:`<br />`
 
      A skin of FOUR components -- an UNNAMED main mesh (component ``""``: Head, Body, Dress), a ``Coat``, a
-     ``Bang`` and an ``Eye`` -- see :cpp:func:`makeGIMIComponentParser`. Pair this with
+     ``Bang`` and an ``Eye`` -- see :cpp:func:`GIMIComponentParser::parser`. Pair this with
      :cpp:class:`NeuvilletteMelusentFixer`
      @endrst
      */

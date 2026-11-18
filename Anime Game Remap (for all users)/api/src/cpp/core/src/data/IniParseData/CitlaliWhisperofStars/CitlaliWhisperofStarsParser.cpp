@@ -21,7 +21,7 @@
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::citlaliWhisperofStars6_7() {
-        // The third parser for a skin of SEVERAL components -- see makeGIMIComponentParser for what
+        // The third parser for a skin of SEVERAL components -- see GIMIComponentParser::parser for what
         // that means and for every mod object this produces. Only what CitlaliWhisperofStars does
         // differently lives here, and it was read off her 6.7 frame analysis and her asset dump.
         //
@@ -33,13 +33,13 @@ namespace AGRemapCore {
         //
         // Her Bangs and Eyes have NO textures of their own: the game draws both with the Body slot
         // A set (same hashes), so a mod may leave those sections with an ib and nothing else.
-        GIMIComponentParserConfig config{};
+        GIMIComponentParser::Table config{};
         config.modTypeId = ModTypeId::CitlaliWhisperofStars;
         config.downloadCharFolder = "CitlaliWhisperofStars";
         config.downloadVersionFolder = "6_7";
         config.downloadPrefix = "CitlaliWhisperofStars";
 
-        GIMIComponentParserConfig::Component body{};
+        GIMIComponentParser::Component body{};
         body.name = "Body";
         body.modTypeName = ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBody);
         body.texcoordStride = 20;
@@ -55,14 +55,14 @@ namespace AGRemapCore {
         // donorNormalMap, which YelanTranquil's and BennettAdventure's donors do not set: Citlali
         // READS a normal map, so a borrowing slot needs the donor's normal map downloaded too, or
         // the draw takes whatever normal map the game had bound.
-        GIMIComponentParserConfig::Component bangs{};
+        GIMIComponentParser::Component bangs{};
         bangs.name = "Bangs";
         bangs.modTypeName = ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBangs);
         bangs.texcoordStride = 12;
         bangs.vertexCount = 3210;
         bangs.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, "Body;A", true}};
 
-        GIMIComponentParserConfig::Component eyes{};
+        GIMIComponentParser::Component eyes{};
         eyes.name = "Eyes";
         eyes.modTypeName = ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsEyes);
         eyes.texcoordStride = 12;
@@ -71,7 +71,7 @@ namespace AGRemapCore {
 
         config.components = {std::move(body), std::move(bangs), std::move(eyes)};
 
-        return makeGIMIComponentParser(std::move(config));
+        return GIMIComponentParser::parser(std::move(config));
     }
 
 

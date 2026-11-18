@@ -488,7 +488,7 @@ namespace AGRemapCore {
              -- this is a borrowed view, rebuilt on each call
              @endrst
              */
-            std::vector<std::pair<ModObj, Graph*>> commandGraphs() const;
+            std::vector<std::pair<ModObj, Graph*>> commandGraphs() const override;
 
             /**
              * @brief The command graph for one mod object, or ``nullptr`` if there isn't one

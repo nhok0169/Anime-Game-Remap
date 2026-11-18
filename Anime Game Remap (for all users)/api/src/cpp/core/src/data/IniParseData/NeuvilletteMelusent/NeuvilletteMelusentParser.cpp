@@ -23,7 +23,7 @@
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::neuvilletteMelusent6_3() {
-        // The fifth parser for a skin of SEVERAL components -- see makeGIMIComponentParser. Every value was read
+        // The fifth parser for a skin of SEVERAL components -- see GIMIComponentParser::parser. Every value was read
         // off the prototype (Tools/Misc/Prototypes/neuvilletteFromMelusentFix.py), which stays the oracle, and it
         // off the skin's frame dump (FrameAnalysis-NeuvilletteMelusent-2026-09-24-204316, giDrawTable.py):
         //
@@ -39,13 +39,13 @@ namespace AGRemapCore {
         // NeuvilletteMelusentBlend.buf -- so a slot borrowing its textures names its donor ";Head", and its hashes
         // are filed under NeuvilletteMelusentMain (Component::modTypeName). Neuvillette reads normal maps (see the
         // fixer), so a borrowing slot takes its donor's normal map too. Every component's Texcoord is 12 bytes.
-        GIMIComponentParserConfig config{};
+        GIMIComponentParser::Table config{};
         config.modTypeId = ModTypeId::NeuvilletteMelusent;
         config.downloadCharFolder = "NeuvilletteMelusent";
         config.downloadVersionFolder = "6_3";
         config.downloadPrefix = "NeuvilletteMelusent";
 
-        GIMIComponentParserConfig::Component main{};
+        GIMIComponentParser::Component main{};
         main.name = "";
         main.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentMain);
         main.texcoordStride = 12;
@@ -54,21 +54,21 @@ namespace AGRemapCore {
                       {"Body", "46620", "ps-t1", "ps-t2", "ps-t0", false},
                       {"Dress", "71025", "ps-t1", "ps-t2", "ps-t0", true, ";Head", true}};
 
-        GIMIComponentParserConfig::Component coat{};
+        GIMIComponentParser::Component coat{};
         coat.name = "Coat";
         coat.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentCoat);
         coat.texcoordStride = 12;
         coat.vertexCount = 8670;
         coat.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, ";Body", true}};
 
-        GIMIComponentParserConfig::Component bang{};
+        GIMIComponentParser::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentBang);
         bang.texcoordStride = 12;
         bang.vertexCount = 2644;
         bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, ";Head", true}};
 
-        GIMIComponentParserConfig::Component eye{};
+        GIMIComponentParser::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentEye);
         eye.texcoordStride = 12;
@@ -77,7 +77,7 @@ namespace AGRemapCore {
 
         config.components = {std::move(main), std::move(coat), std::move(bang), std::move(eye)};
 
-        return makeGIMIComponentParser(std::move(config));
+        return GIMIComponentParser::parser(std::move(config));
     }
 
 

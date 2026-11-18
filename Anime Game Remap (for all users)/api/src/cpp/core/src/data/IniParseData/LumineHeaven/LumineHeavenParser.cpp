@@ -23,7 +23,7 @@
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::lumineHeaven6_3() {
-        // The seventh parser for a skin of SEVERAL components -- see makeGIMIComponentParser. Every value was read off
+        // The seventh parser for a skin of SEVERAL components -- see GIMIComponentParser::parser. Every value was read off
         // the prototype (Tools/Misc/Prototypes/lumineFromHeavenFix.py), which stays the oracle, and it off the skin's
         // frame dump (FrameAnalysis-LumineHeaven-2026-09-29-190651, giDrawTable.py):
         //
@@ -37,13 +37,13 @@ namespace AGRemapCore {
         // hashes are filed under LumineHeavenMain (Component::modTypeName). Lumine reads no normal map, so a borrowing
         // slot takes none of its donor's. Counts off the download folder (Data/Mod Downloads/GI/LumineHeaven/6_3);
         // every Texcoord is 12 bytes.
-        GIMIComponentParserConfig config{};
+        GIMIComponentParser::Table config{};
         config.modTypeId = ModTypeId::LumineHeaven;
         config.downloadCharFolder = "LumineHeaven";
         config.downloadVersionFolder = "6_3";
         config.downloadPrefix = "LumineHeaven";
 
-        GIMIComponentParserConfig::Component main{};
+        GIMIComponentParser::Component main{};
         main.name = "";
         main.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenMain);
         main.texcoordStride = 12;
@@ -51,7 +51,7 @@ namespace AGRemapCore {
         main.slots = {{"Head", "0", "ps-t1", "ps-t2", "ps-t0", false},
                       {"Body", "57141", "ps-t1", "ps-t2", "ps-t0", false}};
 
-        GIMIComponentParserConfig::Component bang{};
+        GIMIComponentParser::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenBang);
         bang.texcoordStride = 12;
@@ -59,7 +59,7 @@ namespace AGRemapCore {
         bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, ";Head", false}};
 
         // The Eye draws with textures of its OWN (the iris atlas), so it downloads its own when a mod lacks them.
-        GIMIComponentParserConfig::Component eye{};
+        GIMIComponentParser::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenEye);
         eye.texcoordStride = 12;
@@ -71,10 +71,10 @@ namespace AGRemapCore {
         // A slot written in the GAME's register order: LumineHeaven1's Eye binds only `ps-t1 = ...Diffuse`, where the
         // skin's 6.x eye shader reads the diffuse, and a download decided per register put the game's eye diffuse at
         // ps-t0 beside it -- read by position on Lumine, the game's iris drew and the mod's became the light map (dark
-        // eyes, 2026-09-29). See GIMIComponentParserConfig::downloadsByName.
+        // eyes, 2026-09-29). See GIMIComponentParser::Table::downloadsByName.
         config.downloadsByName = true;
 
-        return makeGIMIComponentParser(std::move(config));
+        return GIMIComponentParser::parser(std::move(config));
     }
 
 

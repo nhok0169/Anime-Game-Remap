@@ -2050,12 +2050,12 @@ GIMIClassicParser
 
 :raw-html:`<br />`
 
-GIMIComponentParserConfig
--------------------------
+GIMIComponentParser
+-------------------
 
-.. cppattributetable:: AGRemapCore::GIMIComponentParserConfig
+.. cppattributetable:: AGRemapCore::GIMIComponentParser
 
-.. doxygenstruct:: AGRemapCore::GIMIComponentParserConfig
+.. doxygenclass:: AGRemapCore::GIMIComponentParser
     :members:
     :protected-members:
 
@@ -2179,13 +2179,6 @@ TextureRoles
 .. doxygenclass:: AGRemapCore::TextureRoles
     :members:
     :protected-members:
-
-:raw-html:`<br />`
-
-makeGIMIComponentParser
------------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMIComponentParser
 
 :raw-html:`<br />`
 

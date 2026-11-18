@@ -19,7 +19,7 @@
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::yelanTranquil5_7() {
-        // The first parser for a skin of SEVERAL components -- see makeGIMIComponentParser for what
+        // The first parser for a skin of SEVERAL components -- see GIMIComponentParser::parser for what
         // that means and for every mod object this produces. Only what YelanTranquil does
         // differently lives here.
         //
@@ -37,13 +37,13 @@ namespace AGRemapCore {
         // slot A set (dump draws 49-52 bind fe0fd573 / 183ca818 / f5cc10b7, which are A's). A mod
         // may therefore leave those sections with an ib and nothing else, and downloading a texture
         // for them would bind one the game never had there.
-        GIMIComponentParserConfig config{};
+        GIMIComponentParser::Table config{};
         config.modTypeId = ModTypeId::YelanTranquil;
         config.downloadCharFolder = "YelanTranquil";
         config.downloadVersionFolder = "5_7";
         config.downloadPrefix = "YelanTranquil";
 
-        GIMIComponentParserConfig::Component body{};
+        GIMIComponentParser::Component body{};
         body.name = "Body";
         body.modTypeName = ModTypeIdTools::getName(ModTypeId::YelanTranquilBody);
         body.texcoordStride = 20;
@@ -52,7 +52,7 @@ namespace AGRemapCore {
                       {"B", "53631", "ps-t1", "ps-t2", "ps-t0", false},
                       {"C", "67374", "ps-t0", "ps-t1", "", false}};
 
-        GIMIComponentParserConfig::Component bang{};
+        GIMIComponentParser::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::YelanTranquilBang);
         bang.texcoordStride = 20;
@@ -61,13 +61,13 @@ namespace AGRemapCore {
         // matters for any mod that leaves the slot textureless, which is three of the five measured
         // -- such a slot renders with the game's atlas in game, whatever the mod did to its own
         // copy of that atlas, so the donor's textures are DOWNLOADED rather than read out of the
-        // mod. See GIMIComponentParserConfig::Slot::textureDonor.
+        // mod. See GIMIComponentParser::Slot::textureDonor.
         bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, "Body;A"}};
 
         // No second UV set: her Eye's vertex is 84 bytes where the others are 92, so its
         // Texcoord.buf is stride 12. One buffer has one stride, which is the merge's problem --
         // see VGComponentMerge -- but the download has to declare the real one.
-        GIMIComponentParserConfig::Component eye{};
+        GIMIComponentParser::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::YelanTranquilEye);
         eye.texcoordStride = 12;
@@ -76,7 +76,7 @@ namespace AGRemapCore {
 
         config.components = {std::move(body), std::move(bang), std::move(eye)};
 
-        return makeGIMIComponentParser(std::move(config));
+        return GIMIComponentParser::parser(std::move(config));
     }
 
 

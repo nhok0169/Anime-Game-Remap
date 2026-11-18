@@ -4,7 +4,7 @@ C++ internal core of AGRemap
 from __future__ import annotations
 import collections.abc
 import typing
-__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIComponentFixerConfig', 'GIMIComponentParserConfig', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMIComponentFixer', 'makeGIMIComponentParser', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
+__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIComponentFixerConfig', 'GIMIComponentParser', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMIComponentFixer', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
 class BaseBufEditor:
     """
     
@@ -8397,6 +8397,14 @@ class GIMIClassicParser:
             :class:`str`: Its path under the download folder
             """
         @property
+        def component(self) -> str:
+            """
+            :class:`str`: The component of a skin of several components the object is of (:class:`GIMIComponentParser`); empty for a classic character
+            """
+        @component.setter
+        def component(self, arg0: str) -> None:
+            ...
+        @property
         def covers(self) -> list[str]:
             """
             List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself
@@ -8963,7 +8971,7 @@ class GIMIComponentFixerConfig:
             """
             :class:`str`: The slot's ``match_first_index`` on the target, as a literal, eg. ``"0"``
             
-            Held here rather than in :class:`Indices` for the reason :attr:`GIMIComponentParserConfig.Slot.index`
+            Held here rather than in :class:`Indices` for the reason :attr:`GIMIComponentParser.Slot.index`
             records. Empty falls back to the table
             """
         @slotIndex.setter
@@ -9301,18 +9309,34 @@ class GIMIComponentFixerConfig:
     @zeroSecondUV.setter
     def zeroSecondUV(self, arg0: bool) -> None:
         ...
-class GIMIComponentParserConfig:
+class GIMIComponentParser:
     """
     
-    What one SKIN OF SEVERAL COMPONENTS looks like, for :func:`makeGIMIComponentParser`
+    The PARSER of a GI skin made of SEVERAL components (``YelanTranquil``, ``BennettAdventure``, ...), as ONE list of the
+    library's edits over the skin's data table -- the counterpart of :class:`GIMIClassicParser` for the skin, which
+    :func:`makeGIMIMergeFixer` remaps back onto its one-mesh character
     
-    A skin like ``YelanTranquil`` is a ``Body``, a ``Bang`` and an ``Eye`` with separate `blend`_,
-    position, texcoord and ``ib`` buffers, and the asset tables file each component's hashes under that
-    COMPONENT's mod type name. :meth:`GIMIClassicParser.parser` cannot express that --- its mod objects are
-    all ``("", obj)``, its index map has the single key ``ib``, and its hash filter names one mod type.
+    A skin like ``YelanTranquil`` is a ``Body``, a ``Bang`` and an ``Eye`` with separate `blend`_, position, texcoord and
+    ``ib`` buffers, and the asset tables file each component's hashes under that COMPONENT's mod type name. The mod objects
+    are ``(component, kind)`` --- ``("Body", "blend")`` --- and ``(component, slot)`` for a drawn slot, one classifier per
+    component. A row is the :class:`GIMIComponentParser.Table`:
     
-    The mod objects this produces are ``(component, kind)`` --- ``("Body", "blend")``,
-    ``("Bang", "position")`` --- and ``(component, slot)`` for a drawn object.
+    .. code-block:: python
+    
+        P = GIMIComponentParser
+        factory = P.parser(table)
+    
+    The parser sorts the .ini's sections into the skin's objects, then runs its list, each step named
+    (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: ``readRecolours``, ``readAdoptions``, ``adopt``,
+    ``everyFile``, ``notRecoloured``, ``byName`` (only with :attr:`GIMIComponentParser.Table.downloadsByName`),
+    ``noRecolours``, ``remappable``, ``noFiles``, ``notUndrawn``, with downloads on ``invent``, ``fill`` and ``downloads``,
+    then ``bindRecolours``, ``declareRefs``, ``skipGameDraw`` and ``raiseVertexLimit``. A step that DECIDES is a
+    :class:`GraphVarApply` over the parse data's variables (:meth:`IniParseData.variables`); a step that EDITS builds the
+    library's edits from them when it runs. To change a rule, give :meth:`parser` a rewrite of the list:
+    
+    .. code-block:: python
+    
+        factory = P.parser(table, lambda steps: [s for s in steps if s.name != "notUndrawn"])
         
     """
     class Component:
@@ -9343,12 +9367,12 @@ class GIMIComponentParserConfig:
         def name(self, arg0: str) -> None:
             ...
         @property
-        def slots(self) -> list[GIMIComponentParserConfig.Slot]:
+        def slots(self) -> list[GIMIComponentParser.Slot]:
             """
-            List[:class:`GIMIComponentParserConfig.Slot`]: The component's drawn slots
+            List[:class:`GIMIComponentParser.Slot`]: The component's drawn slots
             """
         @slots.setter
-        def slots(self, arg0: collections.abc.Sequence[GIMIComponentParserConfig.Slot]) -> None:
+        def slots(self, arg0: collections.abc.Sequence[GIMIComponentParser.Slot]) -> None:
             ...
         @property
         def texcoordStride(self) -> int:
@@ -9457,83 +9481,110 @@ class GIMIComponentParserConfig:
         @textureDonor.setter
         def textureDonor(self, arg0: str) -> None:
             ...
-    def __init__(self) -> None:
-        ...
-    @property
-    def blendStride(self) -> int:
+    class Table:
         """
-        :class:`int`: The `blend`_ stride, shared by every component. **Default**: ``32``
-        """
-    @blendStride.setter
-    def blendStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
-        ...
-    @property
-    def components(self) -> list[GIMIComponentParserConfig.Component]:
-        """
-        List[:class:`GIMIComponentParserConfig.Component`]: Every component of the skin
-        """
-    @components.setter
-    def components(self, arg0: collections.abc.Sequence[GIMIComponentParserConfig.Component]) -> None:
-        ...
-    @property
-    def downloadCharFolder(self) -> str:
-        """
-        :class:`str`: The character folder the default downloads come from
-        """
-    @downloadCharFolder.setter
-    def downloadCharFolder(self, arg0: str) -> None:
-        ...
-    @property
-    def downloadPrefix(self) -> str:
-        """
-        :class:`str`: The prefix every downloaded file's name starts with
-        """
-    @downloadPrefix.setter
-    def downloadPrefix(self, arg0: str) -> None:
-        ...
-    @property
-    def downloadVersionFolder(self) -> str:
-        """
-        :class:`str`: The version folder the default downloads come from, eg. ``5_7``
-        """
-    @downloadVersionFolder.setter
-    def downloadVersionFolder(self, arg0: str) -> None:
-        ...
-    @property
-    def downloadsByName(self) -> bool:
-        """
-        :class:`bool`: Whether a slot's texture downloads follow the resource NAMES its own `section`_ binds, rather than
-        the registers
         
-        A mod written in the GAME's register order binds its textures somewhere other than the slot's registers:
-        eg. a LumineHeaven mod whose Eye binds only ``ps-t1 = ...Diffuse``. Decided per register, the slot would get the
-        game's diffuse at ``ps-t0`` as well, two textures would name a diffuse, and the merge's by-name reading would
-        refuse both. With this on, when a slot's own section binds its textures under names that are
-        believed (every one names exactly one role, no two alike), a role the mod binds gets no download, and a
-        missing role whose register holds another role's texture is downloaded onto a register the section leaves
-        free. A slot binding nothing, or in the slot's own order, is untouched.
+        A skin's data table: where its game files are published, and its components and their slots
+            
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def blendStride(self) -> int:
+            """
+            :class:`int`: The `blend`_ stride, shared by every component. **Default**: ``32``
+            """
+        @blendStride.setter
+        def blendStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def components(self) -> list[GIMIComponentParser.Component]:
+            """
+            List[:class:`GIMIComponentParser.Component`]: Every component of the skin
+            """
+        @components.setter
+        def components(self, arg0: collections.abc.Sequence[GIMIComponentParser.Component]) -> None:
+            ...
+        @property
+        def downloadCharFolder(self) -> str:
+            """
+            :class:`str`: The character folder the default downloads come from
+            """
+        @downloadCharFolder.setter
+        def downloadCharFolder(self, arg0: str) -> None:
+            ...
+        @property
+        def downloadPrefix(self) -> str:
+            """
+            :class:`str`: The prefix every downloaded file's name starts with
+            """
+        @downloadPrefix.setter
+        def downloadPrefix(self, arg0: str) -> None:
+            ...
+        @property
+        def downloadVersionFolder(self) -> str:
+            """
+            :class:`str`: The version folder the default downloads come from, eg. ``5_7``
+            """
+        @downloadVersionFolder.setter
+        def downloadVersionFolder(self, arg0: str) -> None:
+            ...
+        @property
+        def downloadsByName(self) -> bool:
+            """
+            :class:`bool`: Whether the list has the ``byName`` step: a slot's texture downloads follow the resource NAMES its own
+            `section`_ binds, rather than the registers
+            
+            A mod written in the GAME's register order binds its textures somewhere other than the slot's registers:
+            eg. a LumineHeaven mod whose Eye binds only ``ps-t1 = ...Diffuse``. Decided per register, the slot would get the
+            game's diffuse at ``ps-t0`` as well, two textures would name a diffuse, and the merge's by-name reading would
+            refuse both. With this on, when a slot's own section binds its textures under names that are
+            believed (every one names exactly one role, no two alike), a role the mod binds gets no download, and a
+            missing role whose register holds another role's texture is downloaded onto a register the section leaves
+            free. A slot binding nothing, or in the slot's own order, is untouched.
+            
+            **Default**: ``False``
+            """
+        @downloadsByName.setter
+        def downloadsByName(self, arg0: bool) -> None:
+            ...
+        @property
+        def modTypeId(self) -> ModTypeId:
+            """
+            :class:`ModTypeId`: The skin this parses
+            """
+        @modTypeId.setter
+        def modTypeId(self, arg0: ModTypeId) -> None:
+            ...
+        @property
+        def positionStride(self) -> int:
+            """
+            :class:`int`: The position stride, shared by every component. **Default**: ``40``
+            """
+        @positionStride.setter
+        def positionStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+    FilesVar: typing.ClassVar[str] = 'files'
+    OwnOverridesVar: typing.ClassVar[str] = 'ownOverrides'
+    RemappableVar: typing.ClassVar[str] = 'remappable'
+    @staticmethod
+    def files(table: GIMIComponentParser.Table) -> list[GIMIClassicParser.File]:
+        """
+        List[:class:`GIMIClassicParser.File`]: The game files of 'table', per component: for each slot its textures (its
+        donor's, for a slot with none of its own) and its index buffer, then the component's blend, position and texcoord
+        buffers -- in the order the fix declares them. Each file's :attr:`GIMIClassicParser.File.component` names its
+        component. No face diffuse
+        """
+    @staticmethod
+    def parser(table: GIMIComponentParser.Table, rewrite: typing.Any = None) -> CppIniParseFactory:
+        """
+        A parser factory for the skin of 'table': its list, or the list 'rewrite' makes of it
         
-        **Default**: ``False``
+        :param table: :class:`GIMIComponentParser.Table`: the skin's data table
+        :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
+            the parser's list (each step named), the list to run instead. Every step must be an edit the library binds
+        :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
         """
-    @downloadsByName.setter
-    def downloadsByName(self, arg0: bool) -> None:
-        ...
-    @property
-    def modTypeId(self) -> ModTypeId:
-        """
-        :class:`ModTypeId`: The skin this parses
-        """
-    @modTypeId.setter
-    def modTypeId(self, arg0: ModTypeId) -> None:
-        ...
-    @property
-    def positionStride(self) -> int:
-        """
-        :class:`int`: The position stride, shared by every component. **Default**: ``40``
-        """
-    @positionStride.setter
-    def positionStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
-        ...
 class GIMIFixer(BaseIniFixer):
     """
     
@@ -10077,7 +10128,7 @@ class GIMIMergeFixerConfig:
     def downloadPrefix(self) -> str:
         """
         :class:`str`: The source character's download prefix --- the same string the parse row gives
-        :attr:`GIMIComponentParserConfig.downloadPrefix`
+        :attr:`GIMIComponentParser.Table.downloadPrefix`
         
         A mod may carry none of a component, and the merge then reads that component out of its downloads,
         which land under this prefix. Empty disables the fallback
@@ -10986,8 +11037,194 @@ class GIMISteps:
     filed in. :class:`GIMIClassicParser` files them, and :class:`GIMIClassicFixer` and the component fixer read them
         
     """
+    class Adoption:
+        """
+        
+        An object a mod draws from a sibling .ini of its folder, which the file binding the character's buffers adopts: the
+        sibling's `section`_ for it, and every `section`_ that reaches through ``run =``, copied into the object's graph
+            
+        """
+        def __init__(self, obj: str = '', root: str = '', sibling: str = '', component: str = '') -> None:
+            ...
+        @property
+        def component(self) -> str:
+            """
+            :class:`str`: The object's component, for a skin of several (:class:`GIMIComponentParser`); empty for a classic character
+            """
+        @component.setter
+        def component(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> str:
+            """
+            :class:`str`: The object, eg. ``"dress"``
+            """
+        @obj.setter
+        def obj(self, arg0: str) -> None:
+            ...
+        @property
+        def root(self) -> str:
+            """
+            :class:`str`: The sibling's `section`_ for it
+            """
+        @root.setter
+        def root(self, arg0: str) -> None:
+            ...
+        @property
+        def sibling(self) -> str:
+            """
+            :class:`str`: The sibling .ini's path
+            """
+        @sibling.setter
+        def sibling(self, arg0: str) -> None:
+            ...
+    class Download:
+        """
+        
+        One of the game's own files a mod may leave out, which the parser references where it does (``RemapDL``) and the
+        fixer's ``declareDownloads`` step declares and fetches
+            
+        """
+        def __init__(self, obj: tuple[str, str] = ('', ''), reg: str = '', name: str = '', resource: str = '', keys: collections.abc.Sequence[tuple[str, str]] = [], file: str = '', url: str = '') -> None:
+            ...
+        @property
+        def file(self) -> str:
+            """
+            :class:`str`: Its file, relative to the .ini
+            """
+        @file.setter
+        def file(self, arg0: str) -> None:
+            ...
+        @property
+        def keys(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: That `section`_'s `KVPs`_ besides ``filename``
+            """
+        @keys.setter
+        def keys(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: Its name, eg. ``"HeadDiffuse"``: its graph is ``(IniGraphModObjKeywords.Download, name)``
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> tuple[str, str]:
+            """
+            Tuple[:class:`str`, :class:`str`]: The mod object referencing it, eg. ``("", "head")``
+            """
+        @obj.setter
+        def obj(self, arg0: tuple[str, str]) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register it is bound at
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def resource(self) -> str:
+            """
+            :class:`str`: The ``[Resource...RemapDL]`` `section`_ naming it
+            """
+        @resource.setter
+        def resource(self, arg0: str) -> None:
+            ...
+        @property
+        def url(self) -> str:
+            """
+            :class:`str`: Where it is downloaded from
+            """
+        @url.setter
+        def url(self, arg0: str) -> None:
+            ...
+    class Recolour:
+        """
+        
+        A recolour the parser binds: a ``this =`` override of one of the character's textures, bound on the object that draws
+        it, at the register its download would be bound at
+            
+        """
+        def __init__(self, obj: tuple[str, str] = ('', ''), reg: str = '', resource: str = '', condition: str = '') -> None:
+            ...
+        @property
+        def condition(self) -> str:
+            """
+            :class:`str`: The override's own ``if`` blocks, as one condition; empty: always
+            """
+        @condition.setter
+        def condition(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> tuple[str, str]:
+            """
+            Tuple[:class:`str`, :class:`str`]: The mod object drawing the texture
+            """
+        @obj.setter
+        def obj(self, arg0: tuple[str, str]) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register it is bound at
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def resource(self) -> str:
+            """
+            :class:`str`: The resource bound there
+            """
+        @resource.setter
+        def resource(self, arg0: str) -> None:
+            ...
+    class Ref:
+        """
+        
+        A `section`_ naming one of the mod's own files that no `section`_ of the .ini declares -- a texture a sibling .ini names,
+        which the parser binds -- declared by ``declareDownloads`` after the downloads. Its name carries ``RemapRef``, so an undo
+        keeps the file
+            
+        """
+        def __init__(self, name: str = '', keys: collections.abc.Sequence[tuple[str, str]] = []) -> None:
+            ...
+        @property
+        def keys(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: Its `KVPs`_, ``filename`` included
+            """
+        @keys.setter
+        def keys(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: The `section`_'s name: its graph is ``(IniGraphModObjKeywords.Download, name)``
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+    AdoptedVar: typing.ClassVar[str] = 'adopted'
     DownloadsVar: typing.ClassVar[str] = 'downloads'
+    GivenAwayVar: typing.ClassVar[str] = 'givenAway'
+    RecoloursVar: typing.ClassVar[str] = 'recolours'
     RefsVar: typing.ClassVar[str] = 'refs'
+    @staticmethod
+    def parsedResource(data: ..., resource: str) -> list[tuple[str, str]] | None:
+        """
+        Optional[List[Tuple[:class:`str`, :class:`str`]]]: The `KVPs`_ of the resource `section`_ named 'resource' that the
+        parser referenced for the fix to declare -- a :class:`GIMISteps.Download` (``filename`` first) or a
+        :class:`GIMISteps.Ref` -- or ``None`` when it referenced none of that name
+        
+        :param data: :class:`IniParseData`: the parser's parse data
+        :param resource: :class:`str`: the resource `section`_'s name
+        """
 class GameShaders(ModMappedAssets):
     """
     
@@ -26551,6 +26788,17 @@ class RegFillMissing(BaseIniGraphEdit):
             The same graph that was passed in, after editing
         """
     @property
+    def bindBefore(self) -> typing.Any:
+        """
+        Optional[:class:`str`]: A key a binding has to come BEFORE to cover a root -- for a cover only. The usual one is
+        ``"drawindexed"``: a `section`_ that draws before it binds a texture draws with whatever was bound before it, so a root
+        whose first part holding either key has this key first counts as uncovered, and the cover lands at its top (where the
+        section's own binding still overrides it for the draws after). **Default**: ``None``, a binding anywhere covers
+        """
+    @bindBefore.setter
+    def bindBefore(self, arg1: typing.Any) -> None:
+        ...
+    @property
     def countMissingElse(self) -> bool:
         """
         :class:`bool`: Whether a cover (``TopdownCover`` / ``BottomCover``) also counts an ``if`` / ``else if`` chain
@@ -38896,26 +39144,6 @@ def makeGIMIComponentFixer(config: GIMIComponentFixerConfig, component: str) -> 
     -------
     :class:`CppIniFixFactory`
         The factory, for :meth:`CppStrategyOverrides.setFixer`
-    """
-def makeGIMIComponentParser(config: GIMIComponentParserConfig) -> CppIniParseFactory:
-    """
-    Builds the parser for a mod of a SKIN MADE OF SEVERAL COMPONENTS
-    
-    One classifier per component, each filtered to that component's own mod type name, and a `section`_
-    offered to each in turn --- a hash value is unique to one character, so at most one answers. The
-    slot a drawn `section`_ belongs to is resolved from the config's literal ``match_first_index``
-    rather than by a reverse lookup, for the reason
-    :attr:`GIMIComponentParserConfig.Slot.index` records.
-    
-    Parameters
-    ----------
-    config: :class:`GIMIComponentParserConfig`
-        What this skin's components are
-    
-    Returns
-    -------
-    :class:`CppIniParseFactory`
-        The factory, for :meth:`CppStrategyOverrides.setParser`
     """
 def makeGIMIMergeFixer(config: GIMIMergeFixerConfig) -> CppIniFixFactory:
     """

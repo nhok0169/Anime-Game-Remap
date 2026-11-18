@@ -85,8 +85,8 @@ namespace {
 
 
 namespace {
-    // GIMIClassicParser.parser's rewrite: the parser's list handed to the Python function, its result as the list to run
-    std::vector<AGRC::BaseIniGraphGroupEdit<>*> rewriteParseList(const std::shared_ptr<py::object>& held,
+    // a parser's rewrite: the parser's list handed to the Python function, its result as the list to run
+    std::vector<AGRC::BaseIniGraphGroupEdit<>*> rewriteParseList(const std::shared_ptr<py::object>& held, const char* who,
                                                                  std::vector<AGRC::BaseIniGraphGroupEdit<>*> steps,
                                                                  const std::function<void(std::shared_ptr<void>)>& keep) {
         py::gil_scoped_acquire gil;
@@ -94,21 +94,13 @@ namespace {
         for (AGRC::BaseIniGraphGroupEdit<>* step : steps) {
             given.append(py::cast(step, py::return_value_policy::reference));
         }
-        return stepsOf("GIMIClassicParser.parser", (*held)(given), keep);
+        return stepsOf(who, (*held)(given), keep);
     }
 
     using ClassicFactory = AGRC::IniParseBuilder::Factory (*)(AGRC::GIMIClassicParser::Table, AGRC::GIMIClassicParser::Rewrite);
 
     PyIniParseFactory classicParserOf(ClassicFactory make, AGRC::GIMIClassicParser::Table table, py::object rewrite) {
-        if (rewrite.is_none()) {
-            return PyIniParseFactory{make(std::move(table), nullptr)};
-        }
-        auto held = std::shared_ptr<py::object>(new py::object(std::move(rewrite)), [](py::object* object) {
-            py::gil_scoped_acquire gil;
-            delete object;
-        });
-        return PyIniParseFactory{make(std::move(table),
-            std::bind(&rewriteParseList, held, std::placeholders::_1, std::placeholders::_2))};
+        return PyIniParseFactory{make(std::move(table), pyParseRewrite(std::move(rewrite), "GIMIClassicParser.parser"))};
     }
 
     PyIniParseFactory classicParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
@@ -118,6 +110,18 @@ namespace {
     PyIniParseFactory classicBindingParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
         return classicParserOf(&AGRC::GIMIClassicParser::bindingParser, std::move(table), std::move(rewrite));
     }
+}
+
+
+AGRC::GIMIClassicParser::Rewrite pyParseRewrite(py::object rewrite, const char* who) {
+    if (rewrite.is_none()) {
+        return nullptr;
+    }
+    auto held = std::shared_ptr<py::object>(new py::object(std::move(rewrite)), [](py::object* object) {
+        py::gil_scoped_acquire gil;
+        delete object;
+    });
+    return std::bind(&rewriteParseList, held, who, std::placeholders::_1, std::placeholders::_2);
 }
 
 
@@ -170,6 +174,9 @@ One of the game's own files a mod may leave out: where the parser references it,
             "List[Tuple[:class:`str`, :class:`str`]]: The KVPs written after a reference to it (the blend's draw)"))
         .def_readwrite("perSection", &AGRC::GIMIClassicParser::File::perSection, py::doc(
             ":class:`bool`: Whether it is referenced once at the top of each root section that does not bind it on every path"))
+        .def_readwrite("component", &AGRC::GIMIClassicParser::File::component, py::doc(
+            ":class:`str`: The component of a skin of several components the object is of (:class:`GIMIComponentParser`); "
+            "empty for a classic character"))
         .def_readwrite("covers", &AGRC::GIMIClassicParser::File::covers, py::doc(
             "List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself"))
         .def("urlPath", &AGRC::GIMIClassicParser::File::urlPath, ":class:`str`: Its path under the download folder")
@@ -301,7 +308,91 @@ declared
         .def_readonly_static("RefsVar", &AGRC::GIMISteps::RefsVar, R"doc(
 :class:`str`: The parse-data variable a parser files the mod's own files it binds and the .ini does not declare in (a
 texture a sibling .ini names), in the order they are declared
+        )doc")
+        .def_readonly_static("RecoloursVar", &AGRC::GIMISteps::RecoloursVar, R"doc(
+:class:`str`: The parse-data variable a parser files the recolours it binds in (List[:class:`GIMISteps.Recolour`])
+        )doc")
+        .def_readonly_static("AdoptedVar", &AGRC::GIMISteps::AdoptedVar, R"doc(
+:class:`str`: The parse-data variable a parser files the objects it adopts from a linked .ini in
+(List[:class:`GIMISteps.Adoption`])
+        )doc")
+        .def_readonly_static("GivenAwayVar", &AGRC::GIMISteps::GivenAwayVar, R"doc(
+:class:`str`: The parse-data variable a parser files the objects of the .ini a linked .ini adopts in (List[:class:`str`])
+        )doc")
+        .def_static("parsedResource", &AGRC::GIMISteps::parsedResource, py::arg("data"), py::arg("resource"), R"doc(
+Optional[List[Tuple[:class:`str`, :class:`str`]]]: The `KVPs`_ of the resource `section`_ named 'resource' that the
+parser referenced for the fix to declare -- a :class:`GIMISteps.Download` (``filename`` first) or a
+:class:`GIMISteps.Ref` -- or ``None`` when it referenced none of that name
+
+:param data: :class:`IniParseData`: the parser's parse data
+:param resource: :class:`str`: the resource `section`_'s name
         )doc");
+
+    // A list of these filed as a parse-data variable is the C++ list the fixer reads (GraphEditVariables)
+    py::class_<AGRC::GIMISteps::Download>(steps, "Download", R"doc(
+One of the game's own files a mod may leave out, which the parser references where it does (``RemapDL``) and the
+fixer's ``declareDownloads`` step declares and fetches
+    )doc")
+        .def(py::init([](std::pair<std::string, std::string> obj, std::string reg, std::string name, std::string resource,
+                         std::vector<std::pair<std::string, std::string>> keys, std::string file, std::string url) {
+            return AGRC::GIMISteps::Download{std::move(obj), std::move(reg), std::move(name), std::move(resource),
+                                             std::move(keys), std::move(file), std::move(url)};
+        }), py::arg("obj") = std::pair<std::string, std::string>(), py::arg("reg") = "", py::arg("name") = "",
+            py::arg("resource") = "", py::arg("keys") = std::vector<std::pair<std::string, std::string>>(),
+            py::arg("file") = "", py::arg("url") = "")
+        .def_readwrite("obj", &AGRC::GIMISteps::Download::obj, py::doc(
+            "Tuple[:class:`str`, :class:`str`]: The mod object referencing it, eg. ``(\"\", \"head\")``"))
+        .def_readwrite("reg", &AGRC::GIMISteps::Download::reg, py::doc(":class:`str`: The register it is bound at"))
+        .def_readwrite("name", &AGRC::GIMISteps::Download::name, py::doc(
+            ":class:`str`: Its name, eg. ``\"HeadDiffuse\"``: its graph is ``(IniGraphModObjKeywords.Download, name)``"))
+        .def_readwrite("resource", &AGRC::GIMISteps::Download::resource, py::doc(
+            ":class:`str`: The ``[Resource...RemapDL]`` `section`_ naming it"))
+        .def_readwrite("keys", &AGRC::GIMISteps::Download::keys, py::doc(
+            "List[Tuple[:class:`str`, :class:`str`]]: That `section`_'s `KVPs`_ besides ``filename``"))
+        .def_readwrite("file", &AGRC::GIMISteps::Download::file, py::doc(":class:`str`: Its file, relative to the .ini"))
+        .def_readwrite("url", &AGRC::GIMISteps::Download::url, py::doc(":class:`str`: Where it is downloaded from"));
+
+    py::class_<AGRC::GIMISteps::Ref>(steps, "Ref", R"doc(
+A `section`_ naming one of the mod's own files that no `section`_ of the .ini declares -- a texture a sibling .ini names,
+which the parser binds -- declared by ``declareDownloads`` after the downloads. Its name carries ``RemapRef``, so an undo
+keeps the file
+    )doc")
+        .def(py::init([](std::string name, std::vector<std::pair<std::string, std::string>> keys) {
+            return AGRC::GIMISteps::Ref{std::move(name), std::move(keys)};
+        }), py::arg("name") = "", py::arg("keys") = std::vector<std::pair<std::string, std::string>>())
+        .def_readwrite("name", &AGRC::GIMISteps::Ref::name, py::doc(
+            ":class:`str`: The `section`_'s name: its graph is ``(IniGraphModObjKeywords.Download, name)``"))
+        .def_readwrite("keys", &AGRC::GIMISteps::Ref::keys, py::doc(
+            "List[Tuple[:class:`str`, :class:`str`]]: Its `KVPs`_, ``filename`` included"));
+
+    py::class_<AGRC::GIMISteps::Recolour>(steps, "Recolour", R"doc(
+A recolour the parser binds: a ``this =`` override of one of the character's textures, bound on the object that draws
+it, at the register its download would be bound at
+    )doc")
+        .def(py::init([](std::pair<std::string, std::string> obj, std::string reg, std::string resource, std::string condition) {
+            return AGRC::GIMISteps::Recolour{std::move(obj), std::move(reg), std::move(resource), std::move(condition)};
+        }), py::arg("obj") = std::pair<std::string, std::string>(), py::arg("reg") = "", py::arg("resource") = "",
+            py::arg("condition") = "")
+        .def_readwrite("obj", &AGRC::GIMISteps::Recolour::obj, py::doc(
+            "Tuple[:class:`str`, :class:`str`]: The mod object drawing the texture"))
+        .def_readwrite("reg", &AGRC::GIMISteps::Recolour::reg, py::doc(":class:`str`: The register it is bound at"))
+        .def_readwrite("resource", &AGRC::GIMISteps::Recolour::resource, py::doc(":class:`str`: The resource bound there"))
+        .def_readwrite("condition", &AGRC::GIMISteps::Recolour::condition, py::doc(
+            ":class:`str`: The override's own ``if`` blocks, as one condition; empty: always"));
+
+    py::class_<AGRC::GIMISteps::Adoption>(steps, "Adoption", R"doc(
+An object a mod draws from a sibling .ini of its folder, which the file binding the character's buffers adopts: the
+sibling's `section`_ for it, and every `section`_ that reaches through ``run =``, copied into the object's graph
+    )doc")
+        .def(py::init([](std::string obj, std::string root, std::string sibling, std::string component) {
+            return AGRC::GIMISteps::Adoption{std::move(obj), std::move(root), std::move(sibling), std::move(component)};
+        }), py::arg("obj") = "", py::arg("root") = "", py::arg("sibling") = "", py::arg("component") = "")
+        .def_readwrite("obj", &AGRC::GIMISteps::Adoption::obj, py::doc(":class:`str`: The object, eg. ``\"dress\"``"))
+        .def_readwrite("root", &AGRC::GIMISteps::Adoption::root, py::doc(":class:`str`: The sibling's `section`_ for it"))
+        .def_readwrite("sibling", &AGRC::GIMISteps::Adoption::sibling, py::doc(":class:`str`: The sibling .ini's path"))
+        .def_readwrite("component", &AGRC::GIMISteps::Adoption::component, py::doc(
+            ":class:`str`: The object's component, for a skin of several (:class:`GIMIComponentParser`); empty for a "
+            "classic character"));
 
     // ------------------------------------------------------------------- the fixer: GIMIClassicFixer
     py::class_<AGRC::GIMIClassicFixer> classicFixer(m, "GIMIClassicFixer", R"doc(

@@ -12,6 +12,7 @@
 // ##### EndCredits
 
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 
 #include <algorithm>
 #include <map>
@@ -69,7 +70,7 @@ namespace AGRemapCore {
 
     GIMISteps::Step* GIMISteps::declareDownloads(TemplateFixer& fixer) {
         // read when the step runs: the parser has filed them by then
-        auto step = std::make_unique<EachGroup>([&fixer](std::size_t group, EachGroup::GraphGroups&) {
+        auto step = std::make_unique<EachGroup>([&fixer](std::size_t group, EachGroup::GraphGroups& graphs) {
             EachGroup::GroupEdits edits;
             const auto* parser = fixer.getParser();
             const auto* downloads = parser == nullptr ? nullptr
@@ -78,7 +79,59 @@ namespace AGRemapCore {
                 return edits;
             }
 
-            for (const Download& download : downloads == nullptr ? std::vector<Download>{} : *downloads) {
+            // ONE RESOURCE, ONE DECLARATION: the records naming one resource -- a slot borrowing its donor's textures
+            // names the donor slot's own download -- are one collect over every object referencing it, declared by its
+            // first record, and only where some object references it. The resources are declared in the order of the
+            // first record that REFERENCES each (the donor's own record usually references nothing: the mod brings that
+            // texture), which for one record per resource is the records' own order
+            // (a reference, not `downloads == nullptr ? std::vector<Download>{} : *downloads`, which is a COPY the
+            // pointers below would outlive)
+            const std::vector<Download> none;
+            const std::vector<Download>& records = downloads == nullptr ? none : *downloads;
+            std::vector<std::vector<const Download*>> byResource;
+            for (const Download& download : records) {
+                auto found = std::find_if(byResource.begin(), byResource.end(),
+                    [&download](const std::vector<const Download*>& group) { return group.front()->resource == download.resource; });
+                if (found == byResource.end()) {
+                    byResource.push_back({&download});
+                } else {
+                    found->push_back(&download);
+                }
+            }
+
+            auto references = [&graphs](const Download& record) {
+                auto* graph = graphs.getGraph(0, record.obj);
+                if (graph == nullptr) {
+                    return false;
+                }
+                for (const auto& row : GraphCollect<>::rowsOf(*graph, record.reg)) {
+                    if (StringTools::strip(row.value) == record.resource) {
+                        return true;
+                    }
+                }
+                return false;
+            };
+            std::vector<std::pair<std::size_t, std::size_t>> order;     // (the first referencing record, the group)
+            std::size_t index = 0;
+            std::vector<std::size_t> firstReference(byResource.size(), records.size());
+            for (const Download& download : records) {
+                for (std::size_t g = 0; g < byResource.size(); ++g) {
+                    if (byResource[g].front()->resource == download.resource && firstReference[g] == records.size()
+                            && references(download)) {
+                        firstReference[g] = index;
+                    }
+                }
+                ++index;
+            }
+            for (std::size_t g = 0; g < byResource.size(); ++g) {
+                const std::size_t first = static_cast<std::size_t>(byResource[g].front() - records.data());
+                order.emplace_back(firstReference[g] == records.size() ? first : firstReference[g], g);
+            }
+            std::stable_sort(order.begin(), order.end());
+
+            for (const auto& [at, g] : order) {
+                const std::vector<const Download*>& sharing = byResource[g];
+                const Download& download = *sharing.front();
                 FileDownloadCreate<>::File file;
                 file.keys = download.keys;
                 file.file = download.file;
@@ -88,14 +141,16 @@ namespace AGRemapCore {
                     std::unordered_map<std::string, FileDownloadCreate<>::File>{{download.resource, std::move(file)}},
                     TemplateFixer::resEditConfig()));
 
-                const GraphId src(0, download.obj.first, download.obj.second);
                 auto collect = std::make_unique<Collector>();
-                collect->srcRegs = {{src, download.reg}};
                 collect->resEdits = {{"download", create}};
-                collect->resPredicates[src] = [resource = download.resource](const std::string&, const std::string& val,
-                                                                             const Collector::IterData&) {
-                    return StringTools::strip(val) == resource;
-                };
+                for (const Download* record : sharing) {
+                    const GraphId src(0, record->obj.first, record->obj.second);
+                    collect->srcRegs.emplace(src, record->reg);
+                    collect->resPredicates[src] = [resource = download.resource](const std::string&, const std::string& val,
+                                                                                 const Collector::IterData&) {
+                        return StringTools::strip(val) == resource;
+                    };
+                }
                 edits.borrowed.push_back(keep(fixer, std::move(collect)));
             }
 

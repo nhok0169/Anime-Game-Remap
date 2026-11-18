@@ -25,8 +25,8 @@ You rarely need more than a handful of the classes on this page. Depending on wh
 - **Fix a single Blend.buf file**: :class:`BlendFile`.
 - **Choose which characters are fixed, and onto what**: the supported mod types are :class:`ModTypes`
   (one :class:`ModType` per character), named by :class:`ModTypeId`.
-- **Change how a character is remapped without rebuilding the library**: build a fixer from a list of steps with
-  :meth:`GIMISteps.fixer` and a classic character's parser with :meth:`GIMIClassicParser.parser` (or one of the ``make...Fixer`` /
+- **Change how a character is remapped without rebuilding the library**: build a classic character's fixer from a table
+  with :meth:`GIMIClassicFixer.fixer` and its parser with :meth:`GIMIClassicParser.parser` (or one of the ``make...Fixer`` /
   ``make...Parser`` functions) and register it with
   :class:`CppStrategyOverrides`.
 - **Edit textures**: :class:`TextureFile` together with :class:`TexEditor` / :class:`TexCreator` and the texture
@@ -1046,6 +1046,17 @@ GIBuilder
 .. attributetable:: FixRaidenBoss2.GIBuilder
 
 .. autoclass:: FixRaidenBoss2.GIBuilder
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GIMIClassicFixer
+================
+
+.. attributetable:: FixRaidenBoss2.GIMIClassicFixer
+
+.. autoclass:: FixRaidenBoss2.GIMIClassicFixer
     :members:
     :private-members:
 

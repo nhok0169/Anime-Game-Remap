@@ -33,7 +33,7 @@ namespace AGRC = AGRemapCore;
 
 namespace {
 
-// A factory built by GIMIClassicParser::parser/GIMISteps::fixer is used AS-IS. Wrapping it in the
+// A factory built by GIMIClassicParser::parser/GIMIClassicFixer::fixer is used AS-IS. Wrapping it in the
 // Python-callable path instead would send a C++-constructed strategy out to Python and back
 // through holdPyStrategy for no reason -- nothing in Python ever touches it.
 AGRC::IniParseBuilder::Factory parseFactoryOf(py::object factory) {

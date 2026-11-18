@@ -23,6 +23,7 @@
 #include <pybind11/stl.h>
 
 #include "AGRemapCore/constants/ModTypeId.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "../model/files/PyBufFile.h"   // parseFilter
@@ -84,20 +85,6 @@ namespace {
 
 
 namespace {
-    // keepOnFixer: a named function rather than a lambda nested in the binding's lambda, which MSVC 18 crashes on
-    // with C1001 inside this file's one long init function (see withListOf)
-    void keepOnFixer(AGRC::TemplateFixer& fixer, std::shared_ptr<void> object) {
-        fixer.keepAlive(std::move(object));
-    }
-
-    // GIMISteps.Run.keepAlive: a Python object kept as long as the fixer, released with the GIL held
-    void keepPyOnRun(AGRC::GIMISteps::Run& run, py::object object) {
-        run.keepAlive(std::shared_ptr<void>(new py::object(std::move(object)), [](void* held) {
-            py::gil_scoped_acquire gil;
-            delete static_cast<py::object*>(held);
-        }));
-    }
-
     // GIMIClassicParser.parser's rewrite: the parser's list handed to the Python function, its result as the list to run
     std::vector<AGRC::BaseIniGraphGroupEdit<>*> rewriteParseList(const std::shared_ptr<py::object>& held,
                                                                  std::vector<AGRC::BaseIniGraphGroupEdit<>*> steps,
@@ -151,7 +138,7 @@ are published, which objects it draws, its buffer strides:
 The parser sorts the .ini's sections into the character's objects by their hashes, then runs its list, each step named
 (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: ``readRecolours``, ``readAdoptions``, ``adopt``,
 ``everyFile``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``, ``notUnneeded``, ``noFiles``, ``noRecolours``,
-``noCarried``, ``recolourOnly``, ``invent``, ``fill``, ``toggledBound``, ``bindPlain``, ``bindToggled``, ``declareRefs``,
+``recolourOnly``, ``invent``, ``fill``, ``toggledBound``, ``bindPlain``, ``bindToggled``, ``declareRefs``,
 ``skipGameDraw``, ``raiseVertexLimit``. A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
 (:meth:`IniParseData.variables`); a step that EDITS builds the library's edits from them when it runs. To change a rule,
 give :meth:`parser` a rewrite of the list, eg. an object the mod leaves undrawn still referencing the game's files:
@@ -301,38 +288,49 @@ makes of it. A texture override is an object of its own, named by its hash type,
 :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
         )doc");
 
-    // ------------------------------------------------------------------- the fixer: GIMISteps
+    // ------------------------------------------------------------------- the parser -> fixer contract: GIMISteps
     py::class_<AGRC::GIMISteps> steps(m, "GIMISteps", R"doc(
-The steps of a GIMI character's fix, one function per step: each builds ONE step of a fixer's list out of the library's
-own edits -- a :class:`GraphGroupEdit`, a :class:`GraphGroupRemap`, or an :class:`IterGraphGroupEdit` making one
-:class:`ResRegCollect` per group -- named after the step (:attr:`BaseIniGraphGroupEdit.name`)
+What a GI parser files for its fixer to read: the parse-data variables (:meth:`IniParseData.variables`) the records are
+filed in. :class:`GIMIClassicParser` files them, and :class:`GIMIClassicFixer` and the component fixer read them
+    )doc");
+    steps
+        .def_readonly_static("DownloadsVar", &AGRC::GIMISteps::DownloadsVar, R"doc(
+:class:`str`: The parse-data variable a parser files the game files it references in, in the order their resources are
+declared
+        )doc")
+        .def_readonly_static("RefsVar", &AGRC::GIMISteps::RefsVar, R"doc(
+:class:`str`: The parse-data variable a parser files the mod's own files it binds and the .ini does not declare in (a
+texture a sibling .ini names), in the order they are declared
+        )doc");
 
-A character's fix is the list of these that the function handed to :meth:`fixer` returns, eg. Ayaka onto
-AyakaSpringbloom:
+    // ------------------------------------------------------------------- the fixer: GIMIClassicFixer
+    py::class_<AGRC::GIMIClassicFixer> classicFixer(m, "GIMIClassicFixer", R"doc(
+The FIXER of a classic-shape GI character (one mesh, its drawn objects told apart by ``ib`` + ``match_first_index``), as
+ONE list of the library's edits over the fix's data table
+
+Every classic fix runs the same list; only its :class:`GIMIClassicFixer.Table` differs -- which target objects the
+source's drawn objects become, which registers go or move, which textures are edited or made:
 
 .. code-block:: python
 
-    S = GIMISteps
-    objs = S.oneToOne(["head", "body", "dress"])
+    F = GIMIClassicFixer
+    t = F.Table()
+    t.splits = F.oneToOne(["head", "body", "dress"])
+    t.texEdits = [F.TexEdit("head", "ps-t0", "TransparentDiffuse", makeTransparent)]
+    t.removeRegs = [("head", ["ps-t2"]), ("body", ["ps-t3"])]
+    CppStrategyOverrides.setFixer("Ayaka", "AyakaSpringBloom", F.fixer(t))
 
-    def steps(run):
-        return [S.blendRemap(run),
-                S.texEdit(run, objs, S.TexEdit("head", "ps-t0", "TransparentDiffuse", makeTransparent)),
-                S.firstIndex(run, objs),
-                S.removeRegs(run, [("head", ["ps-t2"]), ("body", ["ps-t3"])]),
-                ...]
-
-    CppStrategyOverrides.setFixer("Ayaka", "AyakaSpringBloom", S.fixer(steps, ["face"]))
-
-The steps edit the TARGET's objects. Which source object each one comes from is the row's splits
-(``[(source, [targets...]), ...]``), handed to every step that needs it, and :meth:`split` is the step that moves the
-graphs there. A list may hold any other edit the library binds as well. Every edit a step builds is owned by the fixer
-it runs in
+The list, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each a library edit: ``declareDownloads``, ``split``,
+``blendRemap``, ``positionEdit``, ``texEdit`` (one per entry), ``firstIndex``, ``removeRegs``, ``srcRemoveRegs``,
+``removeFixCalls``, ``remapRegs``, ``srcRemapRegs``, ``rename``, ``moveDrawIndexed``, ``fixCalls``, ``remapHashes``,
+``newVals``, ``faceSwap``, ``texAdd`` (one per entry). Each field of the table is what one step reads, and an empty field
+makes its step change nothing. A fix that leaves a step out, or changes the list any other way, goes through
+:meth:`CppIniFixFactory.withList`: ``F.fixer(t).withList(lambda steps: [s for s in steps if s.name != "faceSwap"])``
     )doc");
 
-    py::class_<AGRC::GIMISteps::RegRef>(steps, "RegRef", R"doc(
-A register, optionally only where its value passes a check: ``RegRef("ps-t2", GIMISteps.RegValChecks.isLightMap)``.
-Anywhere a :class:`GIMISteps.RegRef` is expected, a plain :class:`str` (every occurrence) is accepted too
+    py::class_<AGRC::GIMIClassicFixer::RegRef>(classicFixer, "RegRef", R"doc(
+A register, optionally only where its value passes a check: ``RegRef("ps-t2", GIMIClassicFixer.RegValChecks.isLightMap)``.
+Anywhere a :class:`GIMIClassicFixer.RegRef` is expected, a plain :class:`str` (every occurrence) is accepted too
 
 Parameters
 ----------
@@ -343,47 +341,47 @@ check: Optional[Callable[[:class:`str`], :class:`bool`]]
     )doc")
         .def(py::init([](std::string reg, py::object check) {
             if (check.is_none()) {
-                return AGRC::GIMISteps::RegRef(std::move(reg));
+                return AGRC::GIMIClassicFixer::RegRef(std::move(reg));
             }
-            return AGRC::GIMISteps::RegRef(std::move(reg), check.cast<AGRC::GIMISteps::RegValCheck>());
+            return AGRC::GIMIClassicFixer::RegRef(std::move(reg), check.cast<AGRC::GIMIClassicFixer::RegValCheck>());
         }), py::arg("reg"), py::arg("check") = py::none())
-        .def_readwrite("reg", &AGRC::GIMISteps::RegRef::reg, py::doc(":class:`str`: The register"));
-    py::implicitly_convertible<py::str, AGRC::GIMISteps::RegRef>();
+        .def_readwrite("reg", &AGRC::GIMIClassicFixer::RegRef::reg, py::doc(":class:`str`: The register"));
+    py::implicitly_convertible<py::str, AGRC::GIMIClassicFixer::RegRef>();
 
-    py::class_<AGRC::GIMISteps::RegRemapRule>(steps, "RegRemapRule", R"doc(
-One register renamed to one or more registers, as :meth:`GIMISteps.remapRegs` takes them. Anywhere a
-:class:`GIMISteps.RegRemapRule` is expected, a ``(from, [to, ...])`` or ``(from, [to, ...], keepIfNoneMatch)`` tuple is
-accepted too
+    py::class_<AGRC::GIMIClassicFixer::RegRemapRule>(classicFixer, "RegRemapRule", R"doc(
+One register renamed to one or more registers, as :attr:`GIMIClassicFixer.Table.remapRegs` lists them. Anywhere a
+:class:`GIMIClassicFixer.RegRemapRule` is expected, a ``(from, [to, ...])`` or ``(from, [to, ...], keepIfNoneMatch)``
+tuple is accepted too
 
 Parameters
 ----------
 from_: :class:`str`
     The register being renamed
-to: List[Union[:class:`str`, :class:`GIMISteps.RegRef`]]
+to: List[Union[:class:`str`, :class:`GIMIClassicFixer.RegRef`]]
     What it becomes --- one entry per register it ends up on
 keepIfNoneMatch: :class:`bool`
     Whether an occurrence no conditional target takes keeps its ORIGINAL register, rather than being dropped. Only
     meaningful when ``to`` carries checks :raw-html:`<br />` :raw-html:`<br />`
     **Default**: ``False``
     )doc")
-        .def(py::init<std::string, std::vector<AGRC::GIMISteps::RegRef>, bool>(),
+        .def(py::init<std::string, std::vector<AGRC::GIMIClassicFixer::RegRef>, bool>(),
             py::arg("from_"), py::arg("to"), py::arg("keepIfNoneMatch") = false)
         .def(py::init([](py::tuple rule) {
             if (rule.size() != 2 && rule.size() != 3) {
                 throw py::value_error("A RegRemapRule tuple is (from, [to, ...]) or (from, [to, ...], keepIfNoneMatch)");
             }
-            return AGRC::GIMISteps::RegRemapRule(rule[0].cast<std::string>(),
-                                                 rule[1].cast<std::vector<AGRC::GIMISteps::RegRef>>(),
+            return AGRC::GIMIClassicFixer::RegRemapRule(rule[0].cast<std::string>(),
+                                                 rule[1].cast<std::vector<AGRC::GIMIClassicFixer::RegRef>>(),
                                                  rule.size() == 3 ? rule[2].cast<bool>() : false);
         }), py::arg("rule"))
-        .def_readwrite("from_", &AGRC::GIMISteps::RegRemapRule::from, py::doc(":class:`str`: The register being renamed"))
-        .def_readwrite("to", &AGRC::GIMISteps::RegRemapRule::to, py::doc("List[:class:`GIMISteps.RegRef`]: What it becomes"))
-        .def_readwrite("keepIfNoneMatch", &AGRC::GIMISteps::RegRemapRule::keepIfNoneMatch,
+        .def_readwrite("from_", &AGRC::GIMIClassicFixer::RegRemapRule::from, py::doc(":class:`str`: The register being renamed"))
+        .def_readwrite("to", &AGRC::GIMIClassicFixer::RegRemapRule::to, py::doc("List[:class:`GIMIClassicFixer.RegRef`]: What it becomes"))
+        .def_readwrite("keepIfNoneMatch", &AGRC::GIMIClassicFixer::RegRemapRule::keepIfNoneMatch,
             py::doc(":class:`bool`: Whether an occurrence no conditional target takes keeps its original register"));
-    py::implicitly_convertible<py::tuple, AGRC::GIMISteps::RegRemapRule>();
+    py::implicitly_convertible<py::tuple, AGRC::GIMIClassicFixer::RegRemapRule>();
 
-    py::class_<AGRC::RegValChecks>(steps, "RegValChecks", R"doc(
-The ready-made tests a :class:`GIMISteps.RegRef` can be conditional on --- each one takes a register's value (a
+    py::class_<AGRC::RegValChecks>(classicFixer, "RegValChecks", R"doc(
+The ready-made tests a :class:`GIMIClassicFixer.RegRef` can be conditional on --- each one takes a register's value (a
 resource section name) and says whether it names that kind of texture
 
 What they are for is a mod that has ALREADY been fixed by hand: a rename conditional on :meth:`isDiffuse` leaves a
@@ -400,13 +398,14 @@ register alone when the author already moved the diffuse there
         .def_static("isShadow", &AGRC::RegValChecks::isShadow, py::arg("val"),
             py::doc(":class:`bool`: Whether 'val' names a shadow ramp"));
 
-    py::class_<AGRC::GIMISteps::TexEdit>(steps, "TexEdit", R"doc(
-The texture one target object binds at one register, edited -- what :meth:`GIMISteps.texEdit` takes
+    py::class_<AGRC::GIMIClassicFixer::TexEdit>(classicFixer, "TexEdit", R"doc(
+The texture one target object binds at one register, edited -- an entry of :attr:`GIMIClassicFixer.Table.texEdits`
 
 Parameters
 ----------
 obj: :class:`str`
-    The **target** object whose register is read
+    The **target** object whose register is read -- or a texture override's own object (``tex_<obj>_<role>``, or
+    ``face``) with ``reg`` ``"this"``, to edit a recolour of the texture
 reg: :class:`str`
     The register, where the texture sits BEFORE any register edit of the list, eg. ``"ps-t1"``
 name: :class:`str`
@@ -427,7 +426,7 @@ check: Optional[Callable[[:class:`str`], :class:`bool`]]
     )doc")
         .def(py::init([](std::string obj, std::string reg, std::string name, const PyTexFilter &filter, bool compress,
                           std::string srcObj, std::string toReg, py::object check) {
-            AGRC::GIMISteps::TexEdit edit{};
+            AGRC::GIMIClassicFixer::TexEdit edit{};
             edit.obj = std::move(obj);
             edit.reg = std::move(reg);
             edit.name = std::move(name);
@@ -436,22 +435,23 @@ check: Optional[Callable[[:class:`str`], :class:`bool`]]
             edit.srcObj = std::move(srcObj);
             edit.toReg = std::move(toReg);
             if (!check.is_none()) {
-                edit.check = check.cast<AGRC::GIMISteps::RegValCheck>();
+                edit.check = check.cast<AGRC::GIMIClassicFixer::RegValCheck>();
             }
             return edit;
         }), py::arg("obj"), py::arg("reg"), py::arg("name"), py::arg("filter"), py::arg("compress") = true,
             py::arg("srcObj") = "", py::arg("toReg") = "", py::arg("check") = py::none())
-        .def_readwrite("obj", &AGRC::GIMISteps::TexEdit::obj, py::doc(":class:`str`: The **target** object whose register is read"))
-        .def_readwrite("reg", &AGRC::GIMISteps::TexEdit::reg, py::doc(":class:`str`: The register, before any register edit"))
-        .def_readwrite("name", &AGRC::GIMISteps::TexEdit::name, py::doc(":class:`str`: What the edit is called"))
-        .def_readwrite("compress", &AGRC::GIMISteps::TexEdit::compress, py::doc(":class:`bool`: Whether the copy is compressed"))
-        .def_readwrite("srcObj", &AGRC::GIMISteps::TexEdit::srcObj,
+        .def_readwrite("obj", &AGRC::GIMIClassicFixer::TexEdit::obj, py::doc(":class:`str`: The **target** object whose register is read"))
+        .def_readwrite("reg", &AGRC::GIMIClassicFixer::TexEdit::reg, py::doc(":class:`str`: The register, before any register edit"))
+        .def_readwrite("name", &AGRC::GIMIClassicFixer::TexEdit::name, py::doc(":class:`str`: What the edit is called"))
+        .def_readwrite("compress", &AGRC::GIMIClassicFixer::TexEdit::compress, py::doc(":class:`bool`: Whether the copy is compressed"))
+        .def_readwrite("srcObj", &AGRC::GIMIClassicFixer::TexEdit::srcObj,
             py::doc(":class:`str`: Only where :attr:`obj` came from this source object, or ``\"\"``"))
-        .def_readwrite("toReg", &AGRC::GIMISteps::TexEdit::toReg,
+        .def_readwrite("toReg", &AGRC::GIMIClassicFixer::TexEdit::toReg,
             py::doc(":class:`str`: The register the copy is bound at, or ``\"\"`` for :attr:`reg`"));
 
-    py::class_<AGRC::GIMISteps::TexAdd>(steps, "TexAdd", R"doc(
-A texture made from nothing and bound at one target object's register -- what :meth:`GIMISteps.texAdd` takes
+    py::class_<AGRC::GIMIClassicFixer::TexAdd>(classicFixer, "TexAdd", R"doc(
+A texture made from nothing and bound at one target object's register -- an entry of
+:attr:`GIMIClassicFixer.Table.texAdds`
 
 Parameters
 ----------
@@ -465,138 +465,64 @@ creator: :class:`CppTexCreator`
     What makes it (its size and colour)
     )doc")
         .def(py::init([](std::string obj, std::string reg, std::string name, const AGRC::TexCreator& creator) {
-            return AGRC::GIMISteps::TexAdd{std::move(obj), std::move(reg), std::move(name), creator};
+            return AGRC::GIMIClassicFixer::TexAdd{std::move(obj), std::move(reg), std::move(name), creator};
         }), py::arg("obj"), py::arg("reg"), py::arg("name"), py::arg("creator"))
-        .def_readwrite("obj", &AGRC::GIMISteps::TexAdd::obj, py::doc(":class:`str`: The **target** object"))
-        .def_readwrite("reg", &AGRC::GIMISteps::TexAdd::reg, py::doc(":class:`str`: The register it is bound at"))
-        .def_readwrite("name", &AGRC::GIMISteps::TexAdd::name, py::doc(":class:`str`: What the texture is called"));
+        .def_readwrite("obj", &AGRC::GIMIClassicFixer::TexAdd::obj, py::doc(":class:`str`: The **target** object"))
+        .def_readwrite("reg", &AGRC::GIMIClassicFixer::TexAdd::reg, py::doc(":class:`str`: The register it is bound at"))
+        .def_readwrite("name", &AGRC::GIMIClassicFixer::TexAdd::name, py::doc(":class:`str`: What the texture is called"));
 
-    py::class_<AGRC::GIMISteps::Run>(steps, "Run", R"doc(
-What the steps of one fix are built for: the fixer they run in, the ``.ini`` file and source mod type it fixes, and the
-mod it fixes to. :meth:`GIMISteps.fixer` hands one to the function that builds the list; it lives as long as its fixer
+    using Table = AGRC::GIMIClassicFixer::Table;
+    py::class_<Table>(classicFixer, "Table", R"doc(
+A classic fix's data table: where the source's drawn objects go, and the registers and textures that change on the way.
+Each field is what one step of :meth:`GIMIClassicFixer.fixer`'s list reads; an empty field makes its step change nothing.
+A list field hands back a copy: assign a whole new list to change it
     )doc")
-        .def_property_readonly("toModName", [](const AGRC::GIMISteps::Run& self) { return self.toModName; },
-            py::doc(":class:`str`: The mod the fix fixes to"))
-        .def("fromModName", &AGRC::GIMISteps::Run::fromModName,
-            py::doc(":class:`str`: The name of the mod type being fixed (the source), or ``\"\"`` when it is not known"))
-        .def("toVersion", &AGRC::GIMISteps::Run::toVersion,
-            py::doc("Optional[:class:`Version`]: The game version the fix is made for: the ``.ini`` file's ``toVersion``"))
-        .def("fromVersion", &AGRC::GIMISteps::Run::fromVersion,
-            py::doc("Optional[:class:`Version`]: The game version the mod was made for: the ``.ini`` file's ``fromVersion``"))
-        .def("modType", &AGRC::GIMISteps::Run::modType, py::return_value_policy::reference,
-            py::doc("Optional[:class:`ModType`]: The mod type being fixed (the source)"))
-        .def("keepAlive", &keepPyOnRun, py::arg("object"),
-            py::doc("Keeps 'object' alive as long as the fixer -- eg. a part filter the list's edits borrow"));
+        .def(py::init<>())
+        .def_readwrite("splits", &Table::splits, py::doc(R"doc(
+List[Tuple[:class:`str`, List[:class:`str`]]]: Which of the target's objects each of the source's drawn objects becomes,
+in order (:meth:`GIMIClassicFixer.oneToOne` when each stays itself). An object claimed by several sources is written once
+per claim, each further claim in a copy of the .ini file
+        )doc"))
+        .def_readwrite("hiddenObjs", &Table::hiddenObjs,
+            py::doc("List[:class:`str`]: The objects whose own sections the fix comments out, its copy replacing them. **Default**: ``[\"face\"]``"))
+        .def_readwrite("copyPreamble", &Table::copyPreamble,
+            py::doc(":class:`str`: What a generated copy of the .ini opens with. **Default**: ``\"\"``"))
+        .def_property("positionEdit", [](const Table& self) { return self.positionEdit; },
+            [](Table& self, const py::object& filter) {
+                self.positionEdit = filter.is_none() ? AGRC::BufFile::Filter{} : parseFilter(filter.cast<py::function>());
+            }, py::doc("Optional[Callable]: ``positionEdit``: each line of the position buffer edited (as :meth:`BufFile.fix` takes one), or ``None``"))
+        .def_readwrite("texEdits", &Table::texEdits,
+            py::doc("List[:class:`GIMIClassicFixer.TexEdit`]: ``texEdit``: the textures edited, in order"))
+        .def_readwrite("removeRegs", &Table::removeRegs,
+            py::doc("List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRef`]]]: ``removeRegs``: the registers each TARGET object loses"))
+        .def_readwrite("srcRemoveRegs", &Table::srcRemoveRegs,
+            py::doc("List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRef`]]]: ``srcRemoveRegs``: the registers each target loses, by the SOURCE object it came from"))
+        .def_readwrite("removeFixCallPaths", &Table::removeFixCallPaths,
+            py::doc("List[:class:`str`]: ``removeFixCalls``: the ``run =`` paths removed besides ``ORFix`` / ``NNFix``"))
+        .def_readwrite("remapRegs", &Table::remapRegs,
+            py::doc("List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRemapRule`]]]: ``remapRegs``: each TARGET object's registers renamed"))
+        .def_readwrite("srcRemapRegs", &Table::srcRemapRegs,
+            py::doc("List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRemapRule`]]]: ``srcRemapRegs``: each target's registers renamed, by the SOURCE object it came from"))
+        .def_readwrite("fixCalls", &Table::fixCalls,
+            py::doc("List[Tuple[:class:`str`, List[:class:`str`]]]: ``fixCalls``: a drawn object's library calls; one it does not name calls ``NNFix``, an empty list none"))
+        .def_readwrite("newVals", &Table::newVals,
+            py::doc("List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]: ``newVals``: registers forced onto each target object's parts"))
+        .def_readwrite("texAdds", &Table::texAdds,
+            py::doc("List[:class:`GIMIClassicFixer.TexAdd`]: ``texAdd``: the textures made, in order"));
 
-    const auto ref = py::return_value_policy::reference;
-    steps
-        .def_static("fixer", [](py::function makeSteps, std::vector<std::string> hiddenObjs, std::string copyPreamble) {
-            auto held = std::shared_ptr<py::object>(new py::object(std::move(makeSteps)), [](py::object* object) {
-                py::gil_scoped_acquire gil;
-                delete object;
-            });
-            return PyIniFixFactory{AGRC::GIMISteps::fixer([held](AGRC::GIMISteps::Run& run) {
-                py::gil_scoped_acquire gil;
-                return stepsOf("GIMISteps.fixer", (*held)(py::cast(&run, py::return_value_policy::reference)),
-                               std::bind(&keepOnFixer, std::ref(run.fixer), std::placeholders::_1));
-            }, std::move(hiddenObjs), std::move(copyPreamble))};
-        }, py::arg("steps"), py::arg("hiddenObjs") = std::vector<std::string>{}, py::arg("copyPreamble") = "", R"doc(
-A fixer factory whose fixer runs the list 'steps' builds for it, and nothing else. Its fixer also writes the sibling
-recolour state the parser carried into every file it writes
+    classicFixer
+        .def_static("fixer", [](Table table) { return PyIniFixFactory{AGRC::GIMIClassicFixer::fixer(std::move(table))}; },
+            py::arg("table"), R"doc(
+The fixer factory of 'table': a fixer running the classic list over it. To leave a step out or change the list in any
+other way, rewrite it with :meth:`CppIniFixFactory.withList`
 
-:param steps: Callable[[:class:`GIMISteps.Run`], List[:class:`BaseIniGraphGroupEdit`]]: builds the list for one run.
-    Every step must be an edit the library binds (a Python subclass of an edit does not run in a compiled fix)
-:param hiddenObjs: List[:class:`str`]: the objects whose original sections the fix comments out, because its own copy
-    replaces them (eg. ``"face"``). **Default**: none
-:param copyPreamble: :class:`str`: what a generated copy of the ``.ini`` opens with. **Default**: ``""``
+:param table: :class:`GIMIClassicFixer.Table`: the fix's data table
 :returns: :class:`CppIniFixFactory`, for :meth:`CppStrategyOverrides.setFixer`
         )doc")
-        .def_static("oneToOne", &AGRC::GIMISteps::oneToOne, py::arg("drawnObjs"),
+        .def_static("oneToOne", &AGRC::GIMIClassicFixer::oneToOne, py::arg("drawnObjs"),
             "List[Tuple[str, List[str]]]: The splits of a fix whose drawn objects each stay themselves")
-        .def_static("targetsOf", &AGRC::GIMISteps::targetsOf, py::arg("splits"),
-            "List[str]: The target's objects 'splits' lands on, in order of their first claim")
-        .def_static("split", &AGRC::GIMISteps::split, py::arg("run"), py::arg("splits"), ref, R"doc(
-``split``: each source object's graph moved to its targets (a :class:`GraphGroupRemap`, renaming each section as it copies
-it). When a target is claimed more than once, the ``ib`` / ``blend`` / ``position`` / ``texcoord`` / ``other`` / ``face``
-graphs go into every group too
-        )doc")
-        .def_static("blendRemap", &AGRC::GIMISteps::blendRemap, py::arg("run"), ref, R"doc(
-``blendRemap``: the mod's blend buffer (``vb1`` of the section carrying a ``blend_vb`` hash), remapped onto the target's
-vertex groups by a :class:`VGRemapBlendReplace` -- in each group
-        )doc")
-        .def_static("declareDownloads", &AGRC::GIMISteps::declareDownloads, py::arg("run"), ref, R"doc(
-``declareDownloads``: each game file the parser referenced (the parse-data variable :attr:`DownloadsVar`) declared as its
-``[Resource...RemapDL]`` section and fetched -- a :class:`ResRegCollect` and a :class:`FileDownloadCreate` per file --
-then each of the mod's files it bound that the .ini does not declare (:attr:`RefsVar`), a :class:`GraphCreate` of its
-section. Each is filed under ``(IniGraphModObjKeywords.Download, <its name>)`` in group 0 so every .ini the fix writes
-that references it declares it too. First in the list, before anything renames or splits the objects
-        )doc")
-        .def_readonly_static("DownloadsVar", &AGRC::GIMISteps::DownloadsVar, R"doc(
-:class:`str`: The parse-data variable a parser files the game files it references in, in the order their resources are
-declared
-        )doc")
-        .def_readonly_static("RefsVar", &AGRC::GIMISteps::RefsVar, R"doc(
-:class:`str`: The parse-data variable a parser files the mod's own files it binds and the .ini does not declare in (a
-texture a sibling .ini names), in the order they are declared
-        )doc")
-        .def_static("positionEdit", [](AGRC::GIMISteps::Run& run, const py::function& filter) {
-            return AGRC::GIMISteps::positionEdit(run, parseFilter(filter));
-        }, py::arg("run"), py::arg("filter"), ref, R"doc(
-``positionEdit``: the mod's position buffer (``vb0`` of ``position``), each line edited by 'filter' (as
-:meth:`BufFile.fix` takes one) -- in each group
-        )doc")
-        .def_static("texEdit", &AGRC::GIMISteps::texEdit, py::arg("run"), py::arg("splits"), py::arg("edit"), ref, R"doc(
-``texEdit``: the texture of 'edit' (a :class:`TexReplace`) -- in each group where its object came from its source object
-        )doc")
-        .def_static("firstIndex", &AGRC::GIMISteps::firstIndex, py::arg("run"), py::arg("splits"), ref, R"doc(
-``firstIndex``: each target object's ``match_first_index``, the target's, looked up forward in the source's index table at
-:meth:`GIMISteps.Run.toVersion`. Only the KVPs of the window of the source object it came from are edited
-(:class:`GIMIObjPartFilter`)
-        )doc")
-        .def_static("removeRegs", &AGRC::GIMISteps::removeRegs, py::arg("run"), py::arg("objRegs"), ref,
-            "``removeRegs``: every line of each register named for each target object goes (a :class:`RegRemove`)")
-        .def_static("srcRemoveRegs", &AGRC::GIMISteps::srcRemoveRegs, py::arg("run"), py::arg("splits"), py::arg("srcObjRegs"), ref,
-            "``srcRemoveRegs``: as :meth:`removeRegs`, keyed by the SOURCE object a target came from")
-        .def_static("removeFixCalls", &AGRC::GIMISteps::removeFixCalls, py::arg("run"), py::arg("splits"),
-            py::arg("libraries") = true, py::arg("paths") = std::vector<std::string>{},
-            py::arg("folders") = std::vector<std::string>{}, ref, R"doc(
-``removeFixCalls``: the mod's own ``run =`` calls each target object makes go, so the fix can issue them again
-(:meth:`fixCalls`): of ``ORFix`` and ``NNFix`` when 'libraries', of each of 'paths', and of any path under one of
-'folders'
-        )doc")
-        .def_static("remapRegs", &AGRC::GIMISteps::remapRegs, py::arg("run"), py::arg("objRemaps"), ref,
-            "``remapRegs``: each target object's registers renamed together in one pass (a :class:`RegRemap`)")
-        .def_static("srcRemapRegs", &AGRC::GIMISteps::srcRemapRegs, py::arg("run"), py::arg("splits"), py::arg("srcObjRemaps"), ref,
-            "``srcRemapRegs``: as :meth:`remapRegs`, keyed by the SOURCE object a target came from")
-        .def_static("rename", &AGRC::GIMISteps::rename, py::arg("run"), py::arg("drawnObjs"), ref, R"doc(
-``rename``: every copied section takes its remap name -- each of 'drawnObjs', ``other`` and ``face`` by
-:meth:`IniNamingTools.getRemapFixName`, ``ib`` / ``blend`` / ``position`` / ``texcoord`` by their own naming convention.
-A fix with a :meth:`split` names no drawn object: the split renamed them
-        )doc")
-        .def_static("moveDrawIndexed", &AGRC::GIMISteps::moveDrawIndexed, py::arg("run"), py::arg("splits"), ref, R"doc(
-``moveDrawIndexed``: the shared ``drawindexed`` goes from the ``ib`` sections and a ``drawindexed = auto`` is filled into
-each target object's (a :class:`RegFillMissing`; a part with ``handling = skip`` is left alone)
-        )doc")
-        .def_static("fixCalls", &AGRC::GIMISteps::fixCalls, py::arg("run"), py::arg("splits"),
-            py::arg("objPaths") = AGRC::GIMISteps::ObjPaths{}, ref, R"doc(
-``fixCalls``: each target object's fix library calls -- ``NNFix`` unless 'objPaths' names others for it (an empty list:
-none). ``ORFix`` / ``NNFix`` are called once on each path before its draw (a :class:`RegDelimitedAdd`, per path); a
-`TexFx`_ call where the mod binds ``ps-t69`` / ``ps-t70`` (a :class:`RegSurroundedAdd`)
-        )doc")
-        .def_static("remapHashes", &AGRC::GIMISteps::remapHashes, py::arg("run"), py::arg("splits"), ref, R"doc(
-``remapHashes``: every ``hash`` the target's (a :class:`RegAssetRemap` over the source's hash table) -- in each target
-object and in ``ib`` / ``blend`` / ``position`` / ``texcoord`` / ``other`` a hash with no target becomes
-``HashNotFound``; the face keeps a hash with no target
-        )doc")
-        .def_static("newVals", &AGRC::GIMISteps::newVals, py::arg("run"), py::arg("objVals"), ref, R"doc(
-``newVals``: registers forced onto each target object's parts (eg. ``[("dress", [("ib", "null")])]``): an existing value
-is replaced, a part without the register gets none (a :class:`RegNewVals`)
-        )doc")
-        .def_static("faceSwap", &AGRC::GIMISteps::faceSwap, py::arg("run"), py::arg("diffuseReg") = "ps-t0",
-            py::arg("lightMapReg") = "ps-t1", ref,
-            "``faceSwap``: the face's diffuse and light map registers swapped (GI 6.x reads them the other way round)")
-        .def_static("texAdd", &AGRC::GIMISteps::texAdd, py::arg("run"), py::arg("add"), ref,
-            "``texAdd``: the texture of 'add' (a :class:`TexCreate`) -- in each group");
+        .def_static("targetsOf", &AGRC::GIMIClassicFixer::targetsOf, py::arg("splits"),
+            "List[str]: The target's objects 'splits' lands on, in order of their first claim");
 
     // ------------------------------------------------------------------- the factories
     py::class_<PyIniParseFactory>(m, "CppIniParseFactory", R"doc(
@@ -608,7 +534,7 @@ Opaque: there is nothing to read off one. Build it with :meth:`GIMIClassicParser
     py::class_<PyIniFixFactory>(m, "CppIniFixFactory", R"doc(
 A built fixer factory, ready to hand to :meth:`CppStrategyOverrides.setFixer`
 
-Build it with :meth:`GIMISteps.fixer` or a template's ``make...Fixer`` (:func:`makeWWMIFixer`, ...), or take a shipped one off its
+Build it with :meth:`GIMIClassicFixer.fixer` or a template's ``make...Fixer`` (:func:`makeWWMIFixer`, ...), or take a shipped one off its
 mod type's builder (:meth:`IniFixBuilder.factoryOf`)
     )doc")
         .def("withList", &withListOf, py::arg("rewrite"), R"doc(

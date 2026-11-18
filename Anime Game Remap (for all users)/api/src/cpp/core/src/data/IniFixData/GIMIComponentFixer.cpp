@@ -254,7 +254,7 @@ namespace AGRemapCore {
 
 
         /**
-         * The multi-component fixer -- read GIMISteps first, this is its shape with the
+         * The multi-component fixer -- read GIMIClassicFixer first, this is its shape with the
          * geometry split in the middle. One instance per (mod, target component).
          */
         class GIMIComponentFixerImpl: public TemplateFixer {
@@ -302,9 +302,7 @@ namespace AGRemapCore {
                     this->graphGroupEdits.clear();
 
                     // the game files the parser referenced, declared and fetched -- first, as in a classic fix's list
-                    run_ = std::make_shared<GIMISteps::Run>(*this, IniFileFixContext(ctx_.getIniFile(), modTypeId), toModName);
-                    this->keepAlive(run_);
-                    this->graphGroupEdits.push_back(GIMISteps::declareDownloads(*run_));
+                    this->graphGroupEdits.push_back(GIMISteps::declareDownloads(*this));
 
                     this->graphGroupEdits.push_back(slotRemap_.get());
 
@@ -331,7 +329,7 @@ namespace AGRemapCore {
                     // 58d9859b), and then the original face section and its remapped copy match the same
                     // texture: left in, the original binds the diffuse at ps-t0 while the copy's swap binds it
                     // at ps-t1, the diffuse lands in both registers and the cheeks come out white -- the GI 6.x
-                    // face bug the swap exists to fix. GIMISteps' rule, for the same reason: hide the
+                    // face bug the swap exists to fix. GIMIClassicFixer's rule, for the same reason: hide the
                     // original face when the remap keeps its hash.
                     //
                     // Asked of EVERY component's fixer, not only the one that copies the face: each fixer's output
@@ -1041,7 +1039,7 @@ namespace AGRemapCore {
                 //
                 // Every drawn object goes to the SAME slot; the second claimant lands in group 1,
                 // which is a second .ini file (the merge). Every other graph is copied unrenamed
-                // into every group, so each file is complete on its own -- see GIMISteps::split's
+                // into every group, so each file is complete on its own -- see GIMIClassicFixer's split step
                 // buildObjMap for why unrenamed.
                 void buildSlotRemap() {
                     SlotRemap::RemapList remap;
@@ -1946,7 +1944,7 @@ namespace AGRemapCore {
 
                     assetRemap_ = hashRemap(ctx_.modTypeName().value_or(""), toVersion);
 
-                    // The face's own, lenient remap -- see GIMISteps::remapHashes' face entry.
+                    // The face's own, lenient remap -- see GIMIClassicFixer's remapHashes step' face entry.
                     faceAssetRemap_ = hashRemap(ctx_.modTypeName().value_or(""), toVersion, std::nullopt);
 
                     faceRegSwap_ = std::make_unique<RegRemap<>>(std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>>{
@@ -1969,7 +1967,7 @@ namespace AGRemapCore {
                     // Carried onto a skin, every remapped section keeps arming it with the source's
                     // object numbering -- twice, once per .ini group -- and Charlotte8's cardigan came
                     // out on CharlotteHurlock with black shards through it. The classic characters strip
-                    // these one by one (GIMISteps::removeRegs, "Reflection<Obj>Remove" in
+                    // these one by one (GIMIClassicFixer's removeRegs step, "Reflection<Obj>Remove" in
                     // the pure-Python rows); a skin of several components never wants them, so the
                     // template strips them for every character.
                     std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> reflectionKeys = {
@@ -2428,7 +2426,6 @@ namespace AGRemapCore {
                 std::unique_ptr<GraphPartEdit<>> vertexCountFillAdapter_;
                 std::unique_ptr<RegNewVals<>> blendDraw_;
                 std::unique_ptr<RegNewVals<>> nullDownloadSplits_;
-                std::shared_ptr<GIMISteps::Run> run_;
                 std::unique_ptr<RegPartEdit<>> nullDownloadSplitsAdapter_;
                 std::unique_ptr<RegRestrict<>> trimRegisters_;
                 std::unique_ptr<RegPartEdit<>> trimRegistersAdapter_;

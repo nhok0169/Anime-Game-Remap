@@ -30,7 +30,7 @@ namespace AGRemapCore {
 
      The most involved fix here: a MERGE of four objects onto two, three texture edits,
      reflection sections to strip, and a register shift that belongs to only half the
-     copies -- see :cpp:func:`GIMISteps::srcRemapRegs`
+     copies -- see ``srcRemapRegs`` (:cpp:class:`GIMIClassicFixer`)
      @endrst
      */
     class CherryHuTaoFixer {

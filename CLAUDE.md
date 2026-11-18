@@ -590,15 +590,18 @@ deleted the new file (500 of 2000 calls, measured). `IniFile` is watched and `py
 both lends by reference and creates by owning return is exposed the same way. See
 [Architecture](AI%20Agent%20Help/Architecture/CLAUDE.md)'s "A pybind11 wrapper for a raw, non-owning pointer".
 
-**THE CLASSIC GI FIXER IS A LIST NOW (2026-11-15): `makeGIMICharFixer` AND `GIMICharFixerConfig` ARE GONE.** All 115
-classic-shape GI rows return `GIMISteps::fixer(...)` with their steps written out in order (`S::blendRemap`,
-`S::texEdit`, `S::firstIndex`, `S::removeRegs`, `S::remapRegs`, `S::rename`, `S::fixCalls`, `S::remapHashes`,
-`S::faceSwap`, ...). Each step is ONE step built from bound edits, and the row's splits list is the one source of where
-each object goes. Bound to Python the same way (`FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])`). A/B'd SAME on 367
-synthetic and 132 real classic-character folders; the literal acceptance lists are `Tools/Misc/Prototypes/amberList.py`
-and `ayakaList.py`. See
-[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS A LIST OF `GIMISteps` NOW",
-which also maps every old config field to its step for reading older notes.
+**THE CLASSIC GI FIXER IS ONE LIST OVER A TABLE (2026-11-17): `GIMIClassicFixer`.** `makeGIMICharFixer` /
+`GIMICharFixerConfig` went on 2026-11-15 and `GIMISteps`' step functions on 2026-11-17. Every classic row is its
+`GIMIClassicFixer::Table` (splits, register removals and remaps, texture edits, fix calls, ...) and `S::fixer(t)` runs ONE
+list written out once (`declareDownloads`, `split`, `blendRemap`, ..., `remapHashes`, `newVals`, `faceSwap`, `texAdd`); a
+row that leaves a step out uses the generic `TemplateFixer::withList(S::fixer(t), S::without({...}))`. `GIMISteps` keeps
+only the parser -> fixer contract (records, variables, `declareDownloads`); `carryToggles` / `CarriedVar` are gone (inert).
+Bound to Python (`FixRaidenBoss2.GIMIClassicFixer.fixer(table)`, `.withList` to change the list). The literal acceptance
+lists are `Tools/Misc/Prototypes/amberList.py`, `monaList.py` and `ayakaList.py`; **the maintainer kept the two classes
+as CONVENIENCE classes on the condition that each has an acceptance test USING it** -- `amberTable.py` / `monaTable.py`,
+compared with the literal ones (all identical to the compiled fix, 2026-11-18). See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS ONE LIST OVER A TABLE", which also
+maps every old config field and step to its table field for reading older notes.
 **AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
 `GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
 maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a

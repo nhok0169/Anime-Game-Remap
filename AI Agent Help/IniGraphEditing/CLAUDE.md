@@ -109,8 +109,8 @@ closed over what those lines read, each cut to its state -- a key keeps every li
 (`key`, `type`, `back`, ...), a trigger its `hash` / `match_...` / `condition` -- plus the variables no `[Constants]`
 declares. It READS every section first and deep-copies only the ones that keep a line: a deep copy is expensive, and the
 fixer's first version copied every candidate and threw most away. Python takes the copies with `takeSections()`.
-GI's sibling-toggle carrying (`GIMIClassicParser`'s `carryCondition` / `carrySections`, in its `readRecolours` step, filed as `CarriedVar`) is the same job built as text, and the
-candidate to move onto it -- left to the GI refactor so the two branches do not collide.
+GI's sibling-toggle carrying (`carrySections` / `CarriedVar`) was the same job built as text; it went on 2026-11-17, inert once
+the classic parser stopped binding recolours (`bindingParser`'s `carryCondition` still renames the condition).
 
 ## `RegNewVals` can write a value computed FROM the old one (2026-09-29)
 

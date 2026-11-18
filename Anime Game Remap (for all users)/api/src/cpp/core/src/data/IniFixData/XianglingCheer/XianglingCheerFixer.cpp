@@ -20,7 +20,7 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/model/buffers/BufValue.h"
 #include "AGRemapCore/model/files/BufFile.h"
 
@@ -38,7 +38,7 @@ namespace AGRemapCore {
          *
          * A mod without reflections is untouched: a key that is not in the part is not removed.
          */
-        std::vector<GIMISteps::RegRef> reflectionKeys(const std::string& obj) {
+        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
             return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap",
                     "$CharacterIB"};
         }
@@ -46,53 +46,43 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::xianglingCheer5_3() {
-        using S = GIMISteps;
-        std::vector<GIMISteps::RegRef> headRem = reflectionKeys("Head");
+        using S = GIMIClassicFixer;
+        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
         headRem.push_back({"ps-t0"});
-        std::vector<GIMISteps::RegRef> bodyRem = reflectionKeys("Body");
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
         bodyRem.push_back({"ps-t0"});
         // THE 5.3 FIX for XianglingCheer -> Xiangling, verified only against the old script at
         // --version 5.3 --fromVersion 5.3 -- the game cannot be rolled back to play it.
         // THE SPLIT: Xiangling has a dress XianglingCheer does not draw, fed from her head.
-        const S::Splits objs = {{"head", {"head", "dress"}}, {"body", {"body"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head", "dress"}}, {"body", {"body"}}};
 
-        return S::fixer([=](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                S::firstIndex(run, objs),
-                S::removeRegs(run, {{"head", headRem}, {"body", bodyRem}}),
-                S::removeFixCalls(run, objs),
-                S::remapRegs(run, {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}},
-                                  {"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
-                                       {"body", std::vector<std::string>{}},
-                                       {"dress", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs),
-                // The split's head copy keeps no index buffer of its own.
-                S::newVals(run, {{"head", {{"ib", "null"}}}}),
-                S::carryToggles(run)
-                // ---- what this row does with the 6.1-era defaults ----
-                // (no face swap)
-            };
-        }, {"face"});
+        t.removeRegs = {{"head", headRem}, {"body", bodyRem}};
+        t.remapRegs = {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}},
+                      {"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}}};
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}},
+                     {"dress", std::vector<std::string>{}}};
+        // The split's head copy keeps no index buffer of its own.
+        t.newVals = {{"head", {{"ib", "null"}}}};
+        // ---- what this row does with the 6.1-era defaults ----
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::xianglingCheer6_1() {
-        using S = GIMISteps;
+        using S = GIMIClassicFixer;
         // ---- the shift ----
         //
         // BOTH TARGETS OFF THE HEAD NEED IT. These name the TARGET's objects and run after the
         // split, so an entry for 'head' alone would leave the 'dress' copy -- the same source graph
         // -- still binding a normal map on ps-t0 and its diffuse a slot too high.
-        std::vector<GIMISteps::RegRef> headRemovals = reflectionKeys("Head");
+        std::vector<GIMIClassicFixer::RegRef> headRemovals = reflectionKeys("Head");
         headRemovals.push_back("ps-t0");
-        std::vector<GIMISteps::RegRef> bodyRemovals = reflectionKeys("Body");
+        std::vector<GIMIClassicFixer::RegRef> bodyRemovals = reflectionKeys("Body");
         bodyRemovals.push_back("ps-t0");
         // One entry per object holding both renames, so the pass cannot re-read its own output.
-        const std::vector<GIMISteps::RegRemapRule> shift = {
+        const std::vector<GIMIClassicFixer::RegRemapRule> shift = {
             {"ps-t1", {"ps-t0"}}, {"ps-t2", {"ps-t1"}}};
         // ---- the position translation ----
         //
@@ -102,7 +92,7 @@ namespace AGRemapCore {
         //
         // This is the only pair in the repo that needs it: 46 of the 47 entries in the
         // pure-Python PositionEditorData table are None. See
-        // GIMISteps::positionEdit before assuming a new character wants one.
+        // GIMIClassicFixer's positionEdit step before assuming a new character wants one.
         const double OffsetY = -0.7755;
         const double OffsetZ = 0.0405;
         // Remapped onto Xiangling -- the SPLIT that undoes xiangling4_0's merge, and the direction
@@ -112,55 +102,43 @@ namespace AGRemapCore {
         // lightmap; Xiangling predates GI 3.x's normal maps and reads ps-t0 diffuse / ps-t1
         // lightmap. So the normal map goes and both textures shift DOWN a slot.
         // The skin's head covers geometry Xiangling splits between her head and her dress.
-        const S::Splits objs = {{"head", {"head", "dress"}}, {"body", {"body"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head", "dress"}}, {"body", {"body"}}};
 
         // objFixCalls left alone: NNFix on every object, which is the 6.1 default and what the
         // pure-Python row spells out by hand.
         //
         // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries.
-        return S::fixer([=](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                S::positionEdit(run, [OffsetY, OffsetZ](const BufLineData& line, long long, double, long long) {
-                                         BufLineData result = line;
-                                     
-                                         // POSITION is the element name PositionFile gives the first 12 bytes of a vertex;
-                                         // a line that somehow has none is left exactly as it came in rather than guessed at.
-                                         auto position = result.find("POSITION");
-                                         if (position == result.end() || position->second.size() < 3) {
-                                             return result;
-                                         }
-                                     
-                                         // A Float32 decodes to the variant's double alternative. Anything else is not a
-                                         // coordinate this fix knows how to move, so it is left alone.
-                                         if (std::holds_alternative<double>(position->second[1])) {
-                                             position->second[1] = std::get<double>(position->second[1]) + OffsetY;
-                                         }
-                                     
-                                         if (std::holds_alternative<double>(position->second[2])) {
-                                             position->second[2] = std::get<double>(position->second[2]) + OffsetZ;
-                                         }
-                                     
-                                         return result;
-                                     }),
-                S::firstIndex(run, objs),
-                S::removeRegs(run, {{"head", headRemovals}, {"dress", headRemovals},
-                                   {"body", bodyRemovals}}),
-                S::removeFixCalls(run, objs),
-                S::remapRegs(run, {{"head", shift}, {"dress", shift}, {"body", shift}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                S::fixCalls(run, objs),
-                S::remapHashes(run, objs),
-                // XIANGLING'S HEAD IS NEVER DRAWN. The skin's head mesh is already coming through the dress
-                // copy above, and letting the head index range draw it as well puts a second copy of the
-                // same triangles in the same place.
-                S::newVals(run, {{"head", {{IniKeywords::Ib, "null"}}}}),
-                S::faceSwap(run),
-                S::carryToggles(run)
-            };
-        }, {"face"});
+        t.positionEdit = [OffsetY, OffsetZ](const BufLineData& line, long long, double, long long) {
+                             BufLineData result = line;
+                         
+                             // POSITION is the element name PositionFile gives the first 12 bytes of a vertex;
+                             // a line that somehow has none is left exactly as it came in rather than guessed at.
+                             auto position = result.find("POSITION");
+                             if (position == result.end() || position->second.size() < 3) {
+                                 return result;
+                             }
+                         
+                             // A Float32 decodes to the variant's double alternative. Anything else is not a
+                             // coordinate this fix knows how to move, so it is left alone.
+                             if (std::holds_alternative<double>(position->second[1])) {
+                                 position->second[1] = std::get<double>(position->second[1]) + OffsetY;
+                             }
+                         
+                             if (std::holds_alternative<double>(position->second[2])) {
+                                 position->second[2] = std::get<double>(position->second[2]) + OffsetZ;
+                             }
+                         
+                             return result;
+                         };
+        t.removeRegs = {{"head", headRemovals}, {"dress", headRemovals},
+                       {"body", bodyRemovals}};
+        t.remapRegs = {{"head", shift}, {"dress", shift}, {"body", shift}};
+        // XIANGLING'S HEAD IS NEVER DRAWN. The skin's head mesh is already coming through the dress
+        // copy above, and letting the head index range draw it as well puts a second copy of the
+        // same triangles in the same place.
+        t.newVals = {{"head", {{IniKeywords::Ib, "null"}}}};
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

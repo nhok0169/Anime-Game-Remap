@@ -371,7 +371,7 @@ class PythonParityTest(unittest.TestCase):
         # the earlier list, kept for the multi-component sources, takes a rewrite the same way
         bound = fixed(P.bindingParser(table, same))
         self.assertEqual(names, ["readRecolours", "readAdoptions", "adopt", "everyFile", "notRecoloured", "notUndrawn",
-                                 "notSiblingSupplied", "notUnneeded", "noFiles", "noRecolours", "noCarried", "recolourOnly",
+                                 "notSiblingSupplied", "notUnneeded", "noFiles", "noRecolours", "recolourOnly",
                                  "invent", "fill", "toggledBound", "bindPlain", "bindToggled", "declareRefs", "skipGameDraw",
                                  "raiseVertexLimit"])
         self.assertEqual(bound, compiled)
@@ -403,9 +403,10 @@ class PythonParityTest(unittest.TestCase):
         finally:
             FRB.CppStrategyOverrides.clear()
 
-        # the list handed over is the whole fix: the GIMISteps the row is made of, by name
-        self.assertEqual(seen, ["declareDownloads", "blendRemap", "firstIndex", "removeFixCalls", "rename", "moveDrawIndexed", "fixCalls",
-                                "remapHashes", "faceSwap", "carryToggles"])
+        # the list handed over is the whole fix: GIMIClassicFixer's list, by name
+        self.assertEqual(seen, ["declareDownloads", "split", "blendRemap", "positionEdit", "firstIndex", "removeRegs", "srcRemoveRegs",
+                                "removeFixCalls", "remapRegs", "srcRemapRegs", "rename", "moveDrawIndexed", "fixCalls", "remapHashes",
+                                "newVals", "faceSwap"])
         self.assertEqual(dict(service.stats.ini.skipped), {})
         with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as file:
             text = file.read()

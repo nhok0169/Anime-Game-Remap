@@ -927,7 +927,7 @@ namespace AGRemapCore {
 
              The same shape plus a **split**: JeanSea draws a ``dress`` Jean has no geometry for, so
              Jean's ``body`` graph is emitted once as each. See
-             :cpp:func:`GIMISteps::split` and ``data/IniFixData/Jean/JeanFixer.cpp``
+             ``split`` (:cpp:class:`GIMIClassicFixer`) and ``data/IniFixData/Jean/JeanFixer.cpp``
              @endrst
              */
             static IniFixBuilder::Factory jean6_1ToJeanSea();
@@ -1066,7 +1066,7 @@ namespace AGRemapCore {
 
              The **merge**: JeanSea's ``body`` and ``dress`` both become Jean's ``body``, which takes
              a second generated ``.ini`` file. See :cpp:class:`JeanSeaFixer` and
-             :cpp:func:`GIMISteps::split`
+             ``split`` (:cpp:class:`GIMIClassicFixer`)
              @endrst
              */
             static IniFixBuilder::Factory jeanSea6_1ToJean();
@@ -1113,7 +1113,7 @@ namespace AGRemapCore {
              :cpp:func:`ganyuTwilight6_1`: Ganyu predates GI 3.x's normal maps, GanyuTwilight
              has one, so the head's registers shift **up** a slot and the fix invents the
              texture that fills the hole. See ``data/IniFixData/Ganyu/GanyuFixer.cpp`` and
-             :cpp:func:`GIMISteps::texAdd`
+             ``texAdd`` (:cpp:class:`GIMIClassicFixer`)
              @endrst
              */
             static IniFixBuilder::Factory ganyu6_1();
@@ -1150,7 +1150,7 @@ namespace AGRemapCore {
 
              The most involved fix here: a **merge** of four objects onto two, three texture edits,
              reflection sections to strip, and a register shift that belongs to only half the copies --
-             see :cpp:func:`GIMISteps::srcRemapRegs` and
+             see ``srcRemapRegs`` (:cpp:class:`GIMIClassicFixer`) and
              ``data/IniFixData/CherryHuTao/CherryHuTaoFixer.cpp``
              @endrst
              */
@@ -1188,7 +1188,7 @@ namespace AGRemapCore {
              A **merge**: KeqingOpulent has no ``dress``, so Keqing's dress and head both land on the
              target's head and the fix writes a second ``.ini`` file for the loser. See
              ``data/IniFixData/Keqing/KeqingFixer.cpp`` and
-             :cpp:func:`GIMISteps::split`
+             ``split`` (:cpp:class:`GIMIClassicFixer`)
              @endrst
              */
             static IniFixBuilder::Factory keqing6_1();
@@ -1240,7 +1240,7 @@ namespace AGRemapCore {
              The direction that **loses a normal map**: GanyuTwilight is a post-GI-3.x model with one
              on ``ps-t0``, Ganyu predates it, so the head's registers shift down a slot. See
              ``data/IniFixData/GanyuTwilight/GanyuTwilightFixer.cpp`` and
-             :cpp:func:`GIMISteps::remapRegs`
+             ``remapRegs`` (:cpp:class:`GIMIClassicFixer`)
              @endrst
              */
             static IniFixBuilder::Factory ganyuTwilight6_1();

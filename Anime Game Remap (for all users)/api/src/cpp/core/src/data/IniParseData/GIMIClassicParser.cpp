@@ -402,8 +402,6 @@ namespace AGRemapCore {
                         return Value::of(nothingToRemap() ? Files{} : input<Files>(in, 0)); }),
                     decide("noRecolours", {G::RecoloursVar}, G::RecoloursVar, [this](const auto& in) {
                         return Value::of(nothingToRemap() ? Recolours{} : input<Recolours>(in, 0)); }),
-                    decide("noCarried", {G::CarriedVar}, G::CarriedVar, [this](const auto& in) {
-                        return Value::of(nothingToRemap() ? Refs{} : input<Refs>(in, 0)); }),
                     decide("recolourOnly", {}, P::RecolourOnlyVar, [this](const auto&) {
                         return Value::of(!targetsBindSomething() && !nothingToRemap()); }),
 
@@ -492,13 +490,11 @@ namespace AGRemapCore {
             //
             // A RECOLOUR BEHIND A TOGGLE KEEPS ITS TOGGLE (2026-10-08): an override inside `if $color == 0` is bound
             // after the object's download under the same `if` (bindToggled). A SIBLING's variable cannot be read from
-            // this file, so its condition is carried under a copy of the variable, which this file declares and drives
-            // with a copy of the sibling's key sections (CarriedVar). CherryHutao6's `left` key, on Hu Tao.
+            // this file, so its condition reads a copy of the variable, `$<name>RemapRef` (carryCondition).
             //
-            // Files CarriedVar, NeedsModelVar and OwnOverridesVar beside the recolours it returns.
+            // Files NeedsModelVar and OwnOverridesVar beside the recolours it returns.
             Recolours readRecolours() {
                 siblingRefs_.clear();
-                Refs carried;
                 bool ownOverrides = false;
                 bool needsModel = false;
 
@@ -509,7 +505,6 @@ namespace AGRemapCore {
                 if (iniFile != nullptr && ctx_.modTypeHashes() != nullptr && !ownName.empty()) {
                     const IfTemplates& own = iniFile->getIfTemplates();
                     const std::set<std::string> ownVars = declaredVars(own);
-                    std::set<std::string> carriedNames;
 
                     auto addOverrides = [&](IniFile& ini, const std::function<std::string(const std::string&)>& resourceOf,
                                             bool isOwn) {
@@ -562,10 +557,6 @@ namespace AGRemapCore {
                                 bindings.emplace(target, Recolour{target.first, target.second, resource, condition});
                             }
                         }
-
-                        if (!isOwn) {
-                            carrySections(templates, renames, ownVars, carriedNames, carried);
-                        }
                     };
 
                     addOverrides(*iniFile, [](const std::string& resource) { return resource; }, true);
@@ -592,7 +583,6 @@ namespace AGRemapCore {
                     }
                 }
 
-                variables().setObject(GIMISteps::CarriedVar, std::move(carried));
                 variables().setObject(NeedsModelVar, needsModel);
                 variables().setObject(OwnOverridesVar, ownOverrides);
 
@@ -648,88 +638,6 @@ namespace AGRemapCore {
 
                 renamed.insert(renames.begin(), renames.end());
                 return IniNamingTools::renameVars(condition, renames);
-            }
-
-            // The copies 'renames' names (lowercased sibling variable -> copy), added to 'carried': a `[Constants]`
-            // declaring each the way the sibling does, and each sibling key section that sets one, as
-            // `[<its name>RemapRef]`. A key's other variables are dropped, and so is a `condition` reading one this
-            // file cannot see.
-            static void carrySections(const IfTemplates& sibling, const std::map<std::string, std::string>& renames,
-                                      const std::set<std::string>& ownVars, std::set<std::string>& carriedNames,
-                                      Refs& carried) {
-                if (renames.empty()) {
-                    return;
-                }
-
-                std::set<std::string> visible = ownVars;
-                for (const auto& entry : renames) {
-                    visible.insert(StringTools::toLower(entry.second));
-                }
-
-                KVPs constants;
-                for (const auto& entry : sibling) {
-                    if (entry.second == nullptr || StringTools::toLower(entry.first) != ConstantsSection) {
-                        continue;
-                    }
-                    for (const auto& part : entry.second->parts()) {
-                        const auto* content = dynamic_cast<const ContentPart*>(part.get());
-                        if (content == nullptr) {
-                            continue;
-                        }
-                        for (const auto& kvp : content->entries()) {
-                            const std::string var = declaredVar(kvp.first);
-                            if (renames.count(var) != 0 && carriedNames.insert("$" + var).second) {
-                                constants.emplace_back(IniNamingTools::renameVars(std::string(StringTools::strip(kvp.first)), renames),
-                                                       std::string(StringTools::strip(kvp.second)));
-                            }
-                        }
-                    }
-                }
-                if (!constants.empty()) {
-                    carried.push_back(GIMISteps::Ref{"Constants", std::move(constants)});
-                }
-
-                for (const auto& entry : sibling) {
-                    if (entry.second == nullptr || !StringTools::startsWith(StringTools::toLower(entry.first), KeySectionPrefix)) {
-                        continue;
-                    }
-
-                    KVPs body;
-                    bool setsCarried = false;
-                    for (const auto& part : entry.second->parts()) {
-                        const auto* content = dynamic_cast<const ContentPart*>(part.get());
-                        if (content == nullptr) {
-                            continue;
-                        }
-                        for (const auto& kvp : content->entries()) {
-                            const std::string key(StringTools::strip(kvp.first));
-                            if (StringTools::startsWith(key, "$")) {
-                                auto found = renames.find(StringTools::toLower(key.substr(1)));
-                                if (found != renames.end()) {
-                                    body.emplace_back("$" + found->second, std::string(StringTools::strip(kvp.second)));
-                                    setsCarried = true;
-                                }
-                                continue;
-                            }
-
-                            if (StringTools::toLower(key) == ConditionKey) {
-                                const std::string condition = IniNamingTools::renameVars(kvp.second, renames);
-                                const std::vector<std::string> vars = IniNamingTools::varsIn(condition);
-                                if (!std::all_of(vars.begin(), vars.end(), [&visible](const std::string& var) { return visible.count(var) != 0; })) {
-                                    continue;
-                                }
-                                body.emplace_back(key, std::string(StringTools::strip(condition)));
-                                continue;
-                            }
-                            body.emplace_back(key, std::string(StringTools::strip(kvp.second)));
-                        }
-                    }
-
-                    const std::string name = entry.first + IniKeywords::RemapRef;
-                    if (setsCarried && carriedNames.insert(StringTools::toLower(name)).second) {
-                        carried.push_back(GIMISteps::Ref{name, std::move(body)});
-                    }
-                }
             }
 
             // ----------------------------------------------------------------------------------- the adoptions

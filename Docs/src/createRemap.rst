@@ -39,8 +39,8 @@ The data and the logic for every remap live in the library's C++ core (see :doc:
 * `core/src/data`_ (and the matching headers in `core/include/AGRemapCore/data`_): the tables of hashes, indices, vertex counts,
   vertex group remaps, and the builder tables that pick the .ini parser and .ini fixer for each character
 * `core/src/data/IniParseData`_ and `core/src/data/IniFixData`_: **one folder per character** holding that character's
-  .ini parser and .ini fixers. The files at the top level of these folders (eg. ``GIMISteps.cpp``, the steps a GIMI
-  character's fixer is a list of) are the shared pieces that the characters are built from
+  .ini parser and .ini fixers. The files at the top level of these folders (eg. ``GIMIClassicFixer.cpp``, the one list
+  a classic GI character's fix runs over its table) are the shared pieces that the characters are built from
 * `core/src/constants`_: the registration of the characters (:cpp:enum:`AGRemapCore::ModTypeId`, :cpp:class:`AGRemapCore::GIBuilder`, ...)
 
 A remap is a pair of directions (``character -> skin`` and ``skin -> character``) and each direction is built and tested on its own.
@@ -148,8 +148,8 @@ Rather than rebuilding the C++ core for each attempt, prototype the .ini parser 
 :class:`FixRaidenBoss2.CppStrategyOverrides` registers a parser or a fixer at runtime, which takes the place of the
 compiled one for that character.
 
-For a character of the standard shape, the prototype is the same list of steps the compiled characters are
-(:class:`FixRaidenBoss2.GIMISteps`, handed to :meth:`FixRaidenBoss2.GIMISteps.fixer`).
+For a character of the standard shape, the prototype is the same table the compiled characters fill
+(:class:`FixRaidenBoss2.GIMIClassicFixer.Table`, handed to :meth:`FixRaidenBoss2.GIMIClassicFixer.fixer`).
 See `overrideScript.py`_ for a small example, and the other scripts in `Prototypes`_ for full remaps.
 
 Run the prototype on the mods from step 5 until the remapped mods work in the game. Build the prototype from the classes of the
@@ -190,8 +190,8 @@ Most fixers are a configuration for one of the shared templates:
       - Configuration
       - Template
     * - A one-mesh character onto another one-mesh character
-      - the steps of :cpp:class:`AGRemapCore::GIMISteps`
-      - :cpp:func:`AGRemapCore::GIMISteps::fixer`
+      - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table`
+      - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A one-mesh character onto a skin made of several components
       - :cpp:struct:`AGRemapCore::GIMIComponentFixerConfig`
       - :cpp:func:`AGRemapCore::makeGIMIComponentFixer`

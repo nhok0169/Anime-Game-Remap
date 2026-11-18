@@ -2,7 +2,7 @@
 # ===== overrideScript2 =====
 #
 # The OTHER way to override a fix: building a GIMIParser and a GIMIFixer by hand out of the API's
-# own edits, instead of listing GIMISteps and letting GIMISteps.fixer run them
+# own edits, instead of filling a GIMIClassicFixer table and letting GIMIClassicFixer.fixer run its list
 # (which is what overrideScript.py does, and what you should reach for first).
 #
 # This is what you want when the config cannot say what your fix does -- an edit no field covers, or

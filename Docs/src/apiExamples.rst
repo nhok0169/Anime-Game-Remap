@@ -3828,10 +3828,10 @@ Reference: https://gamebanana.com/posts/12191289
 
         import AnimeGameRemap as AGR
 
-        S = AGR.GIMISteps
-        RegRef = S.RegRef
-        RegValChecks = S.RegValChecks
-        TexEdit = S.TexEdit
+        F = AGR.GIMIClassicFixer
+        RegRef = F.RegRef
+        RegValChecks = F.RegValChecks
+        TexEdit = F.TexEdit
 
         ORFix = AGR.IniKeywords.ORFixPath
         NNFix = r"CommandList\global\ORFix\NNFix"
@@ -3859,32 +3859,27 @@ Reference: https://gamebanana.com/posts/12191289
 
         # ==== Override how Kirara is fixed ======
         #
-        # The fix is a list of steps, run in order: each one edits the copied sections of one or more objects
+        # A classic fix is one list of steps, run in order, over a table: each field of the table is what one step reads
 
         # Kirara's body is drawn a second time as part of KiraraBoots' head, while KiraraBoots' own body is hidden
-        objs = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
+        t = F.Table()
+        t.splits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
 
-        def steps(run):
-            return [S.split(run, objs),
-                    S.blendRemap(run),
+        # only darken the copy of Kirara's body that is drawn as KiraraBoots' head
+        t.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
+                      TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
 
-                    # only darken the copy of Kirara's body that is drawn as KiraraBoots' head
-                    S.texEdit(run, objs, TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body")),
-                    S.texEdit(run, objs, TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")),
+        # ---- the rest is the same as the default fix ----
+        t.removeRegs = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
+        t.removeFixCallPaths = [TexFx]
+        t.remapRegs = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
+                                  ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
+        t.fixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+        t.newVals = [("body", [("ib", "null")])]
 
-                    # ---- the rest is the same as the default fix ----
-                    S.firstIndex(run, objs),
-                    S.removeRegs(run, [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]),
-                    S.removeFixCalls(run, objs, True, [TexFx]),
-                    S.remapRegs(run, [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
-                                                 ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]),
-                    S.rename(run, []),
-                    S.fixCalls(run, objs, [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]),
-                    S.remapHashes(run, objs),
-                    S.newVals(run, [("body", [("ib", "null")])]),
-                    S.faceSwap(run)]
-
-        AGR.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", S.fixer(steps, ["face"]))
+        # this fix downloads none of the game's files and keeps the shared drawindexed where it is: those two steps leave the list
+        factory = F.fixer(t).withList(lambda steps: [step for step in steps if step.name not in ("declareDownloads", "moveDrawIndexed")])
+        AGR.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", factory)
 
         # ========================================
 

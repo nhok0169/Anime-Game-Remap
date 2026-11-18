@@ -55,8 +55,8 @@ namespace AGRemapCore {
      ==================== ================================================================================================
      step                 what it does
      ==================== ================================================================================================
-     readRecolours        the ``this =`` overrides of the character's textures (``RecoloursVar``, ``CarriedVar``,
-                          #NeedsModelVar, #OwnOverridesVar)
+     readRecolours        the ``this =`` overrides of the character's textures (``RecoloursVar``, #NeedsModelVar,
+                          #OwnOverridesVar)
      readAdoptions        the objects a linked ``.ini`` draws that this file, which binds the buffers, adopts
                           (``AdoptedVar``)
      adopt                each adopted object's `sections`_ copied into its graph
@@ -67,7 +67,6 @@ namespace AGRemapCore {
      notUnneeded          less an object's ib no state of the mod draws without (all its files, if it never draws)
      noFiles              none, for a file with nothing of the character to remap
      noRecolours          no recolours, for the same file
-     noCarried            no carried toggles, for the same file
      recolourOnly         whether the file is a recolour, whose downloads ARE the mesh it draws (#RecolourOnlyVar)
      invent               a `section`_ for each object the mod has none for, referencing its files (#InventedVar)
      fill                 each game file referenced where the mod leaves it out (``DownloadsVar``)

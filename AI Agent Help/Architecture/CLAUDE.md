@@ -215,7 +215,7 @@ keyword knowledge -- nothing in it includes `constants/IniKeywords.h` -- and thi
 
 ## A STRUCT HOLDING A CONTEXT IS NOT COPYABLE, AND PYBIND11 WILL NOT BELIEVE IT UNTIL YOU SAY SO (2026-11-15)
 
-`GIMISteps::Run` holds an `IniFileFixContext`, whose graph groups are a `std::deque<std::unique_ptr<...>>`. Bound with
+`GIMISteps::Run` (gone since 2026-11-17) held an `IniFileFixContext`, whose graph groups are a `std::deque<std::unique_ptr<...>>`. Bound with
 `py::class_<Run>`, it failed to compile deep inside `<xmemory>` (`C2672: 'std::construct_at': no matching overloaded
 function`), because `std::is_copy_constructible<std::deque<std::unique_ptr<T>>>` is TRUE: the deque declares a copy
 constructor whose body cannot compile. pybind11 trusts the trait and instantiates it. **Delete the copy constructor
@@ -2351,7 +2351,7 @@ Two things about it that were got wrong first and are worth not repeating:
 
 ### Overriding a character: the config route first (2026-09-09)
 
-(**Superseded:** all four are gone -- the classic fixer is a list of `GIMISteps` (2026-11-15) and the classic parser a
+(**Superseded:** all four are gone -- the classic fixer is `GIMIClassicFixer`'s list over a table (2026-11-17) and the classic parser a
 list of edits, `GIMIClassicParser` (2026-11-16), both bound; see Creating Remaps' first two sections. Kept for history.)
 **`GIMICharParserConfig`, `GIMICharFixerConfig`, `makeGIMICharParser` and `makeGIMICharFixer`
 are bound.** For a character of the standard GIMI shape --- drawn objects sharing one `ib` and

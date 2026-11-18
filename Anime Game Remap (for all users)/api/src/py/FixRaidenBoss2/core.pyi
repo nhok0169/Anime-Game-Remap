@@ -4644,7 +4644,7 @@ class CppIniFixFactory:
     
     A built fixer factory, ready to hand to :meth:`CppStrategyOverrides.setFixer`
     
-    Build it with :meth:`GIMISteps.fixer` or a template's ``make...Fixer`` (:func:`makeWWMIFixer`, ...), or take a shipped one off its
+    Build it with :meth:`GIMIClassicFixer.fixer` or a template's ``make...Fixer`` (:func:`makeWWMIFixer`, ...), or take a shipped one off its
     mod type's builder (:meth:`IniFixBuilder.factoryOf`)
         
     """
@@ -7960,6 +7960,398 @@ class GIBuilder:
         """
         Creates the :class:`ModType` for YelanTranquil, the skin of three components; her component ids are fix targets only and have no factory
         """
+class GIMIClassicFixer:
+    """
+    
+    The FIXER of a classic-shape GI character (one mesh, its drawn objects told apart by ``ib`` + ``match_first_index``), as
+    ONE list of the library's edits over the fix's data table
+    
+    Every classic fix runs the same list; only its :class:`GIMIClassicFixer.Table` differs -- which target objects the
+    source's drawn objects become, which registers go or move, which textures are edited or made:
+    
+    .. code-block:: python
+    
+        F = GIMIClassicFixer
+        t = F.Table()
+        t.splits = F.oneToOne(["head", "body", "dress"])
+        t.texEdits = [F.TexEdit("head", "ps-t0", "TransparentDiffuse", makeTransparent)]
+        t.removeRegs = [("head", ["ps-t2"]), ("body", ["ps-t3"])]
+        CppStrategyOverrides.setFixer("Ayaka", "AyakaSpringBloom", F.fixer(t))
+    
+    The list, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each a library edit: ``declareDownloads``, ``split``,
+    ``blendRemap``, ``positionEdit``, ``texEdit`` (one per entry), ``firstIndex``, ``removeRegs``, ``srcRemoveRegs``,
+    ``removeFixCalls``, ``remapRegs``, ``srcRemapRegs``, ``rename``, ``moveDrawIndexed``, ``fixCalls``, ``remapHashes``,
+    ``newVals``, ``faceSwap``, ``texAdd`` (one per entry). Each field of the table is what one step reads, and an empty field
+    makes its step change nothing. A fix that leaves a step out, or changes the list any other way, goes through
+    :meth:`CppIniFixFactory.withList`: ``F.fixer(t).withList(lambda steps: [s for s in steps if s.name != "faceSwap"])``
+        
+    """
+    class RegRef:
+        """
+        
+        A register, optionally only where its value passes a check: ``RegRef("ps-t2", GIMIClassicFixer.RegValChecks.isLightMap)``.
+        Anywhere a :class:`GIMIClassicFixer.RegRef` is expected, a plain :class:`str` (every occurrence) is accepted too
+        
+        Parameters
+        ----------
+        reg: :class:`str`
+            The register
+        check: Optional[Callable[[:class:`str`], :class:`bool`]]
+            A test of the register's value. **Default**: ``None``, every occurrence
+            
+        """
+        def __init__(self, reg: str, check: typing.Any = None) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+    class RegRemapRule:
+        """
+        
+        One register renamed to one or more registers, as :attr:`GIMIClassicFixer.Table.remapRegs` lists them. Anywhere a
+        :class:`GIMIClassicFixer.RegRemapRule` is expected, a ``(from, [to, ...])`` or ``(from, [to, ...], keepIfNoneMatch)``
+        tuple is accepted too
+        
+        Parameters
+        ----------
+        from_: :class:`str`
+            The register being renamed
+        to: List[Union[:class:`str`, :class:`GIMIClassicFixer.RegRef`]]
+            What it becomes --- one entry per register it ends up on
+        keepIfNoneMatch: :class:`bool`
+            Whether an occurrence no conditional target takes keeps its ORIGINAL register, rather than being dropped. Only
+            meaningful when ``to`` carries checks :raw-html:`<br />` :raw-html:`<br />`
+            **Default**: ``False``
+            
+        """
+        @typing.overload
+        def __init__(self, from_: str, to: collections.abc.Sequence[GIMIClassicFixer.RegRef], keepIfNoneMatch: bool = False) -> None:
+            ...
+        @typing.overload
+        def __init__(self, rule: tuple) -> None:
+            ...
+        @property
+        def from_(self) -> str:
+            """
+            :class:`str`: The register being renamed
+            """
+        @from_.setter
+        def from_(self, arg0: str) -> None:
+            ...
+        @property
+        def keepIfNoneMatch(self) -> bool:
+            """
+            :class:`bool`: Whether an occurrence no conditional target takes keeps its original register
+            """
+        @keepIfNoneMatch.setter
+        def keepIfNoneMatch(self, arg0: bool) -> None:
+            ...
+        @property
+        def to(self) -> list[GIMIClassicFixer.RegRef]:
+            """
+            List[:class:`GIMIClassicFixer.RegRef`]: What it becomes
+            """
+        @to.setter
+        def to(self, arg0: collections.abc.Sequence[GIMIClassicFixer.RegRef]) -> None:
+            ...
+    class RegValChecks:
+        """
+        
+        The ready-made tests a :class:`GIMIClassicFixer.RegRef` can be conditional on --- each one takes a register's value (a
+        resource section name) and says whether it names that kind of texture
+        
+        What they are for is a mod that has ALREADY been fixed by hand: a rename conditional on :meth:`isDiffuse` leaves a
+        register alone when the author already moved the diffuse there
+            
+        """
+        @staticmethod
+        def isDiffuse(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a diffuse texture
+            """
+        @staticmethod
+        def isLightMap(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a lightmap
+            """
+        @staticmethod
+        def isMetalMap(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a metal map
+            """
+        @staticmethod
+        def isNormalMap(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a normal map
+            """
+        @staticmethod
+        def isShadow(val: str) -> bool:
+            """
+            :class:`bool`: Whether 'val' names a shadow ramp
+            """
+    class Table:
+        """
+        
+        A classic fix's data table: where the source's drawn objects go, and the registers and textures that change on the way.
+        Each field is what one step of :meth:`GIMIClassicFixer.fixer`'s list reads; an empty field makes its step change nothing.
+        A list field hands back a copy: assign a whole new list to change it
+            
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def copyPreamble(self) -> str:
+            """
+            :class:`str`: What a generated copy of the .ini opens with. **Default**: ``""``
+            """
+        @copyPreamble.setter
+        def copyPreamble(self, arg0: str) -> None:
+            ...
+        @property
+        def fixCalls(self) -> list[tuple[str, list[str]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`str`]]]: ``fixCalls``: a drawn object's library calls; one it does not name calls ``NNFix``, an empty list none
+            """
+        @fixCalls.setter
+        def fixCalls(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> None:
+            ...
+        @property
+        def hiddenObjs(self) -> list[str]:
+            """
+            List[:class:`str`]: The objects whose own sections the fix comments out, its copy replacing them. **Default**: ``["face"]``
+            """
+        @hiddenObjs.setter
+        def hiddenObjs(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def newVals(self) -> list[tuple[str, list[tuple[str, str]]]]:
+            """
+            List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]: ``newVals``: registers forced onto each target object's parts
+            """
+        @newVals.setter
+        def newVals(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[tuple[str, str]]]]) -> None:
+            ...
+        @property
+        def positionEdit(self) -> collections.abc.Callable[[collections.abc.Mapping[str, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex | typing.SupportsInt | typing.SupportsIndex | typing.SupportsFloat | typing.SupportsIndex]], typing.SupportsInt | typing.SupportsIndex, typing.SupportsFloat | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex], dict[str, list[int | int | float]]]:
+            """
+            Optional[Callable]: ``positionEdit``: each line of the position buffer edited (as :meth:`BufFile.fix` takes one), or ``None``
+            """
+        @positionEdit.setter
+        def positionEdit(self, arg1: typing.Any) -> None:
+            ...
+        @property
+        def remapRegs(self) -> list[tuple[str, list[GIMIClassicFixer.RegRemapRule]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRemapRule`]]]: ``remapRegs``: each TARGET object's registers renamed
+            """
+        @remapRegs.setter
+        def remapRegs(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMIClassicFixer.RegRemapRule]]]) -> None:
+            ...
+        @property
+        def removeFixCallPaths(self) -> list[str]:
+            """
+            List[:class:`str`]: ``removeFixCalls``: the ``run =`` paths removed besides ``ORFix`` / ``NNFix``
+            """
+        @removeFixCallPaths.setter
+        def removeFixCallPaths(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def removeRegs(self) -> list[tuple[str, list[GIMIClassicFixer.RegRef]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRef`]]]: ``removeRegs``: the registers each TARGET object loses
+            """
+        @removeRegs.setter
+        def removeRegs(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMIClassicFixer.RegRef]]]) -> None:
+            ...
+        @property
+        def splits(self) -> list[tuple[str, list[str]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`str`]]]: Which of the target's objects each of the source's drawn objects becomes,
+            in order (:meth:`GIMIClassicFixer.oneToOne` when each stays itself). An object claimed by several sources is written once
+            per claim, each further claim in a copy of the .ini file
+            """
+        @splits.setter
+        def splits(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> None:
+            ...
+        @property
+        def srcRemapRegs(self) -> list[tuple[str, list[GIMIClassicFixer.RegRemapRule]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRemapRule`]]]: ``srcRemapRegs``: each target's registers renamed, by the SOURCE object it came from
+            """
+        @srcRemapRegs.setter
+        def srcRemapRegs(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMIClassicFixer.RegRemapRule]]]) -> None:
+            ...
+        @property
+        def srcRemoveRegs(self) -> list[tuple[str, list[GIMIClassicFixer.RegRef]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`GIMIClassicFixer.RegRef`]]]: ``srcRemoveRegs``: the registers each target loses, by the SOURCE object it came from
+            """
+        @srcRemoveRegs.setter
+        def srcRemoveRegs(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMIClassicFixer.RegRef]]]) -> None:
+            ...
+        @property
+        def texAdds(self) -> list[GIMIClassicFixer.TexAdd]:
+            """
+            List[:class:`GIMIClassicFixer.TexAdd`]: ``texAdd``: the textures made, in order
+            """
+        @texAdds.setter
+        def texAdds(self, arg0: collections.abc.Sequence[GIMIClassicFixer.TexAdd]) -> None:
+            ...
+        @property
+        def texEdits(self) -> list[GIMIClassicFixer.TexEdit]:
+            """
+            List[:class:`GIMIClassicFixer.TexEdit`]: ``texEdit``: the textures edited, in order
+            """
+        @texEdits.setter
+        def texEdits(self, arg0: collections.abc.Sequence[GIMIClassicFixer.TexEdit]) -> None:
+            ...
+    class TexAdd:
+        """
+        
+        A texture made from nothing and bound at one target object's register -- an entry of
+        :attr:`GIMIClassicFixer.Table.texAdds`
+        
+        Parameters
+        ----------
+        obj: :class:`str`
+            The **target** object
+        reg: :class:`str`
+            The register it is bound at
+        name: :class:`str`
+            What the texture is called
+        creator: :class:`CppTexCreator`
+            What makes it (its size and colour)
+            
+        """
+        def __init__(self, obj: str, reg: str, name: str, creator: ...) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: What the texture is called
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> str:
+            """
+            :class:`str`: The **target** object
+            """
+        @obj.setter
+        def obj(self, arg0: str) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register it is bound at
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+    class TexEdit:
+        """
+        
+        The texture one target object binds at one register, edited -- an entry of :attr:`GIMIClassicFixer.Table.texEdits`
+        
+        Parameters
+        ----------
+        obj: :class:`str`
+            The **target** object whose register is read -- or a texture override's own object (``tex_<obj>_<role>``, or
+            ``face``) with ``reg`` ``"this"``, to edit a recolour of the texture
+        reg: :class:`str`
+            The register, where the texture sits BEFORE any register edit of the list, eg. ``"ps-t1"``
+        name: :class:`str`
+            What the edit is called: the edited copy's file name carries it
+        filter: Callable[[:class:`CppTextureFile`], ``None``]
+            The edit. It is handed the texture itself, so it edits in place --- eg. through
+            :meth:`CppTextureFile.getPixels` / :meth:`CppTextureFile.setPixels`, or a filter's ``transform``
+        compress: :class:`bool`
+            Whether the copy is saved block-compressed. **Default**: ``True``
+        srcObj: :class:`str`
+            Only where 'obj' came from this **source** object (a merge lands several on one target), or ``""`` for every
+            copy. **Default**: ``""``
+        toReg: :class:`str`
+            The register the copy is bound at, when it sits beside the original rather than replacing it, or ``""`` to rebind
+            'reg' itself. **Default**: ``""``
+        check: Optional[Callable[[:class:`str`], :class:`bool`]]
+            Only an occurrence whose value passes it is edited. **Default**: ``None``, every occurrence
+            
+        """
+        def __init__(self, obj: str, reg: str, name: str, filter: collections.abc.Callable[[...], None], compress: bool = True, srcObj: str = '', toReg: str = '', check: typing.Any = None) -> None:
+            ...
+        @property
+        def compress(self) -> bool:
+            """
+            :class:`bool`: Whether the copy is compressed
+            """
+        @compress.setter
+        def compress(self, arg0: bool) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: What the edit is called
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> str:
+            """
+            :class:`str`: The **target** object whose register is read
+            """
+        @obj.setter
+        def obj(self, arg0: str) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: The register, before any register edit
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def srcObj(self) -> str:
+            """
+            :class:`str`: Only where :attr:`obj` came from this source object, or ``""``
+            """
+        @srcObj.setter
+        def srcObj(self, arg0: str) -> None:
+            ...
+        @property
+        def toReg(self) -> str:
+            """
+            :class:`str`: The register the copy is bound at, or ``""`` for :attr:`reg`
+            """
+        @toReg.setter
+        def toReg(self, arg0: str) -> None:
+            ...
+    @staticmethod
+    def fixer(table: GIMIClassicFixer.Table) -> PyIniFixFactory:
+        """
+        The fixer factory of 'table': a fixer running the classic list over it. To leave a step out or change the list in any
+        other way, rewrite it with :meth:`CppIniFixFactory.withList`
+        
+        :param table: :class:`GIMIClassicFixer.Table`: the fix's data table
+        :returns: :class:`CppIniFixFactory`, for :meth:`CppStrategyOverrides.setFixer`
+        """
+    @staticmethod
+    def oneToOne(drawnObjs: collections.abc.Sequence[str]) -> list[tuple[str, list[str]]]:
+        """
+        List[Tuple[str, List[str]]]: The splits of a fix whose drawn objects each stay themselves
+        """
+    @staticmethod
+    def targetsOf(splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> list[str]:
+        """
+        List[str]: The target's objects 'splits' lands on, in order of their first claim
+        """
 class GIMIClassicParser:
     """
     
@@ -7977,7 +8369,7 @@ class GIMIClassicParser:
     The parser sorts the .ini's sections into the character's objects by their hashes, then runs its list, each step named
     (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: ``readRecolours``, ``readAdoptions``, ``adopt``,
     ``everyFile``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``, ``notUnneeded``, ``noFiles``, ``noRecolours``,
-    ``noCarried``, ``recolourOnly``, ``invent``, ``fill``, ``toggledBound``, ``bindPlain``, ``bindToggled``, ``declareRefs``,
+    ``recolourOnly``, ``invent``, ``fill``, ``toggledBound``, ``bindPlain``, ``bindToggled``, ``declareRefs``,
     ``skipGameDraw``, ``raiseVertexLimit``. A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
     (:meth:`IniParseData.variables`); a step that EDITS builds the library's edits from them when it runs. To change a rule,
     give :meth:`parser` a rewrite of the list, eg. an object the mod leaves undrawn still referencing the game's files:
@@ -10590,429 +10982,12 @@ class GIMISectionClassifier:
 class GIMISteps:
     """
     
-    The steps of a GIMI character's fix, one function per step: each builds ONE step of a fixer's list out of the library's
-    own edits -- a :class:`GraphGroupEdit`, a :class:`GraphGroupRemap`, or an :class:`IterGraphGroupEdit` making one
-    :class:`ResRegCollect` per group -- named after the step (:attr:`BaseIniGraphGroupEdit.name`)
-    
-    A character's fix is the list of these that the function handed to :meth:`fixer` returns, eg. Ayaka onto
-    AyakaSpringbloom:
-    
-    .. code-block:: python
-    
-        S = GIMISteps
-        objs = S.oneToOne(["head", "body", "dress"])
-    
-        def steps(run):
-            return [S.blendRemap(run),
-                    S.texEdit(run, objs, S.TexEdit("head", "ps-t0", "TransparentDiffuse", makeTransparent)),
-                    S.firstIndex(run, objs),
-                    S.removeRegs(run, [("head", ["ps-t2"]), ("body", ["ps-t3"])]),
-                    ...]
-    
-        CppStrategyOverrides.setFixer("Ayaka", "AyakaSpringBloom", S.fixer(steps, ["face"]))
-    
-    The steps edit the TARGET's objects. Which source object each one comes from is the row's splits
-    (``[(source, [targets...]), ...]``), handed to every step that needs it, and :meth:`split` is the step that moves the
-    graphs there. A list may hold any other edit the library binds as well. Every edit a step builds is owned by the fixer
-    it runs in
+    What a GI parser files for its fixer to read: the parse-data variables (:meth:`IniParseData.variables`) the records are
+    filed in. :class:`GIMIClassicParser` files them, and :class:`GIMIClassicFixer` and the component fixer read them
         
     """
-    class RegRef:
-        """
-        
-        A register, optionally only where its value passes a check: ``RegRef("ps-t2", GIMISteps.RegValChecks.isLightMap)``.
-        Anywhere a :class:`GIMISteps.RegRef` is expected, a plain :class:`str` (every occurrence) is accepted too
-        
-        Parameters
-        ----------
-        reg: :class:`str`
-            The register
-        check: Optional[Callable[[:class:`str`], :class:`bool`]]
-            A test of the register's value. **Default**: ``None``, every occurrence
-            
-        """
-        def __init__(self, reg: str, check: typing.Any = None) -> None:
-            ...
-        @property
-        def reg(self) -> str:
-            """
-            :class:`str`: The register
-            """
-        @reg.setter
-        def reg(self, arg0: str) -> None:
-            ...
-    class RegRemapRule:
-        """
-        
-        One register renamed to one or more registers, as :meth:`GIMISteps.remapRegs` takes them. Anywhere a
-        :class:`GIMISteps.RegRemapRule` is expected, a ``(from, [to, ...])`` or ``(from, [to, ...], keepIfNoneMatch)`` tuple is
-        accepted too
-        
-        Parameters
-        ----------
-        from_: :class:`str`
-            The register being renamed
-        to: List[Union[:class:`str`, :class:`GIMISteps.RegRef`]]
-            What it becomes --- one entry per register it ends up on
-        keepIfNoneMatch: :class:`bool`
-            Whether an occurrence no conditional target takes keeps its ORIGINAL register, rather than being dropped. Only
-            meaningful when ``to`` carries checks :raw-html:`<br />` :raw-html:`<br />`
-            **Default**: ``False``
-            
-        """
-        @typing.overload
-        def __init__(self, from_: str, to: collections.abc.Sequence[GIMISteps.RegRef], keepIfNoneMatch: bool = False) -> None:
-            ...
-        @typing.overload
-        def __init__(self, rule: tuple) -> None:
-            ...
-        @property
-        def from_(self) -> str:
-            """
-            :class:`str`: The register being renamed
-            """
-        @from_.setter
-        def from_(self, arg0: str) -> None:
-            ...
-        @property
-        def keepIfNoneMatch(self) -> bool:
-            """
-            :class:`bool`: Whether an occurrence no conditional target takes keeps its original register
-            """
-        @keepIfNoneMatch.setter
-        def keepIfNoneMatch(self, arg0: bool) -> None:
-            ...
-        @property
-        def to(self) -> list[GIMISteps.RegRef]:
-            """
-            List[:class:`GIMISteps.RegRef`]: What it becomes
-            """
-        @to.setter
-        def to(self, arg0: collections.abc.Sequence[GIMISteps.RegRef]) -> None:
-            ...
-    class RegValChecks:
-        """
-        
-        The ready-made tests a :class:`GIMISteps.RegRef` can be conditional on --- each one takes a register's value (a
-        resource section name) and says whether it names that kind of texture
-        
-        What they are for is a mod that has ALREADY been fixed by hand: a rename conditional on :meth:`isDiffuse` leaves a
-        register alone when the author already moved the diffuse there
-            
-        """
-        @staticmethod
-        def isDiffuse(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a diffuse texture
-            """
-        @staticmethod
-        def isLightMap(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a lightmap
-            """
-        @staticmethod
-        def isMetalMap(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a metal map
-            """
-        @staticmethod
-        def isNormalMap(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a normal map
-            """
-        @staticmethod
-        def isShadow(val: str) -> bool:
-            """
-            :class:`bool`: Whether 'val' names a shadow ramp
-            """
-    class Run:
-        """
-        
-        What the steps of one fix are built for: the fixer they run in, the ``.ini`` file and source mod type it fixes, and the
-        mod it fixes to. :meth:`GIMISteps.fixer` hands one to the function that builds the list; it lives as long as its fixer
-            
-        """
-        def fromModName(self) -> str:
-            """
-            :class:`str`: The name of the mod type being fixed (the source), or ``""`` when it is not known
-            """
-        def fromVersion(self) -> FixRaidenBoss2.core.Version | None:
-            """
-            Optional[:class:`Version`]: The game version the mod was made for: the ``.ini`` file's ``fromVersion``
-            """
-        def keepAlive(self, object: typing.Any) -> None:
-            """
-            Keeps 'object' alive as long as the fixer -- eg. a part filter the list's edits borrow
-            """
-        def modType(self) -> ModType:
-            """
-            Optional[:class:`ModType`]: The mod type being fixed (the source)
-            """
-        def toVersion(self) -> FixRaidenBoss2.core.Version | None:
-            """
-            Optional[:class:`Version`]: The game version the fix is made for: the ``.ini`` file's ``toVersion``
-            """
-        @property
-        def toModName(self) -> str:
-            """
-            :class:`str`: The mod the fix fixes to
-            """
-    class TexAdd:
-        """
-        
-        A texture made from nothing and bound at one target object's register -- what :meth:`GIMISteps.texAdd` takes
-        
-        Parameters
-        ----------
-        obj: :class:`str`
-            The **target** object
-        reg: :class:`str`
-            The register it is bound at
-        name: :class:`str`
-            What the texture is called
-        creator: :class:`CppTexCreator`
-            What makes it (its size and colour)
-            
-        """
-        def __init__(self, obj: str, reg: str, name: str, creator: ...) -> None:
-            ...
-        @property
-        def name(self) -> str:
-            """
-            :class:`str`: What the texture is called
-            """
-        @name.setter
-        def name(self, arg0: str) -> None:
-            ...
-        @property
-        def obj(self) -> str:
-            """
-            :class:`str`: The **target** object
-            """
-        @obj.setter
-        def obj(self, arg0: str) -> None:
-            ...
-        @property
-        def reg(self) -> str:
-            """
-            :class:`str`: The register it is bound at
-            """
-        @reg.setter
-        def reg(self, arg0: str) -> None:
-            ...
-    class TexEdit:
-        """
-        
-        The texture one target object binds at one register, edited -- what :meth:`GIMISteps.texEdit` takes
-        
-        Parameters
-        ----------
-        obj: :class:`str`
-            The **target** object whose register is read
-        reg: :class:`str`
-            The register, where the texture sits BEFORE any register edit of the list, eg. ``"ps-t1"``
-        name: :class:`str`
-            What the edit is called: the edited copy's file name carries it
-        filter: Callable[[:class:`CppTextureFile`], ``None``]
-            The edit. It is handed the texture itself, so it edits in place --- eg. through
-            :meth:`CppTextureFile.getPixels` / :meth:`CppTextureFile.setPixels`, or a filter's ``transform``
-        compress: :class:`bool`
-            Whether the copy is saved block-compressed. **Default**: ``True``
-        srcObj: :class:`str`
-            Only where 'obj' came from this **source** object (a merge lands several on one target), or ``""`` for every
-            copy. **Default**: ``""``
-        toReg: :class:`str`
-            The register the copy is bound at, when it sits beside the original rather than replacing it, or ``""`` to rebind
-            'reg' itself. **Default**: ``""``
-        check: Optional[Callable[[:class:`str`], :class:`bool`]]
-            Only an occurrence whose value passes it is edited. **Default**: ``None``, every occurrence
-            
-        """
-        def __init__(self, obj: str, reg: str, name: str, filter: collections.abc.Callable[[...], None], compress: bool = True, srcObj: str = '', toReg: str = '', check: typing.Any = None) -> None:
-            ...
-        @property
-        def compress(self) -> bool:
-            """
-            :class:`bool`: Whether the copy is compressed
-            """
-        @compress.setter
-        def compress(self, arg0: bool) -> None:
-            ...
-        @property
-        def name(self) -> str:
-            """
-            :class:`str`: What the edit is called
-            """
-        @name.setter
-        def name(self, arg0: str) -> None:
-            ...
-        @property
-        def obj(self) -> str:
-            """
-            :class:`str`: The **target** object whose register is read
-            """
-        @obj.setter
-        def obj(self, arg0: str) -> None:
-            ...
-        @property
-        def reg(self) -> str:
-            """
-            :class:`str`: The register, before any register edit
-            """
-        @reg.setter
-        def reg(self, arg0: str) -> None:
-            ...
-        @property
-        def srcObj(self) -> str:
-            """
-            :class:`str`: Only where :attr:`obj` came from this source object, or ``""``
-            """
-        @srcObj.setter
-        def srcObj(self, arg0: str) -> None:
-            ...
-        @property
-        def toReg(self) -> str:
-            """
-            :class:`str`: The register the copy is bound at, or ``""`` for :attr:`reg`
-            """
-        @toReg.setter
-        def toReg(self, arg0: str) -> None:
-            ...
     DownloadsVar: typing.ClassVar[str] = 'downloads'
     RefsVar: typing.ClassVar[str] = 'refs'
-    @staticmethod
-    def blendRemap(run: GIMISteps.Run) -> ...:
-        """
-        ``blendRemap``: the mod's blend buffer (``vb1`` of the section carrying a ``blend_vb`` hash), remapped onto the target's
-        vertex groups by a :class:`VGRemapBlendReplace` -- in each group
-        """
-    @staticmethod
-    def declareDownloads(run: GIMISteps.Run) -> ...:
-        """
-        ``declareDownloads``: each game file the parser referenced (the parse-data variable :attr:`DownloadsVar`) declared as its
-        ``[Resource...RemapDL]`` section and fetched -- a :class:`ResRegCollect` and a :class:`FileDownloadCreate` per file --
-        then each of the mod's files it bound that the .ini does not declare (:attr:`RefsVar`), a :class:`GraphCreate` of its
-        section. Each is filed under ``(IniGraphModObjKeywords.Download, <its name>)`` in group 0 so every .ini the fix writes
-        that references it declares it too. First in the list, before anything renames or splits the objects
-        """
-    @staticmethod
-    def faceSwap(run: GIMISteps.Run, diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1') -> ...:
-        """
-        ``faceSwap``: the face's diffuse and light map registers swapped (GI 6.x reads them the other way round)
-        """
-    @staticmethod
-    def firstIndex(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
-        """
-        ``firstIndex``: each target object's ``match_first_index``, the target's, looked up forward in the source's index table at
-        :meth:`GIMISteps.Run.toVersion`. Only the KVPs of the window of the source object it came from are edited
-        (:class:`GIMIObjPartFilter`)
-        """
-    @staticmethod
-    def fixCalls(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], objPaths: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]] = []) -> ...:
-        """
-        ``fixCalls``: each target object's fix library calls -- ``NNFix`` unless 'objPaths' names others for it (an empty list:
-        none). ``ORFix`` / ``NNFix`` are called once on each path before its draw (a :class:`RegDelimitedAdd`, per path); a
-        `TexFx`_ call where the mod binds ``ps-t69`` / ``ps-t70`` (a :class:`RegSurroundedAdd`)
-        """
-    @staticmethod
-    def fixer(steps: collections.abc.Callable, hiddenObjs: collections.abc.Sequence[str] = [], copyPreamble: str = '') -> PyIniFixFactory:
-        """
-        A fixer factory whose fixer runs the list 'steps' builds for it, and nothing else. Its fixer also writes the sibling
-        recolour state the parser carried into every file it writes
-        
-        :param steps: Callable[[:class:`GIMISteps.Run`], List[:class:`BaseIniGraphGroupEdit`]]: builds the list for one run.
-            Every step must be an edit the library binds (a Python subclass of an edit does not run in a compiled fix)
-        :param hiddenObjs: List[:class:`str`]: the objects whose original sections the fix comments out, because its own copy
-            replaces them (eg. ``"face"``). **Default**: none
-        :param copyPreamble: :class:`str`: what a generated copy of the ``.ini`` opens with. **Default**: ``""``
-        :returns: :class:`CppIniFixFactory`, for :meth:`CppStrategyOverrides.setFixer`
-        """
-    @staticmethod
-    def moveDrawIndexed(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
-        """
-        ``moveDrawIndexed``: the shared ``drawindexed`` goes from the ``ib`` sections and a ``drawindexed = auto`` is filled into
-        each target object's (a :class:`RegFillMissing`; a part with ``handling = skip`` is left alone)
-        """
-    @staticmethod
-    def newVals(run: GIMISteps.Run, objVals: collections.abc.Sequence[tuple[str, collections.abc.Sequence[tuple[str, str]]]]) -> ...:
-        """
-        ``newVals``: registers forced onto each target object's parts (eg. ``[("dress", [("ib", "null")])]``): an existing value
-        is replaced, a part without the register gets none (a :class:`RegNewVals`)
-        """
-    @staticmethod
-    def oneToOne(drawnObjs: collections.abc.Sequence[str]) -> list[tuple[str, list[str]]]:
-        """
-        List[Tuple[str, List[str]]]: The splits of a fix whose drawn objects each stay themselves
-        """
-    @staticmethod
-    def positionEdit(run: GIMISteps.Run, filter: collections.abc.Callable) -> ...:
-        """
-        ``positionEdit``: the mod's position buffer (``vb0`` of ``position``), each line edited by 'filter' (as
-        :meth:`BufFile.fix` takes one) -- in each group
-        """
-    @staticmethod
-    def remapHashes(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
-        """
-        ``remapHashes``: every ``hash`` the target's (a :class:`RegAssetRemap` over the source's hash table) -- in each target
-        object and in ``ib`` / ``blend`` / ``position`` / ``texcoord`` / ``other`` a hash with no target becomes
-        ``HashNotFound``; the face keeps a hash with no target
-        """
-    @staticmethod
-    def remapRegs(run: GIMISteps.Run, objRemaps: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRemapRule]]]) -> ...:
-        """
-        ``remapRegs``: each target object's registers renamed together in one pass (a :class:`RegRemap`)
-        """
-    @staticmethod
-    def removeFixCalls(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], libraries: bool = True, paths: collections.abc.Sequence[str] = [], folders: collections.abc.Sequence[str] = []) -> ...:
-        """
-        ``removeFixCalls``: the mod's own ``run =`` calls each target object makes go, so the fix can issue them again
-        (:meth:`fixCalls`): of ``ORFix`` and ``NNFix`` when 'libraries', of each of 'paths', and of any path under one of
-        'folders'
-        """
-    @staticmethod
-    def removeRegs(run: GIMISteps.Run, objRegs: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRef]]]) -> ...:
-        """
-        ``removeRegs``: every line of each register named for each target object goes (a :class:`RegRemove`)
-        """
-    @staticmethod
-    def rename(run: GIMISteps.Run, drawnObjs: collections.abc.Sequence[str]) -> ...:
-        """
-        ``rename``: every copied section takes its remap name -- each of 'drawnObjs', ``other`` and ``face`` by
-        :meth:`IniNamingTools.getRemapFixName`, ``ib`` / ``blend`` / ``position`` / ``texcoord`` by their own naming convention.
-        A fix with a :meth:`split` names no drawn object: the split renamed them
-        """
-    @staticmethod
-    def split(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> ...:
-        """
-        ``split``: each source object's graph moved to its targets (a :class:`GraphGroupRemap`, renaming each section as it copies
-        it). When a target is claimed more than once, the ``ib`` / ``blend`` / ``position`` / ``texcoord`` / ``other`` / ``face``
-        graphs go into every group too
-        """
-    @staticmethod
-    def srcRemapRegs(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], srcObjRemaps: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRemapRule]]]) -> ...:
-        """
-        ``srcRemapRegs``: as :meth:`remapRegs`, keyed by the SOURCE object a target came from
-        """
-    @staticmethod
-    def srcRemoveRegs(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], srcObjRegs: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMISteps.RegRef]]]) -> ...:
-        """
-        ``srcRemoveRegs``: as :meth:`removeRegs`, keyed by the SOURCE object a target came from
-        """
-    @staticmethod
-    def targetsOf(splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> list[str]:
-        """
-        List[str]: The target's objects 'splits' lands on, in order of their first claim
-        """
-    @staticmethod
-    def texAdd(run: GIMISteps.Run, add: GIMISteps.TexAdd) -> ...:
-        """
-        ``texAdd``: the texture of 'add' (a :class:`TexCreate`) -- in each group
-        """
-    @staticmethod
-    def texEdit(run: GIMISteps.Run, splits: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]], edit: GIMISteps.TexEdit) -> ...:
-        """
-        ``texEdit``: the texture of 'edit' (a :class:`TexReplace`) -- in each group where its object came from its source object
-        """
 class GameShaders(ModMappedAssets):
     """
     

@@ -15,7 +15,7 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 
 
 namespace AGRemapCore {
@@ -23,46 +23,35 @@ namespace AGRemapCore {
         // The 3dmigoto reflection-support keys. They name the SOURCE's texture slots, so
         // carrying them into a remapped section aims the reflection pass at the wrong
         // textures -- the pure-Python row strips them as ReflectionXxxRemove.
-        std::vector<GIMISteps::RegRef> reflectionKeys(const std::string& obj) {
+        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
             return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
         }
     }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeyaSailwind4_0() {
-        using S = GIMISteps;
-        std::vector<GIMISteps::RegRef> bodyRem = reflectionKeys("Body");
+        using S = GIMIClassicFixer;
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
         bodyRem.push_back({"ps-t0"});
         // THE 4.0 FIX for KaeyaSailwind -> Kaeya, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
         // THE SPLIT into four: his dress becomes Kaeya's dress AND his extra.
-        const S::Splits objs = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
 
-        return S::fixer([=](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                S::firstIndex(run, objs),
-                S::removeRegs(run, {{"head", reflectionKeys("Head")},
-                                   {"body", bodyRem},
-                                   {"dress", reflectionKeys("Dress")}}),
-                //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
-                S::removeFixCalls(run, objs),
-                S::remapRegs(run, {{"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
-                                  {"ps-t3", {{"ps-t2"}}, true}}}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                S::fixCalls(run, objs),
-                S::remapHashes(run, objs),
-                S::carryToggles(run)
-                // ---- what this row does with the 6.1-era defaults ----
-                // (no face swap)
-            };
-        }, {"face"});
+        t.removeRegs = {{"head", reflectionKeys("Head")},
+                       {"body", bodyRem},
+                       {"dress", reflectionKeys("Dress")}};
+        //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
+        t.remapRegs = {{"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
+                      {"ps-t3", {{"ps-t2"}}, true}}}};
+        // ---- what this row does with the 6.1-era defaults ----
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed", "faceSwap"}));
     }
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeyaSailwind5_0() {
-        using S = GIMISteps;
-        std::vector<GIMISteps::RegRef> bodyRem = reflectionKeys("Body");
+        using S = GIMIClassicFixer;
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
         bodyRem.push_back({"ps-t0"});
         // THE 5.0 FIX, and it is kaeyaSailwind4_0 with ONE change: TexFx renamed its
         // transparency sub-commands at 5.0, T.0/T.1 becoming the Natlan TN.0/TN.1. That
@@ -76,79 +65,58 @@ namespace AGRemapCore {
         // Originally for KaeyaSailwind -> Kaeya, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
         // THE SPLIT into four: his dress becomes Kaeya's dress AND his extra.
-        const S::Splits objs = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
 
-        return S::fixer([=](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                S::firstIndex(run, objs),
-                S::removeRegs(run, {{"head", reflectionKeys("Head")},
-                                   {"body", bodyRem},
-                                   {"dress", reflectionKeys("Dress")}}),
-                //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
-                S::removeFixCalls(run, objs),
-                S::remapRegs(run, {{"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
-                                  {"ps-t3", {{"ps-t2"}}, true}}}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                S::fixCalls(run, objs),
-                S::remapHashes(run, objs),
-                S::carryToggles(run)
-                // ---- what this row does with the 6.1-era defaults ----
-                // (no face swap)
-            };
-        }, {"face"});
+        t.removeRegs = {{"head", reflectionKeys("Head")},
+                       {"body", bodyRem},
+                       {"dress", reflectionKeys("Dress")}};
+        //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
+        t.remapRegs = {{"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
+                      {"ps-t3", {{"ps-t2"}}, true}}}};
+        // ---- what this row does with the 6.1-era defaults ----
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeyaSailwind6_1ToKaeya() {
-        using S = GIMISteps;
+        using S = GIMIClassicFixer;
         // THE SPLIT, into FOUR target objects. Kaeya's model has an 'extra' -- IndexData gives it
         // 47727 -- that no Kaeya .ini file declares and that KaeyaSailwind has no geometry for, so
         // her DRESS graph is emitted twice, once under each index. The first split in the repo whose
         // target draws more objects than either character's parser lists.
-        const S::Splits objs = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
 
-        return S::fixer([objs](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                S::firstIndex(run, objs),
-                // ---- THE REFLECTION KEYS ----
-                //
-                // kaeyaSailwind6_1's Reflection<Obj>Remove sets. These are not registers: they are the
-                // 3dmigoto reflection-support keys a mod writes next to its bindings -- 'ResourceRef<Obj>
-                // Diffuse = reference ps-t1', 'ResourceRef<Obj>LightMap = reference ps-t2' and
-                // '$CharacterIB = N'. They name KaeyaSailwind's slots, so carried across unchanged they
-                // point the reflection pass at the wrong textures. The ORFix/NNFix half of those same sets
-                // is stripped by the template already.
-                //
-                // 'extra' is deliberately absent, matching the row: the pure-Python table defines a
-                // ReflectionExtraRemove and then does not use it here, so the extra copy keeps the dress's
-                // keys. Transcribed, not corrected.
-                S::removeRegs(run, {{"head", {"ResourceRefHeadDiffuse", "ResourceRefHeadLightMap",
-                                             "$CharacterIB"}},
-                                   {"body", {"ResourceRefBodyDiffuse", "ResourceRefBodyLightMap",
-                                             "$CharacterIB"}},
-                                   {"dress", {"ResourceRefDressDiffuse", "ResourceRefDressLightMap",
-                                              "$CharacterIB"}}}),
-                S::removeFixCalls(run, objs, true, {IniKeywords::TexFxTransparency0}),
-                // The body shifts DOWN a slot, the exact mirror of kaeya6_1 shifting it up: her ps-t0 normal
-                // map is dropped by being overwritten rather than removed (ps-t1 lands on it), so there is
-                // no ps-t0 entry in the removals above. kaeyaSailwind4_0 DID remove it explicitly and 5_0
-                // and 6_1 do not -- the later rows rely on the overwrite.
-                S::remapRegs(run, {{"body", {{"ps-t1", {"ps-t0"}}, {"ps-t2", {"ps-t1"}},
-                                  {"ps-t3", {"ps-t2"}}}}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                // TexFx alongside NNFix on the body, naming ps-t0 as the diffuse's home now that the shift
-                // has put it back there (TN.0). The mirror of kaeya6_1's TN.1.
-                S::fixCalls(run, objs, {{"body", {IniKeywords::NNFixPath, IniKeywords::TexFxTransparency0}}}),
-                S::remapHashes(run, objs),
-                S::faceSwap(run),
-                S::carryToggles(run)
-            };
-        }, {"face"});
+        // ---- THE REFLECTION KEYS ----
+        //
+        // kaeyaSailwind6_1's Reflection<Obj>Remove sets. These are not registers: they are the
+        // 3dmigoto reflection-support keys a mod writes next to its bindings -- 'ResourceRef<Obj>
+        // Diffuse = reference ps-t1', 'ResourceRef<Obj>LightMap = reference ps-t2' and
+        // '$CharacterIB = N'. They name KaeyaSailwind's slots, so carried across unchanged they
+        // point the reflection pass at the wrong textures. The ORFix/NNFix half of those same sets
+        // is stripped by the template already.
+        //
+        // 'extra' is deliberately absent, matching the row: the pure-Python table defines a
+        // ReflectionExtraRemove and then does not use it here, so the extra copy keeps the dress's
+        // keys. Transcribed, not corrected.
+        t.removeRegs = {{"head", {"ResourceRefHeadDiffuse", "ResourceRefHeadLightMap",
+                                 "$CharacterIB"}},
+                       {"body", {"ResourceRefBodyDiffuse", "ResourceRefBodyLightMap",
+                                 "$CharacterIB"}},
+                       {"dress", {"ResourceRefDressDiffuse", "ResourceRefDressLightMap",
+                                  "$CharacterIB"}}};
+        t.removeFixCallPaths = {IniKeywords::TexFxTransparency0};
+        // The body shifts DOWN a slot, the exact mirror of kaeya6_1 shifting it up: her ps-t0 normal
+        // map is dropped by being overwritten rather than removed (ps-t1 lands on it), so there is
+        // no ps-t0 entry in the removals above. kaeyaSailwind4_0 DID remove it explicitly and 5_0
+        // and 6_1 do not -- the later rows rely on the overwrite.
+        t.remapRegs = {{"body", {{"ps-t1", {"ps-t0"}}, {"ps-t2", {"ps-t1"}},
+                      {"ps-t3", {"ps-t2"}}}}};
+        // TexFx alongside NNFix on the body, naming ps-t0 as the diffuse's home now that the shift
+        // has put it back there (TN.0). The mirror of kaeya6_1's TN.1.
+        t.fixCalls = {{"body", {IniKeywords::NNFixPath, IniKeywords::TexFxTransparency0}}};
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

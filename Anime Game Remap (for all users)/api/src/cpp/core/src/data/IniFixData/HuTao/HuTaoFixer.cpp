@@ -19,7 +19,7 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
@@ -43,90 +43,71 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::hutao5_6() {
-        using S = GIMISteps;
+        using S = GIMIClassicFixer;
         // THE 5.6 FIX for HuTao -> CherryHuTao, verified only against the old script at
         // --version 5.6 --fromVersion 5.6 -- the game cannot be rolled back to play it.
-        const S::Splits objs = {{"head", {"head", "extra"}}, {"body", {"body", "dress"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head", "extra"}}, {"body", {"body", "dress"}}};
 
-        return S::fixer([objs](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
-                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
-                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent}),
-                S::firstIndex(run, objs),
-                S::removeRegs(run, {{"head", {"ps-t2"}},
-                                   {"body", {"ps-t2", "ps-t3"}},
-                                   {"extra", {"ps-t0", "ps-t1"}}}),
-                S::remapRegs(run, {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                            {"ps-t1", {{"ps-t2"}}, true}}},
-                                  {"dress", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                             {"ps-t1", {{"ps-t2"}}, true}}}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                S::fixCalls(run, objs, {{"head", {IniKeywords::TexFxTransparency1}},
-                                       {"body", std::vector<std::string>{}},
-                                       {"dress", {IniKeywords::TexFxTransparency1}},
-                                       {"extra", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs),
-                S::newVals(run, {{"extra", {{"ib", "null"}}}, {"dress", {{"ib", "null"}}},
-                                {"head", {{"ps-t0", "null"}}}}),
-                // ---- the 6.1-era defaults, and 5.x's own draw-call move ----
-                // (no face swap)
-                S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}),
-                               S::carryToggles(run)
-            };
-        }, {"face"});
+        t.texEdits.push_back({"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent});
+        t.removeRegs = {{"head", {"ps-t2"}},
+                       {"body", {"ps-t2", "ps-t3"}},
+                       {"extra", {"ps-t0", "ps-t1"}}};
+        t.remapRegs = {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                {"ps-t1", {{"ps-t2"}}, true}}},
+                      {"dress", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                 {"ps-t1", {{"ps-t2"}}, true}}}};
+        t.fixCalls = {{"head", {IniKeywords::TexFxTransparency1}},
+                     {"body", std::vector<std::string>{}},
+                     {"dress", {IniKeywords::TexFxTransparency1}},
+                     {"extra", std::vector<std::string>{}}};
+        t.newVals = {{"extra", {{"ib", "null"}}}, {"dress", {{"ib", "null"}}},
+                    {"head", {{"ps-t0", "null"}}}};
+        // ---- the 6.1-era defaults, and 5.x's own draw-call move ----
+        // (no face swap)
+        t.texAdds.push_back({"dress", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::hutao4_0() {
-        using S = GIMISteps;
+        using S = GIMIClassicFixer;
         // THE 4.0 FIX for HuTao -> CherryHuTao, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
         // THE SPLIT into four: her head becomes CherryHuTao's head AND extra, her body its
         // body and dress.
-        const S::Splits objs = {{"head", {"head", "extra"}}, {"body", {"body", "dress"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head", "extra"}}, {"body", {"body", "dress"}}};
 
-        return S::fixer([objs](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
-                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
-                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent}),
-                S::firstIndex(run, objs),
-                S::removeRegs(run, {{"head", {"ps-t2"}},
-                                   {"body", {"ps-t2", "ps-t3"}},
-                                   
-                                   // The extra binds no textures of its own at all.
-                                   {"extra", {"ps-t0", "ps-t1"}}}),
-                //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
-                // (the mod's own fix calls are kept)
-                S::remapRegs(run, {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                            {"ps-t1", {{"ps-t2"}}, true}}},
-                                  {"dress", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                             {"ps-t1", {{"ps-t2"}}, true}}}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                S::fixCalls(run, objs),
-                S::remapHashes(run, objs),
-                // The two copies that draw no geometry of their own get a null ib.
-                // The head's freed ps-t0 is nulled; the dress's takes an invented blue normal map.
-                S::newVals(run, {{"extra", {{"ib", "null"}}}, {"dress", {{"ib", "null"}}},
-                                {"head", {{"ps-t0", "null"}}}}),
-                // ---- what this row does with the 6.1-era defaults ----
-                // (no face swap)
-                S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}),
-                               S::carryToggles(run)
-            };
-        }, {"face"});
+        t.texEdits.push_back({"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent});
+        t.removeRegs = {{"head", {"ps-t2"}},
+                       {"body", {"ps-t2", "ps-t3"}},
+                       
+                       // The extra binds no textures of its own at all.
+                       {"extra", {"ps-t0", "ps-t1"}}};
+        //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
+        // (the mod's own fix calls are kept)
+        t.remapRegs = {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                {"ps-t1", {{"ps-t2"}}, true}}},
+                      {"dress", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                 {"ps-t1", {{"ps-t2"}}, true}}}};
+        // The two copies that draw no geometry of their own get a null ib.
+        // The head's freed ps-t0 is nulled; the dress's takes an invented blue normal map.
+        t.newVals = {{"extra", {{"ib", "null"}}}, {"dress", {{"ib", "null"}}},
+                    {"head", {{"ps-t0", "null"}}}};
+        // ---- what this row does with the 6.1-era defaults ----
+        // (no face swap)
+        t.texAdds.push_back({"dress", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::hutao6_1() {
-        using S = GIMISteps;
+        using S = GIMIClassicFixer;
         // Remapped onto CherryHuTao -- a SPLIT of BOTH objects, two becoming four, which is the
         // widest split here.
         //
@@ -134,80 +115,69 @@ namespace AGRemapCore {
         // outfit adds a skirt and a pair of glasses that HuTao has no geometry for at all. So each of
         // HuTao's graphs is emitted twice, and the copies that have nothing to show are bound to
         // null rather than left drawing a duplicate.
-        const S::Splits objs = {{"head", {"head", "extra"}}, {"body", {"body", "dress"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head", "extra"}}, {"body", {"body", "dress"}}};
 
-        return S::fixer([objs](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                // Declared against ps-t0, which is where the diffuse sits when the collectors run -- they
-                // go before the register edits, so this names the register BEFORE the duplication, not the
-                // ps-t2 it ends up on.
-                //
-                // THE FACE DIFFUSE IS DELIBERATELY NOT EDITED. It was, briefly, on the strength of an
-                // in-game look -- and the thing being looked at was 3dmigoto serving a cached copy of the
-                // texture from an earlier run, not this fix's output. A screenshot is evidence about the
-                // GAME's state, and the game's state includes its caches.
-                S::texEdit(run, objs, {"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent}),
-                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
-                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent}),
-                S::firstIndex(run, objs),
-                // ---- what each target ends up binding ----
-                //
-                // All target-keyed, because a split gives every target exactly one source -- there is no
-                // ambiguity here of the kind CherryHuTaoFixer has to resolve with srcObjRegRemaps.
-                //
-                // 'extra' is stripped bare: it is the glasses, which HuTao does not have, so it keeps its
-                // index range (to stop the geometry drawing) and nothing else.
-                S::removeRegs(run, {{"head", {"ps-t2"}},
-                                   {"extra", {"ps-t0", "ps-t1", "ps-t2"}},
-                                   {"body", {"ps-t2", "ps-t3"}},
-                                   {"dress", {"ps-t2", "ps-t3"}}}),
-                S::removeFixCalls(run, objs, true, {IniKeywords::TexFxTransparency1}),
-                // The head's diffuse is DUPLICATED into ps-t2 rather than moved, and then ps-t0 is nulled
-                // below -- which is not the same as moving it, because the null has to be there for the
-                // shader to read the slot as empty rather than as whatever was left in it.
-                //
-                // The dress is a straight shift up: its diffuse keeps a copy on ps-t0 so the texAdd below
-                // has a bound slot to overwrite.
-                S::remapRegs(run, {{"head", {{"ps-t0", {"ps-t0", "ps-t2"}}}},
-                                  {"dress", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}}}}}),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                // The pure-Python row's IbRemapData / IbDrawIndexedRename / IbTempToDrawIndexed plus its
-                // postModel drawindexed removal are together what this flag does.
-                S::moveDrawIndexed(run, objs),
-                // ---- which library each object re-issues ----
-                //
-                // NNFix on the body and ORFix on the dress, which is the maintainer's call from seeing it
-                // in game rather than anything derivable from the pure-Python row -- that row re-issues
-                // neither. The split is the usual one: ORFix is the normal-map library, and the DRESS is
-                // the object this fix invents a normal map for (see texAdds below), while the body has
-                // none and takes the general case.
-                //
-                // head and extra stay as they were. 'extra' is bound to nothing at all, so a fix call
-                // would have nothing to run against -- an empty list is how "no call" is asked for, since
-                // the default is NNFix.
-                //
-                // TexFx is re-issued on the two objects that carry a diffuse, naming ps-t1 as its home
-                // (TN.1). It is opt-in: the sub-command is added only where the mod bound ps-t69 or
-                // ps-t70, so a mod that never heard of TexFx is untouched.
-                S::fixCalls(run, objs, {{"head", {IniKeywords::TexFxTransparency1}},
-                                       {"body", {IniKeywords::NNFixPath}},
-                                       {"dress", {IniKeywords::ORFixPath, IniKeywords::TexFxTransparency1}},
-                                       {"extra", {}}}),
-                S::remapHashes(run, objs),
-                // The two copies that must not draw, plus the head's now-vacant diffuse slot.
-                S::newVals(run, {{"head", {{"ps-t0", "null"}}},
-                                {"dress", {{IniKeywords::Ib, "null"}}},
-                                {"extra", {{IniKeywords::Ib, "null"}}}}),
-                S::faceSwap(run),
-                // ...and the normal map the dress copy needs, which nothing in a HuTao mod carries.
-                S::texAdd(run, {"dress", "ps-t0", "NormMap",
-                               TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}),
-                               S::carryToggles(run)
-            };
-        }, {"face"});
+        // Declared against ps-t0, which is where the diffuse sits when the collectors run -- they
+        // go before the register edits, so this names the register BEFORE the duplication, not the
+        // ps-t2 it ends up on.
+        //
+        // THE FACE DIFFUSE IS DELIBERATELY NOT EDITED. It was, briefly, on the strength of an
+        // in-game look -- and the thing being looked at was 3dmigoto serving a cached copy of the
+        // texture from an earlier run, not this fix's output. A screenshot is evidence about the
+        // GAME's state, and the game's state includes its caches.
+        t.texEdits.push_back({"head", "ps-t0", "TransparentHeadDiffuse", &makeHeadTransparent});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_head_diffuse", IniKeywords::This, "TransparentHeadDiffuse", &makeHeadTransparent});
+        // ---- what each target ends up binding ----
+        //
+        // All target-keyed, because a split gives every target exactly one source -- there is no
+        // ambiguity here of the kind CherryHuTaoFixer has to resolve with srcObjRegRemaps.
+        //
+        // 'extra' is stripped bare: it is the glasses, which HuTao does not have, so it keeps its
+        // index range (to stop the geometry drawing) and nothing else.
+        t.removeRegs = {{"head", {"ps-t2"}},
+                       {"extra", {"ps-t0", "ps-t1", "ps-t2"}},
+                       {"body", {"ps-t2", "ps-t3"}},
+                       {"dress", {"ps-t2", "ps-t3"}}};
+        t.removeFixCallPaths = {IniKeywords::TexFxTransparency1};
+        // The head's diffuse is DUPLICATED into ps-t2 rather than moved, and then ps-t0 is nulled
+        // below -- which is not the same as moving it, because the null has to be there for the
+        // shader to read the slot as empty rather than as whatever was left in it.
+        //
+        // The dress is a straight shift up: its diffuse keeps a copy on ps-t0 so the texAdd below
+        // has a bound slot to overwrite.
+        t.remapRegs = {{"head", {{"ps-t0", {"ps-t0", "ps-t2"}}}},
+                      {"dress", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}}}}};
+        // The pure-Python row's IbRemapData / IbDrawIndexedRename / IbTempToDrawIndexed plus its
+        // postModel drawindexed removal are together what this flag does.
+        // ---- which library each object re-issues ----
+        //
+        // NNFix on the body and ORFix on the dress, which is the maintainer's call from seeing it
+        // in game rather than anything derivable from the pure-Python row -- that row re-issues
+        // neither. The split is the usual one: ORFix is the normal-map library, and the DRESS is
+        // the object this fix invents a normal map for (see texAdds below), while the body has
+        // none and takes the general case.
+        //
+        // head and extra stay as they were. 'extra' is bound to nothing at all, so a fix call
+        // would have nothing to run against -- an empty list is how "no call" is asked for, since
+        // the default is NNFix.
+        //
+        // TexFx is re-issued on the two objects that carry a diffuse, naming ps-t1 as its home
+        // (TN.1). It is opt-in: the sub-command is added only where the mod bound ps-t69 or
+        // ps-t70, so a mod that never heard of TexFx is untouched.
+        t.fixCalls = {{"head", {IniKeywords::TexFxTransparency1}},
+                     {"body", {IniKeywords::NNFixPath}},
+                     {"dress", {IniKeywords::ORFixPath, IniKeywords::TexFxTransparency1}},
+                     {"extra", {}}};
+        // The two copies that must not draw, plus the head's now-vacant diffuse slot.
+        t.newVals = {{"head", {{"ps-t0", "null"}}},
+                    {"dress", {{IniKeywords::Ib, "null"}}},
+                    {"extra", {{IniKeywords::Ib, "null"}}}};
+        // ...and the normal map the dress copy needs, which nothing in a HuTao mod carries.
+        t.texAdds.push_back({"dress", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)});
+        return S::fixer(t);
     }
 
 

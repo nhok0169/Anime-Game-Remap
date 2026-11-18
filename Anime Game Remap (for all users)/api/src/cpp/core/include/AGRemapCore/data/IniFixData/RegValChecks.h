@@ -22,7 +22,7 @@ namespace AGRemapCore {
     /**
      * @brief
      @rst
-     The ready-made tests a :cpp:struct:`GIMISteps::RegRef` can be conditional on --
+     The ready-made tests a :cpp:struct:`GIMIClassicFixer::RegRef` can be conditional on --
      "is the thing bound to this register a lightmap?", and its four siblings
      :raw-html:`<br />` :raw-html:`<br />`
 

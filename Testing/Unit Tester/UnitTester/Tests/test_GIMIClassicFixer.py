@@ -7,17 +7,18 @@ sys.path.insert(1, Configs[ConfigKeys.SysPath])
 import src.py.FixRaidenBoss2 as FRB
 
 
-class GIMIStepsTest(BaseUnitTest):
+class GIMIClassicFixerTest(BaseUnitTest):
     """
-    The Python face of :class:`GIMISteps` -- the steps a GIMI character's fixer is a list of, and the values they take.
+    The Python face of :class:`GIMIClassicFixer` -- the classic GI fixer's list over a data table, and the values its
+    table holds.
 
-    The register values (``RegRef`` / ``RegRemapRule``) are C++ values a step converts from plain Python shapes: a bare
-    register name, a ``(from, [to, ...])`` tuple. When their conversions were once unbound, every list handed to a
+    The register values (``RegRef`` / ``RegRemapRule``) are C++ values the table converts from plain Python shapes: a
+    bare register name, a ``(from, [to, ...])`` tuple. When their conversions were once unbound, every list handed to a
     register edit raised ``TypeError``, so no Python fix could strip or rename a register at all.
     """
 
     def setUp(self):
-        self._S = FRB.GIMISteps
+        self._S = FRB.GIMIClassicFixer
 
     # ================== RegRef ==================
 
@@ -85,7 +86,33 @@ class GIMIStepsTest(BaseUnitTest):
         splits = [("head", ["head"]), ("extra", ["head"]), ("body", ["body", "dress"])]
         self.compareList(self._S.targetsOf(splits), ["head", "body", "dress"])
 
+    # ================== Table ==================
+
+    def test_Table_defaultsChangeNothing(self):
+        table = self._S.Table()
+        self.assertEqual((table.splits, table.hiddenObjs, table.copyPreamble, table.positionEdit, table.texEdits,
+                          table.removeRegs, table.removeFixCallPaths, table.fixCalls, table.texAdds),
+                         ([], ["face"], "", None, [], [], [], [], []))
+
+    def test_Table_takesPlainPythonShapes(self):
+        table = self._S.Table()
+        table.splits = self._S.oneToOne(["head", "body"])
+        table.removeRegs = [("head", ["ps-t2", self._S.RegRef("ps-t3", self._S.RegValChecks.isShadow)])]
+        table.remapRegs = [("body", [("ps-t1", ["ps-t0"], True)])]
+        table.texEdits = [self._S.TexEdit("head", "ps-t0", "Edit", lambda texFile: None)]
+        self.assertEqual([(obj, [ref.reg for ref in regs]) for obj, regs in table.removeRegs], [("head", ["ps-t2", "ps-t3"])])
+        self.assertEqual([(obj, [(rule.from_, rule.keepIfNoneMatch) for rule in rules]) for obj, rules in table.remapRegs],
+                         [("body", [("ps-t1", True)])])
+        self.assertEqual([edit.name for edit in table.texEdits], ["Edit"])
+
+    def test_Table_positionEditTakesAndClearsAFunction(self):
+        table = self._S.Table()
+        table.positionEdit = lambda line: line
+        self.assertIsNotNone(table.positionEdit)
+        table.positionEdit = None
+        self.assertIsNone(table.positionEdit)
+
     # ================== fixer ==================
 
     def test_fixer_buildsAFactory(self):
-        self.assertEqual(type(self._S.fixer(lambda run: [], ["face"])).__name__, "CppIniFixFactory")
+        self.assertEqual(type(self._S.fixer(self._S.Table())).__name__, "CppIniFixFactory")

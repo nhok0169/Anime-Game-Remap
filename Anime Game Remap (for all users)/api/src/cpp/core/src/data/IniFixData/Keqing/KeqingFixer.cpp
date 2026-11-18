@@ -19,7 +19,7 @@
 
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
@@ -45,7 +45,7 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::keqing4_0() {
-        using S = GIMISteps;
+        using S = GIMIClassicFixer;
         // THE 4.0 FIX for Keqing -> KeqingOpulent. Kept for the historical record: the game cannot be
         // rolled back, so an A/B against the old script at --version 4.0 --fromVersion 4.0 is
         // the whole of its verification.
@@ -54,45 +54,37 @@ namespace AGRemapCore {
         // The BODY is the doubled one here, not the head: keqing4_0's map is
         // {"head": ["dress", "head"]}, so the body is the object it omits, and an omitted
         // object goes into every generated file. See fischl4_0.
-        const S::Splits objs = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body", "body"}}};
+        S::Table t{};
+        t.splits = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body", "body"}}};
 
-        return S::fixer([objs](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                // BOTH sources' diffuses are made opaque, each on its own ps-t0 -- the pure-Python row
-                // names them separately (OpaqueDressDiffuse and OpaqueHeadDiffuse) precisely because a
-                // merge has two sources landing on one target, so the edit is keyed by srcObj.
-                S::texEdit(run, objs, {"head", "ps-t0", "OpaqueDressDiffuse", &makeOpaque, true, "dress"}),
-                S::texEdit(run, objs, {"head", "ps-t0", "OpaqueHeadDiffuse", &makeOpaque, true, "head"}),
-                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
-                S::texEdit(run, objs, {"tex_dress_diffuse", IniKeywords::This, "OpaqueDressDiffuse", &makeOpaque, true}),
-                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "OpaqueHeadDiffuse", &makeOpaque, true}),
-                S::firstIndex(run, objs),
-                // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
-                // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
-                // on would delete the modder's call with nothing putting it back.
-                // (the mod's own fix calls are kept)
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
-                // for its target, including with an empty list, and it is keyed by TARGET -- a
-                // split's second copy is its own target and needs its own entry.
-                S::fixCalls(run, objs, {{"head", std::vector<std::string>{}},
-                                       {"body", std::vector<std::string>{}}}),
-                S::remapHashes(run, objs),
-                S::carryToggles(run)
-                // ---- the three 6.1-era defaults this row predates ----
-                //
-                // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
-                // still belongs on faceDiffuseReg.
-                // (no face swap)
-            };
-        }, {"face"}, IniComments::GIMIObjMergerPreamble);
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        // BOTH sources' diffuses are made opaque, each on its own ps-t0 -- the pure-Python row
+        // names them separately (OpaqueDressDiffuse and OpaqueHeadDiffuse) precisely because a
+        // merge has two sources landing on one target, so the edit is keyed by srcObj.
+        t.texEdits.push_back({"head", "ps-t0", "OpaqueDressDiffuse", &makeOpaque, true, "dress"});
+        t.texEdits.push_back({"head", "ps-t0", "OpaqueHeadDiffuse", &makeOpaque, true, "head"});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_dress_diffuse", IniKeywords::This, "OpaqueDressDiffuse", &makeOpaque, true});
+        t.texEdits.push_back({"tex_head_diffuse", IniKeywords::This, "OpaqueHeadDiffuse", &makeOpaque, true});
+        // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
+        // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
+        // on would delete the modder's call with nothing putting it back.
+        // (the mod's own fix calls are kept)
+        // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
+        // for its target, including with an empty list, and it is keyed by TARGET -- a
+        // split's second copy is its own target and needs its own entry.
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}}};
+        // ---- the three 6.1-era defaults this row predates ----
+        //
+        // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
+        // still belongs on faceDiffuseReg.
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::keqing6_1() {
-        using S = GIMISteps;
+        using S = GIMIClassicFixer;
         // Remapped onto KeqingOpulent -- and this is the direction that MERGES, the exact mirror of
         // keqingOpulent6_1's split.
         //
@@ -110,34 +102,23 @@ namespace AGRemapCore {
         // 'body' maps to itself and is listed anyway: objSplits is all-or-nothing, and an object
         // left out of it is dropped from the remap entirely. It claims only the first group, so the
         // generated copy carries no body at all -- exactly as the old script's own output does.
-        const S::Splits objs = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body"}}};
+        S::Table t{};
+        t.splits = {{"dress", {"head"}}, {"head", {"head"}}, {"body", {"body"}}};
 
         // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries that
         // switch it on.
-        return S::fixer([objs](S::Run& run) {
-            return S::Steps{
-                S::declareDownloads(run),
-                S::split(run, objs),
-                S::blendRemap(run),
-                // ONE edit, not the pure-Python row's two. It names the TARGET's object, and after the
-                // merge both of the source's graphs are sitting under the target's 'head' -- so an entry
-                // per source object is not expressible, and would not buy anything if it were: the two
-                // classmethods it would name have byte-identical bodies.
-                //
-                // The collectors are built per group, so this fires once in the mod's own file (over the
-                // graph that arrived as the dress) and once in the generated copy (over the head).
-                S::texEdit(run, objs, {"head", "ps-t0", "OpaqueDiffuse", &makeOpaque}),
-                // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
-                S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeOpaque}),
-                S::firstIndex(run, objs),
-                S::removeFixCalls(run, objs),
-                S::rename(run, {}),                         // the split renamed the drawn objects
-                S::fixCalls(run, objs),
-                S::remapHashes(run, objs),
-                S::faceSwap(run),
-                S::carryToggles(run)
-            };
-        }, {"face"}, IniComments::GIMIObjMergerPreamble);
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        // ONE edit, not the pure-Python row's two. It names the TARGET's object, and after the
+        // merge both of the source's graphs are sitting under the target's 'head' -- so an entry
+        // per source object is not expressible, and would not buy anything if it were: the two
+        // classmethods it would name have byte-identical bodies.
+        //
+        // The collectors are built per group, so this fires once in the mod's own file (over the
+        // graph that arrived as the dress) and once in the generated copy (over the head).
+        t.texEdits.push_back({"head", "ps-t0", "OpaqueDiffuse", &makeOpaque});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_head_diffuse", IniKeywords::This, "OpaqueDiffuse", &makeOpaque});
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

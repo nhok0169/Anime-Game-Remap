@@ -9,66 +9,81 @@ Read [Architecture](../Architecture/CLAUDE.md) first if you have never touched
 
 <br>
 
-## A CLASSIC GI FIXER IS A LIST OF `GIMISteps` NOW (2026-11-15)
+## A CLASSIC GI FIXER IS ONE LIST OVER A TABLE: `GIMIClassicFixer` (2026-11-17)
 
-`makeGIMICharFixer` and `GIMICharFixerConfig` are gone. Every classic-shape GI row (115 of them, in
-`core/src/data/IniFixData/<Name>/<Name>Fixer.cpp`) returns `GIMISteps::fixer(steps, hiddenObjs, copyPreamble)`,
-where `steps` is the list the fix runs, in order. Each step function in `data/IniFixData/GIMISteps.{h,cpp}` builds ONE
-step out of the library's own edits: a `GraphGroupEdit`, a `GraphGroupRemap`, or an `IterGraphGroupEdit` making one
-`ResRegCollect` per group. A row reads like the old pure-Python one:
+`makeGIMICharFixer` and `GIMICharFixerConfig` went on 2026-11-15, and `GIMISteps`' step functions on 2026-11-17 (the
+maintainer: step functions hide rules; "just make it into plain edits"). Every classic-shape GI row (116 row functions
+in `core/src/data/IniFixData/<Name>/<Name>Fixer.cpp`) is now its TABLE, and `GIMIClassicFixer::fixer(t)`
+(`data/IniFixData/GIMIClassicFixer.{h,cpp}`) runs ONE list written out once over it, the shape `GIMIClassicParser` has:
 
 ```cpp
-using S = GIMISteps;
-const S::Splits objs = S::oneToOne({"head", "body", "dress"});
-return S::fixer([objs](S::Run& run) {
-    return S::Steps{
-        S::blendRemap(run),
-        S::texEdit(run, objs, {"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent}),
-        S::firstIndex(run, objs),
-        S::removeRegs(run, {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}}),
-        S::removeFixCalls(run, objs),
-        S::remapRegs(run, {{"head", {{"ps-t1", {"ps-t2"}}, {"ps-t0", {"ps-t0", "ps-t1"}}}}}),
-        S::rename(run, S::targetsOf(objs)),
-        S::moveDrawIndexed(run, objs),
-        S::fixCalls(run, objs, {{"head", {IniKeywords::ORFixPath}}}),
-        S::remapHashes(run, objs),
-        S::faceSwap(run),
-        S::texAdd(run, {"head", "ps-t0", "NormalMap", TexCreator(...)})};
-}, {"face"});
+using S = GIMIClassicFixer;
+S::Table t{};
+t.splits = S::oneToOne({"head", "body", "dress"});
+t.texEdits.push_back({"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent});
+t.removeRegs = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}};
+t.remapRegs = {{"head", {{"ps-t1", {"ps-t2"}}, {"ps-t0", {"ps-t0", "ps-t1"}}}}};
+t.fixCalls = {{"head", {IniKeywords::ORFixPath}}};
+t.texAdds.push_back({"head", "ps-t0", "NormalMap", TexCreator(...)});
+return S::fixer(t);                                                     // or, leaving steps out:
+return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed", "faceSwap"}));
 ```
 
-**The splits list is the ONE source of which target object each source object becomes.** A non-split row passes
-`S::oneToOne(drawn)`. A split / merge row declares `const S::Splits objs = {{"body", {"body", "dress"}}, ...}`, puts
-`S::split(run, objs)` first, and passes `S::rename(run, {})`, because the split renames the drawn objects as it copies
-them. Every step that needs to know where an object came from (`firstIndex`, `texEdit` with a `srcObj`,
-`srcRemoveRegs`, `srcRemapRegs`) takes the same `objs`.
+**The list**, each step named and each the library's own edits: `declareDownloads`, `split`, `blendRemap`, `positionEdit`,
+`texEdit` (one per entry), `firstIndex`, `removeRegs`, `srcRemoveRegs`, `removeFixCalls`, `remapRegs`, `srcRemapRegs`,
+`rename`, `moveDrawIndexed`, `fixCalls`, `remapHashes`, `newVals`, `faceSwap`, `texAdd` (one per entry). Each table field
+is what ONE step reads; an empty field makes its step change nothing. **A step a row leaves out** (`removeFixCalls`,
+`moveDrawIndexed`, `faceSwap` -- the pre-6.x rows) is the generic `TemplateFixer::withList` with `S::without(...)`, the
+same mechanism any user's change to a compiled list uses (`CppIniFixFactory.withList` in Python); no switch field.
 
-**Reading an older note that names a config field?** Each field became a step, and a switch became a step that is present or absent:
+**The splits are the ONE source of which target object each source object becomes**, and they decide two steps:
+`split` moves the graphs only when some source object becomes another or several targets, and `rename` names the drawn
+objects only when nothing was split (a split renames them as it moves them). Measured before choosing that: always
+splitting (one-to-one) gives the same section CONTENTS and moves each drawn object's remapped section to the end of the
+file, so a sweep of the converted rows could not have said SAME; it is open as a simplification. `firstIndex`,
+`srcRemoveRegs`, `srcRemapRegs` and a `texEdit` with a `srcObj` read the same splits.
 
-| `GIMICharFixerConfig` field | step |
-| --- | --- |
-| `drawnObjs` / `objSplits` | `S::oneToOne(...)` / the splits list + `S::split` |
-| `objRegRemovals` / `srcObjRegRemovals` | `S::removeRegs` / `S::srcRemoveRegs` |
-| `objRegRemaps` / `srcObjRegRemaps` | `S::remapRegs` / `S::srcRemapRegs` |
-| `removeSrcFixCalls` / `removeSrcTexFxCalls` | `S::removeFixCalls(run, objs, libraries, reissuedPaths, folders)`, or no step |
-| `objFixCalls` | `S::fixCalls` (NNFix unless named; an empty list is none) |
-| `moveDrawIndexed` / `swapFaceRegs` | `S::moveDrawIndexed` / `S::faceSwap`, present or absent |
-| `texEdits` / `texAdds` / `positionEdit` | `S::texEdit` / `S::texAdd` / `S::positionEdit`, one step each |
-| `objNewRegVals` | `S::newVals` |
-| `copyPreamble`, the hidden face | `S::fixer`'s arguments |
+**`GIMISteps` keeps only the parser -> fixer contract**: the records (`Download`, `Ref`, `Recolour`, `Adoption`), their
+variables (`DownloadsVar`, `RefsVar`, `RecoloursVar`, `AdoptedVar`, `GivenAwayVar`), `parsedResource`, and the one step
+both fixers share, `declareDownloads(TemplateFixer&)` (the component fixer calls it too). Its `Run`, `fixer` and step
+functions are gone, and so are `carryToggles` and `CarriedVar`: nothing filed it any more for a classic row, 0 carried
+toggles in 684 swept folders on the build before. (`bindingParser` still renames a SIBLING's toggle condition to
+`$<var>RemapRef`, and no component fixer has ever declared those copies -- an old, open gap for a sibling-toggled
+recolour on the eight multi-component sources.)
 
-The ORDER is the order the old template ran its edits in, and it matters. For example, `texEdit` names a register
-where it sits before `remapRegs` moves it. The 115 rows were converted mechanically (a script that kept each
-expression and comment), and the conversion was A/B'd against the build before it: all **367** classic-character
-folders of `giSynthCorpus.py` and all **132** real classic-character mod folders on the laptop came out SAME, and the
-Integration Tester's API docs tests pass. **That a flat list equals the old per-object chains was MEASURED first** (the
-two Python lists below), not argued: the old template ran each object's edits as one chain, while the list runs each step
-over every object.
+**Reading an older note that names a config field or a step?**
+
+| `GIMICharFixerConfig` field | `GIMISteps` step (2026-11-15) | `GIMIClassicFixer::Table` (2026-11-17) |
+| --- | --- | --- |
+| `drawnObjs` / `objSplits` | `S::oneToOne(...)` / splits + `S::split` | `splits` |
+| `objRegRemovals` / `srcObjRegRemovals` | `S::removeRegs` / `S::srcRemoveRegs` | `removeRegs` / `srcRemoveRegs` |
+| `objRegRemaps` / `srcObjRegRemaps` | `S::remapRegs` / `S::srcRemapRegs` | `remapRegs` / `srcRemapRegs` |
+| `removeSrcFixCalls` / `removeSrcTexFxCalls` | `S::removeFixCalls(run, objs, true, paths)` or none | `removeFixCallPaths`, or `without({"removeFixCalls"})` |
+| `objFixCalls` | `S::fixCalls` | `fixCalls` (NNFix unless named; an empty list is none) |
+| `moveDrawIndexed` / `swapFaceRegs` | present or absent | present, or `without({...})` |
+| `texEdits` / `texAdds` / `positionEdit` | `S::texEdit` / `S::texAdd` / `S::positionEdit` | `texEdits` / `texAdds` / `positionEdit` |
+| `objNewRegVals` | `S::newVals` | `newVals` |
+| `copyPreamble`, the hidden face | `S::fixer`'s arguments | `copyPreamble`, `hiddenObjs` (default `{"face"}`) |
+
+The ORDER is the order the old template ran its edits in, and it matters (a `texEdit` names a register where it sits
+before `remapRegs` moves it). Every one of the 115 rows' step sequences was already a subsequence of this one order
+(checked by a census script before writing the list). The rows were converted mechanically, every comment kept, and
+A/B'd against the build before -- see the measurement below.
 
 **The acceptance tests are `Tools/Misc/Prototypes/amberList.py` and `ayakaList.py`** (2026-11-17), the maintainer's
 shape, written first for the easiest remap (Amber: no object remapping) and then for Ayaka, from the API ALONE -- it imports `FixRaidenBoss2` and nothing else (an acceptance test that
 leans on a helper file of its own proves nothing about the API). What Amber -> AmberCN needs, in the maintainer's words:
 replace hashes / indices, remap the blend, fix GI 6.1's face texture swap and call NNFix, and fix the draws.
+
+**A CONVENIENCE CLASS GETS AN ACCEPTANCE TEST THAT USES IT, beside the literal one (the maintainer, 2026-11-18).**
+`GIMIClassicParser` / `GIMIClassicFixer` are convenience classes (a table, and one list written out once over it), and the
+maintainer kept them on that condition. So there are two shapes per character, compared with each other: the LITERAL list
+(`amberList.py`, `monaList.py`, `ayakaList.py`: every edit written out, ~210 lines of code) and the TABLE
+(`amberTable.py`, `monaTable.py`: the parse and fix tables handed to the two classes, ~25 lines). Mona's fix is Amber's
+without the drawindexed move: one deleted block in `monaList.py`, one `withList` line in `monaTable.py`. All four are
+identical to the compiled fix on their ten synthetic folders, downloads on and off (`listAB.py`). What the table version
+does NOT show is what the list does by default (move drawindexed, re-issue NNFix, swap the face, download, invent missing
+objects) -- say it in a comment, and keep the literal list as the place that shows it.
 
 * **Parser = classification + downloads.** A `GIMIParser` over `GIMISectionClassifier.buildDefaultClassifier` (one line
   names the six objects by their own hash type; the default holds EVERY character's hash types, and a texture hash type
@@ -100,11 +115,10 @@ replace hashes / indices, remap the blend, fix GI 6.1's face texture swap and ca
   Ayaka shape and all 12 real mods, downloads on and off, are byte-identical to the compiled fix except the two recolour
   shapes per character. `Tools/Misc/Diagnostics/listAB.py <list file> <folders>` is the A/B.
 
-**API gaps the list found:** a Python step run by a COMPILED fixer (`GIMISteps.fixer`) sees no `EditScope` (no `.ini`,
-no parse data), so the list uses the Python `GIMIFixer`; and a Python fixer reaches its parser's file only through the
-property `GIMIParser._iniFile`. **Python**
-has the same steps: `FixRaidenBoss2.GIMISteps.fixer(steps, ["face"])` takes a Python
-function returning the list, and `overrideScript.py --ab` (GanyuTwilight) is identical to the compiled row through it.
+**API gaps the list found:** a Python step run by a COMPILED fixer sees no `EditScope` (no `.ini`, no parse data), so the
+list uses the Python `GIMIFixer`; and a Python fixer reaches its parser's file only through the property
+`GIMIParser._iniFile`. **Python** has the same table: `FixRaidenBoss2.GIMIClassicFixer.fixer(t)` with a
+`GIMIClassicFixer.Table`, and `overrideScript.py --ab` (GanyuTwilight) builds its row that way.
 
 **Still a template, still to do:** the two multi-component templates (`makeGIMIComponentFixer`, `makeGIMIMergeFixer`).
 The parser is a list since 2026-11-16 -- see the next section.
@@ -137,7 +151,7 @@ only among her own rows (`setHashNonVersionVals`), each texture hash type an obj
 sorted), and ONE list -- `adoptions`, `adoptedRefs`, `adopt`, `collect`, `everyFile`, `drawsMesh`, `notRecoloured`,
 `notUndrawn`, `notSiblingSupplied`, `notUnneeded`, then with downloads on an `invent` per object, `fill` and
 `downloads` -- step for step `Tools/Misc/Prototypes/amberList.py`'s. It binds NO recolour: a texture override keeps its
-`this =`, and the fixer remaps its hash (`GIMISteps`' `remapHashes` / `rename` reach the parser's `tex_` objects through
+`this =`, and the fixer remaps its hash (`GIMIClassicFixer`'s `remapHashes` / `rename` reach the parser's `tex_` objects through
 `textureObjsOf`). `TemplateParser`'s `ownClassifier` / `ownStep` / `ownResEdit` / `addCommandEdit` are public for it,
 with `keepAlive` for data the steps share.
 **`bindingParser` keeps the old list for the EIGHT multi-component sources** (Aether, Bennett, Charlotte, Citlali, Lumine,
@@ -171,11 +185,11 @@ one rule per step, each named (`BaseIniGraphGroupEdit::name`):
 
 | step | kind | does |
 | --- | --- | --- |
-| `readRecolours` | decide | `RecoloursVar`; also files `CarriedVar`, `NeedsModelVar`, `OwnOverridesVar` |
+| `readRecolours` | decide | `RecoloursVar`; also files `NeedsModelVar`, `OwnOverridesVar` |
 | `readAdoptions` / `adopt` | decide / edit | `AdoptedVar`; each adoption's sections copied into its graph (`GraphCreate`) |
 | `everyFile` | decide | `FilesVar` = the table's files (`GIMIClassicParser::files(table)`) |
 | `notRecoloured`, `notUndrawn`, `notSiblingSupplied`, `notUnneeded` | decide | `FilesVar` -> `FilesVar`, one drop rule each |
-| `noFiles`, `noRecolours`, `noCarried` | decide | empty for a file with nothing of the character to remap |
+| `noFiles`, `noRecolours` | decide | empty for a file with nothing of the character to remap (`noCarried` went 2026-11-17) |
 | `recolourOnly` | decide | `RecolourOnlyVar` (read by the component fixer too) |
 | `invent` / `fill` | edit | a section for an object the mod has none for (`InventedVar`); `RegFillMissing` per file; `DownloadsVar` |
 | `toggledBound` | decide | `ToggledBoundVar`: each toggled recolour with the download it replaces -- read BEFORE `bindPlain` adds to the section |
@@ -183,7 +197,7 @@ one rule per step, each named (`BaseIniGraphGroupEdit::name`):
 | `declareRefs` | decide | `RefsVar` |
 | `skipGameDraw` / `raiseVertexLimit` | edit | for a recolour, the ib skipped and the vertex limit raised |
 
-The records are the contract with the fixer (`GIMISteps::DownloadsVar` / `RefsVar` / `CarriedVar` / `RecoloursVar` /
+The records are the contract with the fixer (`GIMISteps::DownloadsVar` / `RefsVar` / `RecoloursVar` /
 `AdoptedVar` / `GivenAwayVar`). **The give-away (an object a sibling `.ini` draws) is still a CLASSIFICATION rule**, filed
 in `getSectionTargets` before classifying: it decides which graphs exist. The one state left outside the variables is the
 base's `siblingRefs_` / `adoptedRefs_` (shared with the component parser's `declareSiblingRefs`). **Changing a rule** is
@@ -10139,7 +10153,7 @@ geometry and hides the originals, is written by hand:
 - `data/IniParseData/GIMICharParser.h` — `makeGIMICharParser(GIMICharParserConfig)`
 - `data/IniFixData/GIMICharFixer.h` — `makeGIMICharFixer(GIMICharFixerConfig)`
 
-(**Both are gone** -- the parser is `GIMIClassicParser` since 2026-11-16 and the fixer `GIMISteps` since 2026-11-15; see
+(**Both are gone** -- the parser is `GIMIClassicParser` since 2026-11-16 and the fixer `GIMIClassicFixer` since 2026-11-17; see
 the first two sections of this file. The config below is the old shape; its fields map one to one onto
 `GIMIClassicParser::Table`.)
 

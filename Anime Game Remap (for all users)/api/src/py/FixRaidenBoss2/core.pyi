@@ -4,7 +4,7 @@ C++ internal core of AGRemap
 from __future__ import annotations
 import collections.abc
 import typing
-__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIComponentFixerConfig', 'GIMIComponentParser', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMIComponentFixer', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
+__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChannelMapFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIComponentFixerConfig', 'GIMIComponentParser', 'GIMIFixer', 'GIMIMergeFixerConfig', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeData', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexFxLayout', 'TexCreate', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIFixerConfig', 'WWMINames', 'WWMIParserConfig', 'WWMISections', 'WWMITextureFacts', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap', 'makeGIMIComponentFixer', 'makeGIMIMergeFixer', 'makeWWMIFixer', 'makeWWMIParser']
 class BaseBufEditor:
     """
     
@@ -1275,6 +1275,26 @@ class BaseResEdit:
         :class:`str`
             The new name for the `section`_
         """
+    @property
+    def extraKVPs(self) -> list[tuple[str, str]]:
+        """
+        List[Tuple[:class:`str`, :class:`str`]]: Extra `KVPs`_ to force onto each resource section this edit generates, replacing the
+        copied value where the key is already there and adding it where it is not --- a ``stride`` or a ``format`` that describes
+        the file being REPLACED rather than the one the mod wrote. **Default**: ``[]``
+        """
+    @extraKVPs.setter
+    def extraKVPs(self, arg1: collections.abc.Sequence[tuple[str, str]]) -> None:
+        ...
+    @property
+    def filePerSection(self) -> bool:
+        """
+        :class:`bool`: Whether two `section`_\\ s naming the SAME source file each get a fixed file of their own, rather than both
+        writing one --- for a member of a resource group, whose output depends on the other members too. The first section to
+        name a file keeps the plain fixed name. **Default**: ``False``
+        """
+    @filePerSection.setter
+    def filePerSection(self, arg1: bool) -> None:
+        ...
     @property
     def graphReplaceMode(self) -> typing.Any:
         """
@@ -29651,7 +29671,12 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
         * The values are the edits for the type of resource
     
     groupedResBuilders: Dict[:class:`str`, :class:`IniGroupedResBuilder`]
-        The builders used to construct a type of grouped resource
+        The builders used to construct a type of grouped resource :raw-html:`<br />` :raw-html:`<br />`
+    
+        A builder whose group depends on which state of the mod it is built for (one ``$swapvar`` branch of a merged
+        master) may define ``beginGroup(query)``: it is called before each ``build`` with the :class:`Z3Predicate` every
+        resource of that group co-occurs under, or ``None`` for a group with no condition. Test a condition read off the
+        ``.ini`` against it with :meth:`combineQueries`
     
     partPredicates: Optional[Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Callable[[:class:`SectionIterQueryData`], :class:`Ranges`]]]]
         The predicates for which particular order indices to process for some :class:`IfContentPart` :raw-html:`<br />` :raw-html:`<br />`
@@ -29694,6 +29719,39 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
         **Default**: ``None``
         
     """
+    @staticmethod
+    def combineQueries(a: Z3Predicate, b: Z3Predicate, targetZ3Ctx: Z3Context = None) -> Z3Predicate:
+        """
+        Combines two queries with a logical AND, tolerating them belonging to *different* :class:`Z3Context`\\s
+        
+        Whichever operand does not already belong to ``targetZ3Ctx`` is reparented into it first -- the only way to combine two
+        `Z3`_ predicates of different contexts, such as the query a :class:`ResGroupCollect` hands a builder's ``beginGroup``
+        and a condition read off the ``.ini`` file
+        
+        Parameters
+        ----------
+        a: :class:`Z3Predicate`
+            The first query
+        
+        b: :class:`Z3Predicate`
+            The second query
+        
+        targetZ3Ctx: Optional[:class:`Z3Context`]
+            The context the result belongs to. ``None`` skips reparenting, which is only correct when ``a`` and ``b`` already
+            share a context :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        Raises
+        ------
+        ValueError
+            If reparenting either query into ``targetZ3Ctx`` fails
+        
+        Returns
+        -------
+        :class:`Z3Predicate`
+            ``a`` AND ``b``
+        """
     def __init__(self, resGroupTypes: typing.Any, srcRegs: typing.Any, resEdits: typing.Any, groupedResBuilders: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, resGroupTypesSameTopology: bool = False, id: typing.Any = None) -> None:
         ...
     def clear(self) -> None:
@@ -32447,6 +32505,65 @@ class TexCreate(BaseResEdit):
     @texName.setter
     def texName(self, arg0: str) -> None:
         ...
+class TexFxLayout:
+    """
+    
+    Which of `TexFx`_'s per-layout sub-commands a remapped part calls
+    
+    TexFx has one entry point per shader layout: ``.0`` for a part with no normal map, ``.1`` for one whose normal map sits at
+    ``ps-t0`` (``T.0`` / ``T.1``, ``Transparency.0`` / ``.1``, ``TN.0`` / ``.1``, ``C.0`` / ``.1`` and the rest). A mod's call
+    names its OWN character's layout, so a remap that moves a part between layouts moves the call too. The unsuffixed names
+    are TexFx's own aliases: ``T``, ``Transparency``, ``C`` and ``Component`` mean ``.0``, the Natlan families ``TN``,
+    ``TNat``, ``TransparencyNatlan``, ``CN``, ``CNat`` and ``ComponentNatlan`` mean ``.1``
+    
+    Examples
+    --------
+    Every TexFx call of a part moved onto the layout with no normal map, one :class:`RegNewVals` per family:
+    
+    .. code-block:: python
+        :linenos:
+    
+        import FixRaidenBoss2 as FRB
+    
+        switches = [FRB.RegNewVals({"run": FRB.ReplaceIf(call, lambda value, modType, call = call:
+                                                         FRB.TexFxLayout.retarget(value, False) == call)})
+                    for call in FRB.TexFxLayout.calls(False)]
+        
+    """
+    @staticmethod
+    def calls(normalMap: bool) -> list[str]:
+        """
+        Every family's call for the given layout, in TexFx's order
+        
+        Parameters
+        ----------
+        normalMap: :class:`bool`
+            Whether the layout is the one with a normal map at ``ps-t0``
+        
+        Returns
+        -------
+        List[:class:`str`]
+            ``T.0``, ``Transparency.0``, ... or ``T.1``, ``Transparency.1``, ..., each under TexFx's command list folder
+        """
+    @staticmethod
+    def retarget(value: str, normalMap: bool) -> str | None:
+        """
+        The same family's call for the given layout, or ``None`` when ``value`` is not one of TexFx's per-layout sub-commands or
+        already names that layout. Case-insensitive, as 3DMigoto matches a path
+        
+        Parameters
+        ----------
+        value: :class:`str`
+            A ``run =`` value
+        
+        normalMap: :class:`bool`
+            Whether the layout is the one with a normal map at ``ps-t0``
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The call for that layout
+        """
 class TexReplace(BaseResEdit):
     """
     
@@ -33669,6 +33786,14 @@ class VGMergeGroupResource(IniGroupedResource, RemapIniResourceMixin):
         """
     @components.setter
     def components(self, arg1: collections.abc.Sequence[VGMergeComponentFiles]) -> None:
+        ...
+    @property
+    def ibBytesPerIndex(self) -> dict[str, int]:
+        """
+        :class:`Dict[str, int]`: The bytes each index takes in a source index buffer, by its path, as the ``.ini`` declares its format --- 4 for a path not listed. **Default**: ``{}``
+        """
+    @ibBytesPerIndex.setter
+    def ibBytesPerIndex(self, arg1: collections.abc.Mapping[str, typing.SupportsInt | typing.SupportsIndex]) -> None:
         ...
     @property
     def objects(self) -> list[VGMergeObject]:

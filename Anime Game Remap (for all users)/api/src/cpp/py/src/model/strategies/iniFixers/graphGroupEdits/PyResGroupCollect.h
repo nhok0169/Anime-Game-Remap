@@ -61,6 +61,8 @@ class PyGroupedResBuilder: public PyResGroupCollectCore::GroupedResBuilder {
          */
         PyGroupedResBuilder(py::object builder, py::object ini, PyIniResEditContext &ctx);
 
+        // Hands the group's query to the Python builder's own ``beginGroup(query)``, where it has one
+        void beginGroup(const std::optional<AGRC::Z3Predicate>& query) override;
         AGRC::IniGroupedResource* build() override;
         void store(AGRC::IniGroupedResource &resource) override;
         void addResource(AGRC::IniGroupedResource &group, const PyResGroupCollectCore::GraphId &resType,

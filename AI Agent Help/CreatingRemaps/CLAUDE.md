@@ -129,6 +129,65 @@ BORROW the filter (a filter that was a local variable goes away, and the predica
 
 <br>
 
+## THE MERGE FIX AS A LIST: `yelanList.py`, FROM THE RAW API (2026-11-18)
+
+**What the acceptance test is for (the maintainer, 2026-11-18): "build the fix using the raw API without using GIMI/WWMI
+specific fixers/parsers."** The first `yelanList.py` wrote only the PARSER out and ran the compiled merge fixer, so it
+had to file `GIMISteps` records under `GIMIComponentParser`'s variable names for that fixer to read -- it tested half a
+fix, through GIMI-specific contracts. Now the parser AND the fixer of YelanTranquil -> Yelan are lists of generic edits
+(`GIMIParser` / `GIMIFixer` only run them), every variable a plain name and a plain Python value, and the compiled
+`makeGIMIMergeFixer` row is what it is A/B'd against (`listAB.py --processes`). The order was the maintainer's: the
+list first, then the C++ merge fixer reshaped to it, as `GIMIClassicFixer` was to `amberList.py`.
+
+**The fixer list, in order** -- every step named, each READ step a `GraphVarApply` whose value is a Python dict:
+
+* `parserGraphs` (the parser's graphs as the fix starts, for `declareDownloads`' "is it referenced"), `fixRows` (a
+  `GraphCollect` of every object, with conditions), then `readComponents`, `readSlots`, `preferAuthored`, `gameFallback`,
+  `sizes`, `borrow`, `targets`, `carried`, `watchers`, `plan`;
+* `declareDownloads` (one `ResRegCollect` + `FileDownloadCreate` per RESOURCE, and a `GraphCreate` per linked `.ini` ref);
+* for a file that only watches her (`plan == "watch"`): `watcherRemap`, `watcherEdits`;
+* for a mod (`plan == "merge"`): `texFxLayout`, `memberLightMaps`, `slotRemap`, `borrow`, `lightMaps`, `bufferMerge`,
+  `indices`, `mainEdits`;
+* for anything else (`plan == "nothing"`): `writeNothing`, one `GraphGroupRemove` -- the compiled `giveUp`.
+
+**Five general bindings it needed, none Yelan's:** `ResGroupCollect` hands a Python builder that defines
+`beginGroup(query)` each group's query (the C++ builders always had it; the Python wrapper dropped it, so a merged
+master's per-variant buffers were unreachable from Python); `ResGroupCollect.combineQueries` (a group's query and a
+condition read off the `.ini` live in different `Z3Context`s); `BaseResEdit.extraKVPs` / `filePerSection` (the merge's
+buffers write a file per section and force `format = DXGI_FORMAT_R32_UINT` over a 16-bit mod's); `VGMergeGroupResource.
+ibBytesPerIndex`; and `TexFxLayout` (`retarget`, and the new `calls(normalMap)`), so the TexFx layout switch is one
+`RegNewVals` + `ReplaceIf` per family in the list rather than an opaque C++ vector of edits.
+
+**Four traps, each of which cost a run:**
+
+* **The fixer reads the mod AFTER the parser filled it.** The parser's fills edit the `.ini`'s OWN sections (a graph holds
+  the file's section objects), so the compiled fixer's "raw" section walk sees the downloads the parser referenced: the
+  Bang slot of the identity mod reads as the normal-map layout with Body A's game textures, NOT as a borrower. Reading the
+  parse's own pre-fill rows (`IniParseData.collected(IniParseRows.Objs)`) made it a borrower and bound the mod's Body A
+  textures on her head. Read with a `GraphCollect` at the start of the FIXER's list.
+* **A `ReplaceIf` predicate takes `(oldValue, modType)`.** `lambda value, call = call: ...` took the mod type as `call`, so
+  the TexFx switch could never fire -- and no test mod calls TexFx, so the A/B could not see it. The unit test of
+  `TexFxLayout` runs the switch on a part.
+* **`GIMIParser.commandGraphs` is a property** (a dict of graph per object), not a method.
+* **A file with nothing of the skin is not a mod with nothing drawn.** A recolour sibling (`Recolour.ini`) made the list
+  write an empty fix block where the compiled fixer gives up; and because the buffer merge then ran on that file first,
+  every merged resource of the REAL file was numbered `1_...` instead of `0_...`. The `plan` decision is the compiled
+  fixer's three outcomes: merge, watch, nothing.
+
+**What the list does not cover yet, because Yelan's row does not set it** (each is a `GIMIMergeFixerConfig` field another
+skin's row sets): `texRegsByName`, `diffuseEdits`, a split slot (`Slot::splitFrom`), a slot drawn outside the outline
+pass (`Slot::outline`), a normal-map target (`targetLayout`, and `keepOwnFix` with it), `positionOffset` / `pushAway` /
+`splitGroups`, `sideMeshes`, `texFxGuardUnreached`, `faceOnlyWhenMoved`, `texcoordStride` / `texcoordPadFrom`. A list of
+another skin adds those as steps of its own. **Still literal in it:** `override_byte_stride` / `override_vertex_count`
+and TexFx's `$\texfx\_2` (no `IniKeywords` constant yet), and Yelan's target layout (`ps-t0` / `ps-t1`, NNFix).
+
+**Checked:** the whole list against the compiled fix, 28 of 28 folders IDENTICAL -- the eight synthetic YelanTranquil
+folders (identity, 16-bit, merged master, merged master with `ib = null`, missing component, toggled ranges, sibling
+recolour, own recolour) and six real mods, each with downloads on and off. **Downloads OFF is its own run**: two of the
+traps (a borrower's bindings, a carried copy's fill) only show there, where no parser fill gives the slot textures.
+**Fifth trap, from that run:** `RegFillMissing`'s fourth positional argument is `dependOnDownload`, not "to the front" --
+`RegFillMissing(reg, kvps, TopdownCover, True)` filled nothing with downloads off.
+
 ## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
 
 `makeGIMIComponentParser` and `GIMIComponentParserConfig` are gone. The parser of a GI skin of several components (the
@@ -173,11 +232,11 @@ no real skin mod**, which is why the skin corpus (the eight skins' synthetic fol
 returned early when every root bound it somewhere), so the first version filled nothing; `coverDecided` now passes the
 caller's decision through, which without `bindBefore` is never looser than the plain test.
 
-**The acceptance tests are `Tools/Misc/Prototypes/yelanList.py` (written out, from the API alone) and `yelanTable.py`
-(the table through the convenience class)**, YelanTranquil -> Yelan's PARSER only: both leave the compiled merge fixer in
-place, so they compare the parser and nothing else. They need the records bound (`GIMISteps.Download` / `Ref` /
-`Recolour` / `Adoption`): a non-empty Python list of one of them filed as a variable crosses as the C++ vector the fixer
-reads. Three traps the written-out list hit: **a `GraphCollect`'s `name` IS the variable its rows are filed in** --
+**The acceptance test of the convenience class is `Tools/Misc/Prototypes/yelanTable.py`** (the table through
+`GIMIComponentParser.parser`, the compiled merge fixer after it); `yelanList.py` is the whole fix from the raw API since
+2026-11-18 -- see "THE MERGE FIX AS A LIST" above. A Python parser feeding the COMPILED merge fixer has to file the
+records it reads (`GIMISteps.Download` / `Ref` / `Recolour` / `Adoption`): a non-empty Python list of one of them filed
+as a variable crosses as the C++ vector the fixer reads. Three traps the first written-out parser hit: **a `GraphCollect`'s `name` IS the variable its rows are filed in** --
 renaming the step (`step.name = "collect"`) filed them under `collect` and every rule saw no rows; read them with
 `IniParseData.collected`; **a bound `GIMIParser` takes no new attributes** (`parser._kept = ...` raised inside the factory,
 and the fix was skipped with nothing logged -- keep what edits borrow in the closures); and **`listAB.py` needs

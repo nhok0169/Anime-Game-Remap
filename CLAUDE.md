@@ -606,10 +606,16 @@ maps every old config field and step to its table field for reading older notes.
 sources.** `makeGIMIComponentParser` / `GIMIComponentParserConfig` are gone; the merge fixer now declares the parser's
 downloads itself (`GIMISteps::declareDownloads`) and reads the roots the parser's graphs hold, so no parser writes into the
 `.ini`. `declareDownloads` declares a resource ONCE over every object naming it (a donor slot's download is the borrowing
-slots' too), and `RegFillMissing::bindBefore` replaced the parser's draw-before-bind rule. Acceptance:
-`Tools/Misc/Prototypes/yelanList.py` / `yelanTable.py` (YelanTranquil -> Yelan's parser, compiled fixer), compared with
-`listAB.py --processes`. See [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "THE SKIN PARSER IS ONE LIST
-TOO".
+slots' too), and `RegFillMissing::bindBefore` replaced the parser's draw-before-bind rule. Its convenience-class test is
+`Tools/Misc/Prototypes/yelanTable.py` (compiled fixer after it), compared with `listAB.py --processes`. See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "THE SKIN PARSER IS ONE LIST TOO".
+**AND THE MERGE FIX FROM THE RAW API (2026-11-18): `yelanList.py` writes YelanTranquil -> Yelan's parser AND fixer as
+lists of generic edits** -- the maintainer: an acceptance list builds the fix "using the raw API without using GIMI/WWMI
+specific fixers/parsers", which the parser-only version (feeding the compiled fixer `GIMISteps` records) did not. It
+needed five general bindings (`beginGroup` reaching a Python grouped builder, `ResGroupCollect.combineQueries`,
+`BaseResEdit.extraKVPs` / `filePerSection`, `VGMergeGroupResource.ibBytesPerIndex`, `TexFxLayout`), and it is the shape
+the C++ merge fixer is reshaped to next. The fixer reads the mod AFTER the parser's fills (they edit the `.ini`'s own
+sections). See Creating Remaps' "THE MERGE FIX AS A LIST".
 **AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
 `GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
 maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a

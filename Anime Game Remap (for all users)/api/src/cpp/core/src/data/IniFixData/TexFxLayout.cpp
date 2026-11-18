@@ -74,10 +74,18 @@ namespace AGRemapCore {
     }
 
 
+    std::vector<std::string> TexFxLayout::calls(bool normalMap) {
+        std::vector<std::string> result;
+        for (const Family& family : Families) {
+            result.push_back(callOf(family.name, normalMap));
+        }
+        return result;
+    }
+
+
     std::vector<std::unique_ptr<RegNewVals<>>> TexFxLayout::switches(bool normalMap) {
         std::vector<std::unique_ptr<RegNewVals<>>> edits;
-        for (const Family& family : Families) {
-            const std::string target = callOf(family.name, normalMap);
+        for (const std::string& target : calls(normalMap)) {
             RegNewVals<>::ModTypePredicate matches = [target, normalMap](const std::string& value, const ModType*) {
                 const std::optional<std::string> retargeted = TexFxLayout::retarget(value, normalMap);
                 return retargeted.has_value() && *retargeted == target;

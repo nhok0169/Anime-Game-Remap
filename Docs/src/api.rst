@@ -2555,6 +2555,17 @@ SideMeshes
 
 :raw-html:`<br />`
 
+TexFxLayout
+===========
+
+.. attributetable:: FixRaidenBoss2.TexFxLayout
+
+.. autoclass:: FixRaidenBoss2.TexFxLayout
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 SympyIfPredGenerator
 ====================
 

@@ -42,6 +42,59 @@ class ResGroupCollectTest(BaseIniFileTest):
     # were pinned as expected failures while that bug was open.
     # ---------------------------------------------------------------------------------------------
 
+    # ---------------------------------------------------------------------------------------------
+    # A builder that defines beginGroup(query) is handed the query of each group before it builds it -- one
+    # per state of the mod's toggles -- and combineQueries tests a condition against it across contexts
+    # ---------------------------------------------------------------------------------------------
+
+    def test_combineQueries_differentContexts_isTheirAnd(self):
+        a, b = FRB.Z3Context(), FRB.Z3Context()
+        combined = FRB.ResGroupCollect.combineQueries(FRB.Z3Predicate.trueValue(a), FRB.Z3Predicate.falseValue(b), a)
+        self.assertTrue(combined.belongsTo(a))
+        self.assertFalse(combined.isSatisfiable())
+        self.assertTrue(FRB.ResGroupCollect.combineQueries(FRB.Z3Predicate.trueValue(a), FRB.Z3Predicate.trueValue(b), b).isSatisfiable())
+
+    def test_edit_builderWithBeginGroup_handedEachGroupsQuery(self):
+        queries = []
+
+        class Builder(FRB.IniGroupedResBuilder):
+            def __init__(self):
+                super().__init__(FRB.RemapIniGroupedResource, args = ["testResGroup"])
+
+            def beginGroup(self, query):
+                queries.append(query)
+
+        self.create()
+        self._fixer.graphGroupEdits = [FRB.ResGroupCollect(["OG"], {(0, "", "remapBlend"): {(0, "", "blend"): "vb1"}},
+                                                           {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))}},
+                                                           {"OG": Builder()}, id = 0)]
+        self.clearHashStates()
+        self.writeIniTxt("""
+[Constants]
+global $swapvar = 0
+
+[TextureOverrideRaidenBlend]
+if $swapvar == 0
+    vb1 = Resource1
+else
+    vb1 = Resource2
+endif
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = someBlend2.buf
+""")
+        self._iniFile.clear()
+        self._iniFile.parse()
+        self._iniFile.fix()
+
+        self.assertEqual(len(queries), 2)
+        self.assertTrue(all(query is not None and query.isSatisfiable() for query in queries))
+        z3 = FRB.Z3Context()
+        self.assertFalse(FRB.ResGroupCollect.combineQueries(queries[0], queries[1], z3).isSatisfiable())
+
     TexCreateSharedCases = {3, 4}
     TexCreateSharedCasesWithRemaps = {4, 5, 6}
 

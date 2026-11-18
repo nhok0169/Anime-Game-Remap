@@ -178,6 +178,10 @@ isBuilt: :class:`bool`
         .def_property("texcoordStride", [](const PyVGMergeGroupResource &self) { return self.config.texcoordStride; },
                       [](PyVGMergeGroupResource &self, std::size_t stride) { self.config.texcoordStride = stride; },
                       py::doc(":class:`int`: The TARGET's texcoord stride, the floor of the merged buffer's. **Default**: ``0``, the widest component's"))
+        .def_property("ibBytesPerIndex", [](const PyVGMergeGroupResource &self) { return self.config.ibBytesPerIndex; },
+                      [](PyVGMergeGroupResource &self, std::unordered_map<std::string, std::size_t> widths) {
+                          self.config.ibBytesPerIndex = std::move(widths);
+                      }, py::doc(":class:`Dict[str, int]`: The bytes each index takes in a source index buffer, by its path, as the ``.ini`` declares its format --- 4 for a path not listed. **Default**: ``{}``"))
         .def_property("texcoordPadFrom", [](const PyVGMergeGroupResource &self) { return self.config.texcoordPadFrom; },
                       [](PyVGMergeGroupResource &self, long long from) { self.config.texcoordPadFrom = from; },
                       py::doc(":class:`int`: Where a widened texcoord line's padding is copied from, as a byte offset into the same line --- see :meth:`VGComponentMerge.padLines`. **Default**: ``-1``, zeros"));

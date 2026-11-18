@@ -58,6 +58,15 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Every family's call for ``normalMap``'s layout, in TexFx's order: ``T.0``, ``Transparency.0``, ... for a part
+             with no normal map, ``T.1``, ``Transparency.1``, ... for one with it at ``ps-t0``
+             @endrst
+             */
+            static std::vector<std::string> calls(bool normalMap);
+
+            /**
+             * @brief
+             @rst
              The register edits that move every TexFx call in a part onto ``normalMap``'s variant -- one per family,
              each rewriting only the calls :cpp:func:`retarget` would
              @endrst

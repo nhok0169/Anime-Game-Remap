@@ -178,6 +178,12 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         merge = FRB.VGComponentMerge([self._component("", 12, 0xAA), self._component("Coat", 8, 0xBB)])
         self.assertEqual(merge.stats.texcoordStride, 12)
 
+    def test_mergeGroupResource_ibBytesPerIndex(self):
+        group = FRB.VGMergeGroupResource("YelanTranquilYelanBuffers")
+        self.assertEqual(group.ibBytesPerIndex, {})
+        group.ibBytesPerIndex = {"C:/mod/BangA.ib": 2}
+        self.assertEqual(group.ibBytesPerIndex, {"C:/mod/BangA.ib": 2})
+
     def test_mergeGroupResource_texcoordStride(self):
         group = FRB.VGMergeGroupResource("NeuvilletteMelusentNeuvilletteBuffers")
         self.assertEqual(group.texcoordStride, 0)

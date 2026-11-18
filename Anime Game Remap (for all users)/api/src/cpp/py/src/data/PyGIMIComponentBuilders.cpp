@@ -27,6 +27,7 @@
 #include "AGRemapCore/data/IniFixData/GIMIMergeFixer.h"
 #include "AGRemapCore/data/IniParseData/GIMIComponentParser.h"
 #include "AGRemapCore/data/IniFixData/SideMeshes.h"
+#include "AGRemapCore/data/IniFixData/TexFxLayout.h"
 
 // TexEditor::Filter is std::function<void(TextureFile&)>, and pybind11/functional.h needs the
 // COMPLETE type to decide how to convert it -- see PyGIMICharBuilders.cpp's identical note.
@@ -447,6 +448,60 @@ A call already naming the target's layout is kept. ``True`` by default
 :class:`bool`: Whether a target object NO slot is drawn through gets a section withdrawing a pending `TexFx`_
 request, when the mod calls TexFx --- that object's own outline draw would otherwise serve it over the merged
 buffers. ``False`` by default
+        )doc"));
+
+    // ------------------------------------------------------------------- TexFx's per-layout calls
+    py::class_<AGRC::TexFxLayout>(m, "TexFxLayout", R"doc(
+Which of `TexFx`_'s per-layout sub-commands a remapped part calls
+
+TexFx has one entry point per shader layout: ``.0`` for a part with no normal map, ``.1`` for one whose normal map sits at
+``ps-t0`` (``T.0`` / ``T.1``, ``Transparency.0`` / ``.1``, ``TN.0`` / ``.1``, ``C.0`` / ``.1`` and the rest). A mod's call
+names its OWN character's layout, so a remap that moves a part between layouts moves the call too. The unsuffixed names
+are TexFx's own aliases: ``T``, ``Transparency``, ``C`` and ``Component`` mean ``.0``, the Natlan families ``TN``,
+``TNat``, ``TransparencyNatlan``, ``CN``, ``CNat`` and ``ComponentNatlan`` mean ``.1``
+
+Examples
+--------
+Every TexFx call of a part moved onto the layout with no normal map, one :class:`RegNewVals` per family:
+
+.. code-block:: python
+    :linenos:
+
+    import FixRaidenBoss2 as FRB
+
+    switches = [FRB.RegNewVals({"run": FRB.ReplaceIf(call, lambda value, modType, call = call:
+                                                     FRB.TexFxLayout.retarget(value, False) == call)})
+                for call in FRB.TexFxLayout.calls(False)]
+    )doc")
+        .def_static("retarget", &AGRC::TexFxLayout::retarget, py::arg("value"), py::arg("normalMap"), py::doc(R"doc(
+The same family's call for the given layout, or ``None`` when ``value`` is not one of TexFx's per-layout sub-commands or
+already names that layout. Case-insensitive, as 3DMigoto matches a path
+
+Parameters
+----------
+value: :class:`str`
+    A ``run =`` value
+
+normalMap: :class:`bool`
+    Whether the layout is the one with a normal map at ``ps-t0``
+
+Returns
+-------
+Optional[:class:`str`]
+    The call for that layout
+        )doc"))
+        .def_static("calls", &AGRC::TexFxLayout::calls, py::arg("normalMap"), py::doc(R"doc(
+Every family's call for the given layout, in TexFx's order
+
+Parameters
+----------
+normalMap: :class:`bool`
+    Whether the layout is the one with a normal map at ``ps-t0``
+
+Returns
+-------
+List[:class:`str`]
+    ``T.0``, ``Transparency.0``, ... or ``T.1``, ``Transparency.1``, ..., each under TexFx's command list folder
         )doc"));
 
     // ------------------------------------------------------------------- side meshes, both templates

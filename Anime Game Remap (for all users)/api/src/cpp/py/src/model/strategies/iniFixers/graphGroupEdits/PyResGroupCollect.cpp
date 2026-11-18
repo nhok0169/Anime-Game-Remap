@@ -58,6 +58,16 @@ PyGroupedResBuilder::PyGroupedResBuilder(py::object builder, py::object ini, PyI
     builder_(std::move(builder)), ini_(std::move(ini)), ctx_(ctx) {}
 
 
+// A builder whose groups differ by the state of the mod they are built for -- a merged master's variants -- defines
+// ``beginGroup(query)`` and reads the query there; one that does not is called as before
+void PyGroupedResBuilder::beginGroup(const std::optional<AGRC::Z3Predicate>& query) {
+    if (builder_.is_none() || !py::hasattr(builder_, "beginGroup")) {
+        return;
+    }
+    builder_.attr("beginGroup")(query.has_value() ? py::cast(*query) : py::none());
+}
+
+
 AGRC::IniGroupedResource* PyGroupedResBuilder::build() {
     if (builder_.is_none()) {
         return nullptr;
@@ -393,7 +403,12 @@ resEdits: Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Dict[:class:`str
     * The values are the edits for the type of resource
 
 groupedResBuilders: Dict[:class:`str`, :class:`IniGroupedResBuilder`]
-    The builders used to construct a type of grouped resource
+    The builders used to construct a type of grouped resource :raw-html:`<br />` :raw-html:`<br />`
+
+    A builder whose group depends on which state of the mod it is built for (one ``$swapvar`` branch of a merged
+    master) may define ``beginGroup(query)``: it is called before each ``build`` with the :class:`Z3Predicate` every
+    resource of that group co-occurs under, or ``None`` for a group with no condition. Test a condition read off the
+    ``.ini`` against it with :meth:`combineQueries`
 
 partPredicates: Optional[Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Callable[[:class:`SectionIterQueryData`], :class:`Ranges`]]]]
     The predicates for which particular order indices to process for some :class:`IfContentPart` :raw-html:`<br />` :raw-html:`<br />`
@@ -506,6 +521,40 @@ particular resources
                      py::doc(R"doc(
 Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Optional[Set[:class:`str`]]]]:
 Specific keys to track in the .ini file when searching particular resources
+    )doc"));
+
+    cls.def_static("combineQueries", [](const AGRC::Z3Predicate& a, const AGRC::Z3Predicate& b, AGRC::Z3Context* targetZ3Ctx) {
+        return PyResGroupCollectCore::combineQueries(a, b, targetZ3Ctx);
+    }, py::arg("a"), py::arg("b"), py::arg("targetZ3Ctx") = nullptr, py::doc(R"doc(
+Combines two queries with a logical AND, tolerating them belonging to *different* :class:`Z3Context`\s
+
+Whichever operand does not already belong to ``targetZ3Ctx`` is reparented into it first -- the only way to combine two
+`Z3`_ predicates of different contexts, such as the query a :class:`ResGroupCollect` hands a builder's ``beginGroup``
+and a condition read off the ``.ini`` file
+
+Parameters
+----------
+a: :class:`Z3Predicate`
+    The first query
+
+b: :class:`Z3Predicate`
+    The second query
+
+targetZ3Ctx: Optional[:class:`Z3Context`]
+    The context the result belongs to. ``None`` skips reparenting, which is only correct when ``a`` and ``b`` already
+    share a context :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+Raises
+------
+ValueError
+    If reparenting either query into ``targetZ3Ctx`` fails
+
+Returns
+-------
+:class:`Z3Predicate`
+    ``a`` AND ``b``
     )doc"));
 
     cls.def_readwrite("resGroupTypesSameTopology", &PyResGroupCollect::resGroupTypesSameTopology, py::doc(R"doc(

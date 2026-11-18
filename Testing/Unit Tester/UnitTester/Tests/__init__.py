@@ -56,6 +56,7 @@ from .test_IniBuilders import IniParseBuilderTest, IniFixBuilderTest, IniRemoveB
 from .test_StrategyOverrides import StrategyOverridesTest
 from .test_GIMIClassicFixer import GIMIClassicFixerTest
 from .test_GIMIComponentParser import GIMIComponentParserTest
+from .test_TexFxLayout import TexFxLayoutTest
 from .test_GIMIComponentBuilders import GIMIComponentBuildersTest
 from .test_GIMISectionClassifier import GIMISectionClassifierTest
 from .test_GIMIObjPartFilter import GIMIObjPartFilterTest
@@ -216,6 +217,7 @@ __all__ += ["IniParseBuilderTest", "IniFixBuilderTest", "IniRemoveBuilderTest"]
 __all__ += ["StrategyOverridesTest"]
 __all__ += ["GIMIClassicFixerTest"]
 __all__ += ["GIMIComponentParserTest"]
+__all__ += ["TexFxLayoutTest"]
 __all__ += ["GIMIComponentBuildersTest"]
 __all__ += ["BaseIniFixerTest"]
 __all__ += ["NeuvilletteTemplateOptionsTest"]

@@ -17,6 +17,8 @@
 
 #include <utility>
 
+#include <pybind11/stl.h>
+
 #include "../../../../iftemplate/PyIfTemplate.h"
 #include "AGRemapCore/model/iniresources/IniResource.h"
 
@@ -490,6 +492,23 @@ Returns
     )doc"));
 
     bindResEditCommonMethods(baseCls);
+
+    // ResEditConfig's two settings an edit's user chooses; its file / value conversions stay the binding's
+    baseCls.def_property("extraKVPs", [](const PyBaseResEditCore &self) { return self.config.extraKVPs; },
+                         [](PyBaseResEditCore &self, std::vector<std::pair<std::string, std::string>> kvps) {
+                             self.config.extraKVPs = std::move(kvps);
+                         }, py::doc(R"doc(
+List[Tuple[:class:`str`, :class:`str`]]: Extra `KVPs`_ to force onto each resource section this edit generates, replacing the
+copied value where the key is already there and adding it where it is not --- a ``stride`` or a ``format`` that describes
+the file being REPLACED rather than the one the mod wrote. **Default**: ``[]``
+    )doc"));
+    baseCls.def_property("filePerSection", [](const PyBaseResEditCore &self) { return self.config.filePerSection; },
+                         [](PyBaseResEditCore &self, bool perSection) { self.config.filePerSection = perSection; },
+                         py::doc(R"doc(
+:class:`bool`: Whether two `section`_\ s naming the SAME source file each get a fixed file of their own, rather than both
+writing one --- for a member of a resource group, whose output depends on the other members too. The first section to
+name a file keeps the plain fixed name. **Default**: ``False``
+    )doc"));
 
 
     auto identityCls = py::class_<PyResIdentity, PyBaseResEditCore, py::smart_holder>(m, "ResIdentity", R"doc(

@@ -167,6 +167,22 @@ from a `CommandList` -- 28 of 28 folders, every other file identical. The compil
 `GIMIClassicFixer` was to `amberList.py`; until then its cases (`carried`, `memberBindings`, `branchDraws`, `borrow`,
 `watchers`, the TexFx restore) are measured, not in the list, and each needs an in-game check before it is cut.
 
+**AND ITS PARSER IS AYAKA'S (the maintainer, 2026-11-19: "your parser is taking up a lot more space with a lot more adhoc
+functions").** It had been written to match `GIMIComponentParser` file for file, so it mirrored that parser's rules as
+functions: recolours parsed into `"Body;A;diffuse"` dictionaries and bound by hand, raw-section readers beside the
+classified rows, a remappable flag for the old fixer, invented component sections and download records. It is now
+`ayakaList.py`'s parser (327 -> 158 lines, Keqing's is 157) with what a skin of several components truly adds: one
+classifier per component (a slot is the component's ib hash at the slot's index), and each texture of a slot an OBJECT,
+as Ayaka's texture overrides are. A recolour is then a file-table row like a download -- its override's first `this =`
+in place of the game file, bound by the same fill (`dependOnDownload` off for it, or downloads-off binds nothing) --
+because her draws never bind her own textures on the target, so a hash override would never fire there; a SIBLING's
+recolour is adopted by Ayaka's adoption, which now covers texture objects as well as slots. Same output as the
+compiled-parser-shaped list on all 28 Yelan and 18 Bennett runs. **A bug both reproduce (downloads off only):** a
+recolour of Body A's diffuse is bound on the Bang, which has no textures of its own, at its table diffuse register
+`ps-t1`; the Bang then binds no `ps-t2`, so it reads as the plain layout, where `ps-t1` is the light map -- the diffuse
+is band-edited as a light map and the head draws with no diffuse. The layout decision should take the table's layout
+for a slot whose textures the fix itself bound.
+
 **What it took in the API, all general:**
 
 * **`ResGroupCollect.optionalResTypes`** (core and binding, a constructor argument): a resource type a group may lack. A

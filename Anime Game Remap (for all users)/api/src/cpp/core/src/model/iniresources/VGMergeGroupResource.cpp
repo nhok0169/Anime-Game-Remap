@@ -48,6 +48,44 @@ namespace AGRemapCore {
     }
 
 
+    long long VGMergeGroupConfig::indexCountOf(const std::string& path) const {
+        if (path.empty()) {
+            return 0;
+        }
+
+        // The DECLARED width -- see ibBytesPerIndex.
+        auto width = ibBytesPerIndex.find(path);
+        const std::size_t bytes = (width == ibBytesPerIndex.end() || width->second == 0) ? 4 : width->second;
+        const long long measured = static_cast<long long>(FileService::fileSize(path).value_or(0) / bytes);
+        if (measured > 0) {
+            return measured;
+        }
+
+        auto known = indexCounts.find(path);
+        return (known == indexCounts.end()) ? 0 : known->second;
+    }
+
+
+    std::vector<VGMergeDraw> VGMergeGroupConfig::drawsOf(const VGMergeObject& object) const {
+        std::vector<VGMergeDraw> draws;
+        long long start = 0;
+        for (const auto& [component, path] : object.members) {
+            if (path.empty()) {
+                continue;
+            }
+
+            const long long count = indexCountOf(path);
+            if (count <= 0) {
+                return {};
+            }
+
+            draws.push_back({component, path, count, start});
+            start += count;
+        }
+        return draws;
+    }
+
+
     bool fixVGMergeGroup(IniGroupedResource& group, const VGMergeGroupConfig& config, BaseLogger* logger) {
         IniFixResource* blend = nullptr;
         IniFixResource* position = nullptr;

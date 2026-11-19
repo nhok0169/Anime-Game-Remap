@@ -493,6 +493,11 @@ namespace AGRemapCore {
         // folded in are candidates to extend, so newly appended ones are not re-extended.
         std::size_t resGroupsLen = resGroups.size();
 
+        // An optional type: the queries of the resources each earlier group was extended with, to keep the rest of
+        // that group's states as the group itself
+        const bool optional = optionalResTypes.count(resModObj) > 0;
+        std::vector<std::vector<Z3Predicate>> taken(optional ? resGroupsLen : 0);
+
         auto parts = graph->iterByQuery();
         while (parts.next()) {
             IterQueryData& iterData = parts.value();
@@ -539,6 +544,9 @@ namespace AGRemapCore {
                         newResGroup.entries[resModObj] = entry;
                         newResGroup.query = newResGroupQuery;
                         resGroups.push_back(std::move(newResGroup));
+                        if (optional) {
+                            taken[i].push_back(newQuery);
+                        }
 
                         added = true;
                     }
@@ -554,6 +562,37 @@ namespace AGRemapCore {
                     }
                 }
             }
+        }
+
+        if (optional) {
+            // Each earlier group keeps the states none of its new resources covers -- or goes, when there are none left
+            std::vector<bool> covered(resGroupsLen, false);
+            for (std::size_t i = 0; i < resGroupsLen; ++i) {
+                if (taken[i].empty() || !resGroups[i].query.has_value()) {
+                    continue;
+                }
+
+                Z3Predicate any = taken[i].front();
+                for (std::size_t j = 1; j < taken[i].size(); ++j) {
+                    any = any | taken[i][j];
+                }
+
+                Z3Predicate rest = combineQueries(*resGroups[i].query, !any, graph->z3Ctx());
+                if (rest.isSatisfiable()) {
+                    resGroups[i].query = std::move(rest);
+                } else {
+                    covered[i] = true;
+                }
+            }
+
+            std::size_t i = 0;
+            resGroups.erase(std::remove_if(resGroups.begin(), resGroups.end(), [&covered, &i, resGroupsLen](const ResGroup&) {
+                const std::size_t at = i++;
+                return at < resGroupsLen && covered[at];
+            }), resGroups.end());
+
+            // never required: a group without it is still a group
+            return graph;
         }
 
         collectedResTypes.insert(resModObj);

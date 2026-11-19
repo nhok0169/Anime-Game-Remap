@@ -109,6 +109,22 @@ members: Optional[List[Tuple[:class:`str`, :class:`str`]]]
         .def_readwrite("members", &AGRC::VGMergeObject::members,
                        py::doc("List[Tuple[:class:`str`, :class:`str`]]: The source objects drawn through this one, as ``(component, .ib path)``"));
 
+    py::class_<AGRC::VGMergeDraw>(m, "VGMergeDraw", R"doc(
+Where one member of a :class:`VGMergeObject` sits in the merged index buffer: the range a
+``drawindexed = <count>, <start>, 0`` draws it with --- see :meth:`VGMergeGroupResource.drawsOf`
+    )doc")
+        .def(py::init([](std::string component, std::string path, long long count, long long start) {
+            return AGRC::VGMergeDraw{std::move(component), std::move(path), count, start};
+        }), py::arg("component") = "", py::arg("path") = "", py::arg("count") = 0, py::arg("start") = 0)
+        .def_readwrite("component", &AGRC::VGMergeDraw::component, py::doc(":class:`str`: The member's source component"))
+        .def_readwrite("path", &AGRC::VGMergeDraw::path, py::doc(":class:`str`: The member's source ``.ib``"))
+        .def_readwrite("count", &AGRC::VGMergeDraw::count, py::doc(":class:`int`: How many indices it draws"))
+        .def_readwrite("start", &AGRC::VGMergeDraw::start,
+                       py::doc(":class:`int`: The index it starts at: every member before it, one after another"))
+        .def("__repr__", [](const AGRC::VGMergeDraw &self) {
+            return "VGMergeDraw(" + self.component + ", " + std::to_string(self.count) + ", " + std::to_string(self.start) + ")";
+        });
+
     py::class_<PyVGMergeGroupResource, PyIniGroupedResource, AGRC::RemapIniResourceMixin, py::smart_holder>(m, "VGMergeGroupResource", R"doc(
 This class inherits from :class:`IniGroupedResource` and :class:`RemapIniResourceMixin`
 
@@ -184,5 +200,41 @@ isBuilt: :class:`bool`
                       }, py::doc(":class:`Dict[str, int]`: The bytes each index takes in a source index buffer, by its path, as the ``.ini`` declares its format --- 4 for a path not listed. **Default**: ``{}``"))
         .def_property("texcoordPadFrom", [](const PyVGMergeGroupResource &self) { return self.config.texcoordPadFrom; },
                       [](PyVGMergeGroupResource &self, long long from) { self.config.texcoordPadFrom = from; },
-                      py::doc(":class:`int`: Where a widened texcoord line's padding is copied from, as a byte offset into the same line --- see :meth:`VGComponentMerge.padLines`. **Default**: ``-1``, zeros"));
+                      py::doc(":class:`int`: Where a widened texcoord line's padding is copied from, as a byte offset into the same line --- see :meth:`VGComponentMerge.padLines`. **Default**: ``-1``, zeros"))
+        .def_property("indexCounts", [](const PyVGMergeGroupResource &self) { return self.config.indexCounts; },
+                      [](PyVGMergeGroupResource &self, std::unordered_map<std::string, long long> counts) {
+                          self.config.indexCounts = std::move(counts);
+                      }, py::doc(":class:`Dict[str, int]`: The index count of a source ``.ib`` not on disk yet (a game file downloaded only when the resources are fixed), by its path. **Default**: ``{}``"))
+        .def("indexCountOf", [](const PyVGMergeGroupResource &self, const std::string &path) { return self.config.indexCountOf(path); },
+             py::arg("path"), R"doc(
+How many indices a source ``.ib`` holds: its size at its declared width (:attr:`ibBytesPerIndex`), else its
+:attr:`indexCounts` entry, else ``0``
+
+Parameters
+----------
+path: :class:`str`
+    The source ``.ib``
+
+Returns
+-------
+:class:`int`
+    The index count, ``0`` when it is unknown
+    )doc")
+        .def("drawsOf", [](const PyVGMergeGroupResource &self, const AGRC::VGMergeObject &object) { return self.config.drawsOf(object); },
+             py::arg("object"), R"doc(
+The range each member of an object draws in the merged index buffer, in draw order: the members' index buffers are
+concatenated, so each starts where the ones before it end. A member whose path is empty (``ib = null`` in this state of
+the mod) draws nothing and takes no room. **Empty** when any member's count is unknown --- a guessed count would draw
+whatever sits at that offset, and every member after it too
+
+Parameters
+----------
+object: :class:`VGMergeObject`
+    The target object
+
+Returns
+-------
+List[:class:`VGMergeDraw`]
+    Each member's range
+    )doc");
 }

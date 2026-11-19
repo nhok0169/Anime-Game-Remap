@@ -1,4 +1,6 @@
+import os
 import sys
+import tempfile
 from .baseUnitTest import BaseUnitTest
 from ..src.Config import Configs
 from ..src.constants.ConfigKeys import ConfigKeys
@@ -183,6 +185,46 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         self.assertEqual(group.ibBytesPerIndex, {})
         group.ibBytesPerIndex = {"C:/mod/BangA.ib": 2}
         self.assertEqual(group.ibBytesPerIndex, {"C:/mod/BangA.ib": 2})
+
+    @staticmethod
+    def _writeBytes(path, size):
+        with open(path, "wb") as f:
+            f.write(bytes(size))
+
+    def test_mergeGroupResource_indexCountOf(self):
+        with tempfile.TemporaryDirectory() as folder:
+            wide, narrow = os.path.join(folder, "Body.ib"), os.path.join(folder, "Bang.ib")
+            self._writeBytes(wide, 4 * 9)
+            self._writeBytes(narrow, 2 * 6)
+            group = FRB.VGMergeGroupResource("YelanTranquilYelanBuffers")
+            group.ibBytesPerIndex = {narrow: 2}
+            group.indexCounts = {"C:/game/EyeRemapDL.ib": 12}
+
+            self.assertEqual(group.indexCountOf(wide), 9)
+            self.assertEqual(group.indexCountOf(narrow), 6)
+            self.assertEqual(group.indexCountOf("C:/game/EyeRemapDL.ib"), 12)
+            self.assertEqual(group.indexCountOf("C:/nowhere.ib"), 0)
+
+            # a file on disk is read, not the configured count
+            group.indexCounts = {wide: 100}
+            self.assertEqual(group.indexCountOf(wide), 9)
+
+    def test_mergeGroupResource_drawsOf(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bang, eye = os.path.join(folder, "Bang.ib"), os.path.join(folder, "Eye.ib")
+            self._writeBytes(bang, 4 * 9)
+            self._writeBytes(eye, 4 * 6)
+            group = FRB.VGMergeGroupResource("YelanTranquilYelanBuffers")
+
+            draws = group.drawsOf(FRB.VGMergeObject(bang, [("Bang", bang), ("Eye", eye)]))
+            self.assertEqual([(d.component, d.path, d.count, d.start) for d in draws], [("Bang", bang, 9, 0), ("Eye", eye, 6, 9)])
+
+            # a member null in this state draws nothing and takes no room
+            draws = group.drawsOf(FRB.VGMergeObject(bang, [("Bang", ""), ("Eye", eye)]))
+            self.assertEqual([(d.component, d.count, d.start) for d in draws], [("Eye", 6, 0)])
+
+            # any unknown count: no draws at all, rather than a guessed offset for the members after it
+            self.assertEqual(group.drawsOf(FRB.VGMergeObject(bang, [("Bang", bang), ("Eye", "C:/nowhere.ib")])), [])
 
     def test_mergeGroupResource_texcoordStride(self):
         group = FRB.VGMergeGroupResource("NeuvilletteMelusentNeuvilletteBuffers")

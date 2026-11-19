@@ -2918,6 +2918,17 @@ VGMergeComponentSpec
 
 :raw-html:`<br />`
 
+VGMergeDraw
+===========
+
+.. attributetable:: FixRaidenBoss2.VGMergeDraw
+
+.. autoclass:: FixRaidenBoss2.VGMergeDraw
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 VGMergeGroupResource
 ====================
 

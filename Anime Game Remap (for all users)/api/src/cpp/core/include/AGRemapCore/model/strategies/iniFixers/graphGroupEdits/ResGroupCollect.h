@@ -465,6 +465,23 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The resource types a group may lack -- a member some states of the mod do not have (its register is
+             ``null`` there, or not bound). Every other type is required: a group missing one is no group :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             A group that takes a resource of an optional type keeps the rest of its states as a group of its own -- its
+             query AND NOT the resource's -- so a member drawn in only some states does not drop the others. A merge of a
+             multi-component mod is the case: a slot ``null`` in one variant of a merged master leaves that variant's
+             other slots and buffers to merge without it :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: empty, every type required
+             @endrst
+             */
+            std::unordered_set<GraphId, GraphIdHash> optionalResTypes;
+
+            /**
+             * @brief
+             @rst
              The unique id for this object, which every replicated graph's own id is built from (see
              #getResGraphId)
              @endrst

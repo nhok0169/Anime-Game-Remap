@@ -6886,10 +6886,13 @@
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1a75743549d995823526c5a2a1b2bbd28c" kind="variable"><name>trackKeys</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1abce4afc82de25a19f240bdcea88e0829" kind="variable"><name>keysToTrack</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1afe9ec15e2577e9309d7d5b85a8d2fa65" kind="variable"><name>resGroupTypesSameTopology</name></member>
+    <member refid="class_a_g_remap_core_1_1_res_group_collect_1af50194f332e24a93ba5b95d846ef2e11" kind="variable"><name>optionalResTypes</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1a128ff1931e49cf2eb3a0d7b3c3728556" kind="variable"><name>id</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1ac141eb1a36edb1ebeda60025966acad9" kind="variable"><name>nullValue</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1a00be4f10f1767d1428d14047d9cba931" kind="variable"><name>valOfSectionName</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1af2b6bb260d3aac3528f6ef6adee2aef4" kind="variable"><name>resCalls</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" kind="variable"><name>name</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" kind="variable"><name>owned</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1a4d6538481580dc10e189a2b74f534683" kind="variable"><name>resGroupTypes_</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1ac1d6b01643a43b9e390031ee932af658" kind="function"><name>resGroupTypes</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1a29efb6e760e86d0fbefe9ac74f4bc55b" kind="function"><name>setResGroupTypes</name></member>
@@ -6900,6 +6903,8 @@
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1ad4e28d301802e5740252e27d317672e0" kind="function"><name>editFromIni</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1a74543a4365597514451e27af47c87fe4" kind="function"><name>combineQueries</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4140bb6e6cfe7929c6cd7d278af31ac6" kind="function"><name>getGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa5499f268d94ce57b6f04be6e74a868f" kind="function"><name>heldAnywhere</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a403b21e06ef6988af927f931e5d4e855" kind="function"><name>gatesPass</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" kind="function"><name>addGraph</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1af21f1727543e7cdd9ebb910d64b8d1c6" kind="function"><name>collectFromGraphGroup</name></member>
     <member refid="class_a_g_remap_core_1_1_res_group_collect_1ad7111cc18c4151db903ab0ef738a34c4" kind="function"><name>remapGraphs</name></member>
@@ -8535,12 +8540,21 @@
     <member refid="struct_a_g_remap_core_1_1_v_g_merge_component_spec_1a0253c789317229a5a26a3680b762c5a3" kind="variable"><name>name</name></member>
     <member refid="struct_a_g_remap_core_1_1_v_g_merge_component_spec_1ac01354111812774e6ea940409f712afe" kind="variable"><name>remap</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_v_g_merge_draw" kind="struct"><name>AGRemapCore::VGMergeDraw</name>
+    <member refid="struct_a_g_remap_core_1_1_v_g_merge_draw_1af82864c708886de20a875fe764cf9571" kind="variable"><name>component</name></member>
+    <member refid="struct_a_g_remap_core_1_1_v_g_merge_draw_1ab090223fed14113d40e87c2d02bb6aba" kind="variable"><name>path</name></member>
+    <member refid="struct_a_g_remap_core_1_1_v_g_merge_draw_1a4930fdff113e06e9228c3f619edd6db1" kind="variable"><name>count</name></member>
+    <member refid="struct_a_g_remap_core_1_1_v_g_merge_draw_1a6a3c60fecd851ddabb7eb90c45b6e625" kind="variable"><name>start</name></member>
+  </compound>
   <compound refid="struct_a_g_remap_core_1_1_v_g_merge_group_config" kind="struct"><name>AGRemapCore::VGMergeGroupConfig</name>
     <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1a8f81e888fe8bd57b492efb8f60ca2c39" kind="variable"><name>components</name></member>
     <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1a4ccbab3ff1866244490bc874b3bf79ed" kind="variable"><name>objects</name></member>
     <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1acfbc3cc67c93d8e5c3f280c86c7e5cb2" kind="variable"><name>ibBytesPerIndex</name></member>
     <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1afe3a4a47687c3c4ca25e6d4aa0d007bf" kind="variable"><name>texcoordStride</name></member>
     <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1afb41535be9ba0c4d3074a3e6d54edfd2" kind="variable"><name>texcoordPadFrom</name></member>
+    <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1a67fce5b8ae96685e29a8efa657986e8f" kind="variable"><name>indexCounts</name></member>
+    <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1a0050d3efcfe239e45f7c7cb013401d8e" kind="function"><name>indexCountOf</name></member>
+    <member refid="struct_a_g_remap_core_1_1_v_g_merge_group_config_1a32b0cb3d714a3148ad090da17ef67222" kind="function"><name>drawsOf</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder" kind="class"><name>AGRemapCore::VGMergeGroupResBuilder</name>
     <member refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder_1a2e999c940a50435fc104969544bf7135" kind="typedef"><name>GraphId</name></member>

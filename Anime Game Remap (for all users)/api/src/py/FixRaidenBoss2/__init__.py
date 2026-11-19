@@ -473,9 +473,9 @@ except ImportError:
 # components, onto a target of one). Guarded for the same reason as the block above.
 try:
     from .core import (VGMergeComponentSpec, VGComponentMergeStats, VGMergeComponent, VGComponentMerge,
-                       VGMergeComponentFiles, VGMergeObject, VGMergeGroupResource)
+                       VGMergeComponentFiles, VGMergeObject, VGMergeDraw, VGMergeGroupResource)
     __all__ += ["VGMergeComponentSpec", "VGComponentMergeStats", "VGMergeComponent", "VGComponentMerge",
-                "VGMergeComponentFiles", "VGMergeObject", "VGMergeGroupResource"]
+                "VGMergeComponentFiles", "VGMergeObject", "VGMergeDraw", "VGMergeGroupResource"]
 except ImportError:
     pass
 

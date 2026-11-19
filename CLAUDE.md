@@ -615,7 +615,14 @@ specific fixers/parsers", which the parser-only version (feeding the compiled fi
 needed five general bindings (`beginGroup` reaching a Python grouped builder, `ResGroupCollect.combineQueries`,
 `BaseResEdit.extraKVPs` / `filePerSection`, `VGMergeGroupResource.ibBytesPerIndex`, `TexFxLayout`), and it is the shape
 the C++ merge fixer is reshaped to next. The fixer reads the mod AFTER the parser's fills (they edit the `.ini`'s own
-sections). See Creating Remaps' "THE MERGE FIX AS A LIST".
+sections). **Its fixer is Keqing's merge plus one `ResGroupCollect`** (the maintainer, 2026-11-19: "the only thing
+complicated is remapping objects ... GraphGroupRemap ... Other than that, you just do grouped resource collection"):
+`keqingList.py` / `keqingOpulentList.py` (the classic merge and split, identical to the compiled fix on all 29 Keqing
+folders) came first, and Yelan's list is that list with one layout decision and the buffer merge -- 169 lines, the Eye
+drawn from a copy `.ini` (`GraphGroupRemap`) where the compiled fixer still appends it to the Bang. It needed
+`ResGroupCollect.optionalResTypes` (a slot `null` in one variant dropped the whole variant) and a `GIMIObjPartFilter`
+binding that keeps its filter alive and calls the C++ filter (the namespace-merged fallback was missing). See
+Creating Remaps' "THE MERGE FIX AS A LIST".
 **AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
 `GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
 maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a

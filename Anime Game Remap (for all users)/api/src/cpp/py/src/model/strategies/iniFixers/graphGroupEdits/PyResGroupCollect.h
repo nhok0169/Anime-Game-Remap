@@ -70,6 +70,7 @@ class PyGroupedResBuilder: public PyResGroupCollectCore::GroupedResBuilder {
 
     private:
         py::object builder_;
+        py::object query_ = py::none();
         py::object ini_;
         PyIniResEditContext &ctx_;
 
@@ -159,10 +160,24 @@ class PyResGroupCollect: public PyResGroupCollectCore {
          * @param keysToTrack Which keys to track
          * @param resGroupTypesSameTopology Whether every resource type shares a graph topology across group types
          * @param id The unique id for this object, or ``None`` to autogenerate one
+         * @param optionalResTypes The resource types a group may lack, or ``None`` for every type required
          */
         PyResGroupCollect(py::object resGroupTypes, py::object srcRegs, py::object resEdits, py::object groupedResBuilders,
                            py::object partPredicates, py::object resPredicates, py::object remaps, py::object trackKeys,
-                           py::object keysToTrack, bool resGroupTypesSameTopology, const py::object &id);
+                           py::object keysToTrack, bool resGroupTypesSameTopology, const py::object &id,
+                           const py::object &optionalResTypes = py::none());
+
+        /**
+         * @brief Sets #optionalResTypes from a `Python`_ iterable of graph ids (``None`` for none)
+         *
+         * @param value The graph ids
+         */
+        void setOptionalResTypes(const py::object &value);
+
+        /**
+         * @brief #optionalResTypes as a `Python`_ ``set`` of graph id tuples
+         */
+        py::set optionalResTypesToPy() const;
 
         /**
          * @brief

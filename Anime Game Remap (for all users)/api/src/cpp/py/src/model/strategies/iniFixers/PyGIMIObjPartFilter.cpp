@@ -122,26 +122,27 @@ Set[:class:`str`]
     The keys to track
     )doc"));
 
-    cls.def("filter", [](const PyGIMIObjPartFilter &self, const py::object &modObj) {
+    cls.def("filter", [](const py::object &selfObj, const py::object &modObj) {
         const PyGIMIObjPartFilter::Core::ModObj parsed = PyIniGraphGroups::modObjFromPy(modObj);
 
-        // Captured by reference-to-self is deliberate: the returned callable is handed straight to a
-        // GraphGroupEdit that lives no longer than this filter does, which is the same lifetime rule
-        // the C++ GIMIObjPartFilter::filter already has ('this' is captured there too).
+        // The callable holds the filter's Python object, so it keeps the filter alive: a Python list of edits
+        // builds a filter in a local, hands its window to a GraphGroupEdit and returns, and a callable that only
+        // borrowed the filter then read a destroyed one (every window came back empty, so the edit wrote nothing).
         //
-        // The (modType, ini) parameters are accepted and ignored, because that is the shape a
-        // GraphGroupEdit keyFilter is called with -- see PyGraphGroupEdit.
-        return py::cpp_function([&self, parsed](const AGRC::SectionIterData<std::string, std::string> &iterData,
-                                                 const py::object &, const py::object &) {
+        // The C++ filter itself, so Python gets every rule it has -- its namespace-merged fallback (an index
+        // inside an `if`, under a hash written earlier in the section) was missing from a copy of window()
+        // here, and an index rewrite through it never ran on such a mod. It captures the filter, which
+        // 'selfObj' keeps alive. The (modType, ini) parameters are accepted and ignored, because that is
+        // the shape a GraphGroupEdit keyFilter is called with -- see PyGraphGroupEdit -- and the C++
+        // filter reads neither.
+        auto coreFilter = selfObj.cast<const PyGIMIObjPartFilter &>().filter(parsed);
+        return py::cpp_function([selfObj, coreFilter](const AGRC::SectionIterData<std::string, std::string> &iterData,
+                                                       const py::object &, const py::object &) {
             // PyRanges, not the core Ranges: only the former is a registered pybind11 type, so
             // returning the base by value fails at call time with "Unable to convert function
             // return value to a Python type" -- and a keyFilter is only ever called from inside
             // an edit, where that error surfaces as the whole .ini file being skipped.
-            if (iterData.colouring == nullptr) {
-                return PyRanges<long long>(std::vector<PyGIMIObjPartFilter::Core::OrderRanges::Range>{});
-            }
-
-            return PyRanges<long long>(self.window(parsed, *iterData.colouring).ranges, false);
+            return PyRanges<long long>(coreFilter(iterData, nullptr, nullptr).ranges, false);
         }, py::arg("iterData"), py::arg("modType") = py::none(), py::arg("ini") = py::none());
     }, py::arg("modObj"), py::doc(R"doc(
 Builds the window function for one mod object, ready to hand to a :class:`GraphGroupEdit`'s
@@ -180,9 +181,10 @@ Returns
     The ranges of the part that are about a buffer of that type
     )doc"));
 
-    cls.def("hashTypeParts", [](const PyGIMIObjPartFilter &self, const std::string &hashType) {
-        // The same lifetime rule as filter: the callable borrows this filter.
-        return py::cpp_function([&self, hashType](const AGRC::SectionIterData<std::string, std::string> &iterData) {
+    cls.def("hashTypeParts", [](const py::object &selfObj, const std::string &hashType) {
+        // The same lifetime rule as filter: the callable keeps this filter alive.
+        return py::cpp_function([selfObj, hashType](const AGRC::SectionIterData<std::string, std::string> &iterData) {
+            const auto &self = selfObj.cast<const PyGIMIObjPartFilter &>();
             if (iterData.colouring == nullptr) {
                 return PyRanges<long long>(std::vector<PyGIMIObjPartFilter::Core::OrderRanges::Range>{});
             }

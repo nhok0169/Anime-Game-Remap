@@ -737,25 +737,6 @@ namespace AGRemapCore {
                                         }
                                     }
 
-                                    // A DOWNLOAD BESIDE THE MOD'S OWN IB SERVES NO STATE (2026-10-11). The
-                                    // parser binds the game's ib at the TOP of a root some path of which
-                                    // lacks one -- a merged master's variant that only skips the slot --
-                                    // and a branch list reads root first, so the download answered for
-                                    // every branch: CharlotteHurlock1 with slot B skipped in one variant
-                                    // merged the GAME's BodyB over the mod's vertices in all of them, and
-                                    // the mod's own BodyB.ib went unused. When the list holds any file of
-                                    // the mod's own, its downloads are dropped, and a branch it leaves
-                                    // without an ib draws nothing of the slot -- as on the mod's own
-                                    // character. A list of nothing but downloads (a slot the mod lacks
-                                    // outright) keeps them. GIMIComponentFixer's preferAuthored.
-                                    if (std::any_of(slotFiles.ibs.begin(), slotFiles.ibs.end(), [](const BranchRow& v) {
-                                            return !v.value.empty() && !IniNamingTools::isDownloadFile(v.value);
-                                        })) {
-                                        slotFiles.ibs.erase(std::remove_if(slotFiles.ibs.begin(), slotFiles.ibs.end(),
-                                            [](const BranchRow& v) { return !v.value.empty() && IniNamingTools::isDownloadFile(v.value); }),
-                                            slotFiles.ibs.end());
-                                    }
-
                                     for (const BranchRow& candidate : slotFiles.ibs) {
                                         if (!candidate.value.empty()) {
                                             slotFiles.ib = candidate.value;
@@ -1807,8 +1788,7 @@ namespace AGRemapCore {
                     // Reparented ONCE per group -- see localQuery.
                     const std::optional<Z3Predicate> local = localQuery(query);
 
-                    VGMergeGroupConfig config;
-                    config.ibBytesPerIndex = ibBytesPerIndex_;
+                    VGMergeGroupConfig config = sizes();
                     config.texcoordStride = config_.texcoordStride;
                     config.texcoordPadFrom = config_.texcoordPadFrom;
 
@@ -1851,45 +1831,72 @@ namespace AGRemapCore {
                     }
 
                     for (const std::string& obj : drawn_) {
-                        auto membersIt = members_.find(obj);
-                        auto repIt = representative_.find(obj);
-                        if (membersIt == members_.end() || repIt == representative_.end()) {
-                            continue;
+                        MergeObjectIn in = mergeObjectOf(obj, local);
+                        if (!in.object.srcPath.empty()) {
+                            config.objects.push_back(std::move(in.object));
                         }
-
-                        VGMergeObject object;
-                        const SlotFiles* repFiles = slotFiles(repIt->second.first, repIt->second.second);
-                        object.srcPath = (repFiles == nullptr) ? "" : GraphCollect<>::valueUnder(repFiles->ibs, repFiles->ib, local, z3());
-
-                        // Nothing to merge INTO: the object this group draws through is nulled here,
-                        // so the collect found no reference to it either and there is no member
-                        // waiting to be matched against this object.
-                        if (object.srcPath.empty()) {
-                            continue;
-                        }
-
-                        for (const auto& member : membersIt->second) {
-                            const SlotFiles* files = slotFiles(member.first, member.second);
-                            if (files == nullptr) {
-                                continue;
-                            }
-
-                            // An empty pick is a nulled branch: this slot draws nothing in this
-                            // group, so it contributes no geometry to the merge here. The vertex
-                            // OFFSETS are unaffected -- they come from the components' vertex
-                            // counts, which do not change with the variant.
-                            std::string path = GraphCollect<>::valueUnder(files->ibs, files->ib, local, z3());
-                            if (path.empty()) {
-                                continue;
-                            }
-
-                            object.members.emplace_back(member.first, std::move(path));
-                        }
-
-                        config.objects.push_back(std::move(object));
                     }
 
                     return config;
+                }
+
+                // How big each source index buffer is, for VGMergeGroupConfig::drawsOf: its declared width, and the
+                // config's count for a slot's ib that is not on disk yet (Slot::indexCount).
+                VGMergeGroupConfig sizes() {
+                    VGMergeGroupConfig config;
+                    config.ibBytesPerIndex = ibBytesPerIndex_;
+                    for (const auto& component : files_) {
+                        for (const auto& slot : component.second.slots) {
+                            if (!slot.second.ib.empty() && slot.second.indexCount > 0) {
+                                config.indexCounts[slot.second.ib] = slot.second.indexCount;
+                            }
+                        }
+                    }
+                    return config;
+                }
+
+                // One target object in one state of the mod: its members' index buffers there, in draw order, and
+                // which slot each one is. Its srcPath is empty when the object's own slot is nulled there -- nothing
+                // to merge INTO, so the collect found no reference to it either and configForGroup leaves it out; its
+                // other members still draw in that state (buildBranchDraws). With no state at all, a slot's
+                // first index buffer of its own (SlotFiles::ib) when 'firstFile', else its first row, a `null` included.
+                struct MergeObjectIn {
+                    VGMergeObject object;
+                    std::vector<std::pair<std::string, std::string>> slots;
+                };
+
+                MergeObjectIn mergeObjectOf(const std::string& obj, const std::optional<Z3Predicate>& local, bool firstFile = false) {
+                    MergeObjectIn in;
+                    auto membersIt = members_.find(obj);
+                    auto repIt = representative_.find(obj);
+                    if (membersIt == members_.end() || repIt == representative_.end()) {
+                        return in;
+                    }
+
+                    const SlotFiles* repFiles = slotFiles(repIt->second.first, repIt->second.second);
+                    const auto pathOf = [&](const SlotFiles& files) {
+                        return (firstFile && !local.has_value()) ? files.ib : GraphCollect<>::valueUnder(files.ibs, files.ib, local, z3());
+                    };
+                    in.object.srcPath = (repFiles == nullptr) ? "" : pathOf(*repFiles);
+
+                    for (const auto& member : membersIt->second) {
+                        const SlotFiles* files = slotFiles(member.first, member.second);
+                        if (files == nullptr) {
+                            continue;
+                        }
+
+                        // An empty pick is a nulled branch: this slot draws nothing in this state, so it
+                        // contributes no geometry to the merge here. The vertex OFFSETS are unaffected --
+                        // they come from the components' vertex counts, which do not change with the variant.
+                        std::string path = pathOf(*files);
+                        if (path.empty()) {
+                            continue;
+                        }
+
+                        in.object.members.emplace_back(member.first, std::move(path));
+                        in.slots.push_back(member);
+                    }
+                    return in;
                 }
 
                 // Whether any branch of any member this target object draws was declared 16-bit.
@@ -2114,7 +2121,6 @@ namespace AGRemapCore {
                             const bool branchDraws = GraphCollect<>::anyUnder(repFiles->drawVals, local, z3());
 
                             RegBranchAdd<>::Additions additions;
-                            long long offset = 0;
 
                             // Every member's textures as THIS branch binds them -- see rolesInBranch.
                             // Reserved up front: 'bound' points into it.
@@ -2123,26 +2129,17 @@ namespace AGRemapCore {
                             inBranch.push_back(rolesInBranch(*repFiles, local));
                             const SlotFiles* bound = &inBranch.back();
 
-                            for (std::size_t i = 0; i < members.size(); ++i) {
-                                const SlotFiles* files = slotFiles(members[i].first, members[i].second);
-                                if (files == nullptr) {
-                                    continue;
-                                }
-
-                                const std::string path = GraphCollect<>::valueUnder(files->ibs, files->ib, local, z3());
-                                if (path.empty()) {
-                                    // `ib = null`: this member draws nothing in this branch, and
-                                    // contributes nothing to the offsets either.
-                                    continue;
-                                }
-
-                                const long long count = indexCountOf(path);
-                                if (count <= 0) {
-                                    // Guessing a count would address whatever happens to sit at that
-                                    // offset -- and every member after it too, so the whole branch
-                                    // is left to the mod rather than half drawn.
-                                    return RegBranchAdd<>::Branch{};
-                                }
+                            // Where each member sits in this branch's merged ib (VGMergeGroupConfig::drawsOf): none
+                            // when a count is unknown, and then the whole branch is left to the mod rather than half
+                            // drawn. A member with `ib = null` here draws nothing and takes no room.
+                            const MergeObjectIn in = mergeObjectOf(obj, local);
+                            const std::vector<VGMergeDraw> draws = sizes().drawsOf(in.object);
+                            for (std::size_t d = 0; d < draws.size(); ++d) {
+                                const std::pair<std::string, std::string>& member = in.slots[d];
+                                const SlotFiles* files = slotFiles(member.first, member.second);
+                                const std::string& path = draws[d].path;
+                                const std::size_t i = static_cast<std::size_t>(
+                                    std::find(members.begin(), members.end(), member) - members.begin());
 
                                 if (i > 0) {
                                     if (!slotOutlined(members[i])) {
@@ -2170,11 +2167,9 @@ namespace AGRemapCore {
                                 }
 
                                 if (i > 0 || !branchDraws) {
-                                    additions.emplace_back(IniKeywords::DrawIndexed,
-                                                            std::to_string(count) + ", " + std::to_string(offset) + ", 0");
+                                    additions.emplace_back(IniKeywords::DrawIndexed, std::to_string(draws[d].count) + ", "
+                                                            + std::to_string(draws[d].start) + ", 0");
                                 }
-
-                                offset += count;
                             }
 
                             if (additions.empty()) {
@@ -2601,36 +2596,24 @@ namespace AGRemapCore {
                             continue;
                         }
 
-                        std::vector<std::string> extras;
-                        std::vector<std::pair<long long, long long>> ranges;     // (start, count) per member after the first
-                        long long offset = 0;
-                        bool measured = true;
-
-                        for (std::size_t i = 0; i < membersIt->second.size(); ++i) {
-                            const auto& member = membersIt->second[i];
-                            const SlotFiles* files = slotFiles(member.first, member.second);
-                            const long long count = (files == nullptr) ? 0 : files->indexCount;
-
-                            if (count <= 0) {
-                                // Nothing to go on -- neither the file nor the config. Emitting a
-                                // draw from a guessed count would address whatever happens to sit
-                                // at that offset, so the member is left undrawn and said so.
-                                ctx_.log("could not size the '" + member.first + " " + member.second
-                                          + "' index buffer, so the '" + obj
-                                          + "' object will draw without it");
-                                measured = false;
-                                break;
-                            }
-
-                            if (i > 0) {
-                                extras.push_back(std::to_string(count) + ", " + std::to_string(offset) + ", 0");
-                                ranges.emplace_back(offset, count);
-                            }
-
-                            offset += count;
+                        // Where each member sits in the merged ib (VGMergeGroupConfig::drawsOf). None when a count is
+                        // unknown -- neither the file nor the config: a draw from a guessed count would address whatever
+                        // happens to sit at that offset, so the members are left undrawn and said so.
+                        const std::vector<VGMergeDraw> draws = sizes().drawsOf(mergeObjectOf(obj, std::nullopt, true).object);
+                        if (draws.size() != membersIt->second.size()) {
+                            ctx_.log("could not size every index buffer the '" + obj
+                                      + "' object merges, so it will draw without its other members");
+                            continue;
                         }
 
-                        if (!measured || extras.empty()) {
+                        std::vector<std::string> extras;
+                        std::vector<std::pair<long long, long long>> ranges;     // (start, count) per member after the first
+                        for (std::size_t i = 1; i < draws.size(); ++i) {
+                            extras.push_back(std::to_string(draws[i].count) + ", " + std::to_string(draws[i].start) + ", 0");
+                            ranges.emplace_back(draws[i].start, draws[i].count);
+                        }
+
+                        if (extras.empty()) {
                             continue;
                         }
 
@@ -2755,13 +2738,12 @@ namespace AGRemapCore {
                             continue;
                         }
 
-                        const SlotFiles* first = slotFiles(membersIt->second.front().first,
-                                                            membersIt->second.front().second);
-                        if (first == nullptr || first->indexCount <= 0) {
+                        const std::vector<VGMergeDraw> draws = sizes().drawsOf(mergeObjectOf(obj, std::nullopt, true).object);
+                        if (draws.empty()) {
                             continue;
                         }
 
-                        const std::string range = std::to_string(first->indexCount) + ", 0, 0";
+                        const std::string range = std::to_string(draws.front().count) + ", 0, 0";
                         auto fill = std::make_unique<RegFillMissing<>>(
                             IniKeywords::DrawIndexed,
                             RegFillMissing<>::makeFillMissing(IniKeywords::DrawIndexed, range),

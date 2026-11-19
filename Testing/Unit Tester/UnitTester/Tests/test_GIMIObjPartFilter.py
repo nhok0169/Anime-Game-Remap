@@ -76,3 +76,21 @@ class GIMIObjPartFilterTest(BaseUnitTest):
 
     def test_hashTypeParts_returnsACallable(self):
         self.assertTrue(callable(self._makeFilter().hashTypeParts("blend_vb")))
+
+    # A list of edits builds the filter in a local and hands only its callables on: each callable must keep the filter
+    # alive, or it reads a destroyed one once the local goes (every window empty, so a filtered edit writes nothing)
+    def test_filter_callableKeepsTheFilterAlive(self):
+        partFilter = self._makeFilter()
+        before = sys.getrefcount(partFilter)
+        window = partFilter.filter(("", "head"))
+        self.assertGreater(sys.getrefcount(partFilter), before)
+        del window
+        self.assertEqual(sys.getrefcount(partFilter), before)
+
+    def test_hashTypeParts_callableKeepsTheFilterAlive(self):
+        partFilter = self._makeFilter()
+        before = sys.getrefcount(partFilter)
+        parts = partFilter.hashTypeParts("blend_vb")
+        self.assertGreater(sys.getrefcount(partFilter), before)
+        del parts
+        self.assertEqual(sys.getrefcount(partFilter), before)

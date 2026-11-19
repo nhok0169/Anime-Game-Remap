@@ -105,6 +105,35 @@ namespace AGRemapCore {
     /**
      * @brief
      @rst
+     Where one member of a :cpp:struct:`VGMergeObject` sits in the merged index buffer: the range a
+     ``drawindexed = <count>, <start>, 0`` draws it with
+     @endrst
+     */
+    struct VGMergeDraw {
+        /**
+         * @brief The member's source component
+         */
+        std::string component;
+
+        /**
+         * @brief The member's source ``.ib``
+         */
+        std::string path;
+
+        /**
+         * @brief How many indices it draws
+         */
+        long long count = 0;
+
+        /**
+         * @brief The index it starts at: every member before it, one after another
+         */
+        long long start = 0;
+    };
+
+    /**
+     * @brief
+     @rst
      What a :cpp:class:`AGRemapCore::VGMergeGroupResource` needs beyond its members: every component of the
      SOURCE (the merge is joint -- an index buffer's offset is the sum of the vertices before its
      component) and which source objects each target object draws
@@ -156,6 +185,43 @@ namespace AGRemapCore {
          @endrst
          */
         long long texcoordPadFrom = -1;
+
+        /**
+         * @brief
+         @rst
+         The index count of a source ``.ib`` that is not on disk yet, keyed by its path -- a game file
+         that is downloaded only when the resources are fixed, after the ``.ini`` file that draws it is
+         written. A path on disk is measured instead (see :cpp:func:`indexCountOf`)
+         @endrst
+         */
+        std::unordered_map<std::string, long long> indexCounts;
+
+        /**
+         * @brief
+         @rst
+         How many indices a source ``.ib`` holds: its size at its declared width
+         (:cpp:member:`ibBytesPerIndex`), else its :cpp:member:`indexCounts` entry, else ``0``
+         @endrst
+         *
+         * @param path The source ``.ib``
+         * @return The index count, ``0`` when it is unknown
+         */
+        long long indexCountOf(const std::string& path) const;
+
+        /**
+         * @brief
+         @rst
+         The range each member of an object draws in the merged index buffer, in draw order: the
+         members' index buffers are concatenated, so each starts where the ones before it end. A
+         member whose path is empty (``ib = null`` in this state of the mod) draws nothing and takes no
+         room. **Empty** when any member's count is unknown -- a guessed count would draw whatever sits
+         at that offset, and every member after it too
+         @endrst
+         *
+         * @param object The target object
+         * @return Each member's range
+         */
+        std::vector<VGMergeDraw> drawsOf(const VGMergeObject& object) const;
     };
 
     /**

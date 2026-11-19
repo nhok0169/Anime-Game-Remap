@@ -95,6 +95,112 @@ filename = someBlend2.buf
         z3 = FRB.Z3Context()
         self.assertFalse(FRB.ResGroupCollect.combineQueries(queries[0], queries[1], z3).isSatisfiable())
 
+    def test_edit_callableBuilder_handedEachGroupsQueryAndBuilds(self):
+        calls = []
+
+        def builder(query, isBuilt):
+            calls.append((query, isBuilt))
+            return FRB.RemapIniGroupedResource("testResGroup", isBuilt = isBuilt)
+
+        self.create()
+        self._fixer.graphGroupEdits = [FRB.ResGroupCollect(["OG"], {(0, "", "remapBlend"): {(0, "", "blend"): "vb1"}},
+                                                           {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))}},
+                                                           {"OG": builder}, id = 0)]
+        self.clearHashStates()
+        self.writeIniTxt("""
+[Constants]
+global $swapvar = 0
+
+[TextureOverrideRaidenBlend]
+if $swapvar == 0
+    vb1 = Resource1
+else
+    vb1 = Resource2
+endif
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = someBlend2.buf
+""")
+        self._iniFile.clear()
+        self._iniFile.parse()
+        self._iniFile.fix()
+
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(query is not None and query.isSatisfiable() and isBuilt is False for query, isBuilt in calls))
+        z3 = FRB.Z3Context()
+        self.assertFalse(FRB.ResGroupCollect.combineQueries(calls[0][0], calls[1][0], z3).isSatisfiable())
+
+    # An optional resource type: a state of the mod without it still forms a group -- the merge of a skin whose slot is
+    # `ib = null` in one variant of a merged master
+    _OptionalIni = """
+[Constants]
+global $swapvar = 0
+
+[TextureOverrideRaidenBlend]
+if $swapvar == 0
+    vb1 = Resource1
+else
+    vb1 = Resource2
+endif
+
+[TextureOverrideRaidenHead]
+if $swapvar == 0
+    headPs0 = Resource3
+else
+    headPs0 = null
+endif
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = someBlend2.buf
+
+[Resource3]
+filename = someTex.dds
+"""
+
+    def _groupsBuilt(self, optionalResTypes):
+        built = []
+
+        def builder(query, isBuilt):
+            built.append(query)
+            return FRB.RemapIniGroupedResource("testResGroup", isBuilt = isBuilt)
+
+        self.create()
+        self._fixer.graphGroupEdits = [FRB.ResGroupCollect(
+            ["OG"], {(0, "", "remapBlend"): {(0, "", "blend"): "vb1"}, (0, "", "remapTex"): {(0, "head", ""): "headPs0"}},
+            {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))},
+             (0, "", "remapTex"): {"OG": FRB.RemapBlendReplace((0, "", "remapTex"))}},
+            {"OG": builder}, id = 0, optionalResTypes = optionalResTypes)]
+        self.clearHashStates()
+        self.writeIniTxt(self._OptionalIni)
+        self._iniFile.clear()
+        self._iniFile.parse()
+        self._iniFile.fix()
+        return built
+
+    def test_optionalResTypes_default_everyTypeRequired(self):
+        self.assertEqual(FRB.ResGroupCollect(["OG"], {}, {}, {}).optionalResTypes, set())
+        # the state without the texture is no group
+        self.assertEqual(len(self._groupsBuilt(None)), 1)
+
+    def test_optionalResTypes_stateWithoutTheType_stillAGroup(self):
+        built = self._groupsBuilt({(0, "", "remapTex")})
+        self.assertEqual(len(built), 2)
+        # one group per state, and the two states exclude each other
+        z3 = FRB.Z3Context()
+        self.assertFalse(FRB.ResGroupCollect.combineQueries(built[0], built[1], z3).isSatisfiable())
+
+    def test_optionalResTypes_property_roundTrips(self):
+        collect = FRB.ResGroupCollect(["OG"], {}, {}, {}, optionalResTypes = [(0, "", "remapTex")])
+        self.assertEqual(collect.optionalResTypes, {(0, "", "remapTex")})
+        collect.optionalResTypes = None
+        self.assertEqual(collect.optionalResTypes, set())
+
     TexCreateSharedCases = {3, 4}
     TexCreateSharedCasesWithRemaps = {4, 5, 6}
 

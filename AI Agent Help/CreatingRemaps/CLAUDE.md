@@ -139,16 +139,48 @@ fix, through GIMI-specific contracts. Now the parser AND the fixer of YelanTranq
 `makeGIMIMergeFixer` row is what it is A/B'd against (`listAB.py --processes`). The order was the maintainer's: the
 list first, then the C++ merge fixer reshaped to it, as `GIMIClassicFixer` was to `amberList.py`.
 
-**The fixer list, in order** -- every step named, each READ step a `GraphVarApply` whose value is a Python dict:
+**IT IS KEQING'S MERGE PLUS ONE `ResGroupCollect` (the maintainer, 2026-11-18/19).** Its first two versions were programs,
+not lists: the first read the mod into a dict model and computed every draw by hand; the second, rewritten to match the
+compiled merge fixer byte for byte, carried every special case that fixer has gathered (a second slot on one object as a
+`CommandList` the first calls, per-variant draws, a member's textures bound before its draw, a donor's textures, watcher
+files) as ad hoc functions. The maintainer: "the only thing complicated is remapping objects which is something that
+should already be handled using GraphGroupRemap if you maybe test a mod like Keqing. Other than that, you just do grouped
+resource collection ResGroupCollect. The rest is the same." So `keqingList.py` and `keqingOpulentList.py` came first
+(`ayakaList.py`'s parser, and the classic fixer's list for a merge / split: declare, `GraphGroupRemap`, blend remap, texture
+edit, each target's index in its source object's window, fix calls out, rename, NNFix, hashes, face swap -- identical to
+the compiled fix on all 29 Keqing folders, downloads on and off), and `yelanList.py`'s fixer is that list with:
 
-* `parserGraphs` (the parser's graphs as the fix starts, for `declareDownloads`' "is it referenced"), `fixRows` (a
-  `GraphCollect` of every object, with conditions), then `readComponents`, `readSlots`, `preferAuthored`, `gameFallback`,
-  `sizes`, `borrow`, `targets`, `carried`, `watchers`, `plan`;
-* `declareDownloads` (one `ResRegCollect` + `FileDownloadCreate` per RESOURCE, and a `GraphCreate` per linked `.ini` ref);
-* for a file that only watches her (`plan == "watch"`): `watcherRemap`, `watcherEdits`;
-* for a mod (`plan == "merge"`): `texFxLayout`, `memberLightMaps`, `slotRemap`, `borrow`, `lightMaps`, `bufferMerge`,
-  `indices`, `mainEdits`;
-* for anything else (`plan == "nothing"`): `writeNothing`, one `GraphGroupRemove` -- the compiled `giveUp`.
+* ONE decision, `normalLayout`: which register layout each slot's section is in (a slot binding `ps-t2` reads normal map /
+  diffuse / light map at `ps-t0` / `ps-t1` / `ps-t2`) -- mods of one slot disagree, the identity mod's Body C among them;
+* her band edit, layout move, fix calls out, hashes (under each COMPONENT's mod type name) and Yelan's index, all on the
+  slots BEFORE they move;
+* `bufferMerge`: one `ResGroupCollect` over the Body's buffer sections and every slot's index buffer, built by
+  `mergeGroup(query, isBuilt)` (a plain callable builder) -- run BEFORE the remap, while every slot is still a graph of the
+  mod's own file, so the collect reads one file's states;
+* `slotRemap`: one `GraphGroupRemap`, Bang onto Yelan's head in the mod's own file, the Eye onto it in a copy `.ini`
+  (`RemapFix1.ini`), the Body's buffer sections kept and the Bang's and Eye's dropped (the merge wrote one set);
+* the rename, the draws (`drawindexed = auto`, her blend skinning the most vertices any state merges), NNFix, the face.
+
+It is 169 lines of fixer where the compiled-shaped one was 470, and it differs from the compiled fix only as designed: the
+Eye draws from its own file over its own shifted index buffer, where the compiled fixer appends it to the Bang's and draws it
+from a `CommandList` -- 28 of 28 folders, every other file identical. The compiled merge fixer is to be reshaped to it, as
+`GIMIClassicFixer` was to `amberList.py`; until then its cases (`carried`, `memberBindings`, `branchDraws`, `borrow`,
+`watchers`, the TexFx restore) are measured, not in the list, and each needs an in-game check before it is cut.
+
+**What it took in the API, all general:**
+
+* **`ResGroupCollect.optionalResTypes`** (core and binding, a constructor argument): a resource type a group may lack. A
+  group needs one resource of every type it collected, so a merged master whose Eye is `ib = null` in one variant dropped
+  that WHOLE variant, Bang and buffers included. A group that takes an optional member keeps the rest of its states as a
+  group of its own (its query AND NOT the member's). Default empty, so no existing collect moves.
+* **`GIMIObjPartFilter.filter` / `hashTypeParts` from Python hold their filter**, and `filter` IS the C++ filter: the binding
+  had captured the filter by reference (a list builds it in a local, so every window read a destroyed object and the index
+  edit wrote nothing), and had re-implemented only `window()`, dropping the namespace-merged fallback (an index inside an
+  `if` under a hash written earlier in the section) -- found by a folder holding two copies of a namespace-merged Keqing mod.
+* **`VGMergeGroupResource.drawsOf(object)` / `indexCountOf(path)` / `indexCounts`** (the member draw ranges, used by the
+  C++ merge fixer), and a `ResGroupCollect` builder may be a plain callable `(query, isBuilt) -> group`.
+* **Measured before cutting:** the compiled merge fixer's `preferAuthored` changed nothing on the 95-folder skin corpus with
+  downloads on OR off and was cut; `borrow` changed 51 of 95 folders with downloads OFF, so it stays -- measure both modes.
 
 **Five general bindings it needed, none Yelan's:** `ResGroupCollect` hands a Python builder that defines
 `beginGroup(query)` each group's query (the C++ builders always had it; the Python wrapper dropped it, so a merged
@@ -171,8 +203,9 @@ ibBytesPerIndex`; and `TexFxLayout` (`retarget`, and the new `calls(normalMap)`)
 * **`GIMIParser.commandGraphs` is a property** (a dict of graph per object), not a method.
 * **A file with nothing of the skin is not a mod with nothing drawn.** A recolour sibling (`Recolour.ini`) made the list
   write an empty fix block where the compiled fixer gives up; and because the buffer merge then ran on that file first,
-  every merged resource of the REAL file was numbered `1_...` instead of `0_...`. The `plan` decision is the compiled
-  fixer's three outcomes: merge, watch, nothing.
+  every merged resource of the REAL file was numbered `1_...` instead of `0_...`. A file drawing none of her slots writes
+  nothing (`GraphGroupRemove`), and the merge is gated on the same test -- removing the graphs alone still let the empty
+  collect take a merge number.
 
 **What the list does not cover yet, because Yelan's row does not set it** (each is a `GIMIMergeFixerConfig` field another
 skin's row sets): `texRegsByName`, `diffuseEdits`, a split slot (`Slot::splitFrom`), a slot drawn outside the outline
@@ -181,7 +214,7 @@ pass (`Slot::outline`), a normal-map target (`targetLayout`, and `keepOwnFix` wi
 another skin adds those as steps of its own. **Still literal in it:** `override_byte_stride` / `override_vertex_count`
 and TexFx's `$\texfx\_2` (no `IniKeywords` constant yet), and Yelan's target layout (`ps-t0` / `ps-t1`, NNFix).
 
-**Checked:** the whole list against the compiled fix, 28 of 28 folders IDENTICAL -- the eight synthetic YelanTranquil
+**Checked (the compiled-shaped version):** 28 of 28 folders IDENTICAL -- the eight synthetic YelanTranquil
 folders (identity, 16-bit, merged master, merged master with `ib = null`, missing component, toggled ranges, sibling
 recolour, own recolour) and six real mods, each with downloads on and off. **Downloads OFF is its own run**: two of the
 traps (a borrower's bindings, a carried copy's fill) only show there, where no parser fill gives the slot textures.

@@ -112,7 +112,70 @@ class GIMIClassicFixerTest(BaseUnitTest):
         table.positionEdit = None
         self.assertIsNone(table.positionEdit)
 
+    # ================== a skin of several components ==================
+
+    def test_Table_componentsDefaultToAClassicCharacter(self):
+        table = self._S.Table()
+        self.assertEqual((table.components, table.downloadPrefix, table.bands, table.faceReg, table.positionStride, table.blendStride),
+                         ([], "", [], "ps-t1", 40, 32))
+
+    def test_Table_takesComponents(self):
+        table = self._S.Table()
+        table.components = [self._S.Component("Body", "YelanTranquilBody", 25954, [self._S.Slot("A", "body"), self._S.Slot("B", "extra")]),
+                            self._S.Component("Eye", "YelanTranquilEye", 120, [self._S.Slot("A", "head")])]
+        self.assertEqual([(c.name, c.modTypeName, c.vertexCount, [(s.name, s.target) for s in c.slots]) for c in table.components],
+                         [("Body", "YelanTranquilBody", 25954, [("A", "body"), ("B", "extra")]),
+                          ("Eye", "YelanTranquilEye", 120, [("A", "head")])])
+
+    def test_Table_takesBands(self):
+        band = FRB.CppMaterialBandRemapFilter.Band
+        table = self._S.Table()
+        table.bands = [band(255, 121, FRB.CppMaterialBandRemapFilter.skinColoured)]
+        self.assertEqual(len(table.bands), 1)
+
+    def test_fixer_buildsAFactoryForASkin(self):
+        table = self._S.Table()
+        table.components = [self._S.Component("Body", "YelanTranquilBody", 25954, [self._S.Slot("A", "body")])]
+        self.assertEqual(type(self._S.fixer(table)).__name__, "CppIniFixFactory")
+
     # ================== fixer ==================
 
     def test_fixer_buildsAFactory(self):
         self.assertEqual(type(self._S.fixer(self._S.Table())).__name__, "CppIniFixFactory")
+
+
+class GIMIClassicParserComponentsTest(BaseUnitTest):
+    """
+    :class:`GIMIClassicParser`'s table for a skin of several components: the game files it references. A slot with
+    textures of its own downloads its own; a slot with none downloads its DONOR's (the textures the game draws it with),
+    without the donor's normal map -- and each texture file names the texture object a recolour of it is
+    """
+
+    def setUp(self):
+        P = FRB.GIMIClassicParser
+        self._table = P.Table()
+        self._table.folder, self._table.version, self._table.prefix = "YelanTranquil", "5_7", "YelanTranquil"
+        self._table.components = [
+            P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0")]),
+            P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", "ps-t0", "ps-t1", "", "Body;A")])]
+        self._files = P.files(self._table)
+
+    def _of(self, component, obj):
+        return [f for f in self._files if f.component == component and f.obj == obj]
+
+    def test_files_aSlotsOwnTexturesAndIb(self):
+        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Body", "A")],
+                         [("ps-t0", "BodyANormalMap", ("Body", "tex_a_normalmap")), ("ps-t1", "BodyADiffuse", ("Body", "tex_a_diffuse")),
+                          ("ps-t2", "BodyALightMap", ("Body", "tex_a_lightmap")), ("ib", "BodyAIb", ("", ""))])
+
+    def test_files_aSlotWithNoTexturesTakesItsDonorsWithoutTheNormalMap(self):
+        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Eye", "A")],
+                         [("ps-t0", "BodyADiffuse", ("Body", "tex_a_diffuse")), ("ps-t1", "BodyALightMap", ("Body", "tex_a_lightmap")),
+                          ("ib", "EyeAIb", ("", ""))])
+
+    def test_files_eachComponentsBuffers(self):
+        self.assertEqual([(f.reg, f.name) for f in self._of("Eye", "blend") + self._of("Eye", "position") + self._of("Eye", "texcoord")],
+                         [("vb1", "EyeBlend"), ("vb0", "EyePosition"), ("vb1", "EyeTexcoord")])
+
+    def test_files_noRecolourUntilTheParseFindsOne(self):
+        self.assertTrue(all(f.resource == "" for f in self._files))

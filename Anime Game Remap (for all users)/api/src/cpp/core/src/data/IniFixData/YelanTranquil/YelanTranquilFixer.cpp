@@ -19,7 +19,7 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIMergeFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
@@ -74,86 +74,23 @@ namespace AGRemapCore {
 
 
 
-        GIMIMergeFixerConfig yelanConfig() {
-            // YelanTranquil -> Yelan: the first remap of a skin of SEVERAL components onto a target
-            // of one, and the inverse of Yelan -> YelanTranquil. See GIMIMergeFixerConfig for what
-            // each field does; every value here was read off the prototype
-            // (Tools/Misc/Prototypes/tranquilToYelanFix.py), confirmed in game on the identity mod
-            // and two downloads.
-            //
-            // Which source slot lands on which of Yelan's objects was decided by ISOLATING every
-            // draw out of the two frame analyses -- each draw's render target minus the one before
-            // it -- rather than from the slot names:
-            //
-            //   Body A  17877 tris  the body: skin, legs, arms, back hair, shoes   -> body   (20913)
-            //   Body B   4581 tris  jewellery and ornaments                        -> extra  (54042)
-            //   Body C   6780 tris  the outfit: bodice, sash, skirt, gloves        -> dress  (51759)
-            //   Bang     2564 tris  the front fringe                               -> head   (0)
-            //   Eye       156 tris  the eyes                                       -> head   (0)
-            //
-            // The Bang and the Eye both land on the head, which the MERGE turns into one SECTION
-            // rather than a second .ini file. The Body goes first in merge order so its three index
-            // buffers pass through untouched.
-            //
-            // It is not one draw call, though, and assuming so cost Yelan her eyes. The head's
-            // index buffer is the Bang's followed by the Eye's, and a mod that issues its own
-            // `drawindexed` lines addresses its own Bang buffer -- covering the Bang exactly and
-            // stopping where the Eye begins. The fix appends a draw for every member after the
-            // first; see GIMIMergeFixer's extra-draw loop.
-            //
-            // All four of Yelan's draws are the no-normal-map shader family (vs 95aa6cdb84eb7b99 and
-            // d4c01363144d79d6, both falling to ORFix's LDX branch), so every remapped object is the
-            // two-register NNFix layout and the normal map Tranquil's A/B/Bang carry is dropped.
-            GIMIMergeFixerConfig config{};
-
-            GIMIMergeFixerConfig::Component body{};
-            body.name = "Body";
-            // The trailing number is the GAME model's index count for the slot, read off the
-            // identity mod's own .ib files (R32, so bytes / 4). It is the fallback for a slot whose
-            // ib has to be downloaded -- see GIMIMergeFixerConfig::Slot::indexCount -- and is only
-            // ever read for a target object several slots merge onto, which here is the head.
-            body.slots = {{"A", "0", "body", true, "", 53631},
-                          {"B", "53631", "extra", true, "", 13743},
-                          {"C", "67374", "dress", false, "", 20340}};
-
-            // The GAME model's counts, for a mod that does not have the component at all -- see
-            // GIMIMergeFixerConfig::Component::vertexCount. The same three numbers the parse row
-            // gives its downloads, read off the 5.7 frame analysis.
-            body.vertexCount = 25954;
-
-            // No textures of their own: the game draws both with the Body slot A set (dump draws
-            // 49-52). A mod may leave these sections with an ib and nothing else.
-            GIMIMergeFixerConfig::Component bang{};
-            bang.name = "Bang";
-            bang.slots = {{"A", "0", "head", true, "Body;A", 7692}};
-            bang.vertexCount = 2256;
-
-            GIMIMergeFixerConfig::Component eye{};
-            eye.name = "Eye";
-            eye.slots = {{"A", "0", "head", false, "Body;A", 468}};
-            eye.vertexCount = 120;
-
-            config.components = {std::move(body), std::move(bang), std::move(eye)};
-            config.targetObjs = {"head", "body", "dress", "extra"};
-
-            // As BennettAdventure: a mod carrying none of a component merges it from its downloads.
-            // Inert for a mod that has all three, which is every YelanTranquil mod measured so far.
-            config.downloadPrefix = "YelanTranquil";
-
-            // Both skins bind the face diffuse at ps-t1 on the main pass (dump draws 39-41 for
-            // Yelan, 42-48 for Tranquil) -- GI 6.x swapped it with the light map. A MOD may still
-            // write the pre-6.x ps-t0 though, and one of the two downloads does.
-            config.faceReg = "ps-t1";
-            config.lightMapEdit = MaterialBandRemapFilter::lightMapEdit(Bands);
-            config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
-            return config;
-        }
     }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::yelanTranquilToYelan6_1() {
-        return makeGIMIMergeFixer(yelanConfig());
+        // A skin of several components onto Yelan's one mesh: the classic list for a merge -- each slot onto its target
+        // object, a second slot on one object drawn from a copy of the .ini -- with what a skin adds (GIMIClassicFixer::Table::
+        // components). Tools/Misc/Prototypes/yelanList.py is this list in Python
+        GIMIClassicFixer::Table t{};
+        t.components = {{"Body", ModTypeIdTools::getName(ModTypeId::YelanTranquilBody), 25954, {{"A", "body"}, {"B", "extra"}, {"C", "dress"}}}, 
+                        {"Bang", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang), 2256, {{"A", "head"}}}, 
+                        {"Eye", ModTypeIdTools::getName(ModTypeId::YelanTranquilEye), 120, {{"A", "head"}}}};
+        t.downloadPrefix = "YelanTranquil";
+        t.bands = Bands;
+        t.faceReg = "ps-t1";
+        t.hiddenObjs = {};
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        return GIMIClassicFixer::fixer(std::move(t));
     }
 
 

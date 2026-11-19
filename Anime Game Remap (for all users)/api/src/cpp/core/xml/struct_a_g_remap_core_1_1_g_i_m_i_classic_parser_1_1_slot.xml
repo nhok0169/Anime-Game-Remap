@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicParser::Slot</compoundname>
+    <includes refid="_g_i_m_i_classic_parser_8h" local="no">GIMIClassicParser.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1afe296fe2a0c6614b819b13ec33e217c4" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::name</qualifiedname>
+        <briefdescription>
+<para>the slot, eg. <computeroutput>"A"</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="198" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a10ba61cec11d77d8242b24367b310d65" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::index</qualifiedname>
+        <briefdescription>
+<para>its <computeroutput>match_first_index</computeroutput> on the source, a literal </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="199" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1aa0377b0053bfe8c51f390c513fa16623" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::diffuseReg</definition>
+        <argsstring></argsstring>
+        <name>diffuseReg</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::diffuseReg</qualifiedname>
+        <initializer>= &quot;ps-t0&quot;</initializer>
+        <briefdescription>
+<para>where its diffuse hangs off </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="200" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a9d60c51ac4728cc742a79a87b805ec9d" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::lightMapReg</definition>
+        <argsstring></argsstring>
+        <name>lightMapReg</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::lightMapReg</qualifiedname>
+        <initializer>= &quot;ps-t1&quot;</initializer>
+        <briefdescription>
+<para>where its light map hangs off </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="201" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a6ea11c008529501ff23fd23909a3f1f8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::normalMapReg</definition>
+        <argsstring></argsstring>
+        <name>normalMapReg</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::normalMapReg</qualifiedname>
+        <briefdescription>
+<para>where its normal map hangs off, or empty for none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="202" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a0df80b7375cfc355d6e7b7b6cf9c8ae4" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::donor</definition>
+        <argsstring></argsstring>
+        <name>donor</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::donor</qualifiedname>
+        <briefdescription>
+<para><computeroutput>&lt;component&gt;;&lt;slot&gt;</computeroutput> whose textures it draws with, when it has none of its own </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="203" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One slot of a component: one draw of the component&apos;s index buffer, told apart by its <computeroutput>match_first_index</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="197" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="197" bodyend="204"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1aa0377b0053bfe8c51f390c513fa16623" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>diffuseReg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a0df80b7375cfc355d6e7b7b6cf9c8ae4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>donor</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a10ba61cec11d77d8242b24367b310d65" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>index</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a9d60c51ac4728cc742a79a87b805ec9d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>lightMapReg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1afe296fe2a0c6614b819b13ec33e217c4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a6ea11c008529501ff23fd23909a3f1f8" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>normalMapReg</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

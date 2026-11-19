@@ -135,6 +135,25 @@ namespace AGRemapCore {
                 std::string component;
 
                 /**
+                 * @brief
+                 @rst
+                 The texture object it stands for, ``(component, tex_<slot>_<role>)`` -- a texture of a skin of several
+                 components (:cpp:member:`Table::components`), whose slot may draw with another slot's textures. Empty
+                 otherwise
+                 @endrst
+                 */
+                std::pair<std::string, std::string> texture;
+
+                /**
+                 * @brief
+                 @rst
+                 The resource it is bound as instead of its download: the mod's own recolour of the texture (its override's
+                 first ``this =``), which the fix binds where the game file would go. Empty for the download itself
+                 @endrst
+                 */
+                std::string resource;
+
+                /**
                  * @brief Its path under the download folder: ``GI/<folder>/<version>/<prefix><file><ext>``
                  */
                 std::string urlPath() const;
@@ -173,10 +192,42 @@ namespace AGRemapCore {
             };
 
             /**
+             * @brief One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
+             */
+            struct Slot {
+                std::string name;                      //!< the slot, eg. ``"A"``
+                std::string index;                     //!< its ``match_first_index`` on the source, a literal
+                std::string diffuseReg = "ps-t0";      //!< where its diffuse hangs off
+                std::string lightMapReg = "ps-t1";     //!< where its light map hangs off
+                std::string normalMapReg;              //!< where its normal map hangs off, or empty for none
+                std::string donor;                     //!< ``<component>;<slot>`` whose textures it draws with, when it has none of its own
+            };
+
+            /**
+             * @brief
+             @rst
+             One component of a skin of several components (YelanTranquil's ``Body``, ``Bang``, ``Eye``): a mesh of its
+             own, with its own hashes and vertex groups, drawn as one or more slots
+             @endrst
+             */
+            struct Component {
+                std::string name;                      //!< the component, eg. ``"Body"``
+                std::string modTypeName;               //!< the mod type name its hashes are filed under, eg. ``"YelanTranquilBody"``
+                int texcoordStride = 0;                //!< the byte size of one of its texcoord vertices
+                long long vertexCount = 0;             //!< the game model's vertex count, for its downloaded blend's draw
+                std::vector<Slot> slots;               //!< its slots
+            };
+
+            /**
              * @brief
              @rst
              A classic character's data table: where its files are published, which objects it draws, and the few
-             ways a character's files differ from the usual set
+             ways a character's files differ from the usual set :raw-html:`<br />` :raw-html:`<br />`
+
+             A skin of SEVERAL components (#components) parses the same way, its objects ``(component, slot)``, each
+             component's buffers ``(component, kind)`` and each slot's textures ``(component, tex_<slot>_<role>)`` -- the
+             texture overrides as objects, as a classic character's are. Its recolour of a texture is bound on the slots
+             that draw it (:cpp:member:`File::resource`), because the target's draws never bind the skin's own textures
              @endrst
              */
             struct Table {
@@ -193,6 +244,7 @@ namespace AGRemapCore {
                 std::string facePrefix;                    //!< the face diffuse's file prefix, when not #prefix
                 int positionStride = 40;                   //!< the byte size of one position vertex
                 int blendStride = 32;                      //!< the byte size of one blend vertex
+                std::vector<Component> components;         //!< a skin of several components, in merge order; empty for a classic character (#drawnObjs)
             };
 
             /**

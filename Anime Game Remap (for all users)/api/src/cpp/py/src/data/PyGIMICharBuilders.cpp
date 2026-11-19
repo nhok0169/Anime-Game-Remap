@@ -179,6 +179,12 @@ One of the game's own files a mod may leave out: where the parser references it,
             "empty for a classic character"))
         .def_readwrite("covers", &AGRC::GIMIClassicParser::File::covers, py::doc(
             "List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself"))
+        .def_readwrite("texture", &AGRC::GIMIClassicParser::File::texture, py::doc(
+            "Tuple[:class:`str`, :class:`str`]: The texture object it stands for, ``(component, tex_<slot>_<role>)`` -- a "
+            "texture of a skin of several components, whose slot may draw with another slot's textures. Empty otherwise"))
+        .def_readwrite("resource", &AGRC::GIMIClassicParser::File::resource, py::doc(
+            ":class:`str`: The resource it is bound as instead of its download: the mod's own recolour of the texture (its "
+            "override's first ``this =``). Empty for the download itself"))
         .def("urlPath", &AGRC::GIMIClassicParser::File::urlPath, ":class:`str`: Its path under the download folder")
         .def("fixedName", &AGRC::GIMIClassicParser::File::fixedName, ":class:`str`: The name it is saved under in the mod's folder");
 
@@ -198,6 +204,44 @@ Which registers ONE object's downloaded textures hang off, when they are not the
             ":class:`str`: Where its normal map hangs off, or empty for none"))
         .def_readwrite("coverRegs", &AGRC::GIMIClassicParser::ObjRegs::coverRegs, py::doc(
             "List[:class:`str`]: Registers any of which, bound in the object's section, mean its textures are the mod's own"));
+
+    py::class_<AGRC::GIMIClassicParser::Slot>(classic, "Slot", R"doc(
+One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
+    )doc")
+        .def(py::init([](std::string name, std::string index, std::string diffuseReg, std::string lightMapReg,
+                         std::string normalMapReg, std::string donor) {
+            return AGRC::GIMIClassicParser::Slot{std::move(name), std::move(index), std::move(diffuseReg), std::move(lightMapReg),
+                                                 std::move(normalMapReg), std::move(donor)};
+        }), py::arg("name") = "", py::arg("index") = "", py::arg("diffuseReg") = "ps-t0", py::arg("lightMapReg") = "ps-t1",
+            py::arg("normalMapReg") = "", py::arg("donor") = "")
+        .def_readwrite("name", &AGRC::GIMIClassicParser::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
+        .def_readwrite("index", &AGRC::GIMIClassicParser::Slot::index, py::doc(":class:`str`: Its ``match_first_index`` on the source"))
+        .def_readwrite("diffuseReg", &AGRC::GIMIClassicParser::Slot::diffuseReg, py::doc(":class:`str`: Where its diffuse hangs off"))
+        .def_readwrite("lightMapReg", &AGRC::GIMIClassicParser::Slot::lightMapReg, py::doc(":class:`str`: Where its light map hangs off"))
+        .def_readwrite("normalMapReg", &AGRC::GIMIClassicParser::Slot::normalMapReg, py::doc(
+            ":class:`str`: Where its normal map hangs off, or empty for none"))
+        .def_readwrite("donor", &AGRC::GIMIClassicParser::Slot::donor, py::doc(
+            ":class:`str`: ``<component>;<slot>`` whose textures it draws with, when it has none of its own"));
+
+    py::class_<AGRC::GIMIClassicParser::Component>(classic, "Component", R"doc(
+One component of a skin of several components (YelanTranquil's ``Body``, ``Bang``, ``Eye``): a mesh of its own, with
+its own hashes and vertex groups, drawn as one or more slots
+    )doc")
+        .def(py::init([](std::string name, std::string modTypeName, int texcoordStride, long long vertexCount,
+                         std::vector<AGRC::GIMIClassicParser::Slot> slots) {
+            return AGRC::GIMIClassicParser::Component{std::move(name), std::move(modTypeName), texcoordStride, vertexCount,
+                                                      std::move(slots)};
+        }), py::arg("name") = "", py::arg("modTypeName") = "", py::arg("texcoordStride") = 0, py::arg("vertexCount") = 0,
+            py::arg("slots") = std::vector<AGRC::GIMIClassicParser::Slot>{})
+        .def_readwrite("name", &AGRC::GIMIClassicParser::Component::name, py::doc(":class:`str`: The component, eg. ``Body``"))
+        .def_readwrite("modTypeName", &AGRC::GIMIClassicParser::Component::modTypeName, py::doc(
+            ":class:`str`: The mod type name its hashes are filed under, eg. ``YelanTranquilBody``"))
+        .def_readwrite("texcoordStride", &AGRC::GIMIClassicParser::Component::texcoordStride, py::doc(
+            ":class:`int`: The byte size of one of its texcoord vertices"))
+        .def_readwrite("vertexCount", &AGRC::GIMIClassicParser::Component::vertexCount, py::doc(
+            ":class:`int`: The game model's vertex count, for its downloaded blend's draw"))
+        .def_readwrite("slots", &AGRC::GIMIClassicParser::Component::slots, py::doc(
+            "List[:class:`GIMIClassicParser.Slot`]: Its slots"));
 
     py::class_<AGRC::GIMIClassicParser::Table>(classic, "Table", R"doc(
 A classic character's data table: where its files are published, which objects it draws, and the few ways a
@@ -241,7 +285,12 @@ character's files differ from the usual set
         .def_readwrite("positionStride", &AGRC::GIMIClassicParser::Table::positionStride, py::doc(
             ":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
         .def_readwrite("blendStride", &AGRC::GIMIClassicParser::Table::blendStride, py::doc(
-            ":class:`int`: The byte size of one blend vertex. **Default**: ``32``"));
+            ":class:`int`: The byte size of one blend vertex. **Default**: ``32``"))
+        .def_readwrite("components", &AGRC::GIMIClassicParser::Table::components, py::doc(
+            "List[:class:`GIMIClassicParser.Component`]: A skin of several components, in merge order: its objects are "
+            "``(component, slot)``, each component's buffers ``(component, kind)`` and each slot's textures "
+            "``(component, tex_<slot>_<role>)``; its recolour of a texture is bound on the slots that draw it. Empty for a "
+            "classic character (:attr:`drawnObjs`)"));
 
     py::class_<AGRC::GIMIClassicParser::Toggled>(classic, "Toggled", R"doc(
 A toggled recolour that replaces a download: the recolour, and the download it replaces
@@ -562,6 +611,31 @@ creator: :class:`CppTexCreator`
         .def_readwrite("reg", &AGRC::GIMIClassicFixer::TexAdd::reg, py::doc(":class:`str`: The register it is bound at"))
         .def_readwrite("name", &AGRC::GIMIClassicFixer::TexAdd::name, py::doc(":class:`str`: What the texture is called"));
 
+    py::class_<AGRC::GIMIClassicFixer::Slot>(classicFixer, "Slot", R"doc(
+One slot of a component of a skin, and the target object it is drawn through -- a second slot onto one object is drawn
+from a copy of the .ini
+    )doc")
+        .def(py::init([](std::string name, std::string target) {
+            return AGRC::GIMIClassicFixer::Slot{std::move(name), std::move(target)};
+        }), py::arg("name") = "", py::arg("target") = "")
+        .def_readwrite("name", &AGRC::GIMIClassicFixer::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
+        .def_readwrite("target", &AGRC::GIMIClassicFixer::Slot::target, py::doc(":class:`str`: The target's object, eg. ``body``"));
+
+    py::class_<AGRC::GIMIClassicFixer::Component>(classicFixer, "Component", R"doc(
+One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`)
+    )doc")
+        .def(py::init([](std::string name, std::string modTypeName, long long vertexCount,
+                         std::vector<AGRC::GIMIClassicFixer::Slot> slots) {
+            return AGRC::GIMIClassicFixer::Component{std::move(name), std::move(modTypeName), vertexCount, std::move(slots)};
+        }), py::arg("name") = "", py::arg("modTypeName") = "", py::arg("vertexCount") = 0,
+            py::arg("slots") = std::vector<AGRC::GIMIClassicFixer::Slot>{})
+        .def_readwrite("name", &AGRC::GIMIClassicFixer::Component::name, py::doc(":class:`str`: The component, eg. ``Body``"))
+        .def_readwrite("modTypeName", &AGRC::GIMIClassicFixer::Component::modTypeName, py::doc(
+            ":class:`str`: The mod type name its hashes and vertex groups are filed under"))
+        .def_readwrite("vertexCount", &AGRC::GIMIClassicFixer::Component::vertexCount, py::doc(
+            ":class:`int`: The game model's vertex count, for a component the mod does not carry"))
+        .def_readwrite("slots", &AGRC::GIMIClassicFixer::Component::slots, py::doc("List[:class:`GIMIClassicFixer.Slot`]: Its slots"));
+
     using Table = AGRC::GIMIClassicFixer::Table;
     py::class_<Table>(classicFixer, "Table", R"doc(
 A classic fix's data table: where the source's drawn objects go, and the registers and textures that change on the way.
@@ -599,7 +673,20 @@ per claim, each further claim in a copy of the .ini file
         .def_readwrite("newVals", &Table::newVals,
             py::doc("List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]: ``newVals``: registers forced onto each target object's parts"))
         .def_readwrite("texAdds", &Table::texAdds,
-            py::doc("List[:class:`GIMIClassicFixer.TexAdd`]: ``texAdd``: the textures made, in order"));
+            py::doc("List[:class:`GIMIClassicFixer.TexAdd`]: ``texAdd``: the textures made, in order"))
+        .def_readwrite("components", &Table::components, py::doc(R"doc(
+List[:class:`GIMIClassicFixer.Component`]: A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order, in
+place of :attr:`splits`. Its list is the classic list for a merge with what a skin adds: ``normalLayout``, ``lightMaps``
+(:attr:`bands`), each slot's hashes and index before the remap, and ``bufferMerge`` (the components' buffers merged into
+one set). Empty for a classic character
+        )doc"))
+        .def_readwrite("downloadPrefix", &Table::downloadPrefix, py::doc(
+            ":class:`str`: The prefix of the skin's downloaded buffers, ``<prefix><Component><Kind>.buf``, for a component the mod lacks"))
+        .def_readwrite("bands", &Table::bands, py::doc(
+            "List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none"))
+        .def_readwrite("faceReg", &Table::faceReg, py::doc(":class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``"))
+        .def_readwrite("positionStride", &Table::positionStride, py::doc(":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
+        .def_readwrite("blendStride", &Table::blendStride, py::doc(":class:`int`: The byte size of one blend vertex. **Default**: ``32``"));
 
     classicFixer
         .def_static("fixer", [](Table table) { return PyIniFixFactory{AGRC::GIMIClassicFixer::fixer(std::move(table))}; },

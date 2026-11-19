@@ -17,6 +17,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <unordered_set>
 
 #include "AGRemapCore/constants/IniKeywords.h"
@@ -45,6 +46,16 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/data/IniFixData/TexFxLayout.h"
+#include "AGRemapCore/model/iniresources/VGMergeGroupResource.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupRemove.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/BufEdit.h"
+#include "AGRemapCore/tools/DownloadTools.h"
+#include "AGRemapCore/tools/TextTools.h"
+#include "AGRemapCore/tools/files/FileService.h"
 #include "AGRemapCore/tools/StringTools.h"
 
 
@@ -574,6 +585,533 @@ namespace AGRemapCore {
             }
             return steps;
         }
+
+
+        // ======================================================================== A SKIN OF SEVERAL COMPONENTS
+
+        // What the component list reads as it runs: every line of each object, with the `if` it sits under (the fixRows
+        // collect, at the start of the fix, so it sees the game files the parser referenced too), and which slots are in
+        // the normal-map layout (normalLayout)
+        struct SkinRead {
+            GraphCollect<>* rows = nullptr;
+            std::set<ModObj> normal;
+        };
+
+        // The list of a skin of several components onto the target's one mesh: the classic list for a merge, with what a
+        // skin adds -- tools/Misc/Prototypes/yelanList.py is it in Python, step for step
+        F::Steps componentList(Run& run, const F::Table& table) {
+            using Row = GraphCollectRow<>;
+            using Remap = GraphGroupRemap<>;
+            using GroupCollector = ResGroupCollect<>;
+            const GIMIParser<>* parser = dynamic_cast<const GIMIParser<>*>(run.fixer.getParser());
+            IniFile* iniFile = run.ctx.getIniFile();
+            const std::string source = run.fromModName();
+            const std::string first = table.components.front().name;
+            auto state = std::make_shared<SkinRead>();
+            run.fixer.keepAlive(state);
+
+            // her slots, which target object each is drawn through, and which .ini it lands in: an object's first slot the
+            // mod's own (0), each later one a copy (1, ...) -- the classic merge's rule
+            std::vector<std::pair<ModObj, std::string>> slots;
+            std::map<ModObj, std::size_t> groupOf;
+            std::vector<std::string> targets;
+            std::map<std::string, std::size_t> claims;
+            for (const F::Component& component : table.components) {
+                for (const F::Slot& slot : component.slots) {
+                    const ModObj obj(component.name, slot.name);
+                    slots.emplace_back(obj, slot.target);
+                    groupOf[obj] = claims[slot.target]++;
+                    if (std::find(targets.begin(), targets.end(), slot.target) == targets.end()) {
+                        targets.push_back(slot.target);
+                    }
+                }
+            }
+            std::vector<ModObj> objs, textures;
+            if (parser != nullptr) {
+                for (const ModObj& obj : parser->modObjs()) {
+                    objs.push_back(obj);
+                    if (!obj.first.empty() && StringTools::startsWith(obj.second, "tex_")) {
+                        textures.push_back(obj);
+                    }
+                }
+            }
+            const std::vector<std::string> Kinds = {"ib", "blend", "position", "texcoord", "other"};
+            const ModObj Face("", "face");
+
+            auto rows = [state](const ModObj& obj, const std::string& key) {
+                std::vector<const Row*> found;
+                if (state->rows == nullptr) {
+                    return found;
+                }
+                for (const Row& row : state->rows->rows()) {
+                    if (row.graphId.modObj == obj && StringTools::toLower(std::string(StringTools::strip(row.key))) == key) {
+                        found.push_back(&row);
+                    }
+                }
+                return found;
+            };
+            auto normal = [state](const ModObj& slot) { return state->normal.count(slot) != 0; };
+
+            // the file a binding names: its resource's `filename =`, else the game file or linked .ini resource the parser
+            // referenced
+            auto fileOf = [iniFile, parser](const std::string& value) -> std::string {
+                if (iniFile == nullptr) {
+                    return "";
+                }
+                std::string resource = iniFile->resourceNamed(value);
+                if (resource.empty()) {
+                    resource = IniNamingTools::boundResource(value);
+                }
+                std::optional<std::string> file;
+                const auto& templates = iniFile->getIfTemplates();
+                auto found = templates.find(resource);
+                if (found != templates.end() && found->second != nullptr) {
+                    file = found->second->firstVal(IniKeywords::Filename);
+                }
+                if (!file.has_value() && parser != nullptr) {
+                    for (const auto& [key, val] : GIMISteps::parsedResource(parser->parseData(), resource).value_or(
+                            std::vector<std::pair<std::string, std::string>>{})) {
+                        if (StringTools::equalsIgnoreCase(key, IniKeywords::Filename)) {
+                            file = val;
+                        }
+                    }
+                }
+                const std::string name = file.has_value() ? std::string(StringTools::strip(*file)) : "";
+                return name.empty() ? "" : FileService::absPathOfRelPath(name, iniFile->getFolder());
+            };
+            auto drawsSkin = [rows, slots]() {
+                return std::any_of(slots.begin(), slots.end(), [&rows](const auto& slot) { return !rows(slot.first, IniKeywords::Hash).empty(); });
+            };
+            auto onGroup0 = [&run](const std::string& name, std::function<EachGroup::GroupEdits()> make) {
+                return named(run, name, std::make_unique<EachGroup>([make = std::move(make)](std::size_t group, EachGroup::GraphGroups&) {
+                    return group == 0 ? make() : EachGroup::GroupEdits{};
+                }));
+            };
+            F::Steps steps;
+
+            // fixRows: every line of each object
+            {
+                auto collect = std::make_unique<GraphCollect<>>();
+                for (const ModObj& obj : objs) {
+                    collect->keyMatches[GraphId(0, obj.first, obj.second)] = [](const std::string&) { return true; };
+                }
+                collect->withConditions = true;
+                state->rows = collect.get();
+                steps.push_back(named(run, "fixRows", std::move(collect)));
+            }
+
+            // normalLayout: THE ONE DECISION -- a slot binding a ps-t2 reads normal map / diffuse / light map at ps-t0 / ps-t1 /
+            // ps-t2, any other diffuse / light map at ps-t0 / ps-t1 (mods of one slot disagree)
+            steps.push_back(named(run, "normalLayout", std::make_unique<EachGroup>(
+                [state, rows, slots](std::size_t group, EachGroup::GraphGroups&) {
+                    if (group == 0) {
+                        state->normal.clear();
+                        for (const auto& slot : slots) {
+                            if (!rows(slot.first, "ps-t2").empty()) {
+                                state->normal.insert(slot.first);
+                            }
+                        }
+                    }
+                    return EachGroup::GroupEdits{};
+                })));
+
+            // writeNothing: a file drawing none of her slots (a recolour sibling, bound on the slots of the file that draws
+            // them) is left alone
+            steps.push_back(onGroup0("writeNothing", [drawsSkin]() {
+                EachGroup::GroupEdits edits;
+                if (!drawsSkin()) {
+                    edits.edits.push_back(std::make_unique<GraphGroupRemove<>>());
+                }
+                return edits;
+            }));
+
+            // declareDownloads: each file the parser referenced, declared and fetched
+            steps.push_back(GIMISteps::declareDownloads(run.fixer));
+
+            // lightMaps: her light map bands onto the target's, gated by the diffuse beside it
+            steps.push_back(onGroup0("lightMaps", [&run, table, slots, rows, normal, fileOf]() {
+                EachGroup::GroupEdits edits;
+                if (table.bands.empty()) {
+                    return edits;
+                }
+                for (const auto& [slot, target] : slots) {
+                    const std::string diffuseReg = normal(slot) ? "ps-t1" : "ps-t0", lightMapReg = normal(slot) ? "ps-t2" : "ps-t1";
+                    const std::vector<const Row*> diffuse = rows(slot, diffuseReg);
+                    auto editor = std::make_shared<TexEditor>(std::vector<TexEditor::Filter>{MaterialBandRemapFilter::lightMapEdit(table.bands)(
+                        diffuse.empty() ? std::string() : fileOf(diffuse.front()->value))}, false, true);
+                    auto* replace = run.keep(std::make_unique<TexReplace<>>(GraphId(0, slot.first, slot.second + "RemapTexLightMap"), editor,
+                        TemplateFixer::resEditConfig(), "resourceRemapTexEdit", "LightMap"));
+                    auto collect = std::make_unique<Collector>();
+                    collect->srcRegs = {{GraphId(0, slot.first, slot.second), lightMapReg}};
+                    collect->resEdits = {{"lightMap", replace}};
+                    edits.borrowed.push_back(run.keep(std::move(collect)));
+                }
+                return edits;
+            }));
+
+            // texFxLayout: a slot read in the normal-map layout calls TexFx's normal-map variants -- the target's plain ones
+            steps.push_back(onGroup0("texFxLayout", [&run, slots, normal]() {
+                EachGroup::GroupEdits edits;
+                ObjGroupEdit::IniEdits perObj;
+                for (const auto& [slot, target] : slots) {
+                    if (!normal(slot)) {
+                        continue;
+                    }
+                    for (auto& edit : TexFxLayout::switches(false)) {
+                        perObj.edits[slot].push_back(run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::move(edit)))));
+                    }
+                    perObj.trackKeys[slot] = false;
+                }
+                edits.edits.push_back(std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{std::move(perObj)}, false));
+                return edits;
+            }));
+
+            // layout: that layout onto the target's -- no normal map, the diffuse at ps-t0, the light map at ps-t1
+            steps.push_back(onGroup0("layout", [&run, slots, normal]() {
+                using RemapTo = RemapList<std::string, std::string>;
+                EachGroup::GroupEdits edits;
+                ObjGroupEdit::IniEdits perObj;
+                for (const auto& [slot, target] : slots) {
+                    if (!normal(slot)) {
+                        continue;
+                    }
+                    auto* remove = run.keep(RegRemove<>::of("ps-t0"));
+                    auto* remap = run.keep(std::make_unique<RegRemap<>>(std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>>{
+                        {"ps-t1", RegRemap<>::KeyRemapValue(RemapTo{"ps-t0"})}, {"ps-t2", RegRemap<>::KeyRemapValue(RemapTo{"ps-t1"})}}));
+                    perObj.edits[slot] = {run.keep(std::make_unique<RegPartEdit<>>(remove)), run.keep(std::make_unique<RegPartEdit<>>(remap))};
+                    perObj.trackKeys[slot] = false;
+                }
+                edits.edits.push_back(std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{std::move(perObj)}, false));
+                return edits;
+            }));
+
+            // removeFixCalls: every ORFix / NNFix call of the mod goes -- fixCalls calls NNFix again, once before each draw
+            auto* removeFixCall = run.keep(RegRemove<>::of(IniKeywords::Run, RegRemove<>::RemoveKeyCheck(
+                [](long long, const std::string& value) { return TemplateFixer::isFixLibraryCall(value); })));
+            PartEdit* removeFixCallPart = run.keep(std::make_unique<RegPartEdit<>>(removeFixCall));
+            {
+                ObjGroupEdit::IniEdits perObj;
+                for (const auto& [slot, target] : slots) {
+                    perObj.edits[slot] = {removeFixCallPart};
+                    perObj.trackKeys[slot] = false;
+                }
+                steps.push_back(named(run, "removeFixCalls", std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{perObj}, false)));
+            }
+
+            // remapAssets: the target's hashes and indices, before the remap folds the components together (each component's
+            // hashes are filed under its own mod type name)
+            {
+                const auto hashRemap = [&run](const std::string& fromName, std::optional<std::string> notFound) {
+                    auto* edit = run.keep(std::make_unique<RegAssetRemap<>>(
+                        std::vector<std::pair<std::string, RegAssetRemap<>::AssetSpec>>{
+                            {IniKeywords::Hash, RegAssetRemap<>::AssetSpec(run.ctx.modTypeHashes(), std::move(notFound))}},
+                        run.toModName, fromName, run.ctx.version(), run.toVersion()));
+                    return run.keep(std::make_unique<RegPartEdit<>>(edit));
+                };
+                Indices* indices = run.ctx.modTypeIndices();
+                ObjGroupEdit::IniEdits perObj;
+                for (const F::Component& component : table.components) {
+                    PartEdit* remap = hashRemap(component.modTypeName, IniKeywords::HashNotFound);
+                    for (const F::Slot& slot : component.slots) {
+                        const ModObj obj(component.name, slot.name);
+                        perObj.edits[obj] = {remap};
+                        const std::optional<std::string> index = indices == nullptr ? std::nullopt
+                            : indices->get({run.toModName, "", slot.target}, run.toVersion(), false);
+                        if (index.has_value()) {
+                            auto* edit = run.keep(std::make_unique<RegNewVals<>>(std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>>{
+                                {IniKeywords::MatchFirstIndex, RegNewVals<>::NewValSpec(RegNewVals<>::NewVal(*index))}}));
+                            perObj.edits[obj].push_back(run.keep(std::make_unique<RegPartEdit<>>(edit)));
+                        }
+                    }
+                    for (const std::string& kind : Kinds) {
+                        perObj.edits[ModObj(component.name, kind)] = {remap};
+                    }
+                }
+                perObj.edits[Face] = {hashRemap(table.components.front().modTypeName, std::nullopt)};
+                for (const auto& entry : perObj.edits) {
+                    perObj.trackKeys[entry.first] = false;
+                }
+                steps.push_back(named(run, "remapAssets", std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{perObj}, false)));
+            }
+
+            // bufferMerge: THE BUFFERS MERGED, one set per state of the mod's toggles -- each component's files in that state
+            // (her game file where the mod has none), each component's blend through its own vertex group row, and each slot's
+            // index buffer shifted by the components before it. Before the slots move: every slot is still its own graph in
+            // the mod's own file, so the merge reads one file's states; the remap then carries each rebound section to its object
+            {
+                Z3Context* z3 = iniFile == nullptr ? nullptr : iniFile->getZ3Ctx();
+                const std::optional<Version> fromVersion = run.ctx.version(), toVersion = run.toVersion();
+                const ModType* modType = run.ctx.modType();
+                auto conditioned = [](std::string value, const std::optional<Z3Predicate>& condition) {
+                    Row row;
+                    row.value = std::move(value);
+                    row.condition = condition;
+                    return row;
+                };
+                auto filesOf = [rows, fileOf, conditioned, z3, iniFile, table](const std::string& component, const std::string& kind,
+                                                                               const std::string& reg, const std::optional<Z3Predicate>& here) {
+                    std::vector<Row> found;
+                    for (const Row* row : rows(ModObj(component, kind), reg)) {
+                        const std::string file = fileOf(row->value);
+                        if (!file.empty()) {
+                            found.push_back(conditioned(file, row->condition));
+                        }
+                    }
+                    if (!found.empty()) {
+                        return GraphCollect<>::valueUnder(found, found.front().value, here, z3);
+                    }
+                    return iniFile == nullptr ? std::string() : FileService::absPathOfRelPath(
+                        DownloadTools::fixedFileName(table.downloadPrefix, component + TextTools::capitalize(kind), ".buf"), iniFile->getFolder());
+                };
+                auto ibOf = [rows, fileOf, conditioned, z3](const ModObj& slot, const std::optional<Z3Predicate>& here) {
+                    std::vector<Row> found;
+                    for (const Row* row : rows(slot, IniKeywords::Ib)) {
+                        const bool null = StringTools::toLower(std::string(StringTools::strip(row->value))) == IniKeywords::Null;
+                        found.push_back(conditioned(null ? std::string() : fileOf(row->value), row->condition));
+                    }
+                    return found.empty() ? std::string() : GraphCollect<>::valueUnder(found, found.front().value, here, z3);
+                };
+                auto formatOf = [iniFile](const std::string& value) {
+                    const std::string resource = IniNamingTools::boundResource(value);
+                    const auto& templates = iniFile->getIfTemplates();
+                    auto found = templates.find(resource);
+                    return (found == templates.end() || found->second == nullptr) ? std::string()
+                        : StringTools::toLower(found->second->firstVal(IniKeywords::Format).value_or(""));
+                };
+
+                auto resolve = [=, &run](const Z3Predicate* query) {
+                    VGMergeGroupConfig config;
+                    std::optional<Z3Predicate> here;
+                    if (query != nullptr && z3 != nullptr) {
+                        here = GroupCollector::combineQueries(*query, Z3Predicate::trueValue(*z3), z3);
+                    }
+                    for (const F::Component& component : table.components) {
+                        VGMergeComponentFiles files;
+                        files.spec.name = component.name;
+                        if (modType != nullptr && modType->vgRemaps != nullptr) {
+                            files.spec.remap = modType->vgRemaps->get({source, component.name, run.toModName, std::string("")},
+                                                                      {fromVersion, toVersion}, false).value_or(VGRemap{});
+                        }
+                        files.blendPath = filesOf(component.name, "blend", IniKeywords::Vb1, here);
+                        files.positionPath = filesOf(component.name, "position", IniKeywords::Vb0, here);
+                        files.texcoordPath = filesOf(component.name, "texcoord", IniKeywords::Vb1, here);
+                        config.components.push_back(std::move(files));
+                    }
+                    for (const auto& [slot, target] : slots) {
+                        const std::string ib = ibOf(slot, here);
+                        if (!ib.empty()) {
+                            VGMergeObject object;
+                            object.srcPath = ib;
+                            object.members = {{slot.first, ib}};
+                            config.objects.push_back(std::move(object));
+                        }
+                        for (const Row* row : rows(slot, IniKeywords::Ib)) {
+                            if (formatOf(row->value).find("r16") != std::string::npos) {
+                                config.ibBytesPerIndex[fileOf(row->value)] = 2;
+                            }
+                        }
+                    }
+                    return config;
+                };
+
+                const std::string MergeType = "merge";
+                auto* builder = run.keep(std::make_unique<VGMergeGroupResBuilder>(source + run.toModName + "Buffers", resolve, iniFile));
+                GroupCollector::ByGraph<GroupCollector::ByGraph<std::string>> srcRegs;
+                GroupCollector::ByGraph<tsl::ordered_map<std::string, GroupCollector::ResEdit*>> resEdits;
+                std::vector<GraphId> optional;
+                for (const auto& [kind, reg] : std::vector<std::pair<std::string, std::string>>{
+                        {"blend", IniKeywords::Vb1}, {"position", IniKeywords::Vb0}, {"texcoord", IniKeywords::Vb1}}) {
+                    const GraphId resObj(0, "", "Merged" + TextTools::capitalize(kind));
+                    BaseResEdit<>::ResEditConfig config = TemplateFixer::resEditConfig();
+                    config.filePerSection = true;
+                    srcRegs[resObj] = {{GraphId(0, first, kind), reg}};
+                    resEdits[resObj] = {{MergeType, run.keep(std::make_unique<BufReplace<>>(resObj, std::move(config), kind, std::nullopt))}};
+                }
+                // an index buffer past the first component, shifted by the ones before it -- an OPTIONAL member: a state where
+                // the slot is `null` merges the others without it
+                for (const auto& [slot, target] : slots) {
+                    if (slot.first == first) {
+                        continue;
+                    }
+                    const GraphId resObj(0, "", slot.first + slot.second + "MergedIb");
+                    BaseResEdit<>::ResEditConfig config = TemplateFixer::resEditConfig({{IniKeywords::Format, "DXGI_FORMAT_R32_UINT"}});
+                    config.filePerSection = true;
+                    srcRegs[resObj] = {{GraphId(0, slot.first, slot.second), IniKeywords::Ib}};
+                    resEdits[resObj] = {{MergeType, run.keep(std::make_unique<BufReplace<>>(resObj, std::move(config), "ib",
+                                                                                           std::optional<std::string>(target)))}};
+                    optional.push_back(resObj);
+                }
+                auto collect = std::make_shared<GroupCollector>(std::vector<std::string>{MergeType}, std::move(srcRegs), std::move(resEdits),
+                    tsl::ordered_map<std::string, GroupCollector::GroupedResBuilder*>{{MergeType, builder}},
+                    [](const std::string& sectionName) { return sectionName; }, 0);
+                for (const GraphId& resObj : optional) {
+                    collect->optionalResTypes.insert(resObj);
+                }
+                run.fixer.keepAlive(collect);
+                steps.push_back(onGroup0("bufferMerge", [collect, drawsSkin]() {
+                    EachGroup::GroupEdits edits;
+                    if (drawsSkin()) {
+                        edits.borrowed.push_back(collect.get());
+                    }
+                    return edits;
+                }));
+            }
+
+            // slotRemap: each slot onto the target's object, as the classic merge does -- the first slot of an object in the
+            // mod's own file, each later one in a copy of it. Every component's buffers onto the target's through the first
+            // component's; a recolour is bound on its slots, so its override goes
+            {
+                const Remap::RenameFunc keepName = [](const std::string& name) { return name; };
+                Remap::RemapList remap;
+                for (const F::Component& component : table.components) {
+                    for (const std::string& kind : Kinds) {
+                        std::vector<Remap::RemapTarget> to;
+                        if (component.name == first) {
+                            to.emplace_back(GraphId(0, "", kind), keepName);
+                        }
+                        remap.emplace_back(GraphId(0, component.name, kind), std::move(to));
+                    }
+                }
+                for (const auto& [slot, target] : slots) {
+                    remap.emplace_back(GraphId(0, slot.first, slot.second),
+                                       std::vector<Remap::RemapTarget>{Remap::RemapTarget(GraphId(groupOf[slot], "", target))});
+                }
+                remap.emplace_back(GraphId(0, Face.first, Face.second), std::vector<Remap::RemapTarget>{Remap::RemapTarget(GraphId(0, Face.first, Face.second), keepName)});
+                for (const ModObj& texture : textures) {
+                    remap.emplace_back(GraphId(0, texture.first, texture.second), std::vector<Remap::RemapTarget>{});
+                }
+                steps.push_back(named(run, "slotRemap", std::make_unique<Remap>(std::move(remap))));
+            }
+
+            // rename: every section its remap name
+            {
+                const auto renamer = [&run](std::function<std::string(const std::string&, const std::string&)> name) {
+                    auto* edit = run.keep(std::make_unique<GraphRename<>>(
+                        [name = std::move(name), toModName = run.toModName](const std::string& old) { return name(old, toModName); }));
+                    return run.keep(std::make_unique<GraphPartEdit<>>(edit));
+                };
+                PartEdit* fixName = renamer(&IniNamingTools::getRemapFixName);
+                ObjGroupEdit::IniEdits edits;
+                for (const std::string& obj : targets) {
+                    edits.edits[objOf(obj)] = {fixName};
+                }
+                for (const char* obj : {"position", "texcoord", "other"}) {
+                    edits.edits[objOf(obj)] = {fixName};
+                }
+                edits.edits[objOf("ib")] = {renamer(&IniNamingTools::getRemapIbName)};
+                edits.edits[objOf("blend")] = {renamer(&IniNamingTools::getRemapBlendName)};
+                edits.edits[Face] = {fixName};
+                for (const auto& entry : edits.edits) {
+                    edits.trackKeys[entry.first] = false;
+                }
+                steps.push_back(everyGroupStep(run, "rename", std::move(edits)));
+            }
+
+            // draws: each object's index buffer drawn whole where it has no draw, the ib section's off, the blend skinning every
+            // merged vertex and the vertex limit raised to them -- the most any state of the mod merges
+            {
+                Z3Context* z3 = iniFile == nullptr ? nullptr : iniFile->getZ3Ctx();
+                auto blendOf = [rows, fileOf, z3, iniFile, table](const std::string& component, const std::optional<Z3Predicate>& here) {
+                    std::vector<Row> found;
+                    for (const Row* row : rows(ModObj(component, "blend"), IniKeywords::Vb1)) {
+                        const std::string file = fileOf(row->value);
+                        if (!file.empty()) {
+                            Row conditioned;
+                            conditioned.value = file;
+                            conditioned.condition = row->condition;
+                            found.push_back(std::move(conditioned));
+                        }
+                    }
+                    if (!found.empty()) {
+                        return GraphCollect<>::valueUnder(found, found.front().value, here, z3);
+                    }
+                    return iniFile == nullptr ? std::string() : FileService::absPathOfRelPath(
+                        DownloadTools::fixedFileName(table.downloadPrefix, component + "Blend", ".buf"), iniFile->getFolder());
+                };
+                auto vertices = [rows, blendOf, table, first]() {
+                    auto total = [&](const std::optional<Z3Predicate>& here) {
+                        long long sum = 0;
+                        for (const F::Component& component : table.components) {
+                            const std::optional<std::size_t> lines = BufFile::linesOf(blendOf(component.name, here), table.blendStride);
+                            sum += (lines.has_value() && *lines > 0) ? static_cast<long long>(*lines) : component.vertexCount;
+                        }
+                        return sum;
+                    };
+                    const std::vector<const Row*> branches = rows(ModObj(first, "blend"), IniKeywords::Vb1);
+                    if (branches.empty()) {
+                        return total(std::nullopt);
+                    }
+                    long long most = 0;
+                    for (const Row* row : branches) {
+                        most = std::max(most, total(row->condition));
+                    }
+                    return most;
+                };
+                steps.push_back(onGroup0("draws", [&run, vertices, targets, table]() {
+                    const std::string count = std::to_string(vertices()), stride = std::to_string(table.positionStride);
+                    auto fill = [&run](const std::string& key, const std::string& val) {
+                        return run.keep(std::make_unique<GraphPartEdit<>>(run.keep(std::make_unique<RegFillMissing<>>(
+                            key, RegFillMissing<>::makeFillMissing(key, val), RegFillMissingMode::BottomCover))));
+                    };
+                    auto newVals = [&run](std::vector<std::pair<std::string, std::string>> vals, bool addNew) {
+                        std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>> specs;
+                        for (auto& [key, val] : vals) {
+                            specs.emplace_back(key, RegNewVals<>::NewValSpec(RegNewVals<>::NewVal(val)));
+                        }
+                        auto edit = std::make_unique<RegNewVals<>>(std::move(specs));
+                        edit->addNewKVPs = addNew;
+                        return run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::move(edit))));
+                    };
+                    auto* drawFill = run.keep(std::make_unique<RegFillMissing<>>(
+                        IniKeywords::DrawIndexed, RegFillMissing<>::makeFillMissing(IniKeywords::DrawIndexed, "auto"), RegFillMissingMode::BottomCover));
+                    drawFill->skipWhen = std::make_pair(IniKeywords::Handling, std::string("skip"));
+                    PartEdit* drawPart = run.keep(std::make_unique<GraphPartEdit<>>(drawFill));
+
+                    ObjGroupEdit::IniEdits perObj;
+                    for (const std::string& obj : targets) {
+                        perObj.edits[objOf(obj)] = {drawPart};
+                    }
+                    perObj.edits[objOf("ib")] = {run.keep(std::make_unique<RegPartEdit<>>(run.keep(RegRemove<>::of(IniKeywords::DrawIndexed))))};
+                    perObj.edits[objOf("blend")] = {newVals({{IniKeywords::Draw, count + ",0"}}, false), fill(IniKeywords::Handling, IniKeywords::Skip),
+                                                    fill(IniKeywords::Draw, count + ",0")};
+                    perObj.edits[objOf("other")] = {newVals({{"override_byte_stride", stride}, {"override_vertex_count", count}}, false),
+                                                    fill("override_byte_stride", stride), fill("override_vertex_count", count)};
+                    for (const auto& entry : perObj.edits) {
+                        perObj.trackKeys[entry.first] = false;
+                    }
+                    auto edit = std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{std::move(perObj)}, false);
+                    edit->everyGroup = true;
+                    EachGroup::GroupEdits edits;
+                    edits.edits.push_back(std::move(edit));
+                    return edits;
+                }));
+            }
+
+            // fixCalls: NNFix, once on each path before its draw
+            {
+                ObjGroupEdit::IniEdits edits;
+                for (const std::string& obj : targets) {
+                    auto* add = run.keep(std::make_unique<RegDelimitedAdd<>>(
+                        RegDelimitedAdd<>::Additions{{IniKeywords::Run, IniKeywords::NNFixPath}},
+                        RegDelimitedAdd<>::RegMap{{IniKeywords::DrawIndexed, {}}}, true, RegDelimitedAddMode::PerPath));
+                    edits.edits[objOf(obj)] = {run.keep(std::make_unique<GraphPartEdit<>>(add))};
+                    edits.trackKeys[objOf(obj)] = false;
+                }
+                steps.push_back(everyGroupStep(run, "fixCalls", std::move(edits)));
+            }
+
+            // faceSwap: the face's diffuse where the target reads it, no fix call
+            {
+                using RemapTo = RemapList<std::string, std::string>;
+                auto* remap = run.keep(std::make_unique<RegRemap<>>(std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>>{
+                    {"ps-t0", RegRemap<>::KeyRemapValue(RemapTo{table.faceReg})}}));
+                ObjGroupEdit::IniEdits edits;
+                edits.edits[Face] = {removeFixCallPart, run.keep(std::make_unique<RegPartEdit<>>(remap))};
+                edits.trackKeys[Face] = false;
+                steps.push_back(everyGroupStep(run, "faceSwap", std::move(edits)));
+            }
+            return steps;
+        }
     }
 
 
@@ -589,7 +1127,7 @@ namespace AGRemapCore {
             auto run = std::make_shared<Run>(*fixer, IniFileFixContext(parser != nullptr ? parser->getIniFile() : nullptr,
                                                                        modTypeId), toModName);
             fixer->keepAlive(run);
-            fixer->setList(list(*run, table));
+            fixer->setList(table.components.empty() ? list(*run, table) : componentList(*run, table));
             return std::shared_ptr<BaseIniFixer<>>(fixer);
         };
     }

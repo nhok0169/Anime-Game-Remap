@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicFixer::Slot</compoundname>
+    <includes refid="_g_i_m_i_classic_fixer_8h" local="no">GIMIClassicFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a368d12c60a94e59735db14ae98fed4c6" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::Slot::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Slot::name</qualifiedname>
+        <briefdescription>
+<para>the slot, eg. <computeroutput>"A"</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="160" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a0068a66b301e72d31905d26df993ce14" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::Slot::target</definition>
+        <argsstring></argsstring>
+        <name>target</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Slot::target</qualifiedname>
+        <briefdescription>
+<para>the target&apos;s object, eg. <computeroutput>"body"</computeroutput> <ndash/> a second slot onto one object is drawn from a copy of the <computeroutput>.ini</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="161" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A texture made from nothing and bound at one object&apos;s register (a <computeroutput>texAdd</computeroutput> step). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>One slot of a component of a skin, and the target object it is drawn through </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="159" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="159" bodyend="162"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a368d12c60a94e59735db14ae98fed4c6" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Slot</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a0068a66b301e72d31905d26df993ce14" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Slot</scope><name>target</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -101,7 +101,9 @@ class GIMIComponentParserTest(BaseUnitTest):
                 "[ResourceYelanTranquilBodyCIB]\ntype = Buffer\nformat = DXGI_FORMAT_R32_UINT\nfilename = BodyC.ib\n\n"
                 "[ResourceYelanTranquilBodyCDiffuse]\nfilename = BodyCDiffuse.dds\n")
 
-    def test_parser_itsListRewritten_parsesAsTheCompiledRow(self):
+    # (the compiled YelanTranquil row ran this parser until 2026-11-19; it runs GIMIClassicParser with components now, so the
+    # list handed back unchanged is compared with the same parser given no rewrite)
+    def test_parser_itsListRewrittenUnchanged_parsesAsWithoutARewrite(self):
         mod = self._bodyC()
         names = []
 
@@ -109,7 +111,7 @@ class GIMIComponentParserTest(BaseUnitTest):
             names[:] = [step.name for step in steps]
             return steps
 
-        compiled = self._fixed(None, mod)
+        compiled = self._fixed(self._P.parser(self._yelanTranquil()), mod)
         listed = self._fixed(self._P.parser(self._yelanTranquil(), same), mod)
         # downloads are off, so the list stops before the invented sections, the fills and the downloads
         self.compareList(names, ["readRecolours", "readAdoptions", "adopt", "everyFile", "notRecoloured", "noRecolours",

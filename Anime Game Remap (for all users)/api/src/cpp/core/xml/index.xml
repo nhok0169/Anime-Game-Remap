@@ -1218,6 +1218,19 @@
     <member refid="struct_a_g_remap_core_1_1_colours_1afff1a058e0df9cf7831e28ff0e347e6e" kind="variable"><name>NormalMapPurple2</name></member>
     <member refid="struct_a_g_remap_core_1_1_colours_1a1ec2c5844e3a037c723355c381993a3a" kind="variable"><name>NormalMapPurpleMin</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component" kind="struct"><name>AGRemapCore::GIMIClassicFixer::Component</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a42145450f5b67ee07b886ec65dd9aa22" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a42b4ecead7a765247202c81851d4bd6f" kind="variable"><name>modTypeName</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1ab67e8e9b0fb2c6253bed829e50934540" kind="variable"><name>vertexCount</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a1ce517b9efd62af288ba21d1d1985b79" kind="variable"><name>slots</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component" kind="struct"><name>AGRemapCore::GIMIClassicParser::Component</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component_1ae81a35f6f243abe29b87b15a335c9fae" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component_1acdcd1a2cc42e49c0a5fa22db4895b365" kind="variable"><name>modTypeName</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component_1ab145d88383dc529bcc1278fa58a4de1f" kind="variable"><name>texcoordStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component_1acd281ba7a054b6f16888803c7f7e4335" kind="variable"><name>vertexCount</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component_1ab5ccbde773a2e70014770dacc07ba3de" kind="variable"><name>slots</name></member>
+  </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config_1_1_component" kind="struct"><name>AGRemapCore::GIMIComponentFixerConfig::Component</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config_1_1_component_1ac3fbf31f6884ea7073a5eb5aeceb6313" kind="variable"><name>name</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config_1_1_component_1abc2e02f12cd1943aad220c26f9fbc09a" kind="variable"><name>modTypeName</name></member>
@@ -1546,6 +1559,26 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_file_1a2d57557ae6bee3640bd1d8ceb6d7a201" kind="variable"><name>covers</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_file_1ac9786728fffab81f65086522c7acdfba" kind="function"><name>urlPath</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_file_1afe11d40f41cb770ca48c1d7c07e2187d" kind="function"><name>fixedName</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file" kind="struct"><name>AGRemapCore::GIMIClassicParser::File</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a64c0a7c34e229338a720a21db4e30d38" kind="variable"><name>obj</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a96169d2a909af2a8db38e6ae49763bdb" kind="variable"><name>reg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1ae7fa3d7cac6aa5514a06c993429bafb7" kind="variable"><name>role</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a0d5ab59ea929882d60bb95abbc418573" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a33d17ba3838cf9567a57e48d94cd8bcf" kind="variable"><name>file</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a1b1694b69db2577ed9446f869b5db61c" kind="variable"><name>ext</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a68f0a8aa6cd723d076943272a9ce9e08" kind="variable"><name>folder</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a9b1e914b014296970eb3bdb7195a727c" kind="variable"><name>version</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a64de75f84f563a4ad83af2b2316afb96" kind="variable"><name>prefix</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a5ae5f63e1f170c4a2e40033788ecd1e3" kind="variable"><name>resourceKVPs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a6500115e0f9821dac442dea57f85d146" kind="variable"><name>refKVPs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a000b46df57f7fc18a2d825df7f179c60" kind="variable"><name>perSection</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aa7d56a57ea317598e8e684adbeb4ea64" kind="variable"><name>covers</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aa21bf9fa160c4716f1c6f68a238dbd38" kind="variable"><name>component</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a4849cd03a1d4fdf6044d2397221275ff" kind="variable"><name>texture</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a625b2f3ed9e9c0867ffb229760319018" kind="variable"><name>resource</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a0ae5c8985c9e9fad07418d7836f8bd0e" kind="function"><name>urlPath</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aad9fe9feb46355f480c58c073ecc2b27" kind="function"><name>fixedName</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_file_add_create" kind="class"><name>AGRemapCore::FileAddCreate</name>
     <member refid="class_a_g_remap_core_1_1_file_add_create_1ad7084090c09bd3eacd9c5850ed643bfa" kind="typedef"><name>Base</name></member>
@@ -1949,6 +1982,38 @@
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_api_normalizer_1a0052c4d53414de3e70b7437743732df2" kind="typedef"><name>Sections</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_api_normalizer_1a532ad5979d48f6a8fe84b55b8d0556cd" kind="function"><name>normalize</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_api_normalizer_1aa091af14b7989bf9ff5f998e2c818a59" kind="function"><name>normalize</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer" kind="class"><name>AGRemapCore::GIMIClassicFixer</name>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a12675a420189f7c065388c1aaf0ef1e7" kind="typedef"><name>Step</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kind="typedef"><name>Steps</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kind="typedef"><name>Splits</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a577b4ed2c0d6dbd1689b9d6663e941bb" kind="typedef"><name>RegValCheck</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" kind="typedef"><name>ObjRegs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" kind="typedef"><name>ObjRemaps</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1aad3cfbd5cac8d64daaad66d33c23be38" kind="typedef"><name>ObjPaths</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abfabbf376550a26be551be3e233994f2" kind="typedef"><name>ObjVals</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a6ef0a70016577c50c0a11fb399e8774c" kind="function"><name>GIMIClassicFixer</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kind="function"><name>fixer</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1ace31132c5a48d67ab3f39cf0e3e2c507" kind="function"><name>without</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a60c9780e4b96bb1386ccbdb111864eaf" kind="function"><name>oneToOne</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a279ce32bd5d4c8e1e08f297347cd4070" kind="function"><name>targetsOf</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser" kind="class"><name>AGRemapCore::GIMIClassicParser</name>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a6977e66d459abfa75149bd23083ac7e4" kind="typedef"><name>Step</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ac754ea240892da12f5a4adc9b1c7b2d2" kind="typedef"><name>Steps</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a45eb57d59174188b85b605a1077016ab" kind="typedef"><name>KVPs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" kind="typedef"><name>Files</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae3752630e59e5b119c747f84ce00d30c" kind="typedef"><name>Rewrite</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ad152bc5093e7bcc96e5ae45425077d32" kind="variable"><name>FilesVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8215a5f3101f5d267f00dadb0229c699" kind="variable"><name>RecolourOnlyVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a32c1d39691b770810eee0e0eacd0cbe6" kind="variable"><name>NeedsModelVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae66ff3a51e414664b91917a8675e1d63" kind="variable"><name>OwnOverridesVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8faee16d617645a3f0cd895ae65bfc61" kind="variable"><name>InventedVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1add57fe4bc3e0ae9ce028823f72af71de" kind="variable"><name>ToggledBoundVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1acf63857a48b19cc2242be2b726c76d18" kind="function"><name>files</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a125414560c0e357b898559b38fb5483c" kind="function"><name>parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1abbeca3738f31f06b06cb394c6d8bab8e" kind="function"><name>bindingParser</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a0565575301af3af90369dadf0797e18d" kind="function"><name>GIMIClassicParser</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config" kind="struct"><name>AGRemapCore::GIMIComponentFixerConfig</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config_1a79c25ff858d93f249c7c0a2c03bb257e" kind="enum"><name>SourceLayout</name></member>
@@ -5350,6 +5415,13 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_obj_regs_1a64060410282c6cd52a66ca05bc68988a" kind="variable"><name>normalMapReg</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_obj_regs_1ad12d9792997566917b81a72f91343ecc" kind="variable"><name>coverRegs</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs" kind="struct"><name>AGRemapCore::GIMIClassicParser::ObjRegs</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs_1abf9f8c181e59aa2cbd8ba58e0e5e35ab" kind="variable"><name>obj</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs_1a1eceea76de4d02d52c9013df1b00dd34" kind="variable"><name>diffuseReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs_1a1d57a680e9b07f61293b3bfc60ae9992" kind="variable"><name>lightMapReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs_1a93c69d45be24006a4751a47a41f27508" kind="variable"><name>normalMapReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs_1a27e37da512b3ef4921615da4c1e29bbd" kind="variable"><name>coverRegs</name></member>
+  </compound>
   <compound refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_open_match" kind="struct"><name>AGRemapCore::RemapIniRemover::OpenMatch</name>
     <member refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_open_match_1aa60a949f198e69fd877cba994b7c98f3" kind="variable"><name>sideChar</name></member>
     <member refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_open_match_1a1068d0e1ab1e02f24fd478f03cf2fa3d" kind="variable"><name>minSideChars</name></member>
@@ -5752,6 +5824,170 @@
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a03ac251dccf489b73a67f92e34c2c891" kind="function"><name>getSectionTargetsBySectionNames</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ad0701195b03652eb217f0f84ce684e75" kind="function"><name>getSectionTargetsByKVPs</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa42b258f9101275ffc3f63372a62312d" kind="function"><name>createDownloadResource</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser" kind="class"><name>AGRemapCore::GIMIClassicParser::Parser</name>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aec773e1a43f68535ccc41890e72d76b0" kind="variable"><name>drawnObjs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a33fc7d3ec5fbafafcf2828923902461e" kind="variable"><name>files_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a652cc8f1386fcc167120b64cfbb86bcc" kind="variable"><name>positionStride_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a1b68a9aefa76dcf70379961d3cbf4165" kind="variable"><name>vertexCount_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a10d5be3d73fb88febea548a13841eae4" kind="variable"><name>classifier_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aac62da4b3611f771335dc43d38c1952b" kind="variable"><name>kept_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a6741e1ffc63bed7e3a752a2b6fbf6ecb" kind="variable"><name>adoptedSections_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aa922eb60ba44ed06ac9dd1c340d15e43" kind="variable"><name>adoptedGraphs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a057d11f6abbd684c586e43ccd0b8c308" kind="variable"><name>fills_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a27d384ece49075e9d9292ad6d80e1248" kind="variable"><name>fillParts_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a39a8f00d1b12803fcc669e490700fd12" kind="variable"><name>recolourZ3_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1afee2151489d5279d18579eafd8ebccdc" kind="variable"><name>recolourTemplates_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a7b202eb7c15bdc5ee7713053247a2a6e" kind="variable"><name>recolourAdds_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ae0bbdbca13399050959866486c41feef" kind="variable"><name>recolourRemoves_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a74da4121a5a61e145bad6554239d9229" kind="variable"><name>recolourParts_</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1a2f48807a2a489d9c2574678e1c476f20" kind="variable"><name>classifiers_</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1ad4c59de790a96195e567479f915d7489" kind="variable"><name>steps_</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1a9071dc087e11e396e9862b9124ae2ac1" kind="variable"><name>resEdits_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab2c830ccd80791c931b3088c439ab531" kind="variable"><name>modObjs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a058f547d674c01eba2c7bc321549a6f6" kind="variable"><name>components_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a611b434e5482969173ed33123c0989a7" kind="variable"><name>downloadResourceGraphs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ae6b0bb4502d852ef6b687d54eb28ce01" kind="variable"><name>sectionTargets_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1af4d62b687383ffdaa732dc3660e568b5" kind="variable"><name>globalGraph_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a993cae5045a8ec4a45399057e9afaa28" kind="variable"><name>downloadsAdded_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1af127a08f7ada0b3ae22d92f4ebebb00d" kind="variable"><name>declaredResources_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a85dcfef1950305fa162d7c9b4848ff6a" kind="variable"><name>createdDownloadResources_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1acd3052cd4fa62d20911bbddc9dcfecc6" kind="variable"><name>config_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a9499885e6c60e97ab8591ed20aba18ff" kind="variable"><name>nameClassifier_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a9cee771b1a801bcb05b4e847579bcf02" kind="variable"><name>nameClassifierModObjs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1afaf96ae53d5efa955e635544e95d87d0" kind="variable"><name>defaultClassifier_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a83a96ccac211bb8c787789437c14f645" kind="function"><name>Parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aea1b9b77622c804dff082c27da612d1c" kind="function"><name>getSectionTargets</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a4808b0f1b11a6c625433a6d06285e891" kind="function"><name>keepAlive</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a041db7361dd94e56929d0a62c3c7f9b0" kind="function"><name>setList</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a6a3f0fbac3eb8065f8ba2d5d1a84b7e1" kind="function"><name>list</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a58c9f5a2b19d86b25158a40fefda6578" kind="function"><name>TemplateParser</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1aafd0c7ad2d07f52953ef48725eca4027" kind="function"><name>TemplateParser</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1ae776667cf96a60f5e22cad89b53a002d" kind="function"><name>ownClassifier</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1a93f8d58e7ebf7ab830a7867b567a1d47" kind="function"><name>ownStep</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1af3e447ad291d02c1e45ed5f982bbdbe5" kind="function"><name>ownResEdit</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" kind="function"><name>addCommandEdit</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0785ce8b232e98af49e87b00552310c6" kind="function"><name>resourceNamed</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a10cc2ae684b6aee36b4d4a9e61215b08" kind="function"><name>ctx</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a3c71864c8c229192681fba356e5249a8" kind="function"><name>setCtx</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a02aa67871bc35ecd5384d95cbbd7e0c4" kind="function"><name>modObjs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a41a9cb3da08d35ffa0371abf6e7cfb7f" kind="function"><name>setModObjs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a43a371e19b03ad649120b1b739134fa3" kind="function"><name>components</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1adf0464695cf8ad479cd856e4a421034b" kind="function"><name>commandGraphs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0b644ba7cf8f4d167cbae687cc8d5d1e" kind="function"><name>getCommandGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1afc2f05b03d626573379fd8858e37cabe" kind="function"><name>downloadResourceGraphs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a05990d79063feb8facae3fe02708a9a9" kind="function"><name>sectionTargets</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a6fed38a2bec628aa660319780fc2a74f" kind="function"><name>globalGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a26eaf33a9c300acab37eb66b0585dca9" kind="function"><name>setGlobalGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a083a1561b57ad97a7fb9aea4aceb9a8e" kind="function"><name>config</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a77f4e4da6c9789cd1b8a82501a84a4b3" kind="function"><name>removeAddedIfTemplates</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1abc36a50d63ad2e59b253c6a0b6d8a502" kind="function"><name>clear</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac22324b76b95548793b1798643f5aa1a" kind="function"><name>buildGlobalGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a50d9fe2f57d6f4c6c5740d1d1eaa2831" kind="function"><name>parseCommands</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab2eff683d711f883156579a029520e29" kind="function"><name>getDownloads</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a1792834b091a543ca60fcb4bdbddeb01" kind="function"><name>setDrawKey</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a27895944be3dd9390942b089bffcf635" kind="function"><name>setDownloadAltRegs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1abc4387d9540e9848db9e8e006b348cbe" kind="function"><name>drawsBeforeBound</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a6f94ad8c346904fecbbe75e926113c6a" kind="function"><name>addDownloads</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac8119931260c037232ded5a5b148335f" kind="function"><name>setupDownloads</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a4d47b3d737fe7e557909cadc38853b70" kind="function"><name>editCommands</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a41035517148c12da0d81f4624dd3bcab" kind="function"><name>runCommandEdits</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a31c29bf008545fd60c087cc9079daa45" kind="function"><name>readDeclaredResources</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1af93c15b04646ae2e057a3e907f47757f" kind="function"><name>parse</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a2e9dec1775a77fc8057658cae1952b10" kind="function"><name>variables</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad9f986a7757c6a5a64a900d78421c9ce" kind="function"><name>decide</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a35730d40eb24923de751b725f24876a9" kind="function"><name>edit</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad9b14cbe06c9f54413ec6df7afea9a20" kind="function"><name>bindingOf</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a697167a07f6570a498ca813aed6cd9d5" kind="function"><name>readRecolours</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a0e3522c84249a0f6b6834156ea0a506b" kind="function"><name>objIdentity</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ac7f0c8387382c92aeb4b7f22d548fa63" kind="function"><name>fileGivenAway</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a4903a6956e357c89d43e964f016fdfc2" kind="function"><name>readAdoptions</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ab665f058b56240b0fd45be857140a56f" kind="function"><name>adopted</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ac1da5b40c727e834bb93af0df722b9c8" kind="function"><name>adopt</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a2a673c58aaa4d2b467e532b4eaf7c6a7" kind="function"><name>sectionsIn</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1acbd9e42a1d7ada193c4465236beed536" kind="function"><name>notUndrawn</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1abfc73ccc20490fe0581187eddde0cbb8" kind="function"><name>notSiblingSupplied</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1af014d37faabcd181010cbd78e013417f" kind="function"><name>notUnneeded</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a0fb86a6ec9d5594954d66b89c1ca8f19" kind="function"><name>nothingToRemap</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ae7948136418f680e45ed41c9f753b4a7" kind="function"><name>recolourOnly</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a08a83daf4b8efd467d965a657feb0a7f" kind="function"><name>recordOf</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad0b862cab5e5f10a140eb03ee4f6f1ea" kind="function"><name>referencedFiles</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aa86a18bd14b5bd08e68bfc6b8c686151" kind="function"><name>invent</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a8e4603fd0b4390cb493796ca0e6a5f3d" kind="function"><name>fill</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a35a08a7401f747a4a57506944ba45bf1" kind="function"><name>rootOf</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a028f8a7f2173657ba0825aa64a2d1efe" kind="function"><name>addAtTop</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a6c6cb0ce7e4f196eaa6445631bb8e076" kind="function"><name>bindPlain</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a7a982ad0428970730761dbc9873e2889" kind="function"><name>toggledBound</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1af538caf70287b8ef62c88f9ae3322558" kind="function"><name>bindToggled</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a757a7a50785ea3aaab986cd3244f966d" kind="function"><name>declareRefs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad16c6177e27087c64487d3ea0ed2ba04" kind="function"><name>inventSection</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a99409a991ca589bb44c4d3113ed28077" kind="function"><name>refreshComponents</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a4f404993643717c8ed74c68eeee5e6a4" kind="function"><name>nameClassifier</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a4563445bef801d8c45021bde2626eaa3" kind="function"><name>resolveObjTargetFuncs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a03ac251dccf489b73a67f92e34c2c891" kind="function"><name>getSectionTargetsBySectionNames</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ad0701195b03652eb217f0f84ce684e75" kind="function"><name>getSectionTargetsByKVPs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa42b258f9101275ffc3f63372a62312d" kind="function"><name>createDownloadResource</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a2939c4ae2ef205b291cc5b0b845a1831" kind="function"><name>keySets</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a149f67b0e09f29ecfce8f7858ea2d0a1" kind="function"><name>carryCondition</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1add983def778fb7c3c69d600b0729afb2" kind="function"><name>sectionWith</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a7033936b052a9eae57d2f89527afd736" kind="function"><name>notRecoloured</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aa0bf62f4be97ac5cb02fb421199d6fc5" kind="function"><name>hashKeysOf</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a70b40eb53dead1af71cdc3b9485ee5c4" kind="function"><name>addBound</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ac9fbb1fd38a1e7c884253ecef7da2087" kind="function"><name>skipsBindCheck</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a8aafe13c234d7851e4e30358db55a098" kind="function"><name>linkedInis</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a4897555be933648c7a292024925c2287" kind="function"><name>drawsMesh</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6e7bdddda5e084e85c129b2c905c08f0" kind="function"><name>siblingDrawsMesh</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a0554b0b2f02819e83939097f47fed3d2" kind="function"><name>bindsPosition</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3a7bb1f50f7d300520cbb6bfd48a91bd" kind="function"><name>adoptSection</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a29aff38a23eb2a757d2078199299583d" kind="function"><name>adoptedCopies</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6d3fa2adc04ea4ed687ca98cf8c7488f" kind="function"><name>siblingBindsPosition</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3e5f7e78966d0cc939f15b9a4e82d71c" kind="function"><name>declareSiblingRefs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3fc4244542611dc48532f66b1aa0358e" kind="function"><name>bindTextureOverrides</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a778d0cc17389d374a2da6af84ba93db3" kind="function"><name>targetsBindSomething</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ae5932df071fea74474a5b74488b2fa18" kind="function"><name>collectParseResult</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3565cfb9279721599d8a44e18e9b5976" kind="variable"><name>PositionHashKey</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ae91f6060e5a56405822218ee3f02319c" kind="variable"><name>TexKeyPrefix</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6508a0d6fd6fe9d62660ccd5ea819507" kind="variable"><name>textureBindings_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a7525f8476269c5acb40e6b9d60720316" kind="variable"><name>siblingRefs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af5aef7e5954693200445f21597737100" kind="variable"><name>adoptedRefs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af7441997882e695403498e986a8c49dd" kind="variable"><name>refGraphs_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1aecf42f23e28297fea772ffe5f1ce975b" kind="variable"><name>siblingRefDecls_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a45f60ff69bfdf6397eefca7bfd3a14f0" kind="variable"><name>ownTextureOverrides_</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1a09679e6aa755849e297486e07cda0591" kind="variable"><name>ctx_</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1aebb5b32ffe49af7468301a1340ec1011" kind="function"><name>textureOverrides</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a19eaf48948e6c2f6e0d2e265d610eff8" kind="function"><name>defaultConfig</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab58845342b6264ddb068766b5205a509" kind="function"><name>classifyByTextureOverrideName</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a46c31c873379fc81e47939cb61d58be4" kind="function"><name>fileResult</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a4085ef398c3e983abe87f812ba94ea80" kind="function"><name>textureKeysOf</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a9d4e3358156d39934b98789a370c5066" kind="function"><name>adoptable</name></member>
+    <member refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kind="typedef"><name>GroupEdit</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa2c3f7738f47a6f629628e65f7028236" kind="typedef"><name>Base</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a1498c57d0ba299a4187dfce4ed1c82ee" kind="typedef"><name>GraphGroup</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa40bfb87502b1e568ca5cb2d1ce41322" kind="typedef"><name>ModObj</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a57a1473dadd837de24c8399c861bcc93" kind="typedef"><name>ModObjHash</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab644207987a27f3cb4fabf9db208aa3e" kind="typedef"><name>Section</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a4d724e79fc1cc365dc77acca086e61de" kind="typedef"><name>ContentPart</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a2a37ddc9dc439b733eb0fec9ce882c61" kind="typedef"><name>Colouring</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ae6074f2ee408e1168b2ec854b9368cf2" kind="typedef"><name>Graph</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a4575eac6ccaa93070272d3c25ab155f0" kind="typedef"><name>Context</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab6facad22b15acdebe586f28ba567aff" kind="typedef"><name>DownloadData</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kind="typedef"><name>Classifier</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ae6417d7ed1fa0dd9bc1593e7ff4556c9" kind="typedef"><name>ObjTargetFunc</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a952103f7dae7788e0c625a56022c8ce6" kind="typedef"><name>DownloadNeeds</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a4ca732caa1a88bfd18f58467c20125c4" kind="typedef"><name>Downloads</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a6cdd1230ad02993646ae415e0690fadd" kind="typedef"><name>ResourceGraphs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a72fa868940fbb82658a084357c5889b3" kind="typedef"><name>NameClassifier</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7c35bf4324ada87fee9ecbc35fc37113" kind="typedef"><name>GraphMapEntry</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa16ee63543137b037ff10380059ee72a" kind="variable"><name>objTargetFuncs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a25483cc4ddfb668103f3d46f70b233d1" kind="variable"><name>downloads</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0fd5972e2aaea4546b553af51b636cd4" kind="variable"><name>commandEdits</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a5342780700a58b2fb12fcd5a34a179c9" kind="variable"><name>deferCommandEdits</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a9884e677c16b9e934cff106b86dbf93f" kind="variable"><name>makeGlobalGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ad9484497843f074cde878b26feacdc62" kind="variable"><name>disjointModObjs</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a8db822664e08465ba2cfeeef2f3db859" kind="variable"><name>trackKeys</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a2ecb6aa4174c9c42985685c3facf61ad" kind="variable"><name>keysToTrack</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac66dc3a01891b7a401699f2b8790b91d" kind="variable"><name>addedIfTemplateNames</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1abf64a35474cac7a31afb0b03d457f27a" kind="variable"><name>objIdentityKVPs</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_parser_1_1_parser_config" kind="struct"><name>AGRemapCore::GIMIParser::ParserConfig</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_parser_1_1_parser_config_1ae549e37bc6608691558c43ff3911d9b1" kind="variable"><name>classifier</name></member>
@@ -6214,6 +6450,13 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1afe8815482b80cdd42189ad9572b00b4b" kind="function"><name>RegRef</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1a034c37676f58f5eb3f788581ae25c190" kind="function"><name>RegRef</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref" kind="struct"><name>AGRemapCore::GIMIClassicFixer::RegRef</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1a6e2595614fb629be544976580f67a0e8" kind="variable"><name>reg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1ae35176f2abd758b2917c05955c473a31" kind="variable"><name>check</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1a15f5c683d7f6d8c8b0bf089154348dd2" kind="function"><name>RegRef</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1ae411192ff1ab40fd33c99307fa9de79f" kind="function"><name>RegRef</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1ac34af69b28e68e501d2fd5c07852c13d" kind="function"><name>RegRef</name></member>
+  </compound>
   <compound refid="class_a_g_remap_core_1_1_reg_remap" kind="class"><name>AGRemapCore::RegRemap</name>
     <member refid="class_a_g_remap_core_1_1_reg_remap_1a147bf1b1d7cbb98b5446bf87bed2d5aa" kind="typedef"><name>Base</name></member>
     <member refid="class_a_g_remap_core_1_1_reg_remap_1a01ee883edb8072b4d94eabaed3784870" kind="typedef"><name>ContentPart</name></member>
@@ -6233,6 +6476,12 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a94efb72005f0d7d2009e83fd8d9fe281" kind="variable"><name>to</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a14823bd62d7d0efbe1f5526ea5685a0b" kind="variable"><name>keepIfNoneMatch</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a27859b4193a7418673ae6ff42b582276" kind="function"><name>RegRemapRule</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule" kind="struct"><name>AGRemapCore::GIMIClassicFixer::RegRemapRule</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1aebf0520b7672ba0946cc8a7c81ec0562" kind="variable"><name>from</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a323156bfdbb00f1bd1407661a8a2e8cf" kind="variable"><name>to</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a85ed7a0ada6a64171659c9026c890e94" kind="variable"><name>keepIfNoneMatch</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a8005e1350b9ee36deac7a54548edb089" kind="function"><name>RegRemapRule</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_reg_removal" kind="struct"><name>AGRemapCore::WWMIFixerConfig::RegRemoval</name>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_reg_removal_1abf23b4cd415aeb45730fa62069145150" kind="variable"><name>reg</name></member>
@@ -7436,6 +7685,18 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config_1_1_slot_1a6c1989a807b4ec7842b27141bd4eff23" kind="variable"><name>textureDonor</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config_1_1_slot_1a4008010b29129ae920f37df079d1bb98" kind="variable"><name>donorNormalMap</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot" kind="struct"><name>AGRemapCore::GIMIClassicFixer::Slot</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a368d12c60a94e59735db14ae98fed4c6" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a0068a66b301e72d31905d26df993ce14" kind="variable"><name>target</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot" kind="struct"><name>AGRemapCore::GIMIClassicParser::Slot</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1afe296fe2a0c6614b819b13ec33e217c4" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a10ba61cec11d77d8242b24367b310d65" kind="variable"><name>index</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1aa0377b0053bfe8c51f390c513fa16623" kind="variable"><name>diffuseReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a9d60c51ac4728cc742a79a87b805ec9d" kind="variable"><name>lightMapReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a6ea11c008529501ff23fd23909a3f1f8" kind="variable"><name>normalMapReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a0df80b7375cfc355d6e7b7b6cf9c8ae4" kind="variable"><name>donor</name></member>
+  </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config_1_1_slot" kind="struct"><name>AGRemapCore::GIMIMergeFixerConfig::Slot</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config_1_1_slot_1a380f992221311764e7e65ea1b0ab1eb0" kind="variable"><name>name</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config_1_1_slot_1acf808a2381d511005662ead192b6d702" kind="variable"><name>index</name></member>
@@ -7614,6 +7875,43 @@
     <member refid="class_a_g_remap_core_1_1_syntax_err_1a0d391fcf0679c2680cd00b79ea0b989d" kind="function"><name>token</name></member>
     <member refid="class_a_g_remap_core_1_1_syntax_err_1aa72b5a1383f393a7d42a6c8345dcd50b" kind="function"><name>process</name></member>
     <member refid="class_a_g_remap_core_1_1_syntax_err_1a2aed93517ee600aff3bd50a7c4630c27" kind="function"><name>buildMessage</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" kind="struct"><name>AGRemapCore::GIMIClassicFixer::Table</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aac78cac56f58c8d3f3b3b10dbb4ef2f3" kind="variable"><name>splits</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cfc5ff2e6be92e54417a58054d3914b" kind="variable"><name>hiddenObjs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1f64fe7caab8ecac6a24b5fba3349517" kind="variable"><name>copyPreamble</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" kind="variable"><name>positionEdit</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" kind="variable"><name>texEdits</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" kind="variable"><name>removeRegs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" kind="variable"><name>srcRemoveRegs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5c0c59d730ff6fea1574280942aff5d1" kind="variable"><name>removeFixCallPaths</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" kind="variable"><name>remapRegs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" kind="variable"><name>srcRemapRegs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" kind="variable"><name>fixCalls</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" kind="variable"><name>newVals</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" kind="variable"><name>texAdds</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" kind="variable"><name>components</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1accfc73413c919b21f5ff87044c5b530e" kind="variable"><name>downloadPrefix</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" kind="variable"><name>bands</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" kind="variable"><name>faceReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" kind="variable"><name>positionStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" kind="variable"><name>blendStride</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table" kind="struct"><name>AGRemapCore::GIMIClassicParser::Table</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a4eedc8f76e626db5afa0bf672ba4c617" kind="variable"><name>modTypeId</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a1a016c619cb001802f3d38692b06dbb8" kind="variable"><name>folder</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1af80ba0a1a371b5412102a122c13aa696" kind="variable"><name>version</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a0a58d128474e315d808f423e6bdbdc4e" kind="variable"><name>prefix</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a56e801e362b3647eb2c1b7be56e2ecf2" kind="variable"><name>drawnObjs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a290dcd1541c05c53b4a23427aea1acd1" kind="variable"><name>texcoordStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a3c2fb151b624a41ddc336fff9b100928" kind="variable"><name>objRegs</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1ad33529bc1b7e8942360d6db15fcc5b97" kind="variable"><name>objsWithoutLightMap</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a82e19064395a4f7670456ea6d67b0802" kind="variable"><name>face</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a4d6cdd6d4ae5fcd2bb3d1638c9d77ce9" kind="variable"><name>faceVersion</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a6ab6718e2a10b3746bf98379d172a8a8" kind="variable"><name>facePrefix</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a4ba5a274ec3ab96dccbd53b7de85a18d" kind="variable"><name>positionStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a491f7d8f40b663f30232ca1f0f80c08e" kind="variable"><name>blendStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a83125053eaa3137fa0d42687fbe63333" kind="variable"><name>components</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag" kind="struct"><name>AGRemapCore::ShaderFilterTags::Tag</name>
     <member refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag_1a261b38f62b034dfc2f216f8f138da783" kind="variable"><name>shaderHash</name></member>
@@ -7830,6 +8128,12 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1a688de14fd893adbcdd07a136175f9407" kind="variable"><name>name</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1ad87e44b040e7f1a87e725f9c0df5ecc9" kind="variable"><name>creator</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add" kind="struct"><name>AGRemapCore::GIMIClassicFixer::TexAdd</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a4860b3daaca2bc813f6845c85ef8ac43" kind="variable"><name>obj</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1aff9d4ae339ad4011c60857eef97c9794" kind="variable"><name>reg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a28dee61320ad025caefb750960190752" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a5fddddaf2f381f40f9143ed24c9bab8e" kind="variable"><name>creator</name></member>
+  </compound>
   <compound refid="class_a_g_remap_core_1_1_tex_cache" kind="class"><name>AGRemapCore::TexCache</name>
     <member refid="class_a_g_remap_core_1_1_tex_cache_1ad01183dba750034a7075dea760f9affe" kind="variable"><name>DefaultMaxBytes</name></member>
     <member refid="class_a_g_remap_core_1_1_tex_cache_1ac0fd385a2330a9585978bcaabde81622" kind="variable"><name>enabled_</name></member>
@@ -7961,6 +8265,16 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_edit_1aca238bf13fca5e04fb6431052df80f41" kind="variable"><name>srcObj</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_edit_1a9463450d0dedc61f198b9e1d7930b00c" kind="variable"><name>toReg</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_edit_1a151dd2dd445a71018b861fd8096993d6" kind="variable"><name>check</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit" kind="struct"><name>AGRemapCore::GIMIClassicFixer::TexEdit</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aaa570ced9e9563399a8a8a7d31ba8070" kind="variable"><name>obj</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a15d089abfb37009953e6a9e6bc48bd5c" kind="variable"><name>reg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a29887207ad5b64a0a32179d9c552ae73" kind="variable"><name>name</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1ab22348c4fef2b7db58d168c08225a781" kind="variable"><name>filter</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a89700a03ac60055d421b45eb9f6544bd" kind="variable"><name>compress</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a0147bbb942e2009a368ebddb31a0cb22" kind="variable"><name>srcObj</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aec5bace9d48cb5eb3edd209d0c031864" kind="variable"><name>toReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a2eae53ddc506668494ea401d09047784" kind="variable"><name>check</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_tex_edit" kind="struct"><name>AGRemapCore::WWMIFixerConfig::TexEdit</name>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_tex_edit_1aa2a51164b18ef44442731a6aa760b7f5" kind="variable"><name>role</name></member>
@@ -8228,6 +8542,10 @@
     <member refid="class_a_g_remap_core_1_1_tint_transform_1a8ddce98b08f3b666114e48deb633a37f" kind="function"><name>TintTransform</name></member>
     <member refid="class_a_g_remap_core_1_1_tint_transform_1aa55c4dab829e81b8748e5cdd4264b1e5" kind="function"><name>transform</name></member>
     <member refid="class_a_g_remap_core_1_1_base_pixel_transform_1ada1e4712b98b74fe2510220d3609d5c4" kind="function"><name>operator()</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled" kind="struct"><name>AGRemapCore::GIMIClassicParser::Toggled</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1aab114913ff62501aed78c600edd4ab70" kind="variable"><name>recolour</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1a8e832e8e0f36627767a3ec8b2cd6eb0e" kind="variable"><name>download</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_toggle_list" kind="struct"><name>AGRemapCore::WWMIFixerConfig::ToggleList</name>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_toggle_list_1a48a479eb46a3d8311b32b2c284bee10e" kind="variable"><name>name</name></member>
@@ -9673,6 +9991,8 @@
   </compound>
   <compound refid="_ganyu_twilight_fixer_8h" kind="file"><name>GanyuTwilightFixer.h</name>
   </compound>
+  <compound refid="_g_i_m_i_classic_fixer_8h" kind="file"><name>GIMIClassicFixer.h</name>
+  </compound>
   <compound refid="_g_i_m_i_component_fixer_8h" kind="file"><name>GIMIComponentFixer.h</name>
   </compound>
   <compound refid="_g_i_m_i_merge_fixer_8h" kind="file"><name>GIMIMergeFixer.h</name>
@@ -9852,6 +10172,8 @@
   <compound refid="_ganyu_parser_8h" kind="file"><name>GanyuParser.h</name>
   </compound>
   <compound refid="_ganyu_twilight_parser_8h" kind="file"><name>GanyuTwilightParser.h</name>
+  </compound>
+  <compound refid="_g_i_m_i_classic_parser_8h" kind="file"><name>GIMIClassicParser.h</name>
   </compound>
   <compound refid="_g_i_m_i_component_parser_8h" kind="file"><name>GIMIComponentParser.h</name>
   </compound>

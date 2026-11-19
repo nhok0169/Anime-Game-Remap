@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicParser::Toggled</compoundname>
+    <includes refid="_g_i_m_i_classic_parser_8h" local="no">GIMIClassicParser.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1aab114913ff62501aed78c600edd4ab70" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_recolour" kindref="compound">GIMISteps::Recolour</ref></type>
+        <definition>GIMISteps::Recolour AGRemapCore::GIMIClassicParser::Toggled::recolour</definition>
+        <argsstring></argsstring>
+        <name>recolour</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Toggled::recolour</qualifiedname>
+        <briefdescription>
+<para>the recolour </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="311" column="37" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="311" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1a8e832e8e0f36627767a3ec8b2cd6eb0e" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Toggled::download</definition>
+        <argsstring></argsstring>
+        <name>download</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Toggled::download</qualifiedname>
+        <briefdescription>
+<para>the <computeroutput>RemapDL</computeroutput> resource bound at its register before it </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="312" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="312" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A toggled recolour that replaces a download: the recolour, and the download it replaces. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AGRemapCore::GIMIClassicParser::Toggled</label>
+        <link refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>recolour</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::GIMISteps::Recolour</label>
+        <link refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_recolour"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="310" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="310" bodyend="313"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1a8e832e8e0f36627767a3ec8b2cd6eb0e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Toggled</scope><name>download</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1aab114913ff62501aed78c600edd4ab70" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Toggled</scope><name>recolour</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

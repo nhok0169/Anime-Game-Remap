@@ -183,6 +183,23 @@ recolour of Body A's diffuse is bound on the Bang, which has no textures of its 
 is band-edited as a light map and the head draws with no diffuse. The layout decision should take the table's layout
 for a slot whose textures the fix itself bound.
 
+**AND IT IS COMPILED: SLICE A, THE CLASSIC CLASSES EXTENDED (2026-11-19, the maintainer's choice over a new merge
+class).** Since the list is Keqing's plus a skin's additions, YelanTranquil -> Yelan and BennettAdventure -> Bennett now run
+`GIMIClassicParser::parser` / `GIMIClassicFixer::fixer` with a table field `components` (empty for a classic character, so
+no classic row changes). The parser's list is the list's parser (one classifier per component, each slot's textures objects,
+`recoloured` in place of `notRecoloured`, `File::texture` / `File::resource`, recolour fills that do not depend on
+downloads, an adopted recolour keeping only the resource its first `this =` names); the fixer runs `componentList`, the
+list's fixer step for step (`fixRows`, `normalLayout`, `writeNothing`, `declareDownloads`, `lightMaps`, `texFxLayout`,
+`layout`, `removeFixCalls`, `remapAssets`, `bufferMerge`, `slotRemap`, `rename`, `draws`, `fixCalls`, `faceSwap`). The other
+six skins still run `makeGIMIMergeFixer` / `GIMIComponentParser`. **Checked:** the compiled fix equals the Python lists on
+all 28 Yelan and 18 Bennett runs, comparing an `.ini` as its sections (the shared `GIMISteps::declareDownloads` declares a
+download where it is first referenced, the list in file-table order -- the same sections), except one real merged master
+(BennettAdventure1) whose 225 merged buffers are byte-identical under different collision suffixes; `yelanTable.py` (both
+convenience classes) is byte-identical to the compiled fix. **Two binding gaps it found:** a fixer written in Python could
+not run over a compiled parser at all (`CppBaseIniParser` had no `_iniFile`, which `GIMIFixer` and a list both read), and
+`GIMIObjPartFilter`'s callables (above). **Changed output, for the maintainer's in-game check:** an object's second slot
+(Yelan's Eye, Bennett's Body B and Eye) is drawn from `RemapFix1.ini` instead of a `CommandList` appended to the first slot.
+
 **What it took in the API, all general:**
 
 * **`ResGroupCollect.optionalResTypes`** (core and binding, a constructor argument): a resource type a group may lack. A

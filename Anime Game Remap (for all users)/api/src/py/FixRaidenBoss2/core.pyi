@@ -3318,6 +3318,13 @@ class CppBaseIniParser:
         What it read is in :attr:`parseData`; a parser built in `Python`_ overrides this with its own ``parse``
         """
     @property
+    def _iniFile(self) -> ...:
+        """
+        Optional[:class:`IniFile`]: The .ini file this parser parses -- so a fixer built in `Python`_ (a :class:`GIMIFixer`, a
+        list of edits) can run over a parser built on the C++ side, as it does over one built in `Python`_. Not owned: it lives
+        as long as the run that made the parser
+        """
+    @property
     def parseData(self) -> IniParseData:
         """
         :class:`IniParseData`: What this parser learned about its .ini file that a fixer needs. A parser that
@@ -8006,6 +8013,46 @@ class GIMIClassicFixer:
     :meth:`CppIniFixFactory.withList`: ``F.fixer(t).withList(lambda steps: [s for s in steps if s.name != "faceSwap"])``
         
     """
+    class Component:
+        """
+        
+        One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`)
+            
+        """
+        def __init__(self, name: str = '', modTypeName: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0, slots: collections.abc.Sequence[GIMIClassicFixer.Slot] = []) -> None:
+            ...
+        @property
+        def modTypeName(self) -> str:
+            """
+            :class:`str`: The mod type name its hashes and vertex groups are filed under
+            """
+        @modTypeName.setter
+        def modTypeName(self, arg0: str) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: The component, eg. ``Body``
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def slots(self) -> list[GIMIClassicFixer.Slot]:
+            """
+            List[:class:`GIMIClassicFixer.Slot`]: Its slots
+            """
+        @slots.setter
+        def slots(self, arg0: collections.abc.Sequence[GIMIClassicFixer.Slot]) -> None:
+            ...
+        @property
+        def vertexCount(self) -> int:
+            """
+            :class:`int`: The game model's vertex count, for a component the mod does not carry
+            """
+        @vertexCount.setter
+        def vertexCount(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
     class RegRef:
         """
         
@@ -8114,6 +8161,31 @@ class GIMIClassicFixer:
             """
             :class:`bool`: Whether 'val' names a shadow ramp
             """
+    class Slot:
+        """
+        
+        One slot of a component of a skin, and the target object it is drawn through -- a second slot onto one object is drawn
+        from a copy of the .ini
+            
+        """
+        def __init__(self, name: str = '', target: str = '') -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: The slot, eg. ``A``
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def target(self) -> str:
+            """
+            :class:`str`: The target's object, eg. ``body``
+            """
+        @target.setter
+        def target(self, arg0: str) -> None:
+            ...
     class Table:
         """
         
@@ -8125,12 +8197,55 @@ class GIMIClassicFixer:
         def __init__(self) -> None:
             ...
         @property
+        def bands(self) -> list[...]:
+            """
+            List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none
+            """
+        @bands.setter
+        def bands(self, arg0: collections.abc.Sequence[...]) -> None:
+            ...
+        @property
+        def blendStride(self) -> int:
+            """
+            :class:`int`: The byte size of one blend vertex. **Default**: ``32``
+            """
+        @blendStride.setter
+        def blendStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def components(self) -> list[GIMIClassicFixer.Component]:
+            """
+            List[:class:`GIMIClassicFixer.Component`]: A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order, in
+            place of :attr:`splits`. Its list is the classic list for a merge with what a skin adds: ``normalLayout``, ``lightMaps``
+            (:attr:`bands`), each slot's hashes and index before the remap, and ``bufferMerge`` (the components' buffers merged into
+            one set). Empty for a classic character
+            """
+        @components.setter
+        def components(self, arg0: collections.abc.Sequence[GIMIClassicFixer.Component]) -> None:
+            ...
+        @property
         def copyPreamble(self) -> str:
             """
             :class:`str`: What a generated copy of the .ini opens with. **Default**: ``""``
             """
         @copyPreamble.setter
         def copyPreamble(self, arg0: str) -> None:
+            ...
+        @property
+        def downloadPrefix(self) -> str:
+            """
+            :class:`str`: The prefix of the skin's downloaded buffers, ``<prefix><Component><Kind>.buf``, for a component the mod lacks
+            """
+        @downloadPrefix.setter
+        def downloadPrefix(self, arg0: str) -> None:
+            ...
+        @property
+        def faceReg(self) -> str:
+            """
+            :class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``
+            """
+        @faceReg.setter
+        def faceReg(self, arg0: str) -> None:
             ...
         @property
         def fixCalls(self) -> list[tuple[str, list[str]]]:
@@ -8163,6 +8278,14 @@ class GIMIClassicFixer:
             """
         @positionEdit.setter
         def positionEdit(self, arg1: typing.Any) -> None:
+            ...
+        @property
+        def positionStride(self) -> int:
+            """
+            :class:`int`: The byte size of one position vertex. **Default**: ``40``
+            """
+        @positionStride.setter
+        def positionStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
             ...
         @property
         def remapRegs(self) -> list[tuple[str, list[GIMIClassicFixer.RegRemapRule]]]:
@@ -8399,6 +8522,55 @@ class GIMIClassicParser:
         factory = C.parser(table, lambda steps: [s for s in steps if s.name != "notUndrawn"])
         
     """
+    class Component:
+        """
+        
+        One component of a skin of several components (YelanTranquil's ``Body``, ``Bang``, ``Eye``): a mesh of its own, with
+        its own hashes and vertex groups, drawn as one or more slots
+            
+        """
+        def __init__(self, name: str = '', modTypeName: str = '', texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0, vertexCount: typing.SupportsInt | typing.SupportsIndex = 0, slots: collections.abc.Sequence[GIMIClassicParser.Slot] = []) -> None:
+            ...
+        @property
+        def modTypeName(self) -> str:
+            """
+            :class:`str`: The mod type name its hashes are filed under, eg. ``YelanTranquilBody``
+            """
+        @modTypeName.setter
+        def modTypeName(self, arg0: str) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: The component, eg. ``Body``
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def slots(self) -> list[GIMIClassicParser.Slot]:
+            """
+            List[:class:`GIMIClassicParser.Slot`]: Its slots
+            """
+        @slots.setter
+        def slots(self, arg0: collections.abc.Sequence[GIMIClassicParser.Slot]) -> None:
+            ...
+        @property
+        def texcoordStride(self) -> int:
+            """
+            :class:`int`: The byte size of one of its texcoord vertices
+            """
+        @texcoordStride.setter
+        def texcoordStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def vertexCount(self) -> int:
+            """
+            :class:`int`: The game model's vertex count, for its downloaded blend's draw
+            """
+        @vertexCount.setter
+        def vertexCount(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
     class File:
         """
         
@@ -8505,6 +8677,14 @@ class GIMIClassicParser:
         def reg(self, arg0: str) -> None:
             ...
         @property
+        def resource(self) -> str:
+            """
+            :class:`str`: The resource it is bound as instead of its download: the mod's own recolour of the texture (its override's first ``this =``). Empty for the download itself
+            """
+        @resource.setter
+        def resource(self, arg0: str) -> None:
+            ...
+        @property
         def resourceKVPs(self) -> list[tuple[str, str]]:
             """
             List[Tuple[:class:`str`, :class:`str`]]: The KVPs of its resource section besides ``filename``
@@ -8519,6 +8699,14 @@ class GIMIClassicParser:
             """
         @role.setter
         def role(self, arg0: str) -> None:
+            ...
+        @property
+        def texture(self) -> tuple[str, str]:
+            """
+            Tuple[:class:`str`, :class:`str`]: The texture object it stands for, ``(component, tex_<slot>_<role>)`` -- a texture of a skin of several components, whose slot may draw with another slot's textures. Empty otherwise
+            """
+        @texture.setter
+        def texture(self, arg0: tuple[str, str]) -> None:
             ...
         @property
         def version(self) -> str:
@@ -8576,6 +8764,62 @@ class GIMIClassicParser:
         @obj.setter
         def obj(self, arg0: str) -> None:
             ...
+    class Slot:
+        """
+        
+        One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
+            
+        """
+        def __init__(self, name: str = '', index: str = '', diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1', normalMapReg: str = '', donor: str = '') -> None:
+            ...
+        @property
+        def diffuseReg(self) -> str:
+            """
+            :class:`str`: Where its diffuse hangs off
+            """
+        @diffuseReg.setter
+        def diffuseReg(self, arg0: str) -> None:
+            ...
+        @property
+        def donor(self) -> str:
+            """
+            :class:`str`: ``<component>;<slot>`` whose textures it draws with, when it has none of its own
+            """
+        @donor.setter
+        def donor(self, arg0: str) -> None:
+            ...
+        @property
+        def index(self) -> str:
+            """
+            :class:`str`: Its ``match_first_index`` on the source
+            """
+        @index.setter
+        def index(self, arg0: str) -> None:
+            ...
+        @property
+        def lightMapReg(self) -> str:
+            """
+            :class:`str`: Where its light map hangs off
+            """
+        @lightMapReg.setter
+        def lightMapReg(self, arg0: str) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: The slot, eg. ``A``
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def normalMapReg(self) -> str:
+            """
+            :class:`str`: Where its normal map hangs off, or empty for none
+            """
+        @normalMapReg.setter
+        def normalMapReg(self, arg0: str) -> None:
+            ...
     class Table:
         """
         
@@ -8592,6 +8836,14 @@ class GIMIClassicParser:
             """
         @blendStride.setter
         def blendStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def components(self) -> list[GIMIClassicParser.Component]:
+            """
+            List[:class:`GIMIClassicParser.Component`]: A skin of several components, in merge order: its objects are ``(component, slot)``, each component's buffers ``(component, kind)`` and each slot's textures ``(component, tex_<slot>_<role>)``; its recolour of a texture is bound on the slots that draw it. Empty for a classic character (:attr:`drawnObjs`)
+            """
+        @components.setter
+        def components(self, arg0: collections.abc.Sequence[GIMIClassicParser.Component]) -> None:
             ...
         @property
         def drawnObjs(self) -> list[str]:

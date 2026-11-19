@@ -24,6 +24,7 @@
 #include "AGRemapCore/model/files/BufFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
 
 
 namespace AGRemapCore {
@@ -152,6 +153,24 @@ namespace AGRemapCore {
             /**
              * @brief A texture made from nothing and bound at one object's register (a ``texAdd`` step)
              */
+            /**
+             * @brief One slot of a component of a skin, and the target object it is drawn through
+             */
+            struct Slot {
+                std::string name;          //!< the slot, eg. ``"A"``
+                std::string target;        //!< the target's object, eg. ``"body"`` -- a second slot onto one object is drawn from a copy of the ``.ini``
+            };
+
+            /**
+             * @brief One component of a skin of several components (see :cpp:member:`Table::components`)
+             */
+            struct Component {
+                std::string name;          //!< the component, eg. ``"Body"``
+                std::string modTypeName;   //!< the mod type name its hashes and vertex groups are filed under, eg. ``"YelanTranquilBody"``
+                long long vertexCount = 0; //!< the game model's vertex count, for a component the mod does not carry
+                std::vector<Slot> slots;   //!< its slots
+            };
+
             struct TexAdd {
                 std::string obj;
                 std::string reg;
@@ -181,6 +200,25 @@ namespace AGRemapCore {
                 ObjPaths fixCalls;                              //!< ``fixCalls``: a drawn object's library calls; one it does not name calls ``NNFix``, an empty list none
                 ObjVals newVals;                                //!< ``newVals``: registers forced onto each target object's parts
                 std::vector<TexAdd> texAdds;                    //!< ``texAdd``: the textures made, in order
+
+                /**
+                 * @brief
+                 @rst
+                 A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order (the first takes vertex offset
+                 0) -- in place of #splits. Its list is the classic list for a merge (each slot onto its target object
+                 by :cpp:class:`GraphGroupRemap`, a second slot on one object in a copy of the ``.ini``) with what a skin
+                 of components adds: which register layout each slot is in (``normalLayout``), the light map bands
+                 (#bands), each slot's hashes and index on the slot before the remap folds them, and the components'
+                 buffers MERGED into one set (``bufferMerge``: :cpp:class:`ResGroupCollect` +
+                 :cpp:class:`VGMergeGroupResource`). Empty for a classic character
+                 @endrst
+                 */
+                std::vector<Component> components;
+                std::string downloadPrefix;                     //!< the prefix of the skin's downloaded buffers, ``<prefix><Component><Kind>.buf``, for a component the mod lacks
+                std::vector<MaterialBandRemapFilter::Band> bands; //!< ``lightMaps``: the skin's light map bands onto the target's; empty for none
+                std::string faceReg = "ps-t1";                  //!< where the target reads the face diffuse
+                int positionStride = 40;                        //!< the byte size of one position vertex
+                int blendStride = 32;                           //!< the byte size of one blend vertex
             };
 
             GIMIClassicFixer() = delete;

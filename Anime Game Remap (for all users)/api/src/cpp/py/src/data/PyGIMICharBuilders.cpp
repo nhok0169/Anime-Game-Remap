@@ -29,6 +29,8 @@
 #include "../model/files/PyBufFile.h"   // parseFilter
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/data/IniFixData/RegValChecks.h"
+#include "AGRemapCore/data/IniFixData/TexRegLayout.h"
+#include "../tools/orderedMultiMap/PyIOrderedMultiMap.h"
 #include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 #include "../model/strategies/texEditors/PyTexEditor.h"   // toTexFilter
 
@@ -209,11 +211,11 @@ Which registers ONE object's downloaded textures hang off, when they are not the
 One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
     )doc")
         .def(py::init([](std::string name, std::string index, std::string diffuseReg, std::string lightMapReg,
-                         std::string normalMapReg, std::string donor) {
+                         std::string normalMapReg, std::string donor, bool donorNormalMap) {
             return AGRC::GIMIClassicParser::Slot{std::move(name), std::move(index), std::move(diffuseReg), std::move(lightMapReg),
-                                                 std::move(normalMapReg), std::move(donor)};
+                                                 std::move(normalMapReg), std::move(donor), donorNormalMap};
         }), py::arg("name") = "", py::arg("index") = "", py::arg("diffuseReg") = "ps-t0", py::arg("lightMapReg") = "ps-t1",
-            py::arg("normalMapReg") = "", py::arg("donor") = "")
+            py::arg("normalMapReg") = "", py::arg("donor") = "", py::arg("donorNormalMap") = false)
         .def_readwrite("name", &AGRC::GIMIClassicParser::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
         .def_readwrite("index", &AGRC::GIMIClassicParser::Slot::index, py::doc(":class:`str`: Its ``match_first_index`` on the source"))
         .def_readwrite("diffuseReg", &AGRC::GIMIClassicParser::Slot::diffuseReg, py::doc(":class:`str`: Where its diffuse hangs off"))
@@ -221,7 +223,10 @@ One slot of a component: one draw of the component's index buffer, told apart by
         .def_readwrite("normalMapReg", &AGRC::GIMIClassicParser::Slot::normalMapReg, py::doc(
             ":class:`str`: Where its normal map hangs off, or empty for none"))
         .def_readwrite("donor", &AGRC::GIMIClassicParser::Slot::donor, py::doc(
-            ":class:`str`: ``<component>;<slot>`` whose textures it draws with, when it has none of its own"));
+            ":class:`str`: ``<component>;<slot>`` whose textures it draws with, when it has none of its own"))
+        .def_readwrite("donorNormalMap", &AGRC::GIMIClassicParser::Slot::donorNormalMap, py::doc(
+            ":class:`bool`: Whether it takes its donor's NORMAL MAP too, at :attr:`normalMapReg` -- for a target that reads one. "
+            "**Default**: ``False``"));
 
     py::class_<AGRC::GIMIClassicParser::Component>(classic, "Component", R"doc(
 One component of a skin of several components (YelanTranquil's ``Body``, ``Bang``, ``Eye``): a mesh of its own, with
@@ -538,6 +543,63 @@ register alone when the author already moved the diffuse there
         .def_static("isShadow", &AGRC::RegValChecks::isShadow, py::arg("val"),
             py::doc(":class:`bool`: Whether 'val' names a shadow ramp"));
 
+    py::class_<AGRC::TexRegLayout> texRegLayout(m, "TexRegLayout", R"doc(
+Builds the register edits that put each bound texture on the register its **name** says
+
+``NNFix`` and ``ORFix`` do not re-slot a register, they read a ROLE out of a fixed one (the normal map from ``ps-t0``, the
+diffuse from ``ps-t1``, the light map from ``ps-t2``), so a section handed to one has to have its textures there -- and a
+mod dumped straight from the game binds them in the game's order instead. Which texture is which comes from the resource
+NAME (:class:`GIMIClassicFixer.RegValChecks`); a binding naming no role is left where it is
+    )doc");
+
+    py::class_<AGRC::TexRegLayout::Roles>(texRegLayout, "Roles", R"doc(
+A register per role -- empty for a role the layout has no slot for
+    )doc")
+        .def(py::init([](std::string normalMap, std::string diffuse, std::string lightMap) {
+            return AGRC::TexRegLayout::Roles{std::move(normalMap), std::move(diffuse), std::move(lightMap)};
+        }), py::arg("normalMap") = "", py::arg("diffuse") = "", py::arg("lightMap") = "")
+        .def_readwrite("normalMap", &AGRC::TexRegLayout::Roles::normalMap,
+            py::doc(":class:`str`: The register the normal map belongs on, empty when the layout has none"))
+        .def_readwrite("diffuse", &AGRC::TexRegLayout::Roles::diffuse, py::doc(":class:`str`: The register the diffuse belongs on"))
+        .def_readwrite("lightMap", &AGRC::TexRegLayout::Roles::lightMap, py::doc(":class:`str`: The register the light map belongs on"));
+
+    texRegLayout
+        .def_static("fixLibraryRoles", &AGRC::TexRegLayout::fixLibraryRoles, py::arg("normalMap"), R"doc(
+The ``ps-t`` registers a GI character's shader reads its textures out of, as ``ORFix`` (with a normal map) or ``NNFix``
+(without) expects them
+
+:param normalMap: :class:`bool`: Whether the layout carries a normal map -- ``ORFix``'s, rather than ``NNFix``'s
+:returns: :class:`TexRegLayout.Roles`
+            )doc")
+        .def_static("byName", [](const AGRC::TexRegLayout::Roles& roles, const std::vector<std::string>& fromRegs) {
+            py::dict result;
+            for (const auto& [key, value] : AGRC::TexRegLayout::byName(roles, fromRegs)) {
+                result[py::str(key)] = iniKeyRemapValueToPy(value);
+            }
+            return result;
+        }, py::arg("roles"), py::arg("fromRegs"), R"doc(
+The :class:`RegRemap` rules that send every occurrence of 'fromRegs' to the register 'roles' gives its NAME's role,
+leaving a value that names none where it is. The checks are mutually exclusive (precedence: normal map, then light map,
+then diffuse), so a name composing two roles lands on one register
+
+:param roles: :class:`TexRegLayout.Roles`: Which register each role belongs on -- see :meth:`fixLibraryRoles`
+:param fromRegs: List[:class:`str`]: The registers a mod may have bound
+:returns: Dict[:class:`str`, :class:`CppKeyRemapData`]: the ``keyRemap`` of a :class:`RegRemap`
+            )doc")
+        .def_static("removeNormalMap", [](const std::vector<std::string>& fromRegs) {
+            py::dict result;
+            for (const auto& [key, check] : AGRC::TexRegLayout::removeNormalMap(fromRegs)) {
+                result[py::str(key)] = check.has_value() ? py::cast(*check) : py::none();
+            }
+            return result;
+        }, py::arg("fromRegs"), R"doc(
+The :class:`RegRemove` keys that drop a NORMAL MAP wherever it is bound, by its name -- for a target layout with no slot
+for one
+
+:param fromRegs: List[:class:`str`]: The registers a mod may have bound
+:returns: Dict[:class:`str`, Callable]: the keys of a :class:`RegRemove`
+            )doc");
+
     py::class_<AGRC::GIMIClassicFixer::TexEdit>(classicFixer, "TexEdit", R"doc(
 The texture one target object binds at one register, edited -- an entry of :attr:`GIMIClassicFixer.Table.texEdits`
 
@@ -685,6 +747,12 @@ one set). Empty for a classic character
         .def_readwrite("bands", &Table::bands, py::doc(
             "List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none"))
         .def_readwrite("faceReg", &Table::faceReg, py::doc(":class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``"))
+        .def_readwrite("targetNormalMap", &Table::targetNormalMap, py::doc(
+            ":class:`bool`: The target reads normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``, "
+            "not diffuse / light map at ``ps-t0`` / ``ps-t1`` under ``NNFix``. **Default**: ``False``"))
+        .def_readwrite("texRegsByName", &Table::texRegsByName, py::doc(
+            ":class:`bool`: ``layout``: a slot whose texture NAMES can be believed has each binding moved to the register its name "
+            "says (:class:`TexRegLayout`), not by position. **Default**: ``False``"))
         .def_readwrite("positionStride", &Table::positionStride, py::doc(":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
         .def_readwrite("blendStride", &Table::blendStride, py::doc(":class:`int`: The byte size of one blend vertex. **Default**: ``32``"));
 

@@ -191,6 +191,41 @@ std::vector<std::pair<std::string, PyIniIOrderedMultiMap::KeyRemapValue>> parseI
 }
 
 
+namespace {
+    AGRC::RemapList<py::object, py::object> iniRemapListToPy(const AGRC::RemapList<std::string, std::string> &list) {
+        AGRC::RemapList<py::object, py::object> result;
+        for (const auto &item : list) {
+            if (std::holds_alternative<std::string>(item)) {
+                result.emplace_back(py::object(py::str(std::get<std::string>(item))));
+                continue;
+            }
+
+            const auto &remapped = std::get<AGRC::RemappedKeyData<std::string, std::string>>(item);
+            std::optional<PyRemappedKeyData::CheckPredicate> check;
+            if (remapped.check().has_value()) {
+                auto cppCheck = *remapped.check();
+                check = [cppCheck](const py::object &key, const py::object &val) {
+                    return cppCheck(py::str(key).cast<std::string>(), py::str(val).cast<std::string>());
+                };
+            }
+            result.emplace_back(PyRemappedKeyData(py::str(remapped.key()), check, remapped.toInd()));
+        }
+        return result;
+    }
+}
+
+
+py::object iniKeyRemapValueToPy(const PyIniIOrderedMultiMap::KeyRemapValue &value) {
+    using List = AGRC::RemapList<std::string, std::string>;
+    if (std::holds_alternative<List>(value)) {
+        return py::cast(iniRemapListToPy(std::get<List>(value)));
+    }
+
+    const auto &data = std::get<AGRC::KeyRemapData<std::string, std::string>>(value);
+    return py::cast(PyKeyRemapData(iniRemapListToPy(data.remappedKeys()), data.keepKeyWithoutRemap()));
+}
+
+
 std::vector<std::pair<std::string, PyIniIOrderedMultiMap::ReplaceSpec>> parseIniReplaceVals(const py::dict &newVals) {
     std::vector<std::pair<std::string, PyIniIOrderedMultiMap::ReplaceSpec>> result;
     result.reserve(newVals.size());

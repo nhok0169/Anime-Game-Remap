@@ -191,7 +191,7 @@ namespace AGRemapCore {
         };
 
         // A SKIN OF SEVERAL COMPONENTS: per slot its textures -- its donor's, for a slot with none of its own, and then no
-        // normal map -- and its index buffer, then each component's buffers. No face diffuse: a 6.x skin's mods bind it
+        // normal map unless the slot asks for it (donorNormalMap) -- and its index buffer, then each component's buffers. No face diffuse: a 6.x skin's mods bind it
         // at either register
         if (!table.components.empty()) {
             for (const Component& component : table.components) {
@@ -205,7 +205,7 @@ namespace AGRemapCore {
                     for (const auto& [role, reg, suffix] : std::vector<std::tuple<std::string, std::string, std::string>>{
                             {"normalmap", slot.normalMapReg, "NormalMap"}, {"diffuse", slot.diffuseReg, "Diffuse"},
                             {"lightmap", slot.lightMapReg, "LightMap"}}) {
-                        if (reg.empty() || (!slot.donor.empty() && role == "normalmap")) {
+                        if (reg.empty() || (!slot.donor.empty() && role == "normalmap" && !slot.donorNormalMap)) {
                             continue;
                         }
                         File* entry = add(slot.name, reg, role, owner + ownerSlot + suffix, owner + ownerSlot + suffix, ".dds",
@@ -1847,9 +1847,10 @@ namespace AGRemapCore {
             };
 
             // ---- which of the character's game files the mod needs, one rule at a time
-            auto drawsMesh = [rows, drawn, kinds, skin, IB, BLEND, POSITION, TEXCOORD](const Files& files) {
+            auto drawsMesh = [rows, drawn, kinds, skin, textures, iniFile, bindsPosition, IB, BLEND, POSITION, TEXCOORD](const Files& files) {
                 // a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash)
-                // downloads nothing
+                // downloads nothing -- but on a skin, one recolouring her textures by hash that no linked .ini draws the mesh
+                // for draws the whole skin from her game files, with its recolours
                 std::vector<ModObj> mesh = drawn;
                 if (!skin) {
                     mesh.insert(mesh.end(), {IB, BLEND, POSITION, TEXCOORD});
@@ -1866,6 +1867,13 @@ namespace AGRemapCore {
                         if (!rows(obj, key).empty()) {
                             return files;
                         }
+                    }
+                }
+                if (skin && iniFile != nullptr && std::any_of(textures.begin(), textures.end(), [&](const ModObj& texture) {
+                        return !rows(texture, IniKeywords::This).empty(); })) {
+                    const std::vector<IniFile*> linked = iniFile->linkedInis();
+                    if (std::none_of(linked.begin(), linked.end(), [&](IniFile* sibling) { return bindsPosition(*sibling); })) {
+                        return files;
                     }
                 }
                 return Files{};
@@ -1896,6 +1904,42 @@ namespace AGRemapCore {
                     const std::vector<const Row*> found = rows(ModObj(file.texture.first, file.texture.second), IniKeywords::This);
                     if (!found.empty()) {
                         file.resource = std::string(StringTools::strip(found.front()->value));
+                    }
+                }
+                return files;
+            };
+            auto borrowed = [rows, table, iniFile](Files files) {
+                // downloads off: a slot with no textures of its own draws with its donor slot's, as the mod binds them --
+                // left unbound, it would draw with the TARGET's own textures
+                if (iniFile == nullptr || iniFile->downloadMode != DownloadMode::Disabled) {
+                    return files;
+                }
+                const auto slotOf = [&table](const std::string& component, const std::string& name) -> const Slot* {
+                    for (const Component& c : table.components) {
+                        for (const Slot& slot : c.slots) {
+                            if (c.name == component && slot.name == name) {
+                                return &slot;
+                            }
+                        }
+                    }
+                    return nullptr;
+                };
+                for (File& file : files) {
+                    const Slot* slot = slotOf(file.component, file.obj);
+                    if (file.texture.second.empty() || !file.resource.empty() || slot == nullptr || slot->donor.empty()) {
+                        continue;
+                    }
+                    const std::size_t at = slot->donor.find(';');
+                    const std::string owner = slot->donor.substr(0, at), ownerSlot = at == std::string::npos ? "" : slot->donor.substr(at + 1);
+                    const Slot* donor = slotOf(owner, ownerSlot);
+                    if (donor == nullptr) {
+                        continue;
+                    }
+                    const std::string& reg = file.role == "normalmap" ? donor->normalMapReg
+                                           : file.role == "diffuse" ? donor->diffuseReg : donor->lightMapReg;
+                    const std::vector<const Row*> found = reg.empty() ? std::vector<const Row*>{} : rows(ModObj(owner, ownerSlot), reg);
+                    if (!found.empty()) {
+                        file.resource = IniNamingTools::boundResource(found.front()->value);
                     }
                 }
                 return files;
@@ -2131,7 +2175,10 @@ namespace AGRemapCore {
                 skin ? filter("recoloured", recoloured) : filter("notRecoloured", notRecoloured),
                 filter("notUndrawn", notUndrawn),
                 filter("notSiblingSupplied", notSiblingSupplied)};
-            if (!skin) {
+            if (skin) {
+                // after `recoloured`: a recoloured texture is already the mod's
+                steps.insert(steps.end() - 2, filter("borrowed", borrowed));
+            } else {
                 steps.push_back(filter("notUnneeded", notUnneeded));
             }
 

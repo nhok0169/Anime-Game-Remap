@@ -370,7 +370,7 @@ namespace AGRemapCore {
             first = false;
         }
 
-        // A COPY DECLARES THE DOWNLOADS IT REFERENCES (2026-09-25). The parser's download resources
+        // A COPY DECLARES THE RESOURCES IT REFERENCES (2026-09-25). The parser's download resources
         // are graphs of group 0 only, and 3DMigoto resolves a resource within its own .ini file --
         // so a generated copy binding one (`ps-t1 = Resource<Obj>DiffuseRemapDL`, for an object the
         // mod ships no texture of) referenced a section its file does not have: "Unrecognised
@@ -391,13 +391,25 @@ namespace AGRemapCore {
                 return false;
             };
 
-            for (const ModObj& modObj : graphGroups_->modObjs(0)) {
-                if (modObj.first != IniGraphModObjKeywords::Download) {
-                    continue;
+            // And not only the downloads (2026-11-20): every graph of group 0 that holds only Resource sections -- a
+            // merged buffer's index buffer, an edited texture -- is the fix's own, declared once in group 0 and bound
+            // wherever its slot lands. YelanTranquil's Eye, in a copy since slice A, bound its merged ib and its
+            // band-edited light map from YelanTranquil.ini. A classified object's graph always holds the override it
+            // was classified by, so it never qualifies.
+            const auto onlyResources = [](Graph& graph) {
+                bool any = false;
+                for (const auto& section : graph.sections()) {
+                    if (!StringTools::startsWith(StringTools::toLower(section.first), "resource")) {
+                        return false;
+                    }
+                    any = true;
                 }
+                return any;
+            };
 
+            for (const ModObj& modObj : graphGroups_->modObjs(0)) {
                 Graph* graph = graphGroups_->getGraph(0, modObj);
-                if (graph == nullptr) {
+                if (graph == nullptr || (modObj.first != IniGraphModObjKeywords::Download && !onlyResources(*graph))) {
                     continue;
                 }
 

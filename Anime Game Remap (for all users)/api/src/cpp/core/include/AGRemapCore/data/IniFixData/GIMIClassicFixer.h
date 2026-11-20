@@ -217,6 +217,8 @@ namespace AGRemapCore {
                 std::string downloadPrefix;                     //!< the prefix of the skin's downloaded buffers, ``<prefix><Component><Kind>.buf``, for a component the mod lacks
                 std::vector<MaterialBandRemapFilter::Band> bands; //!< ``lightMaps``: the skin's light map bands onto the target's; empty for none
                 std::string faceReg = "ps-t1";                  //!< where the target reads the face diffuse
+                bool targetNormalMap = false;                   //!< the target reads normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``, not diffuse / light map at ``ps-t0`` / ``ps-t1`` under ``NNFix``
+                bool texRegsByName = false;                     //!< ``layout``: a slot whose texture NAMES can be believed has each binding moved to the register its name says (:cpp:class:`TexRegLayout`), not by position
                 int positionStride = 40;                        //!< the byte size of one position vertex
                 int blendStride = 32;                           //!< the byte size of one blend vertex
             };

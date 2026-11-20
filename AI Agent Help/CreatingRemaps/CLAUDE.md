@@ -200,6 +200,45 @@ not run over a compiled parser at all (`CppBaseIniParser` had no `_iniFile`, whi
 `GIMIObjPartFilter`'s callables (above). **Changed output, for the maintainer's in-game check:** an object's second slot
 (Yelan's Eye, Bennett's Body B and Eye) is drawn from `RemapFix1.ini` instead of a `CommandList` appended to the first slot.
 
+**SLICE B, THE FIRST OF THE OTHER SIX: CHARLOTTEHURLOCK -> CHARLOTTE (2026-11-20).** `charlotteHurlockList.py` is
+`yelanList.py` with her data and the two things her TARGET changes, and her rows now run the classic classes too:
+
+* **Charlotte reads a normal map** (`GIMIClassicFixer::Table::targetNormalMap`): normal map / diffuse / light map at
+  `ps-t0` / `ps-t1` / `ps-t2` under `ORFix` -- the skin's own normal-map layout, so a plain slot shifts UP and TexFx calls
+  switch to the normal-map variants; a normal-map slot that calls ORFix itself KEEPS its call and gets one more per
+  binding generation (`RegDelimitedAddMode::PerBindingGeneration`), as the merge fixer did.
+* **Bindings by name** (`texRegsByName`): a slot whose names can be believed (every texture at `ps-t0..2` names exactly
+  one role, no two the same) has each binding moved to the register its NAME says -- a mod dumped from the game writes
+  them in the game's order, which ORFix reads rotated. `TexRegLayout` is bound now (`byName` gives a `RegRemap`'s rules,
+  `removeNormalMap` a `RegRemove`'s keys), and so is a `KeyRemapData` read back from `RegRemap.keyRemap`, which raised.
+* **A borrowing slot takes its donor's normal map** (`GIMIClassicParser::Slot::donorNormalMap`): Charlotte reads one.
+
+All six of her slots land on Charlotte's body: Body A in the mod's own file, five copies. **Compared with the old merge
+fix by what is DRAWN, not by bytes** (`Tools/Misc/Diagnostics/fixDrawTable.py`: each draw's hash, the index values drawn,
+the files at `ps-t0..2`, ORFix), because the two layouts differ in every line. Every difference that is left is the old fix's: it drew
+the WHOLE merged ib with Body A's textures under every member's own draw, and its borrowing slots inherited the previous
+draw's normal map where the list binds the donor's. **That comparison found four gaps slice A shipped for Yelan and
+Bennett too, fixed in the shared code and in all three lists:**
+
+1. **A copy bound a resource only the mod's own `.ini` declared** -- a slot's merged index buffer, an edited light map.
+   3DMigoto namespaces each `.ini`'s `Resource` sections by its path, so the Eye drew with the game's ib. The copy rule in
+   `GIMIFixer::groupToStr` (downloads, since 2026-09-25) now declares every group-0 graph of only `Resource` sections a
+   copy names. `check_sections.py` had passed it: it pooled declarations per FOLDER, and is per file now.
+2. **Downloads off, a borrowing slot bound nothing** and drew with the TARGET's own textures (the old merge's `borrow`,
+   measured above on 51 of 95 folders, lost in slice A): the skin parser's `borrowed` binds the donor slot's own binding.
+3. **A recolour-only file with no linked mesh `.ini` drew nothing**: on a skin, `drawsMesh` keeps its files, so the whole
+   skin is drawn from her game files with the recolour bound (the 2026-10-07 feature).
+4. **A slot that draws anything got `drawindexed = auto` appended** -- an `ib = null` branch or toggled ranges the fill
+   cannot prove exhaustive -- so it drew twice, and its one ORFix landed after the `CommandList`'s draw. Only a slot that
+   draws NOTHING is filled now (the merge fixer's rule), per copy.
+
+After them the compiled Charlotte, Yelan and Bennett rows equal their lists on 74 of 76 runs, downloads on and off (the
+two others: BennettAdventure1's collision suffixes, as above).
+
+**Open, both shared with the old merge fix:** with downloads off, a slot bound only part of its textures reads as the plain
+layout (the "bug both reproduce" above); and a mod binding its textures through `Resource\GIMI\NormalMap = ...` lines
+(CharlotteHurlock2) has nothing to borrow with downloads off.
+
 **What it took in the API, all general:**
 
 * **`ResGroupCollect.optionalResTypes`** (core and binding, a constructor argument): a resource type a group may lack. A

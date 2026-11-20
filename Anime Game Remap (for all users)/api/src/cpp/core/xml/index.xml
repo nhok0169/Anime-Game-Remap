@@ -7696,6 +7696,7 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a9d60c51ac4728cc742a79a87b805ec9d" kind="variable"><name>lightMapReg</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a6ea11c008529501ff23fd23909a3f1f8" kind="variable"><name>normalMapReg</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a0df80b7375cfc355d6e7b7b6cf9c8ae4" kind="variable"><name>donor</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1ab5aaeaac49f9e671ef5deb6a09b27932" kind="variable"><name>donorNormalMap</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config_1_1_slot" kind="struct"><name>AGRemapCore::GIMIMergeFixerConfig::Slot</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config_1_1_slot_1a380f992221311764e7e65ea1b0ab1eb0" kind="variable"><name>name</name></member>
@@ -7894,6 +7895,8 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1accfc73413c919b21f5ff87044c5b530e" kind="variable"><name>downloadPrefix</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" kind="variable"><name>bands</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" kind="variable"><name>faceReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af68439d86e07b65517a3ad022d2737c3" kind="variable"><name>targetNormalMap</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a517fd4643e5f0fa8ccac8a7820eefe60" kind="variable"><name>texRegsByName</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" kind="variable"><name>positionStride</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" kind="variable"><name>blendStride</name></member>
   </compound>

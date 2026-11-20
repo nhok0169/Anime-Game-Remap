@@ -17,68 +17,47 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIComponentParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::charlotteHurlock6_7() {
-        // The fourth parser for a skin of SEVERAL components -- see GIMIComponentParser::parser. Every
-        // value was read off the prototype (Tools/Misc/Prototypes/charlotteFromHurlockFix.py), which
-        // stays the oracle, and it off the skin's 6.7 frame dump
-        // (FrameAnalysis-CharlotteHurlock-2026-09-23-195553 through giDrawTable.py):
-        //
-        //   slot       first    draw (G-buffer)                     textures it reads
-        //   Body A     0        vs 2c157719 / ps 92544cbc, LND      its own (hair, skin, some cloth)
-        //   Body B     53529    vs 2c157719 / ps 6546504e, LND      its own (the outfit)
-        //   Body C     99756    plain vs d4c01363, LD               Body B's diffuse / light map
-        //   Body D     103914   vs b466a89c, LND                    Body A's set
-        //   Bangs A    0        vs 2c157719 / ps 92544cbc, LND      Body A's set
-        //   Eyes A     0        plain vs 95aa6cdb, LD               Body B's diffuse / light map
-        //
-        // So the normal-map layout is ps-t0 normal map / ps-t1 diffuse / ps-t2 light map, and the
-        // two plain slots read diffuse / light map at ps-t0 / ps-t1. A slot the game draws with
-        // ANOTHER slot's textures names it as its donor ("Body;B"): its textures are downloaded
-        // from the donor rather than read out of the mod, and -- Charlotte reading normal maps --
-        // so is the donor's normal map (the trailing `true`, donorNormalMap).
-        //
-        // NOT CONFIGURED: Body E (504 indices, drawn only in a special pass on shader c4a3e42f -- a
-        // lens) and the whole Camera component, an accessory rather than part of her (the
-        // maintainer, 2026-09-23). Base Charlotte's own camera is a separate mesh the game draws on
-        // her anyway.
-        GIMIComponentParser::Table config{};
+        // Her 6.7 frame analysis: a Body of four slots (A, B and D read a normal map, C does not; C and D have no textures of
+        // their own -- the game draws C with B's set and D with A's), Bangs drawn with Body A's set and Eyes with Body B's. A
+        // borrowing slot takes its donor's normal map too: Charlotte reads one
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::CharlotteHurlock;
-        config.downloadCharFolder = "CharlotteHurlock";
-        config.downloadVersionFolder = "6_7";
-        config.downloadPrefix = "CharlotteHurlock";
+        config.folder = "CharlotteHurlock";
+        config.version = "6_7";
+        config.prefix = "CharlotteHurlock";
 
-        GIMIComponentParser::Component body{};
+        GIMIClassicParser::Component body{};
         body.name = "Body";
         body.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBody);
         body.texcoordStride = 20;
         body.vertexCount = 30214;
-        body.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", false},
-                      {"B", "53529", "ps-t1", "ps-t2", "ps-t0", false},
-                      {"C", "99756", "ps-t0", "ps-t1", "", true, "Body;B", true},
-                      {"D", "103914", "ps-t1", "ps-t2", "ps-t0", true, "Body;A", true}};
+        body.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", ""},
+                      {"B", "53529", "ps-t1", "ps-t2", "ps-t0", ""},
+                      {"C", "99756", "ps-t0", "ps-t1", "", "Body;B", true},
+                      {"D", "103914", "ps-t1", "ps-t2", "ps-t0", "Body;A", true}};
 
-        GIMIComponentParser::Component bangs{};
+        GIMIClassicParser::Component bangs{};
         bangs.name = "Bangs";
         bangs.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBangs);
         bangs.texcoordStride = 12;
         bangs.vertexCount = 1840;
-        bangs.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, "Body;A", true}};
+        bangs.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", "Body;A", true}};
 
-        GIMIComponentParser::Component eyes{};
+        GIMIClassicParser::Component eyes{};
         eyes.name = "Eyes";
         eyes.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockEyes);
         eyes.texcoordStride = 12;
         eyes.vertexCount = 120;
-        eyes.slots = {{"A", "0", "ps-t0", "ps-t1", "", true, "Body;B", true}};
+        eyes.slots = {{"A", "0", "ps-t0", "ps-t1", "", "Body;B", true}};
 
         config.components = {std::move(body), std::move(bangs), std::move(eyes)};
-
-        return GIMIComponentParser::parser(std::move(config));
+        return GIMIClassicParser::parser(std::move(config));
     }
 
 

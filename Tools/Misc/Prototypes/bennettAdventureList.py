@@ -76,6 +76,7 @@ BANDS = []
 MIPMAPS, COMPRESS = True, False
 # which .ini each slot lands in: an object's first slot the mod's own (0), each later one a copy (1, ...)
 GROUP = {slot: [s for s, (o, _) in SLOT_TARGETS.items() if o == obj].index(slot) for slot, (obj, _) in SLOT_TARGETS.items()}
+GROUPS = max(GROUP.values()) + 1
 
 KINDS = ["ib", "blend", "position", "texcoord", "other"]
 FACE = ("", "face")
@@ -223,16 +224,35 @@ def makeParser(iniFile, modTypeId):
 
     # ---- which of her game files the mod needs, one rule at a time
     def drawsMesh(files):
-        """a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing"""
+        """a file binding none of her mesh (icons, a watcher of her position) downloads nothing -- but one recolouring her
+        textures by hash, which no linked .ini draws the mesh for, draws the whole skin from her game files with its recolours"""
         binds = (K.Vb0, K.Vb1, "vb2", K.Ib, K.DrawIndexed, "draw", "ps-t0", "ps-t1", "ps-t2", "ps-t3")
         mesh = SLOT_OBJS + [(c[NAME], k) for c in COMPONENTS for k in ("ib", "blend", "position", "texcoord")]
-        return files if any(rows(obj, key) for obj in mesh for key in binds) else []
+        if any(rows(obj, key) for obj in mesh for key in binds):
+            return files
+        recolours = any(rows(obj, K.This) for obj in TEXTURES)
+        return files if recolours and not any(bindsPosition(s) for s in iniFile.linkedInis()) else []
 
     def recoloured(files):
         """a texture the mod recolours by hash is bound in place of her game file: the override's first `this =` -- her
         draws never bind her own textures on the target, so an override by hash would never fire"""
         this = lambda obj: next((r.value.strip() for r in rows(obj, K.This)), None)
         return [f[:FNAME] + (this(f[TEXOBJ]),) + f[FNAME + 1:] if f[TEXOBJ] and this(f[TEXOBJ]) else f for f in files]
+
+    SLOT_TABLE = {(c[NAME], s[SLOT]): s for c in COMPONENTS for s in c[SLOTS]}
+
+    def borrowed(files):
+        """downloads off: a slot with no textures of its own draws with its donor slot's, as the mod binds them -- left
+        unbound, it would draw with the TARGET's own textures"""
+        if downloads:
+            return files
+        def donorBinding(f):
+            owner, (_, slot, role) = f[TEXOBJ][0], f[TEXOBJ][1].split("_")
+            donor = (owner, slot.upper())
+            reg = dict(ROLES(SLOT_TABLE[donor]))[role]
+            return next((N.boundResource(r.value) for r in rows(donor, reg)), None)
+        borrows = lambda f: f[TEXOBJ] and SLOT_TABLE[f[OBJ]][DONOR] and downloadName(f) == RESOURCE(f[FNAME]) and donorBinding(f)
+        return [f[:FNAME] + (donorBinding(f),) + f[FNAME + 1:] if borrows(f) else f for f in files]
 
     def notUndrawn(files):
         """a slot the mod skips the game's draw for and has no section of: the game's ib over its vertices is shards"""
@@ -286,6 +306,7 @@ def makeParser(iniFile, modTypeId):
             FRB.GraphVarApply([], lambda: list(FILES), "files"),
             FRB.GraphVarApply(["files"], drawsMesh, "files"),
             FRB.GraphVarApply(["files"], recoloured, "files"),
+            FRB.GraphVarApply(["files"], borrowed, "files"),
             FRB.GraphVarApply(["files"], notUndrawn, "files"),
             FRB.GraphVarApply(["files"], notSiblingSupplied, "files"),
             *(invent if downloads else []), fills])
@@ -439,8 +460,12 @@ def makeFixer(parser, toModName, modTypeId):
                            [sum(FRB.CppBufFile.linesOf(filesOf(c[NAME], "blend", K.Vb1, None), BLEND_STRIDE) or c[VERTEX_COUNT] for c in COMPONENTS)])
     fillDraw = FRB.RegFillMissing(K.DrawIndexed, "auto", fillMode = FRB.RegFillMissingMode.BottomCover)
     fillDraw.skipWhen = (K.Handling, K.Skip)
-    draws = onGroup0(lambda: [everyGroup({
-        **{("", obj): [fillDraw] for obj in TARGET_OBJS}, ("", "ib"): [FRB.RegRemove({K.DrawIndexed: None})],
+    # a slot drawing anything has said what it wants drawn (an `if` chain the fill cannot prove exhaustive, an `ib = null`
+    # branch): only a slot that draws nothing gets `drawindexed = auto`. Per .ini: the slot each one holds
+    fills = lambda: FRB.GraphGroupEdit([{("", obj): [fillDraw] for slot, (obj, _) in SLOT_TARGETS.items()
+                                         if GROUP[slot] == group and not rows(slot, K.DrawIndexed)} for group in range(GROUPS)])
+    draws = onGroup0(lambda: [fills(), everyGroup({
+        ("", "ib"): [FRB.RegRemove({K.DrawIndexed: None})],
         ("", "blend"): [FRB.RegNewVals({K.Draw: f"{vertices()},0"}), FRB.RegFillMissing(K.Handling, K.Skip, fillMode = FRB.RegFillMissingMode.BottomCover),
                         FRB.RegFillMissing(K.Draw, f"{vertices()},0", fillMode = FRB.RegFillMissingMode.BottomCover)],
         ("", "other"): [FRB.RegNewVals({"override_byte_stride": str(POSITION_STRIDE), "override_vertex_count": str(vertices())}, addNewKVPs = False),

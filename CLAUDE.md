@@ -623,8 +623,13 @@ drawn from a copy `.ini` (`GraphGroupRemap`) where the compiled fixer still appe
 `ResGroupCollect.optionalResTypes` (a slot `null` in one variant dropped the whole variant) and a `GIMIObjPartFilter`
 binding that keeps its filter alive and calls the C++ filter (the namespace-merged fallback was missing). Its parser is
 Ayaka's too (327 -> 158 lines). **And slice A compiled it (2026-11-19):** `GIMIClassicParser` / `GIMIClassicFixer` take a
-skin's `components`, and the Yelan and Bennett rows run them -- equal to the lists on all 46 runs; the other six skins
-still run `makeGIMIMergeFixer`. See Creating Remaps' "THE MERGE FIX AS A LIST".
+skin's `components`, and the Yelan and Bennett rows run them -- equal to the lists on all 46 runs. **Slice B (2026-11-20)
+moved CharlotteHurlock -> Charlotte** (`charlotteHurlockList.py`; a target that reads a normal map, bindings by name,
+`TexRegLayout` bound) and found four gaps slice A had, all fixed: a copy `.ini` bound a resource only the mod's own
+`.ini` declared (3DMigoto namespaces resources per file -- `check_sections.py` is per file now), downloads-off borrowing
+slots bound nothing, a recolour-only file drew nothing, and a slot that draws got a second `drawindexed = auto`. Compare
+two fix layouts by what they DRAW (`Tools/Misc/Diagnostics/fixDrawTable.py`). The other five skins still run
+`makeGIMIMergeFixer`. See Creating Remaps' "THE MERGE FIX AS A LIST".
 **AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
 `GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
 maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a

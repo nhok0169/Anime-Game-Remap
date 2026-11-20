@@ -47,6 +47,8 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
 #include "AGRemapCore/data/IniFixData/TexFxLayout.h"
+#include "AGRemapCore/data/IniFixData/TexRegLayout.h"
+#include "AGRemapCore/data/IniFixData/RegValChecks.h"
 #include "AGRemapCore/model/iniresources/VGMergeGroupResource.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupRemove.h"
@@ -590,11 +592,12 @@ namespace AGRemapCore {
         // ======================================================================== A SKIN OF SEVERAL COMPONENTS
 
         // What the component list reads as it runs: every line of each object, with the `if` it sits under (the fixRows
-        // collect, at the start of the fix, so it sees the game files the parser referenced too), and which slots are in
-        // the normal-map layout (normalLayout)
+        // collect, at the start of the fix, so it sees the game files the parser referenced too), which slots are in the
+        // normal-map layout (normalLayout), whose texture names can be believed (byName) and which call ORFix / NNFix
+        // themselves (ownFix)
         struct SkinRead {
             GraphCollect<>* rows = nullptr;
-            std::set<ModObj> normal;
+            std::set<ModObj> normal, byName, ownFix;
         };
 
         // The list of a skin of several components onto the target's one mesh: the classic list for a merge, with what a
@@ -651,6 +654,11 @@ namespace AGRemapCore {
                 return found;
             };
             auto normal = [state](const ModObj& slot) { return state->normal.count(slot) != 0; };
+            auto byName = [state](const ModObj& slot) { return state->byName.count(slot) != 0; };
+            // a slot in the target's own normal-map layout that calls ORFix itself keeps its call
+            const bool target = table.targetNormalMap;
+            auto keepsOwnFix = [state, normal, target](const ModObj& slot) { return target && normal(slot) && state->ownFix.count(slot) != 0; };
+            const std::vector<std::string> TexRegs = {"ps-t0", "ps-t1", "ps-t2"};
 
             // the file a binding names: its resource's `filename =`, else the game file or linked .ini resource the parser
             // referenced
@@ -715,6 +723,52 @@ namespace AGRemapCore {
                     return EachGroup::GroupEdits{};
                 })));
 
+            // byName: whether a slot's texture NAMES can be believed -- every texture at ps-t0..2 names exactly one role, no
+            // two the same (one mod of another skin labels its textures one position off, and "Shadow" names none)
+            if (table.texRegsByName) {
+                steps.push_back(named(run, "byName", std::make_unique<EachGroup>(
+                    [state, rows, slots, TexRegs](std::size_t group, EachGroup::GraphGroups&) {
+                        if (group == 0) {
+                            state->byName.clear();
+                            for (const auto& slot : slots) {
+                                std::set<std::string> roles;
+                                bool believed = true, any = false;
+                                for (const std::string& reg : TexRegs) {
+                                    const std::vector<const Row*> found = rows(slot.first, reg);
+                                    const std::string res = found.empty() ? "" : IniNamingTools::boundResource(found.front()->value);
+                                    if (res.empty()) {
+                                        continue;
+                                    }
+                                    any = true;
+                                    const char* role = RegValChecks::isNormalMap(res) ? "normalmap" : RegValChecks::isLightMap(res) ? "lightmap"
+                                                     : RegValChecks::isDiffuse(res) ? "diffuse" : nullptr;
+                                    believed = believed && role != nullptr && roles.insert(role).second;
+                                }
+                                if (believed && any) {
+                                    state->byName.insert(slot.first);
+                                }
+                            }
+                        }
+                        return EachGroup::GroupEdits{};
+                    })));
+            }
+
+            // ownFix: which slots call ORFix / NNFix themselves
+            steps.push_back(named(run, "ownFix", std::make_unique<EachGroup>(
+                [state, rows, slots](std::size_t group, EachGroup::GraphGroups&) {
+                    if (group == 0) {
+                        state->ownFix.clear();
+                        for (const auto& slot : slots) {
+                            for (const Row* row : rows(slot.first, IniKeywords::Run)) {
+                                if (TemplateFixer::isFixLibraryCall(row->value)) {
+                                    state->ownFix.insert(slot.first);
+                                }
+                            }
+                        }
+                    }
+                    return EachGroup::GroupEdits{};
+                })));
+
             // writeNothing: a file drawing none of her slots (a recolour sibling, bound on the slots of the file that draws
             // them) is left alone
             steps.push_back(onGroup0("writeNothing", [drawsSkin]() {
@@ -749,15 +803,15 @@ namespace AGRemapCore {
                 return edits;
             }));
 
-            // texFxLayout: a slot read in the normal-map layout calls TexFx's normal-map variants -- the target's plain ones
-            steps.push_back(onGroup0("texFxLayout", [&run, slots, normal]() {
+            // texFxLayout: a slot read in a layout other than the target's calls TexFx's variants for its own: the target's
+            steps.push_back(onGroup0("texFxLayout", [&run, slots, normal, target]() {
                 EachGroup::GroupEdits edits;
                 ObjGroupEdit::IniEdits perObj;
-                for (const auto& [slot, target] : slots) {
-                    if (!normal(slot)) {
+                for (const auto& [slot, to] : slots) {
+                    if (normal(slot) == target) {
                         continue;
                     }
-                    for (auto& edit : TexFxLayout::switches(false)) {
+                    for (auto& edit : TexFxLayout::switches(target)) {
                         perObj.edits[slot].push_back(run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::move(edit)))));
                     }
                     perObj.trackKeys[slot] = false;
@@ -766,37 +820,56 @@ namespace AGRemapCore {
                 return edits;
             }));
 
-            // layout: that layout onto the target's -- no normal map, the diffuse at ps-t0, the light map at ps-t1
-            steps.push_back(onGroup0("layout", [&run, slots, normal]() {
+            // layout: every slot onto the target's layout -- by NAME where its names can be believed (TexRegLayout), else by
+            // position: a normal-map slot onto a plain target loses its normal map and shifts down (the diffuse to ps-t0, the
+            // light map to ps-t1), a plain slot onto a normal-map target shifts up
+            steps.push_back(onGroup0("layout", [&run, slots, normal, byName, target, TexRegs]() {
                 using RemapTo = RemapList<std::string, std::string>;
+                const auto remapOf = [&run](std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>> rules) -> PartEdit* {
+                    return run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::make_unique<RegRemap<>>(std::move(rules)))));
+                };
                 EachGroup::GroupEdits edits;
                 ObjGroupEdit::IniEdits perObj;
-                for (const auto& [slot, target] : slots) {
-                    if (!normal(slot)) {
+                for (const auto& [slot, to] : slots) {
+                    if (byName(slot)) {
+                        if (!target) {
+                            perObj.edits[slot].push_back(run.keep(std::make_unique<RegPartEdit<>>(
+                                run.keep(std::make_unique<RegRemove<>>(TexRegLayout::removeNormalMap(TexRegs))))));
+                        }
+                        perObj.edits[slot].push_back(remapOf(TexRegLayout::byName(TexRegLayout::fixLibraryRoles(target), TexRegs)));
+                    } else if (normal(slot) && !target) {
+                        perObj.edits[slot] = {run.keep(std::make_unique<RegPartEdit<>>(run.keep(RegRemove<>::of("ps-t0")))),
+                                              remapOf({{"ps-t1", RegRemap<>::KeyRemapValue(RemapTo{"ps-t0"})},
+                                                       {"ps-t2", RegRemap<>::KeyRemapValue(RemapTo{"ps-t1"})}})};
+                    } else if (!normal(slot) && target) {
+                        perObj.edits[slot] = {remapOf({{"ps-t0", RegRemap<>::KeyRemapValue(RemapTo{"ps-t1"})},
+                                                       {"ps-t1", RegRemap<>::KeyRemapValue(RemapTo{"ps-t2"})}})};
+                    } else {
                         continue;
                     }
-                    auto* remove = run.keep(RegRemove<>::of("ps-t0"));
-                    auto* remap = run.keep(std::make_unique<RegRemap<>>(std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>>{
-                        {"ps-t1", RegRemap<>::KeyRemapValue(RemapTo{"ps-t0"})}, {"ps-t2", RegRemap<>::KeyRemapValue(RemapTo{"ps-t1"})}}));
-                    perObj.edits[slot] = {run.keep(std::make_unique<RegPartEdit<>>(remove)), run.keep(std::make_unique<RegPartEdit<>>(remap))};
                     perObj.trackKeys[slot] = false;
                 }
                 edits.edits.push_back(std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{std::move(perObj)}, false));
                 return edits;
             }));
 
-            // removeFixCalls: every ORFix / NNFix call of the mod goes -- fixCalls calls NNFix again, once before each draw
+            // removeFixCalls: every ORFix / NNFix call of the mod goes -- fixCalls calls the target's again, once before each
+            // draw -- but the own call of a slot already in the target's normal-map layout
             auto* removeFixCall = run.keep(RegRemove<>::of(IniKeywords::Run, RegRemove<>::RemoveKeyCheck(
                 [](long long, const std::string& value) { return TemplateFixer::isFixLibraryCall(value); })));
             PartEdit* removeFixCallPart = run.keep(std::make_unique<RegPartEdit<>>(removeFixCall));
-            {
+            steps.push_back(onGroup0("removeFixCalls", [slots, keepsOwnFix, removeFixCallPart]() {
                 ObjGroupEdit::IniEdits perObj;
-                for (const auto& [slot, target] : slots) {
-                    perObj.edits[slot] = {removeFixCallPart};
-                    perObj.trackKeys[slot] = false;
+                for (const auto& [slot, to] : slots) {
+                    if (!keepsOwnFix(slot)) {
+                        perObj.edits[slot] = {removeFixCallPart};
+                        perObj.trackKeys[slot] = false;
+                    }
                 }
-                steps.push_back(named(run, "removeFixCalls", std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{perObj}, false)));
-            }
+                EachGroup::GroupEdits edits;
+                edits.edits.push_back(std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{std::move(perObj)}, false));
+                return edits;
+            }));
 
             // remapAssets: the target's hashes and indices, before the remap folds the components together (each component's
             // hashes are filed under its own mod type name)
@@ -1047,7 +1120,11 @@ namespace AGRemapCore {
                     }
                     return most;
                 };
-                steps.push_back(onGroup0("draws", [&run, vertices, targets, table]() {
+                std::size_t groups = 0;
+                for (const auto& entry : groupOf) {
+                    groups = std::max(groups, entry.second + 1);
+                }
+                steps.push_back(onGroup0("draws", [&run, vertices, table, slots, groupOf, groups, rows]() {
                     const std::string count = std::to_string(vertices()), stride = std::to_string(table.positionStride);
                     auto fill = [&run](const std::string& key, const std::string& val) {
                         return run.keep(std::make_unique<GraphPartEdit<>>(run.keep(std::make_unique<RegFillMissing<>>(
@@ -1067,10 +1144,18 @@ namespace AGRemapCore {
                     drawFill->skipWhen = std::make_pair(IniKeywords::Handling, std::string("skip"));
                     PartEdit* drawPart = run.keep(std::make_unique<GraphPartEdit<>>(drawFill));
 
-                    ObjGroupEdit::IniEdits perObj;
-                    for (const std::string& obj : targets) {
-                        perObj.edits[objOf(obj)] = {drawPart};
+                    // a slot drawing anything has said what it wants drawn (an `if` chain the fill cannot prove exhaustive, an
+                    // `ib = null` branch): only a slot that draws nothing gets `drawindexed = auto`. Per .ini: the slot each
+                    // one holds
+                    std::vector<ObjGroupEdit::IniEdits> fills(groups);
+                    for (const auto& [slot, to] : slots) {
+                        if (rows(slot, IniKeywords::DrawIndexed).empty()) {
+                            fills[groupOf.at(slot)].edits[objOf(to)] = {drawPart};
+                            fills[groupOf.at(slot)].trackKeys[objOf(to)] = false;
+                        }
                     }
+
+                    ObjGroupEdit::IniEdits perObj;
                     perObj.edits[objOf("ib")] = {run.keep(std::make_unique<RegPartEdit<>>(run.keep(RegRemove<>::of(IniKeywords::DrawIndexed))))};
                     perObj.edits[objOf("blend")] = {newVals({{IniKeywords::Draw, count + ",0"}}, false), fill(IniKeywords::Handling, IniKeywords::Skip),
                                                     fill(IniKeywords::Draw, count + ",0")};
@@ -1082,22 +1167,44 @@ namespace AGRemapCore {
                     auto edit = std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{std::move(perObj)}, false);
                     edit->everyGroup = true;
                     EachGroup::GroupEdits edits;
+                    edits.edits.push_back(std::make_unique<ObjGroupEdit>(std::move(fills), false));
                     edits.edits.push_back(std::move(edit));
                     return edits;
                 }));
             }
 
-            // fixCalls: NNFix, once on each path before its draw
+            // fixCalls: the target's fix library (NNFix, or ORFix for a normal-map target), once on each path before its draw --
+            // or, where the mod's own call stays, once per binding generation the mod's calls do not already serve. Per .ini:
+            // the slot each one holds
             {
-                ObjGroupEdit::IniEdits edits;
-                for (const std::string& obj : targets) {
-                    auto* add = run.keep(std::make_unique<RegDelimitedAdd<>>(
-                        RegDelimitedAdd<>::Additions{{IniKeywords::Run, IniKeywords::NNFixPath}},
-                        RegDelimitedAdd<>::RegMap{{IniKeywords::DrawIndexed, {}}}, true, RegDelimitedAddMode::PerPath));
-                    edits.edits[objOf(obj)] = {run.keep(std::make_unique<GraphPartEdit<>>(add))};
-                    edits.trackKeys[objOf(obj)] = false;
+                const std::string call = target ? IniKeywords::ORFixPath : IniKeywords::NNFixPath;
+                PartEdit* perPath = run.keep(std::make_unique<GraphPartEdit<>>(run.keep(std::make_unique<RegDelimitedAdd<>>(
+                    RegDelimitedAdd<>::Additions{{IniKeywords::Run, call}},
+                    RegDelimitedAdd<>::RegMap{{IniKeywords::DrawIndexed, {}}}, true, RegDelimitedAddMode::PerPath))));
+                RegDelimitedAdd<>::RegMap bindings;
+                for (const std::string& reg : TexRegs) {
+                    bindings.emplace(reg, RegDelimitedAdd<>::Predicate{});
                 }
-                steps.push_back(everyGroupStep(run, "fixCalls", std::move(edits)));
+                PartEdit* perGeneration = run.keep(std::make_unique<GraphPartEdit<>>(run.keep(std::make_unique<RegDelimitedAdd<>>(
+                    RegDelimitedAdd<>::Additions{{IniKeywords::Run, call}},
+                    RegDelimitedAdd<>::RegMap{{IniKeywords::DrawIndexed, {}}}, false, RegDelimitedAddMode::PerBindingGeneration,
+                    std::move(bindings),
+                    RegDelimitedAdd<>::RegMap{{IniKeywords::Run, [](const std::string& val) { return TemplateFixer::isFixLibraryCall(val); }}}))));
+                std::size_t groups = 0;
+                for (const auto& entry : groupOf) {
+                    groups = std::max(groups, entry.second + 1);
+                }
+                steps.push_back(onGroup0("fixCalls", [slots, groupOf, groups, keepsOwnFix, perPath, perGeneration]() {
+                    std::vector<ObjGroupEdit::IniEdits> perGroup(groups);
+                    for (const auto& [slot, to] : slots) {
+                        ObjGroupEdit::IniEdits& edits = perGroup[groupOf.at(slot)];
+                        edits.edits[objOf(to)] = {keepsOwnFix(slot) ? perGeneration : perPath};
+                        edits.trackKeys[objOf(to)] = false;
+                    }
+                    EachGroup::GroupEdits edits;
+                    edits.edits.push_back(std::make_unique<ObjGroupEdit>(std::move(perGroup), false));
+                    return edits;
+                }));
             }
 
             // faceSwap: the face's diffuse where the target reads it, no fix call

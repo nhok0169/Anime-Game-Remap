@@ -2566,6 +2566,17 @@ TexFxLayout
 
 :raw-html:`<br />`
 
+TexRegLayout
+============
+
+.. attributetable:: FixRaidenBoss2.TexRegLayout
+
+.. autoclass:: FixRaidenBoss2.TexRegLayout
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 SympyIfPredGenerator
 ====================
 

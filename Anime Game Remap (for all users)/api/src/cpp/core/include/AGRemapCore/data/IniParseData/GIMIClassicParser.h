@@ -201,6 +201,7 @@ namespace AGRemapCore {
                 std::string lightMapReg = "ps-t1";     //!< where its light map hangs off
                 std::string normalMapReg;              //!< where its normal map hangs off, or empty for none
                 std::string donor;                     //!< ``<component>;<slot>`` whose textures it draws with, when it has none of its own
+                bool donorNormalMap = false;           //!< whether it takes its donor's NORMAL MAP too, at :cpp:member:`normalMapReg` -- for a target that reads one
             };
 
             /**

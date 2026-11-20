@@ -57,6 +57,28 @@ class GIMIClassicFixerTest(BaseUnitTest):
         self.assertTrue(checks.isLightMap("ResourceKiraraBodyLightMap"))
         self.assertTrue(checks.isNormalMap("ResourceKiraraBodyNormalMap"))
 
+    # ================== TexRegLayout ==================
+
+    def test_TexRegLayout_fixLibraryRoles(self):
+        roles = FRB.TexRegLayout.fixLibraryRoles(True)
+        self.assertEqual((roles.normalMap, roles.diffuse, roles.lightMap), ("ps-t0", "ps-t1", "ps-t2"))
+        roles = FRB.TexRegLayout.fixLibraryRoles(False)
+        self.assertEqual((roles.normalMap, roles.diffuse, roles.lightMap), ("", "ps-t0", "ps-t1"))
+
+    def test_TexRegLayout_byName_movesEachBindingToItsNamesRegister(self):
+        # a mod dumped from the game binds light map / normal map / diffuse at ps-t0 / ps-t1 / ps-t2
+        part = FRB.IfContentPart({"ps-t0": [(0, "ResourceBodyLightMap")], "ps-t1": [(1, "ResourceBodyNormalMap")],
+                                  "ps-t2": [(2, "ResourceBodyDiffuse")], "ps-t3": [(3, "ResourceShadowRamp")]}, 0)
+        rules = FRB.TexRegLayout.byName(FRB.TexRegLayout.fixLibraryRoles(True), ["ps-t0", "ps-t1", "ps-t2", "ps-t3"])
+        FRB.RegRemap(rules).edit(part, "root", None)
+        self.compareList(part.entries(), [("ps-t2", "ResourceBodyLightMap"), ("ps-t0", "ResourceBodyNormalMap"),
+                                          ("ps-t1", "ResourceBodyDiffuse"), ("ps-t3", "ResourceShadowRamp")])
+
+    def test_TexRegLayout_removeNormalMap_dropsItByName(self):
+        part = FRB.IfContentPart({"ps-t0": [(0, "ResourceBodyNormalMap")], "ps-t1": [(1, "ResourceBodyDiffuse")]}, 0)
+        FRB.RegRemove(FRB.TexRegLayout.removeNormalMap(["ps-t0", "ps-t1"])).edit(part, "root", None)
+        self.compareList(part.entries(), [("ps-t1", "ResourceBodyDiffuse")])
+
     # ================== TexEdit / TexAdd ==================
 
     def test_TexEdit_carriesTheMergeFields(self):
@@ -116,8 +138,9 @@ class GIMIClassicFixerTest(BaseUnitTest):
 
     def test_Table_componentsDefaultToAClassicCharacter(self):
         table = self._S.Table()
-        self.assertEqual((table.components, table.downloadPrefix, table.bands, table.faceReg, table.positionStride, table.blendStride),
-                         ([], "", [], "ps-t1", 40, 32))
+        self.assertEqual((table.components, table.downloadPrefix, table.bands, table.faceReg, table.positionStride, table.blendStride,
+                          table.targetNormalMap, table.texRegsByName),
+                         ([], "", [], "ps-t1", 40, 32, False, False))
 
     def test_Table_takesComponents(self):
         table = self._S.Table()
@@ -176,6 +199,15 @@ class GIMIClassicParserComponentsTest(BaseUnitTest):
     def test_files_eachComponentsBuffers(self):
         self.assertEqual([(f.reg, f.name) for f in self._of("Eye", "blend") + self._of("Eye", "position") + self._of("Eye", "texcoord")],
                          [("vb1", "EyeBlend"), ("vb0", "EyePosition"), ("vb1", "EyeTexcoord")])
+
+    def test_files_aDonorsNormalMapTooWhereTheSlotAsks(self):
+        P = FRB.GIMIClassicParser
+        self._table.components = [
+            P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0")]),
+            P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0", "Body;A", True)])]
+        files = [f for f in P.files(self._table) if f.component == "Bang" and f.obj == "A"]
+        self.assertEqual([(f.reg, f.name) for f in files],
+                         [("ps-t0", "BodyANormalMap"), ("ps-t1", "BodyADiffuse"), ("ps-t2", "BodyALightMap"), ("ib", "BangAIb")])
 
     def test_files_noRecolourUntilTheParseFindsOne(self):
         self.assertTrue(all(f.resource == "" for f in self._files))

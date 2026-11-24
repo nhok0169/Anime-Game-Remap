@@ -424,6 +424,48 @@ Checked: every skin list against the compiled fix, 174 of 174 runs identical (th
 mods and both identity mods of the three skins, with downloads normal, disabled and always); Unit Tester 3130 OK. Against the build before the port, downloads normal: 233 of 233 SAME -- the other five skins' 74
 synthetic folders and 27 real mods (the `VGMergeGroupResBuilder` fix reaches their merge fixer) and 132 real classic mods.
 
+**YAOYAOBAMBOO -> YAOYAO IS THE FOURTH SKIN ON THE CLASSIC CLASSES (2026-11-24): `yaoyaoBambooList.py`, then the C++.**
+It is the first skin whose main mesh is UNNAMED (its files `YaoyaoBambooHead.ib`, `YaoyaoBambooBlend.buf`), and it added
+three steps to the shared list (all four skin lists, `listLockstep.py` checks them), each general:
+
+* **`droppedDraws` / `dropDraws`**: her game draw's sections no component carries are dropped by a gated
+  `GraphGroupRemap` of their own, before `carry`. They used to go in `split` -- which, with a component named `""`, also
+  dropped the section `carry` had just moved onto the same graph id `(0, "", "ib")`.
+* **`faceStays` / `dropFace`**: the mod's own face section is NOT copied when her face hash IS the target's (Yaoyao and
+  the skin draw one face mesh, `c70ae897`) and its diffuse does not move (`faceMoves`): a copy would be a second override
+  on one hash. Read off the hash table, so it replaces the merge config's `faceOnlyWhenMoved` flag.
+* **`DIFFUSE_EDITS` / `GIMIClassicFixer::Table::diffuseEdits`**: texture filters per TARGET object, run on the diffuse of
+  every slot drawn through it (a `ResRegCollect` + `TexReplace`). Yaoyao's body diffuse alpha is set to 0 (her body
+  shader reads it as a glow).
+* **`carriesNothing` counts a WATCHER of her position, and `emptyCopies` / `dropPositions`**: YaoyaoBamboo1's
+  `UmbrellaGlider\Glider.ini` draws its glider only while `$activeYaoYaoRainlit` is set, which it sets on the SKIN's
+  position hash -- so on Yaoyao it needs the remapped copy the old merge wrote. The list wrote nothing for that file (it
+  carried only slot and face sections), and the glider would have vanished. A draw table cannot see this: only the
+  file's `.ini` diff did. And the first component's position goes only into the copy files a slot of THIS file is drawn
+  in, so a watcher file gets one section, not one per copy.
+
+The same `faceStays` rule moved five CharlotteHurlock mods (1, 2, 4, 5 and the identity): they recolour or bind her face
+on `58d9859b`, which the skin and Charlotte SHARE, and the fix used to add a second override of that hash beside the
+mod's own (a "possible mod conflict"). Nothing else in the three earlier skins moved.
+
+The C++ parser told "no donor" by an empty COMPONENT name (`donor.first.empty()`), so a donor `("", "Head")` read as
+none; it asks the slot name now. Two traps found on the way: `giSynthCorpus.py` ordered a skin's slots by NAME, so every
+unnamed-main skin's synthetic mods had Body at `match_first_index = 0` and Head after it -- the reverse of the game, and
+input neither fix can classify (it orders by each slot's first vertex now: regenerate a skin corpus made before
+2026-11-24); and an edited texture's file name can hold a SPACE (`YaoyaoBodyRemapTexGJ6 EU2.dds`) -- old behaviour of
+the texture-edit naming (compiled Keqing has it too), harmless to 3DMigoto, not yet looked into.
+
+Against the OLD merge fixer, compared by what each draws (`fixDrawTable.py`, the layouts differ by construction): the
+real mod draws the same 16 draws in all three download modes. Every synthetic difference is one of four known kinds:
+the old fix draws the merged Head buffer (Head + Bang + Eye) with `drawindexed = auto` and then the Bang and the Eye again;
+the list's unreachable `else` state on a merged master (Z3 cannot see `$swapvar`'s domain); and, where the OLD fix is
+wrong, a plain-layout mod read in the normal-map layout (light map as diffuse) and a toggled recolour bound once, at the
+light map's register. Checked: every skin list against the compiled fix, 225 of 225 runs identical (the four skins'
+synthetic folders -- Yaoyao's from the corrected corpus -- real mods and identities, downloads normal, disabled and
+always); against the build before the slice, downloads normal, 291 folders (the five other skins' 74 synthetic and 27
+real, the three earlier skins' 44 synthetic and 14 real, 132 real classic mods): 265 SAME, the 26 that moved being the
+21 YaoyaoBamboo folders and the five Charlotte face copies above; Unit Tester 3133 OK.
+
 ## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
 
 `makeGIMIComponentParser` and `GIMIComponentParserConfig` are gone. The parser of a GI skin of several components (the

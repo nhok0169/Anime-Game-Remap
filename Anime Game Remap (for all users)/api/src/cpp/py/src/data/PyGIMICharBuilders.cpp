@@ -809,6 +809,9 @@ character
         )doc"))
         .def_readwrite("bands", &Table::bands, py::doc(
             "List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none"))
+        .def_readwrite("diffuseEdits", &Table::diffuseEdits, py::doc(
+            "Dict[:class:`str`, List[Callable[[:class:`CppTextureFile`], None]]]: ``diffuseEdits``: a skin's diffuse edited, per "
+            "TARGET object it is drawn through, by these filters in order; empty for none"))
         .def_readwrite("faceReg", &Table::faceReg, py::doc(":class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``"))
         .def_readwrite("positionStride", &Table::positionStride, py::doc(":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
         .def_readwrite("blendStride", &Table::blendStride, py::doc(":class:`int`: The byte size of one blend vertex. **Default**: ``32``"));

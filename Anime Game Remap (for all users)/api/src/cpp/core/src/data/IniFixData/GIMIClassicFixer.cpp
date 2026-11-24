@@ -759,8 +759,12 @@ namespace AGRemapCore {
             if (const auto* gimi = dynamic_cast<const GIMIParser<>*>(parser)) {
                 objs = gimi->modObjs();
             }
+            std::set<std::string> componentNames;
+            for (const F::Component& c : table.components) {
+                componentNames.insert(c.name);
+            }
             for (const ModObj& obj : objs) {
-                if (!obj.first.empty() && StringTools::startsWith(obj.second, "tex_")) {
+                if (componentNames.count(obj.first) != 0 && StringTools::startsWith(obj.second, "tex_")) {
                     textures.push_back(obj);
                 }
             }
@@ -863,14 +867,33 @@ namespace AGRemapCore {
                 }
                 return Value::of(std::move(adds));
             }));
-            //   carriesNothing: no slot of hers is drawn here and her face is not recoloured here (no slot or face section
-            //   matches a hash) -- a sibling recolouring her slot textures, which the parser binds on the slots of the file that
-            //   draws them. A face recolour is carried wherever it sits: it is an override by hash, onto the target's face hash
-            steps.push_back(decide("carriesNothing", {FixRows}, [slotObjs, Face](const auto& in) {
+            //   carriesNothing: no slot of hers is drawn here, her face is not recoloured here and her position is not watched
+            //   here (no slot, face or first component's position section matches a hash) -- a sibling recolouring her slot
+            //   textures, which the parser binds on the slots of the file that draws them. A face recolour is carried wherever
+            //   it sits (an override by hash, onto the target's face hash), and so is a watcher of her position (a glider shown
+            //   while `$active` is set): on the target her position hash never fires
+            steps.push_back(decide("carriesNothing", {FixRows}, [slotObjs, Face, firstPosition = ModObj(first.name, "position")](const auto& in) {
                 std::vector<ModObj> carried = slotObjs;
                 carried.push_back(Face);
+                carried.push_back(firstPosition);
                 return Value::of(std::none_of(carried.begin(), carried.end(), [&](const ModObj& obj) {
                     return !rowsOf(ref<std::vector<CollectedRow>>(in, 0), obj, IniKeywords::Hash).empty(); }));
+            }));
+            //   emptyCopies: the copy .ini files no slot of this file is drawn in -- the first component's position section,
+            //   written into every file, stays out of them
+            steps.push_back(decide("emptyCopies", {FixRows}, [slotObjs, groupOf, filesOut](const auto& in) {
+                ObjSet empty;
+                for (long long group : filesOut) {
+                    if (group != 0) {
+                        empty.emplace("file", std::to_string(group));
+                    }
+                }
+                for (const ModObj& slot : slotObjs) {
+                    if (!rowsOf(ref<std::vector<CollectedRow>>(in, 0), slot, IniKeywords::Hash).empty()) {
+                        empty.erase(ModObj("file", std::to_string(groupOf.at(slot))));
+                    }
+                }
+                return Value::of(std::move(empty));
             }));
             //   downloads: the game files the parser fetched, by name
             steps.push_back(decide("downloads", {P::FetchedVar}, [](const auto& in) {
@@ -968,6 +991,36 @@ namespace AGRemapCore {
                     return std::nullopt;
                 }
                 return Value::of(std::move(*GraphCollect<>::templateOf(found, *z3)));
+            }));
+            //   faceStays: the mod's own face section already does on the target what a copy would -- her face hash is the
+            //     target's (one face mesh, one texture, on both) and its diffuse does not move (`faceMoves`): a copy would be a
+            //     second override of one hash, which 3DMigoto reports as a mod conflict
+            {
+                // her game's hash table, which holds the target's rows too (the hash remap reads both off it)
+                Hashes* hashes = run.ctx.modTypeHashes();
+                const std::string faceKey = "tex_face_diffuse";
+                const std::optional<std::string> skinFace = hashes == nullptr ? std::nullopt
+                    : hashes->get({first.modTypeName, faceKey}, fromVersion, false);
+                const bool sameFace = skinFace.has_value() && skinFace == hashes->get({toModName, faceKey}, toVersion, false);
+                steps.push_back(decide("faceStays", {"faceMoves"}, [sameFace](const auto& in) {
+                    return Value::of(sameFace && !ref<bool>(in, 0));
+                }));
+            }
+            //   droppedDraws: her game draw's sections no component carries (`drawCarriers`): the target has one of each
+            std::vector<ModObj> drawObjs;
+            for (const F::Component& c : table.components) {
+                for (const std::string& kind : DrawKinds) {
+                    drawObjs.emplace_back(c.name, kind);
+                }
+            }
+            steps.push_back(decide("droppedDraws", {"drawCarriers"}, [drawObjs](const auto& in) {
+                ObjSet dropped;
+                for (const ModObj& obj : drawObjs) {
+                    if (ref<ObjSet>(in, 0).count(obj) == 0) {
+                        dropped.insert(obj);
+                    }
+                }
+                return Value::of(std::move(dropped));
             }));
 
             // 1. each game file the parser referenced, declared and fetched once over every object naming it (one edit per game
@@ -1106,6 +1159,22 @@ namespace AGRemapCore {
                     steps.push_back(named(run, "lightMaps", std::move(collect)));
                 }
             }
+            //    ...and her diffuse edited on the slots drawn through a target object with an edit (Table::diffuseEdits): one
+            //    edited file per diffuse each such slot binds
+            for (const ModObj& slot : slotObjs) {
+                const auto edit = table.diffuseEdits.find(slotTargets.at(slot));
+                if (edit == table.diffuseEdits.end()) {
+                    continue;
+                }
+                auto editor = std::make_shared<TexEditor>(edit->second, false, true);
+                auto* replace = run.keep(std::make_unique<TexReplace<>>(GraphId(0, slot.first, slot.second + "RemapTexDiffuse"), editor,
+                    TemplateFixer::resEditConfig(), "resourceRemapTexEdit", "Diffuse"));
+                replace->modObj = slot.second;
+                auto collect = std::make_unique<Collector>();
+                collect->srcRegs = {{graph(slot), targetNormal ? "ps-t1" : "ps-t0"}};
+                collect->resEdits = {{slot.second, replace}};
+                steps.push_back(named(run, "diffuseEdits", std::move(collect)));
+            }
 
             // 4. THE BUFFERS MERGED: each component's blend, position and texcoord, and the index buffer of each slot past the
             //    first component, collected together -- one merged set per state of the mod's toggles. The first component's
@@ -1219,12 +1288,12 @@ namespace AGRemapCore {
             for (const ModObj& slot : slotObjs) {
                 steps.push_back(gate(remapStep("dropSlots", {{graph(slot), {}}}), "noBuffers", slot));
             }
-            for (const F::Component& c : table.components) {
-                for (const std::string& kind : DrawKinds) {
-                    const ModObj obj(c.name, kind);
-                    steps.push_back(gate(remapStep("carry", {{graph(obj), {Remap::RemapTarget(GraphId(0, "", kind), keepName)}}}),
-                                         "drawCarriers", obj));
-                }
+            for (const ModObj& obj : drawObjs) {
+                steps.push_back(gate(remapStep("dropDraws", {{graph(obj), {}}}), "droppedDraws", obj));
+            }
+            for (const ModObj& obj : drawObjs) {
+                steps.push_back(gate(remapStep("carry", {{graph(obj), {Remap::RemapTarget(GraphId(0, "", obj.second), keepName)}}}),
+                                     "drawCarriers", obj));
             }
             {
                 auto* add = run.keep(std::make_unique<RegIfTemplateAdd<>>());
@@ -1235,12 +1304,15 @@ namespace AGRemapCore {
                 Remap::RemapList remap;
                 for (const F::Component& c : table.components) {
                     for (const std::string& kind : Kinds) {
+                        if (std::find(DrawKinds.begin(), DrawKinds.end(), kind) != DrawKinds.end()) {
+                            continue;                   // dropped or carried above
+                        }
                         std::vector<Remap::RemapTarget> to;
                         if (c.name == first.name && kind == "position") {
                             for (long long group : filesOut) {
                                 to.emplace_back(GraphId(group, "", kind), keepName);
                             }
-                        } else if (c.name == first.name && std::find(DrawKinds.begin(), DrawKinds.end(), kind) == DrawKinds.end()) {
+                        } else if (c.name == first.name) {
                             to.emplace_back(GraphId(0, "", kind), keepName);
                         }
                         remap.emplace_back(graph(ModObj(c.name, kind)), std::move(to));
@@ -1254,6 +1326,13 @@ namespace AGRemapCore {
                     remap.emplace_back(graph(texture), std::vector<Remap::RemapTarget>{});
                 }
                 steps.push_back(remapStep("split", std::move(remap)));
+                steps.push_back(gate(remapStep("dropFace", {{graph(Face), {}}}), "faceStays"));
+                for (long long group : filesOut) {
+                    if (group != 0) {
+                        steps.push_back(gate(remapStep("dropPositions", {{GraphId(group, "", "position"), {}}}), "emptyCopies",
+                                             ModObj("file", std::to_string(group))));
+                    }
+                }
             }
 
             // 8. every copied section its remap name

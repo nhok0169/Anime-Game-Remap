@@ -228,7 +228,7 @@ namespace AGRemapCore {
             const TexRegLayout::Roles normal = TexRegLayout::fixLibraryRoles(true), plain = TexRegLayout::fixLibraryRoles(false);
             for (const Component& component : table.components) {
                 for (const Slot& slot : component.slots) {
-                    const std::pair<std::string, std::string> owner = slot.donor.first.empty()
+                    const std::pair<std::string, std::string> owner = slot.donor.second.empty()
                         ? std::make_pair(component.name, slot.name) : slot.donor;
                     const Slot* ownerSlot = slotOf(owner);
                     for (const auto& [role, suffix, inNormal, inPlain] : std::vector<std::tuple<std::string, std::string, std::string, std::string>>{
@@ -2064,7 +2064,7 @@ namespace AGRemapCore {
         Roles layoutOf(const SlotTable& slots, const std::vector<CollectedRow>& rows, const ModObj& slot) {
             const Named named = namedRoles(rows, slot);
             const Slot& info = slots.at(slot);
-            if (named.empty() && !info.donor.first.empty()) {
+            if (named.empty() && !info.donor.second.empty()) {
                 return layoutOf(slots, rows, info.donor);
             }
             const auto saysIn = [&named](bool normal) {
@@ -2089,7 +2089,7 @@ namespace AGRemapCore {
             const Named named = namedRoles(rows, slot);
             const Slot& info = slots.at(slot);
             if (named.empty()) {
-                return !info.donor.first.empty() && byNamed(slots, texRegsByName, rows, info.donor);
+                return !info.donor.second.empty() && byNamed(slots, texRegsByName, rows, info.donor);
             }
             std::set<std::string> roles;
             for (const auto& [reg, role] : named) {
@@ -2118,7 +2118,7 @@ namespace AGRemapCore {
                 const ModObj obj(component.name, slot.name);
                 slots[obj] = slot;
                 slotObjs.push_back(obj);
-                if (!slot.donor.first.empty()) {
+                if (!slot.donor.second.empty()) {
                     continue;
                 }
                 for (const char* role : {"normalmap", "diffuse", "lightmap"}) {
@@ -2521,7 +2521,7 @@ namespace AGRemapCore {
                     const std::optional<Z3Predicate> drawn = drawnOf(slot);
                     const std::pair<std::string, std::string>& donor = slots.at(slot).donor;
                     const bool ownMesh = linked || !rowsOf(rows, ModObj(slot.first, "position")).empty();
-                    const std::vector<const CollectedRow*> donorRows = !donor.first.empty() && ownMesh ? roleRows(rows, donor, f.role)
+                    const std::vector<const CollectedRow*> donorRows = !donor.second.empty() && ownMesh ? roleRows(rows, donor, f.role)
                                                                                               : std::vector<const CollectedRow*>{};
                     std::vector<const CollectedRow*> recolour;
                     bool recolourAdopted = false;

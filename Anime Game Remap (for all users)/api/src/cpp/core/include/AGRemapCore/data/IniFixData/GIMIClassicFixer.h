@@ -15,6 +15,7 @@
 #define AGRemapCore_GIMIClassicFixer_H
 
 #include <functional>
+#include <map>
 #include <string>
 #include <utility>
 #include <vector>
@@ -218,6 +219,7 @@ namespace AGRemapCore {
                  */
                 std::vector<Component> components;
                 std::vector<MaterialBandRemapFilter::Band> bands; //!< ``lightMaps``: the skin's light map bands onto the target's; empty for none
+                std::map<std::string, std::vector<TexEditor::Filter>> diffuseEdits; //!< ``diffuseEdits``: a skin's diffuse edited, per TARGET object it is drawn through, by these filters in order; empty for none
                 std::string faceReg = "ps-t1";                  //!< where the target reads the face diffuse
                 int positionStride = 40;                        //!< the byte size of one position vertex
                 int blendStride = 32;                           //!< the byte size of one blend vertex

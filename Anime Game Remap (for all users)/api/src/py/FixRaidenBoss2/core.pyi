@@ -8330,6 +8330,14 @@ class GIMIClassicFixer:
         def copyPreamble(self, arg0: str) -> None:
             ...
         @property
+        def diffuseEdits(self) -> dict[str, list[collections.abc.Callable[[...], None]]]:
+            """
+            Dict[:class:`str`, List[Callable[[:class:`CppTextureFile`], None]]]: ``diffuseEdits``: a skin's diffuse edited, per TARGET object it is drawn through, by these filters in order; empty for none
+            """
+        @diffuseEdits.setter
+        def diffuseEdits(self, arg0: collections.abc.Mapping[str, collections.abc.Sequence[collections.abc.Callable[[...], None]]]) -> None:
+            ...
+        @property
         def faceReg(self) -> str:
             """
             :class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``

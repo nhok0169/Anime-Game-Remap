@@ -59,6 +59,9 @@ FACE_REG = "ps-t1"                # where the target reads the face diffuse (GI 
 B = FRB.CppMaterialBandRemapFilter
 BANDS = [B.Band(255, 121, B.skinColoured), B.Band(0, 255, B.whiteFurColoured), B.Band(115, 128, 0, B.skinColoured, True)]
 
+# her diffuse edited per TARGET object, each a list of texture filters (none)
+DIFFUSE_EDITS = {}
+
 # ========================================================================================================== THE LIST
 
 FRB.CppGlobalModTypes.registerAll()
@@ -513,11 +516,19 @@ def makeFixer(parser, toModName, modTypeId):
                                       if TARGET_NORMAL and callsFix(rows, s)}, "keepsOwnFixAt")
     addsFixAt = FRB.GraphVarApply(["keepsOwnFixAt"], lambda keeps: {(GROUP[s], "", obj) for s, obj in SLOT_TARGETS.items()} - keeps,
                                   "addsFixAt")
-    #   carriesNothing: no slot of hers is drawn here and her face is not recoloured here (no slot or face section matches
-    #   a hash) -- a sibling recolouring her slot textures, which the parser binds on the slots of the file that draws them.
-    #   A face recolour is carried wherever it sits: it is an override by hash, onto the target's face hash
-    carriesNothing = FRB.GraphVarApply([FIX_ROWS], lambda rows: not any(rowsOf(rows, obj, K.Hash) for obj in SLOT_OBJS + [FACE]),
+    #   carriesNothing: no slot of hers is drawn here, her face is not recoloured here and her position is not watched here
+    #   (no slot, face or first component's position section matches a hash) -- a sibling recolouring her slot textures,
+    #   which the parser binds on the slots of the file that draws them. A face recolour is carried wherever it sits (an
+    #   override by hash, onto the target's face hash), and so is a watcher of her position (a glider shown while `$active`
+    #   is set): on the target her position hash never fires
+    CARRIED = SLOT_OBJS + [FACE, (COMPONENTS[0].name, "position")]
+    carriesNothing = FRB.GraphVarApply([FIX_ROWS], lambda rows: not any(rowsOf(rows, obj, K.Hash) for obj in CARRIED),
                                        "carriesNothing")
+    #   emptyCopies: the copy .ini files no slot of this file is drawn in -- the first component's position section, written
+    #   into every file, stays out of them
+    FILES_OUT = sorted(set(GROUP.values()))           # the .ini files the fix may write: the mod's own (0) and its copies
+    emptyCopies = FRB.GraphVarApply([FIX_ROWS], lambda rows: {("file", str(g)) for g in FILES_OUT if g} -
+                                    {("file", str(GROUP[s])) for s in SLOT_OBJS if rowsOf(rows, s, K.Hash)}, "emptyCopies")
     #   downloads: the game files the parser fetched, by name
     downloads = FRB.GraphVarApply(["fetched"], lambda fetched: {("download", name) for _, name in fetched or set()}, "downloads")
     #   noBuffers: the slots with nothing to draw -- downloads off, no linked .ini binding her buffers, and the slot's
@@ -563,8 +574,18 @@ def makeFixer(parser, toModName, modTypeId):
         return FRB.GraphCollect.templateOf(list(found.values()), Z3) if found else None
 
     watchers = FRB.GraphVarApply([FIX_ROWS], watcherLines, "watchers")
+
+    #   faceStays: the mod's own face section already does on the target what a copy would -- her face hash is the target's
+    #     (one face mesh, one texture, on both) and its diffuse does not move (`faceMoves`): a copy would be a second override
+    #     of one hash, which 3DMigoto reports as a mod conflict
+    skinFace = SKIN.hashes.get([COMPONENTS[0].modTypeName, "tex_face_diffuse"], fromVersion, False)
+    sameFace = skinFace is not None and skinFace == SKIN.hashes.get([toModName, "tex_face_diffuse"], toVersion, False)
+    faceStays = FRB.GraphVarApply(["faceMoves"], lambda moves: sameFace and not moves, "faceStays")
+    #   droppedDraws: her game draw's sections no component carries (`drawCarriers`): the target has one of each
+    DRAW_OBJS = [(c.name, kind) for c in COMPONENTS for kind in DRAW_KINDS]
+    droppedDraws = FRB.GraphVarApply(["drawCarriers"], lambda carriers: set(DRAW_OBJS) - set(carriers or ()), "droppedDraws")
     decisions = [otherLayout, shifts, keepsOwnFixAt, addsFixAt,
-                 carriesNothing, downloads, noBuffersOf, drawCarriers, faceMovesOf, watchers]
+                 carriesNothing, emptyCopies, downloads, noBuffersOf, drawCarriers, faceMovesOf, watchers, faceStays, droppedDraws]
 
     # 1. each game file the parser referenced, declared and fetched once over every object naming it (one edit per game
     #    file, run when `downloads` has it), then each resource an adopted section binds (the parser's `adoptedRefs`)
@@ -635,6 +656,15 @@ def makeFixer(parser, toModName, modTypeId):
 
     lightMaps = [bandsOf(slot) for slot in SLOT_OBJS] if BANDS else []
 
+    #    ...and her diffuse edited on the slots drawn through a target object with an edit (DIFFUSE_EDITS): one edited file
+    #    per diffuse each such slot binds
+    def diffuseEditOf(slot):
+        editor = FRB.TexEditor(filters = DIFFUSE_EDITS[SLOT_TARGETS[slot]], compress = False, mipmaps = True)
+        return FRB.ResRegCollect(srcRegs = {graph(slot): DIFFUSE_REG}, resEdits = {slot[1]: FRB.TexReplace(
+            (0, slot[0], slot[1] + "RemapTexDiffuse"), editor, "resourceRemapTexEdit", resSubType = "Diffuse", modObj = slot[1])})
+
+    diffuseEdits = [diffuseEditOf(slot) for slot in SLOT_OBJS if SLOT_TARGETS[slot] in DIFFUSE_EDITS]
+
     # 4. THE BUFFERS MERGED: each component's blend, position and texcoord, and the index buffer of each slot past the first
     #    component, collected together -- one merged set per state of the mod's toggles. The first component's buffers take
     #    the merged ones; the others' are read only (ResIdentity). A later component with no buffers in a state is merged
@@ -695,18 +725,20 @@ def makeFixer(parser, toModName, modTypeId):
     #    section sets, and each copy has toggles of its own; her game draw's sections from their carrier; and each
     #    recolour's override gone (the parser bound the recolour on its slots)
     dropSlots = [FRB.GraphGroupRemap({graph(slot): []}, onlyWhen = "noBuffers", onlyWhenKey = slot) for slot in SLOT_OBJS]
-    DRAW_OBJS = [(c.name, kind) for c in COMPONENTS for kind in DRAW_KINDS]
+    dropDraws = [FRB.GraphGroupRemap({graph(obj): []}, onlyWhen = "droppedDraws", onlyWhenKey = obj) for obj in DRAW_OBJS]
     carry = [FRB.GraphGroupRemap({graph(obj): [(0, "", obj[1], lambda name: name)]}, onlyWhen = "drawCarriers", onlyWhenKey = obj)
              for obj in DRAW_OBJS]
-    FILES_OUT = sorted(set(GROUP.values()))           # the .ini files the fix writes: the mod's own (0) and its copies
     watch = edits({(first.name, "position"): [FRB.RegIfTemplateAdd(templateVariable = "watchers")]})
     split = FRB.GraphGroupRemap({
-        **{graph((c.name, kind)): [(0, "", kind, lambda name: name)] if c == first and kind not in DRAW_KINDS else []
-           for c in COMPONENTS for kind in KINDS},
+        **{graph((c.name, kind)): [(0, "", kind, lambda name: name)] if c == first else []
+           for c in COMPONENTS for kind in KINDS if kind not in DRAW_KINDS},
         graph((first.name, "position")): [(group, "", "position", lambda name: name) for group in FILES_OUT],
         **{graph(slot): [(GROUP[slot], "", obj)] for slot, obj in SLOT_TARGETS.items()},
         graph(FACE): [(0, *FACE, lambda name: name)],
         **{graph(obj): [] for obj in TEXTURES}})
+    dropFace = FRB.GraphGroupRemap({graph(FACE): []}, onlyWhen = "faceStays")
+    dropPositions = [FRB.GraphGroupRemap({(g, "", "position"): []}, onlyWhen = "emptyCopies", onlyWhenKey = ("file", str(g)))
+                     for g in FILES_OUT if g]
 
     # 8. every copied section its remap name
     rename = lambda name: [FRB.GraphRename(lambda section: name(section, toModName))]
@@ -750,11 +782,11 @@ def makeFixer(parser, toModName, modTypeId):
     steps = [fixRows, *decisions,
              *declares, declareRefs, writeNothing,                                          # 1
              byName, shift, texFxLayout,                                                    # 2
-             *lightMaps,                                                                    # 3
+             *lightMaps, *diffuseEdits,                                                     # 3
              bufferMerge,                                                                   # 4
              mergedVertexCount, mergedDraw,                                                 # 5
              remapHashes,                                                                   # 6
-             *dropSlots, *carry, watch, split,                                              # 7
+             *dropSlots, *dropDraws, *carry, watch, split, dropFace, *dropPositions,        # 7
              renames,                                                                       # 8
              draws, skipGameDraw,                                                           # 9
              removeFixCalls, addsFix, keepsFix,                                             # 10

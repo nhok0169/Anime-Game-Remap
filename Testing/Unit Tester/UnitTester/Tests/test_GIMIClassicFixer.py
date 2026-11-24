@@ -166,6 +166,15 @@ class GIMIClassicFixerTest(BaseUnitTest):
         table.bands = [band(255, 121, FRB.CppMaterialBandRemapFilter.skinColoured)]
         self.assertEqual(len(table.bands), 1)
 
+    def test_Table_diffuseEditsDefaultToNone(self):
+        self.assertEqual(self._S.Table().diffuseEdits, {})
+
+    def test_Table_takesDiffuseEditsPerTargetObject(self):
+        table = self._S.Table()
+        clear = lambda texFile: FRB.TexEditor.setTransparency(texFile, 0)
+        table.diffuseEdits = {"body": [clear]}
+        self.assertEqual((list(table.diffuseEdits), len(table.diffuseEdits["body"])), (["body"], 1))
+
     def test_fixer_buildsAFactoryForASkin(self):
         table = self._S.Table()
         table.components = [self._S.Component("Body", "YelanTranquilBody", 25954, [self._S.Slot("A", "body")])]
@@ -238,3 +247,14 @@ class GIMIClassicParserComponentsTest(BaseUnitTest):
         P = FRB.GIMIClassicParser
         self.assertEqual(P.Slot("A", "0", donor = ("Body", "A")).donor, ("Body", "A"))
         self.assertEqual(P.Slot("A", "0").donor, ("", ""))
+
+    def test_files_anUnnamedComponentsSlotsAndItsBorrower(self):
+        # a skin's unnamed main mesh (YaoyaoBamboo's: YaoyaoBambooHead.ib) -- a slot borrowing from it names ("", "Head")
+        P = FRB.GIMIClassicParser
+        self._table.components = [P.Component("", "YaoyaoBambooMain", 12, 27836, [P.Slot("Head", "0", True)]),
+                                  P.Component("Bang", "YaoyaoBambooBang", 12, 2829, [P.Slot("A", "0", True, ("", "Head"))])]
+        files = P.files(self._table)
+        self.assertEqual(sorted({f.name for f in files if f.component == "Bang" and f.obj == "A"}),
+                         ["BangAIb", "HeadDiffuse", "HeadLightMap", "HeadNormalMap"])
+        self.assertEqual([(f.obj, f.name) for f in files if f.component == "" and f.role in ("ib", "blend")],
+                         [("Head", "HeadIb"), ("blend", "Blend")])

@@ -95,6 +95,10 @@ class Part:
                            if m and not any(m.group(1).startswith(c) for c in notObjs))
         if indices:
             self.objs.sort(key = lambda o: int(indices.get(o.lower(), "0")))
+        else:
+            # a skin's slots have no IndexData rows: in the game's draw order, which is the order of their vertices (a
+            # dump lays a mesh's vertices out draw by draw) -- an unnamed main mesh draws its Head before its Body
+            self.objs.sort(key = lambda o: (self.firstVertex(folder, prefix + o + ".ib"), o))
         self.first, at = {}, 0
         for o in self.objs:
             self.first[o] = at
@@ -103,6 +107,12 @@ class Part:
         self.vertices = os.path.getsize(pos) // 40 if os.path.isfile(pos) else 0
         self.texStride = (os.path.getsize(os.path.join(folder, prefix + "Texcoord.buf")) // self.vertices
                           if self.vertices else 20)
+
+    @staticmethod
+    def firstVertex(folder, ib):
+        data = array.array("I")
+        data.frombytes(open(os.path.join(folder, ib), "rb").read())
+        return min(data) if data else 0
 
     def textures(self, o):
         roles = SkinRoles if any(os.path.isfile(os.path.join(self.folder, self.prefix + x + "NormalMap.dds")) for x in self.objs) else Roles

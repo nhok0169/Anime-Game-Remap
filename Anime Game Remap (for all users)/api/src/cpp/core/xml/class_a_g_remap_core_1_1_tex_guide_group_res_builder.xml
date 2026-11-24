@@ -1,0 +1,449 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_tex_guide_group_res_builder" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AGRemapCore::TexGuideGroupResBuilder</compoundname>
+    <basecompoundref refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder" prot="public" virt="non-virtual">AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder</basecompoundref>
+    <includes refid="_tex_guide_group_res_builder_8h" local="no">TexGuideGroupResBuilder.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac25efad859f48db520e55889f26d79ed" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_res_group_collect" kindref="compound">ResGroupCollect</ref>&lt;&gt;::GraphId</type>
+        <definition>using AGRemapCore::TexGuideGroupResBuilder::GraphId = ResGroupCollect&lt;&gt;::GraphId</definition>
+        <argsstring></argsstring>
+        <name>GraphId</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::GraphId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="49" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1af9ecfec8ebebf5f47e7bffa0ff110e77" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::TexGuideGroupResBuilder::name_</definition>
+        <argsstring></argsstring>
+        <name>name_</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::name_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="72" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a132fb8059ef679417f70056895fccf90" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::TexGuideGroupResBuilder::guideType_</definition>
+        <argsstring></argsstring>
+        <name>guideType_</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::guideType_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="73" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a55314569079d2badb25dd5011ba0adf0" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_tex_filter" kindref="compound">BaseTexFilter</ref> &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;BaseTexFilter&gt; &gt; AGRemapCore::TexGuideGroupResBuilder::filters_</definition>
+        <argsstring></argsstring>
+        <name>filters_</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::filters_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="74" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a04f957e8d704366a772e800cb7e90a01" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+        <definition>IniFile* AGRemapCore::TexGuideGroupResBuilder::iniFile_</definition>
+        <argsstring></argsstring>
+        <name>iniFile_</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::iniFile_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="75" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a82b0272e0c102946cf78cd34d15165f1" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_tex_guide_group_resource" kindref="compound">TexGuideGroupResource</ref> &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;TexGuideGroupResource&gt; &gt; AGRemapCore::TexGuideGroupResBuilder::groups_</definition>
+        <argsstring></argsstring>
+        <name>groups_</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::groups_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="76" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a35503c54b8fc458aa02b4a0231745fd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::TexGuideGroupResBuilder::TexGuideGroupResBuilder</definition>
+        <argsstring>(std::string name, std::string guideType, std::vector&lt; std::shared_ptr&lt; BaseTexFilter &gt; &gt; filters, IniFile *iniFile)</argsstring>
+        <name>TexGuideGroupResBuilder</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::TexGuideGroupResBuilder</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>guideType</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_tex_filter" kindref="compound">BaseTexFilter</ref> &gt; &gt;</type>
+          <declname>filters</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+          <declname>iniFile</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a builder of guided texture edits. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>What every built group is called </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>guideType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_resource_1a1a89276cd64472806d89e52ec4bed401" kindref="member">IniResource::type</ref></computeroutput> of the member that guides (see :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_tex_guide_group_resource" kindref="compound">TexGuideGroupResource</ref></computeroutput>) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>filters</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The filters each group points at its guide before its edits run <ndash/> shared by every group </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>iniFile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>.ini</computeroutput> file the built groups are stored into <ndash/> borrowed, may be <computeroutput>nullptr</computeroutput> (then nothing is stored) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="59" column="13" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp" bodystart="24" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ab29f7b59258f8c42a78ad8a6c4b94a80" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> *</type>
+        <definition>IniGroupedResource * AGRemapCore::TexGuideGroupResBuilder::build</definition>
+        <argsstring>() override</argsstring>
+        <name>build</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::build</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a39ab0721dbc274ae70e51ee9bca589c5">build</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Builds a fresh grouped resource that is **not** yet marked built
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The implementation keeps ownership; the returned pointer must stay valid until
+the edit finishes
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="62" column="32" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp" bodystart="29" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac66290786b5a4602d6b12b7d59b9e867" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::TexGuideGroupResBuilder::store</definition>
+        <argsstring>(IniGroupedResource &amp;resource) override</argsstring>
+        <name>store</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::store</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a29ab622c29be739e620ecc3118a3463e">store</reimplements>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+<para>Hands a finished grouped resource to the <computeroutput>.ini</computeroutput> file it belongs to. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resource</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The grouped resource, already marked built and fully populated </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="63" column="18" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp" bodystart="36" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a3bc78209337a2b43b20f6741ceee7c52" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::TexGuideGroupResBuilder::addResource</definition>
+        <argsstring>(IniGroupedResource &amp;group, const GraphId &amp;resType, IniResource &amp;resource) override</argsstring>
+        <name>addResource</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::addResource</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>group</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac25efad859f48db520e55889f26d79ed" kindref="member">GraphId</ref> &amp;</type>
+          <declname>resType</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &amp;</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="64" column="18" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp" bodystart="50" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a13af8ceb68fa24b432e1cc1c0a624014" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_tex_guide_group_resource" kindref="compound">TexGuideGroupResource</ref> &gt; &gt; &amp;</type>
+        <definition>const std::vector&lt; std::shared_ptr&lt; TexGuideGroupResource &gt; &gt; &amp; AGRemapCore::TexGuideGroupResBuilder::groups</definition>
+        <argsstring>() const</argsstring>
+        <name>groups</name>
+        <qualifiedname>AGRemapCore::TexGuideGroupResBuilder::groups</qualifiedname>
+        <briefdescription>
+<para>The groups built so far <ndash/> owned here, shared with the <computeroutput>.ini</computeroutput> file once stored. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="69" column="31" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp" bodystart="68" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a92cc4e94f7fd4d50f0ee13a498158de6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder::beginGroup</definition>
+        <argsstring>(const std::optional&lt; Z3Predicate &gt; &amp;query)</argsstring>
+        <name>beginGroup</name>
+        <qualifiedname>AGRemapCore::ResGroupCollect::GroupedResBuilder::beginGroup</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder_1af8a961bdef496884d9d7f4285f47698e">beginGroup</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder_1ac4003ce25d6d5fb26669841e930b8261">beginGroup</reimplementedby>
+        <param>
+          <type>const std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &amp;</type>
+          <declname>query</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Announces which group #build is about to be called for, as the query every
+resource in it co-occurs under :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A group is one SATISFIABLE STATE of the mod -- one ``$swapvar`` branch of a
+merged master, one combination of independent toggles -- and this is what
+identifies it. A builder whose output depends on which state it is looking at
+needs this: the alternative is to count calls and index into a list, which is
+only correct when the caller&apos;s own ordering of the states happens to match the
+order they are collected in, and conditions in an ``.ini`` are not ordered.
+
+Test a candidate against it with #combineQueries followed by
+:cpp:func:`Z3Predicate::isSatisfiable`; reparent it into the candidates&apos; own
+:cpp:class:`Z3Context` ONCE rather than per candidate, since combining across
+contexts is a full render/re-parse round trip
+
+.. note::
+   Empty when the group carries no query at all, which is a group of one
+   unconditional resource. Default: does nothing
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>query</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The query every resource in the group co-occurs under </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="227" column="34" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="227" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a826316b4f5b2e90beff9381ac9c884e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder::addResource</definition>
+        <argsstring>(IniGroupedResource &amp;group, const GraphId &amp;resType, IniResource &amp;resource)=0</argsstring>
+        <name>addResource</name>
+        <qualifiedname>AGRemapCore::ResGroupCollect::GroupedResBuilder::addResource</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>group</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac25efad859f48db520e55889f26d79ed" kindref="member">GraphId</ref> &amp;</type>
+          <declname>resType</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &amp;</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Files one built model into a grouped resource, under the resource type it
+belongs to :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Not :cpp:func:`IniGroupedResource::addResource` directly: that keys by a plain
+``std::string`` resource-type name, while a group here is keyed by a whole mod
+object -- and the `Python`_-facing grouped resource stores these somewhere
+entirely different from the C++ one (see ``PyIniGroupedResource``). Both are
+the implementation&apos;s business
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>group</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The grouped resource to file into </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>resType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object for the type of resource </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>resource</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The built model. Ownership stays wherever it already was </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="253" column="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+This class inherits from :cpp:class:`ResGroupCollect::GroupedResBuilder`
+
+The plain-C++ builder of a :cpp:class:`TexGuideGroupResource` for a :cpp:class:`ResGroupCollect` -- a texture edit
+guided by another texture of the same state of the mod (eg. a light map&apos;s bands moved where the diffuse beside it says
+so), the same three steps as :cpp:class:`VGMergeGroupResBuilder`: :cpp:func:`build` makes a fresh, not-yet-built
+group, :cpp:func:`addResource` files each member the collect built into it, and :cpp:func:`store` hands the finished
+group to the ``.ini`` file&apos;s :cpp:func:`IniFile::getGroupedResources` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+.. note::
+   **The member is COPIED into the group**, for the reason :cpp:class:`VGSplitGroupResBuilder`&apos;s note gives: the
+   collect&apos;s member lives only as long as the edit. A :cpp:class:`RemapTexEditResource` is copied whole (its editor
+   is shared, so every group&apos;s copy edits through the same filters); any other member (the guide) is copied as a
+   plain :cpp:class:`IniResource` of its type and path, which is all a guide is read for
+</verbatim> </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::TexGuideGroupResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="4">
+        <label>AGRemapCore::BaseIniClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_classifier"/>
+      </node>
+      <node id="3">
+        <label>AGRemapCore::IniFile</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>iniClassifier_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>z3Ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::TexGuideGroupResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>iniFile_</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AGRemapCore::Z3Context</label>
+        <link refid="class_a_g_remap_core_1_1_z3_context"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" line="47" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h" bodystart="47" bodyend="77"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a3bc78209337a2b43b20f6741ceee7c52" prot="public" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>addResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a826316b4f5b2e90beff9381ac9c884e9" prot="public" virt="pure-virtual" ambiguityscope="AGRemapCore::ResGroupCollect::GroupedResBuilder::"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>addResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a92cc4e94f7fd4d50f0ee13a498158de6" prot="public" virt="virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>beginGroup</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ab29f7b59258f8c42a78ad8a6c4b94a80" prot="public" virt="virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>build</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a55314569079d2badb25dd5011ba0adf0" prot="private" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>filters_</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac25efad859f48db520e55889f26d79ed" prot="public" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>GraphId</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a13af8ceb68fa24b432e1cc1c0a624014" prot="public" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>groups</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a82b0272e0c102946cf78cd34d15165f1" prot="private" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>groups_</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a132fb8059ef679417f70056895fccf90" prot="private" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>guideType_</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a04f957e8d704366a772e800cb7e90a01" prot="private" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>iniFile_</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1af9ecfec8ebebf5f47e7bffa0ff110e77" prot="private" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>name_</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac66290786b5a4602d6b12b7d59b9e867" prot="public" virt="virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>store</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a35503c54b8fc458aa02b4a0231745fd0" prot="public" virt="non-virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>TexGuideGroupResBuilder</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a2086e068e6e5148293c3b7033f84b100" prot="public" virt="virtual"><scope>AGRemapCore::TexGuideGroupResBuilder</scope><name>~GroupedResBuilder</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

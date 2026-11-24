@@ -18,7 +18,7 @@
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/iftemplate/IfContentPart.h"
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
-#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h"
+#include "AGRemapCore/model/strategies/iniParsers/IParseResult.h"
 #include "AGRemapCore/tools/StringTools.h"
 
 #include <algorithm>
@@ -96,6 +96,10 @@ namespace AGRemapCore {
                     continue;
                 }
                 edit->editFromIni(*this->graphGroups(), ctx_.getIniFile(), ctx_.modType(), modName);
+                // a step's result (a decision, collected rows) in the parse data, as GIMIFixer files it
+                if (const auto* result = dynamic_cast<const IParseResult*>(edit); result != nullptr && this->getParser() != nullptr) {
+                    result->fileInto(this->getParser()->parseData());
+                }
             }
         }
 
@@ -125,18 +129,9 @@ namespace AGRemapCore {
         return fixVariables_;
     }
 
-    void TemplateFixer::adoptStep(GroupEdit* step) {
-        if (auto* apply = dynamic_cast<GraphVarApply*>(step); apply != nullptr && apply->variables == nullptr) {
-            apply->variables = &fixVariables_;
-        }
-    }
-
     void TemplateFixer::setList(std::vector<GroupEdit*> steps) {
         if (gaveUp_) {
             return;
-        }
-        for (GroupEdit* step : steps) {
-            adoptStep(step);
         }
         this->graphGroupEdits = std::move(steps);
         fixSectionEdits.clear();

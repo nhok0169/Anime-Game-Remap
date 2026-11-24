@@ -212,6 +212,7 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp
     src/model/strategies/iniFixers/graphGroupEdits/VGSplitGroupResBuilder.cpp
     src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp
+    src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp
     src/data/IniFixData/Shenhe/ShenheFixer.cpp
     src/data/IniFixData/ShenheFrostFlower/ShenheFrostFlowerFixer.cpp
     src/data/IniParseData/Shenhe/ShenheParser.cpp

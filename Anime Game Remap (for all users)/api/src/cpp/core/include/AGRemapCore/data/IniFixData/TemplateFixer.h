@@ -163,23 +163,12 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             THE FIX'S VARIABLES: the sections it writes of its own (#addFixSection) and the decisions a template's
-             steps make (a :cpp:class:`GraphVarApply` over them) -- which a step of a user's own, put in
-             :cpp:member:`GIMIFixer::graphGroupEdits` before the stage that reads a decision, can read and replace
+             THE FIX'S OWN SECTIONS (#addFixSection), as variables. A step's RESULT -- a :cpp:class:`GraphVarApply`'s decision,
+             a :cpp:class:`GraphCollect`'s rows -- is filed in the parser's parse data (:cpp:func:`IniParseData::variables`)
+             as :cpp:class:`GIMIFixer` files it, so a later step reads it and a step gated on it (``onlyWhen``) runs by it
              @endrst
              */
             GraphEditVariables& fixVariables();
-
-            /**
-             * @brief
-             @rst
-             Makes 'step' a step of this fixer's list: a :cpp:class:`GraphVarApply` with no
-             :cpp:member:`GraphVarApply::variables` is given #fixVariables
-             @endrst
-             *
-             * @param step The step
-             */
-            void adoptStep(GroupEdit* step);
 
             /**
              * @brief
@@ -199,8 +188,8 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Makes 'steps' the fixer's whole list (#list): each step is adopted (#adoptStep), and a list without the
-             ``fixSections`` step writes none of the fix's own sections. **Borrowed**: the steps must outlive the fixer's
+             Makes 'steps' the fixer's whole list (#list): a list without the ``fixSections`` step writes none of the fix's
+             own sections. **Borrowed**: the steps must outlive the fixer's
              run. A fixer that gave up keeps its list
              @endrst
              *
@@ -227,8 +216,8 @@ namespace AGRemapCore {
              THE FIXER'S LIST, HANDED TO THE USER: a fixer factory that builds what 'factory' builds, gives its whole
              list (#list, each step named by :cpp:member:`BaseIniGraphGroupEdit::name`) to 'rewrite', and runs the list
              it returns -- the same list edited, steps added, removed, replaced or reordered, or a list of the user's
-             own. Every step it returns is adopted (#adoptStep), and the list it returns is the whole fix: a list
-             without the ``fixSections`` step writes none of the fix's own sections. A fixer that gave up keeps its
+             own. The list it returns is the whole fix: a list without the ``fixSections`` step writes none of the fix's
+             own sections. A fixer that gave up keeps its
              list. 'factory' must build a template fixer
              @endrst
              *

@@ -1428,6 +1428,17 @@ TexCreate
 
 :raw-html:`<br />`
 
+TexGuideGroupResBuilder
+-----------------------
+
+.. cppattributetable:: AGRemapCore::TexGuideGroupResBuilder
+
+.. doxygenclass:: AGRemapCore::TexGuideGroupResBuilder
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 TexReplace
 ----------
 

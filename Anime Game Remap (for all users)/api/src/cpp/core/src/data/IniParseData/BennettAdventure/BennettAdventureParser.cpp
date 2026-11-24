@@ -37,22 +37,21 @@ namespace AGRemapCore {
         body.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureBody);
         body.texcoordStride = 20;
         body.vertexCount = 26057;
-        body.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0"},
-                      {"B", "44334", "ps-t1", "ps-t2", "ps-t0"}};
+        body.slots = {{"A", "0", true}, {"B", "44334", true}};
 
         GIMIClassicParser::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureBang);
         bang.texcoordStride = 12;
         bang.vertexCount = 2492;
-        bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", {"Body", "A"}}};
+        bang.slots = {{"A", "0", true, {"Body", "A"}}};
 
         GIMIClassicParser::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureEye);
         eye.texcoordStride = 12;
         eye.vertexCount = 202;
-        eye.slots = {{"A", "0", "ps-t0", "ps-t1", "", {"Body", "A"}}};
+        eye.slots = {{"A", "0", false, {"Body", "A"}}};
 
         config.components = {body, bang, eye};
         return GIMIClassicParser::componentParser(std::move(config));

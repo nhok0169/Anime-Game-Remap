@@ -207,20 +207,18 @@ namespace AGRemapCore {
                  * @brief
                  @rst
                  A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order (the first takes vertex offset
-                 0) -- in place of #splits. Its list is the classic list for a merge (each slot onto its target object
-                 by :cpp:class:`GraphGroupRemap`, a second slot on one object in a copy of the ``.ini``) with what a skin
-                 of components adds: which register layout each slot is in (``normalLayout``), the light map bands
-                 (#bands), each slot's hashes and index on the slot before the remap folds them, and the components'
-                 buffers MERGED into one set (``bufferMerge``: :cpp:class:`ResGroupCollect` +
-                 :cpp:class:`VGMergeGroupResource`). Empty for a classic character
+                 0) -- in place of #splits. Its list is ``Tools/Misc/Prototypes/yelanList.py``'s fixer step for step: the
+                 decisions off the mod's lines beside the parser's (:cpp:class:`GIMIClassicParser`'s ``targetNormalMap``,
+                 ``normalLayout``, ``byName``, ``fetched`` ...), the game files it fetched declared, every slot onto the
+                 target's layout, the light map bands (#bands), the components' buffers MERGED into one set
+                 (``bufferMerge``: :cpp:class:`ResGroupCollect` + :cpp:class:`VGMergeGroupResource`), the hashes and
+                 indices, each slot onto its target object by :cpp:class:`GraphGroupRemap` (a second slot on one object in
+                 a copy of the ``.ini``), the draws and the fix library. Empty for a classic character
                  @endrst
                  */
                 std::vector<Component> components;
-                std::string downloadPrefix;                     //!< the prefix of the skin's downloaded buffers, ``<prefix><Component><Kind>.buf``, for a component the mod lacks
                 std::vector<MaterialBandRemapFilter::Band> bands; //!< ``lightMaps``: the skin's light map bands onto the target's; empty for none
                 std::string faceReg = "ps-t1";                  //!< where the target reads the face diffuse
-                bool targetNormalMap = false;                   //!< the target reads normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``, not diffuse / light map at ``ps-t0`` / ``ps-t1`` under ``NNFix``
-                bool texRegsByName = false;                     //!< ``layout``: a slot whose texture NAMES can be believed has each binding moved to the register its name says (:cpp:class:`TexRegLayout`), not by position
                 int positionStride = 40;                        //!< the byte size of one position vertex
                 int blendStride = 32;                           //!< the byte size of one blend vertex
             };

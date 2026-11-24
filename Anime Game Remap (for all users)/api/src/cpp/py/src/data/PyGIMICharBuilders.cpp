@@ -131,6 +131,18 @@ AGRC::GIMIClassicParser::Rewrite pyParseRewrite(py::object rewrite, const char* 
 }
 
 
+// File.bindings holds GraphCollect.Row, which is bound after this module's classes: defined once that is, so its signature
+// names the Python class (bindings.cpp calls it after initCppGraphCollect)
+void initCppGIMIClassicParserRows(pybind11::module_ &m) {
+    auto file = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicParser::File>>(py::type::of<AGRC::GIMIClassicParser::File>());
+    file.def_readwrite("bindings", &AGRC::GIMIClassicParser::File::bindings, py::doc(
+        "List[:class:`GraphCollect.Row`]: What binds it in place of its download (:meth:`GIMIClassicParser.componentParser`'s "
+        "``boundByMod``), each a row: the register, the resource and the ``if`` the mod writes it under -- a recolour's "
+        "``this =``, or what a donor slot binds the role with. Empty for a file only downloaded"));
+    (void)m;
+}
+
+
 void initCppGIMICharBuilders(pybind11::module_ &m) {
     // ------------------------------------------------------------------- the parser: GIMIClassicParser
     py::class_<AGRC::GIMIClassicParser> classic(m, "GIMIClassicParser", R"doc(
@@ -189,9 +201,6 @@ One of the game's own files a mod may leave out: where the parser references it,
         .def_readwrite("texture", &AGRC::GIMIClassicParser::File::texture, py::doc(
             "Tuple[:class:`str`, :class:`str`]: The texture object it stands for, ``(component, tex_<slot>_<role>)`` -- a "
             "texture of a skin of several components, whose slot may draw with another slot's textures. Empty otherwise"))
-        .def_readwrite("resource", &AGRC::GIMIClassicParser::File::resource, py::doc(
-            ":class:`str`: The resource it is bound as instead of its download: the mod's own recolour of the texture (its "
-            "override's first ``this =``). Empty for the download itself"))
         .def("urlPath", &AGRC::GIMIClassicParser::File::urlPath, ":class:`str`: Its path under the download folder")
         .def("url", &AGRC::GIMIClassicParser::File::url, ":class:`str`: Where it is fetched from: the download folder, then :meth:`urlPath`")
         .def("fixedName", &AGRC::GIMIClassicParser::File::fixedName, ":class:`str`: The name it is saved under in the mod's folder")
@@ -222,24 +231,18 @@ Which registers ONE object's downloaded textures hang off, when they are not the
     py::class_<AGRC::GIMIClassicParser::Slot>(classic, "Slot", R"doc(
 One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
     )doc")
-        .def(py::init([](std::string name, std::string index, std::string diffuseReg, std::string lightMapReg,
-                         std::string normalMapReg, std::pair<std::string, std::string> donor, bool donorNormalMap) {
-            return AGRC::GIMIClassicParser::Slot{std::move(name), std::move(index), std::move(diffuseReg), std::move(lightMapReg),
-                                                 std::move(normalMapReg), std::move(donor), donorNormalMap};
-        }), py::arg("name") = "", py::arg("index") = "", py::arg("diffuseReg") = "ps-t0", py::arg("lightMapReg") = "ps-t1",
-            py::arg("normalMapReg") = "", py::arg("donor") = std::pair<std::string, std::string>{}, py::arg("donorNormalMap") = false)
+        .def(py::init([](std::string name, std::string index, bool normalMap, std::pair<std::string, std::string> donor) {
+            return AGRC::GIMIClassicParser::Slot{std::move(name), std::move(index), normalMap, std::move(donor)};
+        }), py::arg("name") = "", py::arg("index") = "", py::arg("normalMap") = false,
+            py::arg("donor") = std::pair<std::string, std::string>{})
         .def_readwrite("name", &AGRC::GIMIClassicParser::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
         .def_readwrite("index", &AGRC::GIMIClassicParser::Slot::index, py::doc(":class:`str`: Its ``match_first_index`` on the source"))
-        .def_readwrite("diffuseReg", &AGRC::GIMIClassicParser::Slot::diffuseReg, py::doc(":class:`str`: Where its diffuse hangs off"))
-        .def_readwrite("lightMapReg", &AGRC::GIMIClassicParser::Slot::lightMapReg, py::doc(":class:`str`: Where its light map hangs off"))
-        .def_readwrite("normalMapReg", &AGRC::GIMIClassicParser::Slot::normalMapReg, py::doc(
-            ":class:`str`: Where its normal map hangs off, or empty for none"))
+        .def_readwrite("normalMap", &AGRC::GIMIClassicParser::Slot::normalMap, py::doc(
+            ":class:`bool`: Whether its shader reads a normal map: the normal-map layout (normal map / diffuse / light map at "
+            "``ps-t0`` / ``ps-t1`` / ``ps-t2``), else the plain one (diffuse / light map at ``ps-t0`` / ``ps-t1``). **Default**: ``False``"))
         .def_readwrite("donor", &AGRC::GIMIClassicParser::Slot::donor, py::doc(
-            "Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with, when it has none of its own. "
-            "**Default**: ``(\"\", \"\")``"))
-        .def_readwrite("donorNormalMap", &AGRC::GIMIClassicParser::Slot::donorNormalMap, py::doc(
-            ":class:`bool`: Whether it takes its donor's NORMAL MAP too, at :attr:`normalMapReg` -- for a target that reads one. "
-            "**Default**: ``False``"));
+            "Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with -- every one of them -- when it "
+            "has none of its own. **Default**: ``(\"\", \"\")``"));
 
     py::class_<AGRC::GIMIClassicParser::Component>(classic, "Component", R"doc(
 One component of a skin of several components (YelanTranquil's ``Body``, ``Bang``, ``Eye``): a mesh of its own, with
@@ -308,7 +311,13 @@ character's files differ from the usual set
             "List[:class:`GIMIClassicParser.Component`]: A skin of several components, in merge order: its objects are "
             "``(component, slot)``, each component's buffers ``(component, kind)`` and each slot's textures "
             "``(component, tex_<slot>_<role>)``; its recolour of a texture is bound on the slots that draw it. Empty for a "
-            "classic character (:attr:`drawnObjs`)"));
+            "classic character (:attr:`drawnObjs`)"))
+        .def_readwrite("targetNormalMap", &AGRC::GIMIClassicParser::Table::targetNormalMap, py::doc(
+            ":class:`bool`: A skin's: its target reads a normal map (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / "
+            "``ps-t2`` under ``ORFix``), filed for the fix (:attr:`TargetNormalMapVar`). **Default**: ``False``"))
+        .def_readwrite("texRegsByName", &AGRC::GIMIClassicParser::Table::texRegsByName, py::doc(
+            ":class:`bool`: A skin's: a slot's bindings go where their NAMES say, where they can be believed (:attr:`ByNameVar`). "
+            "**Default**: ``False``"));
 
     py::class_<AGRC::GIMIClassicParser::Toggled>(classic, "Toggled", R"doc(
 A toggled recolour that replaces a download: the recolour, and the download it replaces
@@ -324,6 +333,24 @@ A toggled recolour that replaces a download: the recolour, and the download it r
         .def_property_readonly_static("AdoptedRefsVar", [](py::object) { return AGRC::GIMIClassicParser::AdoptedRefsVar; },
             ":class:`str`: The parse-data variable the ``adoptedRefs`` step files the linked .ini's resources an adopted "
             "section binds in (:meth:`IniFile.adoptions`'s resources), for the fix to declare")
+        .def_property_readonly_static("TargetNormalMapVar", [](py::object) { return AGRC::GIMIClassicParser::TargetNormalMapVar; },
+            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`componentParser` files :attr:`Table.targetNormalMap` in, for the fix")
+        .def_property_readonly_static("NormalLayoutVar", [](py::object) { return AGRC::GIMIClassicParser::NormalLayoutVar; },
+            ":class:`str`: The parse-data variable :meth:`componentParser` files the slots bound in the normal-map layout in (a set of ``(component, slot)``)")
+        .def_property_readonly_static("ByNameVar", [](py::object) { return AGRC::GIMIClassicParser::ByNameVar; },
+            ":class:`str`: The parse-data variable :meth:`componentParser` files the slots whose bound resources' NAMES can be believed in")
+        .def_property_readonly_static("FetchedVar", [](py::object) { return AGRC::GIMIClassicParser::FetchedVar; },
+            ":class:`str`: The parse-data variable :meth:`componentParser` files the game files it downloads in (a set of :meth:`fileKey`)")
+        .def_property_readonly_static("GameDrawVar", [](py::object) { return AGRC::GIMIClassicParser::GameDrawVar; },
+            ":class:`str`: The parse-data variable :meth:`componentParser` files the character's own draw sections it invented in")
+        .def_property_readonly_static("DownloadsOnVar", [](py::object) { return AGRC::GIMIClassicParser::DownloadsOnVar; },
+            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`componentParser` files whether downloads are on in")
+        .def_property_readonly_static("LinkedBuffersVar", [](py::object) { return AGRC::GIMIClassicParser::LinkedBuffersVar; },
+            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`componentParser` files whether a linked .ini binds the buffers in")
+        .def_static("fileKey", &AGRC::GIMIClassicParser::fileKey, py::arg("file"), R"doc(
+Tuple[:class:`str`, :class:`str`]: What a file of :meth:`componentParser` is known by in its decisions:
+``(<component><obj>@<reg>, <name>)`` -- one row of its table, and the game file it names
+        )doc")
         .def_property_readonly_static("RecolourOnlyVar", [](py::object) { return AGRC::GIMIClassicParser::RecolourOnlyVar; },
             ":class:`str`: The parse-data variable (a :class:`bool`) the ``recolourOnly`` step (of :meth:`componentParser` and "
             ":meth:`bindingParser`) files whether the .ini is a recolour in")
@@ -775,21 +802,14 @@ per claim, each further claim in a copy of the .ini file
             py::doc("List[:class:`GIMIClassicFixer.TexAdd`]: ``texAdd``: the textures made, in order"))
         .def_readwrite("components", &Table::components, py::doc(R"doc(
 List[:class:`GIMIClassicFixer.Component`]: A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order, in
-place of :attr:`splits`. Its list is the classic list for a merge with what a skin adds: ``normalLayout``, ``lightMaps``
-(:attr:`bands`), each slot's hashes and index before the remap, and ``bufferMerge`` (the components' buffers merged into
-one set). Empty for a classic character
+place of :attr:`splits`. Its list is ``Tools/Misc/Prototypes/yelanList.py``'s fixer step for step -- it reads the parser's
+decisions (:class:`GIMIClassicParser`'s ``targetNormalMap``, ``normalLayout``, ``byName``, ``fetched`` ...), and adds
+``lightMaps`` (:attr:`bands`) and ``bufferMerge`` (the components' buffers merged into one set). Empty for a classic
+character
         )doc"))
-        .def_readwrite("downloadPrefix", &Table::downloadPrefix, py::doc(
-            ":class:`str`: The prefix of the skin's downloaded buffers, ``<prefix><Component><Kind>.buf``, for a component the mod lacks"))
         .def_readwrite("bands", &Table::bands, py::doc(
             "List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none"))
         .def_readwrite("faceReg", &Table::faceReg, py::doc(":class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``"))
-        .def_readwrite("targetNormalMap", &Table::targetNormalMap, py::doc(
-            ":class:`bool`: The target reads normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``, "
-            "not diffuse / light map at ``ps-t0`` / ``ps-t1`` under ``NNFix``. **Default**: ``False``"))
-        .def_readwrite("texRegsByName", &Table::texRegsByName, py::doc(
-            ":class:`bool`: ``layout``: a slot whose texture NAMES can be believed has each binding moved to the register its name "
-            "says (:class:`TexRegLayout`), not by position. **Default**: ``False``"))
         .def_readwrite("positionStride", &Table::positionStride, py::doc(":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
         .def_readwrite("blendStride", &Table::blendStride, py::doc(":class:`int`: The byte size of one blend vertex. **Default**: ``32``"));
 

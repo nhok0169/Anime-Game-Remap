@@ -1656,7 +1656,7 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aa7d56a57ea317598e8e684adbeb4ea64" kind="variable"><name>covers</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aa21bf9fa160c4716f1c6f68a238dbd38" kind="variable"><name>component</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a4849cd03a1d4fdf6044d2397221275ff" kind="variable"><name>texture</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a625b2f3ed9e9c0867ffb229760319018" kind="variable"><name>resource</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a91d24924bbd8f7c2fca634fdb37c8d67" kind="variable"><name>bindings</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a0ae5c8985c9e9fad07418d7836f8bd0e" kind="function"><name>urlPath</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a88dc55b799b902213ba413e8a5086987" kind="function"><name>url</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aad9fe9feb46355f480c58c073ecc2b27" kind="function"><name>fixedName</name></member>
@@ -2092,12 +2092,20 @@
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae3752630e59e5b119c747f84ce00d30c" kind="typedef"><name>Rewrite</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ad152bc5093e7bcc96e5ae45425077d32" kind="variable"><name>FilesVar</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a5e0639ab29fbb829e145be18aae72c11" kind="variable"><name>AdoptedRefsVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" kind="variable"><name>TargetNormalMapVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a229a664f3c8e02a39cfdbb76cd5ac682" kind="variable"><name>NormalLayoutVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1aa4b1d663ad0683389623cc0875ca3af7" kind="variable"><name>ByNameVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1aa32d38989d48aa534592b6054e17bab8" kind="variable"><name>FetchedVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a5a1d6933cbbce5a75f2386b6a74149e6" kind="variable"><name>GameDrawVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1af5a9633b6de760150fbde4d2a017914e" kind="variable"><name>DownloadsOnVar</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a1538f48e8699d46d52f3f494e8d82cf1" kind="variable"><name>LinkedBuffersVar</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8215a5f3101f5d267f00dadb0229c699" kind="variable"><name>RecolourOnlyVar</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a32c1d39691b770810eee0e0eacd0cbe6" kind="variable"><name>NeedsModelVar</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae66ff3a51e414664b91917a8675e1d63" kind="variable"><name>OwnOverridesVar</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8faee16d617645a3f0cd895ae65bfc61" kind="variable"><name>InventedVar</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1add57fe4bc3e0ae9ce028823f72af71de" kind="variable"><name>ToggledBoundVar</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1acf63857a48b19cc2242be2b726c76d18" kind="function"><name>files</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a7ea6891c209eaec9c6a1dcb600894b99" kind="function"><name>fileKey</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a125414560c0e357b898559b38fb5483c" kind="function"><name>parser</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a227175e7174bcc5055d4736212066baf" kind="function"><name>componentParser</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1abbeca3738f31f06b06cb394c6d8bab8e" kind="function"><name>bindingParser</name></member>
@@ -8129,11 +8137,8 @@
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot" kind="struct"><name>AGRemapCore::GIMIClassicParser::Slot</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1afe296fe2a0c6614b819b13ec33e217c4" kind="variable"><name>name</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a10ba61cec11d77d8242b24367b310d65" kind="variable"><name>index</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1aa0377b0053bfe8c51f390c513fa16623" kind="variable"><name>diffuseReg</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a9d60c51ac4728cc742a79a87b805ec9d" kind="variable"><name>lightMapReg</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a6ea11c008529501ff23fd23909a3f1f8" kind="variable"><name>normalMapReg</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1acb586795660e9ca91c9562b5c37b9729" kind="variable"><name>normalMap</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a64d01f33cb292f42f29c96fedc2b1a15" kind="variable"><name>donor</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1ab5aaeaac49f9e671ef5deb6a09b27932" kind="variable"><name>donorNormalMap</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_1_1_slot" kind="struct"><name>AGRemapCore::GIMIComponentParser::Slot</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_1_1_slot_1afdff59def2a2575d630e6a9041874290" kind="variable"><name>name</name></member>
@@ -8345,11 +8350,8 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" kind="variable"><name>newVals</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" kind="variable"><name>texAdds</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" kind="variable"><name>components</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1accfc73413c919b21f5ff87044c5b530e" kind="variable"><name>downloadPrefix</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" kind="variable"><name>bands</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" kind="variable"><name>faceReg</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af68439d86e07b65517a3ad022d2737c3" kind="variable"><name>targetNormalMap</name></member>
-    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a517fd4643e5f0fa8ccac8a7820eefe60" kind="variable"><name>texRegsByName</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" kind="variable"><name>positionStride</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" kind="variable"><name>blendStride</name></member>
   </compound>
@@ -8368,6 +8370,8 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a4ba5a274ec3ab96dccbd53b7de85a18d" kind="variable"><name>positionStride</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a491f7d8f40b663f30232ca1f0f80c08e" kind="variable"><name>blendStride</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a83125053eaa3137fa0d42687fbe63333" kind="variable"><name>components</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a28eb2689d62efd859dfc6ab386f86224" kind="variable"><name>targetNormalMap</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a1304391dae28b85e961df357f178aace" kind="variable"><name>texRegsByName</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_1_1_table" kind="struct"><name>AGRemapCore::GIMIComponentParser::Table</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_1_1_table_1a7a4790190c8a5cf7d9ec915f63eec191" kind="variable"><name>modTypeId</name></member>
@@ -8440,7 +8444,6 @@
     <member refid="class_a_g_remap_core_1_1_template_fixer_1a517168ed813b6b716ed29987a17c326d" kind="function"><name>operator=</name></member>
     <member refid="class_a_g_remap_core_1_1_template_fixer_1a05aec703fea29a46c471bdd8c9d54905" kind="function"><name>hasGivenUp</name></member>
     <member refid="class_a_g_remap_core_1_1_template_fixer_1af48872786cba82066a7382199b6a6613" kind="function"><name>fixVariables</name></member>
-    <member refid="class_a_g_remap_core_1_1_template_fixer_1ae6dcdbfa8b15b474a76daa37b36ac61d" kind="function"><name>adoptStep</name></member>
     <member refid="class_a_g_remap_core_1_1_template_fixer_1a9f433572c198e34e87fc80019f587dcf" kind="function"><name>list</name></member>
     <member refid="class_a_g_remap_core_1_1_template_fixer_1addcdaa3c79ca7288abc5879f459aea63" kind="function"><name>setList</name></member>
     <member refid="class_a_g_remap_core_1_1_template_fixer_1a3256111b33c84e55b8b74f912d56023e" kind="function"><name>fixSectionsStep</name></member>
@@ -8784,6 +8787,21 @@
   <compound refid="class_a_g_remap_core_1_1_tex_fx_layout" kind="class"><name>AGRemapCore::TexFxLayout</name>
     <member refid="class_a_g_remap_core_1_1_tex_fx_layout_1a57881d901fbdd3d33af12ae1f44761f5" kind="function"><name>retarget</name></member>
     <member refid="class_a_g_remap_core_1_1_tex_fx_layout_1aa3a037eb5d90f7512f5a936d0ec77f08" kind="function"><name>switches</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder" kind="class"><name>AGRemapCore::TexGuideGroupResBuilder</name>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac25efad859f48db520e55889f26d79ed" kind="typedef"><name>GraphId</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1af9ecfec8ebebf5f47e7bffa0ff110e77" kind="variable"><name>name_</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a132fb8059ef679417f70056895fccf90" kind="variable"><name>guideType_</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a55314569079d2badb25dd5011ba0adf0" kind="variable"><name>filters_</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a04f957e8d704366a772e800cb7e90a01" kind="variable"><name>iniFile_</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a82b0272e0c102946cf78cd34d15165f1" kind="variable"><name>groups_</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a35503c54b8fc458aa02b4a0231745fd0" kind="function"><name>TexGuideGroupResBuilder</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ab29f7b59258f8c42a78ad8a6c4b94a80" kind="function"><name>build</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac66290786b5a4602d6b12b7d59b9e867" kind="function"><name>store</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a3bc78209337a2b43b20f6741ceee7c52" kind="function"><name>addResource</name></member>
+    <member refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1a13af8ceb68fa24b432e1cc1c0a624014" kind="function"><name>groups</name></member>
+    <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a92cc4e94f7fd4d50f0ee13a498158de6" kind="function"><name>beginGroup</name></member>
+    <member refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a826316b4f5b2e90beff9381ac9c884e9" kind="function"><name>addResource</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_tex_guide_group_resource" kind="class"><name>AGRemapCore::TexGuideGroupResource</name>
     <member refid="class_a_g_remap_core_1_1_tex_guide_group_resource_1a69f2eef5764c7d1ee859f1ee03ec8de1" kind="variable"><name>guideType</name></member>
@@ -11078,6 +11096,8 @@
   <compound refid="_res_group_collect_8h" kind="file"><name>ResGroupCollect.h</name>
   </compound>
   <compound refid="_res_reg_collect_8h" kind="file"><name>ResRegCollect.h</name>
+  </compound>
+  <compound refid="_tex_guide_group_res_builder_8h" kind="file"><name>TexGuideGroupResBuilder.h</name>
   </compound>
   <compound refid="_v_g_merge_group_res_builder_8h" kind="file"><name>VGMergeGroupResBuilder.h</name>
   </compound>

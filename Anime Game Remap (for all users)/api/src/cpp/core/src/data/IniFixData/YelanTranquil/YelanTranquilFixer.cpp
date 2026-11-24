@@ -85,7 +85,6 @@ namespace AGRemapCore {
         t.components = {{"Body", ModTypeIdTools::getName(ModTypeId::YelanTranquilBody), 25954, {{"A", "body"}, {"B", "extra"}, {"C", "dress"}}}, 
                         {"Bang", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang), 2256, {{"A", "head"}}}, 
                         {"Eye", ModTypeIdTools::getName(ModTypeId::YelanTranquilEye), 120, {{"A", "head"}}}};
-        t.downloadPrefix = "YelanTranquil";
         t.bands = Bands;
         t.faceReg = "ps-t1";
         t.hiddenObjs = {};

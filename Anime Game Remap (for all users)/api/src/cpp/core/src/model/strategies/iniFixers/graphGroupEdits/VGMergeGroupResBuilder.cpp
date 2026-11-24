@@ -73,13 +73,15 @@ namespace AGRemapCore {
         // A copy -- see the class's own note. The paths are already absolute, so the folder the
         // constructor resolves against is irrelevant; the type is what fixVGMergeGroup tells the
         // members apart by, and BufReplace typed it by kind.
-        std::string fixedPath;
+        // An input the collect only reads (a ResIdentity's plain IniResource) stays one: an IniFixResource made of it would
+        // resolve its empty fixed path to the mod's folder, and the merge would take it for a file to write
+        const std::string folder = iniFile_ == nullptr ? "" : iniFile_->getFolder();
+        std::unique_ptr<IniResource> member;
         if (const auto* fixResource = dynamic_cast<const IniFixResource*>(&resource)) {
-            fixedPath = fixResource->fixedPath;
+            member = std::make_unique<IniFixResource>(resource.type, folder, resource.srcPath, fixResource->fixedPath);
+        } else {
+            member = std::make_unique<IniResource>(resource.type, folder, resource.srcPath);
         }
-
-        auto member = std::make_unique<IniFixResource>(resource.type, iniFile_ == nullptr ? "" : iniFile_->getFolder(),
-                                                        resource.srcPath, fixedPath);
         member->logger = resource.logger;
         member->keys = resource.keys;
         if (auto* merge = dynamic_cast<VGMergeGroupResource*>(&group)) {

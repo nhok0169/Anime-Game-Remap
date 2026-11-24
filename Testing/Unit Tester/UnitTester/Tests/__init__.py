@@ -54,7 +54,7 @@ from .test_GIMIParser import GIMIParserTest
 from .test_ParseSteps import ParseStepsTest
 from .test_IniBuilders import IniParseBuilderTest, IniFixBuilderTest, IniRemoveBuilderTest
 from .test_StrategyOverrides import StrategyOverridesTest
-from .test_GIMIClassicFixer import GIMIClassicFixerTest
+from .test_GIMIClassicFixer import GIMIClassicFixerTest, GIMIClassicParserComponentsTest
 from .test_GIMIComponentParser import GIMIComponentParserTest
 from .test_TexFxLayout import TexFxLayoutTest
 from .test_GIMIComponentBuilders import GIMIComponentBuildersTest
@@ -215,7 +215,7 @@ __all__ += ["IniGraphGroupTest"]
 __all__ += ["BaseIniParserTest", "GIMISectionClassifierTest", "GIMIObjPartFilterTest"]
 __all__ += ["IniParseBuilderTest", "IniFixBuilderTest", "IniRemoveBuilderTest"]
 __all__ += ["StrategyOverridesTest"]
-__all__ += ["GIMIClassicFixerTest"]
+__all__ += ["GIMIClassicFixerTest", "GIMIClassicParserComponentsTest"]
 __all__ += ["GIMIComponentParserTest"]
 __all__ += ["TexFxLayoutTest"]
 __all__ += ["GIMIComponentBuildersTest"]

@@ -149,9 +149,8 @@ class GIMIClassicFixerTest(BaseUnitTest):
 
     def test_Table_componentsDefaultToAClassicCharacter(self):
         table = self._S.Table()
-        self.assertEqual((table.components, table.downloadPrefix, table.bands, table.faceReg, table.positionStride, table.blendStride,
-                          table.targetNormalMap, table.texRegsByName),
-                         ([], "", [], "ps-t1", 40, 32, False, False))
+        self.assertEqual((table.components, table.bands, table.faceReg, table.positionStride, table.blendStride),
+                         ([], [], "ps-t1", 40, 32))
 
     def test_Table_takesComponents(self):
         table = self._S.Table()
@@ -181,8 +180,9 @@ class GIMIClassicFixerTest(BaseUnitTest):
 class GIMIClassicParserComponentsTest(BaseUnitTest):
     """
     :class:`GIMIClassicParser`'s table for a skin of several components: the game files it references. A slot with
-    textures of its own downloads its own; a slot with none downloads its DONOR's (the textures the game draws it with),
-    without the donor's normal map -- and each texture file names the texture object a recolour of it is
+    textures of its own downloads its own; a slot with none downloads its DONOR's, every one of them (the textures the game
+    draws it with) -- each listed at the register of its role in BOTH layouts, for the parser to keep the one the mod's own
+    layout gives it -- and each texture file names the texture object a recolour of it is
     """
 
     def setUp(self):
@@ -190,42 +190,48 @@ class GIMIClassicParserComponentsTest(BaseUnitTest):
         self._table = P.Table()
         self._table.folder, self._table.version, self._table.prefix = "YelanTranquil", "5_7", "YelanTranquil"
         self._table.components = [
-            P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0")]),
-            P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", "ps-t0", "ps-t1", "", ("Body", "A"))])]
+            P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", True)]),
+            P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", False, ("Body", "A"))])]
         self._files = P.files(self._table)
 
     def _of(self, component, obj):
         return [f for f in self._files if f.component == component and f.obj == obj]
 
-    def test_files_aSlotsOwnTexturesAndIb(self):
-        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Body", "A")],
-                         [("ps-t0", "BodyANormalMap", ("Body", "tex_a_normalmap")), ("ps-t1", "BodyADiffuse", ("Body", "tex_a_diffuse")),
-                          ("ps-t2", "BodyALightMap", ("Body", "tex_a_lightmap")), ("ib", "BodyAIb", ("", ""))])
+    _BODY_A = [("ps-t0", "BodyANormalMap", ("Body", "tex_a_normalmap")),
+               ("ps-t0", "BodyADiffuse", ("Body", "tex_a_diffuse")), ("ps-t1", "BodyADiffuse", ("Body", "tex_a_diffuse")),
+               ("ps-t1", "BodyALightMap", ("Body", "tex_a_lightmap")), ("ps-t2", "BodyALightMap", ("Body", "tex_a_lightmap"))]
 
-    def test_files_aSlotWithNoTexturesTakesItsDonorsWithoutTheNormalMap(self):
-        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Eye", "A")],
-                         [("ps-t0", "BodyADiffuse", ("Body", "tex_a_diffuse")), ("ps-t1", "BodyALightMap", ("Body", "tex_a_lightmap")),
-                          ("ib", "EyeAIb", ("", ""))])
+    def test_files_aSlotsOwnTexturesAtBothLayoutsAndIb(self):
+        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Body", "A")], self._BODY_A + [("ib", "BodyAIb", ("", ""))])
+
+    def test_files_aSlotWithNoTexturesTakesEveryOneOfItsDonors(self):
+        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Eye", "A")], self._BODY_A + [("ib", "EyeAIb", ("", ""))])
+
+    def test_files_aPlainSlotHasNoNormalMap(self):
+        P = FRB.GIMIClassicParser
+        self._table.components = [P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", False)])]
+        self.assertEqual([f.role for f in P.files(self._table) if f.obj == "A" and f.role != "ib"],
+                         ["diffuse", "diffuse", "lightmap", "lightmap"])
 
     def test_files_eachComponentsBuffers(self):
         self.assertEqual([(f.reg, f.name) for f in self._of("Eye", "blend") + self._of("Eye", "position") + self._of("Eye", "texcoord")],
                          [("vb1", "EyeBlend"), ("vb0", "EyePosition"), ("vb1", "EyeTexcoord")])
 
-    def test_files_aDonorsNormalMapTooWhereTheSlotAsks(self):
-        P = FRB.GIMIClassicParser
-        self._table.components = [
-            P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0")]),
-            P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0", ("Body", "A"), True)])]
-        files = [f for f in P.files(self._table) if f.component == "Bang" and f.obj == "A"]
-        self.assertEqual([(f.reg, f.name) for f in files],
-                         [("ps-t0", "BodyANormalMap"), ("ps-t1", "BodyADiffuse"), ("ps-t2", "BodyALightMap"), ("ib", "BangAIb")])
+    def test_files_noBindingUntilTheParseFindsOne(self):
+        self.assertTrue(all(f.bindings == [] for f in self._files))
 
-    def test_files_noRecolourUntilTheParseFindsOne(self):
-        self.assertTrue(all(f.resource == "" for f in self._files))
+    def test_fileKey_isTheRowAndTheGameFile(self):
+        diffuse = self._of("Body", "A")[2]
+        self.assertEqual(FRB.GIMIClassicParser.fileKey(diffuse), ("BodyA@ps-t1", "BodyADiffuse"))
+
+    def test_Table_targetFactsDefaultToAPlainTarget(self):
+        table = FRB.GIMIClassicParser.Table()
+        self.assertEqual((table.targetNormalMap, table.texRegsByName), (False, False))
 
     def test_File_referenceAndUrl(self):
         diffuse = self._of("Body", "A")[1]
         self.assertEqual(diffuse.reference("YelanTranquil"), "ResourceYelanTranquilBodyADiffuseRemapDL")
+        self.assertEqual(FRB.GIMIClassicParser.Slot("A", "0", True).normalMap, True)
         self.assertEqual(diffuse.url(), FRB.DownloadTools.url("GI", "YelanTranquil", "5_7", "YelanTranquil", "BodyADiffuse", ".dds"))
 
     def test_Slot_donorIsAComponentAndSlot(self):

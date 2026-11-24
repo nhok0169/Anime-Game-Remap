@@ -23,6 +23,7 @@
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h"
 
 
@@ -152,11 +153,12 @@ namespace AGRemapCore {
                 /**
                  * @brief
                  @rst
-                 The resource it is bound as instead of its download: the mod's own recolour of the texture (its override's
-                 first ``this =``), which the fix binds where the game file would go. Empty for the download itself
+                 What binds it in place of its download (#componentParser's ``boundByMod``), each a row: the register, the
+                 resource and the ``if`` the mod writes it under -- a recolour's ``this =``, or what a donor slot binds the
+                 role with. Empty for a file only downloaded
                  @endrst
                  */
-                std::string resource;
+                std::vector<GraphCollectRow<>> bindings;
 
                 /**
                  * @brief Its path under the download folder: ``GI/<folder>/<version>/<prefix><file><ext>``
@@ -212,16 +214,19 @@ namespace AGRemapCore {
             };
 
             /**
-             * @brief One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
+             * @brief
+             @rst
+             One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``, whose
+             shader reads a normal map or not -- the normal-map layout (normal map / diffuse / light map at ``ps-t0`` /
+             ``ps-t1`` / ``ps-t2``) or the plain one (diffuse / light map at ``ps-t0`` / ``ps-t1``,
+             :cpp:func:`TexRegLayout::fixLibraryRoles`)
+             @endrst
              */
             struct Slot {
                 std::string name;                      //!< the slot, eg. ``"A"``
                 std::string index;                     //!< its ``match_first_index`` on the source, a literal
-                std::string diffuseReg = "ps-t0";      //!< where its diffuse hangs off
-                std::string lightMapReg = "ps-t1";     //!< where its light map hangs off
-                std::string normalMapReg;              //!< where its normal map hangs off, or empty for none
-                std::pair<std::string, std::string> donor; //!< ``(component, slot)`` whose textures it draws with, when it has none of its own
-                bool donorNormalMap = false;           //!< whether it takes its donor's NORMAL MAP too, at :cpp:member:`normalMapReg` -- for a target that reads one
+                bool normalMap = false;                //!< whether its shader reads a normal map
+                std::pair<std::string, std::string> donor; //!< ``(component, slot)`` whose textures it draws with -- every one of them -- when it has none of its own
             };
 
             /**
@@ -266,6 +271,8 @@ namespace AGRemapCore {
                 int positionStride = 40;                   //!< the byte size of one position vertex
                 int blendStride = 32;                      //!< the byte size of one blend vertex
                 std::vector<Component> components;         //!< a skin of several components, in merge order; empty for a classic character (#drawnObjs)
+                bool targetNormalMap = false;              //!< a skin's: its target reads a normal map (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``), filed for the fix (\ref TargetNormalMapVar)
+                bool texRegsByName = false;                //!< a skin's: a slot's bindings go where their NAMES say, where they can be believed (\ref ByNameVar)
             };
 
             /**
@@ -291,6 +298,36 @@ namespace AGRemapCore {
              @endrst
              */
             static inline const std::string AdoptedRefsVar = "adoptedRefs";
+
+            /**
+             * @brief
+             @rst
+             :cpp:func:`componentParser`'s decisions the fix reads too, each a parse-data variable: ``targetNormalMap`` (a ``bool``,
+             :cpp:member:`Table::targetNormalMap`), ``normalLayout`` and ``byName`` (the slots bound in the normal-map
+             layout, and whose bound resources' NAMES can be believed: a ``std::set`` of ``(component, slot)``), ``fetched``
+             (the game files downloaded: a ``std::set`` of :cpp:func:`fileKey`), ``gameDraw`` (the character's own draw
+             sections the parser invented: a ``std::set`` of ``(component, kind)``), ``downloadsOn`` and ``linkedBuffers``
+             (each a ``bool``)
+             @endrst
+             */
+            static inline const std::string TargetNormalMapVar = "targetNormalMap";
+            static inline const std::string NormalLayoutVar = "normalLayout";      //!< see #TargetNormalMapVar
+            static inline const std::string ByNameVar = "byName";                  //!< see #TargetNormalMapVar
+            static inline const std::string FetchedVar = "fetched";                //!< see #TargetNormalMapVar
+            static inline const std::string GameDrawVar = "gameDraw";              //!< see #TargetNormalMapVar
+            static inline const std::string DownloadsOnVar = "downloadsOn";        //!< see #TargetNormalMapVar
+            static inline const std::string LinkedBuffersVar = "linkedBuffers";    //!< see #TargetNormalMapVar
+
+            /**
+             * @brief
+             @rst
+             What a file of #componentParser is known by in its decisions: ``(<component><obj>@<reg>, <name>)`` -- one row
+             of its table, and the game file it names
+             @endrst
+             *
+             * @param file The file
+             */
+            static std::pair<std::string, std::string> fileKey(const File& file);
 
             /**
              * @brief
@@ -396,12 +433,12 @@ namespace AGRemapCore {
              * @brief
              @rst
              The parser of a skin of several components (a table with :cpp:member:`Table::components`; #parser hands such a
-             table here): the list above with what a skin adds -- one classifier with its objects per component, a slot by
-             its component's ``ib`` and its literal index, whether the file is a recolour only (``recolourOnly``, which
-             ``drawsMesh`` reads), each recolour bound in place of the game file (``recoloured``), a donor slot's own
-             bindings borrowed with downloads off (``borrowed``), and no ``notUnneeded``. Its ``fill`` runs with downloads
-             off too, referencing only the recolours and the borrowed bindings.
-             ``Tools/Misc/Prototypes/yelanList.py`` is this list in `Python`_
+             table here), ONE list: what a linked ``.ini`` gives away and adopts, the mod's lines (``collect``), the facts and
+             the layouts off them (``downloadsOn``, ``linkedBuffers``, ``bindsMesh``, ``targetNormalMap``, ``normalLayout``,
+             ``byName``), which game files the mod needs one rule at a time (``everyFile``, ``recolourOnly``, ``drawsMesh``,
+             ``selfBound``, ``boundByMod``, ``notUndrawn``, ``onModLayout``, ``readByTarget``, ``notSiblingSupplied``), what
+             binds each (``fetched``, ``bound <row>``, ``gameDraw``, ``invented``), then the edits: ``invent``, ``fetch`` and
+             ``bind``. ``Tools/Misc/Prototypes/yelanList.py`` is this list in `Python`_, step for step
              @endrst
              */
             static IniParseBuilder::Factory componentParser(Table table, Rewrite rewrite = nullptr);

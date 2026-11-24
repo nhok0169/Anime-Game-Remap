@@ -23,7 +23,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="95" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="95" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="96" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ac754ea240892da12f5a4adc9b1c7b2d2" prot="public" static="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a6977e66d459abfa75149bd23083ac7e4" kindref="member">Step</ref> * &gt;</type>
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="96" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="96" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="97" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a45eb57d59174188b85b605a1077016ab" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -51,7 +51,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="97" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="97" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="98" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" prot="public" static="no">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file" kindref="compound">File</ref> &gt;</type>
@@ -65,7 +65,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="187" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="187" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="189" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="189" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae3752630e59e5b119c747f84ce00d30c" prot="public" static="no">
         <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ac754ea240892da12f5a4adc9b1c7b2d2" kindref="member">Steps</ref>(<ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ac754ea240892da12f5a4adc9b1c7b2d2" kindref="member">Steps</ref> steps, const std::function&lt; void(std::shared_ptr&lt; void &gt;)&gt; &amp;keepAlive)&gt;</type>
@@ -83,7 +83,7 @@ long as the parser, the list to run instead
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="353" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="353" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="390" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="390" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -101,7 +101,7 @@ long as the parser, the list to run instead
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="284" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="284" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="291" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="291" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a5e0639ab29fbb829e145be18aae72c11" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -120,7 +120,126 @@ The parse-data variable (an :cpp:type:`IniFile::Resources`) the ``adoptedRefs`` 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="293" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="293" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="300" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="300" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMIClassicParser::TargetNormalMapVar</definition>
+        <argsstring></argsstring>
+        <name>TargetNormalMapVar</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::TargetNormalMapVar</qualifiedname>
+        <initializer>= &quot;targetNormalMap&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+:cpp:func:`componentParser`&apos;s decisions the fix reads too, each a parse-data variable: ``targetNormalMap`` (a ``bool``,
+:cpp:member:`Table::targetNormalMap`), ``normalLayout`` and ``byName`` (the slots bound in the normal-map
+layout, and whose bound resources&apos; NAMES can be believed: a ``std::set`` of ``(component, slot)``), ``fetched``
+(the game files downloaded: a ``std::set`` of :cpp:func:`fileKey`), ``gameDraw`` (the character&apos;s own draw
+sections the parser invented: a ``std::set`` of ``(component, kind)``), ``downloadsOn`` and ``linkedBuffers``
+(each a ``bool``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="313" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="313" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a229a664f3c8e02a39cfdbb76cd5ac682" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMIClassicParser::NormalLayoutVar</definition>
+        <argsstring></argsstring>
+        <name>NormalLayoutVar</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::NormalLayoutVar</qualifiedname>
+        <initializer>= &quot;normalLayout&quot;</initializer>
+        <briefdescription>
+<para>see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" kindref="member">TargetNormalMapVar</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="314" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="314" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1aa4b1d663ad0683389623cc0875ca3af7" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMIClassicParser::ByNameVar</definition>
+        <argsstring></argsstring>
+        <name>ByNameVar</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::ByNameVar</qualifiedname>
+        <initializer>= &quot;byName&quot;</initializer>
+        <briefdescription>
+<para>see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" kindref="member">TargetNormalMapVar</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="315" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="315" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1aa32d38989d48aa534592b6054e17bab8" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMIClassicParser::FetchedVar</definition>
+        <argsstring></argsstring>
+        <name>FetchedVar</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::FetchedVar</qualifiedname>
+        <initializer>= &quot;fetched&quot;</initializer>
+        <briefdescription>
+<para>see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" kindref="member">TargetNormalMapVar</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="316" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="316" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a5a1d6933cbbce5a75f2386b6a74149e6" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMIClassicParser::GameDrawVar</definition>
+        <argsstring></argsstring>
+        <name>GameDrawVar</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::GameDrawVar</qualifiedname>
+        <initializer>= &quot;gameDraw&quot;</initializer>
+        <briefdescription>
+<para>see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" kindref="member">TargetNormalMapVar</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="317" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="317" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1af5a9633b6de760150fbde4d2a017914e" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMIClassicParser::DownloadsOnVar</definition>
+        <argsstring></argsstring>
+        <name>DownloadsOnVar</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::DownloadsOnVar</qualifiedname>
+        <initializer>= &quot;downloadsOn&quot;</initializer>
+        <briefdescription>
+<para>see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" kindref="member">TargetNormalMapVar</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="318" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="318" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a1538f48e8699d46d52f3f494e8d82cf1" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMIClassicParser::LinkedBuffersVar</definition>
+        <argsstring></argsstring>
+        <name>LinkedBuffersVar</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::LinkedBuffersVar</qualifiedname>
+        <initializer>= &quot;linkedBuffers&quot;</initializer>
+        <briefdescription>
+<para>see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" kindref="member">TargetNormalMapVar</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="319" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="319" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8215a5f3101f5d267f00dadb0229c699" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -140,7 +259,7 @@ the downloads ARE the mesh it draws
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="303" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="303" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="340" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="340" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a32c1d39691b770810eee0e0eacd0cbe6" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -159,7 +278,7 @@ recolours is of a texture only this character draws -- so a file with nothing el
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="312" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="312" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="349" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="349" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae66ff3a51e414664b91917a8675e1d63" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -175,7 +294,7 @@ recolours is of a texture only this character draws -- so a file with nothing el
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="317" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="317" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="354" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="354" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8faee16d617645a3f0cd895ae65bfc61" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -195,7 +314,7 @@ The parse-data variable #bindingParser&apos;s ``invent`` step files the download
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="327" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="327" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="364" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="364" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1add57fe4bc3e0ae9ce028823f72af71de" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -214,7 +333,7 @@ a ``std::vector`` of :cpp:struct:`Toggled`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="336" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="336" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="373" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="373" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -239,7 +358,39 @@ fix declares them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="279" column="26" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="182" bodyend="306"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="286" column="26" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="191" bodyend="331"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a7ea6891c209eaec9c6a1dcb600894b99" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>std::pair&lt; std::string, std::string &gt; AGRemapCore::GIMIClassicParser::fileKey</definition>
+        <argsstring>(const File &amp;file)</argsstring>
+        <name>fileKey</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::fileKey</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file" kindref="compound">File</ref> &amp;</type>
+          <declname>file</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What a file of #componentParser is known by in its decisions: ``(&lt;component&gt;&lt;obj&gt;@&lt;reg&gt;, &lt;name&gt;)`` -- one row
+of its table, and the game file it names
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>file</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The file </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="330" column="30" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="186" bodyend="188"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a125414560c0e357b898559b38fb5483c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -295,7 +446,7 @@ amberList.py`` is this list in `Python`_
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="393" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1488" bodyend="1938"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="430" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1513" bodyend="1963"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a227175e7174bcc5055d4736212066baf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -317,17 +468,17 @@ amberList.py`` is this list in `Python`_
         <detaileddescription>
 <para><verbatim>embed:rst 
 The parser of a skin of several components (a table with :cpp:member:`Table::components`; #parser hands such a
-table here): the list above with what a skin adds -- one classifier with its objects per component, a slot by
-its component&apos;s ``ib`` and its literal index, whether the file is a recolour only (``recolourOnly``, which
-``drawsMesh`` reads), each recolour bound in place of the game file (``recoloured``), a donor slot&apos;s own
-bindings borrowed with downloads off (``borrowed``), and no ``notUnneeded``. Its ``fill`` runs with downloads
-off too, referencing only the recolours and the borrowed bindings.
-``Tools/Misc/Prototypes/yelanList.py`` is this list in `Python`_
+table here), ONE list: what a linked ``.ini`` gives away and adopts, the mod&apos;s lines (``collect``), the facts and
+the layouts off them (``downloadsOn``, ``linkedBuffers``, ``bindsMesh``, ``targetNormalMap``, ``normalLayout``,
+``byName``), which game files the mod needs one rule at a time (``everyFile``, ``recolourOnly``, ``drawsMesh``,
+``selfBound``, ``boundByMod``, ``notUndrawn``, ``onModLayout``, ``readByTarget``, ``notSiblingSupplied``), what
+binds each (``fetched``, ``bound &lt;row&gt;``, ``gameDraw``, ``invented``), then the edits: ``invent``, ``fetch`` and
+``bind``. ``Tools/Misc/Prototypes/yelanList.py`` is this list in `Python`_, step for step
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="407" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1949" bodyend="2467"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="444" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="2109" bodyend="2743"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1abbeca3738f31f06b06cb394c6d8bab8e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -356,7 +507,7 @@ remapping their hashes
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="418" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1427" bodyend="1479"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="455" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1452" bodyend="1504"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -372,7 +523,7 @@ remapping their hashes
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="355" column="13"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="392" column="13"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -438,24 +589,32 @@ A step that DECIDES is a :cpp:class:`GraphVarApply`, reading and filing the pars
 To change a rule, hand :cpp:func:`parser` a rewrite of the list
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="93" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="93" bodyend="422"/>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="94" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="94" bodyend="459"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a5e0639ab29fbb829e145be18aae72c11" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>AdoptedRefsVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1abbeca3738f31f06b06cb394c6d8bab8e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>bindingParser</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1aa4b1d663ad0683389623cc0875ca3af7" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>ByNameVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a227175e7174bcc5055d4736212066baf" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>componentParser</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1af5a9633b6de760150fbde4d2a017914e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>DownloadsOnVar</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1aa32d38989d48aa534592b6054e17bab8" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>FetchedVar</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a7ea6891c209eaec9c6a1dcb600894b99" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>fileKey</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>Files</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1acf63857a48b19cc2242be2b726c76d18" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>files</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ad152bc5093e7bcc96e5ae45425077d32" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>FilesVar</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a5a1d6933cbbce5a75f2386b6a74149e6" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>GameDrawVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a0565575301af3af90369dadf0797e18d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>GIMIClassicParser</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8faee16d617645a3f0cd895ae65bfc61" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>InventedVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a45eb57d59174188b85b605a1077016ab" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>KVPs</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a1538f48e8699d46d52f3f494e8d82cf1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>LinkedBuffersVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a32c1d39691b770810eee0e0eacd0cbe6" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>NeedsModelVar</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a229a664f3c8e02a39cfdbb76cd5ac682" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>NormalLayoutVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae66ff3a51e414664b91917a8675e1d63" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>OwnOverridesVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a125414560c0e357b898559b38fb5483c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>parser</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a8215a5f3101f5d267f00dadb0229c699" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>RecolourOnlyVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae3752630e59e5b119c747f84ce00d30c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>Rewrite</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a6977e66d459abfa75149bd23083ac7e4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>Step</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ac754ea240892da12f5a4adc9b1c7b2d2" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>Steps</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae7f899b38a84b2ea662dc8c5f6da254f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>TargetNormalMapVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1add57fe4bc3e0ae9ce028823f72af71de" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser</scope><name>ToggledBoundVar</name></member>
     </listofallmembers>
   </compounddef>

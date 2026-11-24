@@ -3,9 +3,9 @@
 #
 # BennettAdventure -> Bennett from the API alone: the parser AND the fixer written out as lists of the library's generic
 # edits -- no GIMI template, no GIMI parser or fixer class beyond the generic GIMIParser / GIMIFixer that run a list.
-# The compiled fix (GIMIClassicParser / GIMIClassicFixer's componentList over BennettAdventure's tables) is to follow
-# this list step for step -- not yet: the review epochs since slice A changed the list first, and the C++ mirror is
-# pending. Tools/Misc/Diagnostics/listAB.py compares the two:
+# The compiled fix (GIMIClassicParser::componentParser / GIMIClassicFixer's componentList over BennettAdventure's tables)
+# follows this list step for step, its decisions filed under the same variable names.
+# Tools/Misc/Diagnostics/listAB.py compares the two:
 #
 #   py -3 Tools/Misc/Diagnostics/listAB.py Tools/Misc/Prototypes/bennettAdventureList.py <mod folder> ... --processes
 #
@@ -65,7 +65,6 @@ KINDS = ["ib", "blend", "position", "texcoord", "other"]
 DRAW_KINDS = ["ib", "other"]          # her game's draw: its ib (skipped) and its vertex limit -- ONE section each on the target
 FACE = ("", "face")
 TEX_REGS = ["ps-t0", "ps-t1", "ps-t2"]
-FIX_CALL = K.ORFixPath if TARGET_NORMAL_MAP else K.NNFixPath
 graph = lambda obj: (0, *obj)
 
 # which .ini each slot lands in: an object's first slot the mod's own (0), each later one a copy (1, ...)
@@ -302,6 +301,15 @@ def makeParser(iniFile, modTypeId):
     MESH_KEYS = (K.Vb0, K.Vb1, "vb2", K.Ib, K.DrawIndexed, K.Draw, *TEX_REGS, "ps-t3")
     bindsMesh = FRB.GraphVarApply([ROWS], lambda rows: any(rowsOf(rows, obj, key) for obj in MESH for key in MESH_KEYS), "bindsMesh")
 
+    # ---- THE LAYOUTS, each off the mod's OWN lines (before the fills below), each a set of slots -- for the fixer too:
+    #   targetNormalMap: the target reads a normal map (the pair's data, for the fixer to read)
+    #   normalLayout: bound in the normal-map layout (`layoutOf`)
+    #   byName: its bound resources' NAMES can be believed (`byNamed`)
+    targetNormalMap = FRB.GraphVarApply([], lambda: TARGET_NORMAL_MAP, "targetNormalMap")
+    normalLayout = FRB.GraphVarApply([ROWS], lambda rows: {slot for slot in SLOT_OBJS if layoutOf(rows, slot)["normalmap"]},
+                                     "normalLayout")
+    byNameSlots = FRB.GraphVarApply([ROWS], lambda rows: {slot for slot in SLOT_OBJS if byNamed(rows, slot)}, "byName")
+
     # ---- which of her game files the mod needs, one rule at a time, each over the files the rule before it kept
     def recolourOnly(rows, bindsMesh, linkedBuffers):
         """a file binding none of her mesh that recolours her textures by hash, with no linked .ini binding her buffers: her
@@ -445,7 +453,7 @@ def makeParser(iniFile, modTypeId):
             givenAway, *giveAway,
             adoptions, adopted, FRB.GraphVarApply(["adoptions"], adoptedRefs, "adoptedRefs"), *adopt,
             FRB.GraphCollect({graph(obj): lambda key: True for obj in OBJS}, name = ROWS, withConditions = True),
-            downloadsOn, linkedBuffers, bindsMesh,
+            downloadsOn, linkedBuffers, bindsMesh, targetNormalMap, normalLayout, byNameSlots,
             FRB.GraphVarApply([], lambda: list(FILES), "files"),
             FRB.GraphVarApply([ROWS, "bindsMesh", "linkedBuffers"], recolourOnly, "recolourOnly"),
             FRB.GraphVarApply(["files", "bindsMesh", "recolourOnly"], drawsMesh, "files"),
@@ -475,15 +483,16 @@ def makeFixer(parser, toModName, modTypeId):
     data = parser.parseData
     var = lambda name: data.variables()[name] if name in data.variables() else None
     isFixCall = FRB.GIMIFixer.isFixLibraryCall
+    # the target's layout and fix library, as the parser has it
+    TARGET_NORMAL = var("targetNormalMap")
+    FIX_CALL = K.ORFixPath if TARGET_NORMAL else K.NNFixPath
 
     # fixRows: what the mod writes for each object, each line with the `if` it sits under
     FIX_ROWS = "fixRows"
     fixRows = FRB.GraphCollect({graph(obj): lambda key: True for obj in OBJS}, name = FIX_ROWS, withConditions = True)
 
-    # THE DECISIONS, each off the slots' own sections (through `run =`), each a set of slots:
-    #   normalLayout: bound in the normal-map layout (`layoutOf`) -- read off the mod's OWN lines, before the parser's fills
-    #     (IniParseRows.Objs)
-    #   byName: its bound resources' NAMES can be believed (`byNamed`, off the same lines)
+    # THE DECISIONS, each off the slots' own sections (through `run =`), each a set of slots -- with the parser's
+    # `normalLayout` and `byName`:
     #   otherLayout: read in the layout other than the target's; shifts: of those, the ones moved by position (their names
     #     cannot be believed)
     #   keepsOwnFixAt: per .ini, the target object of each slot already in the target's normal-map layout that calls a fix
@@ -491,15 +500,12 @@ def makeFixer(parser, toModName, modTypeId):
     #   then, below: carriesNothing, downloads, noBuffers (slots with nothing to draw), drawCarriers (her game draw's
     #   sections), faceMoves (the face's diffuse) and watchers (the mod's variables her later components set)
     MOD_ROWS = FRB.IniParseRows.Objs
-    normalLayout = FRB.GraphVarApply([MOD_ROWS], lambda rows: {slot for slot in SLOT_OBJS if layoutOf(rows, slot)["normalmap"]},
-                                     "normalLayout")
-    byNameSlots = FRB.GraphVarApply([MOD_ROWS], lambda rows: {slot for slot in SLOT_OBJS if byNamed(rows, slot)}, "byName")
     otherLayout = FRB.GraphVarApply(["normalLayout"],
-                                    lambda normal: set(SLOT_OBJS) - normal if TARGET_NORMAL_MAP else normal, "otherLayout")
+                                    lambda normal: set(SLOT_OBJS) - normal if TARGET_NORMAL else normal, "otherLayout")
     shifts = FRB.GraphVarApply(["otherLayout", "byName"], lambda other, named: other - named, "shifts")
     callsFix = lambda rows, slot: any(isFixCall(r.value) for r in rowsOf(rows, slot, K.Run))
     keepsOwnFixAt = FRB.GraphVarApply(["normalLayout", FIX_ROWS], lambda normal, rows: {(GROUP[s], "", SLOT_TARGETS[s]) for s in normal
-                                      if TARGET_NORMAL_MAP and callsFix(rows, s)}, "keepsOwnFixAt")
+                                      if TARGET_NORMAL and callsFix(rows, s)}, "keepsOwnFixAt")
     addsFixAt = FRB.GraphVarApply(["keepsOwnFixAt"], lambda keeps: {(GROUP[s], "", obj) for s, obj in SLOT_TARGETS.items()} - keeps,
                                   "addsFixAt")
     #   carriesNothing: no slot of hers is drawn here and her face is not recoloured here (no slot or face section matches
@@ -552,7 +558,7 @@ def makeFixer(parser, toModName, modTypeId):
         return FRB.GraphCollect.templateOf(list(found.values()), Z3) if found else None
 
     watchers = FRB.GraphVarApply([FIX_ROWS], watcherLines, "watchers")
-    decisions = [normalLayout, byNameSlots, otherLayout, shifts, keepsOwnFixAt, addsFixAt,
+    decisions = [otherLayout, shifts, keepsOwnFixAt, addsFixAt,
                  carriesNothing, downloads, noBuffersOf, drawCarriers, faceMovesOf, watchers]
 
     # 1. each game file the parser referenced, declared and fetched once over every object naming it (one edit per game
@@ -592,20 +598,20 @@ def makeFixer(parser, toModName, modTypeId):
     #    no two the same), else by position (`shifts`) -- onto a plain target a normal-map slot loses its normal map and
     #    shifts down, onto a normal-map target a plain slot shifts up -- and a slot read in the other layout calls TexFx's
     #    variants for the target's
-    roles = FRB.TexRegLayout.fixLibraryRoles(TARGET_NORMAL_MAP)
-    byName = edits({slot: ([] if TARGET_NORMAL_MAP else [FRB.RegRemove(FRB.TexRegLayout.removeNormalMap(TEX_REGS))]) +
+    roles = FRB.TexRegLayout.fixLibraryRoles(TARGET_NORMAL)
+    byName = edits({slot: ([] if TARGET_NORMAL else [FRB.RegRemove(FRB.TexRegLayout.removeNormalMap(TEX_REGS))]) +
                           [FRB.RegRemap(FRB.TexRegLayout.byName(roles, TEX_REGS))] for slot in SLOT_OBJS}, "byName")
-    SHIFT = ([FRB.RegRemap({"ps-t0": ["ps-t1"], "ps-t1": ["ps-t2"]})] if TARGET_NORMAL_MAP else
+    SHIFT = ([FRB.RegRemap({"ps-t0": ["ps-t1"], "ps-t1": ["ps-t2"]})] if TARGET_NORMAL else
              [FRB.RegRemove({"ps-t0": None}), FRB.RegRemap({"ps-t1": ["ps-t0"], "ps-t2": ["ps-t1"]})])
     shift = edits({slot: SHIFT for slot in SLOT_OBJS}, "shifts")
-    texFxLayout = edits({slot: FRB.TexFxLayout.switches(TARGET_NORMAL_MAP) for slot in SLOT_OBJS}, "otherLayout")
+    texFxLayout = edits({slot: FRB.TexFxLayout.switches(TARGET_NORMAL) for slot in SLOT_OBJS}, "otherLayout")
 
     # 3. her light map bands onto the target's, each slot's gated by the diffuse beside it: the two collected together, per
     #    state of the mod, the diffuse read only and handed to that slot's band filter as its guide (TexGuideGroupResource),
     #    and ONE edited file per source light map in each slot's collect, whichever states pair it (perFileResTypes) --
     #    a light map two slots share is edited once for each.
     #    After step 2, so every slot reads its diffuse and its light map where the target does
-    DIFFUSE_REG, LIGHT_MAP_REG = ("ps-t1", "ps-t2") if TARGET_NORMAL_MAP else ("ps-t0", "ps-t1")
+    DIFFUSE_REG, LIGHT_MAP_REG = ("ps-t1", "ps-t2") if TARGET_NORMAL else ("ps-t0", "ps-t1")
     # a gated band move applies only where the diffuse is read: no guide (a failed download, downloads off), and the mod's
     # band stays
     band = {slot: FRB.CppMaterialBandRemapFilter(BANDS, passUnguided = False) for slot in SLOT_OBJS}

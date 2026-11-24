@@ -70,6 +70,7 @@ void initCppVGComponentMerge(pybind11::module_ &m);
 void initCppModType(pybind11::module_ &m);
 void initCppGlobalModTypes(pybind11::module_ &m);
 void initCppGIMICharBuilders(pybind11::module_ &m);
+void initCppGIMIClassicParserRows(pybind11::module_ &m);
 void initCppGIMIComponentBuilders(pybind11::module_ &m);
 void initCppWWMIBuilders(pybind11::module_ &m);
 void initCppLynaeData(pybind11::module_ &m);
@@ -394,6 +395,7 @@ PYBIND11_MODULE(core, m) {
     initCppResRegCollect(m); // must come after initCppBaseIniGraphGroupEdit (registers its base) and initCppResEdit (its resEdits values)
     initCppIParseResult(m);
     initCppGraphCollect(m); // must come after initCppBaseIniGraphGroupEdit and initCppIParseResult (registers its bases)
+    initCppGIMIClassicParserRows(m); // must come after initCppGraphCollect (GraphCollect.Row) and initCppGIMICharBuilders (the class it extends)
     initCppGraphEditVariables(m); // must come after initCppBaseIniGraphGroupEdit (its edits' base), the IfTemplate and Z3Context bindings
     initCppShaderFilterTags(m); // must come after the IfTemplate binding (its sections)
     initCppCustomShaderBackups(m); // must come after the IfTemplate binding (its sections)

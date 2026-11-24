@@ -379,7 +379,7 @@ so what a `section`_ *looks like* is the caller&apos;s business
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="489" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="489" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="478" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="478" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1aa004d44190a4a6a35fcd1914cdabe252" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt;</type>
@@ -402,7 +402,7 @@ on every group :cpp:member:`GIMIFixer::graphGroupEdits` made (see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="503" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="503" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="492" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="492" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1af6788d5f60a2f56df8ab8ef11db9235b" prot="protected" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> *</type>
@@ -421,7 +421,7 @@ The `Z3`_ context the conditions of :cpp:func:`addFixSection`&apos;s sections we
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="512" column="23" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="512" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="501" column="23" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="501" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a78cfb0ef699182832d22b25b1867eb61" prot="protected" static="no" mutable="no">
         <type>bool</type>
@@ -440,7 +440,7 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="526" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="526" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="515" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="515" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a9ab660168d0b1fdd6c032a133024d567" prot="protected" static="no" mutable="yes">
         <type><ref refid="class_a_g_remap_core_1_1_ini_file_fix_context" kindref="compound">IniFileFixContext</ref></type>
@@ -455,7 +455,7 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="531" column="39" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="531" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="520" column="39" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="520" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1af0410b53f9386ca84e2dcd9d1a8ae798" prot="protected" static="no" mutable="no">
         <type>std::string</type>
@@ -470,7 +470,7 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="536" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="536" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="525" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="525" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5ee6baf4220af9c4d3c4e29d9e5f803c" prot="protected" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a0984802e6e220309334a6bde2ef0f0ac" kindref="member">GraphGroups</ref> &gt;</type>
@@ -557,7 +557,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="546" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="546" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="535" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="535" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a0a02e7e9e1fe8c2552699d2eb9d44c9d" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_var_take" kindref="compound">GraphVarTake</ref> &gt; &gt;</type>
@@ -571,7 +571,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="547" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="547" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="536" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="536" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1ade5034ab5d2314fbb06390acace94e88" prot="private" static="no" mutable="no">
         <type>std::map&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_create" kindref="compound">GraphCreate</ref>&lt; std::string, std::string &gt; &gt; &gt;</type>
@@ -585,7 +585,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="548" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="548" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="537" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="537" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1aed1578cce3e4af47a3978b810af893a0" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -599,7 +599,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="549" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="549" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="538" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="538" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a1c8789814df39bd24cb2a286d91c5f1b" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -614,7 +614,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="550" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="550" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="539" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="539" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a0be54ceaeea2db488acaacb8276373e9" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_group_remove" kindref="compound">GraphGroupRemove</ref>&lt; std::string, std::string &gt;</type>
@@ -628,7 +628,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="551" column="30" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="551" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="540" column="30" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="540" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a32e5c6f80b1f53b4d0f84e0037dfccda" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -643,7 +643,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="554" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="554" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="543" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="543" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a22ec644e8c770afb76a76fe863aaba06" prot="private" static="no" mutable="no">
         <type>FixerConfig</type>
@@ -790,46 +790,14 @@ The parser that read the ``.ini`` file -- **borrowed**, nullable. Its
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-THE FIX&apos;S VARIABLES: the sections it writes of its own (#addFixSection) and the decisions a template&apos;s
-steps make (a :cpp:class:`GraphVarApply` over them) -- which a step of a user&apos;s own, put in
-:cpp:member:`GIMIFixer::graphGroupEdits` before the stage that reads a decision, can read and replace
+THE FIX&apos;S OWN SECTIONS (#addFixSection), as variables. A step&apos;s RESULT -- a :cpp:class:`GraphVarApply`&apos;s decision,
+a :cpp:class:`GraphCollect`&apos;s rows -- is filed in the parser&apos;s parse data (:cpp:func:`IniParseData::variables`)
+as :cpp:class:`GIMIFixer` files it, so a later step reads it and a step gated on it (``onlyWhen``) runs by it
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="171" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="120" bodyend="122"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1ae6dcdbfa8b15b474a76daa37b36ac61d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void AGRemapCore::TemplateFixer::adoptStep</definition>
-        <argsstring>(GroupEdit *step)</argsstring>
-        <name>adoptStep</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::adoptStep</qualifiedname>
-        <param>
-          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> *</type>
-          <declname>step</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Makes &apos;step&apos; a step of this fixer&apos;s list: a :cpp:class:`GraphVarApply` with no
-:cpp:member:`GraphVarApply::variables` is given #fixVariables
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>step</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The step </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="182" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="124" bodyend="128"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="171" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="128" bodyend="130"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a9f433572c198e34e87fc80019f587dcf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt;</type>
@@ -854,7 +822,7 @@ alone. The steps are **borrowed** from the fixer
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="197" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="106" bodyend="118"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="186" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="114" bodyend="126"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1addcdaa3c79ca7288abc5879f459aea63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -870,8 +838,8 @@ alone. The steps are **borrowed** from the fixer
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-Makes &apos;steps&apos; the fixer&apos;s whole list (#list): each step is adopted (#adoptStep), and a list without the
-``fixSections`` step writes none of the fix&apos;s own sections. **Borrowed**: the steps must outlive the fixer&apos;s
+Makes &apos;steps&apos; the fixer&apos;s whole list (#list): a list without the ``fixSections`` step writes none of the fix&apos;s
+own sections. **Borrowed**: the steps must outlive the fixer&apos;s
 run. A fixer that gave up keeps its list
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
@@ -887,7 +855,7 @@ run. A fixer that gave up keeps its list
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="209" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="130" bodyend="140"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="198" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="132" bodyend="139"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a3256111b33c84e55b8b74f912d56023e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> *</type>
@@ -922,7 +890,7 @@ or, given a kind, the step that adds that kind&apos;s after them, named for the 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="222" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="294" bodyend="321"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="211" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="293" bodyend="320"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1adba2efad110ec564487d149769f6be11" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1382,8 +1350,8 @@ been built
 THE FIXER&apos;S LIST, HANDED TO THE USER: a fixer factory that builds what &apos;factory&apos; builds, gives its whole
 list (#list, each step named by :cpp:member:`BaseIniGraphGroupEdit::name`) to &apos;rewrite&apos;, and runs the list
 it returns -- the same list edited, steps added, removed, replaced or reordered, or a list of the user&apos;s
-own. Every step it returns is adopted (#adoptStep), and the list it returns is the whole fix: a list
-without the ``fixSections`` step writes none of the fix&apos;s own sections. A fixer that gave up keeps its
+own. The list it returns is the whole fix: a list without the ``fixSections`` step writes none of the fix&apos;s
+own sections. A fixer that gave up keeps its
 list. &apos;factory&apos; must build a template fixer
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
@@ -1409,7 +1377,7 @@ list. &apos;factory&apos; must build a template fixer
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="240" column="43" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="142" bodyend="159"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="229" column="43" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="141" bodyend="158"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1ac575d09b495e5748cf36e06e85089bf6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_base_res_edit" kindref="compound">BaseResEdit</ref>&lt; std::string, std::string &gt;::ResEditConfig</type>
@@ -1445,7 +1413,7 @@ Lines forced onto every resource section the edit writes -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="257" column="48" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="56" bodyend="64"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="246" column="48" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="56" bodyend="64"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1ab9175e1806d6e53368634f953072790e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_if_template_run_config" kindref="compound">IfTemplateRunConfig</ref>&lt; std::string, std::string &gt;</type>
@@ -1463,7 +1431,7 @@ section it calls, unchanged
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="266" column="40" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="66" bodyend="72"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="255" column="40" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="66" bodyend="72"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a07c7c4ede1aa254dc6d00f072fcdf254" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_template_fixer_1a5456242ace6c7ac2e790482be4381c3c" kindref="member">Section</ref> &gt;</type>
@@ -1489,7 +1457,7 @@ One `section`_ of one content part holding &apos;kvps&apos;, named &apos;name&ap
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="275" column="36" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="74" bodyend="78"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="264" column="36" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="74" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a30973bbecb9f85387f64cbc42db7329a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1515,7 +1483,7 @@ The text of the `section`_ :cpp:func:`makeSection` builds, rendered by
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="284" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="80" bodyend="83"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="273" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="80" bodyend="83"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1af5d0855b00478d949963e4c229da48cf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1548,7 +1516,7 @@ case-insensitively, as 3dmigoto matches a command list&apos;s path
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="296" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="239" bodyend="242"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="285" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="238" bodyend="241"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a9124aee61a56e7d7035c1864612a6cb8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1605,7 +1573,7 @@ to the game: ``$\TexFx\use_default_shader = -1`` on that draw&apos;s ``hash`` an
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="310" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="244" bodyend="247"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="299" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="243" bodyend="246"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -1622,7 +1590,7 @@ to the game: ``$\TexFx\use_default_shader = -1`` on that draw&apos;s ``hash`` an
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="316" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="316" bodyend="318"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="305" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="305" bodyend="307"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1ad1330a6652783cf8e79dae68ddb2c7ea" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1659,7 +1627,7 @@ file&apos;s registered downloads
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="333" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="85" bodyend="104"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="322" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="85" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1adb5666b3659ce2be2cd5ed3f21e469b8" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1677,7 +1645,7 @@ nothing for the ``.ini`` file, and #hasGivenUp answers ``true``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="342" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="161" bodyend="167"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="331" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="160" bodyend="166"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a183b6c6de40c4298220e46cf207c961f" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1706,7 +1674,7 @@ nothing for the ``.ini`` file, and #hasGivenUp answers ``true``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="349" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="323" bodyend="326"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="338" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="322" bodyend="325"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a27c1fb5455cfb5f39061b83eac9f1216" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1724,7 +1692,7 @@ Whether the ``.ini`` file calls `TexFx`_ anywhere -- a ``run =`` into
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="358" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="328" bodyend="331"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="347" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="327" bodyend="330"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a6b74654c01b7de93858b732554926d60" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
@@ -1739,7 +1707,7 @@ Whether the ``.ini`` file calls `TexFx`_ anywhere -- a ``run =`` into
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="363" column="27" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="176" bodyend="179"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="352" column="27" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="175" bodyend="178"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a733cbee06612af9dcbc7929d255b2e03" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1761,7 +1729,7 @@ of &apos;name&apos; for :cpp:member:`toModName_`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="372" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="181" bodyend="183"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="361" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="180" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a0f1b0b58b25332e9604212798c9124c2" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1802,7 +1770,7 @@ of &apos;name&apos; for :cpp:member:`toModName_`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="380" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="185" bodyend="198"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="369" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="184" bodyend="197"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a8f1387e3e521c1000eb9a27ad55b2b23" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_rename" kindref="compound">GraphRename</ref>&lt; std::string, std::string &gt; &gt;</type>
@@ -1847,7 +1815,7 @@ to what &apos;wrap&apos; makes of the old name and that one
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="392" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="200" bodyend="225"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="381" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="199" bodyend="224"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a0b0c42176e6a6634f8bd9f067142edd7" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_reg_asset_remap" kindref="compound">RegAssetRemap</ref>&lt; std::string, std::string &gt; &gt;</type>
@@ -1917,7 +1885,7 @@ The :cpp:class:`RegAssetRemap` of a section&apos;s ``hash`` from &apos;fromName&
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="407" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="227" bodyend="237"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="396" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="226" bodyend="236"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a40840bf4a5084d9627dbc1e3339af2b5" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1973,7 +1941,7 @@ its watching sections and nothing else
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="433" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="257" bodyend="259"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="422" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="256" bodyend="258"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a309f89fb45809aefea88b8e5d0a321dd" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2031,7 +1999,7 @@ replaces one kind of the fix&apos;s sections (its hide sections, say) as one ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="447" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="268" bodyend="273"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="436" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="267" bodyend="272"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a13a3157aae10f3909a681d8116f21246" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2063,7 +2031,7 @@ its choosing whichever it writes first. A kind given no section is a step that w
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="458" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="275" bodyend="288"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="447" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="274" bodyend="287"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a1f6eaa19989d9767e8d3ef350c636bb6" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> *</type>
@@ -2144,7 +2112,7 @@ before it and before the ones added after it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="483" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="169" bodyend="174"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="472" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="168" bodyend="173"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4a8599309d747e4d2800778803df0bd9" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2230,7 +2198,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="517" column="42" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="290" bodyend="292"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="506" column="42" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="289" bodyend="291"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -2246,7 +2214,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="541" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="249" bodyend="251"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="530" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="248" bodyend="250"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a4a9689132a7d25dede27525e5b35df37" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2264,7 +2232,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="542" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="253" bodyend="255"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="531" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="252" bodyend="254"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a8284d6e5f07a0f8da6475aedd805ae01" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2286,7 +2254,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="543" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="261" bodyend="266"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="532" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="260" bodyend="265"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -2604,6 +2572,9 @@ This class then supplies what every such fixer needs and none of them is about:
       <node id="13">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
       </node>
       <node id="2">
         <label>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;</label>
@@ -2676,11 +2647,10 @@ This class then supplies what every such fixer needs and none of them is about:
         <label>BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="75" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="75" bodyend="555"/>
+    <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="75" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="75" bodyend="544"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a40840bf4a5084d9627dbc1e3339af2b5" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>addFixSection</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a309f89fb45809aefea88b8e5d0a321dd" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>addFixSection</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1ae6dcdbfa8b15b474a76daa37b36ac61d" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>adoptStep</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a7e99fb87264ff2ce673f66060718e1fa" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSections</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4ddd243e7d800bef749dd3caa68af6a6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsDropRepeats</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab2d7352d45fbd615b8ebae72d5aff841" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsInCopies</name></member>

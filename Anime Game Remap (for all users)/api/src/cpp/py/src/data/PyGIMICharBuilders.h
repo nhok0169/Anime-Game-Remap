@@ -59,5 +59,6 @@ struct PyIniFixFactory {
 AGRC::GIMIClassicParser::Rewrite pyParseRewrite(py::object rewrite, const char* who);
 
 void initCppGIMICharBuilders(pybind11::module_ &m);
+void initCppGIMIClassicParserRows(pybind11::module_ &m);
 
 #endif

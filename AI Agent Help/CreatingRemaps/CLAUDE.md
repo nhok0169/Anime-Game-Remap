@@ -387,6 +387,43 @@ traps (a borrower's bindings, a carried copy's fill) only show there, where no p
 **Fifth trap, from that run:** `RegFillMissing`'s fourth positional argument is `dependOnDownload`, not "to the front" --
 `RegFillMissing(reg, kvps, TopdownCover, True)` filled nothing with downloads off.
 
+**THE C++ FOLLOWS THE LIST AGAIN (2026-11-23): `GIMIClassicParser::componentParser` and `GIMIClassicFixer`'s
+`componentList` were rewritten step for step after `yelanList.py`, once the 17 review epochs had left the lists ahead.**
+One decision was the maintainer's: the parser needs two facts about the TARGET (whether it reads a normal map, whether a
+slot's resource NAMES can be believed) to choose which game files to fetch and bind, and a C++ parser row is per SOURCE.
+They chose "parser table, fixer reads it": `GIMIClassicParser::Table::targetNormalMap` / `texRegsByName`, and the parser
+FILES its decisions -- `targetNormalMap`, `normalLayout`, `byName`, `fetched`, `gameDraw`, `downloadsOn`,
+`linkedBuffers` (`GIMIClassicParser::TargetNormalMapVar` ...) -- which the fixer reads instead of deciding again. The
+three lists moved `normalLayout` / `byName` into their parser to match. The parser's `Slot` is the list's
+`{name, index, normalMap, donor}` (the three register fields and `donorNormalMap` went: a slot's registers are
+`TexRegLayout::fixLibraryRoles`, and a borrowing slot takes every role of its donor), a `File` carries `bindings`
+(rows: register, resource, condition) where it had one `resource`, and `GIMIClassicParser::fileKey` is what a
+decision knows a row by. The fixer's table lost `downloadPrefix`, `targetNormalMap` and `texRegsByName`.
+
+Three things the port needed, all general:
+
+* **`TemplateFixer` files a step's result in the parse data, as `GIMIFixer` does.** A fixer decision gates later edits
+  (`onlyWhen`, `onlyObjsIn`), and the gates read the PARSE DATA's variables, while `TemplateFixer` had sent each
+  `GraphVarApply` to its own `fixVariables()` (`adoptStep`, now gone) and filed no `GraphCollect`'s rows -- the gap
+  epoch 1 left "for its own change". Only `componentList` builds those two steps, so no other compiled fix moves.
+* **`TexGuideGroupResBuilder`**, the C++ builder of a `TexGuideGroupResource` (the light map's band move guided by
+  the diffuse of the same state), beside `VGMergeGroupResBuilder` / `VGSplitGroupResBuilder` -- Python hands
+  `ResGroupCollect` a callable, C++ had nothing. Unbound, like its two siblings.
+* **`VGMergeGroupResBuilder` copied every member as an `IniFixResource`**, and an `IniFixResource` resolves an EMPTY
+  fixed path to the mod's folder -- so a read-only input (a later component's buffer, a `ResIdentity`) looked like a
+  file to write, and the merge died with "could not write '<folder>\'". It copies a plain member as a plain
+  `IniResource` now. The old merge fixer never handed it an input, which is why it never showed.
+
+Two traps: `AGRemapCore::Row` (the asset row template) makes a file-local `using Row = ...` ambiguous -- the port says
+`CollectedRow`; and a binding whose type is bound LATER in `bindings.cpp` (here `GraphCollect.Row`, for `File.bindings`)
+gets its C++ name frozen into the signature, so the stub reads `list[..., ...]` -- define that member in a step after
+the type's init (`initCppGIMIClassicParserRows`). And `GIMIClassicParserComponentsTest` had never run: a test class must
+be imported in `Tests/__init__.py`, not only written in a registered file.
+
+Checked: every skin list against the compiled fix, 174 of 174 runs identical (the 44 synthetic skin folders, the 12 real
+mods and both identity mods of the three skins, with downloads normal, disabled and always); Unit Tester 3130 OK. Against the build before the port, downloads normal: 233 of 233 SAME -- the other five skins' 74
+synthetic folders and 27 real mods (the `VGMergeGroupResBuilder` fix reaches their merge fixer) and 132 real classic mods.
+
 ## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
 
 `makeGIMIComponentParser` and `GIMIComponentParserConfig` are gone. The parser of a GI skin of several components (the

@@ -8313,9 +8313,10 @@ class GIMIClassicFixer:
         def components(self) -> list[GIMIClassicFixer.Component]:
             """
             List[:class:`GIMIClassicFixer.Component`]: A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order, in
-            place of :attr:`splits`. Its list is the classic list for a merge with what a skin adds: ``normalLayout``, ``lightMaps``
-            (:attr:`bands`), each slot's hashes and index before the remap, and ``bufferMerge`` (the components' buffers merged into
-            one set). Empty for a classic character
+            place of :attr:`splits`. Its list is ``Tools/Misc/Prototypes/yelanList.py``'s fixer step for step -- it reads the parser's
+            decisions (:class:`GIMIClassicParser`'s ``targetNormalMap``, ``normalLayout``, ``byName``, ``fetched`` ...), and adds
+            ``lightMaps`` (:attr:`bands`) and ``bufferMerge`` (the components' buffers merged into one set). Empty for a classic
+            character
             """
         @components.setter
         def components(self, arg0: collections.abc.Sequence[GIMIClassicFixer.Component]) -> None:
@@ -8327,14 +8328,6 @@ class GIMIClassicFixer:
             """
         @copyPreamble.setter
         def copyPreamble(self, arg0: str) -> None:
-            ...
-        @property
-        def downloadPrefix(self) -> str:
-            """
-            :class:`str`: The prefix of the skin's downloaded buffers, ``<prefix><Component><Kind>.buf``, for a component the mod lacks
-            """
-        @downloadPrefix.setter
-        def downloadPrefix(self, arg0: str) -> None:
             ...
         @property
         def faceReg(self) -> str:
@@ -8435,14 +8428,6 @@ class GIMIClassicFixer:
         def srcRemoveRegs(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMIClassicFixer.RegRef]]]) -> None:
             ...
         @property
-        def targetNormalMap(self) -> bool:
-            """
-            :class:`bool`: The target reads normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``, not diffuse / light map at ``ps-t0`` / ``ps-t1`` under ``NNFix``. **Default**: ``False``
-            """
-        @targetNormalMap.setter
-        def targetNormalMap(self, arg0: bool) -> None:
-            ...
-        @property
         def texAdds(self) -> list[GIMIClassicFixer.TexAdd]:
             """
             List[:class:`GIMIClassicFixer.TexAdd`]: ``texAdd``: the textures made, in order
@@ -8457,14 +8442,6 @@ class GIMIClassicFixer:
             """
         @texEdits.setter
         def texEdits(self, arg0: collections.abc.Sequence[GIMIClassicFixer.TexEdit]) -> None:
-            ...
-        @property
-        def texRegsByName(self) -> bool:
-            """
-            :class:`bool`: ``layout``: a slot whose texture NAMES can be believed has each binding moved to the register its name says (:class:`TexRegLayout`), not by position. **Default**: ``False``
-            """
-        @texRegsByName.setter
-        def texRegsByName(self, arg0: bool) -> None:
             ...
     class TexAdd:
         """
@@ -8714,6 +8691,14 @@ class GIMIClassicParser:
             :class:`str`: Its path under the download folder
             """
         @property
+        def bindings(self) -> list[GraphCollect.Row]:
+            """
+            List[:class:`GraphCollect.Row`]: What binds it in place of its download (:meth:`GIMIClassicParser.componentParser`'s ``boundByMod``), each a row: the register, the resource and the ``if`` the mod writes it under -- a recolour's ``this =``, or what a donor slot binds the role with. Empty for a file only downloaded
+            """
+        @bindings.setter
+        def bindings(self, arg0: collections.abc.Sequence[GraphCollect.Row]) -> None:
+            ...
+        @property
         def component(self) -> str:
             """
             :class:`str`: The component of a skin of several components the object is of (:class:`GIMIComponentParser`); empty for a classic character
@@ -8802,14 +8787,6 @@ class GIMIClassicParser:
         def reg(self, arg0: str) -> None:
             ...
         @property
-        def resource(self) -> str:
-            """
-            :class:`str`: The resource it is bound as instead of its download: the mod's own recolour of the texture (its override's first ``this =``). Empty for the download itself
-            """
-        @resource.setter
-        def resource(self, arg0: str) -> None:
-            ...
-        @property
         def resourceKVPs(self) -> list[tuple[str, str]]:
             """
             List[Tuple[:class:`str`, :class:`str`]]: The KVPs of its resource section besides ``filename``
@@ -8895,31 +8872,15 @@ class GIMIClassicParser:
         One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
             
         """
-        def __init__(self, name: str = '', index: str = '', diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1', normalMapReg: str = '', donor: tuple[str, str] = ('', ''), donorNormalMap: bool = False) -> None:
-            ...
-        @property
-        def diffuseReg(self) -> str:
-            """
-            :class:`str`: Where its diffuse hangs off
-            """
-        @diffuseReg.setter
-        def diffuseReg(self, arg0: str) -> None:
+        def __init__(self, name: str = '', index: str = '', normalMap: bool = False, donor: tuple[str, str] = ('', '')) -> None:
             ...
         @property
         def donor(self) -> tuple[str, str]:
             """
-            Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with, when it has none of its own. **Default**: ``("", "")``
+            Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with -- every one of them -- when it has none of its own. **Default**: ``("", "")``
             """
         @donor.setter
         def donor(self, arg0: tuple[str, str]) -> None:
-            ...
-        @property
-        def donorNormalMap(self) -> bool:
-            """
-            :class:`bool`: Whether it takes its donor's NORMAL MAP too, at :attr:`normalMapReg` -- for a target that reads one. **Default**: ``False``
-            """
-        @donorNormalMap.setter
-        def donorNormalMap(self, arg0: bool) -> None:
             ...
         @property
         def index(self) -> str:
@@ -8930,14 +8891,6 @@ class GIMIClassicParser:
         def index(self, arg0: str) -> None:
             ...
         @property
-        def lightMapReg(self) -> str:
-            """
-            :class:`str`: Where its light map hangs off
-            """
-        @lightMapReg.setter
-        def lightMapReg(self, arg0: str) -> None:
-            ...
-        @property
         def name(self) -> str:
             """
             :class:`str`: The slot, eg. ``A``
@@ -8946,12 +8899,12 @@ class GIMIClassicParser:
         def name(self, arg0: str) -> None:
             ...
         @property
-        def normalMapReg(self) -> str:
+        def normalMap(self) -> bool:
             """
-            :class:`str`: Where its normal map hangs off, or empty for none
+            :class:`bool`: Whether its shader reads a normal map: the normal-map layout (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2``), else the plain one (diffuse / light map at ``ps-t0`` / ``ps-t1``). **Default**: ``False``
             """
-        @normalMapReg.setter
-        def normalMapReg(self, arg0: str) -> None:
+        @normalMap.setter
+        def normalMap(self, arg0: bool) -> None:
             ...
     class Table:
         """
@@ -9059,6 +9012,22 @@ class GIMIClassicParser:
         def prefix(self, arg0: str) -> None:
             ...
         @property
+        def targetNormalMap(self) -> bool:
+            """
+            :class:`bool`: A skin's: its target reads a normal map (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``), filed for the fix (:attr:`TargetNormalMapVar`). **Default**: ``False``
+            """
+        @targetNormalMap.setter
+        def targetNormalMap(self, arg0: bool) -> None:
+            ...
+        @property
+        def texRegsByName(self) -> bool:
+            """
+            :class:`bool`: A skin's: a slot's bindings go where their NAMES say, where they can be believed (:attr:`ByNameVar`). **Default**: ``False``
+            """
+        @texRegsByName.setter
+        def texRegsByName(self, arg0: bool) -> None:
+            ...
+        @property
         def texcoordStride(self) -> int:
             """
             :class:`int`: The byte size of one texcoord vertex
@@ -9097,11 +9066,18 @@ class GIMIClassicParser:
         def recolour(self, arg0: ...) -> None:
             ...
     AdoptedRefsVar: typing.ClassVar[str] = 'adoptedRefs'
+    ByNameVar: typing.ClassVar[str] = 'byName'
+    DownloadsOnVar: typing.ClassVar[str] = 'downloadsOn'
+    FetchedVar: typing.ClassVar[str] = 'fetched'
     FilesVar: typing.ClassVar[str] = 'files'
+    GameDrawVar: typing.ClassVar[str] = 'gameDraw'
     InventedVar: typing.ClassVar[str] = 'invented'
+    LinkedBuffersVar: typing.ClassVar[str] = 'linkedBuffers'
     NeedsModelVar: typing.ClassVar[str] = 'needsModel'
+    NormalLayoutVar: typing.ClassVar[str] = 'normalLayout'
     OwnOverridesVar: typing.ClassVar[str] = 'ownOverrides'
     RecolourOnlyVar: typing.ClassVar[str] = 'recolourOnly'
+    TargetNormalMapVar: typing.ClassVar[str] = 'targetNormalMap'
     ToggledBoundVar: typing.ClassVar[str] = 'toggledBound'
     @staticmethod
     def bindingParser(table: GIMIClassicParser.Table, rewrite: typing.Any = None) -> PyIniParseFactory:
@@ -9129,6 +9105,12 @@ class GIMIClassicParser:
         :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
             a parser's list (each step named), the list to run instead
         :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        """
+    @staticmethod
+    def fileKey(file: GIMIClassicParser.File) -> tuple[str, str]:
+        """
+        Tuple[:class:`str`, :class:`str`]: What a file of :meth:`componentParser` is known by in its decisions:
+        ``(<component><obj>@<reg>, <name>)`` -- one row of its table, and the game file it names
         """
     @staticmethod
     def files(table: GIMIClassicParser.Table) -> list[GIMIClassicParser.File]:

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::IniFile::GraphCopy</compoundname>
+    <includes refid="_ini_file_8h" local="no">IniFile.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy_1ad601feab22b7e7ff682bd5d14c6a28bb" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::unique_ptr&lt;IfTemplate&lt;std::string, std::string&gt; &gt; &gt; &gt; AGRemapCore::IniFile::GraphCopy::sections</definition>
+        <argsstring></argsstring>
+        <name>sections</name>
+        <qualifiedname>AGRemapCore::IniFile::GraphCopy::sections</qualifiedname>
+        <briefdescription>
+<para>Every <computeroutput>section</computeroutput>_ of the graph, deep-copied, with its name, in this file&apos;s order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="656" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="656" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy_1a10e39621d23747e085d146634f1a9d54" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; &gt; &gt; AGRemapCore::IniFile::GraphCopy::resources</definition>
+        <argsstring></argsstring>
+        <name>resources</name>
+        <qualifiedname>AGRemapCore::IniFile::GraphCopy::resources</qualifiedname>
+        <briefdescription>
+<para>Each resource of this file the copies name, under its new name and with all its <computeroutput>KVPs</computeroutput>_, by name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="661" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="661" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>What <ref refid="class_a_g_remap_core_1_1_ini_file_1aac19e4196f8eb56300015e19b4b3a3fc" kindref="member">copyGraph</ref> copies out of a file. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/files/IniFile.h" line="652" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="652" bodyend="662"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy_1a10e39621d23747e085d146634f1a9d54" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::GraphCopy</scope><name>resources</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy_1ad601feab22b7e7ff682bd5d14c6a28bb" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::GraphCopy</scope><name>sections</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIFixerConfig::Component</compoundname>
+    <includes refid="_z_z_m_i_fixer_8h" local="no">ZZMIFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a7775a2e1c51f82b1daef63ab33dd30cd" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIFixerConfig::Component::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::name</qualifiedname>
+        <briefdescription>
+<para>The source component, eg. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><computeroutput>"Body"</computeroutput> <ndash/> its mod type is the source&apos;s name followed by this </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="179" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="179" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a85ee2fe3ed9046c72ff52e61fe467406" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIFixerConfig::Component::target</definition>
+        <argsstring></argsstring>
+        <name>target</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::target</qualifiedname>
+        <briefdescription>
+<para>The target component, eg. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><computeroutput>"Dress"</computeroutput> <ndash/> likewise </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="184" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a67e9b38b4aeaffa72cf61d53ccfe65ef" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_slot" kindref="compound">Slot</ref> &gt;</type>
+        <definition>std::vector&lt;Slot&gt; AGRemapCore::ZZMIFixerConfig::Component::slots</definition>
+        <argsstring></argsstring>
+        <name>slots</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::slots</qualifiedname>
+        <briefdescription>
+<para>The drawn objects. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="189" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="189" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a7730f96ee9cff39552ef61f83f3714b4" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::ZZMIFixerConfig::Component::srcTexcoordStride</definition>
+        <argsstring></argsstring>
+        <name>srcTexcoordStride</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::srcTexcoordStride</qualifiedname>
+        <initializer>= 20</initializer>
+        <briefdescription>
+<para>The source component&apos;s <computeroutput>Texcoord.buf</computeroutput> stride. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="194" column="17" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="194" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a3cb459531074a4ac1fb8e3f27665e74b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::ZZMIFixerConfig::Component::targetTexcoordStride</definition>
+        <argsstring></argsstring>
+        <name>targetTexcoordStride</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::targetTexcoordStride</qualifiedname>
+        <initializer>= 20</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The target component&apos;s ``Texcoord.buf`` stride. A texcoord of another stride is rewritten at
+this one: ZZZ&apos;s 20-byte layout is ``COLOR, TEXCOORD0, TEXCOORD1, TEXCOORD2`` and the 24-byte
+one appends a ``TEXCOORD3``, so narrowing drops it and widening copies ``TEXCOORD0`` into it
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="204" column="17" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a44b6b44bf88594c7e7f228471982ef15" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_texture" kindref="compound">Texture</ref> &gt;</type>
+        <definition>std::vector&lt;Texture&gt; AGRemapCore::ZZMIFixerConfig::Component::textures</definition>
+        <argsstring></argsstring>
+        <name>textures</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::textures</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The textures this component&apos;s draws read that the TARGET draws under other hashes: each
+texture-hash section of the mod on one of them is carried onto the target&apos;s hash of the same
+type. Empty when both sides draw the same textures (a hair)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="214" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="214" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1ac66542144223388325dbd15d1b31a0ad" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, int &gt;</type>
+        <definition>std::map&lt;int, int&gt; AGRemapCore::ZZMIFixerConfig::Component::bandMoves</definition>
+        <argsstring></argsstring>
+        <name>bandMoves</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::bandMoves</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+THE BAND EDIT: source light map band -&gt; target band. A ZZZ light map&apos;s RED channel is a
+material band, and the band picks a tint pair out of the draw&apos;s ``ps-cb3`` per OUTFIT -- the
+source&apos;s band 0 may be the target&apos;s skin tone. Every light map the component binds is
+rewritten. **Default**: empty -- no light map edit
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="225" column="22" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a66b8cb80eca41cd027dfad2b507fa765" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_extra_object" kindref="compound">ExtraObject</ref> &gt;</type>
+        <definition>std::vector&lt;ExtraObject&gt; AGRemapCore::ZZMIFixerConfig::Component::extraObjects</definition>
+        <argsstring></argsstring>
+        <name>extraObjects</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::extraObjects</qualifiedname>
+        <briefdescription>
+<para>The source&apos;s objects this component draws that the target never draws <ndash/> see :cpp:class:<computeroutput><ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_extra_object" kindref="compound">ExtraObject</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="230" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="230" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a05ca4daa0ed4137d1a422dfc787eb829" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_frozen_buffer" kindref="compound">FrozenBuffer</ref> &gt;</type>
+        <definition>std::vector&lt;FrozenBuffer&gt; AGRemapCore::ZZMIFixerConfig::Component::frozenBuffers</definition>
+        <argsstring></argsstring>
+        <name>frozenBuffers</name>
+        <qualifiedname>AGRemapCore::ZZMIFixerConfig::Component::frozenBuffers</qualifiedname>
+        <briefdescription>
+<para>The registers bound to a frozen copy of the source&apos;s <ndash/> see :cpp:class:<computeroutput><ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_frozen_buffer" kindref="compound">FrozenBuffer</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="235" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="235" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One source component and the target component it is remapped onto. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" line="175" column="9" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" bodystart="175" bodyend="236"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1ac66542144223388325dbd15d1b31a0ad" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>bandMoves</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a66b8cb80eca41cd027dfad2b507fa765" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>extraObjects</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a05ca4daa0ed4137d1a422dfc787eb829" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>frozenBuffers</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a7775a2e1c51f82b1daef63ab33dd30cd" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a67e9b38b4aeaffa72cf61d53ccfe65ef" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>slots</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a7730f96ee9cff39552ef61f83f3714b4" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>srcTexcoordStride</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a85ee2fe3ed9046c72ff52e61fe467406" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>target</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a3cb459531074a4ac1fb8e3f27665e74b" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>targetTexcoordStride</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component_1a44b6b44bf88594c7e7f228471982ef15" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIFixerConfig::Component</scope><name>textures</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

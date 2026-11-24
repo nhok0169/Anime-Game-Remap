@@ -61,10 +61,13 @@ class PyGIMISectionClassifier: public PyGIMISectionClassifierCore {
          * @param version The version of the .ini file, or ``None``
          * @param hashNonVersionVals The filter values used when searching 'hashes'
          * @param indexNonVersionVals The filter values used when searching 'indices'
+         * @param literalIndexToModObj The Python ``literalIndexToModObj`` dict, or ``None``
+         * @param modTypeHashKeyToModObj The Python ``modTypeHashKeyToModObj`` dict, or ``None``
          */
         PyGIMISectionClassifier(py::object hashKeyOnlyToModObj, py::object hashes, py::object indexKeyToModObj,
                                  py::object indices, py::object version, py::object hashNonVersionVals,
-                                 py::object indexNonVersionVals);
+                                 py::object indexNonVersionVals, py::object literalIndexToModObj = py::none(),
+                                 py::object modTypeHashKeyToModObj = py::none());
 
         /**
          * @brief The exact Python object given for ``hashKeyOnlyToModObj``
@@ -75,6 +78,16 @@ class PyGIMISectionClassifier: public PyGIMISectionClassifierCore {
          * @brief The exact Python object given for ``indexKeyToModObj``
          */
         py::object indexKeyToModObjObj;
+
+        /**
+         * @brief The exact Python object given for ``literalIndexToModObj``
+         */
+        py::object literalIndexToModObjObj;
+
+        /**
+         * @brief The exact Python object given for ``modTypeHashKeyToModObj``
+         */
+        py::object modTypeHashKeyToModObjObj;
 
         /**
          * @brief The exact Python object given for ``hashes``

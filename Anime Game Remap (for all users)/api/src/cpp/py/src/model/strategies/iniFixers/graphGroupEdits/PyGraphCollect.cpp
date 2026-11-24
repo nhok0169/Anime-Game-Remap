@@ -289,9 +289,10 @@ exactly when one's list starts with the other's. Always filled
 :class:`int`: The part's position among its `section`_'s parts, counted from 0 as :attr:`blocks` counts them (an ``if``
 line is a part too). Always filled
         )doc"))
-        .def_static("conditioned", &Row::conditioned, py::arg("value"), py::arg("condition"), py::doc(R"doc(
-A row of only a value and the condition it holds under -- for a value derived from a collected one (the file a bound
-resource names, say) that keeps the collected row's condition
+        .def_static("conditioned", &Row::conditioned, py::arg("value"), py::arg("condition"), py::arg("key") = "", py::doc(R"doc(
+A row of only a value, the condition it holds under and, optionally, a key -- for a value derived from a collected one
+(the file a bound resource names, say) that keeps the collected row's condition, or a line to write under it
+(:meth:`GraphCollect.templateOf`)
 
 Parameters
 ----------
@@ -398,6 +399,63 @@ Returns
 -------
 :class:`bool`
     Whether one can
+    )doc"));
+
+    cls.def_static("templateOf", [](const std::vector<Row>& rows, AGRC::Z3Context& z3Ctx, std::string name) {
+        return CollectCore::templateOf(rows, z3Ctx, std::move(name));
+    }, py::arg("rows"), py::arg("z3Ctx"), py::arg("name") = "", py::keep_alive<0, 2>(), py::doc(R"doc(
+The lines of 'rows' written back as a `section`_: each row's ``key = value``, in order, under an ``if`` of its condition
+(:meth:`IfPredPart.getIfPredStr`), consecutive rows of one condition in one ``if`` block. A row with no condition, or one
+that holds in every state, is written with no ``if`` :raw-html:`<br />` :raw-html:`<br />`
+
+The inverse of a collect with :attr:`withConditions`: what a mod writes under its ``if`` blocks, carried somewhere else
+under the same states -- eg. lines put at the top of another `section`_ with :class:`RegIfTemplateAdd`. A row can be made
+rather than collected (:meth:`GraphCollect.Row.conditioned`)
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The lines, each with its condition
+
+z3Ctx: :class:`Z3Context`
+    The context the written ``if`` lines are parsed in
+
+name: :class:`str`
+    The name of the `section`_ :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+Raises
+------
+ValueError
+    A condition with no ``.ini`` predicate equivalent
+
+Returns
+-------
+:class:`IfTemplate`
+    The `section`_
+    )doc"));
+
+    cls.def_static("covers", &CollectCore::covers, py::arg("rows"), py::arg("where") = py::none(), py::doc(R"doc(
+Whether in every state of 'where' some row of 'rows' holds -- eg. whether lines written at the top of a `section`_, each
+under its own ``if``, bind something in every state the `section`_ draws in (:meth:`IniSectionGraph.usedWhere`). A row
+with no condition holds in every state. A row whose condition belongs to another :class:`Z3Context` than 'where' (than
+the first row with a condition, with no 'where') cannot be compared, and holds in none
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The values, each with its condition
+
+where: Optional[:class:`Z3Predicate`]
+    The states asked about, or ``None`` for every state :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+Returns
+-------
+:class:`bool`
+    Whether they cover them
     )doc"));
 
     cls.def_static("states", [](const std::vector<std::vector<Row>>& lists, AGRC::Z3Context* z3Ctx) {

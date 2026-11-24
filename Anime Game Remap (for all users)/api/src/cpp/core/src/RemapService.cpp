@@ -1155,6 +1155,13 @@ namespace AGRemapCore {
         }
 
         for (IniGroupedResource* group : groupsToFix) {
+            // the question asked of a resource above, asked of a group: one that shares its members with a group fixed
+            // earlier in this run (ResGroupCollect::perFileResTypes) has nothing left to write
+            RemapIniResourceMixin* remapGroup = dynamic_cast<RemapIniResourceMixin*>(group);
+            if (remapGroup != nullptr && remapGroup->fixIsFixed(stats) && remapGroup->fixExists(stats)) {
+                continue;
+            }
+
             try {
                 if (!_fixGroupedResource(*group)) {
                     continue;

@@ -91,6 +91,10 @@ namespace AGRemapCore {
         // off its parse data (IniFile::parseDataOf)
         for (GroupEdit* edit : list()) {
             if (edit != nullptr) {
+                edit->runVariables = this->getParser() == nullptr ? nullptr : &this->getParser()->parseData().variables();
+                if (!edit->whenOpen()) {
+                    continue;
+                }
                 edit->editFromIni(*this->graphGroups(), ctx_.getIniFile(), ctx_.modType(), modName);
             }
         }

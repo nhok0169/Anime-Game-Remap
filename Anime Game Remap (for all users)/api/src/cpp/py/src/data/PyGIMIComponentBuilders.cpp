@@ -502,6 +502,26 @@ Returns
 -------
 List[:class:`str`]
     ``T.0``, ``Transparency.0``, ... or ``T.1``, ``Transparency.1``, ..., each under TexFx's command list folder
+        )doc"))
+        .def_static("switches", [](bool normalMap) {
+            py::list result;
+            for (auto& edit : AGRC::TexFxLayout::switches(normalMap)) {
+                result.append(py::cast(std::move(edit)));
+            }
+            return result;
+        }, py::arg("normalMap"), py::doc(R"doc(
+The register edits that move every TexFx call in a part onto the given layout's variant -- one :class:`RegNewVals` per
+family, each rewriting only the calls :meth:`retarget` would
+
+Parameters
+----------
+normalMap: :class:`bool`
+    Whether the layout is the one with a normal map at ``ps-t0``
+
+Returns
+-------
+List[:class:`RegNewVals`]
+    The edits, in TexFx's order
         )doc"));
 
     // ------------------------------------------------------------------- side meshes, both templates

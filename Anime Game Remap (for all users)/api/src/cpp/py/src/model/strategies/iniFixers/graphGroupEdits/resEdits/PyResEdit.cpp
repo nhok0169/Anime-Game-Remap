@@ -531,11 +531,21 @@ fileOf: Optional[Callable[[:class:`str`], :class:`str`]]
     without regard to case -- or ``None`` for the value itself :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+resType: Optional[:class:`str`]
+    The type its models carry (:attr:`resType`) -- eg. ``"blend"`` for a member a group tells apart by type -- or ``None``
+    for the default :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
-    identityCls.def(py::init([](py::object resModObj, bool createResModel, py::object fileOf) {
-        return std::make_unique<PyResIdentity>(std::move(resModObj), createResModel, std::move(fileOf));
-    }), py::arg("resModObj"), py::arg("createResModel") = true, py::arg("fileOf") = py::none());
+    identityCls.def(py::init([](py::object resModObj, bool createResModel, py::object fileOf, const py::object &resType) {
+        auto edit = std::make_unique<PyResIdentity>(std::move(resModObj), createResModel, std::move(fileOf));
+        if (!resType.is_none()) {
+            edit->resType = resType.cast<std::string>();
+        }
+        return edit;
+    }), py::arg("resModObj"), py::arg("createResModel") = true, py::arg("fileOf") = py::none(), py::arg("resType") = py::none());
 
     identityCls.def_readwrite("createResModel", &PyResIdentity::createResModel, py::doc(R"doc(
 :class:`bool`: Whether to build the models for the resources

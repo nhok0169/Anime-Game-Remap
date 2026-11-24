@@ -145,6 +145,15 @@ class PyCallPartEdit: public PartEdit {
             return kind_;
         }
 
+        void setRunVariables(const AGRC::GraphEditVariables *variables) override {
+            py::gil_scoped_acquire gil;
+            if (py::isinstance<PyBaseRegEdit>(edit_)) {
+                edit_.cast<PyBaseRegEdit *>()->runVariables = variables;
+            } else if (py::isinstance<PyBaseIniGraphEdit>(edit_)) {
+                edit_.cast<PyBaseIniGraphEdit *>()->runVariables = variables;
+            }
+        }
+
         Graph *editGraph(Graph &graph, AGRC::IniFile *ini, const AGRC::ModType *modType, const std::string &modName,
                          const PartFilter *keyFilter, bool trackKeys, const std::optional<KeySet> &keysToTrack) override {
             py::gil_scoped_acquire gil;
@@ -442,10 +451,31 @@ keyFilters: Optional[List[Dict[Tuple[:class:`str`, :class:`str`], Union[List[Opt
     :raw-html:`<br />`
 
     **Default**: ``None``
+
+everyGroup: :class:`bool`
+    See :attr:`everyGroup` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+onlyWith: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+    See :attr:`onlyWith` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+onlyWithout: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+    See :attr:`onlyWithout` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+onlyObjsIn: :class:`str`
+    See :attr:`onlyObjsIn` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
     )doc");
 
     cls.def(py::init([](py::object edits, py::object trackKeys, py::object keysToTrack, py::object keyFilters, bool everyGroup,
-                        py::object onlyWith, py::object onlyWithout) {
+                        py::object onlyWith, py::object onlyWithout, std::string onlyObjsIn, std::string onlyWhen,
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
         auto edit = std::make_unique<PyGraphGroupEdit>();
         setEdits(*edit, edits);
         setTrackKeys(*edit, trackKeys);
@@ -454,10 +484,21 @@ keyFilters: Optional[List[Dict[Tuple[:class:`str`, :class:`str`], Union[List[Opt
         edit->everyGroup = everyGroup;
         edit->onlyWith = PyIniGraphGroups::modObjsFromPy(onlyWith);
         edit->onlyWithout = PyIniGraphGroups::modObjsFromPy(onlyWithout);
+        edit->onlyObjsIn = std::move(onlyObjsIn);
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
         return edit;
     }), py::arg("edits"), py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(),
         py::arg("keyFilters") = py::none(), py::arg("everyGroup") = false, py::arg("onlyWith") = py::none(),
-        py::arg("onlyWithout") = py::none());
+        py::arg("onlyWithout") = py::none(), py::arg("onlyObjsIn") = std::string(), py::arg("onlyWhen") = std::string(),
+        py::arg("onlyWhenKey") = py::none());
+
+    cls.def_readwrite("onlyObjsIn", &PyGraphGroupEdit::onlyObjsIn, py::doc(R"doc(
+:class:`str`: The name of a variable holding the objects the edit acts on -- a set of ``(component, object)`` -- read from
+the list it runs in (a parser's or a fixer's parse data), so a decision of the list picks which objects an edit written
+once reaches. The edits of an object not in it are skipped, and nothing is edited when there is no such variable. Empty
+acts on every object of :attr:`edits`
+    )doc"));
 
     cls.def_readwrite("everyGroup", &PyGraphGroupEdit::everyGroup, R"doc(
 :class:`bool`: Whether the FIRST entry of :attr:`edits` (and of :attr:`keyFilters` / :attr:`keysToTrack`) applies in every

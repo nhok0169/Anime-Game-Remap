@@ -139,9 +139,11 @@ negate: :class:`bool`
                                py::doc(":class:`bool`: Whether the move is conditioned on the diffuse"));
 
     cls
-        .def(py::init([](std::optional<std::vector<AGRC::MaterialBandRemapFilter::Band>> bands, std::string diffusePath, std::size_t channel) {
-            return AGRC::MaterialBandRemapFilter(bands.value_or(std::vector<AGRC::MaterialBandRemapFilter::Band>{}), std::move(diffusePath), channel);
-        }), py::arg("bands") = py::none(), py::arg("diffusePath") = "", py::arg("channel") = 3, py::doc(R"doc(
+        .def(py::init([](std::optional<std::vector<AGRC::MaterialBandRemapFilter::Band>> bands, std::string diffusePath, std::size_t channel,
+                         bool passUnguided) {
+            return AGRC::MaterialBandRemapFilter(bands.value_or(std::vector<AGRC::MaterialBandRemapFilter::Band>{}), std::move(diffusePath), channel,
+                                                 passUnguided);
+        }), py::arg("bands") = py::none(), py::arg("diffusePath") = "", py::arg("channel") = 3, py::arg("passUnguided") = true, py::doc(R"doc(
 Constructs a new material band remap filter
 
 Parameters
@@ -163,6 +165,12 @@ channel: :class:`int`
     filter a no-op :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``3``
+
+passUnguided: :class:`bool`
+    Whether a gated move applies where there is no diffuse to read. ``False`` leaves those pixels on the
+    mod's band, so a light map whose guide did not land is never edited blind :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``True``
         )doc"))
 
         .def_readwrite("bands", &AGRC::MaterialBandRemapFilter::bands,
@@ -171,6 +179,9 @@ channel: :class:`int`
                        py::doc(":class:`str`: The diffuse to read the gates against"))
         .def_readwrite("channel", &AGRC::MaterialBandRemapFilter::channel,
                        py::doc(":class:`int`: The channel of the light map holding the band, ``0`` (red) to ``3`` (alpha)"))
+        .def_readwrite("passUnguided", &AGRC::MaterialBandRemapFilter::passUnguided,
+                       py::doc(":class:`bool`: Whether a gated move applies where there is no diffuse to read; ``False`` keeps "
+                               "the mod's band there"))
 
         .def_static("skinColoured", &AGRC::MaterialBandRemapFilter::skinColoured, py::arg("red"), py::arg("green"), py::arg("blue"),
                     py::doc(R"doc(

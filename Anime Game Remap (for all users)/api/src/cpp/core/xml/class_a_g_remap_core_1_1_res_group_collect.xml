@@ -45,7 +45,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="92" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="92" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="93" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a78815eccac29f43ecdcfd63a80630391" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7d77d61110a9b5be4ec9b1a4ff800c7a" kindref="member">Base::GraphGroups</ref></type>
@@ -60,7 +60,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="97" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="97" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="98" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a947145520920679b0c5ce66d5262e666" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a30be5f49718b8a5146e3441f32d7dac5" kindref="member">Base::Graph</ref></type>
@@ -75,7 +75,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="102" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="102" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="103" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="103" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a56cf829362f00b2039e0607558104f60" prot="public" static="no">
         <type>typename Base::GraphId</type>
@@ -95,7 +95,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="107" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="107" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="108" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="108" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a9ff1309fd079fe11ef36e7be38bae83e" prot="public" static="no">
         <type>typename Base::GraphIdHash</type>
@@ -110,7 +110,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="112" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="112" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="113" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="113" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1adceed5084246cdefe7065e015cc42a3d" prot="public" static="no">
         <type>typename Graph::Section</type>
@@ -125,7 +125,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="117" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="117" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="118" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="118" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1aba4427ef652bb425855b443e6e8a35c0" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_if_content_part" kindref="compound">IfContentPart</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -140,7 +140,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="122" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="122" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="123" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="123" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a5d75b6345e37342128f65ee0b7eac916" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_section_iter_data" kindref="compound">SectionIterData</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -155,7 +155,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="127" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="127" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="128" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="128" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a9b787a99d45c87056e1216e57367e9fd" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_section_iter_query_data" kindref="compound">SectionIterQueryData</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -170,7 +170,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="132" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="132" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="133" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="133" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1add37aae5d1c8f391cc9e866cc77cf6db" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_ranges" kindref="compound">Ranges</ref>&lt; long long &gt;</type>
@@ -185,7 +185,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="137" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="137" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="138" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="138" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a5cbd278fdec15faac00cb7db6e06e6ca" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_res_edit" kindref="compound">BaseResEdit</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -200,7 +200,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="142" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="142" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="143" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="143" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1ab2d3bc2a0d5e9ada16aa0f5e1a1c098f" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_res_edit_1a13f236c70fb15e8b5b70895b4f56e534" kindref="member">ResEdit::Context</ref></type>
@@ -215,7 +215,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="147" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="147" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="148" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="148" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a9a1e7bf3bea3e28edf5729d6a403215e" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_group_remap" kindref="compound">GraphGroupRemap</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -230,7 +230,7 @@ fields rather than restating them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="152" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="152" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="153" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="153" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a159de6844e0591fd1d0dd76aa1510372" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_graph_group_remap_1a60254cc64fc8c1b11f300c989cadc12c" kindref="member">Remapper::RenameFunc</ref></type>
@@ -248,7 +248,7 @@ Renames one `section`_ -- takes the old name, returns the new one. An empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="157" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="157" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="158" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="158" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1ac663c7002358cc3ffa6a19404b4b5633" prot="public" static="no">
         <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1add37aae5d1c8f391cc9e866cc77cf6db" kindref="member">OrderRanges</ref>(const <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a9b787a99d45c87056e1216e57367e9fd" kindref="member">IterQueryData</ref> &amp;)&gt;</type>
@@ -266,7 +266,7 @@ empty ``std::function`` means the whole part
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="162" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="162" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="163" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="163" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a946f3ffc8ac27d61940a2e7095bf855b" prot="public" static="no">
         <type>std::function&lt; bool(const K &amp;, const V &amp;, const <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a9b787a99d45c87056e1216e57367e9fd" kindref="member">IterQueryData</ref> &amp;)&gt;</type>
@@ -285,7 +285,7 @@ was found in. An empty ``std::function`` accepts everything
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="167" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="167" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="168" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="168" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" prot="public" static="no">
         <templateparamlist>
@@ -305,7 +305,7 @@ was found in. An empty ``std::function`` accepts everything
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="173" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="173" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="174" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="174" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" prot="public" static="no">
         <type>typename GraphGroups::ModObj</type>
@@ -339,7 +339,7 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="625" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="625" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="657" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="657" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1ab76c1c68a649843acb5adc3a1fd40cd0" prot="private" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_res_edit_1a5b0bbf5c576c4f7931f02b0898ab2dc3" kindref="member">ResEdit::CollectedSections</ref></type>
@@ -353,7 +353,7 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="626" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="626" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="658" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="658" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a499938b61de869d6a4b68fc407e36035" prot="private" static="no">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group" kindref="compound">ResGroup</ref> &gt;</type>
@@ -367,7 +367,7 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="627" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="627" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="659" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="659" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a86375af5a84565cfaeb321050b699b24" prot="private" static="no">
         <type>tsl::ordered_map&lt; std::string, std::deque&lt; <ref refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_collected_resource" kindref="compound">CollectedResource</ref> &gt; &gt;</type>
@@ -381,7 +381,7 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="636" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="636" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="668" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="668" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_res_group_collect_1a48f5d6804cd10e53cee2a4e7601c7a6d" prot="private" static="no">
         <type>tsl::ordered_map&lt; std::string, std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_root_call" kindref="compound">ResRootCall</ref> &gt; &gt;</type>
@@ -395,7 +395,7 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="648" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="648" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="680" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="680" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -415,7 +415,7 @@ of resource, then by which :cpp:class:`IniSectionGraph` to search
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="396" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="396" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="402" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="402" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a5c5cdcf8d5fb590c2fa0e8df0962c1cb" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; tsl::ordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a5cbd278fdec15faac00cb7db6e06e6ca" kindref="member">ResEdit</ref> * &gt; &gt;</type>
@@ -433,7 +433,7 @@ resource, then by the type of the resource group. Borrowed, not owned
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="405" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="405" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="411" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="411" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a169630e2754974fdb620a10ae2b117f1" prot="public" static="no" mutable="no">
         <type>tsl::ordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder" kindref="compound">GroupedResBuilder</ref> * &gt;</type>
@@ -449,7 +449,7 @@ resource, then by the type of the resource group. Borrowed, not owned
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="410" column="30" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="410" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="416" column="30" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="416" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a77e952d4cfd3d9c9a41eacd570418a07" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1ac663c7002358cc3ffa6a19404b4b5633" kindref="member">PartPredicate</ref> &gt; &gt;</type>
@@ -464,7 +464,7 @@ resource, then by the type of the resource group. Borrowed, not owned
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="415" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="415" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="421" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="421" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a81a547744c43fb69853e6d8dcd220d8d" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a946f3ffc8ac27d61940a2e7095bf855b" kindref="member">ResPredicate</ref> &gt; &gt;</type>
@@ -479,7 +479,7 @@ resource, then by the type of the resource group. Borrowed, not owned
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="420" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="420" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="426" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="426" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1aa3704dcddcc6849720dcfeb166050aad" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; tsl::ordered_map&lt; std::string, typename Remapper::RemapTarget &gt; &gt;</type>
@@ -497,7 +497,7 @@ object then by the type of the resource group. Empty means no remapping at all
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="429" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="429" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="435" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="435" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a6ad53e7f5c2cd4b3c3477015d402e801" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -513,7 +513,7 @@ object then by the type of the resource group. Empty means no remapping at all
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="434" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="434" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="440" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="440" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a1afb20d2afa8e6b1c2cf41bbecc2cab4" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -529,7 +529,7 @@ object then by the type of the resource group. Empty means no remapping at all
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="439" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="439" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="445" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="445" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a75743549d995823526c5a2a1b2bbd28c" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; bool &gt; &gt;</type>
@@ -544,7 +544,7 @@ object then by the type of the resource group. Empty means no remapping at all
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="444" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="444" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="450" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="450" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1abce4afc82de25a19f240bdcea88e0829" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; std::optional&lt; std::unordered_set&lt; K, KeyHash, KeyEqual &gt; &gt; &gt; &gt;</type>
@@ -559,7 +559,7 @@ object then by the type of the resource group. Empty means no remapping at all
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="449" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="449" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="455" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="455" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1afe9ec15e2577e9309d7d5b85a8d2fa65" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -583,7 +583,7 @@ as :cpp:func:`BaseResEdit::getResGraph` returns them with ``rename = false``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="463" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="463" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="469" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="469" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1af50194f332e24a93ba5b95d846ef2e11" prot="public" static="no" mutable="no">
         <type>std::unordered_set&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a56cf829362f00b2039e0607558104f60" kindref="member">GraphId</ref>, <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a9ff1309fd079fe11ef36e7be38bae83e" kindref="member">GraphIdHash</ref> &gt;</type>
@@ -609,7 +609,51 @@ other slots and buffers to merge without it :raw-html:`&lt;br /&gt;` :raw-html:`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="480" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="480" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="486" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="486" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a3ed02886ce3ad69951afa062ec7bcd3e" prot="public" static="no" mutable="no">
+        <type>std::unordered_set&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a56cf829362f00b2039e0607558104f60" kindref="member">GraphId</ref>, <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a9ff1309fd079fe11ef36e7be38bae83e" kindref="member">GraphIdHash</ref> &gt;</type>
+        <definition>std::unordered_set&lt;GraphId, GraphIdHash&gt; AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::inputResTypes</definition>
+        <argsstring></argsstring>
+        <name>inputResTypes</name>
+        <qualifiedname>AGRemapCore::ResGroupCollect::inputResTypes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The resource types a group READS and does not write: each member is collected and paired with the others of
+its state like any member, and handed to the builder as the file the mod names, but no copy of its `section`_
+is declared and no reference to it is rewritten. A merge&apos;s other components are the case: their buffers are
+read into the merged ones, which only the first component&apos;s references take :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+**Default**: empty
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="499" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="499" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1ac997c6f47d24085d5e5c6a8f412f4444" prot="public" static="no" mutable="no">
+        <type>std::unordered_set&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a56cf829362f00b2039e0607558104f60" kindref="member">GraphId</ref>, <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a9ff1309fd079fe11ef36e7be38bae83e" kindref="member">GraphIdHash</ref> &gt;</type>
+        <definition>std::unordered_set&lt;GraphId, GraphIdHash&gt; AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::perFileResTypes</definition>
+        <argsstring></argsstring>
+        <name>perFileResTypes</name>
+        <qualifiedname>AGRemapCore::ResGroupCollect::perFileResTypes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The resource types written ONCE per file the mod names: every group naming the file takes the same copy,
+named without a replica id, rather than a copy each. A light map edited against the diffuse beside it is the
+case: one edited file per source light map, whichever states pair it. Its references are rewritten in place,
+with no ``if`` around them: the copy is the same wherever a reference is reached :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+**Default**: empty
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="512" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="512" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a128ff1931e49cf2eb3a0d7b3c3728556" prot="public" static="no" mutable="no">
         <type>long long</type>
@@ -628,7 +672,7 @@ The unique id for this object, which every replicated graph&apos;s own id is bui
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="489" column="23" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="489" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="521" column="23" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="521" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1ac141eb1a36edb1ebeda60025966acad9" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -646,7 +690,7 @@ it are skipped. Defaults to :cpp:member:`IniKeywords::Null`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="498" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="498" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="530" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="530" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1a00be4f10f1767d1428d14047d9cba931" prot="public" static="no" mutable="no">
         <type>std::function&lt; V(const std::string &amp;)&gt;</type>
@@ -665,7 +709,7 @@ new call sites this edit splices in name their target `sections`_
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="508" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="508" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="540" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="540" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_res_group_collect_1af2b6bb260d3aac3528f6ef6adee2aef4" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" kindref="member">ByGraph</ref>&lt; tsl::ordered_map&lt; std::string, tsl::ordered_map&lt; std::size_t, std::map&lt; long long, <ref refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_call" kindref="compound">ResCall</ref> &gt; &gt; &gt; &gt; &gt;</type>
@@ -685,7 +729,7 @@ Scratch state, rebuilt by every \ref edit
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="519" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="519" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="551" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="551" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -722,7 +766,66 @@ holds (its tables, its adapters) -- kept as long as the edit
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="54" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="54" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="58" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables" kindref="compound">GraphEditVariables</ref> *</type>
+        <definition>const GraphEditVariables* AGRemapCore::BaseIniPartEdit::runVariables</definition>
+        <argsstring></argsstring>
+        <name>runVariables</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::runVariables</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The variables of the list the edit runs in -- a parser&apos;s or a fixer&apos;s parse data
+(:cpp:func:`IniParseData::variables`) -- set by the parser or fixer before each run, for an edit that takes a
+value by a variable&apos;s name (eg. :cpp:member:`RegNewVals::fromVariables`). ``nullptr`` outside a list
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="68" column="38" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::BaseIniPartEdit::onlyWhen</definition>
+        <argsstring></argsstring>
+        <name>onlyWhen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The decision of the list that runs this edit: the name of a variable in #runVariables -- a ``bool``, true to
+run, or a set of objects (``std::set&lt;std::pair&lt;std::string, std::string&gt;&gt;``) that #onlyWhenKey must be in.
+A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per
+row of a pair&apos;s table, run only for the rows a decision kept. The parser or fixer running the list skips an
+edit whose gate is closed (#whenOpen). **Default**: empty, always runs
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="80" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::optional&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::BaseIniPartEdit::onlyWhenKey</definition>
+        <argsstring></argsstring>
+        <name>onlyWhenKey</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhenKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What must be in the set #onlyWhen names for the edit to run; unused when #onlyWhen names a ``bool``.
+**Default**: none
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="89" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="89" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -738,7 +841,7 @@ holds (its tables, its adapters) -- kept as long as the edit
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="617" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="617" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="649" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="649" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -755,7 +858,7 @@ holds (its tables, its adapters) -- kept as long as the edit
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="376" column="31"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="382" column="31"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a29efb6e760e86d0fbefe9ac74f4bc55b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -787,7 +890,7 @@ occurrence of each
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="387" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="393" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1ac7feb148754b32171c2dbc1dafae0958" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -882,7 +985,7 @@ occurrence of each
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="531" column="13"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="563" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -898,7 +1001,7 @@ occurrence of each
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="539" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="571" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1ac97eaf6b4a2573b89ab6d24e3b2af11a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a78815eccac29f43ecdcfd63a80630391" kindref="member">GraphGroups</ref> &amp;</type>
@@ -966,7 +1069,7 @@ occurrence of each
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="579" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="611" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a60ce4caa90f325f788bb322f52851fca" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a78815eccac29f43ecdcfd63a80630391" kindref="member">GraphGroups</ref> &amp;</type>
@@ -1023,7 +1126,7 @@ occurrence of each
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="591" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="623" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1ad4e28d301802e5740252e27d317672e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a78815eccac29f43ecdcfd63a80630391" kindref="member">GraphGroups</ref> &amp;</type>
@@ -1101,7 +1204,28 @@ to the collect-only behaviour
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="613" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="645" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::BaseIniPartEdit::whenOpen</definition>
+        <argsstring>() const</argsstring>
+        <name>whenOpen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::whenOpen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the edit runs, by #onlyWhen and #onlyWhenKey against #runVariables: always with no #onlyWhen, never
+when its variable is missing or of another type
+</verbatim></para>
+<para><simplesect kind="return"><para>Whether the edit runs </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="100" column="18" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="24" bodyend="39"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -1180,7 +1304,7 @@ behaviour for a graph that was never threaded a context, rather than a hard fail
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="567" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="599" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4140bb6e6cfe7929c6cd7d278af31ac6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a947145520920679b0c5ce66d5262e666" kindref="member">Graph</ref> *</type>
@@ -1446,7 +1570,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="658" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="690" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1ad7111cc18c4151db903ab0ef738a34c4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a78815eccac29f43ecdcfd63a80630391" kindref="member">GraphGroups</ref> &amp;</type>
@@ -1468,7 +1592,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="659" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="691" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a98a8773600c9eac20d127d0a54d4a264" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; bool, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_res_group_collect_1a56cf829362f00b2039e0607558104f60" kindref="member">GraphId</ref> &gt; &gt;</type>
@@ -1486,7 +1610,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="660" column="23"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="692" column="23"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a45b07b82e071ea3ed749b89eb7833b28" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1ab76c1c68a649843acb5adc3a1fd40cd0" kindref="member">CollectedSections</ref></type>
@@ -1516,7 +1640,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="661" column="31"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="693" column="31"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1ab5be18aa492779f9afafe067e20e3b10" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a947145520920679b0c5ce66d5262e666" kindref="member">Graph</ref> *</type>
@@ -1558,7 +1682,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="663" column="19"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="695" column="19"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1abef60708b95419360528018ffab0209b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a947145520920679b0c5ce66d5262e666" kindref="member">Graph</ref> *</type>
@@ -1608,7 +1732,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="668" column="19"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="700" column="19"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a80883d36f96dd351f61a930a4a3cf78c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a947145520920679b0c5ce66d5262e666" kindref="member">Graph</ref> *</type>
@@ -1658,7 +1782,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="672" column="19"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="704" column="19"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a7f6f3b6a50ee36f2dc57ba6edc9beae1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1708,7 +1832,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="676" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="708" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a8e0cadb9f50a5ce7bfdc9a40dbb87566" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1738,7 +1862,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="681" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="713" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1af00ccf0ce3f253199b023a01ff62ee1b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1764,7 +1888,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="684" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="716" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a9b46bd03da63c78914e6853384f2f346" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1822,7 +1946,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="685" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="717" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a6a1d4e670499c6c016f02b0bc6686153" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1884,7 +2008,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="692" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="724" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1aeadf3c0f95da1e5e5559496932017363" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::map&lt; <ref refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_root_location" kindref="compound">ResRootLocation</ref>, <ref refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_call_conn_data" kindref="compound">ResCallConnData</ref> &gt;</type>
@@ -1914,14 +2038,18 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="701" column="22"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="733" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a1263b68698c247347808580c9e9fa72d" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a6e70bcaecdc05627d8e763957065710e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template_part" kindref="compound">IfTemplatePart</ref> &gt; &gt;</type>
         <definition>std::vector&lt; std::unique_ptr&lt; IfTemplatePart &gt; &gt; AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::buildResIfCalls</definition>
-        <argsstring>(const std::vector&lt; std::pair&lt; std::string, std::optional&lt; Z3Predicate &gt; &gt; &gt; &amp;resCallers, const K &amp;srcReg, int depth, Z3Context *targetZ3Ctx) const</argsstring>
+        <argsstring>(bool unconditional, const std::vector&lt; std::pair&lt; std::string, std::optional&lt; Z3Predicate &gt; &gt; &gt; &amp;resCallers, const K &amp;srcReg, int depth, Z3Context *targetZ3Ctx) const</argsstring>
         <name>buildResIfCalls</name>
         <qualifiedname>AGRemapCore::ResGroupCollect::buildResIfCalls</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>unconditional</declname>
+        </param>
         <param>
           <type>const std::vector&lt; std::pair&lt; std::string, std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &gt; &gt; &amp;</type>
           <declname>resCallers</declname>
@@ -1944,7 +2072,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="704" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="736" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1af5b1d37f92b6dfc52181e11f76d121ec" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1974,7 +2102,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="711" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="743" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a884e05b742bd37fafe60adec06cd1058" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2004,7 +2132,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="715" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="747" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1adf37350baf3f231671d0f711bca6ac71" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a78815eccac29f43ecdcfd63a80630391" kindref="member">GraphGroups</ref> &amp;</type>
@@ -2034,7 +2162,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="718" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="750" column="25"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -2062,7 +2190,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="666" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="698" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a1df34f4dac3f73542d8145bf5d44bc61" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2084,7 +2212,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="683" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="715" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1aa26b9f1bbbd6d2dc956dd00356a44c7b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2110,7 +2238,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="699" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="731" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1afc1c4abd8fb4e57ea183ab3ee9b8f121" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template_part" kindref="compound">IfTemplatePart</ref> &gt; &gt;</type>
@@ -2132,7 +2260,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="707" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="739" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1a5422755a0e392d535e87901681576304" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_res_group_collect_1a947145520920679b0c5ce66d5262e666" kindref="member">Graph</ref> *</type>
@@ -2162,7 +2290,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="709" column="26"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="741" column="26"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1aaf0b7d89c9ca8183c11165efa9e016b7" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2180,7 +2308,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="714" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="746" column="25"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2281,6 +2409,13 @@ site reaches the right replica :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
       <node id="3">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
       </node>
       <node id="1">
         <label>AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;</label>
@@ -2289,11 +2424,11 @@ site reaches the right replica :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="86" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="86" bodyend="719"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="87" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="87" bodyend="751"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>addGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a526baef278d436875727894c5a3b729f" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>Base</name></member>
-      <member refid="class_a_g_remap_core_1_1_res_group_collect_1a1263b68698c247347808580c9e9fa72d" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>buildResIfCalls</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1a6e70bcaecdc05627d8e763957065710e" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>buildResIfCalls</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1aeb755aa2ada492cb5537f6fdf19d3d29" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>ByGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1aaf0b7d89c9ca8183c11165efa9e016b7" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>cleanResCallGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20" prot="public" virt="virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>clear</name></member>
@@ -2330,6 +2465,7 @@ site reaches the right replica :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a169630e2754974fdb620a10ae2b117f1" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>groupedResBuilders</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa5499f268d94ce57b6f04be6e74a868f" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>heldAnywhere</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a128ff1931e49cf2eb3a0d7b3c3728556" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>id</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1a3ed02886ce3ad69951afa062ec7bcd3e" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>inputResTypes</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a98a8773600c9eac20d127d0a54d4a264" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>isValidResGroupType</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a5d75b6345e37342128f65ee0b7eac916" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>IterData</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a9b787a99d45c87056e1216e57367e9fd" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>IterQueryData</name></member>
@@ -2337,11 +2473,14 @@ site reaches the right replica :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>ModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>name</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1ac141eb1a36edb1ebeda60025966acad9" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>nullValue</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>onlyWhen</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>onlyWhenKey</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1af50194f332e24a93ba5b95d846ef2e11" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>optionalResTypes</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1add37aae5d1c8f391cc9e866cc77cf6db" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>OrderRanges</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>owned</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1ac663c7002358cc3ffa6a19404b4b5633" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>PartPredicate</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a77e952d4cfd3d9c9a41eacd570418a07" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>partPredicates</name></member>
+      <member refid="class_a_g_remap_core_1_1_res_group_collect_1ac997c6f47d24085d5e5c6a8f412f4444" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>perFileResTypes</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1ad7111cc18c4151db903ab0ef738a34c4" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>remapGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a9007b267141068c5da1351f3abd8bcee" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>RemappedGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a9a1e7bf3bea3e28edf5729d6a403215e" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>Remapper</name></member>
@@ -2360,6 +2499,7 @@ site reaches the right replica :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a946f3ffc8ac27d61940a2e7095bf855b" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>ResPredicate</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a81a547744c43fb69853e6d8dcd220d8d" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>resPredicates</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a48f5d6804cd10e53cee2a4e7601c7a6d" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>ResRootCalls</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>runVariables</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1adceed5084246cdefe7065e015cc42a3d" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>Section</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a29efb6e760e86d0fbefe9ac74f4bc55b" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>setResGroupTypes</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1afc1c4abd8fb4e57ea183ab3ee9b8f121" prot="private" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>splitIfContentPart</name></member>
@@ -2368,6 +2508,7 @@ site reaches the right replica :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a1afb20d2afa8e6b1c2cf41bbecc2cab4" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>trackKeysGlobal</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a6ad53e7f5c2cd4b3c3477015d402e801" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>trackKeysIsGlobal</name></member>
       <member refid="class_a_g_remap_core_1_1_res_group_collect_1a00be4f10f1767d1428d14047d9cba931" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>valOfSectionName</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>whenOpen</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a6fe99a2a8c85c210afea84e182d00b44" prot="public" virt="virtual"><scope>AGRemapCore::ResGroupCollect</scope><name>~BaseIniPartEdit</name></member>
     </listofallmembers>
   </compounddef>

@@ -75,11 +75,15 @@ What it read is in :attr:`parseData`; a parser built in `Python`_ overrides this
 :class:`IniParseData`: What this parser learned about its .ini file that a fixer needs. A parser that
 records nothing leaves its defaults
         )doc"))
-        .def_property_readonly("_iniFile", [](PyBaseIniParserCore& self) { return self.getIniFile(); },
+        .def_property_readonly("iniFile", [](PyBaseIniParserCore& self) { return self.getIniFile(); },
                                py::return_value_policy::reference, py::doc(R"doc(
 Optional[:class:`IniFile`]: The .ini file this parser parses -- so a fixer built in `Python`_ (a :class:`GIMIFixer`, a
 list of edits) can run over a parser built on the C++ side, as it does over one built in `Python`_. Not owned: it lives
 as long as the run that made the parser
+        )doc"))
+        .def_property_readonly("_iniFile", [](PyBaseIniParserCore& self) { return self.getIniFile(); },
+                               py::return_value_policy::reference, py::doc(R"doc(
+Optional[:class:`IniFile`]: The same as :attr:`iniFile`, under the name the fixers look it up by
         )doc"));
 
 

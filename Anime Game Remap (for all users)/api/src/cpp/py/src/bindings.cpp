@@ -218,6 +218,7 @@ void initCppRemapBlendResource(pybind11::module_ &m);
 void initCppRemapTexAddResource(pybind11::module_ &m);
 void initCppRemapFileAddResource(pybind11::module_ &m);
 void initCppRemapTexEditResource(pybind11::module_ &m);
+void initCppTexGuideGroupResource(pybind11::module_ &m);
 void initCppTextureRoles(pybind11::module_ &m);
 void initCppIniParseData(pybind11::module_ &m);
 void initCppBaseIniParser(pybind11::module_ &m);
@@ -478,6 +479,7 @@ PYBIND11_MODULE(core, m) {
     initCppRemapTexAddResource(m); // must come after initCppRemapIniResource (registers its base); CppTexCreator already registered above
     initCppRemapFileAddResource(m); // must come after initCppRemapIniResource (registers its base)
     initCppRemapTexEditResource(m); // must come after initCppRemapIniResource (registers its base); CppTexEditor likewise
+    initCppTexGuideGroupResource(m); // must come after initCppIniGroupedResource (registers its base) and the texture filters
 
     // ----- iniParsers (full replacement of the pure-Python BaseIniParser/GIMIParser pair --
     // see Architecture/CLAUDE.md's "Two different outcomes for porting a class") -----

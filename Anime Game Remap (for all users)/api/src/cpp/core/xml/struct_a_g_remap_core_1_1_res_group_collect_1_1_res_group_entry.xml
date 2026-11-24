@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="304" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="304" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="311" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="311" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1a04f265620b66d63bc65df99f79c23b09" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="309" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="309" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="316" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="316" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1aa3d7f668c94d75fbd0a87cba99347398" prot="public" static="no" mutable="no">
         <type><ref refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_root_location" kindref="compound">ResRootLocation</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="314" column="33" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="314" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="321" column="33" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="321" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1a1d1c317a857d87cfa18fd3c6cd289b57" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="319" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="319" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="326" column="21" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="326" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1af9aede82ac2a5faf94690685931e8dcb" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> *</type>
@@ -81,7 +81,22 @@ The built resource model, filled in during the connect phase. ``nullptr`` until 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="327" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="327" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="334" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="334" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1abd20dd0ea6bf76f1f191b3be6de5cf04" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; K, V &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;K, V&gt; &gt; AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::ResGroupEntry::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>AGRemapCore::ResGroupCollect::ResGroupEntry::keys</qualifiedname>
+        <briefdescription>
+<para>The <computeroutput>KVPs</computeroutput>_ of the part the resource&apos;s file was found in <ndash/> handed to :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" kindref="member">IniResource::keys</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="339" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="339" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -116,9 +131,10 @@ The built resource model, filled in during the connect phase. ``nullptr`` until 
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="300" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="300" bodyend="328"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="307" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" bodystart="307" bodyend="340"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1ad7d95bff3dc25a84e6f6387433aa3ec9" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect::ResGroupEntry</scope><name>fileKey</name></member>
+      <member refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1abd20dd0ea6bf76f1f191b3be6de5cf04" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect::ResGroupEntry</scope><name>keys</name></member>
       <member refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1a1d1c317a857d87cfa18fd3c6cd289b57" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect::ResGroupEntry</scope><name>partDepth</name></member>
       <member refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1af9aede82ac2a5faf94690685931e8dcb" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect::ResGroupEntry</scope><name>resource</name></member>
       <member refid="struct_a_g_remap_core_1_1_res_group_collect_1_1_res_group_entry_1aa3d7f668c94d75fbd0a87cba99347398" prot="public" virt="non-virtual"><scope>AGRemapCore::ResGroupCollect::ResGroupEntry</scope><name>rootLocation</name></member>

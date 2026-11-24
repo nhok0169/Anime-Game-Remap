@@ -36,6 +36,24 @@
         </inbodydescription>
         <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="68" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="68" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::IniResource::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>AGRemapCore::IniResource::keys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format`` or ``stride`` -- where the
+edit that collected it knew that `section`_ (:cpp:class:`ResGroupCollect` fills them); empty otherwise
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="77" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_logger" kindref="compound">BaseLogger</ref> &gt;</type>
         <definition>std::shared_ptr&lt;BaseLogger&gt; AGRemapCore::IniResource::logger</definition>
@@ -74,7 +92,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="99" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="99" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="108" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="108" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -181,13 +199,19 @@ Base class for a resource in the .ini file :raw-html:`&lt;br /&gt;` :raw-html:`&
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
+      <node id="9">
+        <label>AGRemapCore::RemapBufRestrideResource</label>
+        <link refid="class_a_g_remap_core_1_1_remap_buf_restride_resource"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="8">
         <label>AGRemapCore::RemapFileAddResource</label>
         <link refid="class_a_g_remap_core_1_1_remap_file_add_resource"/>
         <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
+      <node id="10">
         <label>AGRemapCore::RemapIniDownload</label>
         <link refid="class_a_g_remap_core_1_1_remap_ini_download"/>
         <childnode refid="7" relation="public-inheritance">
@@ -211,7 +235,7 @@ Base class for a resource in the .ini file :raw-html:`&lt;br /&gt;` :raw-html:`&
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="11">
         <label>AGRemapCore::RemapTexAddResource</label>
         <link refid="class_a_g_remap_core_1_1_remap_tex_add_resource"/>
         <childnode refid="7" relation="public-inheritance">
@@ -224,9 +248,10 @@ Base class for a resource in the .ini file :raw-html:`&lt;br /&gt;` :raw-html:`&
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="46" column="5" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="46" bodyend="100"/>
+    <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="46" column="5" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="46" bodyend="109"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1afc90663901f0b75b66b12b3ecef924ca" prot="public" virt="non-virtual"><scope>AGRemapCore::IniResource</scope><name>IniResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" virt="non-virtual"><scope>AGRemapCore::IniResource</scope><name>keys</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" virt="non-virtual"><scope>AGRemapCore::IniResource</scope><name>logger</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1af963d46c201453abacb7a06dcd1e48d1" prot="public" virt="non-virtual"><scope>AGRemapCore::IniResource</scope><name>srcPath</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1a1a89276cd64472806d89e52ec4bed401" prot="public" virt="non-virtual"><scope>AGRemapCore::IniResource</scope><name>type</name></member>

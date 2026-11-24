@@ -28,8 +28,9 @@ namespace AGRemapCore {
         low(low), high(high), to(to), when(std::move(when)), negate(negate) {}
 
 
-    MaterialBandRemapFilter::MaterialBandRemapFilter(std::vector<Band> bands, std::string diffusePath, std::size_t channel):
-        bands(std::move(bands)), diffusePath(std::move(diffusePath)), channel(channel) {}
+    MaterialBandRemapFilter::MaterialBandRemapFilter(std::vector<Band> bands, std::string diffusePath, std::size_t channel,
+                                                     bool passUnguided):
+        bands(std::move(bands)), diffusePath(std::move(diffusePath)), channel(channel), passUnguided(passUnguided) {}
 
 
     bool MaterialBandRemapFilter::skinColoured(int red, int green, int blue) {
@@ -101,9 +102,9 @@ namespace AGRemapCore {
                         continue;
                     }
 
-                    // No diffuse to check against: the band legend is the better of the two
-                    // guesses, so the gate passes rather than blocking the move.
-                    bool passes = true;
+                    // No diffuse to check against: the gate passes (the band legend is the better
+                    // of the two guesses), unless passUnguided is off.
+                    bool passes = !band.when || known || passUnguided;
                     if (band.when && known) {
                         passes = band.when(red, green, blue);
                         if (band.negate) {

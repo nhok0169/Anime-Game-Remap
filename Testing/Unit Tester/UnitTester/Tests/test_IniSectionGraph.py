@@ -248,6 +248,69 @@ class IniSectionGraphTest(BaseUnitTest):
         self.assertEqual(graph.isKeyFullyCover("x"), {"a": True})
         self.assertEqual(graph.isKeyFullyCover("x", countMissingElse = True), {"a": False})
 
+    # ========= uncoveredWhere / usedWhere ======================================
+    # A .ini of no game: `bind = yes` covers, `bind = no` replaces without covering, `use` reads at its line and `mark`
+    # at the end of the walk
+
+    @staticmethod
+    def useOf(key, value):
+        return {"use": FRB.LineUse.Here, "mark": FRB.LineUse.AtEnd}.get(key, FRB.LineUse.Unused)
+
+    @staticmethod
+    def bindingOf(key, value):
+        return (value == "yes") if key == "bind" else None
+
+    # each section a list of parts: a dict {key: value} (its lines in order) or the text of an if / else / endif
+    def makeGraph(self, sections, root):
+        z3Ctx = FRB.Z3Context()
+        def part(raw):
+            if isinstance(raw, dict):
+                return FRB.IfContentPart({key: [(i, value)] for i, (key, value) in enumerate(raw.items())}, 1)
+            kind = FRB.IfPredPartTypeTools.getType(raw)
+            return FRB.IfPredPart(raw, kind, z3Ctx)
+        templates = {name: FRB.IfTemplate([part(raw) for raw in parts], name = name) for name, parts in sections.items()}
+        return FRB.IniSectionGraph(templates, [root], z3Ctx = z3Ctx)
+
+    def covered(self, sections, root = "a", endIfUnused = False):
+        graph = self.makeGraph(sections, root)
+        return not graph.uncoveredWhere(self.useOf, self.bindingOf, endIfUnused = endIfUnused).isSatisfiable()
+
+    def test_uncoveredWhere_bindingBeforeUse_covered(self):
+        self.assertTrue(self.covered({"a": [{"bind": "yes", "use": ""}]}))
+
+    def test_uncoveredWhere_bindingAfterUse_uncovered(self):
+        self.assertFalse(self.covered({"a": [{"use": "", "bind": "yes"}]}))
+
+    def test_uncoveredWhere_ifElseBothBind_covered(self):
+        # the colouring forgets both branches' bindings once the block ends; this does not
+        self.assertTrue(self.covered({"a": ["if $x == 0", {"bind": "yes"}, "else", {"bind": "yes"}, "endif", {"use": ""}]}))
+
+    def test_uncoveredWhere_ifWithoutElse_uncovered(self):
+        self.assertFalse(self.covered({"a": ["if $x == 0", {"bind": "yes"}, "endif", {"use": ""}]}))
+
+    def test_uncoveredWhere_twoIfsOnOneVariable_covered(self):
+        self.assertTrue(self.covered({"a": ["if $x == 1", {"bind": "yes"}, "endif", "if $x == 1", {"use": ""}, "endif"]}))
+
+    def test_uncoveredWhere_lastBindingDoesNotCover_uncovered(self):
+        self.assertFalse(self.covered({"a": [{"bind": "yes"}, {"bind": "no"}, {"use": ""}]}))
+
+    def test_uncoveredWhere_callBindsAtItsLine(self):
+        self.assertTrue(self.covered({"a": [{"run": "b", "use": ""}], "b": [{"bind": "yes"}]}))
+        self.assertFalse(self.covered({"a": [{"use": "", "run": "b"}], "b": [{"bind": "yes"}]}))
+
+    def test_uncoveredWhere_readAtEnd_seesLaterBinding(self):
+        self.assertTrue(self.covered({"a": [{"mark": "", "bind": "yes"}]}))
+
+    def test_uncoveredWhere_endIfUnused(self):
+        sections = {"a": ["if $x == 1", {"bind": "yes"}, "endif"]}
+        self.assertTrue(self.covered(sections))
+        self.assertFalse(self.covered(sections, endIfUnused = True))
+
+    def test_usedWhere_onlyWhereTheUseRuns(self):
+        used = self.makeGraph({"a": ["if $x == 1", {"use": ""}, "endif"]}, "a").usedWhere(self.useOf)
+        self.assertTrue(used.isSatisfiable())
+        self.assertTrue((~used).isSatisfiable())
+
     def test_getKeyMissingParts_keyMissingFromSection_partReturnedForThatSection(self):
         sections = {"a": FRB.IfTemplate([FRB.IfContentPart({"x": [(0, "1")]}, 0)], name = "a")}
         graph = FRB.IniSectionGraph(sections, ["a"])

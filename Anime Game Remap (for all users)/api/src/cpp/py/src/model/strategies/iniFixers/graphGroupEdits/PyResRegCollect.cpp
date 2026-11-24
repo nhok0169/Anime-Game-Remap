@@ -303,16 +303,20 @@ extraResources: Optional[List[:class:`str`]]
 
     cls.def(py::init([](py::object srcRegs, py::object resEdits, py::object partPredicates, py::object resPredicates,
                         py::object remaps, py::object trackKeys, py::object keysToTrack, bool everyGroup,
-                        std::optional<std::vector<std::string>> extraResources) {
+                        std::optional<std::vector<std::string>> extraResources, std::string onlyWhen,
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
         auto result = std::make_unique<PyResRegCollect>(std::move(srcRegs), std::move(resEdits), std::move(partPredicates),
                                                          std::move(resPredicates), std::move(remaps), std::move(trackKeys),
                                                          std::move(keysToTrack));
         result->everyGroup = everyGroup;
         result->extraResources = extraResources.value_or(std::vector<std::string>{});
+        result->onlyWhen = std::move(onlyWhen);
+        result->onlyWhenKey = std::move(onlyWhenKey);
         return result;
     }), py::arg("srcRegs"), py::arg("resEdits"), py::arg("partPredicates") = py::none(),
         py::arg("resPredicates") = py::none(), py::arg("remaps") = py::none(), py::arg("trackKeys") = false,
-        py::arg("keysToTrack") = py::none(), py::arg("everyGroup") = false, py::arg("extraResources") = py::none());
+        py::arg("keysToTrack") = py::none(), py::arg("everyGroup") = false, py::arg("extraResources") = py::none(),
+        py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none());
 
     cls.def_readwrite("extraResources", &PyResRegCollect::extraResources, py::doc(R"doc(
 List[:class:`str`]: Resources handed to every edit in :attr:`resEdits` as if a register had named them, besides the

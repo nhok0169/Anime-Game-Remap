@@ -79,6 +79,17 @@ class GIMIClassicFixerTest(BaseUnitTest):
         FRB.RegRemove(FRB.TexRegLayout.removeNormalMap(["ps-t0", "ps-t1"])).edit(part, "root", None)
         self.compareList(part.entries(), [("ps-t1", "ResourceBodyDiffuse")])
 
+    # ================== what a list reads ==================
+
+    def test_isFixLibraryCall_ignoresCaseAndSpaces(self):
+        self.assertTrue(FRB.GIMIFixer.isFixLibraryCall(" commandlist\\global\\orfix\\orfix "))
+        self.assertTrue(FRB.GIMIFixer.isFixLibraryCall(FRB.IniKeywords.NNFixPath))
+        self.assertFalse(FRB.GIMIFixer.isFixLibraryCall("CommandList\\TexFx\\T.0"))
+
+    def test_DownloadTools_resourceKVPs(self):
+        self.assertEqual(FRB.DownloadTools.bufResourceKVPs(40), [("type", "Buffer"), ("stride", "40")])
+        self.assertEqual(FRB.DownloadTools.ibResourceKVPs(), [("type", "Buffer"), ("format", "DXGI_FORMAT_R32_UINT")])
+
     # ================== TexEdit / TexAdd ==================
 
     def test_TexEdit_carriesTheMergeFields(self):
@@ -180,7 +191,7 @@ class GIMIClassicParserComponentsTest(BaseUnitTest):
         self._table.folder, self._table.version, self._table.prefix = "YelanTranquil", "5_7", "YelanTranquil"
         self._table.components = [
             P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0")]),
-            P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", "ps-t0", "ps-t1", "", "Body;A")])]
+            P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", "ps-t0", "ps-t1", "", ("Body", "A"))])]
         self._files = P.files(self._table)
 
     def _of(self, component, obj):
@@ -204,10 +215,20 @@ class GIMIClassicParserComponentsTest(BaseUnitTest):
         P = FRB.GIMIClassicParser
         self._table.components = [
             P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0")]),
-            P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0", "Body;A", True)])]
+            P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0", ("Body", "A"), True)])]
         files = [f for f in P.files(self._table) if f.component == "Bang" and f.obj == "A"]
         self.assertEqual([(f.reg, f.name) for f in files],
                          [("ps-t0", "BodyANormalMap"), ("ps-t1", "BodyADiffuse"), ("ps-t2", "BodyALightMap"), ("ib", "BangAIb")])
 
     def test_files_noRecolourUntilTheParseFindsOne(self):
         self.assertTrue(all(f.resource == "" for f in self._files))
+
+    def test_File_referenceAndUrl(self):
+        diffuse = self._of("Body", "A")[1]
+        self.assertEqual(diffuse.reference("YelanTranquil"), "ResourceYelanTranquilBodyADiffuseRemapDL")
+        self.assertEqual(diffuse.url(), FRB.DownloadTools.url("GI", "YelanTranquil", "5_7", "YelanTranquil", "BodyADiffuse", ".dds"))
+
+    def test_Slot_donorIsAComponentAndSlot(self):
+        P = FRB.GIMIClassicParser
+        self.assertEqual(P.Slot("A", "0", donor = ("Body", "A")).donor, ("Body", "A"))
+        self.assertEqual(P.Slot("A", "0").donor, ("", ""))

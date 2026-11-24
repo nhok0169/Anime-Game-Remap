@@ -914,6 +914,10 @@ namespace AGRemapCore {
             readDeclaredResources();
             for (GroupEdit* edit : edits) {
                 if (edit != nullptr && ctx_ != nullptr) {
+                    edit->runVariables = &data.variables();
+                    if (!edit->whenOpen()) {
+                        continue;
+                    }
                     edit->editFromIni(ctx_->graphGroups(), this->iniFile_, nullptr, ctx_->modTypeName());
                     fileResult(*edit, data);
                 }

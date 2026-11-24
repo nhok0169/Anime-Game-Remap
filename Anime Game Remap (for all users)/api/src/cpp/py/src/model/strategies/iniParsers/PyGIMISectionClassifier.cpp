@@ -151,17 +151,25 @@ PyGIMISectionClassifier::Core::ClassifierConfig PyGIMISectionClassifier::makeCon
 
 PyGIMISectionClassifier::PyGIMISectionClassifier(py::object hashKeyOnlyToModObj, py::object hashes, py::object indexKeyToModObj,
                                                   py::object indices, py::object version, py::object hashNonVersionVals,
-                                                  py::object indexNonVersionVals):
+                                                  py::object indexNonVersionVals, py::object literalIndexToModObj,
+                                                  py::object modTypeHashKeyToModObj):
     Core({}, nullptr, {}, nullptr, std::nullopt, makeConfig()),
     hashKeyOnlyToModObjObj(std::move(hashKeyOnlyToModObj)), indexKeyToModObjObj(std::move(indexKeyToModObj)),
     hashesObj(std::move(hashes)), indicesObj(std::move(indices)), versionObj(std::move(version)),
-    hashNonVersionValsObj(std::move(hashNonVersionVals)), indexNonVersionValsObj(std::move(indexNonVersionVals)) {
+    hashNonVersionValsObj(std::move(hashNonVersionVals)), indexNonVersionValsObj(std::move(indexNonVersionVals)),
+    literalIndexToModObjObj(std::move(literalIndexToModObj)), modTypeHashKeyToModObjObj(std::move(modTypeHashKeyToModObj)) {
 
     if (hashKeyOnlyToModObjObj.is_none()) {
         hashKeyOnlyToModObjObj = py::dict();
     }
     if (indexKeyToModObjObj.is_none()) {
         indexKeyToModObjObj = py::dict();
+    }
+    if (literalIndexToModObjObj.is_none()) {
+        literalIndexToModObjObj = py::dict();
+    }
+    if (modTypeHashKeyToModObjObj.is_none()) {
+        modTypeHashKeyToModObjObj = py::dict();
     }
 
     refresh();
@@ -195,6 +203,29 @@ void PyGIMISectionClassifier::refresh() {
             }
 
             indexKeyToModObj[py::cast<std::string>(item.first)] = std::move(inner);
+        }
+    }
+
+    literalIndexToModObj.clear();
+    if (!literalIndexToModObjObj.is_none()) {
+        for (auto item : literalIndexToModObjObj.cast<py::dict>()) {
+            std::map<std::string, ModObj> inner;
+            for (auto innerItem : py::reinterpret_borrow<py::object>(item.second).cast<py::dict>()) {
+                inner[py::cast<std::string>(innerItem.first)] = modObjFromPy(innerItem.second);
+            }
+            literalIndexToModObj[modObjFromPy(item.first)] = std::move(inner);
+        }
+    }
+
+    // in the dict's order: a hash two mod types file goes to the first
+    modTypeHashKeyToModObj.clear();
+    if (!modTypeHashKeyToModObjObj.is_none()) {
+        for (auto item : modTypeHashKeyToModObjObj.cast<py::dict>()) {
+            std::unordered_map<std::string, ModObj> types;
+            for (auto innerItem : py::reinterpret_borrow<py::object>(item.second).cast<py::dict>()) {
+                types[py::cast<std::string>(innerItem.first)] = modObjFromPy(innerItem.second);
+            }
+            modTypeHashKeyToModObj.emplace_back(py::cast<std::string>(item.first), std::move(types));
         }
     }
 }
@@ -272,22 +303,68 @@ indexNonVersionVals: Optional[Union[`Hashable`_, List[`Hashable`_], Dict[:class:
     The filter values used when searching :attr:`indices` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``UnHashableNone``
+
+literalIndexToModObj: Optional[Dict[Tuple[:class:`str`, :class:`str`], Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]]
+    Objects told apart by a LITERAL ``match_first_index`` value rather than an :class:`Indices` row: the object a ``hash``
+    identifies alone, then the value, then the object it refines into, eg.
+    ``{("Body", "ib"): {"0": ("Body", "A"), "53631": ("Body", "B")}}`` for the slots of a skin's component. An index with
+    no entry leaves the object itself. Asked before :attr:`indexKeyToModObj`, and by :meth:`identityOf`
+    :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+modTypeHashKeyToModObj: Optional[Dict[:class:`str`, Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]]
+    Objects identified by a ``hash`` value alone, PER MOD TYPE: a mod type name, then the type of hash, then the object --
+    for a mod of several mod types at once, eg. a skin whose components file their hashes under names of their own. A
+    hash is looked up among each mod type's rows on its own, in the dict's order, when :attr:`hashNonVersionVals`' own
+    lookup finds no object; :meth:`identityOf` reads each object's hash from its own mod type's rows
+    :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc")
 
         .def(py::init([](py::object hashKeyOnlyToModObj, py::object hashes, py::object indexKeyToModObj, py::object indices,
-                          py::object version, py::object hashNonVersionVals, py::object indexNonVersionVals) {
+                          py::object version, py::object hashNonVersionVals, py::object indexNonVersionVals,
+                          py::object literalIndexToModObj, py::object modTypeHashKeyToModObj) {
             return std::make_unique<PyGIMISectionClassifier>(std::move(hashKeyOnlyToModObj), std::move(hashes),
                                                               std::move(indexKeyToModObj), std::move(indices), std::move(version),
-                                                              std::move(hashNonVersionVals), std::move(indexNonVersionVals));
+                                                              std::move(hashNonVersionVals), std::move(indexNonVersionVals),
+                                                              std::move(literalIndexToModObj), std::move(modTypeHashKeyToModObj));
         }), py::arg("hashKeyOnlyToModObj"), py::arg("hashes"), py::arg("indexKeyToModObj") = py::none(),
             py::arg("indices") = py::none(), py::arg("version") = py::none(),
-            py::arg("hashNonVersionVals") = py::none(), py::arg("indexNonVersionVals") = py::none())
+            py::arg("hashNonVersionVals") = py::none(), py::arg("indexNonVersionVals") = py::none(),
+            py::arg("literalIndexToModObj") = py::none(), py::arg("modTypeHashKeyToModObj") = py::none())
 
         .def_readwrite("hashKeyOnlyToModObj", &PyGIMISectionClassifier::hashKeyOnlyToModObjObj,
             py::doc(R"doc(Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]: Mapping for mod objects that are only identified by ``hash`` value)doc"))
 
         .def_readwrite("indexKeyToModObj", &PyGIMISectionClassifier::indexKeyToModObjObj,
             py::doc(R"doc(Dict[:class:`str`, Dict[Tuple[:class:`str`, :class:`str`], Tuple[:class:`str`, :class:`str`]]]: Mapping for mod objects that are identified by both ``hash`` value and their ``match_first_index`` value)doc"))
+
+        .def_readwrite("literalIndexToModObj", &PyGIMISectionClassifier::literalIndexToModObjObj,
+            py::doc(R"doc(Dict[Tuple[:class:`str`, :class:`str`], Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]: Objects told apart by a literal ``match_first_index`` value -- see the constructor)doc"))
+
+        .def_readwrite("modTypeHashKeyToModObj", &PyGIMISectionClassifier::modTypeHashKeyToModObjObj,
+            py::doc(R"doc(Dict[:class:`str`, Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]: Objects identified by a ``hash`` value alone, per mod type -- see the constructor)doc"))
+
+        .def("hashOnlyModObj", [](PyGIMISectionClassifier &self, const std::string &hash) -> py::object {
+            self.refresh();
+            const std::optional<ModObj> found = self.hashOnlyModObj(hash);
+            return found.has_value() ? py::object(modObjToPy(*found)) : py::object(py::none());
+        }, py::arg("hash"), py::doc(R"doc(
+The mod object a ``hash`` value identifies ALONE -- :attr:`hashKeyOnlyToModObj`'s, or :attr:`modTypeHashKeyToModObj`'s --
+with no ``match_first_index`` to refine it, eg. a skin component's ``position`` object for its position hash
+
+Parameters
+----------
+hash: :class:`str`
+    The ``hash`` value
+
+Returns
+-------
+Optional[Tuple[:class:`str`, :class:`str`]]
+    The mod object, or ``None`` for a hash this classifier does not identify alone
+        )doc"))
 
         .def_readwrite("hashes", &PyGIMISectionClassifier::hashesObj,
             py::doc(R"doc(:class:`Hashes`: The assets for the ``hash`` values)doc"))
@@ -334,7 +411,7 @@ List[Tuple[:class:`str`, :class:`str`]]
                 result.append(py::make_tuple(key, value));
             }
             return result;
-        }, py::arg("modObj"), py::arg("modName"), py::doc(R"doc(
+        }, py::arg("modObj"), py::arg("modName") = "", py::doc(R"doc(
 What a `section`_ of 'modObj' carries for this classifier to find it: the ``hash`` of its type and, for an object
 :attr:`indexKeyToModObj` tells apart by index, its ``match_first_index`` -- each read from :attr:`hashes` /
 :attr:`indices` at :attr:`version` for the mod type 'modName'. The `KVPs`_ of a `section`_ made for an object a mod does

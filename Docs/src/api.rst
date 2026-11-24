@@ -2379,6 +2379,17 @@ RemapTexEditResource
 
 :raw-html:`<br />`
 
+TexGuideGroupResource
+=====================
+
+.. attributetable:: FixRaidenBoss2.TexGuideGroupResource
+
+.. autoclass:: FixRaidenBoss2.TexGuideGroupResource
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 ResCreate
 =========
 
@@ -2572,6 +2583,17 @@ TexRegLayout
 .. attributetable:: FixRaidenBoss2.TexRegLayout
 
 .. autoclass:: FixRaidenBoss2.TexRegLayout
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+RegValChecks
+============
+
+.. attributetable:: FixRaidenBoss2.RegValChecks
+
+.. autoclass:: FixRaidenBoss2.RegValChecks
     :members:
     :private-members:
 
@@ -3398,6 +3420,14 @@ IniKeywords
 ===========
 
 .. autoclass:: FixRaidenBoss2.IniKeywords
+    :members:
+
+:raw-html:`<br />`
+
+LineUse
+=======
+
+.. autoclass:: FixRaidenBoss2.LineUse
     :members:
 
 :raw-html:`<br />`

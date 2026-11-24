@@ -954,6 +954,153 @@ namespace AGRemapCore {
     }
 
 
+    namespace {
+        // the section of 'ini' carrying every key of 'identity' -- see IniFile::adoptions
+        std::string sectionCarrying(IniFile& ini, const IniFile::Identity& identity) {
+            if (identity.empty()) {
+                return std::string();
+            }
+            for (const auto& [name, section] : ini.getIfTemplates()) {
+                if (section == nullptr) {
+                    continue;
+                }
+                const bool carries = std::all_of(identity.begin(), identity.end(), [&section](const auto& kvp) {
+                    const std::optional<std::string> val = section->firstVal(kvp.first);
+                    return val.has_value() && StringTools::equalsIgnoreCase(StringTools::strip(*val), StringTools::strip(kvp.second));
+                });
+                if (carries) {
+                    return name;
+                }
+            }
+            return std::string();
+        }
+
+        std::set<std::string> reachedFrom(IniFile& ini, const std::string& root) {
+            std::set<std::string> names;
+            auto graph = ini.sectionGraph(root);
+            for (const auto& entry : graph.sections()) {
+                names.insert(entry.first);
+            }
+            return names;
+        }
+
+        // whether no section reached from 'root' is named in 'other' too
+        bool movableTo(IniFile& ini, const std::string& root, IniFile& other) {
+            const auto& theirs = other.getIfTemplates();
+            for (const std::string& name : reachedFrom(ini, root)) {
+                if (theirs.find(name) != theirs.end()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // IniFile::adoptions of 'adopter' among the files 'linked' to it
+        std::vector<IniFile::Adoption> adoptionsAmong(IniFile& adopter, const std::vector<IniFile*>& linked,
+                                                      const std::vector<IniFile::Identity>& identities,
+                                                      const IniFile::BindsBuffers& bindsBuffers) {
+            std::vector<IniFile::Adoption> found;
+            if (!bindsBuffers || !bindsBuffers(adopter)) {
+                return found;
+            }
+            std::set<std::string> taken;
+            for (std::size_t i = 0; i < identities.size(); ++i) {
+                if (identities[i].empty() || !sectionCarrying(adopter, identities[i]).empty()) {
+                    continue;
+                }
+                for (IniFile* sibling : linked) {
+                    const std::string root = sectionCarrying(*sibling, identities[i]);
+                    if (root.empty() || !sibling->getFile().has_value() || bindsBuffers(*sibling) || !movableTo(*sibling, root, adopter)) {
+                        continue;                           // a file drawing the buffers itself keeps its objects
+                    }
+                    const std::set<std::string> names = reachedFrom(*sibling, root);
+                    if (std::any_of(names.begin(), names.end(), [&taken](const std::string& n) { return taken.count(n) != 0; })) {
+                        continue;
+                    }
+                    taken.insert(names.begin(), names.end());
+                    auto copy = std::make_shared<IniFile::GraphCopy>(sibling->copyGraph(root));
+                    // a copied resource's file is named from THIS file's folder -- a linked .ini may sit anywhere
+                    if (FileService::pathKey(sibling->getFolder()) != FileService::pathKey(adopter.getFolder())) {
+                        for (auto& resource : copy->resources) {
+                            for (auto& [key, value] : resource.second) {
+                                if (StringTools::equalsIgnoreCase(key, IniKeywords::Filename) && !value.empty()) {
+                                    const std::string file = FileService::absPathOfRelPath(FileService::iniPathToRel(value), sibling->getFolder());
+                                    value = FileService::pathToIniStr(FileService::strToPath(FileService::getRelPath(file, adopter.getFolder())));
+                                }
+                            }
+                        }
+                    }
+                    found.push_back(IniFile::Adoption{i, std::move(copy), sibling});
+                    break;
+                }
+            }
+            return found;
+        }
+    }
+
+
+    std::optional<std::vector<std::pair<std::string, std::string>>> IniFile::resourceKVPs(const std::string& binding,
+                                                                                           const Resources& elsewhere) {
+        const std::string declared = resourceNamed(binding);
+        if (!declared.empty()) {
+            std::vector<std::pair<std::string, std::string>> kvps;
+            for (const auto& part : getIfTemplates().at(declared)->parts()) {
+                if (const auto* content = dynamic_cast<const IfContentPart<std::string, std::string>*>(part.get()); content != nullptr) {
+                    for (const auto& kvp : content->entries()) {
+                        kvps.emplace_back(kvp.first, std::string(StringTools::strip(kvp.second)));
+                    }
+                }
+            }
+            return kvps;
+        }
+        const std::string name = IniNamingTools::boundResource(binding);
+        for (const auto& [other, kvps] : elsewhere) {
+            if (!name.empty() && StringTools::equalsIgnoreCase(other, name)) {
+                return kvps;
+            }
+        }
+        return std::nullopt;
+    }
+
+
+    std::vector<IniFile::Adoption> IniFile::adoptions(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers) {
+        return adoptionsAmong(*this, linkedInis(), identities, bindsBuffers);
+    }
+
+
+    std::vector<std::size_t> IniFile::givenAway(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers) {
+        std::vector<std::size_t> given;
+        if (!bindsBuffers || bindsBuffers(*this)) {
+            return given;
+        }
+        // exactly what a linked file's adoptions take from this one (this file by its path: a linked file may hold
+        // another IniFile of it)
+        const std::optional<std::string> file = getFile();
+        if (!file.has_value()) {
+            return given;
+        }
+        const auto key = FileService::pathKey(*file);
+        // a linked file is the run's copy, which holds no state of its own: its links are asked of this file's state
+        for (IniFile* sibling : linkedInis()) {
+            std::vector<IniFile*> theirs;
+            for (const std::string& path : sharedState->linked(*sibling->getFile())) {
+                if (IniFile* other = sharedState->file(path)) {
+                    theirs.push_back(other);
+                }
+            }
+            for (const Adoption& adoption : adoptionsAmong(*sibling, theirs, identities, bindsBuffers)) {
+                const std::optional<std::string> from = adoption.source == nullptr ? std::nullopt : adoption.source->getFile();
+                if (from.has_value() && FileService::pathKey(*from) == key) {
+                    given.push_back(adoption.identity);
+                }
+            }
+        }
+        std::sort(given.begin(), given.end());
+        given.erase(std::unique(given.begin(), given.end()), given.end());
+        return given;
+    }
+
+
     IniFile::GraphCopy IniFile::copyGraph(const std::string& root, const std::string& resourceSuffix) {
         using Section = IfTemplate<std::string, std::string>;
         GraphCopy result;

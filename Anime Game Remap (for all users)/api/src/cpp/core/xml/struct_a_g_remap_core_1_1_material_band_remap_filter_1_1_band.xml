@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="79" column="30" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="79" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="82" column="30" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1a7d78005e2d3de0767992a1bef1af425a" prot="public" static="no" mutable="no">
         <type>std::uint8_t</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="84" column="30" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="84" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="87" column="30" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1a50c8f3ab580a6e1555338ec177780cc0" prot="public" static="no" mutable="no">
         <type>std::uint8_t</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="89" column="30" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="89" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="92" column="30" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1a6793a4390db9bcdce023b4ad4a154279" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_material_band_remap_filter_1ab298bcc5ff66159283b3f5b362b715a5" kindref="member">ColourPredicate</ref></type>
@@ -69,7 +69,7 @@ predicate moves the band unconditionally
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="98" column="33" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="98" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="101" column="33" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="101" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1a77eec52f57fcd6affa838ff7e5e6c6e1" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -88,7 +88,7 @@ it. A hair band is often best described as &quot;not skin&quot;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="107" column="22" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="107" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="110" column="22" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="110" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -104,7 +104,7 @@ it. A hair band is often best described as &quot;not skin&quot;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="109" column="17"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="112" column="17"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1a0f984098781b8d1fac1c168d888aba51" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -171,7 +171,7 @@ it. A hair band is often best described as &quot;not skin&quot;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="119" column="17" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="24" bodyend="25"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="122" column="17" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="24" bodyend="25"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1a80ed2153804a3cea6a2afee25b15dca7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -250,7 +250,7 @@ it. A hair band is often best described as &quot;not skin&quot;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="130" column="17" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="27" bodyend="28"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="133" column="17" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="27" bodyend="28"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -258,7 +258,7 @@ it. A hair band is often best described as &quot;not skin&quot;
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="74" column="13" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="74" bodyend="131"/>
+    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="77" column="13" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="77" bodyend="134"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1acd54614149ccb1cbc7ed91bf4b9ce677" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter::Band</scope><name>Band</name></member>
       <member refid="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band_1a0f984098781b8d1fac1c168d888aba51" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter::Band</scope><name>Band</name></member>

@@ -80,6 +80,51 @@ ps-t2 = ResourceD
         self.assertTrue(all(row.condition is not None for row in rows))
         self.assertEqual({row.rootSection for row in rows}, {"TextureOverrideBody"})
 
+    def test_covers_bothBranches_coverEveryState_oneDoesNot(self):
+        rows = self.collect(["ps-t1"], withConditions = True)
+        self.assertTrue(FRB.GraphCollect.covers(rows))
+        self.assertFalse(FRB.GraphCollect.covers(rows[:1]))
+        self.assertTrue(FRB.GraphCollect.covers(rows[:1], rows[0].condition))
+        self.assertFalse(FRB.GraphCollect.covers(rows[1:], rows[0].condition))
+
+    def test_covers_aRowWithNoCondition_coversAnything(self):
+        rows = self.collect(["ps-t1"])
+        self.assertTrue(FRB.GraphCollect.covers(rows[:1]))
+
+    # ====================== templateOf =========================================
+
+    @classmethod
+    def lines(cls, template):
+        return [line.strip() for line in template.toStr().splitlines()]
+
+    def test_templateOf_eachRowUnderItsCondition_inOrder(self):
+        rows = self.collect(["ps-t1"], withConditions = True)
+        template = FRB.GraphCollect.templateOf(rows, FRB.Z3Context())
+        self.assertEqual(self.lines(template), ["[]", "if $x == 1", "ps-t1 = ResourceB", "endif",
+                                                "if !($x == 1)", "ps-t1 = ResourceC", "endif"])
+
+    def test_templateOf_rowsOfOneConditionInARow_shareOneBlock(self):
+        rows = self.collect(["ps-t1", "ps-t3"], withConditions = True)
+        rows = [row for row in rows if row.value != "ResourceC"]
+        template = FRB.GraphCollect.templateOf(rows, FRB.Z3Context(), "Name")
+        self.assertEqual(self.lines(template), ["[Name]", "if $x == 1", "ps-t1 = ResourceB", "ps-t3 = ResourceE", "endif"])
+
+    def test_templateOf_aRowThatAlwaysHolds_hasNoIf(self):
+        rows = self.collect(["ps-t0", "ps-t2"], withConditions = True)
+        self.assertEqual(self.lines(FRB.GraphCollect.templateOf(rows, FRB.Z3Context())),
+                         ["[]", "ps-t0 = ResourceA", "ps-t2 = ResourceD"])
+
+    def test_templateOf_aMadeRow_writesItsKey_andCarriesTheCollectedCondition(self):
+        rows = self.collect(["ps-t1"], withConditions = True)
+        made = [FRB.GraphCollect.Row.conditioned("ResourceF", None, "ps-t5"),
+                FRB.GraphCollect.Row.conditioned("ResourceG", rows[0].condition, "ps-t5")]
+        self.assertEqual(made[0].key, "ps-t5")
+        self.assertEqual(self.lines(FRB.GraphCollect.templateOf(made, FRB.Z3Context())),
+                         ["[]", "ps-t5 = ResourceF", "if $x == 1", "ps-t5 = ResourceG", "endif"])
+
+    def test_templateOf_noRows_anEmptySection(self):
+        self.assertEqual(len(FRB.GraphCollect.templateOf([], FRB.Z3Context(), "Empty").parts), 0)
+
     def test_guards_theBranchesThePartSitsIn_inItsOwnSection(self):
         rows = self.collect(["ps-t0", "ps-t1"])
         self.assertEqual([(row.value, row.guards) for row in rows],

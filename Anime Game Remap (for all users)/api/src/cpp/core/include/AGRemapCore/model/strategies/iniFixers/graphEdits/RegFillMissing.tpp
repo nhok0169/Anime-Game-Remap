@@ -23,6 +23,8 @@
 #include <unordered_set>
 #include <utility>
 
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
+
 #include "AGRemapCore/constants/DownloadMode.h"
 #include "AGRemapCore/constants/IfPredPartType.h"
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
@@ -34,9 +36,14 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     RegFillMissing<K, V, KeyHash, KeyEqual>::RegFillMissing(K reg, FillMissingFunc fillMissing,
                                                              RegFillMissingMode fillMode, bool dependOnDownload,
-                                                             bool trackKeys, std::optional<KeySet> keysToTrack):
-        reg(std::move(reg)), fillMissing(std::move(fillMissing)), fillMode(fillMode), dependOnDownload(dependOnDownload),
-        trackKeys(trackKeys), keysToTrack(std::move(keysToTrack)) {}
+                                                             bool trackKeys, std::optional<KeySet> keysToTrack,
+                                                             bool coverOnlyUncovered, bool everyMissingPart,
+                                                             std::optional<std::pair<K, V>> skipWhen, std::optional<K> bindBefore,
+                                                             std::vector<K> coverRegs, bool onlyWhenAbsent, bool countMissingElse):
+        reg(std::move(reg)), fillMissing(std::move(fillMissing)), fillMode(fillMode), onlyWhenAbsent(onlyWhenAbsent),
+        coverOnlyUncovered(coverOnlyUncovered), everyMissingPart(everyMissingPart), coverRegs(std::move(coverRegs)),
+        countMissingElse(countMissingElse), skipWhen(std::move(skipWhen)), bindBefore(std::move(bindBefore)),
+        dependOnDownload(dependOnDownload), trackKeys(trackKeys), keysToTrack(std::move(keysToTrack)) {}
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::FillMissingFunc RegFillMissing<K, V, KeyHash, KeyEqual>::makeFillMissing(
@@ -567,6 +574,33 @@ namespace AGRemapCore {
             Graph& graph, IniFile* ini, const ModType* modType, const std::string& modName, const PartFilter& partFilter,
             bool callerTrackKeys, const std::optional<KeySet>& callerKeysToTrack) {
         (void)modName;
+
+        // valueVariable: this run's value, filled in place of the given function for this edit only
+        if constexpr (std::is_constructible_v<V, std::string>) {
+            if (!valueVariable.empty() && this->runVariables != nullptr) {
+                std::optional<std::string> text = this->runVariables->text(valueVariable);
+                if (text.has_value()) {
+                    FillMissingFunc given = std::move(fillMissing);
+                    std::string name = std::move(valueVariable);
+                    fillMissing = makeFillMissing(reg, V(*text), fillMode == RegFillMissingMode::TopdownCover);
+                    valueVariable.clear();
+                    try {
+                        editImpl(graph, ini, modType, modName, partFilter, callerTrackKeys, callerKeysToTrack);
+                    } catch (...) {
+                        fillMissing = std::move(given);
+                        valueVariable = std::move(name);
+                        throw;
+                    }
+                    fillMissing = std::move(given);
+                    valueVariable = std::move(name);
+                    return graph;
+                }
+            }
+            // the value comes from a variable this run does not have: nothing is filled, never the literal stand-in
+            if (!valueVariable.empty()) {
+                return graph;
+            }
+        }
 
         PartSelection selection;
         selection.partFilter = partFilter;

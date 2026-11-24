@@ -19,6 +19,7 @@
 #include <pybind11/stl.h>
 
 #include "AGRemapCore/constants/FileSuffixes.h"
+#include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 
 #include "graphGroupEdits/resEdits/PyResEdit.h"  // reuses pyCoreModule()
 #include "PyEditScope.h"
@@ -415,6 +416,15 @@ void PyGIMIFixer::applyGraphGroupEdits(const std::string &modName) {
             continue;
         }
 
+        // the variables of the list, for an edit that reads one (BaseIniPartEdit::runVariables)
+        if (py::isinstance<AGRC::BaseIniGraphGroupEdit<std::string, std::string>>(edit)) {
+            edit.cast<AGRC::BaseIniGraphGroupEdit<std::string, std::string> *>()->runVariables =
+                data == nullptr ? nullptr : &data->variables();
+            if (!edit.cast<AGRC::BaseIniGraphGroupEdit<std::string, std::string> *>()->whenOpen()) {
+                continue;
+            }
+        }
+
         py::object groups = graphGroupsToPy();
         py::object result = edit.attr("editFromIni")(groups, ctxImpl.ini, modType, py::arg("modName") = modName);
 
@@ -683,6 +693,21 @@ which is the user's request to hide the whole mod; when both apply, the two are 
 **Default**: empty
         )doc"))
 
+       .def_static("isFixLibraryCall", &AGRC::TemplateFixer::isFixLibraryCall, py::arg("value"), py::doc(R"doc(
+Whether a ``run =`` value calls one of the fix libraries every remapped draw re-issues --
+:attr:`IniKeywords.ORFixPath` or :attr:`IniKeywords.NNFixPath` -- matched without regard to case, as 3DMigoto matches a
+command list's path
+
+Parameters
+----------
+value: :class:`str`
+    The ``run =`` value
+
+Returns
+-------
+:class:`bool`
+    Whether it calls ORFix or NNFix
+        )doc"))
        .def("getModsToFix", [](PyGIMIFixer &self) {
             self.refresh();
             return self.getModsToFix();

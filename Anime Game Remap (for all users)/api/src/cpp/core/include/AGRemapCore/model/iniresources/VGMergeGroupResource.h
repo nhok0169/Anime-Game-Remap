@@ -57,6 +57,16 @@ namespace AGRemapCore {
         /**
          * @brief
          @rst
+         The component's vertex count when its ``Blend.buf`` is not on disk yet -- a game file downloaded only when the
+         resources are fixed, after the ``.ini`` file is written (see :cpp:func:`VGMergeGroupConfig::vertexCount`). ``0``
+         (the default) when unknown
+         @endrst
+         */
+        long long vertexCount = 0;
+
+        /**
+         * @brief
+         @rst
          Applied to every line of this component's ``Position.buf`` as it is read, or empty -- eg. the
          Eye moved to the target's eye height (:cpp:member:`GIMIMergeFixerConfig::Component::positionOffset`)
          @endrst
@@ -222,6 +232,30 @@ namespace AGRemapCore {
          * @return Each member's range
          */
         std::vector<VGMergeDraw> drawsOf(const VGMergeObject& object) const;
+
+        /**
+         * @brief
+         @rst
+         Takes a member a collect found (:cpp:func:`ResGroupCollect::GroupedResBuilder::addResource`) as 'component''s
+         file, so a group's config need not name its files: a component whose ``blend``, ``position`` or ``texcoord``
+         path is empty takes the member of that :cpp:member:`IniResource::type`, and an index buffer (type ``buf``) not
+         yet an object's becomes an object of its own, drawn from 'component' -- 2 bytes an index when its `section`_
+         declares ``DXGI_FORMAT_R16_UINT`` (:cpp:member:`IniResource::keys`). A path the config already gives is kept
+         @endrst
+         *
+         * @param component The source component the member belongs to -- the first name of the member's resource type
+         * @param resource The member
+         */
+        void addMember(const std::string& component, const IniResource& resource);
+
+        /**
+         * @brief
+         @rst
+         How many vertices the merged buffers hold: the sum over the components with a ``Blend.buf`` of its vertex
+         count, read off the file, else the component's :cpp:member:`VGMergeComponentFiles::vertexCount`
+         @endrst
+         */
+        long long vertexCount() const;
     };
 
     /**

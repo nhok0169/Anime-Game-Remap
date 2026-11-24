@@ -53,19 +53,30 @@ positionPath: :class:`str`
 
 texcoordPath: :class:`str`
     This component's ``Texcoord.buf``
+
+vertexCount: :class:`int`
+    See :attr:`vertexCount` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``0``
     )doc")
-        .def(py::init([](AGRC::VGMergeComponentSpec spec, std::string blendPath, std::string positionPath, std::string texcoordPath) {
+        .def(py::init([](AGRC::VGMergeComponentSpec spec, std::string blendPath, std::string positionPath, std::string texcoordPath,
+                         long long vertexCount) {
             AGRC::VGMergeComponentFiles files;
+            files.vertexCount = vertexCount;
             files.spec = std::move(spec);
             files.blendPath = std::move(blendPath);
             files.positionPath = std::move(positionPath);
             files.texcoordPath = std::move(texcoordPath);
             return files;
-        }), py::arg("spec"), py::arg("blendPath") = "", py::arg("positionPath") = "", py::arg("texcoordPath") = "")
+        }), py::arg("spec"), py::arg("blendPath") = "", py::arg("positionPath") = "", py::arg("texcoordPath") = "",
+            py::arg("vertexCount") = 0)
         .def_readwrite("spec", &AGRC::VGMergeComponentFiles::spec, py::doc(":class:`VGMergeComponentSpec`: The component and its row"))
         .def_readwrite("blendPath", &AGRC::VGMergeComponentFiles::blendPath, py::doc(":class:`str`: This component's ``Blend.buf``"))
         .def_readwrite("positionPath", &AGRC::VGMergeComponentFiles::positionPath, py::doc(":class:`str`: This component's ``Position.buf``"))
         .def_readwrite("texcoordPath", &AGRC::VGMergeComponentFiles::texcoordPath, py::doc(":class:`str`: This component's ``Texcoord.buf``"))
+        .def_readwrite("vertexCount", &AGRC::VGMergeComponentFiles::vertexCount, py::doc(
+            ":class:`int`: The component's vertex count when its ``Blend.buf`` is not on disk yet (a game file downloaded only "
+            "when the resources are fixed); ``0`` when unknown -- see :meth:`VGMergeGroupResource.vertexCount`"))
         .def_property("positionLineEdit",
             [](const AGRC::VGMergeComponentFiles &self) -> py::object {
                 if (!self.positionLineEdit) {
@@ -236,5 +247,47 @@ Returns
 -------
 List[:class:`VGMergeDraw`]
     Each member's range
+    )doc")
+        .def("addResource", [](PyVGMergeGroupResource &self, py::object resType, py::object resource) {
+            self.PyIniGroupedResource::addResource(resType, resource);
+            if (py::isinstance<py::tuple>(resType) && py::len(resType) >= 2 && py::isinstance<AGRC::IniResource>(resource)) {
+                self.config.addMember(py::str(resType.cast<py::tuple>()[1]).cast<std::string>(), resource.cast<AGRC::IniResource&>());
+            }
+        }, py::arg("resType"), py::arg("resource"), R"doc(
+Adds a member, and takes it as its component's file where the group's components do not name one -- the
+component is the second name of 'resType', ``(iniIndex, component, object)`` (see :meth:`addMember`)
+
+Parameters
+----------
+resType: Any
+    The member's resource type, as :class:`ResGroupCollect` hands it: ``(iniIndex, component, object)``
+
+resource: Any
+    The member
+    )doc")
+        .def("addMember", [](PyVGMergeGroupResource &self, const std::string &component, const AGRC::IniResource &resource) {
+            self.config.addMember(component, resource);
+        }, py::arg("component"), py::arg("resource"), R"doc(
+Takes a member a collect found as 'component''s file, so a group need not name its files: a component whose ``blend``,
+``position`` or ``texcoord`` path is empty takes the member of that :attr:`IniResource.type`, and an index buffer (type
+``buf``) not yet an object's becomes an object of its own, drawn from 'component' -- 2 bytes an index when its section
+declares ``DXGI_FORMAT_R16_UINT`` (:attr:`IniResource.keys`). A path the group already gives is kept
+
+Parameters
+----------
+component: :class:`str`
+    The source component the member belongs to
+
+resource: :class:`IniResource`
+    The member
+    )doc")
+        .def("vertexCount", [](const PyVGMergeGroupResource &self) { return self.config.vertexCount(); }, R"doc(
+How many vertices the merged buffers hold: the sum over the components with a ``Blend.buf`` of its vertex count, read
+off the file, else the component's :attr:`VGMergeComponentFiles.vertexCount`
+
+Returns
+-------
+:class:`int`
+    The vertex count
     )doc");
 }

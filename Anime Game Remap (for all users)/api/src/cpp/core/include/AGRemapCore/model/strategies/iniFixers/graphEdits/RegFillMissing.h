@@ -197,6 +197,16 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The name of a variable whose value, as text (:cpp:func:`GraphEditVariables::text`), is what the edit fills:
+             ``<reg> = <the variable>``, read from the list the edit runs in (:cpp:member:`BaseIniPartEdit::runVariables`)
+             in place of \ref fillMissing. Empty (the default), or a variable that does not exist, fills with \ref fillMissing
+             @endrst
+             */
+            std::string valueVariable;
+
+            /**
+             * @brief
+             @rst
              What mode is used to search for and fill the missing register :raw-html:`<br />`
              :raw-html:`<br />`
 
@@ -407,11 +417,23 @@ namespace AGRemapCore {
              * @param dependOnDownload Whether the editing is dependent on the .ini file's download mode. **Default**: ``false``
              * @param trackKeys Whether to track `KVPs`_ for colouring while walking the graph. **Default**: ``false``
              * @param keysToTrack Which keys to track, or ``std::nullopt`` for all of them. **Default**: ``std::nullopt``
+             * @param coverOnlyUncovered See \ref coverOnlyUncovered. **Default**: ``false``
+             * @param everyMissingPart See \ref everyMissingPart. **Default**: ``false``
+             * @param skipWhen See \ref skipWhen. **Default**: ``std::nullopt``
+             * @param bindBefore See \ref bindBefore. **Default**: ``std::nullopt``
+             * @param coverRegs See \ref coverRegs. **Default**: empty
+             * @param onlyWhenAbsent See \ref onlyWhenAbsent. **Default**: ``false``
+             * @param countMissingElse See \ref countMissingElse. **Default**: ``false``
              */
             explicit RegFillMissing(K reg = K(), FillMissingFunc fillMissing = {},
                                      RegFillMissingMode fillMode = RegFillMissingMode::FillMissing,
                                      bool dependOnDownload = false, bool trackKeys = false,
-                                     std::optional<KeySet> keysToTrack = std::nullopt);
+                                     std::optional<KeySet> keysToTrack = std::nullopt,
+                                     bool coverOnlyUncovered = false, bool everyMissingPart = false,
+                                     std::optional<std::pair<K, V>> skipWhen = std::nullopt,
+                                     std::optional<K> bindBefore = std::nullopt,
+                                     std::vector<K> coverRegs = {}, bool onlyWhenAbsent = false,
+                                     bool countMissingElse = false);
 
             /**
              * @brief

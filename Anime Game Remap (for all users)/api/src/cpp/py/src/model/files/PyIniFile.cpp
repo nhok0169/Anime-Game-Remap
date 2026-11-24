@@ -552,6 +552,92 @@ Tuple[List[Tuple[:class:`str`, :class:`IfTemplate`]], List[Tuple[:class:`str`, L
     copies name, under its new name and with all its `KVPs`_, by name
         )doc"))
 
+        .def("resourceKVPs", &AGRC::IniFile::resourceKVPs, py::arg("binding"), py::arg("elsewhere") = AGRC::IniFile::Resources{},
+            py::doc(R"doc(
+The `KVPs`_ of the resource a binding names (``ResourceX``, ``ref ResourceX``) -- every key of its `section`_ here, found
+as 3DMigoto finds it, without regard to case (:meth:`resourceNamed`); else of the resource of that name in 'elsewhere',
+eg. the game files a parser referenced for the fix to declare, or the resources an adoption copied in. ``None`` when
+neither has it
+
+Parameters
+----------
+binding: :class:`str`
+    The value of the binding
+
+elsewhere: List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]
+    Resources declared somewhere other than this file's text :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+Returns
+-------
+Optional[List[Tuple[:class:`str`, :class:`str`]]]
+    The resource's `KVPs`_, eg. its ``filename`` and ``format``
+        )doc"))
+
+        .def("adoptions", [](AGRC::IniFile& self, const std::vector<AGRC::IniFile::Identity>& identities, py::function bindsBuffers) {
+            AGRC::IniFile::BindsBuffers binds = [bindsBuffers](AGRC::IniFile& ini) {
+                return py::cast<bool>(bindsBuffers(py::cast(&ini, py::return_value_policy::reference)));
+            };
+            py::list result;
+            for (AGRC::IniFile::Adoption& adoption : self.adoptions(identities, binds)) {
+                py::list sections;
+                for (auto& [name, section] : adoption.copy->sections) {
+                    sections.append(py::make_tuple(name, py::cast(std::move(section))));
+                }
+                const std::optional<std::string> source = adoption.source == nullptr ? std::nullopt : adoption.source->getFile();
+                result.append(py::make_tuple(adoption.identity, py::make_tuple(sections, py::cast(adoption.copy->resources)),
+                                             source.has_value() ? py::object(py::str(*source)) : py::object(py::none())));
+            }
+            return result;
+        }, py::arg("identities"), py::arg("bindsBuffers"), py::doc(R"doc(
+The objects this file ADOPTS from its linked files (:meth:`linkedInis`) -- for a mod whose objects are split across .ini
+files
+
+When 'bindsBuffers' says this file draws the buffers itself, each identity that no `section`_ here carries and a linked
+file that does NOT draw the buffers carries is adopted: that `section`_ with every one it reaches, copied (:meth:`copyGraph`). A `section`_ is
+matched when each of the identity's keys has the given value (first value, stripped, compared without regard to case). A
+graph is not adopted when one of its `sections`_ is named here too, nor when another adoption already took one of them.
+An empty identity matches nothing
+
+Parameters
+----------
+identities: List[List[Tuple[:class:`str`, :class:`str`]]]
+    What a `section`_ of each object carries, eg. ``[("hash", "5d42c20a"), ("match_first_index", "53529")]``
+
+bindsBuffers: Callable[[:class:`IniFile`], :class:`bool`]
+    Whether a file draws the buffers itself
+
+Returns
+-------
+List[Tuple[:class:`int`, Tuple[List[Tuple[:class:`str`, :class:`IfTemplate`]], List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]], Optional[:class:`str`]]]
+    Each adopted object: the index of its identity, its copied graph in :meth:`copyGraph`'s shape, and the path of the
+    linked file it is adopted from
+        )doc"))
+
+        .def("givenAway", [](AGRC::IniFile& self, const std::vector<AGRC::IniFile::Identity>& identities, py::function bindsBuffers) {
+            AGRC::IniFile::BindsBuffers binds = [bindsBuffers](AGRC::IniFile& ini) {
+                return py::cast<bool>(bindsBuffers(py::cast(&ini, py::return_value_policy::reference)));
+            };
+            return self.givenAway(identities, binds);
+        }, py::arg("identities"), py::arg("bindsBuffers"), py::doc(R"doc(
+The reverse of :meth:`adoptions`: which of 'identities' a linked file's :meth:`adoptions` takes from this file -- the
+objects this file then leaves alone
+
+Parameters
+----------
+identities: List[List[Tuple[:class:`str`, :class:`str`]]]
+    What a `section`_ of each object carries
+
+bindsBuffers: Callable[[:class:`IniFile`], :class:`bool`]
+    Whether a file draws the buffers itself
+
+Returns
+-------
+List[:class:`int`]
+    The indices into 'identities' of the objects given away
+        )doc"))
+
         .def("sectionGraph", [](AGRC::IniFile& self, const std::string& root) {
             return std::make_unique<PyIniSectionGraph>(self.sectionGraph(root));
         }, py::arg("root"), py::keep_alive<0, 1>(), py::doc(R"doc(

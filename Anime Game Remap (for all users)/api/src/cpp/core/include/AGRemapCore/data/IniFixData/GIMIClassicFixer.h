@@ -52,7 +52,9 @@ namespace AGRemapCore {
      ================= =================================================================================================
      step              what it does
      ================= =================================================================================================
-     declareDownloads  each file the parser referenced, declared and fetched (:cpp:func:`GIMISteps::declareDownloads`)
+     declareDownloads  each game file in the parser's :cpp:member:`GIMIClassicParser::FilesVar`, declared and fetched
+                       (:cpp:class:`ResRegCollect` + :cpp:class:`FileDownloadCreate`), then each resource in its
+                       :cpp:member:`GIMIClassicParser::AdoptedRefsVar` (:cpp:class:`GraphCreate`)
      split             each source object's graph moved to its targets (:cpp:class:`GraphGroupRemap`) -- when some source
                        object becomes another or several targets; otherwise it moves nothing
      blendRemap        the blend buffer onto the target's vertex groups (:cpp:class:`VGRemapBlendReplace`)

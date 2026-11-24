@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="114" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="114" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="116" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="116" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1ae35176f2abd758b2917c05955c473a31" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a577b4ed2c0d6dbd1689b9d6663e941bb" kindref="member">RegValCheck</ref></type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="115" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="115" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="117" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="117" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="110" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="110" bodyend="110"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="112" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="112" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1ae411192ff1ab40fd33c99307fa9de79f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -68,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="111" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="111" bodyend="111"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="113" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="113" bodyend="113"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1ac34af69b28e68e501d2fd5c07852c13d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
@@ -90,7 +90,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="112" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="112" bodyend="112"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="114" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="114" bodyend="114"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -101,7 +101,7 @@ A register, optionally only where its value passes a check (eg. ``{&quot;ps-t2&q
 A plain ``&quot;ps-t2&quot;`` is every occurrence
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="109" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="109" bodyend="116"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="111" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="111" bodyend="118"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1ae35176f2abd758b2917c05955c473a31" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::RegRef</scope><name>check</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref_1a6e2595614fb629be544976580f67a0e8" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::RegRef</scope><name>reg</name></member>

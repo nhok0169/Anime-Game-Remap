@@ -127,6 +127,57 @@ class GIMISectionClassifierTest(BaseUnitTest):
                                                       "match_first_index": [(1, self._HEAD_INDEX)]}))
         self.compareList(result, [("", "head")])
 
+    # =========================== a literal match_first_index ===========================
+
+    def test_classify_literalIndex_matchedToItsModObj(self):
+        classifier = FRB.GIMISectionClassifier({"ib": ("Body", "ib")}, self._makeHashes(),
+                                               literalIndexToModObj = {("Body", "ib"): {"0": ("Body", "A"), "53631": ("Body", "B")}})
+        result = classifier.classify("SomeSection", None,
+                                     self._colouring({"hash": [(0, self._IB_HASH)], "match_first_index": [(1, "53631")]}))
+        self.compareList(result, [("Body", "B")])
+
+    def test_classify_literalIndexUnknown_fallsBackToTheHashOnlyModObj(self):
+        classifier = FRB.GIMISectionClassifier({"ib": ("Body", "ib")}, self._makeHashes(),
+                                               literalIndexToModObj = {("Body", "ib"): {"0": ("Body", "A")}})
+        result = classifier.classify("SomeSection", None,
+                                     self._colouring({"hash": [(0, self._IB_HASH)], "match_first_index": [(1, "999")]}))
+        self.compareList(result, [("Body", "ib")])
+
+    def test_identityOf_literalIndex_isTheHashAndThatIndex(self):
+        classifier = FRB.GIMISectionClassifier({"ib": ("Body", "ib")}, self._makeHashes(), version = self._VERSION,
+                                               literalIndexToModObj = {("Body", "ib"): {"53631": ("Body", "B")}})
+        self.compareList(classifier.identityOf(("Body", "B"), self._NAME), [("hash", self._IB_HASH), ("match_first_index", "53631")])
+
+    # =========================== objects per mod type ===========================
+
+    def _makeTwoTypeHashes(self):
+        hashes = FRB.Hashes()
+        hashes.addRepoRows({self._VERSION: {"skinBody": {"ib": "body-ib", "position_vb": "body-pos"},
+                                            "skinEye": {"ib": "eye-ib"}}})
+        return hashes
+
+    def _makeTwoTypeClassifier(self):
+        return FRB.GIMISectionClassifier({}, self._makeTwoTypeHashes(), version = self._VERSION,
+                                         modTypeHashKeyToModObj = {"skinBody": {"ib": ("Body", "ib"), "position_vb": ("Body", "position")},
+                                                                   "skinEye": {"ib": ("Eye", "ib")}},
+                                         literalIndexToModObj = {("Body", "ib"): {"0": ("Body", "A")}, ("Eye", "ib"): {"0": ("Eye", "A")}})
+
+    def test_classify_perModType_eachTypesIbIsItsOwnObject(self):
+        classifier = self._makeTwoTypeClassifier()
+        result = lambda h: classifier.classify("S", None, self._colouring({"hash": [(0, h)], "match_first_index": [(1, "0")]}))
+        self.compareList(result("body-ib"), [("Body", "A")])
+        self.compareList(result("eye-ib"), [("Eye", "A")])
+
+    def test_identityOf_perModType_readsTheObjectsOwnRows(self):
+        classifier = self._makeTwoTypeClassifier()
+        self.compareList(classifier.identityOf(("Eye", "A")), [("hash", "eye-ib"), ("match_first_index", "0")])
+        self.compareList(classifier.identityOf(("Body", "position")), [("hash", "body-pos")])
+
+    def test_hashOnlyModObj_theObjectAHashIdentifiesAlone(self):
+        classifier = self._makeTwoTypeClassifier()
+        self.assertEqual(tuple(classifier.hashOnlyModObj("body-pos")), ("Body", "position"))
+        self.assertIsNone(classifier.hashOnlyModObj("unknown"))
+
     def test_classify_indexOutOfTheHashsWindow_isIgnored(self):
         # The match_first_index sits *before* the hash it would otherwise qualify, so it belongs to
         # whatever came earlier in the part -- not to this hash.

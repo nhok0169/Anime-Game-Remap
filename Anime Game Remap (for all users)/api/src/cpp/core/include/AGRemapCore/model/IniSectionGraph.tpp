@@ -565,6 +565,131 @@ namespace AGRemapCore {
     }
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    Z3Predicate IniSectionGraph<K, V, KeyHash, KeyEqual>::uncoveredWhere(const std::function<LineUse(const K&, const V&)>& useOf,
+                                                                        const std::function<std::optional<bool>(const K&, const V&)>& bindingOf,
+                                                                        bool endIfUnused) const {
+        const Z3Predicate always = trueQuery();
+        Z3Context& z3 = *z3Ctx_;
+        const Z3Predicate never = Z3Predicate::falseValue(z3);
+
+        // every binding met so far, in run order, with the condition it runs under
+        struct Binding {
+            Z3Predicate when;
+            bool covers;
+        };
+        std::vector<Binding> bindings;
+
+        // the states the last binding holding in them covers
+        auto covered = [&bindings, &never]() {
+            Z3Predicate good = never, seen = never;
+            for (auto it = bindings.rbegin(); it != bindings.rend(); ++it) {
+                if (it->covers) {
+                    good = good | (it->when & !seen);
+                }
+                seen = seen | it->when;
+            }
+            return good;
+        };
+
+        Z3Predicate uncovered = never;
+        std::vector<std::pair<Z3Predicate, bool>> endUses;            // (condition, compared) of each AtEnd use
+        bool used = false;
+        std::vector<std::string> calls;                                 // the sections being walked, to cut a cycle
+
+        std::function<void(NodeType*, const Z3Predicate&, bool)> walkNode;
+        auto walkSection = [&](const std::string& name, const Z3Predicate& when, bool foreign) {
+            Section* section = getSection(name, false);
+            if (section == nullptr || section->tree() == nullptr || section->tree()->root() == nullptr
+                    || std::find(calls.begin(), calls.end(), name) != calls.end()) {
+                return;
+            }
+            calls.push_back(name);
+            walkNode(section->tree()->root(), when, foreign);
+            calls.pop_back();
+        };
+
+        // 'foreign': the conditions around here belong to another context, so 'when' is only what the callers say
+        walkNode = [&](NodeType* node, const Z3Predicate& when, bool foreign) {
+            std::optional<Z3Predicate> notBefore;                       // none of the chain's earlier branches holds
+            for (const auto& element : node->parts()) {
+                if (ContentPart* const* part = std::get_if<ContentPart*>(&element)) {
+                    notBefore.reset();
+                    for (const auto& [key, value] : (*part)->entries()) {
+                        const LineUse use = useOf(key, value);
+                        if (use != LineUse::Unused) {
+                            used = true;
+                        }
+                        if (use == LineUse::Here) {
+                            uncovered = uncovered | (foreign ? when : (when & !covered()));
+                        } else if (use == LineUse::AtEnd) {
+                            endUses.emplace_back(when, !foreign);
+                        }
+
+                        if (!foreign) {
+                            if (std::optional<bool> binds = bindingOf(key, value); binds.has_value()) {
+                                bindings.push_back(Binding{when, *binds});
+                            }
+                        }
+
+                        if (KeyEqual{}(key, runConfig_.runKey)) {
+                            walkSection(runConfig_.sectionNameOf(value), when, foreign);
+                        }
+                    }
+                    continue;
+                }
+
+                NodeType* child = std::get<NodeType*>(element);
+                const IfPredPart* pred = child->ifPredPart;
+                if (pred == nullptr || pred->type == IfPredPartType::EndIf) {
+                    notBefore.reset();
+                    walkNode(child, when, foreign);
+                    continue;
+                }
+                if (pred->type == IfPredPartType::If) {
+                    notBefore.reset();
+                }
+
+                const std::optional<Z3Predicate>& test = pred->query;
+                const bool childForeign = foreign || (test.has_value() && !test->belongsTo(z3));
+                Z3Predicate branch = when;
+                if (!childForeign) {
+                    if (notBefore.has_value()) {
+                        branch = branch & *notBefore;
+                    }
+                    if (test.has_value()) {
+                        branch = branch & *test;
+                    }
+                }
+                walkNode(child, branch, childForeign);
+
+                if (!childForeign && test.has_value()) {
+                    notBefore = notBefore.has_value() ? (*notBefore & !*test) : !*test;
+                }
+            }
+        };
+
+        for (const std::string& root : roots_) {
+            walkSection(root, always, false);
+        }
+
+        // the reads at the end, against every binding of the walk
+        const Z3Predicate atEnd = covered();
+        for (const auto& [when, compared] : endUses) {
+            uncovered = uncovered | (compared ? (when & !atEnd) : when);
+        }
+        if (!used && endIfUnused && !roots_.empty()) {
+            uncovered = uncovered | !atEnd;
+        }
+        return uncovered;
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    Z3Predicate IniSectionGraph<K, V, KeyHash, KeyEqual>::usedWhere(const std::function<LineUse(const K&, const V&)>& useOf,
+                                                                   bool endIfUnused) const {
+        return uncoveredWhere(useOf, [](const K&, const V&) { return std::optional<bool>(); }, endIfUnused);
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::unordered_map<std::string, std::set<typename IniSectionGraph<K, V, KeyHash, KeyEqual>::ContentPart*>> IniSectionGraph<K, V, KeyHash, KeyEqual>::getKeyMissingParts(const K& key) const {
         std::unordered_set<std::string> visited;
         std::unordered_map<std::string, std::set<ContentPart*>> sectionsMissingParts;

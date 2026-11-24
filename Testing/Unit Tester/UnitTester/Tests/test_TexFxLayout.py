@@ -54,6 +54,16 @@ class TexFxLayoutTest(BaseUnitTest):
     # ================================================
     # ============ as a RegNewVals step ==============
 
+    def test_switches_bound_areTheSameEditsAsTheirRetargets(self):
+        part = FRB.IfContentPart({"run": [(0, self.T1), (1, "CommandList\\TexFx\\C.0"),
+                                           (2, "CommandList\\global\\ORFix\\NNFix")]}, 0)
+        switches = FRB.TexFxLayout.switches(False)
+        self.assertEqual(len(switches), len(FRB.TexFxLayout.calls(False)))
+        for switch in switches:
+            switch.edit(part, "TextureOverrideTest", None)
+        self.assertEqual([value for _, value in part.entries()],
+                         [self.T0, "CommandList\\TexFx\\C.0", "CommandList\\global\\ORFix\\NNFix"])
+
     def test_switches_movesOnlyCallsOfTheOtherLayout(self):
         part = FRB.IfContentPart({"run": [(0, self.T1), (1, "CommandList\\TexFx\\C.0"),
                                            (2, "CommandList\\global\\ORFix\\NNFix")]}, 0)

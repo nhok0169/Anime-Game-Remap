@@ -251,6 +251,12 @@ The `KVP`_ key holding how many indices of the model a `section`_ draws
         .def_readonly_static("MatchVertexCount", &AGRC::IniKeywords::MatchVertexCount, py::doc(R"doc(
 The `KVP`_ key holding how many vertices the model a `section`_ draws has
         )doc"))
+        .def_readonly_static("OverrideByteStride", &AGRC::IniKeywords::OverrideByteStride, py::doc(R"doc(
+The `KVP`_ key giving the byte size of one vertex of the buffers a `section`_ draws, in place of the game's
+        )doc"))
+        .def_readonly_static("OverrideVertexCount", &AGRC::IniKeywords::OverrideVertexCount, py::doc(R"doc(
+The `KVP`_ key giving how many vertices the buffers a `section`_ draws hold, in place of the game's
+        )doc"))
         .def_readonly_static("MatchPriority", &AGRC::IniKeywords::MatchPriority, py::doc(R"doc(
 The `KVP`_ key breaking the tie when several `sections`_ match one draw
         )doc"))
@@ -540,6 +546,9 @@ A resource's ``format`` of one unsigned byte an element
         )doc"))
         .def_readonly_static("FormatR16UInt", &AGRC::IniKeywords::FormatR16UInt, py::doc(R"doc(
 A resource's ``format`` of one unsigned 16-bit integer an element
+        )doc"))
+        .def_readonly_static("FormatR32UInt", &AGRC::IniKeywords::FormatR32UInt, py::doc(R"doc(
+A resource's ``format`` of one unsigned 32-bit integer an element -- eg. an index buffer's
         )doc"))
         .def_readonly_static("FormatR32G32B32Float", &AGRC::IniKeywords::FormatR32G32B32Float, py::doc(R"doc(
 A resource's ``format`` of three 32-bit floats an element

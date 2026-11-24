@@ -109,6 +109,10 @@ namespace {
         return classicParserOf(&AGRC::GIMIClassicParser::parser, std::move(table), std::move(rewrite));
     }
 
+    PyIniParseFactory classicComponentParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
+        return classicParserOf(&AGRC::GIMIClassicParser::componentParser, std::move(table), std::move(rewrite));
+    }
+
     PyIniParseFactory classicBindingParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
         return classicParserOf(&AGRC::GIMIClassicParser::bindingParser, std::move(table), std::move(rewrite));
     }
@@ -141,11 +145,12 @@ are published, which objects it draws, its buffer strides:
     C = GIMIClassicParser
     factory = C.parser(C.Table(ModTypeIds.Amber, "Amber", "4_0", "Amber", ["head", "body"], 12))
 
-The parser sorts the .ini's sections into the character's objects by their hashes, then runs its list, each step named
-(:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: ``readRecolours``, ``readAdoptions``, ``adopt``,
-``everyFile``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``, ``notUnneeded``, ``noFiles``, ``noRecolours``,
-``recolourOnly``, ``invent``, ``fill``, ``toggledBound``, ``bindPlain``, ``bindToggled``, ``declareRefs``,
-``skipGameDraw``, ``raiseVertexLimit``. A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
+The parser sorts the .ini's sections into the character's objects by their hashes, then runs ONE list of the library's
+edits, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: :meth:`parser`'s for a
+classic character, :meth:`componentParser`'s for a skin of several components -- each lists its steps. The fix reads
+what they leave in the parse data's variables :attr:`FilesVar` and :attr:`AdoptedRefsVar`. (:meth:`bindingParser` is the
+earlier list, kept for the multi-component skins whose merge fixer still reads the variables of :class:`GIMISteps`.)
+A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
 (:meth:`IniParseData.variables`); a step that EDITS builds the library's edits from them when it runs. To change a rule,
 give :meth:`parser` a rewrite of the list, eg. an object the mod leaves undrawn still referencing the game's files:
 
@@ -188,7 +193,14 @@ One of the game's own files a mod may leave out: where the parser references it,
             ":class:`str`: The resource it is bound as instead of its download: the mod's own recolour of the texture (its "
             "override's first ``this =``). Empty for the download itself"))
         .def("urlPath", &AGRC::GIMIClassicParser::File::urlPath, ":class:`str`: Its path under the download folder")
-        .def("fixedName", &AGRC::GIMIClassicParser::File::fixedName, ":class:`str`: The name it is saved under in the mod's folder");
+        .def("url", &AGRC::GIMIClassicParser::File::url, ":class:`str`: Where it is fetched from: the download folder, then :meth:`urlPath`")
+        .def("fixedName", &AGRC::GIMIClassicParser::File::fixedName, ":class:`str`: The name it is saved under in the mod's folder")
+        .def("reference", &AGRC::GIMIClassicParser::File::reference, py::arg("source"), R"doc(
+The resource the parser references it by, and the fix declares it as: ``Resource<Source><name>RemapDL``
+
+:param source: :class:`str`: the mod's character, eg. ``"Amber"``
+:returns: :class:`str`
+        )doc");
 
     py::class_<AGRC::GIMIClassicParser::ObjRegs>(classic, "ObjRegs", R"doc(
 Which registers ONE object's downloaded textures hang off, when they are not the usual ``ps-t0`` / ``ps-t1``
@@ -211,11 +223,11 @@ Which registers ONE object's downloaded textures hang off, when they are not the
 One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
     )doc")
         .def(py::init([](std::string name, std::string index, std::string diffuseReg, std::string lightMapReg,
-                         std::string normalMapReg, std::string donor, bool donorNormalMap) {
+                         std::string normalMapReg, std::pair<std::string, std::string> donor, bool donorNormalMap) {
             return AGRC::GIMIClassicParser::Slot{std::move(name), std::move(index), std::move(diffuseReg), std::move(lightMapReg),
                                                  std::move(normalMapReg), std::move(donor), donorNormalMap};
         }), py::arg("name") = "", py::arg("index") = "", py::arg("diffuseReg") = "ps-t0", py::arg("lightMapReg") = "ps-t1",
-            py::arg("normalMapReg") = "", py::arg("donor") = "", py::arg("donorNormalMap") = false)
+            py::arg("normalMapReg") = "", py::arg("donor") = std::pair<std::string, std::string>{}, py::arg("donorNormalMap") = false)
         .def_readwrite("name", &AGRC::GIMIClassicParser::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
         .def_readwrite("index", &AGRC::GIMIClassicParser::Slot::index, py::doc(":class:`str`: Its ``match_first_index`` on the source"))
         .def_readwrite("diffuseReg", &AGRC::GIMIClassicParser::Slot::diffuseReg, py::doc(":class:`str`: Where its diffuse hangs off"))
@@ -223,7 +235,8 @@ One slot of a component: one draw of the component's index buffer, told apart by
         .def_readwrite("normalMapReg", &AGRC::GIMIClassicParser::Slot::normalMapReg, py::doc(
             ":class:`str`: Where its normal map hangs off, or empty for none"))
         .def_readwrite("donor", &AGRC::GIMIClassicParser::Slot::donor, py::doc(
-            ":class:`str`: ``<component>;<slot>`` whose textures it draws with, when it has none of its own"))
+            "Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with, when it has none of its own. "
+            "**Default**: ``(\"\", \"\")``"))
         .def_readwrite("donorNormalMap", &AGRC::GIMIClassicParser::Slot::donorNormalMap, py::doc(
             ":class:`bool`: Whether it takes its donor's NORMAL MAP too, at :attr:`normalMapReg` -- for a target that reads one. "
             "**Default**: ``False``"));
@@ -306,19 +319,24 @@ A toggled recolour that replaces a download: the recolour, and the download it r
 
     classic
         .def_property_readonly_static("FilesVar", [](py::object) { return AGRC::GIMIClassicParser::FilesVar; },
-            ":class:`str`: The parse-data variable the ``everyFile`` .. ``noFiles`` steps file the files the parse references in")
+            ":class:`str`: The parse-data variable the ``everyFile`` step and the filters after it file the files the parse references in, "
+            "in the order the fix declares them")
+        .def_property_readonly_static("AdoptedRefsVar", [](py::object) { return AGRC::GIMIClassicParser::AdoptedRefsVar; },
+            ":class:`str`: The parse-data variable the ``adoptedRefs`` step files the linked .ini's resources an adopted "
+            "section binds in (:meth:`IniFile.adoptions`'s resources), for the fix to declare")
         .def_property_readonly_static("RecolourOnlyVar", [](py::object) { return AGRC::GIMIClassicParser::RecolourOnlyVar; },
-            ":class:`str`: The parse-data variable (a :class:`bool`) the ``recolourOnly`` step files whether the .ini is a recolour in")
+            ":class:`str`: The parse-data variable (a :class:`bool`) the ``recolourOnly`` step (of :meth:`componentParser` and "
+            ":meth:`bindingParser`) files whether the .ini is a recolour in")
         .def_property_readonly_static("NeedsModelVar", [](py::object) { return AGRC::GIMIClassicParser::NeedsModelVar; },
-            ":class:`str`: The parse-data variable (a :class:`bool`) ``readRecolours`` files whether one of the file's own "
+            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`bindingParser`'s ``readRecolours`` files whether one of the file's own "
             "recolours is of a texture only this character draws")
         .def_property_readonly_static("OwnOverridesVar", [](py::object) { return AGRC::GIMIClassicParser::OwnOverridesVar; },
-            ":class:`str`: The parse-data variable (a :class:`bool`) ``readRecolours`` files whether the file overrides any of "
+            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`bindingParser`'s ``readRecolours`` files whether the file overrides any of "
             "the character's textures itself")
         .def_property_readonly_static("InventedVar", [](py::object) { return AGRC::GIMIClassicParser::InventedVar; },
-            ":class:`str`: The parse-data variable the ``invent`` step files the downloads of the sections it invented in")
+            ":class:`str`: The parse-data variable :meth:`bindingParser`'s ``invent`` step files the downloads of the sections it invented in")
         .def_property_readonly_static("ToggledBoundVar", [](py::object) { return AGRC::GIMIClassicParser::ToggledBoundVar; },
-            ":class:`str`: The parse-data variable the ``toggledBound`` step files the toggled recolours that replace a "
+            ":class:`str`: The parse-data variable :meth:`bindingParser`'s ``toggledBound`` step files the toggled recolours that replace a "
             "download in (List[:class:`GIMIClassicParser.Toggled`])")
         .def_static("files", &AGRC::GIMIClassicParser::files, py::arg("table"), R"doc(
 List[:class:`GIMIClassicParser.File`]: The game files of 'table': per drawn object its normal map (where
@@ -335,12 +353,27 @@ arguments as :meth:`parser`
     a parser's list (each step named), the list to run instead
 :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
         )doc")
+        .def_static("componentParser", &classicComponentParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
+The parser of a skin of several components ('table' names its ``components``): ONE list of the library's edits --
+``givenAway``, ``giveAway``, ``adoptions``, ``adoptedRefs``, ``adopt``, ``collect``, ``everyFile``, ``recolourOnly``,
+``drawsMesh``, ``recoloured``, ``borrowed``, ``notUndrawn``, ``notSiblingSupplied``, ``filledFirst``, then with downloads on
+an ``invent`` per object, and ``fill`` (with downloads off too: the recolours and borrowed bindings only) -- or the list
+'rewrite' makes of it. ``Tools/Misc/Prototypes/charlotteHurlockList.py`` is this
+list in Python
+
+:param table: :class:`GIMIClassicParser.Table`: the skin's data table
+:param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
+    a parser's list (each step named), the list to run instead
+:returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        )doc")
         .def_static("parser", &classicParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
 A parser factory for the character of 'table': a plain parser whose classifier is the default one, with this
-character's names for its shared objects, and ONE list of the library's edits -- ``adoptions``, ``adoptedRefs``,
-``adopt``, ``collect``, ``everyFile``, ``drawsMesh``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``,
-``notUnneeded``, then with downloads on an ``invent`` per object, ``fill`` and ``downloads`` -- or the list 'rewrite'
-makes of it. A texture override is an object of its own, named by its hash type, for the fix to remap its hash.
+character's names for its shared objects, and ONE list of the library's edits -- ``givenAway``, ``giveAway``,
+``adoptions``, ``adoptedRefs``, ``adopt``, ``collect``, ``everyFile``, ``drawsMesh``, ``notRecoloured``, ``notUndrawn``,
+``notSiblingSupplied``, ``notUnneeded``, ``filledFirst``, then with downloads on an ``invent`` per object and ``fill`` --
+or the list 'rewrite' makes of it. The
+fix declares the files the parse leaves in :attr:`GIMIClassicParser.FilesVar` and
+:attr:`GIMIClassicParser.AdoptedRefsVar`. A table with ``components`` (a skin) gets :meth:`componentParser`. A texture override is an object of its own, named by its hash type, for the fix to remap its hash.
 ``Tools/Misc/Prototypes/amberList.py`` is this list in Python
 
 :param table: :class:`GIMIClassicParser.Table`: the character's data table
@@ -525,13 +558,16 @@ keepIfNoneMatch: :class:`bool`
             py::doc(":class:`bool`: Whether an occurrence no conditional target takes keeps its original register"));
     py::implicitly_convertible<py::tuple, AGRC::GIMIClassicFixer::RegRemapRule>();
 
-    py::class_<AGRC::RegValChecks>(classicFixer, "RegValChecks", R"doc(
-The ready-made tests a :class:`GIMIClassicFixer.RegRef` can be conditional on --- each one takes a register's value (a
-resource section name) and says whether it names that kind of texture
+    py::class_<AGRC::RegValChecks> regValChecks(m, "RegValChecks", R"doc(
+Tests that take a register's value (a resource section name) and say whether it NAMES a kind of texture -- a diffuse,
+a light map, a normal map, a metal map or a shadow ramp. A :class:`GIMIClassicFixer.RegRef` can be conditional on one,
+and a list of edits can read which role a mod's binding names with them (``GIMIClassicFixer.RegValChecks`` is the same
+class)
 
-What they are for is a mod that has ALREADY been fixed by hand: a rename conditional on :meth:`isDiffuse` leaves a
-register alone when the author already moved the diffuse there
-    )doc")
+A rename conditional on :meth:`isDiffuse` leaves a register alone in a mod that has ALREADY been fixed by hand, where
+the author already moved the diffuse there
+    )doc");
+    regValChecks
         .def_static("isDiffuse", &AGRC::RegValChecks::isDiffuse, py::arg("val"),
             py::doc(":class:`bool`: Whether 'val' names a diffuse texture"))
         .def_static("isLightMap", &AGRC::RegValChecks::isLightMap, py::arg("val"),
@@ -542,6 +578,7 @@ register alone when the author already moved the diffuse there
             py::doc(":class:`bool`: Whether 'val' names a metal map"))
         .def_static("isShadow", &AGRC::RegValChecks::isShadow, py::arg("val"),
             py::doc(":class:`bool`: Whether 'val' names a shadow ramp"));
+    classicFixer.attr("RegValChecks") = regValChecks;
 
     py::class_<AGRC::TexRegLayout> texRegLayout(m, "TexRegLayout", R"doc(
 Builds the register edits that put each bound texture on the register its **name** says
@@ -549,7 +586,7 @@ Builds the register edits that put each bound texture on the register its **name
 ``NNFix`` and ``ORFix`` do not re-slot a register, they read a ROLE out of a fixed one (the normal map from ``ps-t0``, the
 diffuse from ``ps-t1``, the light map from ``ps-t2``), so a section handed to one has to have its textures there -- and a
 mod dumped straight from the game binds them in the game's order instead. Which texture is which comes from the resource
-NAME (:class:`GIMIClassicFixer.RegValChecks`); a binding naming no role is left where it is
+NAME (:class:`RegValChecks`); a binding naming no role is left where it is
     )doc");
 
     py::class_<AGRC::TexRegLayout::Roles>(texRegLayout, "Roles", R"doc(

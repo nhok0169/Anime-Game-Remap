@@ -258,3 +258,44 @@ class HeldTexEditorsTest(unittest.TestCase):
 
         self.assertEqual(seen, [False])
         self.assertTrue(editor.compress)
+
+
+    # ====================== TexGuideGroupResource ========================
+    # a group whose member of guideType GUIDES its texture edits: the guide's file goes to every filter, then each edit runs
+
+    def _guideGroup(self, members, filters):
+        group = FRB.TexGuideGroupResource("lightMaps", "diffuse", filters)
+        for resType, resource in members:
+            group.addResource(resType, resource)
+        return group
+
+    def test_guideGroup_handsTheGuidesFileToEveryFilter_thenFixesItsEdits(self):
+        guide = FRB.IniResource("diffuse", self._folder, self._src)
+        fixed = os.path.join(self._folder, "fixed.dds")
+        edit = FRB.RemapTexEditResource(self._folder, self._src, fixed, FRB.TexEditor([lambda tex: None], compress = False))
+        filters = [FRB.GuidedScaleFilter(), FRB.GuidedScaleFilter()]
+
+        group = self._guideGroup([("diffuse", guide), ("lightMap", edit)], filters)
+        self.assertEqual((group.guideType, len(group.filters)), ("diffuse", 2))
+        group.fix()
+
+        self.assertEqual([f.guide for f in filters], [self._src, self._src])
+        self.assertTrue(os.path.isfile(fixed))
+
+    def test_guideGroup_noMemberOfTheGuideType_handsAnEmptyGuide(self):
+        filters = [FRB.GuidedScaleFilter(guide = "stale.dds")]
+        edit = FRB.RemapTexEditResource(self._folder, self._src, os.path.join(self._folder, "fixed.dds"),
+                                        FRB.TexEditor([], compress = False))
+        self._guideGroup([("lightMap", edit)], filters).fix()
+        self.assertEqual(filters[0].guide, "")
+
+    def test_guideGroup_isARemapGroup(self):
+        self.assertTrue(issubclass(FRB.TexGuideGroupResource, FRB.IniGroupedResource))
+        self.assertTrue(issubclass(FRB.TexGuideGroupResource, FRB.RemapIniResourceMixin))
+
+    def test_guideGroup_aFilterThatIsNoTexFilter_raises(self):
+        edit = FRB.RemapTexEditResource(self._folder, self._src, os.path.join(self._folder, "fixed.dds"),
+                                        FRB.TexEditor([lambda tex: None], compress = False))
+        group = self._guideGroup([("lightMap", edit)], [lambda tex: None])
+        with self.assertRaises(TypeError):
+            group.fix()

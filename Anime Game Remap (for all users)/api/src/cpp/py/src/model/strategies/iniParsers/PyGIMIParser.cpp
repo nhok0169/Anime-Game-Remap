@@ -591,6 +591,14 @@ void PyGIMIParser::runStepsFromPy(const py::object& steps, AGRC::IniParseData& d
             continue;
         }
 
+        // the variables of the list, for an edit that reads one (BaseIniPartEdit::runVariables)
+        if (py::isinstance<AGRC::BaseIniGraphGroupEdit<std::string, std::string>>(step)) {
+            step.cast<AGRC::BaseIniGraphGroupEdit<std::string, std::string>*>()->runVariables = &data.variables();
+            if (!step.cast<AGRC::BaseIniGraphGroupEdit<std::string, std::string>*>()->whenOpen()) {
+                continue;
+            }
+        }
+
         editGroupsFromPy(step);
         if (py::isinstance<AGRC::IParseResult>(step)) {
             step.cast<AGRC::IParseResult*>()->fileInto(data);

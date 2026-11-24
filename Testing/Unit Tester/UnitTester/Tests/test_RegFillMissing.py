@@ -59,6 +59,31 @@ class RegFillMissingTest(BaseUnitTest):
         self.assertIs(edit.fillMode, FRB.RegFillMissingMode.TopdownCover)
         self.assertTrue(edit.dependOnDownload)
 
+    def test_init_settingsAsArguments(self):
+        edit = FRB.RegFillMissing("ps-t0", "ResourceX", FRB.RegFillMissingMode.TopdownCover, coverOnlyUncovered = True,
+                                  everyMissingPart = True, skipWhen = ("handling", "skip"), bindBefore = "drawindexed")
+        self.assertTrue(edit.coverOnlyUncovered)
+        self.assertTrue(edit.everyMissingPart)
+        self.assertEqual(edit.skipWhen, ("handling", "skip"))
+        self.assertEqual(edit.bindBefore, "drawindexed")
+
+    def test_init_coverSettingsAsArguments(self):
+        edit = FRB.RegFillMissing("ps-t0", "ResourceX", FRB.RegFillMissingMode.TopdownCover, coverRegs = ["ps-t1"],
+                                  onlyWhenAbsent = True, countMissingElse = True)
+        self.assertEqual(edit.coverRegs, ["ps-t1"])
+        self.assertTrue(edit.onlyWhenAbsent)
+        self.assertTrue(edit.countMissingElse)
+
+    def test_init_settingsDefaultOff(self):
+        edit = FRB.RegFillMissing("ib", "null")
+        self.assertFalse(edit.coverOnlyUncovered)
+        self.assertFalse(edit.everyMissingPart)
+        self.assertIsNone(edit.skipWhen)
+        self.assertIsNone(edit.bindBefore)
+        self.assertEqual(edit.coverRegs, [])
+        self.assertFalse(edit.onlyWhenAbsent)
+        self.assertFalse(edit.countMissingElse)
+
     def test_init_defaults_fillMissingModeAndNoDownloadDependency(self):
         edit = FRB.RegFillMissing("ib", "null")
 

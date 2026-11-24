@@ -514,6 +514,37 @@ class BaseIniPartEdit:
         """
         Clears any saved state information. No-op by default
         """
+    def whenOpen(self) -> bool:
+        """
+        Whether the edit runs, by :attr:`onlyWhen` and :attr:`onlyWhenKey` against the variables of the list it runs in: always
+        with no :attr:`onlyWhen`, never when its variable is missing or of another type
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether the edit runs
+        """
+    @property
+    def onlyWhen(self) -> str:
+        """
+        :class:`str`: The decision of the list that runs this edit: the name of a variable the list filed (eg. with
+        :class:`GraphVarApply`) -- a :class:`bool`, ``True`` to run, or a set of objects :attr:`onlyWhenKey` must be in: ``(str, str)``, or
+        ``(int, str, str)`` per .ini group (in it in any group). A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per row of a
+        pair's table, run only for the rows a decision kept. The parser or fixer running the list skips an edit whose gate is
+        closed. ``""`` always runs. **Default**: ``""``
+        """
+    @onlyWhen.setter
+    def onlyWhen(self, arg0: str) -> None:
+        ...
+    @property
+    def onlyWhenKey(self) -> tuple[str, str] | None:
+        """
+        Optional[Tuple[:class:`str`, :class:`str`]]: What must be in the set :attr:`onlyWhen` names for the edit to run; unused
+        when :attr:`onlyWhen` names a :class:`bool`. **Default**: ``None``
+        """
+    @onlyWhenKey.setter
+    def onlyWhenKey(self, arg0: tuple[str, str] | None) -> None:
+        ...
 class BaseIniRemover(CppBaseIniRemover):
     """
     
@@ -2401,9 +2432,19 @@ class BufReplace(BaseResEdit):
         An extra name between the mod's and the kind's, for a second buffer of the same kind and mod :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    extraKVPs: List[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`BaseResEdit.extraKVPs` -- eg. the ``format`` of an index buffer a merge writes 32-bit :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[]``
+    
+    filePerSection: :class:`bool`
+        See :attr:`BaseResEdit.filePerSection` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
         
     """
-    def __init__(self, resModObj: typing.Any, kind: str, resSubType: typing.Any = None) -> None:
+    def __init__(self, resModObj: typing.Any, kind: str, resSubType: typing.Any = None, extraKVPs: collections.abc.Sequence[tuple[str, str]] = [], filePerSection: bool = False) -> None:
         ...
     def buildResModel(self, resType: str, ini: typing.Any, srcPath: str, fixedPath: str, modType: typing.Any = None, *args, modName: str = '', **kwargs) -> typing.Any:
         """
@@ -3320,6 +3361,11 @@ class CppBaseIniParser:
     @property
     def _iniFile(self) -> ...:
         """
+        Optional[:class:`IniFile`]: The same as :attr:`iniFile`, under the name the fixers look it up by
+        """
+    @property
+    def iniFile(self) -> ...:
+        """
         Optional[:class:`IniFile`]: The .ini file this parser parses -- so a fixer built in `Python`_ (a :class:`GIMIFixer`, a
         list of edits) can run over a parser built on the C++ side, as it does over one built in `Python`_. Not owned: it lives
         as long as the run that made the parser
@@ -3417,6 +3463,16 @@ class CppBaseTexFilter:
         """
     def __init__(self) -> None:
         ...
+    def setGuide(self, path: str) -> None:
+        """
+        Takes the file of the texture this filter is guided by -- eg. the diffuse a light map's bands are gated by
+        (:attr:`CppMaterialBandRemapFilter.diffusePath`). Does nothing for a filter guided by nothing
+        
+        Parameters
+        ----------
+        path: :class:`str`
+            The guide's file
+        """
     def transform(self, texFile: CppTextureFile) -> None:
         """
         Applies a transformation to 'texFile'. No-op by default
@@ -5008,7 +5064,7 @@ class CppMaterialBandRemapFilter(CppBaseTexFilter):
         :class:`bool`
             Whether the colour looks like white fur
         """
-    def __init__(self, bands: collections.abc.Sequence[CppMaterialBandRemapFilter.Band] | None = None, diffusePath: str = '', channel: typing.SupportsInt | typing.SupportsIndex = 3) -> None:
+    def __init__(self, bands: collections.abc.Sequence[CppMaterialBandRemapFilter.Band] | None = None, diffusePath: str = '', channel: typing.SupportsInt | typing.SupportsIndex = 3, passUnguided: bool = True) -> None:
         """
         Constructs a new material band remap filter
         
@@ -5031,6 +5087,12 @@ class CppMaterialBandRemapFilter(CppBaseTexFilter):
             filter a no-op :raw-html:`<br />` :raw-html:`<br />`
         
             **Default**: ``3``
+        
+        passUnguided: :class:`bool`
+            Whether a gated move applies where there is no diffuse to read. ``False`` leaves those pixels on the
+            mod's band, so a light map whose guide did not land is never edited blind :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``True``
         """
     @property
     def bands(self) -> list[CppMaterialBandRemapFilter.Band]:
@@ -5055,6 +5117,14 @@ class CppMaterialBandRemapFilter(CppBaseTexFilter):
         """
     @diffusePath.setter
     def diffusePath(self, arg0: str) -> None:
+        ...
+    @property
+    def passUnguided(self) -> bool:
+        """
+        :class:`bool`: Whether a gated move applies where there is no diffuse to read; ``False`` keeps the mod's band there
+        """
+    @passUnguided.setter
+    def passUnguided(self, arg0: bool) -> None:
         ...
 class CppPixelFilter(CppBaseTexFilter):
     """
@@ -6604,6 +6674,21 @@ class DownloadTools:
         
     """
     @staticmethod
+    def bufResourceKVPs(stride: typing.SupportsInt | typing.SupportsIndex) -> list[tuple[str, str]]:
+        """
+        A plain buffer resource's `KVPs`_ -- ``type = Buffer`` and the given stride
+        
+        Parameters
+        ----------
+        stride: :class:`int`
+            The byte size of one vertex in the buffer
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            The `KVPs`_
+        """
+    @staticmethod
     def downloadFolder() -> str:
         """
         The location every download's path is under: the published download folder, or ``AGREMAP_DOWNLOAD_FOLDER`` when that
@@ -6635,6 +6720,16 @@ class DownloadTools:
         -------
         :class:`str`
             The file name
+        """
+    @staticmethod
+    def ibResourceKVPs() -> list[tuple[str, str]]:
+        """
+        An index buffer resource's `KVPs`_ -- ``type = Buffer`` and a 32-bit uint format
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            The `KVPs`_
         """
     @staticmethod
     def url(game: str, charFolder: str, versionFolder: str, prefix: str, kind: str, ext: str) -> str:
@@ -8129,11 +8224,13 @@ class GIMIClassicFixer:
     class RegValChecks:
         """
         
-        The ready-made tests a :class:`GIMIClassicFixer.RegRef` can be conditional on --- each one takes a register's value (a
-        resource section name) and says whether it names that kind of texture
+        Tests that take a register's value (a resource section name) and say whether it NAMES a kind of texture -- a diffuse,
+        a light map, a normal map, a metal map or a shadow ramp. A :class:`GIMIClassicFixer.RegRef` can be conditional on one,
+        and a list of edits can read which role a mod's binding names with them (``GIMIClassicFixer.RegValChecks`` is the same
+        class)
         
-        What they are for is a mod that has ALREADY been fixed by hand: a rename conditional on :meth:`isDiffuse` leaves a
-        register alone when the author already moved the diffuse there
+        A rename conditional on :meth:`isDiffuse` leaves a register alone in a mod that has ALREADY been fixed by hand, where
+        the author already moved the diffuse there
             
         """
         @staticmethod
@@ -8525,11 +8622,12 @@ class GIMIClassicParser:
         C = GIMIClassicParser
         factory = C.parser(C.Table(ModTypeIds.Amber, "Amber", "4_0", "Amber", ["head", "body"], 12))
     
-    The parser sorts the .ini's sections into the character's objects by their hashes, then runs its list, each step named
-    (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: ``readRecolours``, ``readAdoptions``, ``adopt``,
-    ``everyFile``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``, ``notUnneeded``, ``noFiles``, ``noRecolours``,
-    ``recolourOnly``, ``invent``, ``fill``, ``toggledBound``, ``bindPlain``, ``bindToggled``, ``declareRefs``,
-    ``skipGameDraw``, ``raiseVertexLimit``. A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
+    The parser sorts the .ini's sections into the character's objects by their hashes, then runs ONE list of the library's
+    edits, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: :meth:`parser`'s for a
+    classic character, :meth:`componentParser`'s for a skin of several components -- each lists its steps. The fix reads
+    what they leave in the parse data's variables :attr:`FilesVar` and :attr:`AdoptedRefsVar`. (:meth:`bindingParser` is the
+    earlier list, kept for the multi-component skins whose merge fixer still reads the variables of :class:`GIMISteps`.)
+    A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
     (:meth:`IniParseData.variables`); a step that EDITS builds the library's edits from them when it runs. To change a rule,
     give :meth:`parser` a rewrite of the list, eg. an object the mod leaves undrawn still referencing the game's files:
     
@@ -8599,6 +8697,17 @@ class GIMIClassicParser:
         def fixedName(self) -> str:
             """
             :class:`str`: The name it is saved under in the mod's folder
+            """
+        def reference(self, source: str) -> str:
+            """
+            The resource the parser references it by, and the fix declares it as: ``Resource<Source><name>RemapDL``
+            
+            :param source: :class:`str`: the mod's character, eg. ``"Amber"``
+            :returns: :class:`str`
+            """
+        def url(self) -> str:
+            """
+            :class:`str`: Where it is fetched from: the download folder, then :meth:`urlPath`
             """
         def urlPath(self) -> str:
             """
@@ -8786,7 +8895,7 @@ class GIMIClassicParser:
         One slot of a component: one draw of the component's index buffer, told apart by its ``match_first_index``
             
         """
-        def __init__(self, name: str = '', index: str = '', diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1', normalMapReg: str = '', donor: str = '', donorNormalMap: bool = False) -> None:
+        def __init__(self, name: str = '', index: str = '', diffuseReg: str = 'ps-t0', lightMapReg: str = 'ps-t1', normalMapReg: str = '', donor: tuple[str, str] = ('', ''), donorNormalMap: bool = False) -> None:
             ...
         @property
         def diffuseReg(self) -> str:
@@ -8797,12 +8906,12 @@ class GIMIClassicParser:
         def diffuseReg(self, arg0: str) -> None:
             ...
         @property
-        def donor(self) -> str:
+        def donor(self) -> tuple[str, str]:
             """
-            :class:`str`: ``<component>;<slot>`` whose textures it draws with, when it has none of its own
+            Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with, when it has none of its own. **Default**: ``("", "")``
             """
         @donor.setter
-        def donor(self, arg0: str) -> None:
+        def donor(self, arg0: tuple[str, str]) -> None:
             ...
         @property
         def donorNormalMap(self) -> bool:
@@ -8987,6 +9096,7 @@ class GIMIClassicParser:
         @recolour.setter
         def recolour(self, arg0: ...) -> None:
             ...
+    AdoptedRefsVar: typing.ClassVar[str] = 'adoptedRefs'
     FilesVar: typing.ClassVar[str] = 'files'
     InventedVar: typing.ClassVar[str] = 'invented'
     NeedsModelVar: typing.ClassVar[str] = 'needsModel'
@@ -9006,6 +9116,21 @@ class GIMIClassicParser:
         :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
         """
     @staticmethod
+    def componentParser(table: GIMIClassicParser.Table, rewrite: typing.Any = None) -> PyIniParseFactory:
+        """
+        The parser of a skin of several components ('table' names its ``components``): ONE list of the library's edits --
+        ``givenAway``, ``giveAway``, ``adoptions``, ``adoptedRefs``, ``adopt``, ``collect``, ``everyFile``, ``recolourOnly``,
+        ``drawsMesh``, ``recoloured``, ``borrowed``, ``notUndrawn``, ``notSiblingSupplied``, ``filledFirst``, then with downloads on
+        an ``invent`` per object, and ``fill`` (with downloads off too: the recolours and borrowed bindings only) -- or the list
+        'rewrite' makes of it. ``Tools/Misc/Prototypes/charlotteHurlockList.py`` is this
+        list in Python
+        
+        :param table: :class:`GIMIClassicParser.Table`: the skin's data table
+        :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
+            a parser's list (each step named), the list to run instead
+        :returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
+        """
+    @staticmethod
     def files(table: GIMIClassicParser.Table) -> list[GIMIClassicParser.File]:
         """
         List[:class:`GIMIClassicParser.File`]: The game files of 'table': per drawn object its normal map (where
@@ -9016,10 +9141,12 @@ class GIMIClassicParser:
     def parser(table: GIMIClassicParser.Table, rewrite: typing.Any = None) -> PyIniParseFactory:
         """
         A parser factory for the character of 'table': a plain parser whose classifier is the default one, with this
-        character's names for its shared objects, and ONE list of the library's edits -- ``adoptions``, ``adoptedRefs``,
-        ``adopt``, ``collect``, ``everyFile``, ``drawsMesh``, ``notRecoloured``, ``notUndrawn``, ``notSiblingSupplied``,
-        ``notUnneeded``, then with downloads on an ``invent`` per object, ``fill`` and ``downloads`` -- or the list 'rewrite'
-        makes of it. A texture override is an object of its own, named by its hash type, for the fix to remap its hash.
+        character's names for its shared objects, and ONE list of the library's edits -- ``givenAway``, ``giveAway``,
+        ``adoptions``, ``adoptedRefs``, ``adopt``, ``collect``, ``everyFile``, ``drawsMesh``, ``notRecoloured``, ``notUndrawn``,
+        ``notSiblingSupplied``, ``notUnneeded``, ``filledFirst``, then with downloads on an ``invent`` per object and ``fill`` --
+        or the list 'rewrite' makes of it. The
+        fix declares the files the parse leaves in :attr:`GIMIClassicParser.FilesVar` and
+        :attr:`GIMIClassicParser.AdoptedRefsVar`. A table with ``components`` (a skin) gets :meth:`componentParser`. A texture override is an object of its own, named by its hash type, for the fix to remap its hash.
         ``Tools/Misc/Prototypes/amberList.py`` is this list in Python
         
         :param table: :class:`GIMIClassicParser.Table`: the character's data table
@@ -9914,6 +10041,23 @@ class GIMIFixer(BaseIniFixer):
         **Default**: ``None``
         
     """
+    @staticmethod
+    def isFixLibraryCall(value: str) -> bool:
+        """
+        Whether a ``run =`` value calls one of the fix libraries every remapped draw re-issues --
+        :attr:`IniKeywords.ORFixPath` or :attr:`IniKeywords.NNFixPath` -- matched without regard to case, as 3DMigoto matches a
+        command list's path
+        
+        Parameters
+        ----------
+        value: :class:`str`
+            The ``run =`` value
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether it calls ORFix or NNFix
+        """
     def __init__(self, parser: typing.Any, graphGroupEdits: typing.Any = None, modsToFix: typing.Any = None, prevFixer: typing.Any = None) -> None:
         ...
     def clear(self) -> None:
@@ -11164,6 +11308,24 @@ class GIMISectionClassifier:
         The filter values used when searching :attr:`indices` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``UnHashableNone``
+    
+    literalIndexToModObj: Optional[Dict[Tuple[:class:`str`, :class:`str`], Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]]
+        Objects told apart by a LITERAL ``match_first_index`` value rather than an :class:`Indices` row: the object a ``hash``
+        identifies alone, then the value, then the object it refines into, eg.
+        ``{("Body", "ib"): {"0": ("Body", "A"), "53631": ("Body", "B")}}`` for the slots of a skin's component. An index with
+        no entry leaves the object itself. Asked before :attr:`indexKeyToModObj`, and by :meth:`identityOf`
+        :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    modTypeHashKeyToModObj: Optional[Dict[:class:`str`, Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]]
+        Objects identified by a ``hash`` value alone, PER MOD TYPE: a mod type name, then the type of hash, then the object --
+        for a mod of several mod types at once, eg. a skin whose components file their hashes under names of their own. A
+        hash is looked up among each mod type's rows on its own, in the dict's order, when :attr:`hashNonVersionVals`' own
+        lookup finds no object; :meth:`identityOf` reads each object's hash from its own mod type's rows
+        :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
     @staticmethod
@@ -11227,7 +11389,7 @@ class GIMISectionClassifier:
         """
     def __call__(self, parser: typing.Any, sectionName: str, section: typing.Any, disjoint: bool, part: typing.Any, kvps: typing.Any) -> list:
         ...
-    def __init__(self, hashKeyOnlyToModObj: typing.Any, hashes: typing.Any, indexKeyToModObj: typing.Any = None, indices: typing.Any = None, version: typing.Any = None, hashNonVersionVals: typing.Any = None, indexNonVersionVals: typing.Any = None) -> None:
+    def __init__(self, hashKeyOnlyToModObj: typing.Any, hashes: typing.Any, indexKeyToModObj: typing.Any = None, indices: typing.Any = None, version: typing.Any = None, hashNonVersionVals: typing.Any = None, indexNonVersionVals: typing.Any = None, literalIndexToModObj: typing.Any = None, modTypeHashKeyToModObj: typing.Any = None) -> None:
         ...
     def classify(self, sectionName: str, section: typing.Any, partKeys: typing.Any) -> list:
         """
@@ -11249,7 +11411,22 @@ class GIMISectionClassifier:
         List[Tuple[:class:`str`, :class:`str`]]
             The classified mod objects
         """
-    def identityOf(self, modObj: typing.Any, modName: str) -> list:
+    def hashOnlyModObj(self, hash: str) -> typing.Any:
+        """
+        The mod object a ``hash`` value identifies ALONE -- :attr:`hashKeyOnlyToModObj`'s, or :attr:`modTypeHashKeyToModObj`'s --
+        with no ``match_first_index`` to refine it, eg. a skin component's ``position`` object for its position hash
+        
+        Parameters
+        ----------
+        hash: :class:`str`
+            The ``hash`` value
+        
+        Returns
+        -------
+        Optional[Tuple[:class:`str`, :class:`str`]]
+            The mod object, or ``None`` for a hash this classifier does not identify alone
+        """
+    def identityOf(self, modObj: typing.Any, modName: str = '') -> list:
         """
         What a `section`_ of 'modObj' carries for this classifier to find it: the ``hash`` of its type and, for an object
         :attr:`indexKeyToModObj` tells apart by index, its ``match_first_index`` -- each read from :attr:`hashes` /
@@ -11317,6 +11494,22 @@ class GIMISectionClassifier:
         """
     @indices.setter
     def indices(self, arg0: typing.Any) -> None:
+        ...
+    @property
+    def literalIndexToModObj(self) -> typing.Any:
+        """
+        Dict[Tuple[:class:`str`, :class:`str`], Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]: Objects told apart by a literal ``match_first_index`` value -- see the constructor
+        """
+    @literalIndexToModObj.setter
+    def literalIndexToModObj(self, arg0: typing.Any) -> None:
+        ...
+    @property
+    def modTypeHashKeyToModObj(self) -> typing.Any:
+        """
+        Dict[:class:`str`, Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]]: Objects identified by a ``hash`` value alone, per mod type -- see the constructor
+        """
+    @modTypeHashKeyToModObj.setter
+    def modTypeHashKeyToModObj(self, arg0: typing.Any) -> None:
         ...
     @property
     def version(self) -> typing.Any:
@@ -11904,10 +12097,11 @@ class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
             
         """
         @staticmethod
-        def conditioned(value: str, condition: FixRaidenBoss2.core.Z3Predicate | None) -> GraphCollect.Row:
+        def conditioned(value: str, condition: FixRaidenBoss2.core.Z3Predicate | None, key: str = '') -> GraphCollect.Row:
             """
-            A row of only a value and the condition it holds under -- for a value derived from a collected one (the file a bound
-            resource names, say) that keeps the collected row's condition
+            A row of only a value, the condition it holds under and, optionally, a key -- for a value derived from a collected one
+            (the file a bound resource names, say) that keeps the collected row's condition, or a line to write under it
+            (:meth:`GraphCollect.templateOf`)
             
             Parameters
             ----------
@@ -12013,6 +12207,29 @@ class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
             Whether one can
         """
     @staticmethod
+    def covers(rows: collections.abc.Sequence[GraphCollect.Row], where: FixRaidenBoss2.core.Z3Predicate | None = None) -> bool:
+        """
+        Whether in every state of 'where' some row of 'rows' holds -- eg. whether lines written at the top of a `section`_, each
+        under its own ``if``, bind something in every state the `section`_ draws in (:meth:`IniSectionGraph.usedWhere`). A row
+        with no condition holds in every state. A row whose condition belongs to another :class:`Z3Context` than 'where' (than
+        the first row with a condition, with no 'where') cannot be compared, and holds in none
+        
+        Parameters
+        ----------
+        rows: List[:class:`GraphCollect.Row`]
+            The values, each with its condition
+        
+        where: Optional[:class:`Z3Predicate`]
+            The states asked about, or ``None`` for every state :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether they cover them
+        """
+    @staticmethod
     def onlyUnder(rows: collections.abc.Sequence[GraphCollect.Row], query: FixRaidenBoss2.core.Z3Predicate | None, z3Ctx: Z3Context) -> int:
         """
         The index of the ONE row of 'rows' whose condition can hold together with 'query' -- which branch a query belongs to.
@@ -12082,6 +12299,40 @@ class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
         -------
         List[Optional[:class:`Z3Predicate`]]
             The states -- or a single ``None`` when nothing branches
+        """
+    @staticmethod
+    def templateOf(rows: collections.abc.Sequence[GraphCollect.Row], z3Ctx: Z3Context, name: str = '') -> IfTemplate:
+        """
+        The lines of 'rows' written back as a `section`_: each row's ``key = value``, in order, under an ``if`` of its condition
+        (:meth:`IfPredPart.getIfPredStr`), consecutive rows of one condition in one ``if`` block. A row with no condition, or one
+        that holds in every state, is written with no ``if`` :raw-html:`<br />` :raw-html:`<br />`
+        
+        The inverse of a collect with :attr:`withConditions`: what a mod writes under its ``if`` blocks, carried somewhere else
+        under the same states -- eg. lines put at the top of another `section`_ with :class:`RegIfTemplateAdd`. A row can be made
+        rather than collected (:meth:`GraphCollect.Row.conditioned`)
+        
+        Parameters
+        ----------
+        rows: List[:class:`GraphCollect.Row`]
+            The lines, each with its condition
+        
+        z3Ctx: :class:`Z3Context`
+            The context the written ``if`` lines are parsed in
+        
+        name: :class:`str`
+            The name of the `section`_ :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``""``
+        
+        Raises
+        ------
+        ValueError
+            A condition with no ``.ini`` predicate equivalent
+        
+        Returns
+        -------
+        :class:`IfTemplate`
+            The `section`_
         """
     @staticmethod
     def valueUnder(rows: collections.abc.Sequence[GraphCollect.Row], fallback: str, query: FixRaidenBoss2.core.Z3Predicate | None, z3Ctx: Z3Context) -> str:
@@ -12405,7 +12656,7 @@ class GraphCreate(BaseIniGraphGroupEdit):
         **Default**: ``True``
         
     """
-    def __init__(self, graphId: typing.Any, graph: typing.Any = None, minimal: bool = True, newPartIds: bool = True, sectionsOf: typing.Any = None, z3: Z3Context = None, onlyWith: typing.Any = None, onlyWithout: typing.Any = None, append: bool = False) -> None:
+    def __init__(self, graphId: typing.Any, graph: typing.Any = None, minimal: bool = True, newPartIds: bool = True, sectionsOf: typing.Any = None, z3: Z3Context = None, onlyWith: typing.Any = None, onlyWithout: typing.Any = None, append: bool = False, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
         ...
     def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
         """
@@ -12528,8 +12779,10 @@ class GraphEditVariables:
     
     A value crosses between Python and C++ as the first type both know: a :class:`str`, :class:`bool`, :class:`int` or
     :class:`float`, a list of :class:`GraphCollect.Row` (what a :class:`GraphCollect` files), an
-    :class:`IniParseData.ResourceData` or :class:`IniParseData.RoleFileData` (each a copy), or a
-    :class:`GraphEditVariables.Sections`. Any other Python object is held as itself, readable from Python only
+    :class:`IniParseData.ResourceData` or :class:`IniParseData.RoleFileData` (each a copy), an :class:`IfTemplate` (a copy:
+    eg. the template a :class:`RegIfTemplateAdd` reads, :attr:`RegIfTemplateAdd.templateVariable`; its ``if`` lines keep
+    the :class:`Z3Context` they were built in, which must outlive the variable), or a :class:`GraphEditVariables.Sections`.
+    Any other Python object is held as itself, readable from Python only
     
     A fixer keeps the `sections`_ it writes in one (:class:`GraphEditVariables.Sections`): an edit copies sections of a
     graph into it (:class:`GraphVarTake`), code adds sections it builds itself (:meth:`GraphEditVariables.Sections.add`),
@@ -12752,6 +13005,21 @@ class GraphEditVariables:
         List[:class:`str`]
             The names
         """
+    def text(self, name: str) -> str | None:
+        """
+        The variable named 'name' as the text an ``.ini`` value is written with: a string as it is, a whole number in decimal, a
+        :class:`bool` as ``1`` / ``0`` -- or ``None`` when there is no such variable or it holds another type
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The variable's name
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The text
+        """
 class GraphFilter(BaseIniGraphGroupEdit):
     """
     
@@ -12897,9 +13165,29 @@ class GraphGroupEdit(BaseIniGraphGroupEdit):
         :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    everyGroup: :class:`bool`
+        See :attr:`everyGroup` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    onlyWith: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+        See :attr:`onlyWith` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    onlyWithout: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+        See :attr:`onlyWithout` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    onlyObjsIn: :class:`str`
+        See :attr:`onlyObjsIn` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
         
     """
-    def __init__(self, edits: typing.Any, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, keyFilters: typing.Any = None, everyGroup: bool = False, onlyWith: typing.Any = None, onlyWithout: typing.Any = None) -> None:
+    def __init__(self, edits: typing.Any, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, keyFilters: typing.Any = None, everyGroup: bool = False, onlyWith: typing.Any = None, onlyWithout: typing.Any = None, onlyObjsIn: str = '', onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
         ...
     def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
         """
@@ -12987,6 +13275,17 @@ class GraphGroupEdit(BaseIniGraphGroupEdit):
     def keysToTrack(self, arg1: typing.Any) -> None:
         ...
     @property
+    def onlyObjsIn(self) -> str:
+        """
+        :class:`str`: The name of a variable holding the objects the edit acts on -- a set of ``(component, object)`` -- read from
+        the list it runs in (a parser's or a fixer's parse data), so a decision of the list picks which objects an edit written
+        once reaches. The edits of an object not in it are skipped, and nothing is edited when there is no such variable. Empty
+        acts on every object of :attr:`edits`
+        """
+    @onlyObjsIn.setter
+    def onlyObjsIn(self, arg0: str) -> None:
+        ...
+    @property
     def onlyWith(self) -> typing.Any:
         """
         Optional[List[Tuple[:class:`str`, :class:`str`]]]: Objects -- one, or a list -- a graph of any of which, in ANY group, is what lets the edit run: nothing is
@@ -13036,6 +13335,16 @@ class GraphGroupRemap(BaseIniGraphGroupEdit):
             #. An optional rename function if the tuple has 4 values. The rename function takes in the old name of the `section`_
             #. An optional flag, the 5th value: ``True`` makes the target a copy in EVERY group there is, once
                every other target has made the groups it makes
+    
+    onlyWhen: :class:`str`
+        See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
+    
+    onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
     @staticmethod
@@ -13070,7 +13379,7 @@ class GraphGroupRemap(BaseIniGraphGroupEdit):
         :class:`IniSectionGraph`
             The new, renamed copy
         """
-    def __init__(self, remap: typing.Any) -> None:
+    def __init__(self, remap: typing.Any, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
         ...
     def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
         """
@@ -13159,9 +13468,29 @@ class GraphGroupRemove(BaseIniGraphGroupEdit):
         The .ini indices of the groups to remove, or ``None`` for every group :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    onlyWith: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+        See :attr:`onlyWith` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    onlyWithout: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+        See :attr:`onlyWithout` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    onlyWhen: :class:`str`
+        See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
+    
+    onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
-    def __init__(self, iniIndices: typing.Any = None, onlyWith: typing.Any = None, onlyWithout: typing.Any = None) -> None:
+    def __init__(self, iniIndices: typing.Any = None, onlyWith: typing.Any = None, onlyWithout: typing.Any = None, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
         ...
     def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
         """
@@ -18736,6 +19065,31 @@ class IniFile:
         """
     def __init__(self, file: str | None = None, txt: str = '', gameTypeIds: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex] | None = None, filteredFromModTypeIds: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex] | None = None, forcedFromModTypeIds: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex] | None = None, overrideModTypes: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, ModType] | None = None, iniClassifier: BaseIniClassifier = None, downloadMode: typing.Any = None, fromVersion: FixRaidenBoss2.core.Version | None = None, toVersion: FixRaidenBoss2.core.Version | None = None, filteredToModTypeIds: collections.abc.Set[typing.SupportsInt | typing.SupportsIndex] | None = None) -> None:
         ...
+    def adoptions(self, identities: collections.abc.Sequence[collections.abc.Sequence[tuple[str, str]]], bindsBuffers: collections.abc.Callable) -> list:
+        """
+        The objects this file ADOPTS from its linked files (:meth:`linkedInis`) -- for a mod whose objects are split across .ini
+        files
+        
+        When 'bindsBuffers' says this file draws the buffers itself, each identity that no `section`_ here carries and a linked
+        file that does NOT draw the buffers carries is adopted: that `section`_ with every one it reaches, copied (:meth:`copyGraph`). A `section`_ is
+        matched when each of the identity's keys has the given value (first value, stripped, compared without regard to case). A
+        graph is not adopted when one of its `sections`_ is named here too, nor when another adoption already took one of them.
+        An empty identity matches nothing
+        
+        Parameters
+        ----------
+        identities: List[List[Tuple[:class:`str`, :class:`str`]]]
+            What a `section`_ of each object carries, eg. ``[("hash", "5d42c20a"), ("match_first_index", "53529")]``
+        
+        bindsBuffers: Callable[[:class:`IniFile`], :class:`bool`]
+            Whether a file draws the buffers itself
+        
+        Returns
+        -------
+        List[Tuple[:class:`int`, Tuple[List[Tuple[:class:`str`, :class:`IfTemplate`]], List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]], Optional[:class:`str`]]]
+            Each adopted object: the index of its identity, its copied graph in :meth:`copyGraph`'s shape, and the path of the
+            linked file it is adopted from
+        """
     def classify(self) -> None:
         """
         Classifies the .ini file -- whether it belongs to a mod, which types of mod, and whether it has
@@ -18969,6 +19323,24 @@ class IniFile:
         List[:class:`str`]
             The names of the `sections`_
         """
+    def givenAway(self, identities: collections.abc.Sequence[collections.abc.Sequence[tuple[str, str]]], bindsBuffers: collections.abc.Callable) -> list[int]:
+        """
+        The reverse of :meth:`adoptions`: which of 'identities' a linked file's :meth:`adoptions` takes from this file -- the
+        objects this file then leaves alone
+        
+        Parameters
+        ----------
+        identities: List[List[Tuple[:class:`str`, :class:`str`]]]
+            What a `section`_ of each object carries
+        
+        bindsBuffers: Callable[[:class:`IniFile`], :class:`bool`]
+            Whether a file draws the buffers itself
+        
+        Returns
+        -------
+        List[:class:`int`]
+            The indices into 'identities' of the objects given away
+        """
     def linkedInis(self) -> list[IniFile]:
         """
         The files of :attr:`sharedState` linked to this one by what their text names -- see :meth:`IniSharedState.linked`
@@ -19043,6 +19415,28 @@ class IniFile:
         ----------
         name: :class:`str`
             The name of the `section`_ to remove
+        """
+    def resourceKVPs(self, binding: str, elsewhere: collections.abc.Sequence[tuple[str, collections.abc.Sequence[tuple[str, str]]]] = []) -> list[tuple[str, str]] | None:
+        """
+        The `KVPs`_ of the resource a binding names (``ResourceX``, ``ref ResourceX``) -- every key of its `section`_ here, found
+        as 3DMigoto finds it, without regard to case (:meth:`resourceNamed`); else of the resource of that name in 'elsewhere',
+        eg. the game files a parser referenced for the fix to declare, or the resources an adoption copied in. ``None`` when
+        neither has it
+        
+        Parameters
+        ----------
+        binding: :class:`str`
+            The value of the binding
+        
+        elsewhere: List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]
+            Resources declared somewhere other than this file's text :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``[]``
+        
+        Returns
+        -------
+        Optional[List[Tuple[:class:`str`, :class:`str`]]]
+            The resource's `KVPs`_, eg. its ``filename`` and ``format``
         """
     def resourceNamed(self, value: str) -> str:
         """
@@ -19923,6 +20317,7 @@ class IniKeywords:
     FormatR32G32B32A32Float: typing.ClassVar[str] = 'R32G32B32A32_FLOAT'
     FormatR32G32B32A32FloatDxgi: typing.ClassVar[str] = 'DXGI_FORMAT_R32G32B32A32_FLOAT'
     FormatR32G32B32Float: typing.ClassVar[str] = 'DXGI_FORMAT_R32G32B32_FLOAT'
+    FormatR32UInt: typing.ClassVar[str] = 'DXGI_FORMAT_R32_UINT'
     FormatR8UInt: typing.ClassVar[str] = 'DXGI_FORMAT_R8_UINT'
     GIMIDiffuse: typing.ClassVar[str] = 'Resource\\GIMI\\Diffuse'
     GIMILightMap: typing.ClassVar[str] = 'Resource\\GIMI\\LightMap'
@@ -19946,6 +20341,8 @@ class IniKeywords:
     NNFixPath: typing.ClassVar[str] = 'CommandList\\global\\ORFix\\NNFix'
     Null: typing.ClassVar[str] = 'null'
     ORFixPath: typing.ClassVar[str] = 'CommandList\\global\\ORFix\\ORFix'
+    OverrideByteStride: typing.ClassVar[str] = 'override_byte_stride'
+    OverrideVertexCount: typing.ClassVar[str] = 'override_vertex_count'
     Position: typing.ClassVar[str] = 'Position'
     Post: typing.ClassVar[str] = 'post'
     Present: typing.ClassVar[str] = 'Present'
@@ -20565,6 +20962,16 @@ class IniResource:
             The file path to the resource (resolved to an absolute path against 'iniFolderPath')
         """
     @property
+    def keys(self) -> list[tuple[str, str]]:
+        """
+        List[Tuple[:class:`str`, :class:`str`]]: The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format``
+        or ``stride`` -- where the edit that collected it knew that `section`_ (:class:`ResGroupCollect` fills them); empty
+        otherwise
+        """
+    @keys.setter
+    def keys(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+        ...
+    @property
     def srcPath(self) -> str:
         """
         :class:`str`: The full file path to the resource
@@ -20786,6 +21193,61 @@ class IniSectionGraph:
         --------
         :class:`str`
             The string representation
+        """
+    def uncoveredWhere(self, useOf: collections.abc.Callable[[str, str], LineUse], bindingOf: collections.abc.Callable[[str, str], bool | None], endIfUnused: bool = False) -> Z3Predicate:
+        """
+        The states in which a line that reads the keys (a USE: 'useOf') runs without a covering BINDING before it -- the
+        condition- and order-aware counterpart of :meth:`isKeyFullyCover` :raw-html:`<br />` :raw-html:`<br />`
+        
+        The graph is walked as 3DMigoto runs it: each of :attr:`roots` in turn, every line of a `section`_ in its order, and a
+        ``run =`` call followed at its line (a `section`_ called from two places is walked at each; a call cycle is cut). Each
+        line runs under the condition of the ``if`` / ``else if`` / ``else`` branches around it, the callers' included. For each
+        state, the LAST binding before a use that holds in that state decides it: covered when 'bindingOf' said it covers, not
+        when it said it does not, nor when no binding holds there :raw-html:`<br />` :raw-html:`<br />`
+        
+        Conditions are compared as `Z3`_ predicates, so two ``if`` blocks testing the same variable go together (a variable is
+        an unbounded integer: a chain over every value a key cycles through still has the state where none holds). A branch
+        whose condition belongs to another :class:`Z3Context` than the graph's (a `section`_ copied from another file) cannot be
+        compared: its bindings count for nothing and its uses are uncovered in every state its callers run in
+        
+        Parameters
+        ----------
+        useOf: Callable[[:class:`str`, :class:`str`], :class:`LineUse`]
+            What each line ``(key, value)`` reads
+        
+        bindingOf: Callable[[:class:`str`, :class:`str`], Optional[:class:`bool`]]
+            What each line ``(key, value)`` binds: ``None`` nothing asked about, ``True`` a binding that covers, ``False`` one
+            that replaces an earlier binding without covering
+        
+        endIfUnused: :class:`bool`
+            Whether, when no line is a use, the end of the walk is one in every state (eg. a ``TextureOverride`` with no draw of
+            its own still draws the game's) :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
+        Returns
+        -------
+        :class:`Z3Predicate`
+            The states -- unsatisfiable when every use is covered
+        """
+    def usedWhere(self, useOf: collections.abc.Callable[[str, str], LineUse], endIfUnused: bool = False) -> Z3Predicate:
+        """
+        The states in which a line that reads the keys runs: :meth:`uncoveredWhere` with no line a binding
+        
+        Parameters
+        ----------
+        useOf: Callable[[:class:`str`, :class:`str`], :class:`LineUse`]
+            What each line ``(key, value)`` reads
+        
+        endIfUnused: :class:`bool`
+            See :meth:`uncoveredWhere` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
+        Returns
+        -------
+        :class:`Z3Predicate`
+            The states
         """
     @property
     def neighbours(self) -> typing.Any:
@@ -21298,6 +21760,53 @@ class KeyRemapData:
         """
         :class:`bool`: Whether a non-firing occurrence retains its original pair
         """
+class LineUse:
+    """
+    
+    What a line of a `section`_ is to :meth:`IniSectionGraph.uncoveredWhere`: where the state of the keys before it is read
+        
+    
+    Members:
+    
+      Unused : The line reads nothing
+    
+      Here : The line reads the state of the keys at the line itself (eg. a ``drawindexed``)
+    
+      AtEnd : 
+    The line marks a read that happens when the walk is over, in the states the line runs in (eg. an ``ib =`` in a
+    ``TextureOverride``: the game draws once the `section`_ has run)
+            
+    """
+    AtEnd: typing.ClassVar[LineUse]  # value = <LineUse.AtEnd: 2>
+    Here: typing.ClassVar[LineUse]  # value = <LineUse.Here: 1>
+    Unused: typing.ClassVar[LineUse]  # value = <LineUse.Unused: 0>
+    __members__: typing.ClassVar[dict[str, LineUse]]  # value = {'Unused': <LineUse.Unused: 0>, 'Here': <LineUse.Here: 1>, 'AtEnd': <LineUse.AtEnd: 2>}
+    def __eq__(self, other: typing.Any) -> bool:
+        ...
+    def __getstate__(self) -> int:
+        ...
+    def __hash__(self) -> int:
+        ...
+    def __index__(self) -> int:
+        ...
+    def __init__(self, value: typing.SupportsInt | typing.SupportsIndex) -> None:
+        ...
+    def __int__(self) -> int:
+        ...
+    def __ne__(self, other: typing.Any) -> bool:
+        ...
+    def __repr__(self) -> str:
+        ...
+    def __setstate__(self, state: typing.SupportsInt | typing.SupportsIndex) -> None:
+        ...
+    def __str__(self) -> str:
+        ...
+    @property
+    def name(self) -> str:
+        ...
+    @property
+    def value(self) -> int:
+        ...
 class ListValue:
     """
     
@@ -26903,6 +27412,46 @@ class RegFillMissing(BaseIniGraphEdit):
         If this value is ``None``, then **every** key is tracked :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    coverOnlyUncovered: :class:`bool`
+        See :attr:`coverOnlyUncovered` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    everyMissingPart: :class:`bool`
+        See :attr:`everyMissingPart` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    skipWhen: Optional[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`skipWhen` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    bindBefore: Optional[:class:`str`]
+        See :attr:`bindBefore` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    coverRegs: List[:class:`str`]
+        See :attr:`coverRegs` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[]``
+    
+    onlyWhenAbsent: :class:`bool`
+        See :attr:`onlyWhenAbsent` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    countMissingElse: :class:`bool`
+        See :attr:`countMissingElse` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    valueVariable: :class:`str`
+        See :attr:`valueVariable` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
         
     """
     @staticmethod
@@ -26980,7 +27529,7 @@ class RegFillMissing(BaseIniGraphEdit):
         :class:`IniSectionGraph`
             The same graph that was passed in, with its missing parts filled
         """
-    def __init__(self, reg: str, fillMissing: typing.Any, fillMode: typing.Any = None, dependOnDownload: bool = False, trackKeys: bool = False, keysToTrack: typing.Any = None) -> None:
+    def __init__(self, reg: str, fillMissing: typing.Any, fillMode: typing.Any = None, dependOnDownload: bool = False, trackKeys: bool = False, keysToTrack: typing.Any = None, coverOnlyUncovered: bool = False, everyMissingPart: bool = False, skipWhen: typing.Any = None, bindBefore: typing.Any = None, coverRegs: typing.Any = None, onlyWhenAbsent: bool = False, countMissingElse: bool = False, valueVariable: str = '') -> None:
         ...
     def edit(self, graph: typing.Any, modType: typing.Any, modName: str = '', partFilter: typing.Any = None, trackKeys: bool = False, keysToTrack: typing.Any = None) -> typing.Any:
         """
@@ -27207,6 +27756,16 @@ class RegFillMissing(BaseIniGraphEdit):
     @trackKeys.setter
     def trackKeys(self, arg1: bool) -> None:
         ...
+    @property
+    def valueVariable(self) -> str:
+        """
+        :class:`str`: The name of a variable whose value, as text (:meth:`GraphEditVariables.text`), is what the edit fills --
+        ``<reg> = <the variable>``, read from the list the edit runs in -- in place of :attr:`fillMissing`. Empty, or a variable
+        that does not exist, fills with :attr:`fillMissing`
+        """
+    @valueVariable.setter
+    def valueVariable(self, arg0: str) -> None:
+        ...
 class RegFillMissingMode:
     """
     
@@ -27309,6 +27868,26 @@ class RegIfTemplateAdd(BaseIniGraphEdit):
         :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``""``
+    
+    value: Optional[:class:`str`]
+        See :attr:`value` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    everySection: :class:`bool`
+        See :attr:`everySection` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    sectionFilter: Optional[Callable[[:class:`str`, :class:`IfTemplate`], :class:`bool`]]
+        See :attr:`sectionFilter` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    templateVariable: :class:`str`
+        See :attr:`templateVariable` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
         
     """
     class Position:
@@ -27361,7 +27940,7 @@ class RegIfTemplateAdd(BaseIniGraphEdit):
         @property
         def value(self) -> int:
             ...
-    def __init__(self, ifTemplate: typing.Any = None, position: RegIfTemplateAdd.Position = ..., key: str = '', value: str | None = None, everySection: bool = False, sectionFilter: typing.Any = None) -> None:
+    def __init__(self, ifTemplate: typing.Any = None, position: RegIfTemplateAdd.Position = ..., key: str = '', value: str | None = None, everySection: bool = False, sectionFilter: typing.Any = None, templateVariable: str = '') -> None:
         ...
     def edit(self, graph: typing.Any, modType: typing.Any, modName: str = '', partFilter: typing.Any = None, trackKeys: bool = False, keysToTrack: typing.Any = None) -> typing.Any:
         """
@@ -27445,6 +28024,30 @@ class RegIfTemplateAdd(BaseIniGraphEdit):
     def sectionFilter(self, arg1: typing.Any) -> None:
         ...
     @property
+    def templateVariable(self) -> str:
+        """
+        :class:`str`: The name of a variable holding the template to add for this run (an :class:`IfTemplate`, read from the list
+        the edit runs in) in place of :attr:`ifTemplate` --- eg. a binding a decision (:class:`GraphVarApply`) writes under each
+        condition the mod binds it under. ``""`` (the default) adds :attr:`ifTemplate`; a variable that does not exist, or holds
+        no template, adds nothing
+        
+        .. code-block:: python
+        
+            def bindings(rows):
+                \"\"\"each `this =` of the override, under the `if` the mod writes it under\"\"\"
+                text = FRB.SectionText(z3, "")
+                for row in rows:
+                    text.open(FRB.IfPredPart.getIfPredStr(row.condition)).key("ps-t0", row.value).close()
+                return text.build()
+        
+            steps = [..., FRB.GraphVarApply([rowsName], bindings, "recolour"),
+                     FRB.GraphGroupEdit([{obj: [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,
+                                                                     templateVariable = "recolour")]}])]
+        """
+    @templateVariable.setter
+    def templateVariable(self, arg0: str) -> None:
+        ...
+    @property
     def value(self) -> str | None:
         """
         Optional[:class:`str`]: The value the :attr:`key` `KVP`_ must have for :attr:`Position.AfterKey` and
@@ -27493,9 +28096,14 @@ class RegNewVals(BaseRegEdit):
         Whether to add new `KVPs`_ if the register keys do not exist in the :class:`IfContentPart` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``False``
+    
+    fromVariables: Optional[Dict[:class:`str`, :class:`str`]]
+        See :attr:`fromVariables` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
-    def __init__(self, vals: typing.Any, addNewKVPs: bool = False) -> None:
+    def __init__(self, vals: typing.Any, addNewKVPs: bool = False, fromVariables: typing.Any = None) -> None:
         ...
     def edit(self, part: typing.Any, sectionName: str, modType: typing.Any, modName: str = '', partRanges: typing.Any = None) -> typing.Any:
         """
@@ -27538,6 +28146,16 @@ class RegNewVals(BaseRegEdit):
         """
     @addNewKVPs.setter
     def addNewKVPs(self, arg0: bool) -> None:
+        ...
+    @property
+    def fromVariables(self) -> dict:
+        """
+        Dict[:class:`str`, :class:`str`]: Keys whose new value is the variable of the given name, as text
+        (:meth:`GraphEditVariables.text`), read from the list the edit runs in -- a parser's or a fixer's parse data -- in place
+        of, or besides, the key's entry in :attr:`vals`. A variable that does not exist leaves its key to :attr:`vals`
+        """
+    @fromVariables.setter
+    def fromVariables(self, arg1: typing.Any) -> None:
         ...
     @property
     def vals(self) -> dict:
@@ -27991,6 +28609,43 @@ class RegSurroundedAdd(BaseIniGraphEdit):
     @optBeforeRegs.setter
     def optBeforeRegs(self, arg1: typing.Any) -> None:
         ...
+class RegValChecks:
+    """
+    
+    Tests that take a register's value (a resource section name) and say whether it NAMES a kind of texture -- a diffuse,
+    a light map, a normal map, a metal map or a shadow ramp. A :class:`GIMIClassicFixer.RegRef` can be conditional on one,
+    and a list of edits can read which role a mod's binding names with them (``GIMIClassicFixer.RegValChecks`` is the same
+    class)
+    
+    A rename conditional on :meth:`isDiffuse` leaves a register alone in a mod that has ALREADY been fixed by hand, where
+    the author already moved the diffuse there
+        
+    """
+    @staticmethod
+    def isDiffuse(val: str) -> bool:
+        """
+        :class:`bool`: Whether 'val' names a diffuse texture
+        """
+    @staticmethod
+    def isLightMap(val: str) -> bool:
+        """
+        :class:`bool`: Whether 'val' names a lightmap
+        """
+    @staticmethod
+    def isMetalMap(val: str) -> bool:
+        """
+        :class:`bool`: Whether 'val' names a metal map
+        """
+    @staticmethod
+    def isNormalMap(val: str) -> bool:
+        """
+        :class:`bool`: Whether 'val' names a normal map
+        """
+    @staticmethod
+    def isShadow(val: str) -> bool:
+        """
+        :class:`bool`: Whether 'val' names a shadow ramp
+        """
 class RegionFilter(CppBaseTexFilter):
     """
     
@@ -30002,6 +30657,16 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
         takes one keeps the rest of its states as a group of its own -- see :attr:`optionalResTypes` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``, every type required
+    
+    inputResTypes: Optional[Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
+        See :attr:`inputResTypes` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    perFileResTypes: Optional[Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
+        See :attr:`perFileResTypes` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
     @staticmethod
@@ -30037,7 +30702,7 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
         :class:`Z3Predicate`
             ``a`` AND ``b``
         """
-    def __init__(self, resGroupTypes: typing.Any, srcRegs: typing.Any, resEdits: typing.Any, groupedResBuilders: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, resGroupTypesSameTopology: bool = False, id: typing.Any = None, optionalResTypes: typing.Any = None) -> None:
+    def __init__(self, resGroupTypes: typing.Any, srcRegs: typing.Any, resEdits: typing.Any, groupedResBuilders: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, resGroupTypesSameTopology: bool = False, id: typing.Any = None, optionalResTypes: typing.Any = None, inputResTypes: typing.Any = None, perFileResTypes: typing.Any = None) -> None:
         ...
     def clear(self) -> None:
         """
@@ -30112,6 +30777,17 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
     def id(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
         ...
     @property
+    def inputResTypes(self) -> set:
+        """
+        Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]: The resource types a group READS and does not write: each member is
+        collected and paired with the others of its state like any member, and handed to the builder as the file the mod names,
+        but no copy of its section is declared and no reference to it is rewritten -- eg. a merge's other components, whose
+        buffers are read into the merged ones only the first component's references take
+        """
+    @inputResTypes.setter
+    def inputResTypes(self, arg1: typing.Any) -> None:
+        ...
+    @property
     def keysToTrack(self) -> typing.Any:
         """
         Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Optional[Set[:class:`str`]]]]:
@@ -30139,6 +30815,17 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
         """
     @partPredicates.setter
     def partPredicates(self, arg1: typing.Any) -> None:
+        ...
+    @property
+    def perFileResTypes(self) -> set:
+        """
+        Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]: The resource types written ONCE per file the mod names: every group
+        naming the file takes the same copy, named without a replica id, rather than a copy each -- eg. a light map edited against
+        the diffuse beside it, one edited file per source light map whichever states pair it. Its references are rewritten in
+        place, with no ``if`` around them: the copy is the same wherever a reference is reached
+        """
+    @perFileResTypes.setter
+    def perFileResTypes(self, arg1: typing.Any) -> None:
         ...
     @property
     def remaps(self) -> typing.Any:
@@ -30233,6 +30920,12 @@ class ResIdentity(BaseResEdit):
         without regard to case -- or ``None`` for the value itself :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    resType: Optional[:class:`str`]
+        The type its models carry (:attr:`resType`) -- eg. ``"blend"`` for a member a group tells apart by type -- or ``None``
+        for the default :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
     @staticmethod
@@ -30286,7 +30979,7 @@ class ResIdentity(BaseResEdit):
         :class:`str`
             The unique id for the file
         """
-    def __init__(self, resModObj: typing.Any, createResModel: bool = True, fileOf: typing.Any = None) -> None:
+    def __init__(self, resModObj: typing.Any, createResModel: bool = True, fileOf: typing.Any = None, resType: typing.Any = None) -> None:
         ...
     def buildResModels(self: BaseResEdit, graph: typing.Any, ini: typing.Any = None, modType: typing.Any = None, resources: typing.Any = None, resourceFilter: typing.Any = None, modName: str = '', graphId: str = '', resModObj: typing.Any = None) -> None:
         """
@@ -30650,7 +31343,7 @@ class ResRegCollect(BaseIniGraphGroupEdit):
         Callable[[:class:`str`, :class:`str`, :class:`SectionIterData`], :class:`bool`]
             The predicate
         """
-    def __init__(self, srcRegs: typing.Any, resEdits: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, everyGroup: bool = False, extraResources: collections.abc.Sequence[str] | None = None) -> None:
+    def __init__(self, srcRegs: typing.Any, resEdits: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, everyGroup: bool = False, extraResources: collections.abc.Sequence[str] | None = None, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
         ...
     def clear(self) -> None:
         """
@@ -32860,6 +33553,68 @@ class TexFxLayout:
         Optional[:class:`str`]
             The call for that layout
         """
+    @staticmethod
+    def switches(normalMap: bool) -> list:
+        """
+        The register edits that move every TexFx call in a part onto the given layout's variant -- one :class:`RegNewVals` per
+        family, each rewriting only the calls :meth:`retarget` would
+        
+        Parameters
+        ----------
+        normalMap: :class:`bool`
+            Whether the layout is the one with a normal map at ``ps-t0``
+        
+        Returns
+        -------
+        List[:class:`RegNewVals`]
+            The edits, in TexFx's order
+        """
+class TexGuideGroupResource(IniGroupedResource, RemapIniResourceMixin):
+    """
+    
+    This class inherits from :class:`IniGroupedResource` and :class:`RemapIniResourceMixin`
+    
+    A group of textures where one GUIDES the edit of the others: its member of :attr:`guideType` -- eg. a slot's diffuse, read
+    as an input (:attr:`ResGroupCollect.inputResTypes`) -- is handed to every filter in :attr:`filters` as its guide
+    (:meth:`CppBaseTexFilter.setGuide`), and then every texture edit among its members (a :class:`RemapTexEditResource`) is
+    fixed. A light map's bands gated by the diffuse beside it is the case. A member several groups share
+    (:attr:`ResGroupCollect.perFileResTypes`) is written by the first group to fix it
+    
+    Parameters
+    ----------
+    name: :class:`str`
+        The name of the group
+    
+    guideType: :class:`str`
+        The :attr:`IniResource.type` of the member that guides
+    
+    filters: List[:class:`CppBaseTexFilter`]
+        The filters the guide is handed to
+    
+    isBuilt: :class:`bool`
+        Whether the group is ready to be fixed :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``True``
+        
+    """
+    def __init__(self, name: str, guideType: str, filters: list, isBuilt: bool = True) -> None:
+        ...
+    @property
+    def filters(self) -> list:
+        """
+        List[:class:`CppBaseTexFilter`]: The filters the guide is handed to
+        """
+    @filters.setter
+    def filters(self, arg0: list) -> None:
+        ...
+    @property
+    def guideType(self) -> str:
+        """
+        :class:`str`: The :attr:`IniResource.type` of the member that guides
+        """
+    @guideType.setter
+    def guideType(self, arg0: str) -> None:
+        ...
 class TexRegLayout:
     """
     
@@ -32868,7 +33623,7 @@ class TexRegLayout:
     ``NNFix`` and ``ORFix`` do not re-slot a register, they read a ROLE out of a fixed one (the normal map from ``ps-t0``, the
     diffuse from ``ps-t1``, the light map from ``ps-t2``), so a section handed to one has to have its textures there -- and a
     mod dumped straight from the game binds them in the game's order instead. Which texture is which comes from the resource
-    NAME (:class:`GIMIClassicFixer.RegValChecks`); a binding naming no role is left where it is
+    NAME (:class:`RegValChecks`); a binding naming no role is left where it is
         
     """
     class Roles:
@@ -34022,9 +34777,14 @@ class VGMergeComponentFiles:
     
     texcoordPath: :class:`str`
         This component's ``Texcoord.buf``
+    
+    vertexCount: :class:`int`
+        See :attr:`vertexCount` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``0``
         
     """
-    def __init__(self, spec: VGMergeComponentSpec, blendPath: str = '', positionPath: str = '', texcoordPath: str = '') -> None:
+    def __init__(self, spec: VGMergeComponentSpec, blendPath: str = '', positionPath: str = '', texcoordPath: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0) -> None:
         ...
     @property
     def blendPath(self) -> str:
@@ -34065,6 +34825,14 @@ class VGMergeComponentFiles:
         """
     @texcoordPath.setter
     def texcoordPath(self, arg0: str) -> None:
+        ...
+    @property
+    def vertexCount(self) -> int:
+        """
+        :class:`int`: The component's vertex count when its ``Blend.buf`` is not on disk yet (a game file downloaded only when the resources are fixed); ``0`` when unknown -- see :meth:`VGMergeGroupResource.vertexCount`
+        """
+    @vertexCount.setter
+    def vertexCount(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
         ...
 class VGMergeComponentSpec:
     """
@@ -34190,6 +34958,34 @@ class VGMergeGroupResource(IniGroupedResource, RemapIniResourceMixin):
     """
     def __init__(self, name: str, resources: typing.Any = None, components: typing.Any = None, objects: typing.Any = None, fixFunc: collections.abc.Callable[[IniGroupedResource], bool] | None = None, isBuilt: bool = True) -> None:
         ...
+    def addMember(self, component: str, resource: IniResource) -> None:
+        """
+        Takes a member a collect found as 'component''s file, so a group need not name its files: a component whose ``blend``,
+        ``position`` or ``texcoord`` path is empty takes the member of that :attr:`IniResource.type`, and an index buffer (type
+        ``buf``) not yet an object's becomes an object of its own, drawn from 'component' -- 2 bytes an index when its section
+        declares ``DXGI_FORMAT_R16_UINT`` (:attr:`IniResource.keys`). A path the group already gives is kept
+        
+        Parameters
+        ----------
+        component: :class:`str`
+            The source component the member belongs to
+        
+        resource: :class:`IniResource`
+            The member
+        """
+    def addResource(self, resType: typing.Any, resource: typing.Any) -> None:
+        """
+        Adds a member, and takes it as its component's file where the group's components do not name one -- the
+        component is the second name of 'resType', ``(iniIndex, component, object)`` (see :meth:`addMember`)
+        
+        Parameters
+        ----------
+        resType: Any
+            The member's resource type, as :class:`ResGroupCollect` hands it: ``(iniIndex, component, object)``
+        
+        resource: Any
+            The member
+        """
     def drawsOf(self, object: VGMergeObject) -> list[VGMergeDraw]:
         """
         The range each member of an object draws in the merged index buffer, in draw order: the members' index buffers are
@@ -34221,6 +35017,16 @@ class VGMergeGroupResource(IniGroupedResource, RemapIniResourceMixin):
         -------
         :class:`int`
             The index count, ``0`` when it is unknown
+        """
+    def vertexCount(self) -> int:
+        """
+        How many vertices the merged buffers hold: the sum over the components with a ``Blend.buf`` of its vertex count, read
+        off the file, else the component's :attr:`VGMergeComponentFiles.vertexCount`
+        
+        Returns
+        -------
+        :class:`int`
+            The vertex count
         """
     @property
     def components(self) -> list[VGMergeComponentFiles]:

@@ -68,6 +68,13 @@ class RegIfTemplateAddTest(BaseUnitTest):
         self.assertIsNone(edit.ifTemplate)
         self.assertEqual(edit.position, Position.Bottom)
         self.assertEqual(edit.key, "")
+        self.assertEqual(edit.templateVariable, "")
+
+    def test_init_templateVariable(self):
+        edit = FRB.RegIfTemplateAdd(position = Position.Top, templateVariable = "bound")
+        self.assertEqual(edit.templateVariable, "bound")
+        edit.templateVariable = "other"
+        self.assertEqual(edit.templateVariable, "other")
 
     def test_isSubclassOfBaseIniGraphEdit(self):
         self.assertTrue(issubclass(FRB.RegIfTemplateAdd, FRB.BaseIniGraphEdit))
@@ -95,6 +102,17 @@ class RegIfTemplateAddTest(BaseUnitTest):
         FRB.RegIfTemplateAdd(self._template(), Position.AfterKey, "match_first_index").edit(graph, None)
 
         self.compareList(self._shape(section), [(0, [("hash", "h"), ("match_first_index", "0")])] + self._BLOCK)
+
+    def test_edit_templateVariable_noListRunning_addsNothing(self):
+        # with a variable named, the template comes from the list running the edit: outside one, nothing is added --
+        # never the given template in its place
+        section = self._section()
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+        before = self._shape(section)
+
+        FRB.RegIfTemplateAdd(self._template(), Position.Top, templateVariable = "bound").edit(graph, None)
+
+        self.compareList(self._shape(section), before)
 
     def test_edit_afterKey_missingKey_leavesTheRootAlone(self):
         section = self._section()

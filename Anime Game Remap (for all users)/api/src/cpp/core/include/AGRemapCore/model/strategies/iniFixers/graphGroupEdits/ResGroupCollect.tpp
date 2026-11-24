@@ -432,12 +432,18 @@ namespace AGRemapCore {
 
                 std::string fileKey = resEdit.getFileId(resModObj, iterData.sectionName, part->id(), fileVal.first, val);
 
+                // what the section declaring the file says of it (its format, its stride), for the built resource
+                std::vector<std::pair<K, V>> keys;
+                for (const auto& item : part->items()) {
+                    keys.emplace_back(item.key, item.value);
+                }
+
                 // One group per CALL SITE of the file, not per file: each call site is rewritten to
                 // the replica its own group is given.
                 for (const auto& callQuery : callQueries) {
                     ResGroup resGroup;
                     resGroup.entries[resModObj] = ResGroupEntry{fileKey, iterData.rootSectionName,
-                                                                 callQuery.first->location, part->depth(), nullptr};
+                                                                 callQuery.first->location, part->depth(), nullptr, keys};
                     resGroup.query = callQuery.second;
                     resGroups.push_back(std::move(resGroup));
                 }
@@ -519,12 +525,18 @@ namespace AGRemapCore {
 
                 std::string fileKey = resEdit.getFileId(resModObj, iterData.sectionName, part->id(), fileVal.first, val);
 
+                // what the section declaring the file says of it (its format, its stride), for the built resource
+                std::vector<std::pair<K, V>> keys;
+                for (const auto& item : part->items()) {
+                    keys.emplace_back(item.key, item.value);
+                }
+
                 // Per CALL SITE of the file, as in collectAllResources.
                 for (const auto& callQuery : callQueries) {
                     const Z3Predicate& newQuery = callQuery.second;
 
                     bool added = false;
-                    ResGroupEntry entry{fileKey, iterData.rootSectionName, callQuery.first->location, part->depth(), nullptr};
+                    ResGroupEntry entry{fileKey, iterData.rootSectionName, callQuery.first->location, part->depth(), nullptr, keys};
 
                     for (std::size_t i = 0; i < resGroupsLen; ++i) {
                         if (!resGroups[i].query.has_value()) {
@@ -716,10 +728,22 @@ namespace AGRemapCore {
             tsl::ordered_map<std::string, long long> resSectionFreqs = currentSectionFreqs[resType];
             std::size_t graphCopyId = 0;
 
+            // a type written once per file takes one round: one copy of each section, one model per file, no replica
+            // id in either name (see perFileResTypes)
+            const bool perFile = perFileResTypes.count(resType) > 0;
+            if (perFile) {
+                for (auto it = resSectionFreqs.begin(); it != resSectionFreqs.end(); ++it) {
+                    it.value() = 1;
+                }
+                for (auto it = resFileFreqs.begin(); it != resFileFreqs.end(); ++it) {
+                    it.value() = 1;
+                }
+            }
+
             // One replica per round: every root section still owed a copy gets one, then every
             // owed count drops by one and the exhausted ones fall out.
             while (!resSectionFreqs.empty()) {
-                std::string graphId = getResGraphId(resGroupTypeId, resTypeId, graphCopyId);
+                std::string graphId = perFile ? std::string() : getResGraphId(resGroupTypeId, resTypeId, graphCopyId);
                 Graph* newGraph = graphGroups.deepcopyGraph(*graph, true, false);
 
                 if (resSectionFreqs.size() < newGraph->targetSectionNames().size()) {
@@ -736,11 +760,12 @@ namespace AGRemapCore {
                     // Captured rather than handed straight to the .ini file: a model only belongs to
                     // the .ini file once a group actually claims it (see connectResGroups).
                     ctx->beginCollectingResources();
+                    // an input is the file the mod names: no replica id in its name (see inputResTypes)
                     resEdit.buildResModels(*newGraph, *ctx, modName,
                                             [&resFileFreqs](const std::string&, const std::string& fileKey) {
                                                 return fileKeyExists(fileKey, resFileFreqs);
                                             },
-                                            graphId, &resType);
+                                            inputResTypes.count(resType) > 0 ? std::string() : graphId, &resType);
 
                     for (auto& built : ctx->takeCollectedResources()) {
                         collectedResources[built.first].push_back(CollectedResource{built.second, graphId});
@@ -749,7 +774,10 @@ namespace AGRemapCore {
                     ctx->endCollectingResources();
                 }
 
-                currentCombinedGraphs.emplace_back(newGraph, graphId);
+                // an input declares no replica of its section (see inputResTypes)
+                if (inputResTypes.count(resType) == 0) {
+                    currentCombinedGraphs.emplace_back(newGraph, graphId);
+                }
                 ++graphCopyId;
 
                 tsl::ordered_map<std::string, long long> remaining;
@@ -836,9 +864,20 @@ namespace AGRemapCore {
                 }
 
                 CollectedResource currentResource = resourcesIt->second.front();
-                collectedResources.at(fileKey).pop_front();
+                // a type written once per file is the same copy for every group (see perFileResTypes)
+                if (perFileResTypes.count(entryKey) == 0) {
+                    collectedResources.at(fileKey).pop_front();
+                }
 
                 resGroup.entries.at(entryKey).resource = currentResource.resource;
+                if constexpr (std::is_convertible_v<K, std::string> && std::is_convertible_v<V, std::string>) {
+                    if (currentResource.resource != nullptr) {
+                        currentResource.resource->keys.clear();
+                        for (const auto& [key, value] : resGroup.entries.at(entryKey).keys) {
+                            currentResource.resource->keys.emplace_back(key, value);
+                        }
+                    }
+                }
                 resGroupConnData.emplace_back(entryKey, currentResource);
             }
 
@@ -847,6 +886,10 @@ namespace AGRemapCore {
             }
 
             for (const auto& connEntry : resGroupConnData) {
+                // an input's references are left as the mod wrote them (see inputResTypes)
+                if (inputResTypes.count(connEntry.first) > 0) {
+                    continue;
+                }
                 const ResGroupEntry& groupEntry = resGroup.entries.at(connEntry.first);
 
                 auto newNamesIt = resCallNewNames.find(connEntry.first);
@@ -888,7 +931,7 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
-    std::vector<std::unique_ptr<IfTemplatePart>> ResGroupCollect<K, V, KeyHash, KeyEqual>::buildResIfCalls(
+    std::vector<std::unique_ptr<IfTemplatePart>> ResGroupCollect<K, V, KeyHash, KeyEqual>::buildResIfCalls(bool unconditional,
         const std::vector<std::pair<std::string, std::optional<Z3Predicate>>>& resCallers, const K& srcReg, int depth,
         Z3Context* targetZ3Ctx) const {
         // One entry per distinct section name, with every distinct call site's query OR'd together
@@ -948,6 +991,14 @@ namespace AGRemapCore {
                 continue;
             }
 
+            // a type written once per file binds its one copy in place: the same copy wherever the reference is reached
+            // (see perFileResTypes)
+            if (unconditional) {
+                std::vector<std::pair<K, V>> kvps{{srcReg, valOfSectionName(entry.first)}};
+                result.push_back(std::make_unique<ContentPart>(kvps, depth));
+                continue;
+            }
+
             std::string ifPredPartSpace(static_cast<std::size_t>(std::max(depth, 0)), '\t');
 
             // 'ifCtx' is only actually read by IfPredPart's constructor when 'query' isn't already
@@ -980,6 +1031,23 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::vector<std::unique_ptr<IfTemplatePart>> ResGroupCollect<K, V, KeyHash, KeyEqual>::splitIfContentPart(
         ContentPart& part, std::map<long long, std::vector<std::unique_ptr<IfTemplatePart>>>& ifPartsToAdd) {
+        // a reference rewritten with no condition (see perFileResTypes) is one line of the part's own depth: its value
+        // set in place, with no split
+        for (auto it = ifPartsToAdd.begin(); it != ifPartsToAdd.end();) {
+            ContentPart* single = it->second.size() == 1 ? dynamic_cast<ContentPart*>(it->second.front().get()) : nullptr;
+            if (single == nullptr || single->size() != 1 || single->depth() != part.depth()) {
+                ++it;
+                continue;
+            }
+            part.setValByInd(it->first, single->getByInd(0).second);
+            it = ifPartsToAdd.erase(it);
+        }
+        if (ifPartsToAdd.empty()) {
+            std::vector<std::unique_ptr<IfTemplatePart>> unsplit;
+            unsplit.push_back(part.clone());
+            return unsplit;
+        }
+
         std::vector<long long> inds;
         inds.reserve(ifPartsToAdd.size());
         for (const auto& entry : ifPartsToAdd) {
@@ -1070,7 +1138,8 @@ namespace AGRemapCore {
             Z3Context* targetZ3Ctx = (toGraph == nullptr) ? nullptr : toGraph->z3Ctx();
 
             newCallParts[location.srcModObj][location.sectionName].byPartId[location.partId][location.orderInd] =
-                buildResIfCalls(entry.second.resCallers, srcRegIt->second, entry.second.partDepth, targetZ3Ctx);
+                buildResIfCalls(perFileResTypes.count(location.resModObj) > 0, entry.second.resCallers, srcRegIt->second,
+                                entry.second.partDepth, targetZ3Ctx);
         }
 
         std::vector<GraphId> srcKeys;

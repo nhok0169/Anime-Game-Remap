@@ -22,7 +22,7 @@ shared with whoever handed it over. ``nullptr`` creates nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="66" column="29" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="66" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="67" column="29" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1a6c99b6a6689c9cf4f27cab9bebb35f49" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -42,7 +42,7 @@ so a creator shared with other resources is left as it was. **Default**: ``true`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="76" column="18" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="76" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="77" column="18" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1ae49a30b4bdc7f715cfad91adebd60923" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_tex_cache" kindref="compound">TexCache</ref> *</type>
@@ -62,7 +62,7 @@ The run&apos;s texture cache, or ``nullptr`` for none -- handed over by
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="86" column="22" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="86" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="87" column="22" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1a61e402278445b44c78c33a88351240f6" prot="public" static="no" mutable="no">
         <type>std::function&lt; bool(<ref refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a3ae12622b1ff0a4ee3bc3ceff06626eb" kindref="member">RemapTexAddResource</ref> &amp;)&gt;</type>
@@ -77,7 +77,7 @@ The run&apos;s texture cache, or ``nullptr`` for none -- handed over by
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="91" column="27" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="91" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="92" column="27" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1a1a89276cd64472806d89e52ec4bed401" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -108,6 +108,24 @@ The run&apos;s texture cache, or ``nullptr`` for none -- handed over by
         <inbodydescription>
         </inbodydescription>
         <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="68" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::IniResource::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>AGRemapCore::IniResource::keys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format`` or ``stride`` -- where the
+edit that collected it knew that `section`_ (:cpp:class:`ResGroupCollect` fills them); empty otherwise
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="77" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_logger" kindref="compound">BaseLogger</ref> &gt;</type>
@@ -147,7 +165,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="99" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="99" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="108" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="108" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -228,7 +246,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="55" column="13" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="51" bodyend="53"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="56" column="13" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="51" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1a7d17cf369ac570af546369d365f9c9f4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -260,7 +278,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="93" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="55" bodyend="57"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="94" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="55" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1a01ae377fc6942f1c198cf7179ca88cd4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -292,7 +310,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="94" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="59" bodyend="61"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="95" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="59" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1a324c28bf61ead4aede8b2ab16864f374" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -312,7 +330,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="99" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="63" bodyend="65"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="100" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="63" bodyend="65"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1a58614ca86474a67a17051cdf3ac36970" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -332,7 +350,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="104" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="67" bodyend="69"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="105" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="67" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1a8c7902eb77906d8172c3aa518907bd8b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -352,7 +370,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="109" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="71" bodyend="74"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="110" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="71" bodyend="74"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_tex_add_resource_1ad44cf0602859ab6337f3b16e58cb6cc2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -370,7 +388,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="116" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="87" bodyend="100"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="117" column="18" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="87" bodyend="100"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_ini_resource_1ae692ae425c1870f916320b252cbdc03b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -462,7 +480,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="125" column="26" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="76" bodyend="85"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="126" column="26" bodyfile="src/model/iniresources/RemapTexResource.cpp" bodystart="76" bodyend="85"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -533,7 +551,7 @@ Class for adding a brand new texture file used by the overall remap process
         <link refid="class_a_g_remap_core_1_1_tex_cache"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="43" column="5" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="43" bodyend="126"/>
+    <location file="include/AGRemapCore/model/iniresources/RemapTexResource.h" line="44" column="5" bodyfile="include/AGRemapCore/model/iniresources/RemapTexResource.h" bodystart="44" bodyend="127"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a3e3b89d95736e0eb21722c5df13e8fec" prot="protected" virt="virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>_fix</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a6c99b6a6689c9cf4f27cab9bebb35f49" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>compressAllowed</name></member>
@@ -544,6 +562,7 @@ Class for adding a brand new texture file used by the overall remap process
       <member refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a58614ca86474a67a17051cdf3ac36970" prot="public" virt="virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>fixIsFixed</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_1ae692ae425c1870f916320b252cbdc03b" prot="public" virt="virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>hasRequired</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_1afc90663901f0b75b66b12b3ecef924ca" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>IniResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>keys</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>logger</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a3ae12622b1ff0a4ee3bc3ceff06626eb" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>RemapTexAddResource</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a7d17cf369ac570af546369d365f9c9f4" prot="public" virt="virtual"><scope>AGRemapCore::RemapTexAddResource</scope><name>srcEncounteredError</name></member>

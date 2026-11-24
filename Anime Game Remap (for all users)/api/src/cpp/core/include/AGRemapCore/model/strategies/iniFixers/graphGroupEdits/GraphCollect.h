@@ -325,6 +325,23 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Whether in every state of 'where' some row of 'rows' holds -- eg. whether lines written at the top of a
+             `section`_, each under its own ``if``, bind something in every state the `section`_ draws in
+             (:cpp:func:`IniSectionGraph::usedWhere`). A row with no condition holds in every state. A row whose
+             condition belongs to another :cpp:class:`Z3Context` than 'where' (than the first row with a condition,
+             with no 'where') cannot be compared, and holds in none
+             @endrst
+             *
+             * @param rows The values, each with its condition
+             * @param where The states asked about, or ``std::nullopt`` for every state
+             *
+             * @return Whether they cover them
+             */
+            static bool covers(const std::vector<Row>& rows, const std::optional<Z3Predicate>& where = std::nullopt);
+
+            /**
+             * @brief
+             @rst
              The distinct states several branched values can be in together: starting from one state with no
              condition, each list of more than one row splits every state by the rows whose conditions can hold with
              it (the two conditions combined and simplified), and a state no row of a list splits is kept as it is.
@@ -341,6 +358,30 @@ namespace AGRemapCore {
              * @return The states, each a condition -- or a single ``std::nullopt`` when nothing branches
              */
             static std::vector<std::optional<Z3Predicate>> states(const std::vector<const std::vector<Row>*>& lists, Z3Context* z3Ctx);
+
+            /**
+             * @brief
+             @rst
+             The lines of 'rows' written back as a `section`_: each row's ``key = value``, in order, under an ``if`` of its
+             condition (:cpp:func:`IfPredPart::getIfPredStr`), consecutive rows of one condition in one ``if`` block. A row
+             with no condition, or one that holds in every state, is written with no ``if`` :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             The inverse of a collect with \ref withConditions: what a mod writes under its ``if`` blocks, carried
+             somewhere else under the same states -- eg. lines put at the top of another `section`_ with
+             :cpp:class:`RegIfTemplateAdd`. A row can be made rather than collected (:cpp:func:`GraphCollectRow::conditioned`)
+             @endrst
+             *
+             * @param rows The lines, each with its condition
+             * @param z3Ctx The context the written ``if`` lines are parsed in -- it must outlive the result
+             * @param name The name of the `section`_. **Default**: ``""``
+             *
+             * @throws std::invalid_argument A condition with no ``.ini`` predicate equivalent
+             *
+             * @return The `section`_
+             */
+            static std::unique_ptr<IfTemplate<K, V, KeyHash, KeyEqual>> templateOf(const std::vector<Row>& rows, Z3Context& z3Ctx,
+                                                                                  std::string name = "");
 
             /**
              * @brief Empties \ref rows

@@ -37,6 +37,28 @@
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="163" column="42"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1a5e0d2464aebdc217fa20760f863d0bba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::GraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::PartEdit::setRunVariables</definition>
+        <argsstring>(const GraphEditVariables *variables)</argsstring>
+        <name>setRunVariables</name>
+        <qualifiedname>AGRemapCore::GraphGroupEdit::PartEdit::setRunVariables</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_part_edit_1a3f9c22c7405778ae36fbde71eabf7d77">setRunVariables</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_reg_part_edit_1a70eb56e05e67464148c2e60d8f1bd06e">setRunVariables</reimplementedby>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables" kindref="compound">GraphEditVariables</ref> *</type>
+          <declname>variables</declname>
+        </param>
+        <briefdescription>
+<para>Hands the edit the variables of the list it runs in (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" kindref="member">BaseIniPartEdit::runVariables</ref></computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>No-op by default </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="168" column="34" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" bodystart="168" bodyend="168"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1ad1ceace82c57b3811b1e8f1c9d501a37" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_group_edit_1a5430877519d5654aa1cddfa78402b65d" kindref="member">Graph</ref> *</type>
         <definition>virtual Graph * AGRemapCore::GraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::PartEdit::editGraph</definition>
@@ -160,7 +182,7 @@ The resulting graph. Normally &apos;graph&apos; itself; an edit that genuinely p
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="203" column="35"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="208" column="35"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1a27fc5766af8ba9a084eb955a9e861fce" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -252,7 +274,7 @@ The resulting graph. Normally &apos;graph&apos; itself; an edit that genuinely p
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="217" column="34"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="222" column="34"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -294,11 +316,12 @@ One edit in a graph&apos;s edit list :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br 
         </childnode>
       </node>
     </inheritancegraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="156" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" bodystart="156" bodyend="219"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="156" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" bodystart="156" bodyend="224"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1ad1ceace82c57b3811b1e8f1c9d501a37" prot="public" virt="pure-virtual"><scope>AGRemapCore::GraphGroupEdit::PartEdit</scope><name>editGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1a27fc5766af8ba9a084eb955a9e861fce" prot="public" virt="pure-virtual"><scope>AGRemapCore::GraphGroupEdit::PartEdit</scope><name>editPart</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1aaa8b58ff271447547456430446de500d" prot="public" virt="pure-virtual"><scope>AGRemapCore::GraphGroupEdit::PartEdit</scope><name>kind</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1a5e0d2464aebdc217fa20760f863d0bba" prot="public" virt="virtual"><scope>AGRemapCore::GraphGroupEdit::PartEdit</scope><name>setRunVariables</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1a5655970b449b654d2b10c4ef85d24d66" prot="public" virt="virtual"><scope>AGRemapCore::GraphGroupEdit::PartEdit</scope><name>~PartEdit</name></member>
     </listofallmembers>
   </compounddef>

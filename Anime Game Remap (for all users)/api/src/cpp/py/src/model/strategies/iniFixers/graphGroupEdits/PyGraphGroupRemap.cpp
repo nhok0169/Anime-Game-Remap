@@ -14,9 +14,12 @@
 #include "PyGraphGroupRemap.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
+
+#include <pybind11/stl.h>
 
 
 namespace {
@@ -103,14 +106,27 @@ remap: Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], List[Union[Tuple[:c
         #. An optional rename function if the tuple has 4 values. The rename function takes in the old name of the `section`_
         #. An optional flag, the 5th value: ``True`` makes the target a copy in EVERY group there is, once
            every other target has made the groups it makes
+
+onlyWhen: :class:`str`
+    See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
     // py::init(factory) rather than py::init<py::object>(): the core class owns std::function
     // members, and a factory returning a unique_ptr avoids ever needing to move-construct the
     // class itself -- see PyRegAdd.cpp's identical note.
-    cls.def(py::init([](py::object remap) {
-        return std::make_unique<PyGraphGroupRemap>(parseRemap(remap));
-    }), py::arg("remap"));
+    cls.def(py::init([](py::object remap, std::string onlyWhen, std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
+        auto edit = std::make_unique<PyGraphGroupRemap>(parseRemap(remap));
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
+        return edit;
+    }), py::arg("remap"), py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none());
 
     cls.def_property("remap", [](const PyGraphGroupRemap &self) {
         return remapToPy(self);

@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegFillMissing.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
 
@@ -41,7 +42,12 @@ namespace AGRemapCore {
         (void)modName;
         (void)keysToTrack;
 
-        if (ifTemplate == nullptr || ifTemplate->parts().empty()) {
+        // templateVariable: this run's template, in place of the given one
+        const Section* added = ifTemplate;
+        if (!templateVariable.empty()) {
+            added = this->runVariables == nullptr ? nullptr : this->runVariables->template find<Section>(templateVariable);
+        }
+        if (added == nullptr || added->parts().empty()) {
             return graph;
         }
 
@@ -181,7 +187,7 @@ namespace AGRemapCore {
             }
 
             std::vector<std::unique_ptr<IfTemplatePart>> block;
-            for (const auto& part : ifTemplate->parts()) {
+            for (const auto& part : added->parts()) {
                 if (const auto* content = dynamic_cast<const ContentPart*>(part.get())) {
                     std::unique_ptr<ContentPart> copy = content->clone(true);
                     copy->setDepth(content->depth() + depth);

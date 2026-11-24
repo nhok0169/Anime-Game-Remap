@@ -33,8 +33,8 @@ parse.components = [
     P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0"),
                                                          P.Slot("B", "53631", "ps-t1", "ps-t2", "ps-t0"),
                                                          P.Slot("C", "67374", "ps-t0", "ps-t1", "")]),
-    P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0", "Body;A")]),
-    P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", "ps-t0", "ps-t1", "", "Body;A")])]
+    P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", "ps-t1", "ps-t2", "ps-t0", ("Body", "A"))]),
+    P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", "ps-t0", "ps-t1", "", ("Body", "A"))])]
 
 # Which of Yelan's objects each slot is drawn through: Body A her body, B her jewellery (extra), C her dress, and the Bang
 # and the Eye both her head -- the Eye, a second slot on the head, from a copy of the .ini

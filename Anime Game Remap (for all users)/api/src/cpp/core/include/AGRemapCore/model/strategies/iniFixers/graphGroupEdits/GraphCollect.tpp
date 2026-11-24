@@ -15,11 +15,16 @@
 // ##### EndCredits
 
 #include <algorithm>
+#include <memory>
+#include <stdexcept>
 #include <tsl/ordered_map.h>
 #include <type_traits>
 #include <utility>
 
 #include "AGRemapCore/constants/IfPredPartType.h"
+#include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/model/iftemplate/IfContentPart.h"
+#include "AGRemapCore/model/iftemplate/IfTemplate.h"
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
@@ -232,6 +237,77 @@ namespace AGRemapCore {
         }
 
         return false;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    bool GraphCollect<K, V, KeyHash, KeyEqual>::covers(const std::vector<Row>& rows, const std::optional<Z3Predicate>& where) {
+        std::optional<Z3Predicate> anchor = where;                      // the context the conditions are compared in
+        std::optional<Z3Predicate> held;                                // the states some row holds in
+        for (const Row& row : rows) {
+            if (!row.condition.has_value()) {
+                return true;
+            }
+            if (!anchor.has_value()) {
+                anchor = *row.condition;
+            }
+            if (!row.condition->sameContext(*anchor)) {
+                continue;
+            }
+            held = held.has_value() ? (*held | *row.condition) : *row.condition;
+        }
+
+        if (!held.has_value()) {
+            return where.has_value() && !where->isSatisfiable();
+        }
+        return !(where.has_value() ? (*where & !*held) : !*held).isSatisfiable();
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::unique_ptr<IfTemplate<K, V, KeyHash, KeyEqual>> GraphCollect<K, V, KeyHash, KeyEqual>::templateOf(
+            const std::vector<Row>& rows, Z3Context& z3Ctx, std::string name) {
+        std::vector<std::unique_ptr<IfTemplatePart>> parts;
+        std::optional<std::string> open;                 // the condition of the `if` block open, as written
+        std::vector<std::pair<K, V>> lines;              // the run of lines not yet made a part
+
+        const auto flush = [&]() {
+            if (!lines.empty()) {
+                parts.push_back(std::make_unique<IfContentPart<K, V, KeyHash, KeyEqual>>(lines, open.has_value() ? 1 : 0));
+                lines.clear();
+            }
+        };
+        const auto close = [&]() {
+            flush();
+            if (open.has_value()) {
+                parts.push_back(std::make_unique<IfPredPart>("endif", IfPredPartType::EndIf, z3Ctx));
+                open.reset();
+            }
+        };
+
+        for (const Row& row : rows) {
+            std::optional<std::string> when;
+            if (row.condition.has_value() && (!*row.condition).isSatisfiable()) {
+                when = IfPredPart::getIfPredStr(*row.condition);
+                if (!when.has_value()) {
+                    throw std::invalid_argument("GraphCollect::templateOf: a condition with no .ini predicate: " +
+                                                row.condition->toString());
+                }
+            }
+            if (when != open) {
+                close();
+                if (when.has_value()) {
+                    parts.push_back(std::make_unique<IfPredPart>("if " + *when, IfPredPartType::If, z3Ctx));
+                    open = when;
+                }
+            }
+            lines.emplace_back(row.key, row.value);
+        }
+        close();
+
+        IfTemplateRunConfig<K, V> runConfig{IniKeywords::Run, [](const V& val) { return val; },
+                                            [](const std::string& section) { return section; }};
+        return std::make_unique<IfTemplate<K, V, KeyHash, KeyEqual>>(std::move(parts), std::move(runConfig), std::move(name));
     }
 
 

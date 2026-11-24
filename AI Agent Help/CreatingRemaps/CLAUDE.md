@@ -239,6 +239,100 @@ two others: BennettAdventure1's collision suffixes, as above).
 layout (the "bug both reproduce" above); and a mod binding its textures through `Resource\GIMI\NormalMap = ...` lines
 (CharlotteHurlock2) has nothing to borrow with downloads off.
 
+**THEN REVIEW EPOCHS, BEFORE ANY MORE SKINS (the maintainer, 2026-11-20).** The acceptance lists exist to show that the
+refactor SIMPLIFIED -- simplicity and transparency -- and the maintainer still saw ad hoc functions. So: an independent,
+read-only review agent, epoch after epoch until one finds nothing; then the other skins; then in-game epochs until every mod
+renders as it did. **Epoch 1** found four bugs and ten simplicity faults, all fixed (the maintainer chose the two API
+additions and kept one file per skin):
+
+* bugs, both languages unless noted: the merged vertex count read only the FIRST component's blend toggles -- a component
+  toggling its own buffers left vertices unskinned; it is the maximum over `GraphCollect::states` of every component's
+  blends now. The ib format lookup was case-sensitive (`resourceNamed` now). In the Python lists: the fix-library check was
+  case-sensitive (`GIMIFixer.isFixLibraryCall` is bound), and a recolour written `this = ref Resource...` broke the
+  download name (a file's `resource` is its own field, as in C++).
+* **`GIMISectionClassifier::literalIndexToModObj`**: a skin's slot is classified directly by its component's ib hash and its
+  LITERAL `match_first_index` (and `identityOf` writes both) -- the lists and the C++ parser had classified by hash and then
+  rewritten `(component, "ib")` into a slot by string-matching the index. Slot indices stay out of `IndexData` for the
+  version-bucket reason above.
+* **`IniFile::adoptions` / `givenAway`** (identities, bindsBuffers): the cross-file adoption -- an object a linked `.ini`
+  draws, copied into the file that binds the buffers -- that every list (Keqing and Ayaka too) and both C++ parsers wrote
+  by hand, ~60 lines each, one of them re-reading its file from disk. Generic: an identity is the KVPs a section carries.
+* the C++ `componentList`'s decisions are named variables (`GraphVarApply` into `fixVariables()`: `normalLayout`, `byName`,
+  `ownFix`), as the lists' are, so a `withList` rewrite can read or replace them. **`TemplateFixer` does not file a step's
+  result into the parse data** (its `applyGraphGroupEdits` override lost what `GIMIFixer`'s does), so `componentList` reads
+  `fixRows` off the collect itself -- changing that reaches every compiled fixer, WWMI included, and is left for its own change.
+* the lists: data as named tuples (`Component`, `Slot`, `File`, shaped like the C++ structs), the skin parser files its
+  `downloads` and filters an adopted recolour in `adoptedRefs` where the C++ does, `TexFxLayout.switches` and
+  `DownloadTools.bufResourceKVPs` / `ibResourceKVPs` are bound and used. The three skin lists are one list under three data
+  blocks, kept in lockstep by `Tools/Misc/Diagnostics/listLockstep.py`.
+
+Checked: the C++ fix equals every list on 192 runs (the 190 identical plus BennettAdventure1's collision suffixes); sweep
+against slice B 552 synthetic + 132 real SAME; Unit Tester 3066 OK; the reviewer's toggled-Bangs reproduction now draws the
+32274 vertices its largest merge writes.
+
+**Epoch 2** found a bug both languages shared and listAB could not see: a 16-bit index buffer ADOPTED from a linked `.ini`
+was merged as 32-bit (half its indices lost), because the format was read from the file's own sections and an adopted
+resource lives only in the parse data. Fixed with **`IniFile::resourceKVPs(binding, elsewhere)`** -- a binding's resource
+keys from its section, else from resources declared elsewhere (the downloads and adoptions a parser filed) -- which every
+`fileOf` / `formatOf` reads now. And **`IniFile::adoptions` rewrites an adopted resource's `filename =` from the adopting
+file's folder** when the linked `.ini` sits in another. The rest (the maintainer chose each): the classifier is
+COMPONENT-AWARE (`GIMISectionClassifier::modTypeHashKeyToModObj`: objects per mod type name, asked in order;
+`literalIndexToModObj` is keyed by the object a hash identifies now, so two components' slots at index `0` cannot collide;
+`hashOnlyModObj(hash)` answers "is this her position" for `bindsPosition`), so one classifier serves a skin and three
+hand loops went; `componentList` declares downloads with the same generic edits as the lists, in record order, so the A/B
+is BYTE-identical now (the classic list still calls `GIMISteps::declareDownloads`); the give-away is a visible step
+(`givenAway`, then `giveAway`: a `GraphGroupRemap` of those objects to nothing), and a donor is a `(component, slot)` pair
+in the lists. **`giSynthCorpus.py` builds `Split` / `SplitLinked` for skins too now** (the last component's slot in a
+sibling) -- the corpus had no skin split across files, which is why the 16-bit bug went unseen. Checked: 198 of 204 list
+runs byte-identical; the other six are the unlinked `Split` cases and BennettAdventure1, where two files of one mod each
+merge buffers in one run and the names' counter differs (same contents, same draws by `fixDrawTable.py`); sweep against
+epoch 1 568 synthetic + 132 real SAME; Unit Tester 3071 OK.
+
+**Epoch 3** found the last CONTRACT layer: the fixer still asked `GIMISteps` for the files to declare, so what the parser
+handed the fixer was a C++ record, not a list step anyone could read (the maintainer: "Why do you still have GIMISteps,
+does that not break transparency"). Now the fixer reads the parser's two visible variables -- **`GIMIClassicParser::FilesVar`**
+(`"files"`; a file with an empty `resource` is a game file to download, filled objects first) and
+**`AdoptedRefsVar`** (`"adoptedRefs"`, the linked `.ini`'s resources it adopted) -- and declares them with the same
+`ResRegCollect` + `FileDownloadCreate` + `GraphCreate` the lists use, in both lists of `GIMIClassicFixer`. The skin parser is
+its own function now, **`GIMIClassicParser::componentParser`** (bound; the three skin rows call it, `parser` is classic
+only). **`RegFillMissing`'s settings are constructor arguments** (`coverOnlyUncovered`, `everyMissingPart`, `skipWhen`,
+`bindBefore`; core and binding), never properties set after. With downloads OFF, a skin component the mod lacks is LEFT
+OUT of the merge (the maintainer's choice) rather than merged as an empty member. And **`IniFile::givenAway` is exactly
+what a linked file's `adoptions` take from this one** (`Adoption::source`, compared by path); `adoptions` skips a linked
+file that draws the buffers itself. Its first build drew the body TWICE in all 47 `SplitLinked` folders (adopted by the
+main file and still drawn by `Side.ini`), and a unit test said why: **the `IniFile`s an `IniSharedState` holds have no
+`sharedState` of their own** (a pointer back would be an ownership cycle), so a linked file asked for ITS adoptions saw no
+links and answered nothing. `givenAway` asks this file's state for the sibling's links instead (a file-local
+`adoptionsAmong(adopter, linked, ...)` serves both). Any code that calls a method on a state's file which itself reads
+`linkedInis()` has the same trap.
+
+**Epoch 4** found one bug in both languages: with downloads off, a component left out of the merge still listed its
+slots' index buffers, so `VGComponentMerge` threw on a member it was not merging (a mod with its own Bang `ib` over the
+game's Bang buffers wrote no merged buffers at all) -- a slot is merged only with its component now. The rest made the
+two languages say the same thing once: the classic lists declare downloads from the parser's `files` (filled objects
+first, as `GIMIClassicFixer` does) where they had re-read their own table; a download's resource name and URL are
+`GIMIClassicParser::File::reference(source)` / `url()`, which the parser references and the fixer declares by (it was
+built twice); `Slot::donor` is a `(component, slot)` pair; `GIMISectionClassifier` takes `modTypeHashKeyToModObj` /
+`literalIndexToModObj` and `RegFillMissing` takes `coverRegs` / `onlyWhenAbsent` / `countMissingElse` as constructor
+arguments; `IniKeywords::FormatR32UInt` / `OverrideByteStride` / `OverrideVertexCount` are new; Python's
+`IniFile.adoptions` gives each adoption's source path (a third element); and the lists resolve an `.ini` path with
+`FileService.absPathOfRelPath`, which reads a `.\..\x` Windows path on Linux too. The classic `parser()` lost the skin
+branches it kept after the split. NOT done, by the maintainer's earlier choice ("Write it out in C++ too"): sharing the
+~200 lines `parser()` and `componentParser()` repeat -- each list stays readable top to bottom.
+
+**Epoch 5** found one regression of epoch 4's own: moving `RegFillMissing`'s settings into its constructor passed
+`false` for the classic `fill`'s `dependOnDownload` (it was `file.resource.empty()`, and the Python lists still passed
+`True`), which only `--download Always` can see -- a fill that depends on a download normalises the graph first. The
+sweeps run with downloads normal, so none saw it; the list A/B now runs `Always` as well as `Normal` and `Disabled`. The
+rest was a contract and a hidden rule. The fixer read a THIRD piece of parser data, the `collect` step's rows, to put the
+files of the objects the mod has sections of first; that order is now the parser's last filter, `filledFirst`, so
+`FilesVar` is the whole contract with `AdoptedRefsVar` and a rewrite that drops `collect` cannot silently reorder the
+downloads (`filesOf` keeps each object's own order, so nothing the fill writes moves). And the skin's `drawsMesh` hid
+"a recolour only draws the whole skin" as an exception inside a filter: it is its own decision now, `recolourOnly`
+(`GIMIClassicParser::RecolourOnlyVar`, the same meaning `bindingParser`'s has), which `drawsMesh` reads. The classic lists
+build their resource keys with `DownloadTools::bufResourceKVPs` / `ibResourceKVPs` as the C++ does, and name their
+download folder once (`FOLDER, VERSION, PREFIX`).
+
 **What it took in the API, all general:**
 
 * **`ResGroupCollect.optionalResTypes`** (core and binding, a constructor argument): a resource type a group may lack. A

@@ -292,6 +292,78 @@ filename = somefileRikaRemapBlend_HHn.buf
 ; --------------------------------------------"""]]
 ])
 
+    # perFileResTypes: a resource type of one replica per FILE -- every group that reaches it shares it, so it is named
+    # with no replica id and its references are rewritten in place, with no condition of their own
+    def test_perFileResTypes_oneReplicaPerFile_referencesRewrittenInPlace(self):
+        self._checkEditBuffersOnly([
+["""
+[TextureOverrideRaidenBlend]
+if $x == 1
+    vb1 = Resource1
+else
+    vb1 = Resource1
+endif
+
+[TextureOverrideRaidenHead]
+headPs0 = Resource2
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = somefile.buf
+""", 2, ["""
+[TextureOverrideRaidenBlend]
+if $x == 1
+    vb1 = Resource1
+else
+    vb1 = Resource1
+endif
+
+[TextureOverrideRaidenHead]
+headPs0 = Resource2
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = somefile.buf
+
+; --------------- Raiden Remap ---------------
+; Raiden remapped by Albert Gold#2696 and NK#1321. If you used it to remap your Raiden mods pls give credit for "Albert Gold#2696" and "Nhok0169"
+; Thank nguen#2011 SilentNightSound#7430 HazrateGolabi#1364 for support
+
+[TextureOverrideRaidenBlend]
+if $x == 1
+	vb1 = Resource1RikaRemapBlend
+else
+	vb1 = Resource1RikaRemapBlend
+endif
+
+[TextureOverrideRaidenHead]
+if $x == 1
+	headPs0 = Resource2RikaRemapBlend0_0_1_0
+endif
+if !($x == 1)
+	headPs0 = Resource2RikaRemapBlend0_0_1_1
+endif
+
+[Resource1RikaRemapBlend]
+filename = someRikaRemapBlend.buf
+
+[Resource2RikaRemapBlend0_0_1_0]
+filename = somefileRikaRemapBlend_Fz6.buf
+
+[Resource2RikaRemapBlend0_0_1_1]
+filename = somefileRikaRemapBlend_HHn.buf
+
+; --------------------------------------------"""]]], perFileResTypes = {(0, "", "remapBlend")})
+
+    def test_perFileResTypes_property_roundTrips(self):
+        collect = FRB.ResGroupCollect(["OG"], {}, {}, {}, perFileResTypes = [(0, "", "remapBlend")])
+        self.assertEqual(collect.perFileResTypes, {(0, "", "remapBlend")})
+        self.assertEqual(FRB.ResGroupCollect(["OG"], {}, {}, {}).perFileResTypes, set())
+
     def test_editResourceInSeveralGroups_everyReplicaWritten(self):
         self._checkEditBuffersOnly([
 ["""
@@ -362,7 +434,7 @@ filename = somefile2RikaRemapBlend_Fz6.buf
 ; --------------------------------------------"""]]
 ])
 
-    def _checkEditBuffersOnly(self, tests):
+    def _checkEditBuffersOnly(self, tests, perFileResTypes = None):
         self.create()
         self._fixer.graphGroupEdits = [FRB.ResGroupCollect(["OG"],
                                                            {(0, "", "remapBlend"): {(0, "head", ""): "headVb1", (0, "body", ""): "bodyVb1", (0, "", "blend"): "vb1"},
@@ -370,7 +442,7 @@ filename = somefile2RikaRemapBlend_Fz6.buf
                                                            {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))},
                                                             (0, "", "remapNormalTex"): {"OG": FRB.RemapBlendReplace((0, "", "remapNormalTex"))}},
                                                            {"OG": FRB.IniGroupedResBuilder(FRB.RemapIniGroupedResource, args = ["testResGroup"])},
-                                                           id = 0)]
+                                                           id = 0, perFileResTypes = perFileResTypes)]
 
         for iniTxt, expectedResourceCount, expectedIniTxt in tests:
             self.clearHashStates()

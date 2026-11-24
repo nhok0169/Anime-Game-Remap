@@ -47,6 +47,11 @@ namespace AGRemapCore {
             std::string guide;
 
             /**
+             * @brief Sets #guide
+             */
+            void setGuide(const std::string& path) override { guide = path; }
+
+            /**
              * @brief The guide's channel that chooses the factor: 0 (R) to 3 (A). **Default**: 0
              */
             int channel = 0;

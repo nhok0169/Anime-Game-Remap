@@ -70,6 +70,15 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format`` or ``stride`` -- where the
+             edit that collected it knew that `section`_ (:cpp:class:`ResGroupCollect` fills them); empty otherwise
+             @endrst
+             */
+            std::vector<std::pair<std::string, std::string>> keys;
+
+            /**
+             * @brief
+             @rst
              Where this resource reports progress and problems, or ``nullptr`` for nowhere
              :raw-html:`<br />` :raw-html:`<br />`
 

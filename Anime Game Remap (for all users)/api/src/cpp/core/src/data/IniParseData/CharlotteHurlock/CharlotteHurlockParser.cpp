@@ -37,27 +37,27 @@ namespace AGRemapCore {
         body.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBody);
         body.texcoordStride = 20;
         body.vertexCount = 30214;
-        body.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", ""},
-                      {"B", "53529", "ps-t1", "ps-t2", "ps-t0", ""},
-                      {"C", "99756", "ps-t0", "ps-t1", "", "Body;B", true},
-                      {"D", "103914", "ps-t1", "ps-t2", "ps-t0", "Body;A", true}};
+        body.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0"},
+                      {"B", "53529", "ps-t1", "ps-t2", "ps-t0"},
+                      {"C", "99756", "ps-t0", "ps-t1", "", {"Body", "B"}, true},
+                      {"D", "103914", "ps-t1", "ps-t2", "ps-t0", {"Body", "A"}, true}};
 
         GIMIClassicParser::Component bangs{};
         bangs.name = "Bangs";
         bangs.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBangs);
         bangs.texcoordStride = 12;
         bangs.vertexCount = 1840;
-        bangs.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", "Body;A", true}};
+        bangs.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", {"Body", "A"}, true}};
 
         GIMIClassicParser::Component eyes{};
         eyes.name = "Eyes";
         eyes.modTypeName = ModTypeIdTools::getName(ModTypeId::CharlotteHurlockEyes);
         eyes.texcoordStride = 12;
         eyes.vertexCount = 120;
-        eyes.slots = {{"A", "0", "ps-t0", "ps-t1", "", "Body;B", true}};
+        eyes.slots = {{"A", "0", "ps-t0", "ps-t1", "", {"Body", "B"}, true}};
 
         config.components = {std::move(body), std::move(bangs), std::move(eyes)};
-        return GIMIClassicParser::parser(std::move(config));
+        return GIMIClassicParser::componentParser(std::move(config));
     }
 
 

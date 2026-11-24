@@ -60,14 +60,38 @@ iniIndices: Optional[List[:class:`int`]]
     The .ini indices of the groups to remove, or ``None`` for every group :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+onlyWith: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+    See :attr:`onlyWith` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+onlyWithout: Optional[List[Tuple[:class:`str`, :class:`str`]]]
+    See :attr:`onlyWithout` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+onlyWhen: :class:`str`
+    See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
-    cls.def(py::init([](py::object iniIndices, py::object onlyWith, py::object onlyWithout) {
+    cls.def(py::init([](py::object iniIndices, py::object onlyWith, py::object onlyWithout, std::string onlyWhen,
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
         auto edit = std::make_unique<PyGraphGroupRemove>(iniIndicesOf(iniIndices));
         edit->onlyWith = PyIniGraphGroups::modObjsFromPy(onlyWith);
         edit->onlyWithout = PyIniGraphGroups::modObjsFromPy(onlyWithout);
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
         return edit;
-    }), py::arg("iniIndices") = py::none(), py::arg("onlyWith") = py::none(), py::arg("onlyWithout") = py::none());
+    }), py::arg("iniIndices") = py::none(), py::arg("onlyWith") = py::none(), py::arg("onlyWithout") = py::none(),
+        py::arg("onlyWhen") = "", py::arg("onlyWhenKey") = py::none());
 
     cls.def_property("iniIndices", [](const PyGraphGroupRemove &self) {
         return self.iniIndices.has_value() ? py::object(py::cast(*self.iniIndices)) : py::none();

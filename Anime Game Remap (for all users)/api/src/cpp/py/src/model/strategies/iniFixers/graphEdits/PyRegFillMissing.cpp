@@ -234,14 +234,74 @@ keysToTrack: Optional[Set[:class:`str`]]
     If this value is ``None``, then **every** key is tracked :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+coverOnlyUncovered: :class:`bool`
+    See :attr:`coverOnlyUncovered` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+everyMissingPart: :class:`bool`
+    See :attr:`everyMissingPart` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+skipWhen: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`skipWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+bindBefore: Optional[:class:`str`]
+    See :attr:`bindBefore` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+coverRegs: List[:class:`str`]
+    See :attr:`coverRegs` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+onlyWhenAbsent: :class:`bool`
+    See :attr:`onlyWhenAbsent` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+countMissingElse: :class:`bool`
+    See :attr:`countMissingElse` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+valueVariable: :class:`str`
+    See :attr:`valueVariable` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
     )doc");
 
     // py::init(factory) rather than py::init<...>(): the core class owns std::function members
     // through its own and its base's typedefs, and a factory returning a unique_ptr avoids ever
     // needing to move-construct the class itself -- see PyGraphRemove.cpp's identical note.
     cls.def(py::init([](std::string reg, py::object fillMissing, py::object fillMode, bool dependOnDownload,
-                        bool trackKeys, py::object keysToTrack) {
+                        bool trackKeys, py::object keysToTrack, bool coverOnlyUncovered, bool everyMissingPart,
+                        py::object skipWhen, py::object bindBefore, py::object coverRegs, bool onlyWhenAbsent,
+                        bool countMissingElse, std::string valueVariable) {
         auto edit = std::make_unique<PyRegFillMissing>(std::move(reg));
+        edit->valueVariable = std::move(valueVariable);
+        edit->coverOnlyUncovered = coverOnlyUncovered;
+        edit->everyMissingPart = everyMissingPart;
+        edit->onlyWhenAbsent = onlyWhenAbsent;
+        edit->countMissingElse = countMissingElse;
+        if (!coverRegs.is_none()) {
+            edit->coverRegs = coverRegs.cast<std::vector<std::string>>();
+        }
+        if (!skipWhen.is_none()) {
+            py::sequence kvp = skipWhen.cast<py::sequence>();
+            if (kvp.size() != 2) {
+                throw py::type_error("'skipWhen' must be a (key, value) tuple or None");
+            }
+            edit->skipWhen = std::make_pair(py::str(kvp[0]).cast<std::string>(), py::str(kvp[1]).cast<std::string>());
+        }
+        if (!bindBefore.is_none()) {
+            edit->bindBefore = py::str(bindBefore).cast<std::string>();
+        }
         // an omitted 'fillMode' is RegFillMissingMode.FillMissing
         edit->fillMode = fillMode.is_none() ? AGRC::RegFillMissingMode::FillMissing : toRegFillMissingMode(fillMode);
         edit->dependOnDownload = dependOnDownload;
@@ -250,7 +310,16 @@ keysToTrack: Optional[Set[:class:`str`]]
         setFillMissing(*edit, fillMissing);
         return edit;
     }), py::arg("reg"), py::arg("fillMissing"), py::arg("fillMode") = py::none(), py::arg("dependOnDownload") = false,
-        py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none());
+        py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(), py::arg("coverOnlyUncovered") = false,
+        py::arg("everyMissingPart") = false, py::arg("skipWhen") = py::none(), py::arg("bindBefore") = py::none(),
+        py::arg("coverRegs") = py::none(), py::arg("onlyWhenAbsent") = false, py::arg("countMissingElse") = false,
+        py::arg("valueVariable") = std::string());
+
+    cls.def_readwrite("valueVariable", &PyRegFillMissing::valueVariable, py::doc(R"doc(
+:class:`str`: The name of a variable whose value, as text (:meth:`GraphEditVariables.text`), is what the edit fills --
+``<reg> = <the variable>``, read from the list the edit runs in -- in place of :attr:`fillMissing`. Empty, or a variable
+that does not exist, fills with :attr:`fillMissing`
+    )doc"));
 
     cls.def_property("reg", [](const PyRegFillMissing &self) {
         return self.reg;

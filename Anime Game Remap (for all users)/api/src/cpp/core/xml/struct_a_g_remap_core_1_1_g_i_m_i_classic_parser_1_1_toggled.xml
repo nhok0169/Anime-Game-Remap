@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="311" column="37" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="311" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="342" column="37" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="342" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1a8e832e8e0f36627767a3ec8b2cd6eb0e" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="312" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="312" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="343" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="343" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -53,7 +53,7 @@
         <link refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_recolour"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="310" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="310" bodyend="313"/>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="341" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="341" bodyend="344"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1a8e832e8e0f36627767a3ec8b2cd6eb0e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Toggled</scope><name>download</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled_1aab114913ff62501aed78c600edd4ab70" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Toggled</scope><name>recolour</name></member>

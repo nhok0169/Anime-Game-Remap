@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1405" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1405" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1402" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1402" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a33fc7d3ec5fbafafcf2828923902461e" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" kindref="member">Files</ref></type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1406" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1406" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1403" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1403" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a652cc8f1386fcc167120b64cfbb86bcc" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1407" column="17" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1407" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1404" column="17" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1404" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a1b68a9aefa76dcf70379961d3cbf4165" prot="private" static="no" mutable="no">
         <type>long long</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1408" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1408" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1405" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1405" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a10d5be3d73fb88febea548a13841eae4" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kindref="member">Classifier</ref> *</type>
@@ -73,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1409" column="24" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1409" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1406" column="24" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1406" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aac62da4b3611f771335dc43d38c1952b" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1410" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1410" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1407" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1407" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a6741e1ffc63bed7e3a752a2b6fbf6ecb" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab644207987a27f3cb4fabf9db208aa3e" kindref="member">Section</ref> &gt; &gt;</type>
@@ -101,7 +101,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1414" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1414" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1411" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1411" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aa922eb60ba44ed06ac9dd1c340d15e43" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ae6074f2ee408e1168b2ec854b9368cf2" kindref="member">Graph</ref> &gt; &gt;</type>
@@ -115,7 +115,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1415" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1415" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1412" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1412" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a057d11f6abbd684c586e43ccd0b8c308" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_reg_fill_missing" kindref="compound">RegFillMissing</ref>&lt;&gt; &gt; &gt;</type>
@@ -129,7 +129,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1418" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1418" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1415" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1415" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a27d384ece49075e9d9292ad6d80e1248" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_part_edit" kindref="compound">GraphPartEdit</ref>&lt;&gt; &gt; &gt;</type>
@@ -143,7 +143,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1419" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1419" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1416" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1416" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a39a8f00d1b12803fcc669e490700fd12" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> &gt;</type>
@@ -157,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1422" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1422" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1419" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1419" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1afee2151489d5279d18579eafd8ebccdc" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab644207987a27f3cb4fabf9db208aa3e" kindref="member">Section</ref> &gt; &gt;</type>
@@ -171,7 +171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1423" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1423" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1420" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1420" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a7b202eb7c15bdc5ee7713053247a2a6e" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_reg_if_template_add" kindref="compound">RegIfTemplateAdd</ref>&lt;&gt; &gt; &gt;</type>
@@ -185,7 +185,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1424" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1424" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1421" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1421" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ae0bbdbca13399050959866486c41feef" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_reg_remove" kindref="compound">RegRemove</ref>&lt;&gt; &gt; &gt;</type>
@@ -199,7 +199,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1425" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1425" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1422" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1422" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a74da4121a5a61e145bad6554239d9229" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_group_edit" kindref="compound">GraphGroupEdit</ref>&lt;&gt;::PartEdit &gt; &gt;</type>
@@ -213,7 +213,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1426" column="26" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1426" bodyend="-1"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1423" column="26" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1423" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_parser_1a2f48807a2a489d9c2574678e1c476f20" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kindref="member">Classifier</ref> &gt; &gt;</type>
@@ -471,7 +471,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="309" column="13" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="309" bodyend="401"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="317" column="13" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="317" bodyend="409"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aea1b9b77622c804dff082c27da612d1c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -493,7 +493,7 @@ Public rather than protected because the `Python`_ API exposes it as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="405" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="405" bodyend="410"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="413" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="413" bodyend="418"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a4808b0f1b11a6c625433a6d06285e891" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -511,7 +511,7 @@ Public rather than protected because the `Python`_ API exposes it as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="412" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="412" bodyend="414"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="420" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="420" bodyend="422"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a041db7361dd94e56929d0a62c3c7f9b0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -529,7 +529,7 @@ Public rather than protected because the `Python`_ API exposes it as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="416" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="416" bodyend="418"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="424" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="424" bodyend="426"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a6a3f0fbac3eb8065f8ba2d5d1a84b7e1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ac754ea240892da12f5a4adc9b1c7b2d2" kindref="member">Steps</ref></type>
@@ -543,7 +543,7 @@ Public rather than protected because the `Python`_ API exposes it as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="425" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="425" bodyend="480"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="433" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="433" bodyend="488"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a58c9f5a2b19d86b25158a40fefda6578" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -1343,7 +1343,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="483" column="32" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="483" bodyend="485"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="491" column="32" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="491" bodyend="493"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad9f986a7757c6a5a64a900d78421c9ce" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a6977e66d459abfa75149bd23083ac7e4" kindref="member">Step</ref> *</type>
@@ -1373,7 +1373,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="488" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="488" bodyend="495"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="496" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="496" bodyend="503"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a35730d40eb24923de751b725f24876a9" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a6977e66d459abfa75149bd23083ac7e4" kindref="member">Step</ref> *</type>
@@ -1395,7 +1395,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="498" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="498" bodyend="504"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="506" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="506" bodyend="512"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad9b14cbe06c9f54413ec6df7afea9a20" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::pair&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa40bfb87502b1e568ca5cb2d1ce41322" kindref="member">ModObj</ref>, std::string &gt;</type>
@@ -1413,7 +1413,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="510" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="510" bodyend="528"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="518" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="518" bodyend="536"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a697167a07f6570a498ca813aed6cd9d5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Recolours</type>
@@ -1427,7 +1427,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="539" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="539" bodyend="640"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="547" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="547" bodyend="648"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a0e3522c84249a0f6b6834156ea0a506b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::pair&lt; std::string, std::string &gt;</type>
@@ -1445,7 +1445,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="689" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="689" bodyend="702"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="697" column="23" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="697" bodyend="710"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ac7f0c8387382c92aeb4b7f22d548fa63" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1463,7 +1463,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="724" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="724" bodyend="750"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="732" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="732" bodyend="748"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a4903a6956e357c89d43e964f016fdfc2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption" kindref="compound">GIMISteps::Adoption</ref> &gt;</type>
@@ -1477,7 +1477,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="754" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="754" bodyend="788"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="752" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="752" bodyend="786"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ab665f058b56240b0fd45be857140a56f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1495,7 +1495,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="791" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="791" bodyend="795"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="789" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="789" bodyend="793"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ac1da5b40c727e834bb93af0df722b9c8" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>EachGroup::GroupEdits</type>
@@ -1509,7 +1509,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="799" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="799" bodyend="834"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="797" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="797" bodyend="832"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a2a673c58aaa4d2b467e532b4eaf7c6a7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1527,7 +1527,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="839" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="839" bodyend="842"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="837" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="837" bodyend="840"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1acbd9e42a1d7ada193c4465236beed536" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" kindref="member">Files</ref></type>
@@ -1545,7 +1545,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="857" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="857" bodyend="883"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="855" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="855" bodyend="881"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1abfc73ccc20490fe0581187eddde0cbb8" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" kindref="member">Files</ref></type>
@@ -1563,7 +1563,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="887" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="887" bodyend="901"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="885" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="885" bodyend="899"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1af014d37faabcd181010cbd78e013417f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" kindref="member">Files</ref></type>
@@ -1581,7 +1581,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="910" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="910" bodyend="984"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="908" column="19" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="908" bodyend="982"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a0fb86a6ec9d5594954d66b89c1ca8f19" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1595,7 +1595,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="989" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="989" bodyend="995"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="987" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="987" bodyend="993"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ae7948136418f680e45ed41c9f753b4a7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>
@@ -1609,7 +1609,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="997" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="997" bodyend="1000"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="995" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="995" bodyend="998"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a08a83daf4b8efd467d965a657feb0a7f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download" kindref="compound">GIMISteps::Download</ref></type>
@@ -1627,7 +1627,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1005" column="33" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1005" bodyend="1016"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1003" column="33" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1003" bodyend="1013"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad0b862cab5e5f10a140eb03ee4f6f1ea" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" kindref="member">Files</ref> *</type>
@@ -1641,7 +1641,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1019" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1019" bodyend="1025"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1016" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1016" bodyend="1022"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aa86a18bd14b5bd08e68bfc6b8c686151" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>EachGroup::GroupEdits</type>
@@ -1655,7 +1655,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1031" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1031" bodyend="1075"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1028" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1028" bodyend="1072"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a8e4603fd0b4390cb493796ca0e6a5f3d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>EachGroup::GroupEdits</type>
@@ -1669,7 +1669,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1081" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1081" bodyend="1167"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1078" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1078" bodyend="1164"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a35a08a7401f747a4a57506944ba45bf1" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -1687,7 +1687,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1172" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1172" bodyend="1175"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1169" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1169" bodyend="1172"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a028f8a7f2173657ba0825aa64a2d1efe" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1717,7 +1717,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1178" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1178" bodyend="1186"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1175" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1175" bodyend="1183"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a6c6cb0ce7e4f196eaa6445631bb8e076" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>EachGroup::GroupEdits</type>
@@ -1731,7 +1731,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1191" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1191" bodyend="1225"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1188" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1188" bodyend="1222"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a7a982ad0428970730761dbc9873e2889" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_toggled" kindref="compound">Toggled</ref> &gt;</type>
@@ -1749,7 +1749,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1231" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1231" bodyend="1255"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1228" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1228" bodyend="1252"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1af538caf70287b8ef62c88f9ae3322558" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>EachGroup::GroupEdits</type>
@@ -1763,7 +1763,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1264" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1264" bodyend="1333"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1261" column="35" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1261" bodyend="1330"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a757a7a50785ea3aaab986cd3244f966d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Refs</type>
@@ -1777,7 +1777,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1339" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1339" bodyend="1361"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1336" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1336" bodyend="1358"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1ad16c6177e27087c64487d3ea0ed2ba04" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1803,7 +1803,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1369" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1369" bodyend="1389"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1366" column="18" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1366" bodyend="1386"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1a99409a991ca589bb44c4d3113ed28077" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2007,7 +2007,7 @@ graph that asked for it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="643" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="643" bodyend="661"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="651" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="651" bodyend="669"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a149f67b0e09f29ecfce8f7858ea2d0a1" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -2037,7 +2037,7 @@ graph that asked for it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="666" column="34" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="666" bodyend="684"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="674" column="34" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="674" bodyend="692"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1add983def778fb7c3c69d600b0729afb2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -2059,7 +2059,7 @@ graph that asked for it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="705" column="32" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="705" bodyend="719"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="713" column="32" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="713" bodyend="727"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a7033936b052a9eae57d2f89527afd736" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1ae4b5144978dfeb498a8fdb0ee5e0e386" kindref="member">Files</ref></type>
@@ -2081,7 +2081,7 @@ graph that asked for it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="845" column="26" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="845" bodyend="852"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="843" column="26" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="843" bodyend="850"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -2117,7 +2117,7 @@ does not file it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1392" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1392" bodyend="1402"/>
+        <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="1389" column="25" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="1389" bodyend="1399"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a70b40eb53dead1af71cdc3b9485ee5c4" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -3538,7 +3538,7 @@ RECOGNISE a section are exactly the ones an invented section has to CARRY
         <label>BaseIniParser&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="307" column="5" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="307" bodyend="1427"/>
+    <location file="src/data/IniParseData/GIMIClassicParser.cpp" line="315" column="5" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="315" bodyend="1424"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1a028f8a7f2173657ba0825aa64a2d1efe" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Parser</scope><name>addAtTop</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a70b40eb53dead1af71cdc3b9485ee5c4" prot="protected" virt="virtual"><scope>AGRemapCore::GIMIClassicParser::Parser</scope><name>addBound</name></member>

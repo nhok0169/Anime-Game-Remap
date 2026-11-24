@@ -9,6 +9,7 @@
 //   HazrateGolabi#1364 (for being awesome, and improving the code)
 // ##### EndCredits
 
+#include <set>
 #include <cstddef>
 #include <memory>
 #include <optional>
@@ -66,6 +67,8 @@ List[:class:`IniGraphGroup`]
 
     using Value = AGRC::GraphEditVariables::Value;
     using Rows = std::vector<AGRC::GraphCollectRow<>>;
+    using ObjSet = std::set<std::pair<std::string, std::string>>;     // the objects a decision picks (GraphGroupEdit::onlyObjsIn)
+    using GroupObjSet = std::set<std::tuple<long long, std::string, std::string>>;   // ...each in one group
 
     // A Python object held as a variable's value: let go of with the GIL held, whichever thread drops the last copy
     struct PyHeld {
@@ -109,8 +112,26 @@ List[:class:`IniGraphGroup`]
         if (auto* rows = value.as<Rows>()) {
             return py::cast(*rows);
         }
+        if (auto* section = value.as<AGRC::GraphEditVariables::Section>()) {
+            return owner ? py::cast(section, py::return_value_policy::reference_internal, owner)
+                         : py::cast(section, py::return_value_policy::reference);
+        }
         if (auto* text = value.as<std::string>()) {
             return py::str(*text);
+        }
+        if (auto* objs = value.as<ObjSet>()) {
+            py::set result;
+            for (const auto& [component, object] : *objs) {
+                result.add(py::make_tuple(component, object));
+            }
+            return std::move(result);
+        }
+        if (auto* groupObjs = value.as<GroupObjSet>()) {
+            py::set result;
+            for (const auto& [group, component, object] : *groupObjs) {
+                result.add(py::make_tuple(group, component, object));
+            }
+            return std::move(result);
         }
         if (auto* flag = value.as<bool>()) {
             return py::bool_(*flag);
@@ -158,6 +179,39 @@ List[:class:`IniGraphGroup`]
         }
         if (py::isinstance<py::str>(object)) {
             return Value::of<std::string>(object.cast<std::string>());
+        }
+        if (py::isinstance<py::set>(object) || py::isinstance<py::frozenset>(object)) {
+            bool allObjs = true;
+            for (auto item : object) {
+                allObjs = allObjs && py::isinstance<py::tuple>(item) && py::len(item) == 2
+                    && py::isinstance<py::str>(item.cast<py::tuple>()[0]) && py::isinstance<py::str>(item.cast<py::tuple>()[1]);
+            }
+            if (allObjs) {
+                ObjSet objs;
+                for (auto item : object) {
+                    py::tuple pair = item.cast<py::tuple>();
+                    objs.emplace(pair[0].cast<std::string>(), pair[1].cast<std::string>());
+                }
+                return Value::of<ObjSet>(std::move(objs));
+            }
+            bool allGroupObjs = py::len(object) > 0;
+            for (auto item : object) {
+                allGroupObjs = allGroupObjs && py::isinstance<py::tuple>(item) && py::len(item) == 3
+                    && py::isinstance<py::int_>(item.cast<py::tuple>()[0]) && py::isinstance<py::str>(item.cast<py::tuple>()[1])
+                    && py::isinstance<py::str>(item.cast<py::tuple>()[2]);
+            }
+            if (allGroupObjs) {
+                GroupObjSet objs;
+                for (auto item : object) {
+                    py::tuple id = item.cast<py::tuple>();
+                    objs.emplace(id[0].cast<long long>(), id[1].cast<std::string>(), id[2].cast<std::string>());
+                }
+                return Value::of<GroupObjSet>(std::move(objs));
+            }
+        }
+        if (py::isinstance<AGRC::GraphEditVariables::Section>(object)) {
+            // a section (eg. the template a RegIfTemplateAdd adds), held as a copy C++ reads
+            return Value::of<AGRC::GraphEditVariables::Section>(std::move(*object.cast<const AGRC::GraphEditVariables::Section&>().deepcopy()));
         }
         if (py::isinstance<AGRC::IniParseData::ResourceData>(object)) {
             return Value::of<AGRC::IniParseData::ResourceData>(object.cast<AGRC::IniParseData::ResourceData>());
@@ -237,8 +291,10 @@ edit to another. A variable holds a value of any type, read and written like a d
 
 A value crosses between Python and C++ as the first type both know: a :class:`str`, :class:`bool`, :class:`int` or
 :class:`float`, a list of :class:`GraphCollect.Row` (what a :class:`GraphCollect` files), an
-:class:`IniParseData.ResourceData` or :class:`IniParseData.RoleFileData` (each a copy), or a
-:class:`GraphEditVariables.Sections`. Any other Python object is held as itself, readable from Python only
+:class:`IniParseData.ResourceData` or :class:`IniParseData.RoleFileData` (each a copy), an :class:`IfTemplate` (a copy:
+eg. the template a :class:`RegIfTemplateAdd` reads, :attr:`RegIfTemplateAdd.templateVariable`; its ``if`` lines keep
+the :class:`Z3Context` they were built in, which must outlive the variable), or a :class:`GraphEditVariables.Sections`.
+Any other Python object is held as itself, readable from Python only
 
 A fixer keeps the `sections`_ it writes in one (:class:`GraphEditVariables.Sections`): an edit copies sections of a
 graph into it (:class:`GraphVarTake`), code adds sections it builds itself (:meth:`GraphEditVariables.Sections.add`),
@@ -436,6 +492,20 @@ Returns
 :class:`GraphEditVariables`
     The variables
             )doc"))
+        .def("text", &Vars::text, py::arg("name"), R"doc(
+The variable named 'name' as the text an ``.ini`` value is written with: a string as it is, a whole number in decimal, a
+:class:`bool` as ``1`` / ``0`` -- or ``None`` when there is no such variable or it holds another type
+
+Parameters
+----------
+name: :class:`str`
+    The variable's name
+
+Returns
+-------
+Optional[:class:`str`]
+    The text
+    )doc")
         .def("apply", [](Vars& self, const std::vector<std::string>& inputs, py::object fn, const std::string& into) {
                 self.apply(inputs, applyFromPy(std::move(fn)), into);
             }, py::arg("inputs"), py::arg("fn"), py::arg("into"), py::doc(R"doc(

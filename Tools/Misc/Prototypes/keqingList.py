@@ -12,6 +12,7 @@
 #   (Tools/Misc/Diagnostics/listAB.py compares it with the compiled fix)
 #
 
+import collections
 import functools
 import sys
 
@@ -37,8 +38,8 @@ graph = lambda obj: (0, *obj)
 
 # the source's game files, published under GI/Keqing/4_0: (object, register, the texture hash type it stands for, its name
 # in the .ini, file, extension, its resource's keys, keys after a reference to it, referenced once per section)
-BUFFER = lambda stride: [("type", "Buffer"), ("stride", str(stride))]
-INDEX_BUFFER = [("type", "Buffer"), ("format", "DXGI_FORMAT_R32_UINT")]
+FOLDER, VERSION, PREFIX = SOURCE, "4_0", SOURCE
+BUFFER, INDEX_BUFFER = FRB.DownloadTools.bufResourceKVPs, FRB.DownloadTools.ibResourceKVPs()
 BLEND_DRAW = FRB.DownloadData.blendRefKVPs(CHAR.getVertexCount(FRB.Version.parse("4.0")))
 FILES = [
          (HEAD, "ps-t0", "tex_head_diffuse", "HeadDiffuse", "HeadDiffuse", ".dds", [], [], True),
@@ -99,43 +100,18 @@ def makeParser(iniFile, modTypeId):
     #      An object is found by what its section carries (hash and match_first_index); a section moves only when none
     #      of the sections it reaches is named in the other file too
     identity = lambda obj: dict(classifier.identityOf(obj, SOURCE))
-    sectionWith = lambda f, ident: next((n for n, s in f.getIfTemplates().items()
-                                         if (s.firstVal(K.Hash) or "").strip().lower() == ident[K.Hash].lower()
-                                         and (s.firstVal(K.MatchFirstIndex) or "").strip() == ident[K.MatchFirstIndex]), "")
-    reached = lambda f, root: set(f.sectionGraph(root).sections.keys())
-    movable = lambda f, root, other: not reached(f, root) & set(other.getIfTemplates().keys())
+    # found by hash AND index, so an object with no index row is found by nothing
+    identities = lambda: [list(identity(obj).items()) if K.MatchFirstIndex in identity(obj) else [] for obj in DRAWN]
 
-    def givenAway():
-        """this file's objects a linked .ini that binds the buffers adopts -- asked as that file's adoptions() asks it"""
-        if iniFile.file is None or bindsPosition(iniFile):
-            return []
-        own = FRB.IniFile(iniFile.file)
-        return [obj for obj in DRAWN if any(bindsPosition(s) and not sectionWith(s, identity(obj)) and sectionWith(own, identity(obj))
-                                            and movable(own, sectionWith(own, identity(obj)), s) for s in iniFile.linkedInis())]
-
-    given = []
-    def classify(*args):
-        if not given:
-            given.append(givenAway())
-        return [obj for obj in classifier(*args) if tuple(obj) not in given[0]]
+    # this file's objects a linked .ini that binds the buffers adopts (IniFile.givenAway), dropped by the step after it
+    givenAway = lambda: [DRAWN[i] for i in iniFile.givenAway(identities(), bindsPosition)]
+    giveAway = onGroup0(lambda: [FRB.GraphGroupRemap({graph(obj): [] for obj in var("givenAway")})] if var("givenAway") else [])
 
     def adoptions():
         """(object, its sections, the resources they bind) for each object this file, which binds the buffers, lacks:
-        the sibling's section of it, with every section it reaches, copied out of the linked .ini -- the resources renamed
-        <name>RemapRef, for the fix to declare here (IniFile.copyGraph)"""
-        if not bindsPosition(iniFile):
-            return []
-        found, taken = [], set()
-        for obj in DRAWN:
-            if sectionWith(iniFile, identity(obj)):
-                continue
-            for s in iniFile.linkedInis():
-                root = sectionWith(s, identity(obj))
-                if root and s.file is not None and movable(s, root, iniFile) and not reached(s, root) & taken:
-                    taken |= reached(s, root)
-                    found.append((obj, *s.copyGraph(root)))
-                    break
-        return found
+        the linked .ini's section of it with every section it reaches, copied (IniFile.adoptions) -- the resources renamed
+        <name>RemapRef, for the fix to declare here"""
+        return [(DRAWN[i], sections, resources) for i, (sections, resources), _source in iniFile.adoptions(identities(), bindsPosition)]
 
     adopt = onGroup0(lambda: [FRB.GraphCreate(graph(obj), z3 = Z3, sectionsOf = lambda group, sections = sections:
                                               [section for _, section in sections] if group == 0 else [])
@@ -144,7 +120,7 @@ def makeParser(iniFile, modTypeId):
     # ---- which of the source's game files the mod needs, one rule at a time
     def drawsMesh(files):
         """a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing"""
-        binds = (K.Vb0, K.Vb1, "vb2", K.Ib, K.DrawIndexed, "draw", "ps-t0", "ps-t1", "ps-t2", "ps-t3")
+        binds = (K.Vb0, K.Vb1, "vb2", K.Ib, K.DrawIndexed, K.Draw, "ps-t0", "ps-t1", "ps-t2", "ps-t3")
         return files if any(rows(obj, key) for obj in DRAWN + [IB, BLEND, POSITION, TEXCOORD] for key in binds) else []
 
     def notRecoloured(files):
@@ -173,13 +149,13 @@ def makeParser(iniFile, modTypeId):
             return files
         skip = lambda obj: [r for r in rows(obj, K.Handling) if r.value.strip().lower() == K.Skip]
         vb0, sharedSkip = anyOf(rows(POSITION, K.Vb0)), anyOf(skip(IB))
-        sharedDraws = either(anyOf(rows(IB, K.DrawIndexed)), anyOf(rows(IB, "draw")))
+        sharedDraws = either(anyOf(rows(IB, K.DrawIndexed)), anyOf(rows(IB, K.Draw)))
         drop = set()
         for obj in DRAWN:
             if not rows(obj) or not any(f[OBJ] == obj for f in files):
                 continue
             ib = anyOf(rows(obj, K.Ib))
-            draws = either(sharedDraws, either(anyOf(rows(obj, K.DrawIndexed)), anyOf(rows(obj, "draw"))))
+            draws = either(sharedDraws, either(anyOf(rows(obj, K.DrawIndexed)), anyOf(rows(obj, K.Draw))))
             gameDraws = both(vb0, negate(either(sharedSkip, anyOf(skip(obj)))))
             if not holds(either(ib, either(draws, gameDraws))):
                 drop |= {(obj, f[REG]) for f in files if f[OBJ] == obj}
@@ -192,6 +168,11 @@ def makeParser(iniFile, modTypeId):
         if rows(POSITION) or not any(bindsPosition(s) for s in iniFile.linkedInis()):
             return files
         return [f for f in files if f[OBJ] not in (BLEND, POSITION, TEXCOORD) and rows(f[OBJ])]
+
+    def filledFirst(files):
+        """the files of the objects the mod has sections of first, then the ones it has none of -- the order the fix
+        declares them in"""
+        return sorted(files, key = lambda f: not rows(f[OBJ]))
 
     # ---- each needed file referenced: an object with no section gets one, carrying its hash (and match_first_index)
     def invented(obj):
@@ -211,16 +192,17 @@ def makeParser(iniFile, modTypeId):
     def fill(f):
         """referenced where the mod leaves it out: at the top of each section (a texture, an ib), or on every part (a buffer)"""
         mode = FRB.RegFillMissingMode.TopdownCover if f[PER_SECTION] else FRB.RegFillMissingMode.FillMissing
-        edit = FRB.RegFillMissing(f[REG], [(f[REG], RESOURCE(f[NAME]))] + ([] if f[PER_SECTION] else list(f[REF_KEYS])), mode, True)
-        edit.coverOnlyUncovered = f[PER_SECTION]
-        edit.everyMissingPart = not f[PER_SECTION]
+        edit = FRB.RegFillMissing(f[REG], [(f[REG], RESOURCE(f[NAME]))] + ([] if f[PER_SECTION] else list(f[REF_KEYS])), mode, True,
+                                  coverOnlyUncovered = f[PER_SECTION], everyMissingPart = not f[PER_SECTION])
         return edit
 
     fills = onGroup0(lambda: [edits({obj: [fill(f) for f in var("files") if f[OBJ] == obj] for obj in OBJS if rows(obj)})])
 
     downloads = iniFile.downloadMode != FRB.DownloadMode.Disabled
-    parser = FRB.GIMIParser(iniFile, modObjs = OBJS, objTargetFuncs = [classify], disjointModObjs = False, modTypeId = modTypeId,
+    parser = FRB.GIMIParser(iniFile, modObjs = OBJS, objTargetFuncs = [classifier], disjointModObjs = False, modTypeId = modTypeId,
         commandEdits = [
+            FRB.GraphVarApply([], givenAway, "givenAway"),
+            giveAway,
             FRB.GraphVarApply([], adoptions, "adoptions"),
             FRB.GraphVarApply(["adoptions"], lambda found: sorted(r for _, _, resources in found or [] for r in resources),
                               "adoptedRefs"),
@@ -232,6 +214,7 @@ def makeParser(iniFile, modTypeId):
             FRB.GraphVarApply(["files"], notUndrawn, "files"),
             FRB.GraphVarApply(["files"], notSiblingSupplied, "files"),
             FRB.GraphVarApply(["files"], notUnneeded, "files"),
+            FRB.GraphVarApply(["files"], filledFirst, "files"),
             *(invent + [fills] if downloads else [])])
     return parser
 
@@ -244,21 +227,28 @@ def makeFixer(parser, toModName, modTypeId):
     eachGroup = lambda make: FRB.IterGraphGroupEdit(lambda group, groups: make(group))
     everyGroup = lambda perObj: FRB.GraphGroupEdit([perObj], everyGroup = True)
 
-    # 0. each game file the parser referenced, declared and fetched
-    declare = [FRB.ResRegCollect(
-                   srcRegs = {graph(f[OBJ]): f[REG]},
-                   resEdits = {"download": FRB.FileDownloadCreate((0, FRB.IniGraphModObjKeywords.Download, f[NAME]), {
-                       RESOURCE(f[NAME]): FRB.FileDownloadCreate.File(
-                           f[RES_KEYS], FRB.DownloadTools.fixedFileName(SOURCE, f[FILE], f[EXT]),
-                           FRB.DownloadTools.url("GI", SOURCE, "4_0", SOURCE, f[FILE], f[EXT]))})},
-                   resPredicates = {graph(f[OBJ]): lambda reg, value, d, name = f[NAME]: value.strip() == RESOURCE(name)})
-               for f in FILES]
+    # 0. each game file the parser referenced (its `files`): the filled objects' first, then the ones it invented sections
+    #    for -- declared and fetched once over every object naming it -- then each resource an adopted section binds (its
+    #    `adoptedRefs`)
+    data = parser.parseData
+    gameFiles = lambda: data.variables()["files"] or []
 
-    # ... then each resource an adopted section binds, declared here
-    declare.append(onGroup0(lambda: [FRB.GraphCreate((0, FRB.IniGraphModObjKeywords.Download, name), z3 = Z3,
-                                                     sectionsOf = lambda group, name = name, keys = keys: [
-                                                         FRB.SectionText(Z3, name).keys(keys).build()])
-                                     for name, keys in parser.parseData.variables()["adoptedRefs"]]))
+    def declareDownloads():
+        named = collections.defaultdict(list)
+        for f in gameFiles():
+            named[f[NAME]].append(f)
+        return [FRB.ResRegCollect(
+                    srcRegs = {graph(f[OBJ]): f[REG] for f in fs},
+                    resEdits = {"download": FRB.FileDownloadCreate((0, FRB.IniGraphModObjKeywords.Download, name), {
+                        RESOURCE(name): FRB.FileDownloadCreate.File(
+                            fs[0][RES_KEYS], FRB.DownloadTools.fixedFileName(PREFIX, fs[0][FILE], fs[0][EXT]),
+                            FRB.DownloadTools.url("GI", FOLDER, VERSION, PREFIX, fs[0][FILE], fs[0][EXT]))})},
+                    resPredicates = {graph(f[OBJ]): lambda reg, value, d, name = name: value.strip() == RESOURCE(name) for f in fs})
+                for name, fs in named.items()] + \
+               [FRB.GraphCreate((0, FRB.IniGraphModObjKeywords.Download, name), z3 = Z3,
+                                sectionsOf = lambda group, name = name, keys = keys: [FRB.SectionText(Z3, name).keys(keys).build()])
+                for name, keys in data.variables()["adoptedRefs"] or []]
+    declare = [onGroup0(declareDownloads)]
 
     # 1. each source object onto its target objects. A target claimed twice: the first claim in the mod's own file, the
     #    second in a copy of it (group 1), and the shared objects -- buffers, face -- in every copy too
@@ -286,7 +276,7 @@ def makeFixer(parser, toModName, modTypeId):
         keyFilters = [{tgt: window.filter(src) for src, tgt, g in CLAIMS if g == group} for group in range(GROUPS)])
 
     # 5. every ORFix / NNFix call of the mod goes: step 7 calls NNFix again, once before each draw
-    removeFixCalls = everyGroup({obj: [FRB.RegRemove({K.Run: lambda _i, val: val.strip() in (K.ORFixPath, K.NNFixPath)})]
+    removeFixCalls = everyGroup({obj: [FRB.RegRemove({K.Run: lambda _i, val: FRB.GIMIFixer.isFixLibraryCall(val)})]
                                  for obj in TARGETS})
 
     # 6. every other copied section takes its remap name (the split named the drawn ones)

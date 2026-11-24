@@ -178,6 +178,14 @@ The possible types for an :class:`IfPredPart`
                R"doc(The part starts with the keyword 'elif', or with 'else if')doc")
         .value("EndIf", AGRC::IfPredPartType::EndIf, R"doc(The part starts with the keyword 'endif')doc");
 
+    py::enum_<AGRC::LineUse>(m, "LineUse", R"doc(
+What a line of a `section`_ is to :meth:`IniSectionGraph.uncoveredWhere`: where the state of the keys before it is read
+    )doc")
+        .value("Unused", AGRC::LineUse::Unused, R"doc(The line reads nothing)doc")
+        .value("Here", AGRC::LineUse::Here, R"doc(The line reads the state of the keys at the line itself, as a ``drawindexed`` does)doc")
+        .value("AtEnd", AGRC::LineUse::AtEnd,
+               R"doc(The line marks a read when the walk is over, in the states the line runs in, as an ``ib =`` in a ``TextureOverride`` does)doc");
+
     py::class_<AGRC::IfPredPartTypeTools>(m, "IfPredPartTypeTools", R"doc(
 Tools for handling :class:`IfPredPartType`
     )doc")

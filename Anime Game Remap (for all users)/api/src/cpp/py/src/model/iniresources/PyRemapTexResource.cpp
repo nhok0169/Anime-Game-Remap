@@ -21,6 +21,8 @@
 #include <pybind11/stl.h>
 
 #include "AGRemapCore/model/iniresources/RemapTexResource.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h"
+#include "../iniresources/PyIniGroupedResource.h"
 #include "AGRemapCore/model/strategies/texEditors/BaseTexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
@@ -189,4 +191,75 @@ Returns
 :class:`bool`
     Whether the resource was fixed
         )doc"));
+}
+
+
+// The Python-facing TexGuideGroupResource: a PyIniGroupedResource (its members in a Python dict, as every Python-built
+// group's are) that fixes as the core one does (TexGuideGroupResource::fixGuided)
+class PyTexGuideGroupResource: public PyIniGroupedResource, public AGRC::RemapIniResourceMixin {
+    public:
+        PyTexGuideGroupResource(std::string name, std::string guideType, py::list filters, bool isBuilt):
+            PyIniGroupedResource(std::move(name), py::dict(), nullptr, isBuilt),
+            guideType(std::move(guideType)), filters(std::move(filters)) {}
+
+        std::string guideType;
+        py::list filters;
+
+        bool fixIsFixed(const AGRC::RemapStats& stats) const override {
+            return AGRC::TexGuideGroupResource::editsFixed(memberResources(), stats);
+        }
+
+        bool fixExists(const AGRC::RemapStats& stats) const override {
+            return AGRC::TexGuideGroupResource::editsExist(memberResources(), stats);
+        }
+
+    protected:
+        bool _fix() override {
+            py::gil_scoped_acquire gil;
+            std::vector<AGRC::BaseTexFilter*> raw;
+            for (auto filter : filters) {
+                if (!py::isinstance<AGRC::BaseTexFilter>(filter)) {
+                    throw py::type_error("TexGuideGroupResource.filters: every filter must be a CppBaseTexFilter");
+                }
+                raw.push_back(filter.cast<AGRC::BaseTexFilter*>());
+            }
+            return AGRC::TexGuideGroupResource::fixGuided(memberResources(), guideType, raw);
+        }
+};
+
+
+void initCppTexGuideGroupResource(pybind11::module_ &m) {
+    py::class_<PyTexGuideGroupResource, PyIniGroupedResource, AGRC::RemapIniResourceMixin, py::smart_holder>(m, "TexGuideGroupResource", R"doc(
+This class inherits from :class:`IniGroupedResource` and :class:`RemapIniResourceMixin`
+
+A group of textures where one GUIDES the edit of the others: its member of :attr:`guideType` -- eg. a slot's diffuse, read
+as an input (:attr:`ResGroupCollect.inputResTypes`) -- is handed to every filter in :attr:`filters` as its guide
+(:meth:`CppBaseTexFilter.setGuide`), and then every texture edit among its members (a :class:`RemapTexEditResource`) is
+fixed. A light map's bands gated by the diffuse beside it is the case. A member several groups share
+(:attr:`ResGroupCollect.perFileResTypes`) is written by the first group to fix it
+
+Parameters
+----------
+name: :class:`str`
+    The name of the group
+
+guideType: :class:`str`
+    The :attr:`IniResource.type` of the member that guides
+
+filters: List[:class:`CppBaseTexFilter`]
+    The filters the guide is handed to
+
+isBuilt: :class:`bool`
+    Whether the group is ready to be fixed :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``True``
+    )doc")
+        .def(py::init([](std::string name, std::string guideType, py::list filters, bool isBuilt) {
+            return std::make_unique<PyTexGuideGroupResource>(std::move(name), std::move(guideType), std::move(filters), isBuilt);
+        }), py::arg("name"), py::arg("guideType"), py::arg("filters"), py::arg("isBuilt") = true)
+        .def_readwrite("guideType", &PyTexGuideGroupResource::guideType,
+            py::doc(":class:`str`: The :attr:`IniResource.type` of the member that guides"))
+        .def_readwrite("filters", &PyTexGuideGroupResource::filters,
+            py::doc("List[:class:`CppBaseTexFilter`]: The filters the guide is handed to"))
+;
 }

@@ -129,6 +129,26 @@ key: :class:`str`
     :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``""``
+
+value: Optional[:class:`str`]
+    See :attr:`value` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+everySection: :class:`bool`
+    See :attr:`everySection` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+sectionFilter: Optional[Callable[[:class:`str`, :class:`IfTemplate`], :class:`bool`]]
+    See :attr:`sectionFilter` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+templateVariable: :class:`str`
+    See :attr:`templateVariable` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
     )doc");
 
     py::enum_<PyRegIfTemplateAdd::Position>(cls, "Position", R"doc(
@@ -141,24 +161,46 @@ Where in each root :class:`RegIfTemplateAdd` puts the template's parts
         .value("BeforeFirstIf", PyRegIfTemplateAdd::Position::BeforeFirstIf, "Right before the `section`_'s first top-level ``if``");
 
     cls.def(py::init([](py::object ifTemplate, PyRegIfTemplateAdd::Position position, std::string key,
-                        std::optional<std::string> value, bool everySection, py::object sectionFilter) {
+                        std::optional<std::string> value, bool everySection, py::object sectionFilter, std::string templateVariable) {
         // every setting of the edit can be given here, as the property of the same name
         auto edit = std::make_unique<PyRegIfTemplateAdd>(nullptr, position, std::move(key));
         setIfTemplate(*edit, ifTemplate);
         edit->value = std::move(value);
         edit->everySection = everySection;
+        edit->templateVariable = std::move(templateVariable);
         if (!sectionFilter.is_none()) {
             edit->sectionFilter = PyRegIfTemplateAdd::SectionFilter(PySectionFilter{sectionFilter});
         }
         return edit;
     }), py::arg("ifTemplate") = py::none(), py::arg("position") = PyRegIfTemplateAdd::Position::Bottom, py::arg("key") = "",
-        py::arg("value") = py::none(), py::arg("everySection") = false, py::arg("sectionFilter") = py::none());
+        py::arg("value") = py::none(), py::arg("everySection") = false, py::arg("sectionFilter") = py::none(),
+        py::arg("templateVariable") = std::string());
 
     cls.def_property("ifTemplate", [](const PyRegIfTemplateAdd &self) {
                          return self.ifTemplate == nullptr ? py::none() : py::cast(self.ifTemplate, py::return_value_policy::reference);
                      },
                      [](PyRegIfTemplateAdd &self, py::object v) { setIfTemplate(self, v); }, py::doc(R"doc(
 Optional[:class:`IfTemplate`]: The template whose parts are added
+    )doc"));
+
+    cls.def_readwrite("templateVariable", &PyRegIfTemplateAdd::templateVariable, py::doc(R"doc(
+:class:`str`: The name of a variable holding the template to add for this run (an :class:`IfTemplate`, read from the list
+the edit runs in) in place of :attr:`ifTemplate` --- eg. a binding a decision (:class:`GraphVarApply`) writes under each
+condition the mod binds it under. ``""`` (the default) adds :attr:`ifTemplate`; a variable that does not exist, or holds
+no template, adds nothing
+
+.. code-block:: python
+
+    def bindings(rows):
+        """each `this =` of the override, under the `if` the mod writes it under"""
+        text = FRB.SectionText(z3, "")
+        for row in rows:
+            text.open(FRB.IfPredPart.getIfPredStr(row.condition)).key("ps-t0", row.value).close()
+        return text.build()
+
+    steps = [..., FRB.GraphVarApply([rowsName], bindings, "recolour"),
+             FRB.GraphGroupEdit([{obj: [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,
+                                                             templateVariable = "recolour")]}])]
     )doc"));
 
     cls.def_readwrite("position", &PyRegIfTemplateAdd::position, py::doc(R"doc(

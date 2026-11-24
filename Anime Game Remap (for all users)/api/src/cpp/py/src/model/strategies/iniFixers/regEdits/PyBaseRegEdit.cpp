@@ -64,6 +64,29 @@ Base class for a filter that edits some part of a `.ini` file
 
         .def(py::init<>())
 
+        .def_readwrite("onlyWhen", &AGRC::BaseIniPartEdit::onlyWhen, py::doc(R"doc(
+:class:`str`: The decision of the list that runs this edit: the name of a variable the list filed (eg. with
+:class:`GraphVarApply`) -- a :class:`bool`, ``True`` to run, or a set of objects :attr:`onlyWhenKey` must be in: ``(str, str)``, or
+``(int, str, str)`` per .ini group (in it in any group). A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per row of a
+pair's table, run only for the rows a decision kept. The parser or fixer running the list skips an edit whose gate is
+closed. ``""`` always runs. **Default**: ``""``
+        )doc"))
+
+        .def_readwrite("onlyWhenKey", &AGRC::BaseIniPartEdit::onlyWhenKey, py::doc(R"doc(
+Optional[Tuple[:class:`str`, :class:`str`]]: What must be in the set :attr:`onlyWhen` names for the edit to run; unused
+when :attr:`onlyWhen` names a :class:`bool`. **Default**: ``None``
+        )doc"))
+
+        .def("whenOpen", &AGRC::BaseIniPartEdit::whenOpen, py::doc(R"doc(
+Whether the edit runs, by :attr:`onlyWhen` and :attr:`onlyWhenKey` against the variables of the list it runs in: always
+with no :attr:`onlyWhen`, never when its variable is missing or of another type
+
+Returns
+-------
+:class:`bool`
+    Whether the edit runs
+        )doc"))
+
         .def("clear", &AGRC::BaseIniPartEdit::clear, py::doc(R"doc(
 Clears any saved state information. No-op by default
         )doc"));

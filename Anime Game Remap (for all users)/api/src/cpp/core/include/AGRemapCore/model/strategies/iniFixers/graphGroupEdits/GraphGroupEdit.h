@@ -163,6 +163,11 @@ namespace AGRemapCore {
                     virtual PartEditKind kind() const = 0;
 
                     /**
+                     * @brief Hands the edit the variables of the list it runs in (:cpp:member:`BaseIniPartEdit::runVariables`). No-op by default
+                     */
+                    virtual void setRunVariables(const GraphEditVariables* variables) { (void)variables; }
+
+                    /**
                      * @brief Applies this edit to a whole graph. Only called when #kind is ``GraphEdit``
                      *
                      * @param graph The graph to edit
@@ -310,6 +315,17 @@ namespace AGRemapCore {
              @endrst
              */
             std::vector<ModObj> onlyWithout;
+
+            /**
+             * @brief
+             @rst
+             The name of a variable holding the objects the edit acts on (a ``std::set`` of objects), read from the list it
+             runs in (:cpp:member:`BaseIniPartEdit::runVariables`) -- so a decision of the list picks which objects an edit
+             written once reaches. The edits of an object not in it are skipped, and nothing is edited when there is no such
+             variable. Empty (the default) acts on every object of \ref edits
+             @endrst
+             */
+            std::string onlyObjsIn;
 
             /**
              * @brief Constructs a new graph-group edit

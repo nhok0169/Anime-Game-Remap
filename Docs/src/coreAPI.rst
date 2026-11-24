@@ -854,6 +854,13 @@ IniGraphReplaceMode
 
 :raw-html:`<br />`
 
+LineUse
+-------
+
+.. doxygenenum:: AGRemapCore::LineUse
+
+:raw-html:`<br />`
+
 ModTypeId
 ---------
 
@@ -2499,6 +2506,17 @@ RemapTexEditResource
 .. cppattributetable:: AGRemapCore::RemapTexEditResource
 
 .. doxygenclass:: AGRemapCore::RemapTexEditResource
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+TexGuideGroupResource
+---------------------
+
+.. cppattributetable:: AGRemapCore::TexGuideGroupResource
+
+.. doxygenclass:: AGRemapCore::TexGuideGroupResource
     :members:
     :protected-members:
 

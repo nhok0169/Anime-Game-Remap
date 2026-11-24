@@ -51,6 +51,11 @@ srcPath: :class:`str`
 :class:`str`: The name for the type of resource
         )doc"))
 
+        .def_readwrite("keys", &AGRC::IniResource::keys, py::doc(R"doc(
+List[Tuple[:class:`str`, :class:`str`]]: The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format``
+or ``stride`` -- where the edit that collected it knew that `section`_ (:class:`ResGroupCollect` fills them); empty
+otherwise
+        )doc"))
         .def_readwrite("srcPath", &AGRC::IniResource::srcPath, py::doc(R"doc(
 :class:`str`: The full file path to the resource
         )doc"));

@@ -81,6 +81,10 @@ namespace AGRemapCore {
         auto member = std::make_unique<IniFixResource>(resource.type, iniFile_ == nullptr ? "" : iniFile_->getFolder(),
                                                         resource.srcPath, fixedPath);
         member->logger = resource.logger;
+        member->keys = resource.keys;
+        if (auto* merge = dynamic_cast<VGMergeGroupResource*>(&group)) {
+            merge->config.addMember(resType.modObj.first, resource);
+        }
 
         // Keyed by the resource's whole mod object -- one entry per buffer of the group, and the
         // string form is only a map key nothing reads back.

@@ -252,10 +252,10 @@ is a part too). Always filled
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="struct_a_g_remap_core_1_1_graph_collect_row_1a9e08223dba1beef670859d5b75a5f682" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_graph_collect_row_1a16286c1b9e6adeb570ff7d44a73afc58" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref></type>
         <definition>static GraphCollectRow AGRemapCore::GraphCollectRow&lt; K, V, KeyHash, KeyEqual &gt;::conditioned</definition>
-        <argsstring>(V value, std::optional&lt; Z3Predicate &gt; condition)</argsstring>
+        <argsstring>(V value, std::optional&lt; Z3Predicate &gt; condition, K key=K{})</argsstring>
         <name>conditioned</name>
         <qualifiedname>AGRemapCore::GraphCollectRow::conditioned</qualifiedname>
         <param>
@@ -266,12 +266,18 @@ is a part too). Always filled
           <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt;</type>
           <declname>condition</declname>
         </param>
+        <param>
+          <type>K</type>
+          <declname>key</declname>
+          <defval>K{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-A row of only a value and the condition it holds under -- for a value derived from a collected one (the
-file a bound resource names, say) that keeps the collected row&apos;s condition
+A row of only a value, the condition it holds under and, optionally, a key -- for a value derived from a
+collected one (the file a bound resource names, say) that keeps the collected row&apos;s condition, or a line to
+write under it (:cpp:func:`GraphCollect::templateOf`)
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -286,7 +292,15 @@ file a bound resource names, say) that keeps the collected row&apos;s condition
 <parametername>condition</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Its <ref refid="struct_a_g_remap_core_1_1_graph_collect_row_1a07e554f085c798ec48976303429e7d9a" kindref="member">condition</ref></para>
+<para>Its <ref refid="struct_a_g_remap_core_1_1_graph_collect_row_1a07e554f085c798ec48976303429e7d9a" kindref="member">condition</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Its <ref refid="struct_a_g_remap_core_1_1_graph_collect_row_1a8bade5d8c864b28f0255f136da26d6a9" kindref="member">key</ref>. <bold>Default</bold>: empty</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -296,7 +310,7 @@ file a bound resource names, say) that keeps the collected row&apos;s condition
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" line="142" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" bodystart="142" bodyend="147"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" line="144" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" bodystart="144" bodyend="150"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -351,6 +365,9 @@ One occurrence of a key a :cpp:class:`GraphCollect` collected -- its own header 
       <node id="3">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
       </node>
       <node id="1">
         <label>AGRemapCore::GraphCollectRow&lt; K, V, KeyHash, KeyEqual &gt;</label>
@@ -359,12 +376,16 @@ One occurrence of a key a :cpp:class:`GraphCollect` collected -- its own header 
           <edgelabel>graphId</edgelabel>
         </childnode>
       </node>
+      <node id="4">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
+      </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" line="43" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" bodystart="43" bodyend="148"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" line="43" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h" bodystart="43" bodyend="151"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_graph_collect_row_1a868e06cff836b616dd04817bc5c054a5" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollectRow</scope><name>blocks</name></member>
       <member refid="struct_a_g_remap_core_1_1_graph_collect_row_1a07e554f085c798ec48976303429e7d9a" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollectRow</scope><name>condition</name></member>
-      <member refid="struct_a_g_remap_core_1_1_graph_collect_row_1a9e08223dba1beef670859d5b75a5f682" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollectRow</scope><name>conditioned</name></member>
+      <member refid="struct_a_g_remap_core_1_1_graph_collect_row_1a16286c1b9e6adeb570ff7d44a73afc58" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollectRow</scope><name>conditioned</name></member>
       <member refid="struct_a_g_remap_core_1_1_graph_collect_row_1a91104695cd98fab522db5a8f20363e4b" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollectRow</scope><name>context</name></member>
       <member refid="struct_a_g_remap_core_1_1_graph_collect_row_1afb340f80b4c3bf012a33c67b2f135299" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollectRow</scope><name>GraphId</name></member>
       <member refid="struct_a_g_remap_core_1_1_graph_collect_row_1ae0ac73720479d825f2bed25dc9d42811" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollectRow</scope><name>graphId</name></member>

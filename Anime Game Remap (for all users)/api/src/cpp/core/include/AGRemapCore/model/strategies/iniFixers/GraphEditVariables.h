@@ -348,6 +348,17 @@ namespace AGRemapCore {
             const Sections* findSections(const std::string& name) const;
 
             /**
+             * @brief
+             @rst
+             The variable named 'name' as the text an `.ini` value is written with: a string as it is, a whole number in
+             decimal, a ``bool`` as ``1`` / ``0`` -- or ``std::nullopt`` when there is no such variable or it holds another type
+             @endrst
+             *
+             * @param name The variable's name
+             */
+            std::optional<std::string> text(const std::string& name) const;
+
+            /**
              * @brief The names of the sections variables, in the order they were made
              */
             std::vector<std::string> sectionsNames() const;

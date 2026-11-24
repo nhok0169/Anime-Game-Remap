@@ -33,12 +33,18 @@ namespace AGRemapCore {
             GroupEdits groupEdits = makeEdits(iniIndex, graphGroups);
             for (const std::unique_ptr<Base>& edit : groupEdits.edits) {
                 if (edit != nullptr) {
-                    edit->editFromIni(graphGroups, ini, modType, modName);
+                    edit->runVariables = this->runVariables;
+                    if (edit->whenOpen()) {
+                        edit->editFromIni(graphGroups, ini, modType, modName);
+                    }
                 }
             }
             for (Base* edit : groupEdits.borrowed) {
                 if (edit != nullptr) {
-                    edit->editFromIni(graphGroups, ini, modType, modName);
+                    edit->runVariables = this->runVariables;
+                    if (edit->whenOpen()) {
+                        edit->editFromIni(graphGroups, ini, modType, modName);
+                    }
                 }
             }
         }

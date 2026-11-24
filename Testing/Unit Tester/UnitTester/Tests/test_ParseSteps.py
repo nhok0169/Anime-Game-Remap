@@ -926,3 +926,129 @@ vb0 = ref ResourceBypassVB0
         self.assertEqual(FRB.IniKeywords.WWMIRemapperForwardReg, "cs-t37")
         self.assertEqual(FRB.IniKeywords.WWMIBoneDataCb, "vs-cb4")
         self.assertEqual(FRB.IniKeywords.FormatR16UInt, "DXGI_FORMAT_R16_UINT")
+
+    # ====================== the gate: onlyWhen / onlyWhenKey ===================
+    # an edit names a DECISION -- a variable a GraphVarApply files earlier in the same list -- and runs only when it is open
+
+    @classmethod
+    def decide(cls, name, value):
+        return FRB.GraphVarApply([], lambda: value, name)
+
+    def lightMapLeft(self, edits):
+        parser = self.parseWith([*edits, self.registers()])
+        return "ResourceBodyLightMap" in self.values(parser.parseData.collected("regs"))
+
+    def gated(self, onlyWhen, onlyWhenKey = None):
+        edit = self.removeLightMap()
+        edit.onlyWhen, edit.onlyWhenKey = onlyWhen, onlyWhenKey
+        return edit
+
+    def test_onlyWhen_aTrueDecision_runsTheEdit_aFalseOneSkipsIt(self):
+        self.assertFalse(self.lightMapLeft([self.decide("go", True), self.gated("go")]))
+        self.assertTrue(self.lightMapLeft([self.decide("go", False), self.gated("go")]))
+
+    def test_onlyWhen_aMissingDecision_skipsTheEdit(self):
+        self.assertTrue(self.lightMapLeft([self.gated("never filed")]))
+
+    def test_onlyWhen_aSetDecision_runsTheEditOnlyForAKeyInIt(self):
+        self.assertFalse(self.lightMapLeft([self.decide("picked", {self.Body}), self.gated("picked", self.Body)]))
+        self.assertTrue(self.lightMapLeft([self.decide("picked", {("", "head")}), self.gated("picked", self.Body)]))
+        self.assertTrue(self.lightMapLeft([self.decide("picked", {self.Body}), self.gated("picked")]))
+
+    def test_onlyWhen_aDecisionFiledLater_isNotYetOpen(self):
+        self.assertTrue(self.lightMapLeft([self.gated("go"), self.decide("go", True)]))
+
+    def test_onlyWhen_aSetOfGroupedObjects_isOpenForAKeyInAnyGroup(self):
+        self.assertFalse(self.lightMapLeft([self.decide("picked", {(1, *self.Body)}), self.gated("picked", self.Body)]))
+        self.assertTrue(self.lightMapLeft([self.decide("picked", {(0, "", "head")}), self.gated("picked", self.Body)]))
+
+    def test_whenOpen_outsideAList_isOpenOnlyWithNoGate(self):
+        edit = self.removeLightMap()
+        self.assertTrue(edit.whenOpen())
+        edit.onlyWhen = "go"
+        self.assertFalse(edit.whenOpen())
+
+    def test_onlyWhen_isAConstructorArgument(self):
+        Z3 = FRB.Z3Context()
+        for edit in [FRB.GraphGroupEdit([{self.Body: []}], onlyWhen = "go", onlyWhenKey = self.Body),
+                     FRB.GraphCreate(self.BodyGraph, z3 = Z3, onlyWhen = "go", onlyWhenKey = self.Body),
+                     FRB.GraphGroupRemove(onlyWhen = "go", onlyWhenKey = self.Body),
+                     FRB.GraphGroupRemap({self.BodyGraph: []}, onlyWhen = "go", onlyWhenKey = self.Body)]:
+            self.assertEqual((edit.onlyWhen, edit.onlyWhenKey), ("go", self.Body), type(edit).__name__)
+        self.assertEqual((FRB.GraphGroupEdit([{self.Body: []}]).onlyWhen, FRB.GraphGroupEdit([{self.Body: []}]).onlyWhenKey), ("", None))
+
+    # ====================== onlyObjsIn: an edit on the objects a decision picked =
+
+    def removeLightMapOn(self, onlyObjsIn):
+        return FRB.GraphGroupEdit(edits = [{self.Body: [FRB.RegRemove({"ps-t1": None})]}], onlyObjsIn = onlyObjsIn)
+
+    def test_onlyObjsIn_editsOnlyTheObjectsInTheSet(self):
+        self.assertFalse(self.lightMapLeft([self.decide("objs", {self.Body}), self.removeLightMapOn("objs")]))
+        self.assertTrue(self.lightMapLeft([self.decide("objs", set()), self.removeLightMapOn("objs")]))
+
+    def test_onlyObjsIn_aSetOfGroupedObjects_isPerGroup(self):
+        self.assertFalse(self.lightMapLeft([self.decide("objs", {(0, *self.Body)}), self.removeLightMapOn("objs")]))
+        self.assertTrue(self.lightMapLeft([self.decide("objs", {(1, *self.Body)}), self.removeLightMapOn("objs")]))
+
+    def test_onlyObjsIn_aMissingDecision_editsNothing(self):
+        self.assertTrue(self.lightMapLeft([self.removeLightMapOn("never filed")]))
+
+    # ====================== valueVariable: a fill whose value is a decision =====
+
+    def fillFrom(self, variable):
+        return FRB.GraphGroupEdit(edits = [{self.Body: [FRB.RegFillMissing("ps-t5", "", FRB.RegFillMissingMode.TopdownCover,
+                                                                           valueVariable = variable)]}])
+
+    def test_valueVariable_fillsTheDecidedValue(self):
+        parser = self.parseWith([self.decide("v", "ResourceBodyNormalMap"), self.fillFrom("v"), self.registers()])
+        self.assertIn("ResourceBodyNormalMap", self.values(parser.parseData.collected("regs")))
+
+    def test_valueVariable_anAbsentDecision_fillsNothing(self):
+        for edits in [[self.fillFrom("v")], [self.decide("v", None), self.fillFrom("v")]]:
+            parser = self.parseWith([*edits, self.registers()])
+            self.assertEqual(self.values(parser.parseData.collected("regs")), ["ResourceBodyDiffuse", "ResourceBodyLightMap"])
+
+    # ====================== templateVariable: a template that is a decision ===
+
+    TemplateZ3 = FRB.Z3Context()          # outlives every template a test decides
+
+    def addFrom(self, variable):
+        return FRB.GraphGroupEdit(edits = [{self.Body: [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,
+                                                                             templateVariable = variable)]}])
+
+    def toggled(self, z3):
+        """ps-t5 bound to one resource under `if $x == 1`, another under `if $x == 2`"""
+        text = FRB.SectionText(z3, "")
+        for i in (1, 2):
+            text.open(f"$x == {i}").key("ps-t5", f"ResourceToggled{i}").close()
+        return text.build()
+
+    def test_templateVariable_addsTheDecidedTemplate_underItsConditions(self):
+        parser = self.parseWith([self.decide("t", self.toggled(self.TemplateZ3)), self.addFrom("t"),
+                                 FRB.GraphCollect({self.BodyGraph: lambda key: key == "ps-t5"}, name = "regs", withConditions = True)])
+        rows = parser.parseData.collected("regs")
+        self.assertEqual(self.values(rows), ["ResourceToggled1", "ResourceToggled2"])
+        self.assertEqual([FRB.IfPredPart.getIfPredStr(row.condition).replace(" ", "") for row in rows], ["$x==1", "$x==2"])
+
+    def test_templateVariable_anAbsentDecision_addsNothing(self):
+        for edits in [[self.addFrom("t")], [self.decide("t", None), self.addFrom("t")], [self.decide("t", "text"), self.addFrom("t")]]:
+            parser = self.parseWith([*edits, self.registers()])
+            self.assertEqual(self.values(parser.parseData.collected("regs")), ["ResourceBodyDiffuse", "ResourceBodyLightMap"])
+
+    def test_templateVariable_readsBackAsTheTemplate(self):
+        parser = self.parseWith([self.decide("t", self.toggled(self.TemplateZ3))])
+        held = parser.parseData.variables()["t"]
+        self.assertIsInstance(held, FRB.IfTemplate)
+        self.assertEqual(len(held.parts), 6)
+
+    # ====================== the public names a list reads =====================
+
+    def test_parser_iniFile_isTheParsedFile(self):
+        parser = self.parseWith([])
+        self.assertIs(parser.iniFile, self._iniFile)
+        self.assertIs(parser._iniFile, self._iniFile)
+
+    def test_regValChecks_isAModuleClass_andTheClassicFixersOwn(self):
+        self.assertIs(FRB.RegValChecks, FRB.GIMIClassicFixer.RegValChecks)
+        self.assertTrue(FRB.RegValChecks.isMetalMap("ResourceBodyMetalMap"))
+        self.assertFalse(FRB.RegValChecks.isNormalMap("ResourceBodyDiffuse"))

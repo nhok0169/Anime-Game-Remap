@@ -119,10 +119,13 @@ newPartIds: :class:`bool`
 
     // every setting of the edit can be given here, as the property of the same name
     cls.def(py::init([](py::object graphId, py::object graph, bool minimal, bool newPartIds, py::object sectionsOf,
-                        AGRC::Z3Context* z3, py::object onlyWith, py::object onlyWithout, bool append) {
+                        AGRC::Z3Context* z3, py::object onlyWith, py::object onlyWithout, bool append, std::string onlyWhen,
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
         auto edit = std::make_unique<PyGraphCreate>(std::move(graphId), std::move(graph), minimal, newPartIds);
         edit->z3 = z3;
         edit->append = append;
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
         edit->onlyWith = PyIniGraphGroups::modObjsFromPy(onlyWith);
         edit->onlyWithout = PyIniGraphGroups::modObjsFromPy(onlyWithout);
         if (!sectionsOf.is_none()) {
@@ -132,7 +135,8 @@ newPartIds: :class:`bool`
         return edit;
     }), py::arg("graphId"), py::arg("graph") = py::none(), py::arg("minimal") = true, py::arg("newPartIds") = true,
         py::arg("sectionsOf") = py::none(), py::arg("z3") = nullptr, py::arg("onlyWith") = py::none(),
-        py::arg("onlyWithout") = py::none(), py::arg("append") = false, py::keep_alive<1, 7>());
+        py::arg("onlyWithout") = py::none(), py::arg("append") = false, py::arg("onlyWhen") = std::string(),
+        py::arg("onlyWhenKey") = py::none(), py::keep_alive<1, 7>());
 
     cls.def_property("graphId", [](const PyGraphCreate &self) {
         return self.graphIdObj;

@@ -193,6 +193,22 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The `KVP`_ key giving the byte size of one vertex of the buffers a `section`_ draws, in place of the game's
+             @endrst
+             */
+            static inline const std::string OverrideByteStride = "override_byte_stride";
+
+            /**
+             * @brief
+             @rst
+             The `KVP`_ key giving how many vertices the buffers a `section`_ draws hold, in place of the game's
+             @endrst
+             */
+            static inline const std::string OverrideVertexCount = "override_vertex_count";
+
+            /**
+             * @brief
+             @rst
              The `KVP`_ key breaking the tie when several `sections`_ match one draw
              @endrst
              */
@@ -839,6 +855,14 @@ namespace AGRemapCore {
              @endrst
              */
             static inline const std::string FormatR16UInt = "DXGI_FORMAT_R16_UINT";
+
+            /**
+             * @brief
+             @rst
+             A resource's ``format`` of one unsigned 32-bit integer an element -- eg. an index buffer's
+             @endrst
+             */
+            static inline const std::string FormatR32UInt = "DXGI_FORMAT_R32_UINT";
 
             /**
              * @brief

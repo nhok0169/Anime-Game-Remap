@@ -15,6 +15,7 @@
 // ##### EndCredits
 
 #include <filesystem>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -680,6 +681,81 @@ namespace AGRemapCore {
              * @return The copied `sections`_ and the resources they name
              */
             GraphCopy copyGraph(const std::string& root, const std::string& resourceSuffix = "RemapRef");
+
+            /**
+             * @brief What a `section`_ carries for an object to be found by it, eg. its ``hash`` and ``match_first_index``
+             */
+            using Identity = std::vector<std::pair<std::string, std::string>>;
+
+            /**
+             * @brief Resources declared somewhere other than this file's text, each by name with its `KVPs`_ -- see #resourceKVPs
+             */
+            using Resources = std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>>;
+
+            /**
+             * @brief
+             @rst
+             The `KVPs`_ of the resource a binding names (``ResourceX``, ``ref ResourceX``) -- every key of its `section`_
+             here, found as 3DMigoto finds it, without regard to case (#resourceNamed); else of the resource of that name
+             in 'elsewhere', eg. the game files a parser referenced for the fix to declare, or the resources an adoption
+             copied in (#adoptions). ``std::nullopt`` when neither has it
+             @endrst
+             *
+             * @param binding The value of the binding
+             * @param elsewhere Resources declared somewhere other than this file's text. **Default**: none
+             *
+             * @return The resource's `KVPs`_, eg. its ``filename`` and ``format``
+             */
+            std::optional<std::vector<std::pair<std::string, std::string>>> resourceKVPs(const std::string& binding,
+                                                                                          const Resources& elsewhere = {});
+
+            /**
+             * @brief Whether a file draws an object's buffers itself -- see #adoptions
+             */
+            using BindsBuffers = std::function<bool(IniFile&)>;
+
+            /**
+             * @brief One object #adoptions copies in: which of the identities it is, and its copied `sections`_
+             */
+            struct Adoption {
+                std::size_t identity;                      //!< the index of the object's identity in what #adoptions was given
+                std::shared_ptr<GraphCopy> copy;           //!< its `section`_ in the linked file, with every one it reaches (#copyGraph)
+                IniFile* source = nullptr;                 //!< the linked file it is adopted from
+            };
+
+            /**
+             * @brief
+             @rst
+             The objects this file ADOPTS from its linked files (#linkedInis) -- for a mod whose objects are split across
+             ``.ini`` files :raw-html:`<br />` :raw-html:`<br />`
+
+             When 'bindsBuffers' says this file draws the buffers itself, each identity that no `section`_ here carries
+             and a linked file that does NOT draw the buffers carries is adopted: that `section`_ with every one it
+             reaches, copied (#copyGraph). A `section`_ is matched when each of the identity's keys has the given value (first value,
+             stripped, compared without regard to case). A graph is not adopted when one of its `sections`_ is named here
+             too, nor when another adoption already took one of them. An empty identity matches nothing
+             @endrst
+             *
+             * @param identities What a `section`_ of each object carries
+             * @param bindsBuffers Whether a file draws the buffers itself
+             *
+             * @return Each adopted object, in the order of 'identities'
+             */
+            std::vector<Adoption> adoptions(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers);
+
+            /**
+             * @brief
+             @rst
+             The reverse of #adoptions: which of 'identities' a linked file's #adoptions takes from this file -- the
+             objects this file then leaves alone
+             @endrst
+             *
+             * @param identities What a `section`_ of each object carries
+             * @param bindsBuffers Whether a file draws the buffers itself
+             *
+             * @return The indices into 'identities' of the objects given away
+             */
+            std::vector<std::size_t> givenAway(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers);
 
             /**
              * @brief

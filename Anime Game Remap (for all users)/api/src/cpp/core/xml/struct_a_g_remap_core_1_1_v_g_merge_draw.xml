@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="116" column="21" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="116" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="126" column="21" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="126" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_merge_draw_1ab090223fed14113d40e87c2d02bb6aba" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="121" column="21" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="121" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="131" column="21" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="131" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_merge_draw_1a4930fdff113e06e9228c3f619edd6db1" prot="public" static="no" mutable="no">
         <type>long long</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="126" column="19" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="126" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="136" column="19" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="136" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_merge_draw_1a6a3c60fecd851ddabb7eb90c45b6e625" prot="public" static="no" mutable="no">
         <type>long long</type>
@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="131" column="19" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="131" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="141" column="19" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="141" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -75,7 +75,7 @@ Where one member of a :cpp:struct:`VGMergeObject` sits in the merged index buffe
 ``drawindexed = &lt;count&gt;, &lt;start&gt;, 0`` draws it with
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="112" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="112" bodyend="132"/>
+    <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="122" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" bodystart="122" bodyend="142"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_v_g_merge_draw_1af82864c708886de20a875fe764cf9571" prot="public" virt="non-virtual"><scope>AGRemapCore::VGMergeDraw</scope><name>component</name></member>
       <member refid="struct_a_g_remap_core_1_1_v_g_merge_draw_1a4930fdff113e06e9228c3f619edd6db1" prot="public" virt="non-virtual"><scope>AGRemapCore::VGMergeDraw</scope><name>count</name></member>

@@ -204,6 +204,10 @@ namespace AGRemapCore {
         for (GroupEdit* edit : graphGroupEdits) {
             if (edit != nullptr) {
                 // nullptr for both collaborators -- see this method's own note.
+                edit->runVariables = this->getParser() == nullptr ? nullptr : &this->getParser()->parseData().variables();
+                if (!edit->whenOpen()) {
+                    continue;
+                }
                 edit->editFromIni(*graphGroups_, nullptr, nullptr, modName);
                 if (const auto* result = dynamic_cast<const IParseResult*>(edit); result != nullptr && this->getParser() != nullptr) {
                     result->fileInto(this->getParser()->parseData());

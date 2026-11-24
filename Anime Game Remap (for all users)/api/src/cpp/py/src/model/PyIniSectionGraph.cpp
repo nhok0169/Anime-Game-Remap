@@ -345,6 +345,62 @@ countMissingElse: :class:`bool`
         }, py::arg("key"), py::arg("countMissingElse") = false,
            py::doc(R"doc(Convenience over :meth:`isKeyFullyCover`, filtered to :attr:`roots`)doc"))
 
+        .def("uncoveredWhere", &PyIniSectionGraph::uncoveredWhere, py::arg("useOf"), py::arg("bindingOf"), py::arg("endIfUnused") = false,
+             py::doc(R"doc(
+The states in which a line that reads the keys (a USE: 'useOf') runs without a covering BINDING before it -- the
+condition- and order-aware counterpart of :meth:`isKeyFullyCover` :raw-html:`<br />` :raw-html:`<br />`
+
+The graph is walked as 3DMigoto runs it: each of :attr:`roots` in turn, every line of a `section`_ in its order, and a
+``run =`` call followed at its line (a `section`_ called from two places is walked at each; a call cycle is cut). Each
+line runs under the condition of the ``if`` / ``else if`` / ``else`` branches around it, the callers' included. For each
+state, the LAST binding before a use that holds in that state decides it: covered when 'bindingOf' said it covers, not
+when it said it does not, nor when no binding holds there :raw-html:`<br />` :raw-html:`<br />`
+
+Conditions are compared as `Z3`_ predicates, so two ``if`` blocks testing the same variable go together (a variable is
+an unbounded integer: a chain over every value a key cycles through still has the state where none holds). A branch
+whose condition belongs to another :class:`Z3Context` than the graph's (a `section`_ copied from another file) cannot be
+compared: its bindings count for nothing and its uses are uncovered in every state its callers run in
+
+Parameters
+----------
+useOf: Callable[[:class:`str`, :class:`str`], :class:`LineUse`]
+    What each line ``(key, value)`` reads
+
+bindingOf: Callable[[:class:`str`, :class:`str`], Optional[:class:`bool`]]
+    What each line ``(key, value)`` binds: ``None`` nothing asked about, ``True`` a binding that covers, ``False`` one
+    that replaces an earlier binding without covering
+
+endIfUnused: :class:`bool`
+    Whether, when no line is a use, the end of the walk is one in every state (eg. a ``TextureOverride`` with no draw of
+    its own still draws the game's) :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+Returns
+-------
+:class:`Z3Predicate`
+    The states -- unsatisfiable when every use is covered
+)doc"))
+
+        .def("usedWhere", &PyIniSectionGraph::usedWhere, py::arg("useOf"), py::arg("endIfUnused") = false, py::doc(R"doc(
+The states in which a line that reads the keys runs: :meth:`uncoveredWhere` with no line a binding
+
+Parameters
+----------
+useOf: Callable[[:class:`str`, :class:`str`], :class:`LineUse`]
+    What each line ``(key, value)`` reads
+
+endIfUnused: :class:`bool`
+    See :meth:`uncoveredWhere` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+Returns
+-------
+:class:`Z3Predicate`
+    The states
+)doc"))
+
         .def("getKeyMissingParts", [](PyIniSectionGraph &self, const std::string &key) {
             auto result = self.getKeyMissingParts(key);
             py::dict pyResult;

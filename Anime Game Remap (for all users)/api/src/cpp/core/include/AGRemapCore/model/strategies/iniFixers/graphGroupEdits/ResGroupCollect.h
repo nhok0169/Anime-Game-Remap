@@ -20,6 +20,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <type_traits>
 #include <string>
 #include <unordered_set>
 #include <utility>
@@ -331,6 +332,11 @@ namespace AGRemapCore {
                  @endrst
                  */
                 IniResource* resource = nullptr;
+
+                /**
+                 * @brief The `KVPs`_ of the part the resource's file was found in -- handed to :cpp:member:`IniResource::keys`
+                 */
+                std::vector<std::pair<K, V>> keys;
             };
 
             /**
@@ -478,6 +484,32 @@ namespace AGRemapCore {
              @endrst
              */
             std::unordered_set<GraphId, GraphIdHash> optionalResTypes;
+
+            /**
+             * @brief
+             @rst
+             The resource types a group READS and does not write: each member is collected and paired with the others of
+             its state like any member, and handed to the builder as the file the mod names, but no copy of its `section`_
+             is declared and no reference to it is rewritten. A merge's other components are the case: their buffers are
+             read into the merged ones, which only the first component's references take :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: empty
+             @endrst
+             */
+            std::unordered_set<GraphId, GraphIdHash> inputResTypes;
+
+            /**
+             * @brief
+             @rst
+             The resource types written ONCE per file the mod names: every group naming the file takes the same copy,
+             named without a replica id, rather than a copy each. A light map edited against the diffuse beside it is the
+             case: one edited file per source light map, whichever states pair it. Its references are rewritten in place,
+             with no ``if`` around them: the copy is the same wherever a reference is reached :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: empty
+             @endrst
+             */
+            std::unordered_set<GraphId, GraphIdHash> perFileResTypes;
 
             /**
              * @brief
@@ -701,7 +733,7 @@ namespace AGRemapCore {
             std::map<ResRootLocation, ResCallConnData> connectResGroups(ResGroups& resGroups, CollectedResources& collectedResources,
                                                                          const ByGraph<CollectedSections>& resCallNewNames,
                                                                          const std::string& resGroupType);
-            std::vector<std::unique_ptr<IfTemplatePart>> buildResIfCalls(
+            std::vector<std::unique_ptr<IfTemplatePart>> buildResIfCalls(bool unconditional,
                 const std::vector<std::pair<std::string, std::optional<Z3Predicate>>>& resCallers, const K& srcReg,
                 int depth, Z3Context* targetZ3Ctx) const;
             static std::vector<std::unique_ptr<IfTemplatePart>> splitIfContentPart(

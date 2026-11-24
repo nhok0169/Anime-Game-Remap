@@ -486,20 +486,82 @@ optionalResTypes: Optional[Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
     takes one keeps the rest of its states as a group of its own -- see :attr:`optionalResTypes` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``, every type required
+
+inputResTypes: Optional[Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
+    See :attr:`inputResTypes` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+perFileResTypes: Optional[Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
+    See :attr:`perFileResTypes` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
     cls.def(py::init([](py::object resGroupTypes, py::object srcRegs, py::object resEdits, py::object groupedResBuilders,
                         py::object partPredicates, py::object resPredicates, py::object remaps, py::object trackKeys,
                         py::object keysToTrack, bool resGroupTypesSameTopology, const py::object &id,
-                        const py::object &optionalResTypes) {
-        return std::make_unique<PyResGroupCollect>(std::move(resGroupTypes), std::move(srcRegs), std::move(resEdits),
-                                                    std::move(groupedResBuilders), std::move(partPredicates),
-                                                    std::move(resPredicates), std::move(remaps), std::move(trackKeys),
-                                                    std::move(keysToTrack), resGroupTypesSameTopology, id, optionalResTypes);
+                        const py::object &optionalResTypes, const py::object &inputResTypes, const py::object &perFileResTypes) {
+        auto edit = std::make_unique<PyResGroupCollect>(std::move(resGroupTypes), std::move(srcRegs), std::move(resEdits),
+                                                         std::move(groupedResBuilders), std::move(partPredicates),
+                                                         std::move(resPredicates), std::move(remaps), std::move(trackKeys),
+                                                         std::move(keysToTrack), resGroupTypesSameTopology, id, optionalResTypes);
+        if (!inputResTypes.is_none()) {
+            for (auto item : inputResTypes) {
+                edit->inputResTypes.insert(parseGraphId(py::reinterpret_borrow<py::object>(item)));
+            }
+        }
+        if (!perFileResTypes.is_none()) {
+            for (auto item : perFileResTypes) {
+                edit->perFileResTypes.insert(parseGraphId(py::reinterpret_borrow<py::object>(item)));
+            }
+        }
+        return edit;
     }), py::arg("resGroupTypes"), py::arg("srcRegs"), py::arg("resEdits"), py::arg("groupedResBuilders"),
         py::arg("partPredicates") = py::none(), py::arg("resPredicates") = py::none(), py::arg("remaps") = py::none(),
         py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(), py::arg("resGroupTypesSameTopology") = false,
-        py::arg("id") = py::none(), py::arg("optionalResTypes") = py::none());
+        py::arg("id") = py::none(), py::arg("optionalResTypes") = py::none(), py::arg("inputResTypes") = py::none(),
+        py::arg("perFileResTypes") = py::none());
+
+    cls.def_property("perFileResTypes", [](const PyResGroupCollect &self) {
+        py::set result;
+        for (const auto &graphId : self.perFileResTypes) {
+            result.add(py::make_tuple(graphId.iniIndex, graphId.modObj.first, graphId.modObj.second));
+        }
+        return result;
+    }, [](PyResGroupCollect &self, const py::object &types) {
+        self.perFileResTypes.clear();
+        if (!types.is_none()) {
+            for (auto item : types) {
+                self.perFileResTypes.insert(parseGraphId(py::reinterpret_borrow<py::object>(item)));
+            }
+        }
+    }, py::doc(R"doc(
+Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]: The resource types written ONCE per file the mod names: every group
+naming the file takes the same copy, named without a replica id, rather than a copy each -- eg. a light map edited against
+the diffuse beside it, one edited file per source light map whichever states pair it. Its references are rewritten in
+place, with no ``if`` around them: the copy is the same wherever a reference is reached
+    )doc"));
+
+    cls.def_property("inputResTypes", [](const PyResGroupCollect &self) {
+        py::set result;
+        for (const auto &graphId : self.inputResTypes) {
+            result.add(py::make_tuple(graphId.iniIndex, graphId.modObj.first, graphId.modObj.second));
+        }
+        return result;
+    }, [](PyResGroupCollect &self, const py::object &types) {
+        self.inputResTypes.clear();
+        if (!types.is_none()) {
+            for (auto item : types) {
+                self.inputResTypes.insert(parseGraphId(py::reinterpret_borrow<py::object>(item)));
+            }
+        }
+    }, py::doc(R"doc(
+Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]: The resource types a group READS and does not write: each member is
+collected and paired with the others of its state like any member, and handed to the builder as the file the mod names,
+but no copy of its section is declared and no reference to it is rewritten -- eg. a merge's other components, whose
+buffers are read into the merged ones only the first component's references take
+    )doc"));
 
     cls.def_property("resGroupTypes", [](const PyResGroupCollect &self) { return self.resGroupTypesObj; },
                      [](PyResGroupCollect &self, py::object value) { self.resGroupTypesObj = std::move(value); self.refresh(nullptr); },

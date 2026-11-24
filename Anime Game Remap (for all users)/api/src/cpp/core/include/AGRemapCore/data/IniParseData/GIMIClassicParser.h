@@ -49,8 +49,14 @@ namespace AGRemapCore {
         amber.texcoordStride = 12;
         return GIMIClassicParser::parser(amber);
 
-     The parser first sorts the ``.ini``'s `sections`_ into the character's objects by their hashes, and then runs
-     its list, each step named (:cpp:member:`BaseIniGraphGroupEdit::name`) and each rule a step of its own:
+     The parser first sorts the ``.ini``'s `sections`_ into the character's objects by their hashes, and then runs ONE
+     list of the library's edits, each step named (:cpp:member:`BaseIniGraphGroupEdit::name`) and each rule a step of
+     its own: #parser's for a classic character, #componentParser's for a skin of several components -- each lists its
+     steps. The fix reads what they leave in the parse data's variables #FilesVar and #AdoptedRefsVar.
+     :raw-html:`<br />` :raw-html:`<br />`
+
+     #bindingParser is the earlier list, kept for the multi-component skins whose merge fixer still reads the
+     variables of :cpp:class:`GIMISteps`:
 
      ==================== ================================================================================================
      step                 what it does
@@ -81,8 +87,7 @@ namespace AGRemapCore {
      A step that DECIDES is a :cpp:class:`GraphVarApply`, reading and filing the parse data's variables
      (:cpp:func:`IniParseData::variables`); a step that EDITS builds the library's edits (:cpp:class:`RegFillMissing`,
      :cpp:class:`RegIfTemplateAdd`, :cpp:class:`RegRemove`, :cpp:class:`GraphCreate`) from those variables when it runs.
-     The variables named ``...Var`` of :cpp:class:`GIMISteps` are what the fixer reads. To change a rule, hand
-     :cpp:func:`parser` a rewrite of the list
+     To change a rule, hand :cpp:func:`parser` a rewrite of the list
      @endrst
      */
     class GIMIClassicParser {
@@ -159,9 +164,24 @@ namespace AGRemapCore {
                 std::string urlPath() const;
 
                 /**
+                 * @brief Where it is fetched from: the download folder, then #urlPath
+                 */
+                std::string url() const;
+
+                /**
                  * @brief The name it is saved under in the mod's folder
                  */
                 std::string fixedName() const;
+
+                /**
+                 * @brief
+                 @rst
+                 The resource the parser references it by, and the fix declares it as: ``Resource<Source><name>RemapDL``
+                 @endrst
+                 *
+                 * @param source The mod's character, eg. ``"Amber"``
+                 */
+                std::string reference(const std::string& source) const;
             };
 
             using Files = std::vector<File>;
@@ -200,7 +220,7 @@ namespace AGRemapCore {
                 std::string diffuseReg = "ps-t0";      //!< where its diffuse hangs off
                 std::string lightMapReg = "ps-t1";     //!< where its light map hangs off
                 std::string normalMapReg;              //!< where its normal map hangs off, or empty for none
-                std::string donor;                     //!< ``<component>;<slot>`` whose textures it draws with, when it has none of its own
+                std::pair<std::string, std::string> donor; //!< ``(component, slot)`` whose textures it draws with, when it has none of its own
                 bool donorNormalMap = false;           //!< whether it takes its donor's NORMAL MAP too, at :cpp:member:`normalMapReg` -- for a target that reads one
             };
 
@@ -259,15 +279,25 @@ namespace AGRemapCore {
             static Files files(const Table& table);
 
             /**
-             * @brief The parse-data variable the ``everyFile`` .. ``noFiles`` steps file the files this parse references in
+             * @brief The parse-data variable the ``everyFile`` step and the filters after it file the files this parse references in, in the order the fix declares them
              */
             static inline const std::string FilesVar = "files";
 
             /**
              * @brief
              @rst
-             The parse-data variable (a ``bool``) the ``recolourOnly`` step files whether the ``.ini`` is a RECOLOUR in:
-             it overrides textures of the character and draws none of its mesh, so the downloads ARE the mesh it draws
+             The parse-data variable (an :cpp:type:`IniFile::Resources`) the ``adoptedRefs`` step files the resources a linked
+             ``.ini``'s adopted `sections`_ bind in -- renamed ``<name>RemapRef``, for the fix to declare
+             @endrst
+             */
+            static inline const std::string AdoptedRefsVar = "adoptedRefs";
+
+            /**
+             * @brief
+             @rst
+             The parse-data variable (a ``bool``) the ``recolourOnly`` step (of #componentParser and #bindingParser) files
+             whether the ``.ini`` is a RECOLOUR in: it overrides textures of the character and draws none of its mesh, so
+             the downloads ARE the mesh it draws
              @endrst
              */
             static inline const std::string RecolourOnlyVar = "recolourOnly";
@@ -275,21 +305,21 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The parse-data variable (a ``bool``) ``readRecolours`` files whether one of the file's own recolours is of a
-             texture only this character draws -- so a file with nothing else needs the character's model
+             The parse-data variable (a ``bool``) #bindingParser's ``readRecolours`` files whether one of the file's own
+             recolours is of a texture only this character draws -- so a file with nothing else needs the character's model
              @endrst
              */
             static inline const std::string NeedsModelVar = "needsModel";
 
             /**
-             * @brief The parse-data variable (a ``bool``) ``readRecolours`` files whether the file overrides any of the character's textures itself
+             * @brief The parse-data variable (a ``bool``) #bindingParser's ``readRecolours`` files whether the file overrides any of the character's textures itself
              */
             static inline const std::string OwnOverridesVar = "ownOverrides";
 
             /**
              * @brief
              @rst
-             The parse-data variable the ``invent`` step files the downloads of the `sections`_ it invented in, for
+             The parse-data variable #bindingParser's ``invent`` step files the downloads of the `sections`_ it invented in, for
              ``fill`` to leave those objects alone and file after its own: a ``std::vector`` of
              :cpp:struct:`GIMISteps::Download`
              @endrst
@@ -299,7 +329,7 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The parse-data variable the ``toggledBound`` step files the toggled recolours that replace a download in:
+             The parse-data variable #bindingParser's ``toggledBound`` step files the toggled recolours that replace a download in:
              a ``std::vector`` of :cpp:struct:`Toggled`
              @endrst
              */
@@ -334,9 +364,11 @@ namespace AGRemapCore {
              ================== ==================================================================================================
              step               what it does
              ================== ==================================================================================================
+             givenAway          the objects of this file a linked ``.ini`` that binds the buffers adopts (:cpp:func:`IniFile::givenAway`)
+             giveAway           those objects' `sections`_ dropped here
              adoptions          the objects a linked ``.ini`` draws that this file, which binds the buffers, adopts: each one's
                                 `sections`_ copied out of that file (:cpp:func:`IniFile::copyGraph`)
-             adoptedRefs        the resources those `sections`_ bind, for the fix to declare (:cpp:member:`GIMISteps::RefsVar`)
+             adoptedRefs        the resources those `sections`_ bind, for the fix to declare (#AdoptedRefsVar)
              adopt              each adopted object's `sections`_ put in its graph
              collect            every line of every object, with the ``if`` it sits under (:cpp:member:`IniParseRows::Objs`)
              everyFile          every game file of the table (#FilesVar)
@@ -346,13 +378,14 @@ namespace AGRemapCore {
              notUndrawn         less an object the mod leaves undrawn (it skips the game's draw and has no section for it)
              notSiblingSupplied less the model's files, when a linked ``.ini`` binds the buffers
              notUnneeded        less an object's ib no state of the mod draws without (all its files, if it never draws)
+             filledFirst        the files of the objects the mod has `sections`_ of first: the order the fix declares them in
              invent             a `section`_ for each object the mod has none for, carrying its hash (and
                                 ``match_first_index``) and the references to its files -- one step per object
              fill               each game file referenced where the mod leaves it out (:cpp:class:`RegFillMissing`)
-             downloads          what the fix declares and fetches (:cpp:member:`GIMISteps::DownloadsVar`)
              ================== ==================================================================================================
 
-             The last three run only when downloads are on. A texture override (``hash = <her texture>`` / ``this =``)
+             The last two run only when downloads are on; the fix declares and fetches each game file the ``files`` it
+             leaves reference. A texture override (``hash = <her texture>`` / ``this =``)
              is an object of its own, named by its hash type, for the fix to remap its hash. ``Tools/Misc/Prototypes/
              amberList.py`` is this list in `Python`_
              @endrst
@@ -362,8 +395,22 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The parser of a skin of several components (a table with :cpp:member:`Table::components`; #parser hands such a
+             table here): the list above with what a skin adds -- one classifier with its objects per component, a slot by
+             its component's ``ib`` and its literal index, whether the file is a recolour only (``recolourOnly``, which
+             ``drawsMesh`` reads), each recolour bound in place of the game file (``recoloured``), a donor slot's own
+             bindings borrowed with downloads off (``borrowed``), and no ``notUnneeded``. Its ``fill`` runs with downloads
+             off too, referencing only the recolours and the borrowed bindings.
+             ``Tools/Misc/Prototypes/yelanList.py`` is this list in `Python`_
+             @endrst
+             */
+            static IniParseBuilder::Factory componentParser(Table table, Rewrite rewrite = nullptr);
+
+            /**
+             * @brief
+             @rst
              The parser of the earlier shape, which binds each recolour in place of the download it replaces (the
-             ``readRecolours`` .. ``raiseVertexLimit`` steps of the table above): for a character whose fix is a
+             ``readRecolours`` .. ``raiseVertexLimit`` steps of the class's table): for a character whose fix is a
              multi-component template (:cpp:func:`makeGIMIComponentFixer`), which reads the bound recolours rather than
              remapping their hashes
              @endrst

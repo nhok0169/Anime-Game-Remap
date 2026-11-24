@@ -135,13 +135,14 @@
     <innerclass refid="class_a_g_remap_core_1_1_generator" prot="public">AGRemapCore::Generator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_builder" prot="public">AGRemapCore::GIBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_api_normalizer" prot="public">AGRemapCore::GIMIApiNormalizer</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer" prot="public">AGRemapCore::GIMIClassicFixer</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser" prot="public">AGRemapCore::GIMIClassicParser</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config" prot="public">AGRemapCore::GIMIComponentFixerConfig</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config" prot="public">AGRemapCore::GIMIComponentParserConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_component_parser" prot="public">AGRemapCore::GIMIComponentParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_fixer" prot="public">AGRemapCore::GIMIFixer</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config" prot="public">AGRemapCore::GIMIMergeFixerConfig</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter" prot="public">AGRemapCore::GIMIObjPartFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_parser" prot="public">AGRemapCore::GIMIParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_parse_steps" prot="public">AGRemapCore::GIMIParseSteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier" prot="public">AGRemapCore::GIMISectionClassifier</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_steps" prot="public">AGRemapCore::GIMISteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser" prot="public">AGRemapCore::GIMITemplateParser</innerclass>
@@ -413,6 +414,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_tex_creator" prot="public">AGRemapCore::TexCreator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_editor" prot="public">AGRemapCore::TexEditor</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_fx_layout" prot="public">AGRemapCore::TexFxLayout</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_tex_guide_group_resource" prot="public">AGRemapCore::TexGuideGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_reg_layout" prot="public">AGRemapCore::TexRegLayout</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_replace" prot="public">AGRemapCore::TexReplace</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_thumbprint" prot="public">AGRemapCore::TexThumbprint</innerclass>
@@ -441,6 +443,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_v_g_counts" prot="public">AGRemapCore::VGCounts</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_component_files" prot="public">AGRemapCore::VGMergeComponentFiles</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_component_spec" prot="public">AGRemapCore::VGMergeComponentSpec</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_draw" prot="public">AGRemapCore::VGMergeDraw</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_group_config" prot="public">AGRemapCore::VGMergeGroupConfig</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder" prot="public">AGRemapCore::VGMergeGroupResBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_merge_group_resource" prot="public">AGRemapCore::VGMergeGroupResource</innerclass>
@@ -658,6 +661,49 @@ Different replacement modes for when the :cpp:class:`IniSectionGraph` already ex
         <inbodydescription>
         </inbodydescription>
         <location file="include/AGRemapCore/constants/IniGraphReplaceMode.h" line="27" column="5" bodyfile="include/AGRemapCore/constants/IniGraphReplaceMode.h" bodystart="27" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>LineUse</name>
+        <qualifiedname>AGRemapCore::LineUse</qualifiedname>
+        <enumvalue id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1a92e592d90b9548016776a6fb68dccded" prot="public">
+          <name>Unused</name>
+          <briefdescription>
+<para>The line reads nothing. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1a7e1321b3c8423b30c1cb077a2e3ac4f0" prot="public">
+          <name>Here</name>
+          <briefdescription>
+<para>The line reads the state of the keys at the line itself, as a <computeroutput>drawindexed</computeroutput> does. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1a8d04b2d09dcc744cf134542097642db5" prot="public">
+          <name>AtEnd</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><verbatim>embed:rst 
+The line marks a read that happens when the walk is over, in the states the line runs in (eg. an ``ib =`` in a
+``TextureOverride``: the game draws once the `section`_ has run)
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What a line of a `section`_ is to :cpp:func:`IniSectionGraph::uncoveredWhere`: where the state of the keys
+before it is read
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/LineUse.h" line="27" column="5" bodyfile="include/AGRemapCore/constants/LineUse.h" bodystart="27" bodyend="46"/>
       </memberdef>
       <memberdef kind="enum" id="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" prot="public" static="no" strong="yes">
         <type></type>
@@ -2340,7 +2386,7 @@ keyed by that component&apos;s own :cpp:enum:`ModTypeId`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/GIMIComponentFixer.cpp" line="2457" column="28" bodyfile="src/data/IniFixData/GIMIComponentFixer.cpp" bodystart="2457" bodyend="2461" declfile="include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h" declline="803" declcolumn="28"/>
+        <location file="src/data/IniFixData/GIMIComponentFixer.cpp" line="2459" column="28" bodyfile="src/data/IniFixData/GIMIComponentFixer.cpp" bodystart="2459" bodyend="2463" declfile="include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h" declline="803" declcolumn="28"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a6b7f466c05086ab110d37ffdefb77645" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2374,7 +2420,7 @@ for :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/GIMIMergeFixer.cpp" line="3307" column="28" bodyfile="src/data/IniFixData/GIMIMergeFixer.cpp" bodystart="3307" bodyend="3311" declfile="include/AGRemapCore/data/IniFixData/GIMIMergeFixer.h" declline="572" declcolumn="28"/>
+        <location file="src/data/IniFixData/GIMIMergeFixer.cpp" line="3343" column="28" bodyfile="src/data/IniFixData/GIMIMergeFixer.cpp" bodystart="3343" bodyend="3347" declfile="include/AGRemapCore/data/IniFixData/GIMIMergeFixer.h" declline="572" declcolumn="28"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a725ad2ea6514c2a70bc2dccef27771d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
@@ -2830,41 +2876,6 @@ target component&apos;s own :cpp:enum:`ModTypeId`
         </inbodydescription>
         <location file="src/data/IniFixData/ZZMIFixer.cpp" line="1488" column="28" bodyfile="src/data/IniFixData/ZZMIFixer.cpp" bodystart="1488" bodyend="1492" declfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" declline="332" declcolumn="28"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a584e65cf26c955c00926e1dcbcfa8933" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::makeGIMIComponentParser</definition>
-        <argsstring>(GIMIComponentParserConfig config)</argsstring>
-        <name>makeGIMIComponentParser</name>
-        <qualifiedname>AGRemapCore::makeGIMIComponentParser</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config" kindref="compound">GIMIComponentParserConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the parser for a mod of a skin made of SEVERAL components :raw-html:`&lt;br /&gt;`
-:raw-html:`&lt;br /&gt;`
-
-:cpp:func:`GIMIParseSteps::parser` cannot express one: its mod objects are all ``(&quot;&quot;, obj)``, its
-index map has the single key ``ib``, and its hash filter names one mod type -- while a
-multi-component skin files each component&apos;s hashes under that COMPONENT&apos;s mod type name. So this
-builds **one classifier per component**, each filtered to its own name, and a section is offered
-to each in turn; a hash value is unique to one character, so at most one answers
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-The mod objects it produces are ``(component, kind)`` -- ``(&quot;Body&quot;, &quot;blend&quot;)``,
-``(&quot;Bang&quot;, &quot;position&quot;)`` -- and ``(component, slot)`` for a drawn object, which is what lets a
-fixer address one component&apos;s buffers without touching another&apos;s. The ``match_first_index`` of a
-drawn object is resolved from :cpp:member:`GIMIComponentParserConfig::Slot::index` rather than
-through :cpp:class:`Indices`; see there for why
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/GIMIComponentParser.cpp" line="917" column="30" bodyfile="src/data/IniParseData/GIMIComponentParser.cpp" bodystart="917" bodyend="933" declfile="include/AGRemapCore/data/IniParseData/GIMIComponentParser.h" declline="224" declcolumn="30"/>
-      </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a71353ecec052c71edfa6c5b90da4c4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
         <definition>IniParseBuilder::Factory AGRemapCore::makeWWMIParser</definition>
@@ -3197,7 +3208,7 @@ draws one source object needs no member at all: its index buffer is already righ
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iniresources/VGMergeGroupResource.cpp" line="51" column="10" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="51" bodyend="194" declfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" declline="187" declcolumn="10"/>
+        <location file="src/model/iniresources/VGMergeGroupResource.cpp" line="146" column="10" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="146" bodyend="297" declfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" declline="287" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a27bf55b7bda9b241d64b7ce37fd368a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

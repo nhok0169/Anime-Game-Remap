@@ -130,17 +130,20 @@ namespace AGRemapCore {
         /**
          * @brief
          @rst
-         A row of only a value and the condition it holds under -- for a value derived from a collected one (the
-         file a bound resource names, say) that keeps the collected row's condition
+         A row of only a value, the condition it holds under and, optionally, a key -- for a value derived from a
+         collected one (the file a bound resource names, say) that keeps the collected row's condition, or a line to
+         write under it (:cpp:func:`GraphCollect::templateOf`)
          @endrst
          *
          * @param value Its \ref value
          * @param condition Its \ref condition
+         * @param key Its \ref key. **Default**: empty
          *
          * @return The row
          */
-        static GraphCollectRow conditioned(V value, std::optional<Z3Predicate> condition) {
+        static GraphCollectRow conditioned(V value, std::optional<Z3Predicate> condition, K key = K{}) {
             GraphCollectRow row;
+            row.key = std::move(key);
             row.value = std::move(value);
             row.condition = std::move(condition);
             return row;

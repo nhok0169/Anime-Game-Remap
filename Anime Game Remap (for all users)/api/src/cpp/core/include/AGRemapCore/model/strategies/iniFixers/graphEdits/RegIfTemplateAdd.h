@@ -160,6 +160,17 @@ namespace AGRemapCore {
             const Section* ifTemplate;
 
             /**
+             * @brief
+             @rst
+             The name of a variable holding the template to add for this run (an :cpp:class:`IfTemplate`, read from the
+             list the edit runs in: :cpp:member:`BaseIniPartEdit::runVariables`) in place of \ref ifTemplate -- eg. a
+             binding a decision writes under each condition the mod binds it under. Empty (the default) adds
+             \ref ifTemplate; a variable that does not exist, or holds no template, adds nothing
+             @endrst
+             */
+            std::string templateVariable;
+
+            /**
              * @brief Where in each root the parts go
              */
             Position position;

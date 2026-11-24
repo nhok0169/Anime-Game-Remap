@@ -363,10 +363,15 @@ class PythonParityTest(unittest.TestCase):
         compiled = fixed(None)
         listed = fixed(P.parser(table, same))
         # downloads are off, so the list stops before the invented sections, the fills and the downloads
-        self.assertEqual(names, ["adoptions", "adoptedRefs", "adopt", "collect", "everyFile", "drawsMesh", "notRecoloured",
-                                 "notUndrawn", "notSiblingSupplied", "notUnneeded"])
+        self.assertEqual(names, ["givenAway", "giveAway", "adoptions", "adoptedRefs", "adopt", "collect", "everyFile", "drawsMesh", "notRecoloured",
+                                 "notUndrawn", "notSiblingSupplied", "notUnneeded", "filledFirst"])
         self.assertIn("[TextureOverrideAmberCNBodyAmberRemapFix]", listed)
         self.assertEqual(listed, compiled)
+
+        # the parse leaves the files it references and the linked .ini's resources it adopted, for the fix to declare
+        self.assertEqual(P.FilesVar, "files")
+        self.assertEqual(P.AdoptedRefsVar, "adoptedRefs")
+        self.assertTrue(callable(P.componentParser))
 
         # the earlier list, kept for the multi-component sources, takes a rewrite the same way
         bound = fixed(P.bindingParser(table, same))

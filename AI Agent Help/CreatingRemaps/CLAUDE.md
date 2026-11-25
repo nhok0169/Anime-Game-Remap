@@ -466,6 +466,52 @@ always); against the build before the slice, downloads normal, 291 folders (the 
 real, the three earlier skins' 44 synthetic and 14 real, 132 real classic mods): 265 SAME, the 26 that moved being the
 21 YaoyaoBamboo folders and the five Charlotte face copies above; Unit Tester 3133 OK.
 
+**NEUVILLETTEMELUSENT -> NEUVILLETTE IS THE FIFTH (2026-11-24): `neuvilletteMelusentList.py`, then the C++.** Four
+more DATA fields in every skin list (empty in the other four, so their output did not move), each the old merge config's
+field as a visible step:
+
+* **`OFFSETS` / `Component::offset`** (`GIMIClassicFixer::Offset`: offset, fade, `onlyWithGameFace`): a component's
+  position moved as it is merged (`VGMergeComponentFiles.positionLineEdit` = `VGComponentSplit.offsetPositionLine`), read
+  per merge group so the decision `skipsGameFace` (a `handling = skip` on the face section) can hold it back. The C++
+  hands `VGMergeGroupResBuilder` a `ConfigResolver` for that, as Python's `merge(query, isBuilt)` reads the variable.
+* **`TEXCOORD_STRIDE` / `TEXCOORD_PAD_FROM`** (`Table::texcoordStride` / `texcoordPadFrom`): the merged texcoord at the
+  TARGET's stride (his 20 against the skin's 12) and the texcoord section's `stride` with it (`BufReplace.extraKVPs`).
+* **`SIDE_MESHES`** (both tables' `sideMeshes`): her face / head-upper meshes are objects `("", "ib_face")`, classified
+  among the skin's OWN rows (`modTypeHashKeyToModObj` keyed by `SOURCE`) and carried like the face -- hash remapped, copied,
+  renamed. It replaced `SideMeshes::build`, which re-parsed the file's text and wrote sections as strings.
+* **`TEXFX_GUARDS`** (`Table::texFxGuards`): a target object no slot lands on (his dress) gets a section with
+  `$\TexFx\use_default_shader = -1` where the mod calls TexFx -- a `GraphCreate` gated on the decision `texFxGuards`
+  (`IniKeywords.TexFxUseDefaultShader`, newly bound). A data list, not a rule: Yelan's dress and extra are unreached too and
+  were never guarded, and guarding them changes output no one has checked in game.
+
+Checked: every skin list against the compiled fix, 288 of 288 runs identical (normal, disabled, always); the merged
+position, texcoord and blend of the identity mod byte-identical to the OLD merge fix's (the eye offset and the 20-byte
+texcoord); a synthetic mask over her face and head-upper carried onto 24f8b383 / 8559c8e2; the TexFx guard on f055eadd /
+79377. Against the build before, 291 folders: 270 SAME, the 21 that moved all Neuvillette. Against the OLD merge fix by
+draws (`fixDrawTable.py`): the real mod, the identity and three of the four synthetics draw the same; the rest differ in
+the known kinds (the old fix draws each merged ib whole, then the members again; it binds a toggled recolour once; it loses
+a split sibling's Eye) and two open ones below. Unit Tester 3139 OK.
+
+**Trap: a list the build does not support yet passes a draw A/B.** The first A/B ran before the binding it needs was
+built, so the list SKIPPED every file -- and `fixDrawTable.py` compared the compiled fix with the UNFIXED mod, whose own
+member draws matched it. Check that the list side wrote its merged buffers before reading a draw table.
+
+**Open, both shared by every skin list:**
+
+* **A merged master whose variant draws through its IB section's own `drawindexed = auto`**
+  (`NeuvilletteMelusentSynthMerged`, variant 0): the fix drops the ib section's draw (as it must), and fills a slot's
+  `drawindexed = auto` only where the slot draws NOTHING in every state (slice B's rule, after "anything" drew twice) -- its
+  variant 1 draws, so variant 0 draws nothing at all. The old merge fixer drew it. The fill wants to be per state ("the
+  states the slot draws in and does not draw"), which is the parser's `uncoveredWhere(useOf)` question, not yet asked by the
+  fixer.
+* **A plain-layout slot on a normal-map target** binds nothing at `ps-t0` after the shift up (review epoch 16's (a)2), where
+  the old merge bound the game's normal map download.
+
+**Still to do: Citlali and Lumine / Aether.** Citlali's Body B and C stay OUT of the target's outline pass (`Slot::outline`:
+the old merge wrote their draws under `if vs != 037730.0` as text) -- no edit puts a section's draws under an extra
+condition, so that is an API decision first. Lumine's and Aether's split slot (`Slot::splitFrom`, a slot drawn half by
+head and half by body by light-map band) lives only inside `GIMIMergeFixer.cpp` too.
+
 ## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
 
 `makeGIMIComponentParser` and `GIMIComponentParserConfig` are gone. The parser of a GI skin of several components (the

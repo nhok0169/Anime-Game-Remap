@@ -8114,7 +8114,7 @@ class GIMIClassicFixer:
         One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`)
             
         """
-        def __init__(self, name: str = '', modTypeName: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0, slots: collections.abc.Sequence[GIMIClassicFixer.Slot] = []) -> None:
+        def __init__(self, name: str = '', modTypeName: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0, slots: collections.abc.Sequence[GIMIClassicFixer.Slot] = [], offset: FixRaidenBoss2.core.GIMIClassicFixer.Offset | None = None) -> None:
             ...
         @property
         def modTypeName(self) -> str:
@@ -8133,6 +8133,14 @@ class GIMIClassicFixer:
         def name(self, arg0: str) -> None:
             ...
         @property
+        def offset(self) -> FixRaidenBoss2.core.GIMIClassicFixer.Offset | None:
+            """
+            Optional[:class:`GIMIClassicFixer.Offset`]: Where it is moved to the target's height, as its position is merged; ``None``, not moved
+            """
+        @offset.setter
+        def offset(self, arg0: FixRaidenBoss2.core.GIMIClassicFixer.Offset | None) -> None:
+            ...
+        @property
         def slots(self) -> list[GIMIClassicFixer.Slot]:
             """
             List[:class:`GIMIClassicFixer.Slot`]: Its slots
@@ -8147,6 +8155,38 @@ class GIMIClassicFixer:
             """
         @vertexCount.setter
         def vertexCount(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+    class Offset:
+        """
+        
+        Where a component of a skin is moved to the target's height, as its position is merged (:meth:`VGComponentSplit.offsetPositionLine`)
+            
+        """
+        def __init__(self, offset: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"] = [0.0, 0.0, 0.0], fade: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(2)"] = [0.0, 0.0], onlyWithGameFace: bool = False) -> None:
+            ...
+        @property
+        def fade(self) -> typing.Annotated[list[float], "FixedSize(2)"]:
+            """
+            Tuple[:class:`float`, :class:`float`]: Whole at or below the first height, nothing at or above the second; ``(0, 0)``, no fade
+            """
+        @fade.setter
+        def fade(self, arg0: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(2)"]) -> None:
+            ...
+        @property
+        def offset(self) -> typing.Annotated[list[float], "FixedSize(3)"]:
+            """
+            Tuple[:class:`float`, :class:`float`, :class:`float`]: How far, ``(x, y, z)``
+            """
+        @offset.setter
+        def offset(self, arg0: typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]) -> None:
+            ...
+        @property
+        def onlyWithGameFace(self) -> bool:
+            """
+            :class:`bool`: Only where the mod draws the game's face: a mod hiding it brings its own, and its eyes sit where that face has them
+            """
+        @onlyWithGameFace.setter
+        def onlyWithGameFace(self, arg0: bool) -> None:
             ...
     class RegRef:
         """
@@ -8410,6 +8450,14 @@ class GIMIClassicFixer:
         def removeRegs(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[GIMIClassicFixer.RegRef]]]) -> None:
             ...
         @property
+        def sideMeshes(self) -> list[str]:
+            """
+            List[:class:`str`]: A skin's side meshes (unskinned draws of no mod object), by hash type: a mod's section on one is carried onto the target's (the parser's table names them too)
+            """
+        @sideMeshes.setter
+        def sideMeshes(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
         def splits(self) -> list[tuple[str, list[str]]]:
             """
             List[Tuple[:class:`str`, List[:class:`str`]]]: Which of the target's objects each of the source's drawn objects becomes,
@@ -8450,6 +8498,30 @@ class GIMIClassicFixer:
             """
         @texEdits.setter
         def texEdits(self, arg0: collections.abc.Sequence[GIMIClassicFixer.TexEdit]) -> None:
+            ...
+        @property
+        def texFxGuards(self) -> list[str]:
+            """
+            List[:class:`str`]: The target's objects no slot lands on, guarded where the mod calls TexFx: its outline draw would serve the pending request by drawing its whole ib
+            """
+        @texFxGuards.setter
+        def texFxGuards(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def texcoordPadFrom(self) -> int:
+            """
+            :class:`int`: ``bufferMerge``: where a widened texcoord line's padding is copied from, a byte offset into it. **Default**: ``-1``, zeros
+            """
+        @texcoordPadFrom.setter
+        def texcoordPadFrom(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def texcoordStride(self) -> int:
+            """
+            :class:`int`: ``bufferMerge``: the TARGET's texcoord stride, the merged texcoord's. **Default**: ``0``, the widest component's
+            """
+        @texcoordStride.setter
+        def texcoordStride(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
             ...
     class TexAdd:
         """
@@ -9018,6 +9090,14 @@ class GIMIClassicParser:
             """
         @prefix.setter
         def prefix(self, arg0: str) -> None:
+            ...
+        @property
+        def sideMeshes(self) -> list[str]:
+            """
+            List[:class:`str`]: A skin's side meshes (unskinned draws of no mod object), by hash type, each an object ``("", <type>)`` classified among the skin's own rows
+            """
+        @sideMeshes.setter
+        def sideMeshes(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
         @property
         def targetNormalMap(self) -> bool:
@@ -20365,6 +20445,7 @@ class IniKeywords:
     TexFxTransparency0Pre5_0: typing.ClassVar[str] = 'CommandList\\TexFx\\T.0'
     TexFxTransparency1: typing.ClassVar[str] = 'CommandList\\TexFx\\TN.1'
     TexFxTransparency1Pre5_0: typing.ClassVar[str] = 'CommandList\\TexFx\\T.1'
+    TexFxUseDefaultShader: typing.ClassVar[str] = '$\\TexFx\\use_default_shader'
     TexRegPrefix: typing.ClassVar[str] = 'ps-t'
     Texcoord: typing.ClassVar[str] = 'Texcoord'
     TextureOverride: typing.ClassVar[str] = 'TextureOverride'

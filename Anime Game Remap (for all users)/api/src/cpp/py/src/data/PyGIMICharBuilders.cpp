@@ -317,7 +317,10 @@ character's files differ from the usual set
             "``ps-t2`` under ``ORFix``), filed for the fix (:attr:`TargetNormalMapVar`). **Default**: ``False``"))
         .def_readwrite("texRegsByName", &AGRC::GIMIClassicParser::Table::texRegsByName, py::doc(
             ":class:`bool`: A skin's: a slot's bindings go where their NAMES say, where they can be believed (:attr:`ByNameVar`). "
-            "**Default**: ``False``"));
+            "**Default**: ``False``"))
+        .def_readwrite("sideMeshes", &AGRC::GIMIClassicParser::Table::sideMeshes, py::doc(
+            "List[:class:`str`]: A skin's side meshes (unskinned draws of no mod object), by hash type, each an object "
+            "``(\"\", <type>)`` classified among the skin's own rows"));
 
     py::class_<AGRC::GIMIClassicParser::Toggled>(classic, "Toggled", R"doc(
 A toggled recolour that replaces a download: the recolour, and the download it replaces
@@ -747,20 +750,34 @@ from a copy of the .ini
         .def_readwrite("name", &AGRC::GIMIClassicFixer::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
         .def_readwrite("target", &AGRC::GIMIClassicFixer::Slot::target, py::doc(":class:`str`: The target's object, eg. ``body``"));
 
+    py::class_<AGRC::GIMIClassicFixer::Offset>(classicFixer, "Offset", R"doc(
+Where a component of a skin is moved to the target's height, as its position is merged (:meth:`VGComponentSplit.offsetPositionLine`)
+    )doc")
+        .def(py::init([](std::array<float, 3> offset, std::array<float, 2> fade, bool onlyWithGameFace) {
+            return AGRC::GIMIClassicFixer::Offset{offset, fade, onlyWithGameFace};
+        }), py::arg("offset") = std::array<float, 3>{}, py::arg("fade") = std::array<float, 2>{}, py::arg("onlyWithGameFace") = false)
+        .def_readwrite("offset", &AGRC::GIMIClassicFixer::Offset::offset, py::doc("Tuple[:class:`float`, :class:`float`, :class:`float`]: How far, ``(x, y, z)``"))
+        .def_readwrite("fade", &AGRC::GIMIClassicFixer::Offset::fade, py::doc(
+            "Tuple[:class:`float`, :class:`float`]: Whole at or below the first height, nothing at or above the second; ``(0, 0)``, no fade"))
+        .def_readwrite("onlyWithGameFace", &AGRC::GIMIClassicFixer::Offset::onlyWithGameFace, py::doc(
+            ":class:`bool`: Only where the mod draws the game's face: a mod hiding it brings its own, and its eyes sit where that face has them"));
+
     py::class_<AGRC::GIMIClassicFixer::Component>(classicFixer, "Component", R"doc(
 One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`)
     )doc")
         .def(py::init([](std::string name, std::string modTypeName, long long vertexCount,
-                         std::vector<AGRC::GIMIClassicFixer::Slot> slots) {
-            return AGRC::GIMIClassicFixer::Component{std::move(name), std::move(modTypeName), vertexCount, std::move(slots)};
+                         std::vector<AGRC::GIMIClassicFixer::Slot> slots, std::optional<AGRC::GIMIClassicFixer::Offset> offset) {
+            return AGRC::GIMIClassicFixer::Component{std::move(name), std::move(modTypeName), vertexCount, std::move(slots), std::move(offset)};
         }), py::arg("name") = "", py::arg("modTypeName") = "", py::arg("vertexCount") = 0,
-            py::arg("slots") = std::vector<AGRC::GIMIClassicFixer::Slot>{})
+            py::arg("slots") = std::vector<AGRC::GIMIClassicFixer::Slot>{}, py::arg("offset") = py::none())
         .def_readwrite("name", &AGRC::GIMIClassicFixer::Component::name, py::doc(":class:`str`: The component, eg. ``Body``"))
         .def_readwrite("modTypeName", &AGRC::GIMIClassicFixer::Component::modTypeName, py::doc(
             ":class:`str`: The mod type name its hashes and vertex groups are filed under"))
         .def_readwrite("vertexCount", &AGRC::GIMIClassicFixer::Component::vertexCount, py::doc(
             ":class:`int`: The game model's vertex count, for a component the mod does not carry"))
-        .def_readwrite("slots", &AGRC::GIMIClassicFixer::Component::slots, py::doc("List[:class:`GIMIClassicFixer.Slot`]: Its slots"));
+        .def_readwrite("slots", &AGRC::GIMIClassicFixer::Component::slots, py::doc("List[:class:`GIMIClassicFixer.Slot`]: Its slots"))
+        .def_readwrite("offset", &AGRC::GIMIClassicFixer::Component::offset, py::doc(
+            "Optional[:class:`GIMIClassicFixer.Offset`]: Where it is moved to the target's height, as its position is merged; ``None``, not moved"));
 
     using Table = AGRC::GIMIClassicFixer::Table;
     py::class_<Table>(classicFixer, "Table", R"doc(
@@ -814,7 +831,17 @@ character
             "TARGET object it is drawn through, by these filters in order; empty for none"))
         .def_readwrite("faceReg", &Table::faceReg, py::doc(":class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``"))
         .def_readwrite("positionStride", &Table::positionStride, py::doc(":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
-        .def_readwrite("blendStride", &Table::blendStride, py::doc(":class:`int`: The byte size of one blend vertex. **Default**: ``32``"));
+        .def_readwrite("blendStride", &Table::blendStride, py::doc(":class:`int`: The byte size of one blend vertex. **Default**: ``32``"))
+        .def_readwrite("texcoordStride", &Table::texcoordStride, py::doc(
+            ":class:`int`: ``bufferMerge``: the TARGET's texcoord stride, the merged texcoord's. **Default**: ``0``, the widest component's"))
+        .def_readwrite("texcoordPadFrom", &Table::texcoordPadFrom, py::doc(
+            ":class:`int`: ``bufferMerge``: where a widened texcoord line's padding is copied from, a byte offset into it. **Default**: ``-1``, zeros"))
+        .def_readwrite("sideMeshes", &Table::sideMeshes, py::doc(
+            "List[:class:`str`]: A skin's side meshes (unskinned draws of no mod object), by hash type: a mod's section on one is carried "
+            "onto the target's (the parser's table names them too)"))
+        .def_readwrite("texFxGuards", &Table::texFxGuards, py::doc(
+            "List[:class:`str`]: The target's objects no slot lands on, guarded where the mod calls TexFx: its outline draw would serve "
+            "the pending request by drawing its whole ib"));
 
     classicFixer
         .def_static("fixer", [](Table table) { return PyIniFixFactory{AGRC::GIMIClassicFixer::fixer(std::move(table))}; },

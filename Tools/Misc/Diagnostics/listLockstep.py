@@ -17,7 +17,7 @@ import os
 import sys
 
 PROTOTYPES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Prototypes")
-SKIN_LISTS = ["charlotteHurlockList.py", "yelanList.py", "bennettAdventureList.py", "yaoyaoBambooList.py"]
+SKIN_LISTS = ["charlotteHurlockList.py", "yelanList.py", "bennettAdventureList.py", "yaoyaoBambooList.py", "neuvilletteMelusentList.py"]
 DATA_START = "# =============================================================================================== DATA: the pair's own\n"
 LIST_START = "# ========================================================================================================== THE LIST\n"
 

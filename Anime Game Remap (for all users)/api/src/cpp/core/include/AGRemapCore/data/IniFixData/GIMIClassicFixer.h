@@ -14,8 +14,10 @@
 #ifndef AGRemapCore_GIMIClassicFixer_H
 #define AGRemapCore_GIMIClassicFixer_H
 
+#include <array>
 #include <functional>
 #include <map>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -165,6 +167,15 @@ namespace AGRemapCore {
             };
 
             /**
+             * @brief Where a component of a skin is moved to the target's height, as its position is merged (see :cpp:member:`Component::offset`)
+             */
+            struct Offset {
+                std::array<float, 3> offset{};    //!< how far, ``(x, y, z)``
+                std::array<float, 2> fade{};      //!< whole at or below the first height, nothing at or above the second; ``(0, 0)``, no fade (:cpp:func:`VGComponentSplit::offsetPositionLine`)
+                bool onlyWithGameFace = false;    //!< only where the mod draws the game's face: a mod hiding it brings its own, and its eyes sit where that face has them
+            };
+
+            /**
              * @brief One component of a skin of several components (see :cpp:member:`Table::components`)
              */
             struct Component {
@@ -172,6 +183,7 @@ namespace AGRemapCore {
                 std::string modTypeName;   //!< the mod type name its hashes and vertex groups are filed under, eg. ``"YelanTranquilBody"``
                 long long vertexCount = 0; //!< the game model's vertex count, for a component the mod does not carry
                 std::vector<Slot> slots;   //!< its slots
+                std::optional<Offset> offset; //!< where it is moved to the target's height, as its position is merged; none, not moved
             };
 
             struct TexAdd {
@@ -223,6 +235,10 @@ namespace AGRemapCore {
                 std::string faceReg = "ps-t1";                  //!< where the target reads the face diffuse
                 int positionStride = 40;                        //!< the byte size of one position vertex
                 int blendStride = 32;                           //!< the byte size of one blend vertex
+                int texcoordStride = 0;                         //!< ``bufferMerge``: the TARGET's texcoord stride, the merged texcoord's; 0, the widest component's
+                long long texcoordPadFrom = -1;                 //!< ``bufferMerge``: where a widened texcoord line's padding is copied from (a byte offset into it); -1, zeros
+                std::vector<std::string> sideMeshes;            //!< a skin's side meshes (unskinned draws of no mod object), by hash type: a mod's section on one is carried onto the target's (the parser's table names them too)
+                std::vector<std::string> texFxGuards;           //!< the target's objects no slot lands on, guarded where the mod calls TexFx: its outline draw would serve the pending request by drawing its whole ib
             };
 
             GIMIClassicFixer() = delete;

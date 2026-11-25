@@ -385,6 +385,9 @@ one of them is actually bound, never simply because the character's row names on
         .def_readonly_static("PsT70", &AGRC::IniKeywords::PsT70, py::doc(R"doc(
 The second of `TexFx`_'s two dedicated registers -- see :attr:`PsT69`
         )doc"))
+        .def_readonly_static("TexFxUseDefaultShader", &AGRC::IniKeywords::TexFxUseDefaultShader, py::doc(R"doc(
+`TexFx`_'s variable that, at ``-1``, makes it leave a draw to the game's own shader
+        )doc"))
         .def_readonly_static("TexFxTransparency0", &AGRC::IniKeywords::TexFxTransparency0, py::doc(R"doc(
 `TexFx`_'s transparency sub-command for a diffuse living on ``ps-t0``, GI 5.0 and later
 :raw-html:`<br />` :raw-html:`<br />`

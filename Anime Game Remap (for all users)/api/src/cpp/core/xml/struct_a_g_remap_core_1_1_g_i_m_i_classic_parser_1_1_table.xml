@@ -250,6 +250,21 @@
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="275" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="275" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a1af478e091e9476d13974ec136c01379" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicParser::Table::sideMeshes</definition>
+        <argsstring></argsstring>
+        <name>sideMeshes</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Table::sideMeshes</qualifiedname>
+        <briefdescription>
+<para>a skin&apos;s side meshes (unskinned draws of no mod object), by hash type, each an object <computeroutput>("", &lt;type&gt;)</computeroutput> classified among the skin&apos;s own rows </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="276" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="276" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
@@ -264,7 +279,7 @@ texture overrides as objects, as a classic character&apos;s are. Its recolour of
 that draw it (:cpp:member:`File::resource`), because the target&apos;s draws never bind the skin&apos;s own textures
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="259" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="259" bodyend="276"/>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="259" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="259" bodyend="277"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a491f7d8f40b663f30232ca1f0f80c08e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>blendStride</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a83125053eaa3137fa0d42687fbe63333" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>components</name></member>
@@ -278,6 +293,7 @@ that draw it (:cpp:member:`File::resource`), because the target&apos;s draws nev
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1ad33529bc1b7e8942360d6db15fcc5b97" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>objsWithoutLightMap</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a4ba5a274ec3ab96dccbd53b7de85a18d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>positionStride</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a0a58d128474e315d808f423e6bdbdc4e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>prefix</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a1af478e091e9476d13974ec136c01379" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>sideMeshes</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a28eb2689d62efd859dfc6ab386f86224" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>targetNormalMap</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a290dcd1541c05c53b4a23427aea1acd1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>texcoordStride</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a1304391dae28b85e961df357f178aace" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Table</scope><name>texRegsByName</name></member>

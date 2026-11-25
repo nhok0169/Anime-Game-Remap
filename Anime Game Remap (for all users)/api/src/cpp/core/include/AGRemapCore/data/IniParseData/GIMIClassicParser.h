@@ -273,6 +273,7 @@ namespace AGRemapCore {
                 std::vector<Component> components;         //!< a skin of several components, in merge order; empty for a classic character (#drawnObjs)
                 bool targetNormalMap = false;              //!< a skin's: its target reads a normal map (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``), filed for the fix (\ref TargetNormalMapVar)
                 bool texRegsByName = false;                //!< a skin's: a slot's bindings go where their NAMES say, where they can be believed (\ref ByNameVar)
+                std::vector<std::string> sideMeshes;       //!< a skin's side meshes (unskinned draws of no mod object), by hash type, each an object ``("", <type>)`` classified among the skin's own rows
             };
 
             /**

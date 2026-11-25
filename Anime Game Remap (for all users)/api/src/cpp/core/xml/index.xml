@@ -1279,6 +1279,7 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a42b4ecead7a765247202c81851d4bd6f" kind="variable"><name>modTypeName</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1ab67e8e9b0fb2c6253bed829e50934540" kind="variable"><name>vertexCount</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a1ce517b9efd62af288ba21d1d1985b79" kind="variable"><name>slots</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a6ff164ac80f57fd86e4fa07deece7341" kind="variable"><name>offset</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component" kind="struct"><name>AGRemapCore::GIMIClassicParser::Component</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_component_1ae81a35f6f243abe29b87b15a335c9fae" kind="variable"><name>name</name></member>
@@ -5645,6 +5646,11 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs_1a93c69d45be24006a4751a47a41f27508" kind="variable"><name>normalMapReg</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_obj_regs_1a27e37da512b3ef4921615da4c1e29bbd" kind="variable"><name>coverRegs</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset" kind="struct"><name>AGRemapCore::GIMIClassicFixer::Offset</name>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1af8835cfae95c08452ee3997c41c4a71a" kind="variable"><name>offset</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1a96b35c96622d63a2e659def086b2f3e4" kind="variable"><name>fade</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1aa4f532aa3e44b9d158a71a981e0c6e81" kind="variable"><name>onlyWithGameFace</name></member>
+  </compound>
   <compound refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_open_match" kind="struct"><name>AGRemapCore::RemapIniRemover::OpenMatch</name>
     <member refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_open_match_1aa60a949f198e69fd877cba994b7c98f3" kind="variable"><name>sideChar</name></member>
     <member refid="struct_a_g_remap_core_1_1_remap_ini_remover_1_1_open_match_1a1068d0e1ab1e02f24fd478f03cf2fa3d" kind="variable"><name>minSideChars</name></member>
@@ -8355,6 +8361,10 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" kind="variable"><name>faceReg</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" kind="variable"><name>positionStride</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" kind="variable"><name>blendStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1dec4c45584e41dabe0963a8aaf53427" kind="variable"><name>texcoordStride</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cf1d2c1b8a0ad482a020d7d570b5ead" kind="variable"><name>texcoordPadFrom</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3759309ff0ab67318d11b78d19410537" kind="variable"><name>sideMeshes</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af8e0f709cf4739a840a42957dd34ed2b" kind="variable"><name>texFxGuards</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table" kind="struct"><name>AGRemapCore::GIMIClassicParser::Table</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a4eedc8f76e626db5afa0bf672ba4c617" kind="variable"><name>modTypeId</name></member>
@@ -8373,6 +8383,7 @@
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a83125053eaa3137fa0d42687fbe63333" kind="variable"><name>components</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a28eb2689d62efd859dfc6ab386f86224" kind="variable"><name>targetNormalMap</name></member>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a1304391dae28b85e961df357f178aace" kind="variable"><name>texRegsByName</name></member>
+    <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_table_1a1af478e091e9476d13974ec136c01379" kind="variable"><name>sideMeshes</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_1_1_table" kind="struct"><name>AGRemapCore::GIMIComponentParser::Table</name>
     <member refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_1_1_table_1a7a4790190c8a5cf7d9ec915f63eec191" kind="variable"><name>modTypeId</name></member>

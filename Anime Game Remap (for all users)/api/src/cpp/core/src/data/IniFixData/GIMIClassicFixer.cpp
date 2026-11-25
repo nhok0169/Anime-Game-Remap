@@ -26,6 +26,7 @@
 #include "AGRemapCore/constants/RegDelimitedAddMode.h"
 #include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 #include "AGRemapCore/model/IniNamingTools.h"
+#include "AGRemapCore/model/buffers/VGComponentSplit.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/ModType.h"
@@ -772,6 +773,10 @@ namespace AGRemapCore {
             const std::vector<std::string> DrawKinds = {"ib", "other"};
             const std::vector<std::string> TexRegs = {"ps-t0", "ps-t1", "ps-t2"};
             const ModObj Face("", "face");
+            std::vector<ModObj> sides;                  // her side meshes: unskinned draws of no mod object, by their hash types
+            for (const std::string& kind : table.sideMeshes) {
+                sides.emplace_back("", kind);
+            }
             const auto graph = [](const ModObj& obj, long long group = 0) { return GraphId(group, obj.first, obj.second); };
 
             // the list's kinds of step
@@ -868,14 +873,15 @@ namespace AGRemapCore {
                 return Value::of(std::move(adds));
             }));
             //   carriesNothing: no slot of hers is drawn here, her face is not recoloured here and her position is not watched
-            //   here (no slot, face or first component's position section matches a hash) -- a sibling recolouring her slot
-            //   textures, which the parser binds on the slots of the file that draws them. A face recolour is carried wherever
-            //   it sits (an override by hash, onto the target's face hash), and so is a watcher of her position (a glider shown
-            //   while `$active` is set): on the target her position hash never fires
-            steps.push_back(decide("carriesNothing", {FixRows}, [slotObjs, Face, firstPosition = ModObj(first.name, "position")](const auto& in) {
+            //   here (no slot, face, side mesh or first component's position section matches a hash) -- a sibling recolouring her
+            //   slot textures, which the parser binds on the slots of the file that draws them. A face recolour or side mesh hide
+            //   is carried wherever it sits (an override by hash, onto the target's hash), and so is a watcher of her position (a
+            //   glider shown while `$active` is set): on the target her position hash never fires
+            steps.push_back(decide("carriesNothing", {FixRows}, [slotObjs, Face, sides, firstPosition = ModObj(first.name, "position")](const auto& in) {
                 std::vector<ModObj> carried = slotObjs;
                 carried.push_back(Face);
                 carried.push_back(firstPosition);
+                carried.insert(carried.end(), sides.begin(), sides.end());
                 return Value::of(std::none_of(carried.begin(), carried.end(), [&](const ModObj& obj) {
                     return !rowsOf(ref<std::vector<CollectedRow>>(in, 0), obj, IniKeywords::Hash).empty(); }));
             }));
@@ -1021,6 +1027,28 @@ namespace AGRemapCore {
                     }
                 }
                 return Value::of(std::move(dropped));
+            }));
+            //   skipsGameFace: the mod hides the game's face (`handling = skip` on its face section) -- a component moved only with
+            //     the game's face (Component::offset) stays
+            steps.push_back(decide("skipsGameFace", {FixRows}, [Face](const auto& in) {
+                const auto skips = rowsOf(ref<std::vector<CollectedRow>>(in, 0), Face, IniKeywords::Handling);
+                return Value::of(std::any_of(skips.begin(), skips.end(), [](const CollectedRow* r) {
+                    return StringTools::equalsIgnoreCase(StringTools::strip(r->value), IniKeywords::Skip); }));
+            }));
+            //   texFxGuards: the target objects no slot lands on that are guarded (Table::texFxGuards), where the mod calls TexFx
+            //     and carries anything: that object's own outline draw would serve a TexFx request the mod's last draw left
+            //     pending, by drawing its whole ib over the merged buffers
+            steps.push_back(decide("texFxGuards", {FixRows, "carriesNothing"}, [guarded = table.texFxGuards](const auto& in) {
+                const auto& rows = ref<std::vector<CollectedRow>>(in, 0);
+                const bool callsTexFx = std::any_of(rows.begin(), rows.end(), [](const CollectedRow& r) {
+                    return StringTools::containsIgnoreCase(r.value, IniKeywords::TexFxFolder + "\\"); });
+                ObjSet objs;
+                if (callsTexFx && !ref<bool>(in, 1)) {
+                    for (const std::string& obj : guarded) {
+                        objs.insert(objOf(obj));
+                    }
+                }
+                return Value::of(std::move(objs));
             }));
 
             // 1. each game file the parser referenced, declared and fetched once over every object naming it (one edit per game
@@ -1192,7 +1220,12 @@ namespace AGRemapCore {
                         const GraphId buffer(0, c.name, kind + "Merged");
                         srcRegs[buffer] = {{graph(ModObj(c.name, kind)), bufReg}};
                         if (c.name == first.name) {
-                            resEdits[buffer] = {{"merge", run.keep(std::make_unique<BufReplace<>>(buffer, TemplateFixer::resEditConfig(), kind))}};
+                            // takes the merged buffer -- a texcoord at the target's stride, where the table gives one
+                            std::vector<std::pair<std::string, std::string>> stride;
+                            if (kind == "texcoord" && table.texcoordStride != 0) {
+                                stride.emplace_back(IniKeywords::Stride, std::to_string(table.texcoordStride));
+                            }
+                            resEdits[buffer] = {{"merge", run.keep(std::make_unique<BufReplace<>>(buffer, TemplateFixer::resEditConfig(std::move(stride)), kind))}};
                         } else {
                             auto* identity = run.keep(std::make_unique<ResIdentity<>>(buffer, TemplateFixer::resEditConfig()));
                             identity->resType = kind;
@@ -1215,9 +1248,10 @@ namespace AGRemapCore {
                     optional.push_back(ib);
                 }
                 // one state's merged buffers: each component's onto the target's skeleton, by its vertex group remap -- with
-                // its game file's count, for a blend downloaded only later
-                VGMergeGroupConfig merge;
+                // its game file's count, for a blend downloaded only later -- its position moved by its offset (not one moved
+                // only with the game's face the mod hides: `skipsGameFace`), the texcoord at the target's stride
                 const ModType* modType = run.ctx.modType();
+                std::vector<VGMergeComponentFiles> components;
                 for (const F::Component& c : table.components) {
                     VGMergeComponentFiles component;
                     component.spec.name = c.name;
@@ -1225,9 +1259,31 @@ namespace AGRemapCore {
                         : modType->vgRemaps->get({source, c.name, toModName, std::string("")}, {fromVersion, toVersion}, false),
                         source + " " + c.name + " -> " + toModName + " vertex group remap");
                     component.vertexCount = c.vertexCount;
-                    merge.components.push_back(std::move(component));
+                    components.push_back(std::move(component));
                 }
-                auto* builder = run.keep(std::make_unique<VGMergeGroupResBuilder>(source + toModName + "Buffers", std::move(merge), iniFile));
+                std::vector<std::optional<F::Offset>> offsets;
+                for (const F::Component& c : table.components) {
+                    offsets.push_back(c.offset);
+                }
+                const auto merge = [components, offsets, var, stride = table.texcoordStride, padFrom = table.texcoordPadFrom](const Z3Predicate*) {
+                    const Value* skips = var("skipsGameFace");
+                    const bool skipsGameFace = skips != nullptr && skips->as<bool>() != nullptr && *skips->as<bool>();
+                    VGMergeGroupConfig config;
+                    config.texcoordStride = static_cast<std::size_t>(stride);
+                    config.texcoordPadFrom = padFrom;
+                    config.components = components;
+                    for (std::size_t i = 0; i < offsets.size(); ++i) {
+                        const std::optional<F::Offset>& offset = offsets[i];
+                        if (offset.has_value() && !(offset->onlyWithGameFace && skipsGameFace)) {
+                            config.components[i].positionLineEdit = [o = *offset](const ByteVec& line) {
+                                return VGComponentSplit::offsetPositionLine(line, o.offset, o.fade);
+                            };
+                        }
+                    }
+                    return config;
+                };
+                auto* builder = run.keep(std::make_unique<VGMergeGroupResBuilder>(source + toModName + "Buffers",
+                                                                                  VGMergeGroupResBuilder::ConfigResolver(merge), iniFile));
                 auto collect = std::make_unique<GroupCollector>(std::vector<std::string>{"merge"}, std::move(srcRegs), std::move(resEdits),
                     tsl::ordered_map<std::string, GroupCollector::GroupedResBuilder*>{{"merge", builder}},
                     [](const std::string& sectionName) { return sectionName; }, 0);
@@ -1254,7 +1310,8 @@ namespace AGRemapCore {
                 return count == nullptr ? std::nullopt : std::optional<Value>(Value::of(std::to_string(*count) + ",0"));
             }));
 
-            // 6. every hash the target's (each component's under its own mod type name), and each slot's index
+            // 6. every hash the target's (each component's under its own mod type name, a side mesh's under the skin's), and
+            //    each slot's index
             {
                 const auto hashRemap = [&run, reg](const std::string& modTypeName, std::optional<std::string> notFound) {
                     return reg(std::make_unique<RegAssetRemap<>>(std::vector<std::pair<std::string, RegAssetRemap<>::AssetSpec>>{
@@ -1276,6 +1333,9 @@ namespace AGRemapCore {
                     }
                 }
                 perObj[Face] = {hashRemap(first.modTypeName, std::nullopt)};
+                for (const ModObj& side : sides) {
+                    perObj[side] = {hashRemap(source, std::nullopt)};
+                }
                 steps.push_back(edits("remapHashes", std::move(perObj)));
             }
 
@@ -1322,6 +1382,9 @@ namespace AGRemapCore {
                     remap.emplace_back(graph(slot), std::vector<Remap::RemapTarget>{Remap::RemapTarget(GraphId(groupOf.at(slot), "", slotTargets.at(slot)))});
                 }
                 remap.emplace_back(graph(Face), std::vector<Remap::RemapTarget>{Remap::RemapTarget(graph(Face), keepName)});
+                for (const ModObj& side : sides) {
+                    remap.emplace_back(graph(side), std::vector<Remap::RemapTarget>{Remap::RemapTarget(graph(side), keepName)});
+                }
                 for (const ModObj& texture : textures) {
                     remap.emplace_back(graph(texture), std::vector<Remap::RemapTarget>{});
                 }
@@ -1351,6 +1414,9 @@ namespace AGRemapCore {
                 perObj[objOf("ib")] = {rename(&IniNamingTools::getRemapIbName)};
                 perObj[objOf("blend")] = {rename(&IniNamingTools::getRemapBlendName)};
                 perObj[Face] = {rename(&IniNamingTools::getRemapFixName)};
+                for (const ModObj& side : sides) {
+                    perObj[side] = {rename(&IniNamingTools::getRemapFixName)};
+                }
                 steps.push_back(edits("renames", std::move(perObj), "", true));
             }
 
@@ -1386,6 +1452,33 @@ namespace AGRemapCore {
                 steps.push_back(edits("draws", std::move(perObj), "", true));
                 steps.push_back(gate(edits("skipGameDraw", {{objOf("ib"), {fill(IniKeywords::Handling, IniKeywords::Skip)}}}, "", true),
                                      P::GameDrawVar, ModObj(first.name, "ib")));
+            }
+            //    ...and on each target object `texFxGuards` picked, a section withdrawing the pending TexFx request: TexFx leaves
+            //    that draw to the game's own shader
+            for (const std::string& obj : table.texFxGuards) {
+                Hashes* hashes = run.ctx.modTypeHashes();
+                Indices* indices = run.ctx.modTypeIndices();
+                const std::string ib = need(hashes == nullptr ? std::nullopt : hashes->get({toModName, IbHashKey}, toVersion, false),
+                                            toModName + " ib");
+                const std::string index = need(indices == nullptr ? std::nullopt : indices->get({toModName, "", obj}, toVersion, false),
+                                               toModName + " " + obj + " index");
+                const std::vector<CollectedRow> lines = {CollectedRow::conditioned(ib, std::nullopt, IniKeywords::Hash),
+                    CollectedRow::conditioned(index, std::nullopt, IniKeywords::MatchFirstIndex),
+                    CollectedRow::conditioned("-1", std::nullopt, IniKeywords::TexFxUseDefaultShader)};
+                const std::string name = IniNamingTools::getTextureOverrideRemapFix("", obj + "TexFxGuard", toModName);
+                auto made = std::make_shared<std::vector<std::unique_ptr<TemplateFixer::Section>>>();
+                run.fixer.keepAlive(made);
+                auto create = std::make_unique<GraphCreate<>>(GraphId(0, "", obj + "TexFxGuard"), nullptr);
+                create->z3 = z3;
+                create->sectionsOf = [made, lines, name, z3](std::size_t group) {
+                    std::vector<TemplateFixer::Section*> sections;
+                    if (group == 0 && z3 != nullptr) {
+                        made->push_back(GraphCollect<>::templateOf(lines, *z3, name));
+                        sections.push_back(made->back().get());
+                    }
+                    return sections;
+                };
+                steps.push_back(gate(named(run, "guards", std::move(create)), "texFxGuards", objOf(obj)));
             }
 
             // 10. the target's fix library: the mod's own ORFix / NNFix calls go and the target's is called once on each path

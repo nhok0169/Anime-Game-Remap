@@ -175,6 +175,30 @@ class GIMIClassicFixerTest(BaseUnitTest):
         table.diffuseEdits = {"body": [clear]}
         self.assertEqual((list(table.diffuseEdits), len(table.diffuseEdits["body"])), (["body"], 1))
 
+    def test_Table_mergeAndSideFieldsDefaultToNothing(self):
+        table = self._S.Table()
+        self.assertEqual((table.texcoordStride, table.texcoordPadFrom, table.sideMeshes, table.texFxGuards), (0, -1, [], []))
+
+    def test_Table_takesMergeAndSideFields(self):
+        table = self._S.Table()
+        table.texcoordStride, table.texcoordPadFrom = 20, 4
+        table.sideMeshes, table.texFxGuards = ["ib_face", "ib_headupper"], ["dress"]
+        self.assertEqual((table.texcoordStride, table.texcoordPadFrom, table.sideMeshes, table.texFxGuards),
+                         (20, 4, ["ib_face", "ib_headupper"], ["dress"]))
+
+    def test_Component_offsetDefaultsToNone(self):
+        self.assertIsNone(self._S.Component("Eye", "NeuvilletteMelusentEye", 168, [self._S.Slot("A", "head")]).offset)
+
+    def test_Component_takesAnOffset(self):
+        offset = self._S.Offset((0.0, 0.5, 0.25), (1.0, 2.0), True)
+        component = self._S.Component("Eye", "NeuvilletteMelusentEye", 168, [self._S.Slot("A", "head")], offset)
+        self.assertEqual((tuple(component.offset.offset), tuple(component.offset.fade), component.offset.onlyWithGameFace),
+                         ((0.0, 0.5, 0.25), (1.0, 2.0), True))
+
+    def test_Offset_defaultsToNoMoveNoFade(self):
+        offset = self._S.Offset()
+        self.assertEqual((tuple(offset.offset), tuple(offset.fade), offset.onlyWithGameFace), ((0.0, 0.0, 0.0), (0.0, 0.0), False))
+
     def test_fixer_buildsAFactoryForASkin(self):
         table = self._S.Table()
         table.components = [self._S.Component("Body", "YelanTranquilBody", 25954, [self._S.Slot("A", "body")])]
@@ -236,6 +260,12 @@ class GIMIClassicParserComponentsTest(BaseUnitTest):
     def test_Table_targetFactsDefaultToAPlainTarget(self):
         table = FRB.GIMIClassicParser.Table()
         self.assertEqual((table.targetNormalMap, table.texRegsByName), (False, False))
+
+    def test_Table_sideMeshesDefaultToNoneAndAreTaken(self):
+        table = FRB.GIMIClassicParser.Table()
+        self.assertEqual(table.sideMeshes, [])
+        table.sideMeshes = ["ib_face"]
+        self.assertEqual(table.sideMeshes, ["ib_face"])
 
     def test_File_referenceAndUrl(self):
         diffuse = self._of("Body", "A")[1]

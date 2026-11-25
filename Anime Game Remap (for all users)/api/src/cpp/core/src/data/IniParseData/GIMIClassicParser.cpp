@@ -2135,6 +2135,9 @@ namespace AGRemapCore {
         objs.insert(objs.end(), kinds.begin(), kinds.end());
         objs.insert(objs.end(), textures.begin(), textures.end());
         objs.emplace_back("", FaceObjName);
+        for (const std::string& kind : table.sideMeshes) {
+            objs.emplace_back("", kind);                 // her side meshes: unskinned draws of no mod object, by their hash types
+        }
         const Files tableFiles = files(table);
 
         return [table, tableFiles, rewrite, slots, modTypeOf, slotObjs, textures, objs](IniFile* iniFile, std::optional<int> modTypeId) {
@@ -2173,11 +2176,16 @@ namespace AGRemapCore {
             };
 
             // THE CLASSIFIER, its objects per component: each component's buffers and textures by their hashes among its
-            // own mod type's rows (the face among the first's), and a slot by its component's ib refined by the slot's
-            // LITERAL match_first_index
+            // own mod type's rows (the face among the first's), her side meshes among the skin's own, and a slot by its
+            // component's ib refined by the slot's LITERAL match_first_index
             Classifier* classifier = nullptr;
             {
                 std::vector<std::pair<std::string, std::unordered_map<std::string, ModObj>>> perModType;
+                std::unordered_map<std::string, ModObj> sides;
+                for (const std::string& kind : table.sideMeshes) {
+                    sides.emplace(kind, ModObj("", kind));
+                }
+                perModType.emplace_back(source, std::move(sides));
                 std::unordered_map<ModObj, std::map<std::string, ModObj>, Classifier::ModObjHash> literalIndices;
                 for (const Component& component : table.components) {
                     std::unordered_map<std::string, ModObj> hashOnly = {

@@ -29,6 +29,10 @@ Component = collections.namedtuple("Component", "name modTypeName texcoordStride
 # diffuse / light map at ps-t0 / ps-t1); with no textures of its own it draws with its DONOR's (a (component, slot) pair),
 # every one of them (its normal map too, which a plain target drops: `readByTarget`)
 Slot = collections.namedtuple("Slot", "name index normalMap donor", defaults = (None,))
+# a component moved to the target's height: by `offset` (x, y, z), faded out with height (`fade`: whole at or below its first
+# height, nothing at or above its second; (0, 0), no fade -- VGComponentSplit.offsetPositionLine), and with onlyWithGameFace
+# only where the mod draws the game's face (a mod hiding it brings its own face, and its eyes sit where that face has them)
+Offset = collections.namedtuple("Offset", "offset fade onlyWithGameFace", defaults = ((0.0, 0.0), False))
 
 # =============================================================================================== DATA: the pair's own
 
@@ -59,6 +63,11 @@ BANDS = []                        # no band moves: the skin's hair on 126-128 re
 # glow -- hers ~0, the skin's 255 all over, which lit the skin's body up white from the collar down -- so it is 0
 DIFFUSE_EDITS = {"body": [lambda texFile: FRB.TexEditor.setTransparency(texFile, 0)]}
 
+OFFSETS = {}                      # no component moved to the target's height
+TEXCOORD_STRIDE, TEXCOORD_PAD_FROM = 0, -1          # the merged texcoord at the widest component's stride
+SIDE_MESHES = []                  # no side meshes carried
+TEXFX_GUARDS = []                 # every target object some slot lands on
+
 # ========================================================================================================== THE LIST
 
 FRB.CppGlobalModTypes.registerAll()
@@ -69,6 +78,7 @@ GAME = FRB.GameTypeIdTools.getName(FRB.GameTypeId(SKIN.gameTypeId))        # her
 KINDS = ["ib", "blend", "position", "texcoord", "other"]
 DRAW_KINDS = ["ib", "other"]          # her game's draw: its ib (skipped) and its vertex limit -- ONE section each on the target
 FACE = ("", "face")
+SIDES = [("", kind) for kind in SIDE_MESHES]          # her side meshes: unskinned draws of no mod object, by their hash types
 TEX_REGS = ["ps-t0", "ps-t1", "ps-t2"]
 graph = lambda obj: (0, *obj)
 
@@ -85,7 +95,7 @@ ROLES = lambda s: (["normalmap"] if s.normalMap else []) + ["diffuse", "lightmap
 TEX = lambda component, slot, role: (component, f"tex_{slot.lower()}_{role}")
 TEXTURES = [TEX(*obj, role) for obj, s in SLOT_TABLE.items() if not s.donor for role in ROLES(s)]
 SLOT_OBJS = list(SLOT_TABLE)
-OBJS = SLOT_OBJS + [(c.name, k) for c in COMPONENTS for k in KINDS] + TEXTURES + [FACE]
+OBJS = SLOT_OBJS + [(c.name, k) for c in COMPONENTS for k in KINDS] + TEXTURES + [FACE] + SIDES
 HASH_OBJECT = {"position_vb": "position", "blend_vb": "blend", "texcoord_vb": "texcoord", "draw_vb": "other", "ib": "ib"}
 
 # Her game files, published as GI/<SOURCE>/<version>/<SOURCE><Component><Slot><Kind> (a buffer:
@@ -232,9 +242,9 @@ def makeParser(iniFile, modTypeId):
     version = iniFile.fromVersion
 
     # THE CLASSIFIER, its objects per component: each component's buffers and textures by their hashes among its own mod
-    # type's rows (the face among the first's), and a slot by its component's ib refined by the slot's LITERAL
-    # match_first_index
-    hashKeys = {}
+    # type's rows (the face among the first's), her side meshes among the skin's own, and a slot by its component's ib
+    # refined by the slot's LITERAL match_first_index
+    hashKeys = {SOURCE: {kind: obj for kind, obj in zip(SIDE_MESHES, SIDES)}}
     for c in COMPONENTS:
         objs = {key: (c.name, kind) for key, kind in HASH_OBJECT.items()}       # its buffers, by hash type
         objs.update({obj[1]: obj for obj in TEXTURES if obj[0] == c.name})       # its textures, by role
@@ -514,11 +524,11 @@ def makeFixer(parser, toModName, modTypeId):
     addsFixAt = FRB.GraphVarApply(["keepsOwnFixAt"], lambda keeps: {(GROUP[s], "", obj) for s, obj in SLOT_TARGETS.items()} - keeps,
                                   "addsFixAt")
     #   carriesNothing: no slot of hers is drawn here, her face is not recoloured here and her position is not watched here
-    #   (no slot, face or first component's position section matches a hash) -- a sibling recolouring her slot textures,
-    #   which the parser binds on the slots of the file that draws them. A face recolour is carried wherever it sits (an
-    #   override by hash, onto the target's face hash), and so is a watcher of her position (a glider shown while `$active`
-    #   is set): on the target her position hash never fires
-    CARRIED = SLOT_OBJS + [FACE, (COMPONENTS[0].name, "position")]
+    #   (no slot, face, side mesh or first component's position section matches a hash) -- a sibling recolouring her slot
+    #   textures, which the parser binds on the slots of the file that draws them. A face recolour or side mesh hide is
+    #   carried wherever it sits (an override by hash, onto the target's hash), and so is a watcher of her position (a glider
+    #   shown while `$active` is set): on the target her position hash never fires
+    CARRIED = SLOT_OBJS + [FACE, (COMPONENTS[0].name, "position")] + SIDES
     carriesNothing = FRB.GraphVarApply([FIX_ROWS], lambda rows: not any(rowsOf(rows, obj, K.Hash) for obj in CARRIED),
                                        "carriesNothing")
     #   emptyCopies: the copy .ini files no slot of this file is drawn in -- the first component's position section, written
@@ -581,8 +591,18 @@ def makeFixer(parser, toModName, modTypeId):
     #   droppedDraws: her game draw's sections no component carries (`drawCarriers`): the target has one of each
     DRAW_OBJS = [(c.name, kind) for c in COMPONENTS for kind in DRAW_KINDS]
     droppedDraws = FRB.GraphVarApply(["drawCarriers"], lambda carriers: set(DRAW_OBJS) - set(carriers or ()), "droppedDraws")
-    decisions = [otherLayout, shifts, keepsOwnFixAt, addsFixAt,
-                 carriesNothing, emptyCopies, downloads, noBuffersOf, drawCarriers, faceMovesOf, watchers, faceStays, droppedDraws]
+    #   skipsGameFace: the mod hides the game's face (`handling = skip` on its face section) -- a component moved only with
+    #     the game's face (OFFSETS) stays
+    skipsGameFace = FRB.GraphVarApply([FIX_ROWS], lambda rows: any(r.value.strip().lower() == K.Skip for r in rowsOf(rows or [], FACE, K.Handling)),
+                                      "skipsGameFace")
+    #   texFxGuards: the target objects no slot lands on that are guarded (TEXFX_GUARDS), where the mod calls TexFx and
+    #     carries anything: that object's own outline draw would serve a TexFx request the mod's last draw left pending, by
+    #     drawing its whole ib over the merged buffers
+    callsTexFx = lambda rows: any((K.TexFxFolder + "\\").lower() in r.value.lower() for r in rows or [])
+    texFxGuards = FRB.GraphVarApply([FIX_ROWS, "carriesNothing"], lambda rows, nothing: {("", obj) for obj in TEXFX_GUARDS} if callsTexFx(rows) and not nothing
+                                    else set(), "texFxGuards")
+    decisions = [otherLayout, shifts, keepsOwnFixAt, addsFixAt, carriesNothing, emptyCopies, downloads, noBuffersOf,
+                 drawCarriers, faceMovesOf, watchers, faceStays, droppedDraws, skipsGameFace, texFxGuards]
 
     # 1. each game file the parser referenced, declared and fetched once over every object naming it (one edit per game
     #    file, run when `downloads` has it), then each resource an adopted section binds (the parser's `adoptedRefs`)
@@ -678,7 +698,9 @@ def makeFixer(parser, toModName, modTypeId):
         for kind, reg in BUFFERS:
             srcRegs[buffer(c.name, kind)] = {graph((c.name, kind)): reg}
             if c == first:
-                resEdits[buffer(c.name, kind)] = {"merge": FRB.BufReplace(buffer(c.name, kind), kind)}     # takes the merged buffer
+                # takes the merged buffer -- a texcoord at the target's stride, where DATA gives one
+                stride = [(K.Stride, str(TEXCOORD_STRIDE))] if kind == "texcoord" and TEXCOORD_STRIDE else []
+                resEdits[buffer(c.name, kind)] = {"merge": FRB.BufReplace(buffer(c.name, kind), kind, extraKVPs = stride)}
             else:
                 resEdits[buffer(c.name, kind)] = {"merge": FRB.ResIdentity(buffer(c.name, kind), resType = kind)}   # read only
     for slot, obj in laterSlots.items():
@@ -686,15 +708,27 @@ def makeFixer(parser, toModName, modTypeId):
         resEdits[indexBuffer(slot)] = {"merge": FRB.BufReplace(indexBuffer(slot), "ib", obj, extraKVPs = [(K.Format, K.FormatR32UInt)],
                                                                filePerSection = True)}
 
+    def moved(c):
+        """component `c`'s Offset, where it moves: in OFFSETS, and not one moved only with the game's face the mod hides"""
+        offset = OFFSETS.get(c.name)
+        return offset if offset and not (offset.onlyWithGameFace and var("skipsGameFace")) else None
+
     def merge(query, isBuilt):
-        """one state's merged buffers: each component's onto the target's skeleton, by its vertex group remap"""
+        """one state's merged buffers: each component's onto the target's skeleton, by its vertex group remap, its position
+        moved by its Offset (`moved`), the texcoord at the target's stride (TEXCOORD_STRIDE)"""
         components = []
         for c in COMPONENTS:
             vgRemap = need(SKIN.vgRemaps.get([SOURCE, c.name, toModName, ""], [fromVersion, toVersion], False),
                            f"{SOURCE} {c.name} -> {toModName} vertex group remap at {fromVersion} -> {toVersion}")
             # her game file's count, for a blend downloaded only later
-            components.append(FRB.VGMergeComponentFiles(FRB.VGMergeComponentSpec(c.name, vgRemap), vertexCount = c.vertexCount))
-        return FRB.VGMergeGroupResource(SOURCE + toModName + "Buffers", isBuilt = isBuilt, components = components)
+            files = FRB.VGMergeComponentFiles(FRB.VGMergeComponentSpec(c.name, vgRemap), vertexCount = c.vertexCount)
+            offset = moved(c)
+            if offset:
+                files.positionLineEdit = lambda line, o = offset: FRB.VGComponentSplit.offsetPositionLine(line, o.offset, o.fade)
+            components.append(files)
+        group = FRB.VGMergeGroupResource(SOURCE + toModName + "Buffers", isBuilt = isBuilt, components = components)
+        group.texcoordStride, group.texcoordPadFrom = TEXCOORD_STRIDE, TEXCOORD_PAD_FROM
+        return group
     bufferMerge = FRB.ResGroupCollect(["merge"], srcRegs, resEdits, {"merge": merge},
                                       optionalResTypes = [rt for rt in srcRegs if rt[1] != first.name],
                                       inputResTypes = [buffer(c.name, kind) for c in later for kind, _ in BUFFERS])
@@ -706,14 +740,16 @@ def makeFixer(parser, toModName, modTypeId):
                                                            if isinstance(g, FRB.VGMergeGroupResource)] or [None]), "mergedVertexCount")
     mergedDraw = FRB.GraphVarApply(["mergedVertexCount"], lambda count: None if count is None else f"{count},0", "mergedDraw")
 
-    # 6. every hash the target's (each component's under its own mod type name), and each slot's index
+    # 6. every hash the target's (each component's under its own mod type name, a side mesh's under the skin's), and each
+    #    slot's index
     hashRemap = lambda modTypeName, notFound = K.HashNotFound: FRB.RegAssetRemap(
         {K.Hash: (SKIN.hashes, notFound)}, toModName, modTypeName, fromVersion, toVersion)
     index = lambda obj: need(TARGET_TYPE.indices.get([toModName, "", obj], toVersion, False), f"{toModName} {obj} index at {toVersion}")
     remapHashes = edits({**{(c.name, s.name): [hashRemap(c.modTypeName), FRB.RegNewVals({K.MatchFirstIndex: index(SLOT_TARGETS[(c.name, s.name)])})]
                             for c in COMPONENTS for s in c.slots},
                          **{(c.name, kind): [hashRemap(c.modTypeName)] for c in COMPONENTS for kind in KINDS},
-                         FACE: [hashRemap(COMPONENTS[0].modTypeName, None)]})
+                         FACE: [hashRemap(COMPONENTS[0].modTypeName, None)],
+                         **{side: [hashRemap(SOURCE, None)] for side in SIDES}})
 
     # 7. the slots `noBuffers` picked draw nothing. Then each slot onto
     #    the target's object (an object's first slot in the mod's own file, each later one in a copy of it); every
@@ -732,6 +768,7 @@ def makeFixer(parser, toModName, modTypeId):
         graph((first.name, "position")): [(group, "", "position", lambda name: name) for group in FILES_OUT],
         **{graph(slot): [(GROUP[slot], "", obj)] for slot, obj in SLOT_TARGETS.items()},
         graph(FACE): [(0, *FACE, lambda name: name)],
+        **{graph(side): [(0, *side, lambda name: name)] for side in SIDES},
         **{graph(obj): [] for obj in TEXTURES}})
     dropFace = FRB.GraphGroupRemap({graph(FACE): []}, onlyWhen = "faceStays")
     dropPositions = [FRB.GraphGroupRemap({(g, "", "position"): []}, onlyWhen = "emptyCopies", onlyWhenKey = ("file", str(g)))
@@ -740,7 +777,8 @@ def makeFixer(parser, toModName, modTypeId):
     # 8. every copied section its remap name
     rename = lambda name: [FRB.GraphRename(lambda section: name(section, toModName))]
     renames = everyGroup({**{("", obj): rename(N.getRemapFixName) for obj in TARGET_OBJS + ["position", "texcoord", "other"]},
-                          ("", "ib"): rename(N.getRemapIbName), ("", "blend"): rename(N.getRemapBlendName), FACE: rename(N.getRemapFixName)})
+                          ("", "ib"): rename(N.getRemapIbName), ("", "blend"): rename(N.getRemapBlendName), FACE: rename(N.getRemapFixName),
+                          **{side: rename(N.getRemapFixName) for side in SIDES}})
 
     # 9. the draws: each object's index buffer drawn whole where its slot draws nothing, the ib section's off, the blend
     #    skinning every merged vertex and the vertex limit raised to them; and her game's draw skipped where the parser
@@ -758,6 +796,17 @@ def makeFixer(parser, toModName, modTypeId):
                         FRB.RegFillMissing(K.OverrideVertexCount, "", fillMode = BOTTOM, valueVariable = "mergedVertexCount")]})
     skipGameDraw = FRB.GraphGroupEdit([{("", "ib"): [FRB.RegFillMissing(K.Handling, K.Skip, fillMode = BOTTOM)]}], everyGroup = True,
                                       onlyWhen = "gameDraw", onlyWhenKey = (first.name, "ib"))
+
+    #    ...and on each target object `texFxGuards` picked, a section withdrawing the pending TexFx request: TexFx leaves
+    #    that draw to the game's own shader
+    def guardOf(obj):
+        ib = need(TARGET_TYPE.hashes.get([toModName, "ib"], toVersion, False), f"{toModName} ib at {toVersion}")
+        keys = [(K.Hash, ib), (K.MatchFirstIndex, index(obj)), (K.TexFxUseDefaultShader, "-1")]
+        name = N.getTextureOverrideRemapFix("", obj + "TexFxGuard", toModName)
+        return FRB.GraphCreate((0, "", obj + "TexFxGuard"), z3 = Z3, sectionsOf = lambda group: [plainSection(name, keys)] if group == 0 else [],
+                               onlyWhen = "texFxGuards", onlyWhenKey = ("", obj))
+
+    guards = [guardOf(obj) for obj in TEXFX_GUARDS]
 
     # 10. the target's fix library: the mod's own ORFix / NNFix calls go and the target's is called once on each path before
     #     its draw -- or, where the mod's own call stays (`keepsOwnFixAt`), once per binding generation its calls do not
@@ -785,7 +834,7 @@ def makeFixer(parser, toModName, modTypeId):
              remapHashes,                                                                   # 6
              *dropSlots, *dropDraws, *carry, watch, split, dropFace, *dropPositions,        # 7
              renames,                                                                       # 8
-             draws, skipGameDraw,                                                           # 9
+             draws, skipGameDraw, *guards,                                                  # 9
              removeFixCalls, addsFix, keepsFix,                                             # 10
              faceNoFix, faceSwap]                                                           # 11
     fixer = FRB.GIMIFixer(parser, graphGroupEdits = steps, modsToFix = [toModName])

@@ -74,6 +74,24 @@ namespace AGRemapCore {
                  * @brief The register the light map belongs on
                  */
                 std::string lightMap;
+
+                /**
+                 * @brief The register of role 'role' (``"normalmap"``, ``"diffuse"`` or ``"lightmap"``) -- empty for another
+                 */
+                const std::string& of(const std::string& role) const;
+            };
+
+            /**
+             * @brief
+             @rst
+             How one draw's textures are bound, read off what it binds: the layout and whether its NAMES can be believed
+             (:cpp:func:`read`)
+             @endrst
+             */
+            struct Reading {
+                bool normalMap = false;     //!< bound in the normal-map layout (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2``), else the plain one
+                bool named = false;         //!< every binding NAMES a role (:cpp:func:`roleOf`), no two the same -- each can be moved by its name
+                Roles roles;                //!< the register of each role in that layout (:cpp:func:`fixLibraryRoles`)
             };
 
             /**
@@ -86,6 +104,31 @@ namespace AGRemapCore {
              * @param normalMap Whether the layout carries a normal map -- ``ORFix``'s, rather than ``NNFix``'s
              */
             static Roles fixLibraryRoles(bool normalMap);
+
+            /**
+             * @brief
+             @rst
+             The texture role a resource's NAME says -- ``"normalmap"``, ``"lightmap"`` or ``"diffuse"``, in that precedence
+             (the same tests as #byName) -- or none
+             @endrst
+             */
+            static std::optional<std::string> roleOf(const std::string& resource);
+
+            /**
+             * @brief
+             @rst
+             How a draw's textures are bound, read off its first binding at each register :raw-html:`<br />` :raw-html:`<br />`
+
+             The normal-map layout where it binds a register only that layout has (``ps-t2``) or names a role where only that
+             layout puts it (a diffuse at ``ps-t1``); the plain one where it names a role where only the plain layout puts it;
+             else 'normalMapByDefault'. The names can be believed (:cpp:member:`Reading::named`) where every binding names
+             one role and no two the same
+             @endrst
+             *
+             * @param bindings Each register the draw binds and the resource its first binding there names, eg. ``("ps-t0", "ResourceBodyDiffuse")``
+             * @param normalMapByDefault The layout where the bindings do not say
+             */
+            static Reading read(const std::vector<std::pair<std::string, std::string>>& bindings, bool normalMapByDefault);
 
             /**
              * @brief

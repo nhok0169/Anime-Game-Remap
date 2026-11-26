@@ -26,7 +26,7 @@ namespace AGRemapCore {
      one :raw-html:`<br />` :raw-html:`<br />`
 
      The inverse of :cpp:class:`BennettFixer`, and the second character pair to need
-     :cpp:func:`makeGIMIMergeFixer` after YelanTranquil. Always ONE ``.ini`` group out. Pair it with
+     :cpp:func:`GIMIClassicFixer::fixer` over its ``components`` after YelanTranquil. Always ONE ``.ini`` group out. Pair it with
      :cpp:class:`BennettAdventureParser`
      @endrst
      */

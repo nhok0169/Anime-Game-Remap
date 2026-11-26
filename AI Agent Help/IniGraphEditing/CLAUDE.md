@@ -76,7 +76,7 @@ inputs)` names an apply's inputs), they run the algorithm over a scratch `IniPar
 register toggle the role files find through `run =` lives in `RoleFileData::registerToggles`, which `registerToggleOf`
 reads after the resource data's. **A setter writes into the variable without running the deferred steps, and a
 `GraphVarApply` REPLACES the variable** -- a parser that called setters before its deferred steps would lose those
-writes when the step runs (none does: `GIMIComponentParser`'s `addUndrawn` is the only setter outside the readers).
+writes when the step runs (none does: no parser outside `IniParseData`'s own readers calls `addUndrawn` since `GIMIComponentParser` went, 2026-11-25).
 Python: `variables[name]`; a value crosses as the first type both sides know (`str` / `bool` / `int` / `float`, a
 list of `GraphCollect.Row`, an `IniParseData.ResourceData` / `RoleFileData` as a COPY, a `Sections`), anything else
 stays a Python object -- so a Python function returning a `str` into `BlendVersion` is what C++ reads. A copy means a

@@ -55,7 +55,6 @@ from .test_ParseSteps import ParseStepsTest
 from .test_IniBuilders import IniParseBuilderTest, IniFixBuilderTest, IniRemoveBuilderTest
 from .test_StrategyOverrides import StrategyOverridesTest
 from .test_GIMIClassicFixer import GIMIClassicFixerTest, GIMIClassicParserComponentsTest
-from .test_GIMIComponentParser import GIMIComponentParserTest
 from .test_TexFxLayout import TexFxLayoutTest
 from .test_GIMIComponentBuilders import GIMIComponentBuildersTest
 from .test_GIMISectionClassifier import GIMISectionClassifierTest
@@ -68,6 +67,7 @@ from .test_GraphGroupEdit import GraphGroupEditTest
 from .test_BaseResEdit import BaseResEditTest
 from .test_ResEdits import ResEditsTest
 from .test_HeldResEdits import HeldResEditsTest, HeldTexEditorsTest
+from .test_IbSplitGroupResource import IbSplitGroupResourceTest, ShaderOperandsTest, SkinListTableFieldsTest
 from .test_IniNamingTools import IniNamingToolsTest
 from .test_PythonParity import PythonParityTest
 from .test_ObjectLifetime import ObjectLifetimeTest, IniFileLifetimeTest, GraphKeeperTest
@@ -216,7 +216,6 @@ __all__ += ["BaseIniParserTest", "GIMISectionClassifierTest", "GIMIObjPartFilter
 __all__ += ["IniParseBuilderTest", "IniFixBuilderTest", "IniRemoveBuilderTest"]
 __all__ += ["StrategyOverridesTest"]
 __all__ += ["GIMIClassicFixerTest", "GIMIClassicParserComponentsTest"]
-__all__ += ["GIMIComponentParserTest"]
 __all__ += ["TexFxLayoutTest"]
 __all__ += ["GIMIComponentBuildersTest"]
 __all__ += ["BaseIniFixerTest"]
@@ -229,3 +228,4 @@ __all__ += ["PythonParityTest"]
 __all__ += ["ChannelMapFilterTest", "GuidedScaleFilterTest", "RegionFilterTest", "WWMIHelpersTest"]
 __all__ += ["ObjectLifetimeTest", "IniFileLifetimeTest", "GraphKeeperTest"]
 __all__ += ["GameDataTablesTest"]
+__all__ += ["IbSplitGroupResourceTest", "ShaderOperandsTest", "SkinListTableFieldsTest"]

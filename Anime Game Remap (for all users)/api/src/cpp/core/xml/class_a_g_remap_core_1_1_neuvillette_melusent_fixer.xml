@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp" bodystart="117" bodyend="119"/>
+        <location file="include/AGRemapCore/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp" bodystart="67" bodyend="69"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
 NeuvilletteMelusent&apos;s own fixers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 The FIFTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-:cpp:class:`NeuvilletteFixer`&apos;s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
+:cpp:class:`NeuvilletteFixer`&apos;s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
 :cpp:class:`NeuvilletteMelusentParser`. Three template options came out of it: a component with a mod type
 name of its own (the unnamed main mesh), the target&apos;s texcoord stride, and a 16-bit mod&apos;s index counts
 </verbatim> </para>

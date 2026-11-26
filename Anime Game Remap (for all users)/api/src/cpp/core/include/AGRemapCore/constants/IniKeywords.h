@@ -464,6 +464,15 @@ namespace AGRemapCore {
             static inline const std::string TexFxUseDefaultShader = "$\\TexFx\\use_default_shader";
 
             /**
+             * @brief
+             @rst
+             The ``filter_index`` ORFix gives every outline vertex shader: a draw is in the outline pass where ``vs`` is
+             this, so ``if vs != 037730.0`` keeps lines out of it
+             @endrst
+             */
+            static inline const std::string ORFixOutlineFilter = "037730.0";
+
+            /**
              * @brief The second of `TexFx`_'s two dedicated registers -- see \ref PsT69
              */
             static inline const std::string PsT70 = "ps-t70";

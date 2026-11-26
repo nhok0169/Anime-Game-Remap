@@ -265,6 +265,26 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<typename GraphCollect<K, V, KeyHash, KeyEqual>::Row> GraphCollect<K, V, KeyHash, KeyEqual>::lastWord(
+            const std::vector<Row>& rows, const std::optional<Z3Predicate>& where, const K& key) {
+        std::vector<Row> lines;
+        for (const Row& row : rows) {
+            lines.push_back(Row::conditioned(row.value, row.condition, key));
+        }
+        if (lines.empty() || !covers(rows, where)) {
+            return lines;
+        }
+
+        std::vector<Row> covering{Row::conditioned(lines.front().value, std::nullopt, key)};
+        const bool oneValue = std::all_of(lines.begin(), lines.end(), [&](const Row& row) { return row.value == lines.front().value; });
+        if (!oneValue) {
+            covering.insert(covering.end(), lines.begin() + 1, lines.end());
+        }
+        return covering;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::unique_ptr<IfTemplate<K, V, KeyHash, KeyEqual>> GraphCollect<K, V, KeyHash, KeyEqual>::templateOf(
             const std::vector<Row>& rows, Z3Context& z3Ctx, std::string name) {
         std::vector<std::unique_ptr<IfTemplatePart>> parts;

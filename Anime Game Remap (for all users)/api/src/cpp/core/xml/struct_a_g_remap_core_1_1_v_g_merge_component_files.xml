@@ -95,7 +95,7 @@ resources are fixed, after the ``.ini`` file is written (see :cpp:func:`VGMergeG
         <detaileddescription>
 <para><verbatim>embed:rst 
 Applied to every line of this component&apos;s ``Position.buf`` as it is read, or empty -- eg. the
-Eye moved to the target&apos;s eye height (:cpp:member:`GIMIMergeFixerConfig::Component::positionOffset`)
+Eye moved to the target&apos;s eye height (:cpp:member:`GIMIClassicFixer::Component::offset`)
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
@@ -114,7 +114,7 @@ Eye moved to the target&apos;s eye height (:cpp:member:`GIMIMergeFixerConfig::Co
 <para><verbatim>embed:rst 
 Pushes of this component&apos;s vertices by their weight share on the pushes&apos; SOURCE groups, read off this
 component&apos;s own blend and positions before :cpp:member:`positionLineEdit` -- see
-:cpp:member:`GIMIMergeFixerConfig::Component::pushAway`. Empty by default
+:cpp:member:`GIMIClassicFixer::Component::pushAway`. Empty by default
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>

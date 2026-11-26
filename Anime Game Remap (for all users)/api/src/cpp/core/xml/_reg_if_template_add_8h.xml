@@ -11,7 +11,6 @@
     <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
     <includedby refid="_z_z_m_i_fixer_8cpp" local="yes">src/data/IniFixData/ZZMIFixer.cpp</includedby>
     <includedby refid="_g_i_m_i_classic_parser_8cpp" local="yes">src/data/IniParseData/GIMIClassicParser.cpp</includedby>
-    <includedby refid="_g_i_m_i_component_parser_8cpp" local="yes">src/data/IniParseData/GIMIComponentParser.cpp</includedby>
     <incdepgraph>
       <node id="29">
         <label>Algo.tpp</label>

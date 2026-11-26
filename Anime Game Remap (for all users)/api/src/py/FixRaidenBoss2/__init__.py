@@ -197,9 +197,6 @@ from .core import TexRegLayout
 from .core import RegValChecks
 from .core import GIMIClassicParser
 from .core import GIMISteps
-from .core import GIMIComponentParser
-from .core import GIMIMergeFixerConfig
-from .core import makeGIMIMergeFixer
 from .core import SideMeshes
 from .core import TexFxLayout
 from .core import WWMITextureFacts
@@ -421,7 +418,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "BaseIniPartEdit", "BaseIniGraphPartEdit", "BaseRegEdit", "RegAdd", "RegAssetRemap", "RegNewVals", "RegRemap", "RegRemove",
            "GIMIObjPartFilter", "IniNamingTools",
            "GIMIClassicFixer", "GIMIClassicParser", "GIMISteps", "TexRegLayout", "RegValChecks",
-           "GIMIComponentParser", "GIMIMergeFixerConfig", "makeGIMIMergeFixer", "SideMeshes", "TexFxLayout",
+           "SideMeshes", "TexFxLayout",
            "WWMITextureFacts", "WWMINames", "LynaeData", "WWMIParserConfig", "WWMIFixerConfig", "makeWWMIParser", "makeWWMIFixer", "CppIniFixFactory", "CppIniParseFactory",
            "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
            "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",
@@ -485,6 +482,8 @@ except ImportError:
 # the textures one member of a collected group guides the edit of (a light map's bands gated by the diffuse beside it)
 from .core import TexGuideGroupResource
 __all__ += ["TexGuideGroupResource"]
+from .core import IbSplitConfig, IbSplitGroupResource
+__all__ += ["IbSplitConfig", "IbSplitGroupResource"]
 
 # ----- Added 2026-09-16: ini graph edits promoted out of the multi-component fixers -- a register
 # restriction, a per-branch addition and a whole-group removal. Linux-built only so far, so guarded

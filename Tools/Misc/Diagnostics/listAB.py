@@ -8,7 +8,7 @@
 #   py -3 listAB.py <list file> <mod folder> [<mod folder> ...] [--download Normal|Disabled] [--keep] [--processes]
 #
 # --processes fixes each side of each folder in a process of its own. A fix of a multi-component skin onto its one-mesh
-# character (makeGIMIMergeFixer) names its merged buffers uniquely WITHIN a process -- the second fix of the same mod
+# character (its VGMergeGroupResource) names its merged buffers uniquely WITHIN a process -- the second fix of the same mod
 # writes `<name>_B.buf` -- so without it the compiled fix differs from itself.
 #
 # The list file uses nothing but the API; this harness only puts the repo's built API first on the path (or

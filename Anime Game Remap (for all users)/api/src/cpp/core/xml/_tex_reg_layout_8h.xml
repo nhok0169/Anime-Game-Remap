@@ -8,17 +8,18 @@
     <includes local="no">vector</includes>
     <includes refid="_reg_remap_8h" local="yes">AGRemapCore/model/strategies/iniFixers/regEdits/RegRemap.h</includes>
     <includes refid="_reg_remove_8h" local="yes">AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h</includes>
+    <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
     <includedby refid="_g_i_m_i_component_fixer_8cpp" local="yes">src/data/IniFixData/GIMIComponentFixer.cpp</includedby>
-    <includedby refid="_g_i_m_i_merge_fixer_8cpp" local="yes">src/data/IniFixData/GIMIMergeFixer.cpp</includedby>
     <includedby refid="_tex_reg_layout_8cpp" local="yes">src/data/IniFixData/TexRegLayout.cpp</includedby>
+    <includedby refid="_g_i_m_i_classic_parser_8cpp" local="yes">src/data/IniParseData/GIMIClassicParser.cpp</includedby>
     <incdepgraph>
-      <node id="29">
+      <node id="30">
         <label>Algo.tpp</label>
       </node>
-      <node id="35">
+      <node id="36">
         <label>BaseOrderedMultiMap.tpp</label>
       </node>
-      <node id="46">
+      <node id="47">
         <label>BaseRegEdit.tpp</label>
       </node>
       <node id="1">
@@ -34,7 +35,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -66,11 +67,11 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
       <node id="18">
@@ -82,16 +83,28 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-      </node>
-      <node id="44">
-        <label>AGRemapCore/model/strategies/iniFixers/BaseIniGraphPartEdit.h</label>
-        <link refid="_base_ini_graph_part_edit_8h"/>
-        <childnode refid="45" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="45">
+        <label>AGRemapCore/model/strategies/iniFixers/BaseIniGraphPartEdit.h</label>
+        <link refid="_base_ini_graph_part_edit_8h"/>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="46">
         <label>AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h</label>
         <link refid="_base_ini_part_edit_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
       <node id="8">
         <label>AGRemapCore/model/strategies/iniFixers/regEdits/BaseRegEdit.h</label>
@@ -104,11 +117,11 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
       </node>
       <node id="6">
@@ -124,13 +137,15 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
       </node>
-      <node id="48">
+      <node id="49">
         <label>AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h</label>
         <link refid="_reg_remove_8h"/>
         <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
@@ -142,27 +157,31 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>AGRemapCore/tools/Algo.h</label>
         <link refid="_algo_8h"/>
-        <childnode refid="27" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
       </node>
-      <node id="24">
+      <node id="22">
+        <label>AGRemapCore/tools/ObjectLifetime.h</label>
+        <link refid="_object_lifetime_8h"/>
+      </node>
+      <node id="25">
         <label>AGRemapCore/tools/Ranges.h</label>
         <link refid="_ranges_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
@@ -170,9 +189,9 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
       <node id="20">
@@ -187,24 +206,24 @@
         <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="31">
+      <node id="32">
         <label>AGRemapCore/tools/orderedMultiMap/BaseOrderedMultiMap.h</label>
         <link refid="_base_ordered_multi_map_8h"/>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
         <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="34" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
@@ -214,18 +233,18 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>AGRemapCore/tools/orderedMultiMap/IOrderedMultiMap.h</label>
         <link refid="_i_ordered_multi_map_8h"/>
         <childnode refid="11" relation="include">
@@ -238,36 +257,36 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
-      <node id="38">
+      <node id="39">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMap.h</label>
         <link refid="_ordered_multi_map_8h"/>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="36">
+      <node id="37">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapAdapter.h</label>
         <link refid="_ordered_multi_map_adapter_8h"/>
         <childnode refid="7" relation="include">
@@ -284,77 +303,77 @@
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
         </childnode>
       </node>
-      <node id="40">
+      <node id="41">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapSqrt.h</label>
         <link refid="_ordered_multi_map_sqrt_8h"/>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
-      <node id="43">
+      <node id="44">
         <label>IfContentPart.tpp</label>
       </node>
       <node id="21">
         <label>IncIdGenerator.tpp</label>
       </node>
-      <node id="39">
+      <node id="40">
         <label>OrderedMultiMap.tpp</label>
       </node>
-      <node id="42">
+      <node id="43">
         <label>OrderedMultiMapSqrt.tpp</label>
       </node>
-      <node id="30">
+      <node id="31">
         <label>Ranges.tpp</label>
       </node>
-      <node id="47">
+      <node id="48">
         <label>RegRemap.tpp</label>
       </node>
-      <node id="49">
+      <node id="50">
         <label>RegRemove.tpp</label>
       </node>
       <node id="10">
         <label>algorithm</label>
       </node>
-      <node id="41">
+      <node id="42">
         <label>cmath</label>
       </node>
       <node id="11">
         <label>cstddef</label>
       </node>
-      <node id="27">
+      <node id="28">
         <label>cstdint</label>
       </node>
       <node id="7">
         <label>functional</label>
       </node>
-      <node id="32">
+      <node id="33">
         <label>list</label>
       </node>
-      <node id="33">
+      <node id="34">
         <label>map</label>
       </node>
       <node id="12">
@@ -363,10 +382,10 @@
       <node id="2">
         <label>optional</label>
       </node>
-      <node id="28">
+      <node id="29">
         <label>queue</label>
       </node>
-      <node id="25">
+      <node id="26">
         <label>set</label>
       </node>
       <node id="13">
@@ -378,10 +397,10 @@
       <node id="17">
         <label>tsl/ordered_map.h</label>
       </node>
-      <node id="37">
+      <node id="38">
         <label>tsl/ordered_set.h</label>
       </node>
-      <node id="34">
+      <node id="35">
         <label>tuple</label>
       </node>
       <node id="14">
@@ -396,7 +415,7 @@
       <node id="4">
         <label>utility</label>
       </node>
-      <node id="23">
+      <node id="24">
         <label>variant</label>
       </node>
       <node id="5">
@@ -413,22 +432,35 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
       </node>
       <node id="2">
+        <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
+        <link refid="_g_i_m_i_classic_fixer_8cpp"/>
+      </node>
+      <node id="3">
         <label>src/data/IniFixData/GIMIComponentFixer.cpp</label>
         <link refid="_g_i_m_i_component_fixer_8cpp"/>
       </node>
-      <node id="3">
+      <node id="4">
         <label>src/data/IniFixData/GIMIMergeFixer.cpp</label>
         <link refid="_g_i_m_i_merge_fixer_8cpp"/>
       </node>
-      <node id="4">
+      <node id="5">
         <label>src/data/IniFixData/TexRegLayout.cpp</label>
         <link refid="_tex_reg_layout_8cpp"/>
+      </node>
+      <node id="6">
+        <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
+        <link refid="_g_i_m_i_classic_parser_8cpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="class_a_g_remap_core_1_1_tex_reg_layout" prot="public">AGRemapCore::TexRegLayout</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" prot="public">AGRemapCore::TexRegLayout::Roles</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading" prot="public">AGRemapCore::TexRegLayout::Reading</innerclass>
     <innernamespace refid="namespace_a_g_remap_core">AGRemapCore</innernamespace>
     <briefdescription>
     </briefdescription>
@@ -474,19 +506,31 @@
 <codeline lineno="71" refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1a23a672422e9b3792451371b7962dfb61" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1a23a672422e9b3792451371b7962dfb61" kindref="member">diffuse</ref>;</highlight></codeline>
 <codeline lineno="72"><highlight class="normal"></highlight></codeline>
 <codeline lineno="76" refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1acf276d06290c4f206ffbd7dd609f7880" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1acf276d06290c4f206ffbd7dd609f7880" kindref="member">lightMap</ref>;</highlight></codeline>
-<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"></highlight></codeline>
-<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref><sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1ae7ae3efd467c365d74ba92e5a221a391" kindref="member">fixLibraryRoles</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>normalMap);</highlight></codeline>
-<codeline lineno="89"><highlight class="normal"></highlight></codeline>
-<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>RegRemap&lt;&gt;::KeyRemapValue&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1a72213e058da3675acdb4d83a3a01e8b6" kindref="member">byName</ref>(</highlight></codeline>
-<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref>&amp;<sp/>roles,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>fromRegs);</highlight></codeline>
-<codeline lineno="109"><highlight class="normal"></highlight></codeline>
-<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::optional&lt;RegRemove&lt;&gt;::RemoveKeyCheck&gt;&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1a88d299593fa37974a30eabc6bf819565" kindref="member">removeNormalMap</ref>(</highlight></codeline>
-<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>fromRegs);</highlight></codeline>
-<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="125"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="126"><highlight class="normal"></highlight></codeline>
-<codeline lineno="127"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1a9d61c6f61c448523c24f020c2a55f823" kindref="member">of</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>role)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91" refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading" kindref="compound">Reading</ref><sp/>{</highlight></codeline>
+<codeline lineno="92" refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1af080a4901ab852bdcf1ff2979eb58d08" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1af080a4901ab852bdcf1ff2979eb58d08" kindref="member">normalMap</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="93" refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a47b842253dfb29fd2f7ef4393619ae38" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a47b842253dfb29fd2f7ef4393619ae38" kindref="member">named</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="94" refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a41644071bfbbec5195cea46176ffa143" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a41644071bfbbec5195cea46176ffa143" kindref="member">roles</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref><sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1ae7ae3efd467c365d74ba92e5a221a391" kindref="member">fixLibraryRoles</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>normalMap);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1a649ebc2a9b33c9a3a9066bfc56ffcb5c" kindref="member">roleOf</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>resource);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading" kindref="compound">Reading</ref><sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1a3fa17709c63ebd0ca5042026edc7aa4e" kindref="member">read</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::string&gt;&gt;&amp;<sp/>bindings,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>normalMapByDefault);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>RegRemap&lt;&gt;::KeyRemapValue&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1a72213e058da3675acdb4d83a3a01e8b6" kindref="member">byName</ref>(</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref>&amp;<sp/>roles,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>fromRegs);</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::optional&lt;RegRemove&lt;&gt;::RemoveKeyCheck&gt;&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_tex_reg_layout_1a88d299593fa37974a30eabc6bf819565" kindref="member">removeNormalMap</ref>(</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>fromRegs);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h"/>
   </compounddef>

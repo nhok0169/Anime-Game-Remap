@@ -388,6 +388,10 @@ The second of `TexFx`_'s two dedicated registers -- see :attr:`PsT69`
         .def_readonly_static("TexFxUseDefaultShader", &AGRC::IniKeywords::TexFxUseDefaultShader, py::doc(R"doc(
 `TexFx`_'s variable that, at ``-1``, makes it leave a draw to the game's own shader
         )doc"))
+        .def_readonly_static("ORFixOutlineFilter", &AGRC::IniKeywords::ORFixOutlineFilter, py::doc(R"doc(
+The ``filter_index`` ORFix gives every outline vertex shader: a draw is in the outline pass where ``vs`` is this, so
+``if vs != 037730.0`` keeps lines out of it
+        )doc"))
         .def_readonly_static("TexFxTransparency0", &AGRC::IniKeywords::TexFxTransparency0, py::doc(R"doc(
 `TexFx`_'s transparency sub-command for a diffuse living on ``ps-t0``, GI 5.0 and later
 :raw-html:`<br />` :raw-html:`<br />`

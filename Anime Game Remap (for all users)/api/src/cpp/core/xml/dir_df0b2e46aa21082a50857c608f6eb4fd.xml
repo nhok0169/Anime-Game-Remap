@@ -70,7 +70,6 @@
     <innerdir refid="dir_d5dab6db2eee9b3593b918296f6edea5">src/data/IniParseData/YaoyaoBamboo</innerdir>
     <innerdir refid="dir_4e076e793e6a6743d550721ce3e0e51b">src/data/IniParseData/Yelan</innerdir>
     <innerdir refid="dir_213d24b3c6fff506f3a307d486eee033">src/data/IniParseData/YelanTranquil</innerdir>
-    <innerfile refid="_g_i_m_i_component_parser_8cpp">GIMIComponentParser.cpp</innerfile>
     <innerfile refid="_g_i_m_i_parse_steps_8cpp">GIMIParseSteps.cpp</innerfile>
     <innerfile refid="_g_i_m_i_template_parser_8cpp">GIMITemplateParser.cpp</innerfile>
     <innerfile refid="_template_parser_8cpp">TemplateParser.cpp</innerfile>

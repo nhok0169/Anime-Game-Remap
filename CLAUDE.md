@@ -638,8 +638,10 @@ moved CharlotteHurlock -> Charlotte** (`charlotteHurlockList.py`; a target that 
 `TexRegLayout` bound) and found four gaps slice A had, all fixed: a copy `.ini` bound a resource only the mod's own
 `.ini` declared (3DMigoto namespaces resources per file -- `check_sections.py` is per file now), downloads-off borrowing
 slots bound nothing, a recolour-only file drew nothing, and a slot that draws got a second `drawindexed = auto`. Compare
-two fix layouts by what they DRAW (`Tools/Misc/Diagnostics/fixDrawTable.py`). The other five skins still run
-`makeGIMIMergeFixer`. See Creating Remaps' "THE MERGE FIX AS A LIST".
+two fix layouts by what they DRAW (`Tools/Misc/Diagnostics/fixDrawTable.py`). **Since 2026-11-25 all eight skins run the
+classic classes** (Citlali's outline gate through `vs` as a predicate variable, Lumine's and Aether's hair split by
+`IbSplitGroupResource`), and `makeGIMIMergeFixer` / `GIMIComponentParser` are deleted (2026-11-25). See Creating Remaps' "THE
+MERGE FIX AS A LIST" and "CITLALI, LUMINE AND AETHER ARE ON THE CLASSIC CLASSES TOO".
 **AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
 `GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
 maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a

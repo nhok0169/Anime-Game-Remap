@@ -20,8 +20,8 @@
 /**
  * @brief
  @rst
- Registers the builders for a skin of SEVERAL components -- ``makeGIMIComponentParser`` and
- ``makeGIMIMergeFixer``, with their configs :raw-html:`<br />` :raw-html:`<br />`
+ Registers the builder for a classic character onto a skin of SEVERAL components -- ``makeGIMIComponentFixer``,
+ with its config :raw-html:`<br />` :raw-html:`<br />`
 
  The counterpart of ``PyGIMICharBuilders`` for the shape where a character's mesh is a ``Body``, a
  ``Bang`` and an ``Eye`` with separate buffers, rather than one mesh with several draw ranges

@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/YelanTranquil/YelanTranquilFixer.h" line="40" column="43" bodyfile="src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp" bodystart="160" bodyend="162"/>
+        <location file="include/AGRemapCore/data/IniFixData/YelanTranquil/YelanTranquilFixer.h" line="40" column="43" bodyfile="src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp" bodystart="96" bodyend="98"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
 YelanTranquil&apos;s own fixers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 The FIRST remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-:cpp:class:`YelanFixer`&apos;s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
+:cpp:class:`YelanFixer`&apos;s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
 :cpp:class:`YelanTranquilParser`
 </verbatim> </para>
     </detaileddescription>

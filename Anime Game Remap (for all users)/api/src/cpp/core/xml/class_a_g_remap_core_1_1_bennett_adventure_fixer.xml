@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/BennettAdventure/BennettAdventureFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp" bodystart="112" bodyend="114"/>
+        <location file="include/AGRemapCore/data/IniFixData/BennettAdventure/BennettAdventureFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp" bodystart="43" bodyend="45"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -44,7 +44,7 @@ BennettAdventure&apos;s own ``.ini`` fixer -- a skin of SEVERAL components merge
 one :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 The inverse of :cpp:class:`BennettFixer`, and the second character pair to need
-:cpp:func:`makeGIMIMergeFixer` after YelanTranquil. Always ONE ``.ini`` group out. Pair it with
+:cpp:func:`GIMIClassicFixer::fixer` over its ``components`` after YelanTranquil. Always ONE ``.ini`` group out. Pair it with
 :cpp:class:`BennettAdventureParser`
 </verbatim> </para>
     </detaileddescription>

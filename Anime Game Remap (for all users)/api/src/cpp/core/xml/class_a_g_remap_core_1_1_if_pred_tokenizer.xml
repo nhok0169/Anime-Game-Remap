@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="40" column="22" bodyfile="src/tools/parsing/IfPredTokenizer.cpp" bodystart="57" bodyend="69"/>
+        <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="40" column="22" bodyfile="src/tools/parsing/IfPredTokenizer.cpp" bodystart="68" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_filtered_tokenizer_1a879ff09f8637d321d8b421cffc6e295c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::unordered_set&lt; std::string &gt; &amp;</type>
@@ -311,6 +311,31 @@ The keys are the ids to the accepting states of the `DFA`_ and the values are th
         <location file="include/AGRemapCore/tools/parsing/BaseTokenizer.h" line="131" column="31" bodyfile="src/tools/parsing/BaseTokenizer.cpp" bodystart="214" bodyend="216"/>
       </memberdef>
     </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_if_pred_tokenizer_1a5c0acfce43c37f72d5be732cfca0fa9c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::string &gt; &amp;</type>
+        <definition>const std::vector&lt; std::string &gt; &amp; AGRemapCore::IfPredTokenizer::shaderOperands</definition>
+        <argsstring>()</argsstring>
+        <name>shaderOperands</name>
+        <qualifiedname>AGRemapCore::IfPredTokenizer::shaderOperands</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+3DMigoto&apos;s shader operands, the names a predicate reads with no ``$``: ``vs``, ``ps``, ``cs``, ``ds``,
+``gs`` and ``hs``, each the ``filter_index`` of the shader of that type bound for the current draw (eg.
+``if vs != 037730.0``, false in the outline passes ORFix tags). Each is read as a variable of its own name,
+as a ``$`` variable is
+</verbatim></para>
+<para><simplesect kind="return"><para>The operands </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="53" column="38" bodyfile="src/tools/parsing/IfPredTokenizer.cpp" bodystart="21" bodyend="24"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="protected-func">
       <memberdef kind="function" id="class_a_g_remap_core_1_1_if_pred_tokenizer_1a5f315fdd6a02074f22b41978f651d1b7" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -326,7 +351,7 @@ The keys are the ids to the accepting states of the `DFA`_ and the values are th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="43" column="18" bodyfile="src/tools/parsing/IfPredTokenizer.cpp" bodystart="71" bodyend="82"/>
+        <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="56" column="18" bodyfile="src/tools/parsing/IfPredTokenizer.cpp" bodystart="82" bodyend="93"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_if_pred_tokenizer_1aa8de09a1e89a08c7972ef63fd6499e99" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -342,7 +367,7 @@ The keys are the ids to the accepting states of the `DFA`_ and the values are th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="44" column="18" bodyfile="src/tools/parsing/IfPredTokenizer.cpp" bodystart="84" bodyend="117"/>
+        <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="57" column="18" bodyfile="src/tools/parsing/IfPredTokenizer.cpp" bodystart="95" bodyend="128"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_filtered_tokenizer_1a317c8d25a6a8eb0cbf894f43e5426465" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -652,7 +677,7 @@ eg. ``if pred1 ... else if pred2 ... endif``
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="32" column="5" bodyfile="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" bodystart="32" bodyend="45"/>
+    <location file="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" line="32" column="5" bodyfile="include/AGRemapCore/tools/parsing/IfPredTokenizer.h" bodystart="32" bodyend="58"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_filtered_tokenizer_1afd72ab5b688cad00c64eee3e9d404e18" prot="protected" virt="virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>acceptToken</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tokenizer_1a4d595189f7a64586a5f681892bee7ca4" prot="public" virt="virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>addASCIIRangeTransitions</name></member>
@@ -672,6 +697,7 @@ eg. ``if pred1 ... else if pred2 ... endif``
       <member refid="class_a_g_remap_core_1_1_base_tokenizer_1a37112a6fb0e731e7f52e4071a6a19906" prot="protected" virt="non-virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>raiseSyntaxErr</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tokenizer_1a25b8dbffaef722c1b5fad11405f56a40" prot="public" virt="virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>reset</name></member>
       <member refid="class_a_g_remap_core_1_1_filtered_tokenizer_1a317c8d25a6a8eb0cbf894f43e5426465" prot="protected" virt="virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>setup</name></member>
+      <member refid="class_a_g_remap_core_1_1_if_pred_tokenizer_1a5c0acfce43c37f72d5be732cfca0fa9c" prot="public" virt="non-virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>shaderOperands</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tokenizer_1aa59f6f630b3c95bbf2fa5de466b97d16" prot="public" virt="virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>simplifiedMaximalMunch</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tokenizer_1aa6157173a603666912b2ec9223bd7e4b" prot="public" virt="non-virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>startStateId</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tokenizer_1a778d1db8780125dd11828440028882ec" prot="protected" virt="non-virtual"><scope>AGRemapCore::IfPredTokenizer</scope><name>startStateId_</name></member>

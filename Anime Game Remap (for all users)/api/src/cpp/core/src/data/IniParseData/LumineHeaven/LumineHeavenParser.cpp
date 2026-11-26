@@ -17,66 +17,50 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIComponentParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::lumineHeaven6_3() {
-        // The seventh parser for a skin of SEVERAL components -- see GIMIComponentParser::parser. Every value was read off
-        // the prototype (Tools/Misc/Prototypes/lumineFromHeavenFix.py), which stays the oracle, and it off the skin's
-        // frame dump (FrameAnalysis-LumineHeaven-2026-09-29-190651, giDrawTable.py):
-        //
-        //   slot        first   draw                              textures it reads
-        //   main Head   0       vs 2c157719 / ps 92544cbc, LND    its own (hair, the neck scarf, sleeves, the bow)
-        //   main Body   57141   vs 2c157719 / ps 6546504e, LND    its own (dress, skirt, legs)
-        //   Bang A      0       vs 2c157719 / ps 92544cbc, LND    the Head's set
-        //   Eye  A      0       plain vs 95aa6cdb, LD             its OWN iris atlas
-        //
-        // The main mesh's component name is EMPTY, so a slot borrowing its textures names its donor ";Head", and its
-        // hashes are filed under LumineHeavenMain (Component::modTypeName). Lumine reads no normal map, so a borrowing
-        // slot takes none of its donor's. Counts off the download folder (Data/Mod Downloads/GI/LumineHeaven/6_3);
-        // every Texcoord is 12 bytes.
-        GIMIComponentParser::Table config{};
+        // An UNNAMED main mesh of two slots reading a normal map, a Bang drawn with the main Head's set, and an Eye with its own
+        // textures (the skin's iris atlas) on a plain shader (Tools/Misc/Prototypes/lumineHeavenList.py)
+        using P = GIMIClassicParser;
+        P::Table config{};
         config.modTypeId = ModTypeId::LumineHeaven;
-        config.downloadCharFolder = "LumineHeaven";
-        config.downloadVersionFolder = "6_3";
-        config.downloadPrefix = "LumineHeaven";
+        config.folder = "LumineHeaven";
+        config.version = "6_3";
+        config.prefix = "LumineHeaven";
 
-        GIMIComponentParser::Component main{};
+        P::Component main{};
         main.name = "";
         main.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenMain);
         main.texcoordStride = 12;
         main.vertexCount = 31179;
-        main.slots = {{"Head", "0", "ps-t1", "ps-t2", "ps-t0", false},
-                      {"Body", "57141", "ps-t1", "ps-t2", "ps-t0", false}};
+        main.slots = {{"Head", "0", true}, {"Body", "57141", true}};
 
-        GIMIComponentParser::Component bang{};
+        P::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenBang);
         bang.texcoordStride = 12;
         bang.vertexCount = 2740;
-        bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, ";Head", false}};
+        bang.slots = {{"A", "0", true, {"", "Head"}}};
 
-        // The Eye draws with textures of its OWN (the iris atlas), so it downloads its own when a mod lacks them.
-        GIMIComponentParser::Component eye{};
+        P::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenEye);
         eye.texcoordStride = 12;
         eye.vertexCount = 246;
-        eye.slots = {{"A", "0", "ps-t0", "ps-t1", "", false}};
-
+        eye.slots = {{"A", "0", false}};
         config.components = {std::move(main), std::move(bang), std::move(eye)};
 
-        // A slot written in the GAME's register order: LumineHeaven1's Eye binds only `ps-t1 = ...Diffuse`, where the
-        // skin's 6.x eye shader reads the diffuse, and a download decided per register put the game's eye diffuse at
-        // ps-t0 beside it -- read by position on Lumine, the game's iris drew and the mod's became the light map (dark
-        // eyes, 2026-09-29). See GIMIComponentParser::Table::downloadsByName.
-        config.downloadsByName = true;
-
-        return GIMIComponentParser::parser(std::move(config));
+        // Lumine draws every object on the PLAIN shader (diffuse, light map, no normal map) under NNFix, and a slot's bindings
+        // go where their NAMES say
+        config.targetNormalMap = false;
+        config.texRegsByName = true;
+        config.sideMeshes = {"ib_face", "ib_headupper"};
+        return P::componentParser(std::move(config));
     }
-
 
     IniParseBuilder::Factory LumineHeavenParser::v6_3() {
         return IniParseBuilderFuncs::lumineHeaven6_3();

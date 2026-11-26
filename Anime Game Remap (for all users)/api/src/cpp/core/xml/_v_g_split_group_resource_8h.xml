@@ -14,7 +14,6 @@
     <includes refid="_v_g_component_split_8h" local="yes">AGRemapCore/model/buffers/VGComponentSplit.h</includes>
     <includes refid="_remap_ini_resource_8h" local="yes">AGRemapCore/model/iniresources/RemapIniResource.h</includes>
     <includedby refid="_g_i_m_i_component_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h</includedby>
-    <includedby refid="_g_i_m_i_merge_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMIMergeFixer.h</includedby>
     <includedby refid="_v_g_merge_group_resource_8h" local="yes">include/AGRemapCore/model/iniresources/VGMergeGroupResource.h</includedby>
     <includedby refid="_v_g_split_group_res_builder_8h" local="yes">include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGSplitGroupResBuilder.h</includedby>
     <includedby refid="_citlali_fixer_8cpp" local="yes">src/data/IniFixData/Citlali/CitlaliFixer.cpp</includedby>

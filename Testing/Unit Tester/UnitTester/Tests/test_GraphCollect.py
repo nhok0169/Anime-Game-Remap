@@ -91,6 +91,27 @@ ps-t2 = ResourceD
         rows = self.collect(["ps-t1"])
         self.assertTrue(FRB.GraphCollect.covers(rows[:1]))
 
+    # ====================== lastWord ===========================================
+
+    def test_lastWord_rowsCoveringEveryState_theFirstUnconditioned(self):
+        rows = self.collect(["ps-t1"], withConditions = True)
+        lines = FRB.GraphCollect.lastWord(rows, None, "ps-t0")
+        self.assertEqual([(r.key, r.value, r.condition is None) for r in lines],
+                         [("ps-t0", "ResourceB", True), ("ps-t0", "ResourceC", False)])
+
+    def test_lastWord_rowsMissingAState_keepTheirConditions(self):
+        rows = self.collect(["ps-t1"], withConditions = True)[:1]
+        lines = FRB.GraphCollect.lastWord(rows, None, "ps-t1")
+        self.assertEqual([(r.value, r.condition is None) for r in lines], [("ResourceB", False)])
+
+    def test_lastWord_oneValueEverywhere_isOneLine(self):
+        rows = self.collect(["ps-t1"], withConditions = True)
+        same = [FRB.GraphCollect.Row.conditioned("ResourceB", row.condition) for row in rows]
+        self.assertEqual([(r.value, r.condition is None) for r in FRB.GraphCollect.lastWord(same, None, "ps-t1")], [("ResourceB", True)])
+
+    def test_lastWord_nothing_isNothing(self):
+        self.assertEqual(FRB.GraphCollect.lastWord([], None, "ps-t1"), [])
+
     # ====================== templateOf =========================================
 
     @classmethod

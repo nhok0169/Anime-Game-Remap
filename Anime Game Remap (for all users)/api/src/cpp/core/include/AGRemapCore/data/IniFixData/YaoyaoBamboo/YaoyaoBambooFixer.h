@@ -25,10 +25,9 @@ namespace AGRemapCore {
      YaoyaoBamboo's own fixers :raw-html:`<br />` :raw-html:`<br />`
 
      The SIXTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-     :cpp:class:`YaoyaoFixer`'s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
+     :cpp:class:`YaoyaoFixer`'s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
      :cpp:class:`YaoyaoBambooParser`. Two template options came out of it -- a diffuse edit per target object
-     (``GIMIMergeFixerConfig::diffuseEdits``) and a face copied only when it has to move
-     (``GIMIMergeFixerConfig::faceOnlyWhenMoved``) -- and two merged-master fixes in shared code
+     (:cpp:member:`GIMIClassicFixer::Table::diffuseEdits`) and a face copied only when it has to move -- and two merged-master fixes in shared code
      @endrst
      */
     class YaoyaoBambooFixer {

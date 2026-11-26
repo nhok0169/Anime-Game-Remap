@@ -913,8 +913,7 @@ Builds the parser for a mod of one Wuthering Waves character -- see :class:`WWMI
 Builds the fixer that remaps a mod of one Wuthering Waves character onto another -- see
 :class:`WWMIFixerConfig`
 
-The fourth fixer template, next to :class:`GIMISteps`, :func:`makeGIMIComponentFixer` and
-:func:`makeGIMIMergeFixer`, and the first for a game other than Genshin: one fixer for the pair,
+A fixer template next to :class:`GIMIClassicFixer` and :func:`makeGIMIComponentFixer`, and the first for a game other than Genshin: one fixer for the pair,
 every source component of the mod's ``.ini`` handled by it, the target's components being draw
 slots rather than mod types of their own
 

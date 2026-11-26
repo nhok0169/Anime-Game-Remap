@@ -1095,34 +1095,12 @@ GIMIComponentFixerConfig
 
 :raw-html:`<br />`
 
-GIMIComponentParser
-===================
-
-.. attributetable:: FixRaidenBoss2.GIMIComponentParser
-
-.. autoclass:: FixRaidenBoss2.GIMIComponentParser
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
 GIMIFixer
 =========
 
 .. attributetable:: FixRaidenBoss2.GIMIFixer
 
 .. autoclass:: FixRaidenBoss2.GIMIFixer
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
-GIMIMergeFixerConfig
-====================
-
-.. attributetable:: FixRaidenBoss2.GIMIMergeFixerConfig
-
-.. autoclass:: FixRaidenBoss2.GIMIMergeFixerConfig
     :members:
     :private-members:
 
@@ -1894,13 +1872,6 @@ makeGIMIComponentFixer
 
 :raw-html:`<br />`
 
-makeGIMIMergeFixer
-==================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIMergeFixer
-
-:raw-html:`<br />`
-
 makeWWMIFixer
 =============
 
@@ -2385,6 +2356,28 @@ TexGuideGroupResource
 .. attributetable:: FixRaidenBoss2.TexGuideGroupResource
 
 .. autoclass:: FixRaidenBoss2.TexGuideGroupResource
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IbSplitConfig
+=============
+
+.. attributetable:: FixRaidenBoss2.IbSplitConfig
+
+.. autoclass:: FixRaidenBoss2.IbSplitConfig
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IbSplitGroupResource
+====================
+
+.. attributetable:: FixRaidenBoss2.IbSplitGroupResource
+
+.. autoclass:: FixRaidenBoss2.IbSplitGroupResource
     :members:
     :private-members:
 

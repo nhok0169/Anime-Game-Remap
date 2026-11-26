@@ -567,7 +567,7 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="462" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="462" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="481" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="481" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -656,7 +656,7 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="389" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="408" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a99ba0c97ac25300c4bd25271d2ddaf4e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -689,7 +689,7 @@ empty, or for an instantiation whose ``K``/``V`` are not ``std::string``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="400" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="419" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a33afb60765a088f303fd40d196cd5065" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1a601a6b2d80a21b573bf03fc547bcb0f8" kindref="member">GraphGroups</ref> &amp;</type>
@@ -746,7 +746,7 @@ empty, or for an instantiation whose ``K``/``V`` are not ``std::string``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="411" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="430" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a1a9c5a06895ad79f20fee9eb09e30ccd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -803,7 +803,7 @@ runs them itself
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="425" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="444" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a3609207dbf45a041f705fd4d4982456b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; K &gt;</type>
@@ -872,7 +872,7 @@ leaving out the keys in &apos;searched&apos; -- what \ref keyMatches searches
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="439" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="458" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aeb78a73665d2349b841ff4eb54791591" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1a601a6b2d80a21b573bf03fc547bcb0f8" kindref="member">GraphGroups</ref> &amp;</type>
@@ -1268,6 +1268,68 @@ with no &apos;where&apos;) cannot be compared, and holds in none
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="340" column="25"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a1fa5769139f2f05800efaebbd406a787" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_graph_collect_1a566934d19ddced889a9ef9fac1ff8312" kindref="member">Row</ref> &gt;</type>
+        <definition>static std::vector&lt; Row &gt; AGRemapCore::GraphCollect&lt; K, V, KeyHash, KeyEqual &gt;::lastWord</definition>
+        <argsstring>(const std::vector&lt; Row &gt; &amp;rows, const std::optional&lt; Z3Predicate &gt; &amp;where, const K &amp;key)</argsstring>
+        <name>lastWord</name>
+        <qualifiedname>AGRemapCore::GraphCollect::lastWord</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_a_g_remap_core_1_1_graph_collect_1a566934d19ddced889a9ef9fac1ff8312" kindref="member">Row</ref> &gt; &amp;</type>
+          <declname>rows</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &amp;</type>
+          <declname>where</declname>
+        </param>
+        <param>
+          <type>const K &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The lines that bind what &apos;rows&apos; bind, in order, each under its own condition, the later ones keeping the last word
+-- as 3DMigoto runs them :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Where they hold together in every state of &apos;where&apos; (:cpp:func:`covers`), the first is written with no
+condition (it binds whatever the later ones do not), and one value in all of them is one line; where they do
+not, they are written as they are, and the states they miss bind nothing of theirs
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rows</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The values bound, each with its condition, in the order they run </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>where</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The states asked about, or <computeroutput>std::nullopt</computeroutput> for every state </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The key each line binds, eg. <computeroutput>ps-t0</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The lines, for :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_graph_collect_1a2a1cb81622d8d661567cea4124e775c6" kindref="member">templateOf</ref></computeroutput> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="359" column="32"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1af1e55cd6613ce2e715d0d2ed5a4073df" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &gt;</type>
         <definition>static std::vector&lt; std::optional&lt; Z3Predicate &gt; &gt; AGRemapCore::GraphCollect&lt; K, V, KeyHash, KeyEqual &gt;::states</definition>
@@ -1318,7 +1380,7 @@ range and a different index buffer per frame, so every list counts
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="360" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="379" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a2a1cb81622d8d661567cea4124e775c6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; K, V, KeyHash, KeyEqual &gt; &gt;</type>
@@ -1392,7 +1454,7 @@ somewhere else under the same states -- eg. lines put at the top of another `sec
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="383" column="36"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="402" column="36"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4140bb6e6cfe7929c6cd7d278af31ac6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1a86a4c4265eca45aff19b0ebc387020f5" kindref="member">Graph</ref> *</type>
@@ -1642,7 +1704,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="454" column="27"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="473" column="27"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a03ba350ffe5f3d269ea3bd2250d429f5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1660,7 +1722,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="455" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="474" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1aa66eabcb593e2b048fa109990ad8e816" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings" kindref="compound">GraphSettings</ref></type>
@@ -1682,7 +1744,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="456" column="27"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="475" column="27"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a007fa356b26f1960a25156c1b4f6c781" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1700,7 +1762,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="458" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="477" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a8f412309ce2a615ee54c04d5e96e9e45" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1734,7 +1796,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="459" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="478" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1858,7 +1920,7 @@ The rows stay until the next \ref edit or \ref clear. Run as one of :cpp:member:
         <link refid="class_a_g_remap_core_1_1_i_parse_result"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="76" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="76" bodyend="463"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="76" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="76" bodyend="482"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>addGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1a8f412309ce2a615ee54c04d5e96e9e45" prot="private" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>addRows</name></member>
@@ -1890,6 +1952,7 @@ The rows stay until the next \ref edit or \ref clear. Run as one of :cpp:member:
       <member refid="class_a_g_remap_core_1_1_graph_collect_1a1f09b56b4e2bd709d6db8bd2a67a9ded" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>KeySet</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1a632c387ba9db8449961b4248bf01a783" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>KeyState</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1ab875f633b0b18717ff2e20cb95adbd74" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>keysToTrack</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_collect_1a1fa5769139f2f05800efaebbd406a787" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>lastWord</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1a3609207dbf45a041f705fd4d4982456b" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>matchedKeys</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>ModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1a22eb74759d3bb8e099f669e6a99a2c9d" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>name</name></member>

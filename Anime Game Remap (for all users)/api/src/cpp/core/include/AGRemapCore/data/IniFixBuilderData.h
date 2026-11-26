@@ -1488,7 +1488,7 @@ namespace AGRemapCore {
 
              ONE row, not three: the target draws through one set of buffer hashes, so the source's
              components are merged into one ``.ini`` file over one set of buffers. See
-             :cpp:func:`makeGIMIMergeFixer` and ``data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp``
+             :cpp:func:`GIMIClassicFixer::fixer` and ``data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp``
              @endrst
              */
             static IniFixBuilder::Factory yelanTranquilToYelan6_1();

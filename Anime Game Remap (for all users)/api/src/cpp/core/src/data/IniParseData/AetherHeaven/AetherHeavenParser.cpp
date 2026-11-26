@@ -17,64 +17,50 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMIComponentParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::aetherHeaven6_3() {
-        // A parser for a skin of SEVERAL components -- see GIMIComponentParser::parser -- and LumineHeaven's twin. Every
-        // value was read off the prototype (Tools/Misc/Prototypes/aetherFromHeavenFix.py), which stays the oracle,
-        // and it off the skin's frame dump (FrameAnalysis-AetherHeaven-2026-10-24-164142):
-        //
-        //   slot        first   draw                              textures it reads
-        //   main Head   0       vs 2c157719 / ps 92544cbc, LND    its own (the braid, the coat's upper half, the legs)
-        //   main Body   31407   vs 2c157719 / ps 6546504e, LND    its own (the coat, the pauldron, the long drape)
-        //   Bang A      0       vs 2c157719 / ps 92544cbc, LND    the Head's set
-        //   Eye  A      0       plain vs 95aa6cdb, LD             its OWN iris atlas
-        //
-        // The main mesh's component name is EMPTY, so a slot borrowing its textures names its donor ";Head", and its
-        // hashes are filed under AetherHeavenMain (Component::modTypeName). Aether reads no normal map, so a borrowing
-        // slot takes none of its donor's. Counts off the download folder (Data/Mod Downloads/GI/AetherHeaven/6_3);
-        // every Texcoord is 12 bytes.
-        GIMIComponentParser::Table config{};
+        // An UNNAMED main mesh of two slots reading a normal map, a Bang drawn with the main Head's set, and an Eye with its own
+        // textures (the skin's iris atlas) on a plain shader (Tools/Misc/Prototypes/aetherHeavenList.py)
+        using P = GIMIClassicParser;
+        P::Table config{};
         config.modTypeId = ModTypeId::AetherHeaven;
-        config.downloadCharFolder = "AetherHeaven";
-        config.downloadVersionFolder = "6_3";
-        config.downloadPrefix = "AetherHeaven";
+        config.folder = "AetherHeaven";
+        config.version = "6_3";
+        config.prefix = "AetherHeaven";
 
-        GIMIComponentParser::Component main{};
+        P::Component main{};
         main.name = "";
         main.modTypeName = ModTypeIdTools::getName(ModTypeId::AetherHeavenMain);
         main.texcoordStride = 12;
         main.vertexCount = 26421;
-        main.slots = {{"Head", "0", "ps-t1", "ps-t2", "ps-t0", false},
-                      {"Body", "31407", "ps-t1", "ps-t2", "ps-t0", false}};
+        main.slots = {{"Head", "0", true}, {"Body", "31407", true}};
 
-        GIMIComponentParser::Component bang{};
+        P::Component bang{};
         bang.name = "Bang";
         bang.modTypeName = ModTypeIdTools::getName(ModTypeId::AetherHeavenBang);
         bang.texcoordStride = 12;
         bang.vertexCount = 3193;
-        bang.slots = {{"A", "0", "ps-t1", "ps-t2", "ps-t0", true, ";Head", false}};
+        bang.slots = {{"A", "0", true, {"", "Head"}}};
 
-        // The Eye draws with textures of its OWN (the iris atlas), so it downloads its own when a mod lacks them.
-        GIMIComponentParser::Component eye{};
+        P::Component eye{};
         eye.name = "Eye";
         eye.modTypeName = ModTypeIdTools::getName(ModTypeId::AetherHeavenEye);
         eye.texcoordStride = 12;
         eye.vertexCount = 400;
-        eye.slots = {{"A", "0", "ps-t0", "ps-t1", "", false}};
-
+        eye.slots = {{"A", "0", false}};
         config.components = {std::move(main), std::move(bang), std::move(eye)};
 
-        // A slot written in the GAME's register order (an Eye binding only `ps-t1 = ...Diffuse`) is read by its
-        // resource names -- LumineHeaven's dark eyes. See GIMIComponentParser::Table::downloadsByName.
-        config.downloadsByName = true;
-
-        return GIMIComponentParser::parser(std::move(config));
+        // Aether draws every object on the PLAIN shader (diffuse, light map, no normal map) under NNFix, and a slot's bindings
+        // go where their NAMES say
+        config.targetNormalMap = false;
+        config.texRegsByName = true;
+        config.sideMeshes = {"ib_face", "ib_headupper"};
+        return P::componentParser(std::move(config));
     }
-
 
     IniParseBuilder::Factory AetherHeavenParser::v6_3() {
         return IniParseBuilderFuncs::aetherHeaven6_3();

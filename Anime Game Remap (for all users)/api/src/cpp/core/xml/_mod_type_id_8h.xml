@@ -12,7 +12,6 @@
     <includes refid="_base_aho_corasick_d_f_a_8h" local="yes">AGRemapCore/tools/tries/BaseAhoCorasickDFA.h</includes>
     <includedby refid="_w_w_m_i_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/WWMIFixer.h</includedby>
     <includedby refid="_g_i_m_i_char_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/GIMICharParser.h</includedby>
-    <includedby refid="_g_i_m_i_component_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/GIMIComponentParser.h</includedby>
     <includedby refid="_w_w_m_i_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/WWMIParser.h</includedby>
     <includedby refid="_remap_service_c_l_i_8cpp" local="yes">src/RemapServiceCLI.cpp</includedby>
     <includedby refid="_g_i_builder_8cpp" local="yes">src/constants/GIBuilder.cpp</includedby>
@@ -67,7 +66,6 @@
     <includedby refid="_diluc_flamme_parser_8cpp" local="yes">src/data/IniParseData/DilucFlamme/DilucFlammeParser.cpp</includedby>
     <includedby refid="_fischl_parser_8cpp" local="yes">src/data/IniParseData/Fischl/FischlParser.cpp</includedby>
     <includedby refid="_fischl_highness_parser_8cpp" local="yes">src/data/IniParseData/FischlHighness/FischlHighnessParser.cpp</includedby>
-    <includedby refid="_g_i_m_i_component_parser_8cpp" local="yes">src/data/IniParseData/GIMIComponentParser.cpp</includedby>
     <includedby refid="_ganyu_parser_8cpp" local="yes">src/data/IniParseData/Ganyu/GanyuParser.cpp</includedby>
     <includedby refid="_ganyu_twilight_parser_8cpp" local="yes">src/data/IniParseData/GanyuTwilight/GanyuTwilightParser.cpp</includedby>
     <includedby refid="_hu_tao_parser_8cpp" local="yes">src/data/IniParseData/HuTao/HuTaoParser.cpp</includedby>

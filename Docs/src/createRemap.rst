@@ -196,8 +196,8 @@ Most fixers are a configuration for one of the shared templates:
       - :cpp:struct:`AGRemapCore::GIMIComponentFixerConfig`
       - :cpp:func:`AGRemapCore::makeGIMIComponentFixer`
     * - A skin made of several components onto a one-mesh character
-      - :cpp:struct:`AGRemapCore::GIMIMergeFixerConfig`
-      - :cpp:func:`AGRemapCore::makeGIMIMergeFixer`
+      - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table` (its ``components``)
+      - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A Wuthering Waves character
       - :cpp:struct:`AGRemapCore::WWMIFixerConfig`
       - :cpp:func:`AGRemapCore::makeWWMIFixer`

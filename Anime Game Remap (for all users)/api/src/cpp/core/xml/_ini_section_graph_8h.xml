@@ -32,7 +32,6 @@
     <includedby refid="_g_i_m_i_parser_8h" local="yes">include/AGRemapCore/model/strategies/iniParsers/GIMIParser.h</includedby>
     <includedby refid="_texture_roles_8h" local="yes">include/AGRemapCore/model/strategies/iniParsers/TextureRoles.h</includedby>
     <includedby refid="_remap_ini_remover_8h" local="yes">include/AGRemapCore/model/strategies/iniRemovers/RemapIniRemover.h</includedby>
-    <includedby refid="_g_i_m_i_merge_fixer_8cpp" local="yes">src/data/IniFixData/GIMIMergeFixer.cpp</includedby>
     <includedby refid="_ini_section_graph_instantiation_8cpp" local="yes">src/model/IniSectionGraphInstantiation.cpp</includedby>
     <incdepgraph>
       <node id="31">

@@ -16,6 +16,8 @@
 
 #include <array>
 #include <functional>
+#include <unordered_map>
+#include <cstdint>
 #include <map>
 #include <optional>
 #include <string>
@@ -25,6 +27,7 @@
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/model/files/BufFile.h"
+#include "AGRemapCore/model/iniresources/VGSplitGroupResource.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
@@ -164,6 +167,9 @@ namespace AGRemapCore {
             struct Slot {
                 std::string name;          //!< the slot, eg. ``"A"``
                 std::string target;        //!< the target's object, eg. ``"body"`` -- a second slot onto one object is drawn from a copy of the ``.ini``
+                std::string splitFrom;     //!< ``splits``: the slot of its component it is split off (a copy of its sections, taking the triangles whose texel of #splitRole is in #splitRanges -- :cpp:class:`IbSplitGroupResource`); empty, an ordinary slot
+                std::string splitRole = "lightmap"; //!< ``splits``: the role of the texture tested, ``"diffuse"`` or ``"lightmap"``
+                std::vector<std::pair<std::uint8_t, std::uint8_t>> splitRanges; //!< ``splits``: the alpha ranges, inclusive, that take a triangle
             };
 
             /**
@@ -184,6 +190,9 @@ namespace AGRemapCore {
                 long long vertexCount = 0; //!< the game model's vertex count, for a component the mod does not carry
                 std::vector<Slot> slots;   //!< its slots
                 std::optional<Offset> offset; //!< where it is moved to the target's height, as its position is merged; none, not moved
+                int texcoordStride = 12;   //!< ``splits``: the byte size of one vertex of its own Texcoord, for a split slot's UVs (a colour, the UVs, a second UV set past 12)
+                std::vector<VGPushAway> pushAway; //!< ``bufferMerge``: pushes of its vertices by their weight share on the pushes' groups (:cpp:member:`VGMergeComponentFiles::pushAway`)
+                std::unordered_map<long long, std::vector<std::pair<long long, double>>> splitGroups; //!< ``bufferMerge``: its groups whose weight is shared between several target bones (:cpp:member:`VGMergeComponentSpec::splitGroups`)
             };
 
             struct TexAdd {
@@ -239,6 +248,7 @@ namespace AGRemapCore {
                 long long texcoordPadFrom = -1;                 //!< ``bufferMerge``: where a widened texcoord line's padding is copied from (a byte offset into it); -1, zeros
                 std::vector<std::string> sideMeshes;            //!< a skin's side meshes (unskinned draws of no mod object), by hash type: a mod's section on one is carried onto the target's (the parser's table names them too)
                 std::vector<std::string> texFxGuards;           //!< the target's objects no slot lands on, guarded where the mod calls TexFx: its outline draw would serve the pending request by drawing its whole ib
+                std::vector<std::pair<std::string, std::string>> notOutlined; //!< ``outlineGates``: the slots, as (component, slot), drawn only outside the target's outline pass (``if vs != `` :cpp:member:`IniKeywords::ORFixOutlineFilter`) -- a skin slot its own outline shaders draw, which the target's would draw wrong
             };
 
             GIMIClassicFixer() = delete;

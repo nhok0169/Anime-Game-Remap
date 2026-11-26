@@ -143,6 +143,16 @@ void initCppGIMIClassicParserRows(pybind11::module_ &m) {
 }
 
 
+// GIMIClassicFixer.Component.pushAway, once VGPushAway is bound (initCppVGSplitGroupResource), so its signature names it
+void initCppGIMIClassicFixerPushes(pybind11::module_ &m) {
+    auto component = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicFixer::Component>>(py::type::of<AGRC::GIMIClassicFixer::Component>());
+    component.def_readwrite("pushAway", &AGRC::GIMIClassicFixer::Component::pushAway, py::doc(
+        "List[:class:`VGPushAway`]: ``bufferMerge``: pushes of its vertices by their weight share on the pushes' groups "
+        "(:attr:`VGMergeComponentFiles.pushAway`)"));
+    (void)m;
+}
+
+
 void initCppGIMICharBuilders(pybind11::module_ &m) {
     // ------------------------------------------------------------------- the parser: GIMIClassicParser
     py::class_<AGRC::GIMIClassicParser> classic(m, "GIMIClassicParser", R"doc(
@@ -194,7 +204,7 @@ One of the game's own files a mod may leave out: where the parser references it,
         .def_readwrite("perSection", &AGRC::GIMIClassicParser::File::perSection, py::doc(
             ":class:`bool`: Whether it is referenced once at the top of each root section that does not bind it on every path"))
         .def_readwrite("component", &AGRC::GIMIClassicParser::File::component, py::doc(
-            ":class:`str`: The component of a skin of several components the object is of (:class:`GIMIComponentParser`); "
+            ":class:`str`: The component of a skin of several components the object is of (:meth:`GIMIClassicParser.componentParser`); "
             "empty for a classic character"))
         .def_readwrite("covers", &AGRC::GIMIClassicParser::File::covers, py::doc(
             "List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself"))
@@ -508,7 +518,7 @@ sibling's `section`_ for it, and every `section`_ that reaches through ``run =``
         .def_readwrite("root", &AGRC::GIMISteps::Adoption::root, py::doc(":class:`str`: The sibling's `section`_ for it"))
         .def_readwrite("sibling", &AGRC::GIMISteps::Adoption::sibling, py::doc(":class:`str`: The sibling .ini's path"))
         .def_readwrite("component", &AGRC::GIMISteps::Adoption::component, py::doc(
-            ":class:`str`: The object's component, for a skin of several (:class:`GIMIComponentParser`); empty for a "
+            ":class:`str`: The object's component, for a skin of several (:meth:`GIMIClassicParser.componentParser`); empty for a "
             "classic character"));
 
     // ------------------------------------------------------------------- the fixer: GIMIClassicFixer
@@ -628,7 +638,20 @@ A register per role -- empty for a role the layout has no slot for
         .def_readwrite("normalMap", &AGRC::TexRegLayout::Roles::normalMap,
             py::doc(":class:`str`: The register the normal map belongs on, empty when the layout has none"))
         .def_readwrite("diffuse", &AGRC::TexRegLayout::Roles::diffuse, py::doc(":class:`str`: The register the diffuse belongs on"))
-        .def_readwrite("lightMap", &AGRC::TexRegLayout::Roles::lightMap, py::doc(":class:`str`: The register the light map belongs on"));
+        .def_readwrite("lightMap", &AGRC::TexRegLayout::Roles::lightMap, py::doc(":class:`str`: The register the light map belongs on"))
+        .def("of", &AGRC::TexRegLayout::Roles::of, py::arg("role"), py::doc(
+            ":class:`str`: The register of role 'role' (``normalmap``, ``diffuse`` or ``lightmap``) -- empty for another"));
+
+    py::class_<AGRC::TexRegLayout::Reading>(texRegLayout, "Reading", R"doc(
+How one draw's textures are bound, read off what it binds: the layout and whether its NAMES can be believed
+(:meth:`TexRegLayout.read`)
+    )doc")
+        .def_readwrite("normalMap", &AGRC::TexRegLayout::Reading::normalMap, py::doc(
+            ":class:`bool`: Bound in the normal-map layout (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2``), else the plain one"))
+        .def_readwrite("named", &AGRC::TexRegLayout::Reading::named, py::doc(
+            ":class:`bool`: Every binding NAMES a role (:meth:`TexRegLayout.roleOf`), no two the same -- each can be moved by its name"))
+        .def_readwrite("roles", &AGRC::TexRegLayout::Reading::roles, py::doc(
+            ":class:`TexRegLayout.Roles`: The register of each role in that layout (:meth:`TexRegLayout.fixLibraryRoles`)"));
 
     texRegLayout
         .def_static("fixLibraryRoles", &AGRC::TexRegLayout::fixLibraryRoles, py::arg("normalMap"), R"doc(
@@ -637,6 +660,23 @@ The ``ps-t`` registers a GI character's shader reads its textures out of, as ``O
 
 :param normalMap: :class:`bool`: Whether the layout carries a normal map -- ``ORFix``'s, rather than ``NNFix``'s
 :returns: :class:`TexRegLayout.Roles`
+            )doc")
+        .def_static("roleOf", &AGRC::TexRegLayout::roleOf, py::arg("resource"), R"doc(
+The texture role a resource's NAME says -- ``normalmap``, ``lightmap`` or ``diffuse``, in that precedence (the same tests as
+:meth:`byName`) -- or ``None``
+
+:param resource: :class:`str`: The resource's name
+:returns: Optional[:class:`str`]
+            )doc")
+        .def_static("read", &AGRC::TexRegLayout::read, py::arg("bindings"), py::arg("normalMapByDefault"), R"doc(
+How a draw's textures are bound, read off its first binding at each register. The normal-map layout where it binds a
+register only that layout has (``ps-t2``) or names a role where only that layout puts it (a diffuse at ``ps-t1``); the
+plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. The names can be believed
+where every binding names one role and no two the same
+
+:param bindings: List[Tuple[:class:`str`, :class:`str`]]: Each register the draw binds and the resource its first binding there names
+:param normalMapByDefault: :class:`bool`: The layout where the bindings do not say
+:returns: :class:`TexRegLayout.Reading`
             )doc")
         .def_static("byName", [](const AGRC::TexRegLayout::Roles& roles, const std::vector<std::string>& fromRegs) {
             py::dict result;
@@ -748,7 +788,14 @@ from a copy of the .ini
             return AGRC::GIMIClassicFixer::Slot{std::move(name), std::move(target)};
         }), py::arg("name") = "", py::arg("target") = "")
         .def_readwrite("name", &AGRC::GIMIClassicFixer::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
-        .def_readwrite("target", &AGRC::GIMIClassicFixer::Slot::target, py::doc(":class:`str`: The target's object, eg. ``body``"));
+        .def_readwrite("target", &AGRC::GIMIClassicFixer::Slot::target, py::doc(":class:`str`: The target's object, eg. ``body``"))
+        .def_readwrite("splitFrom", &AGRC::GIMIClassicFixer::Slot::splitFrom, py::doc(
+            ":class:`str`: ``splits``: the slot of its component it is split off (a copy of its sections, taking the triangles whose "
+            "texel of :attr:`splitRole` is in :attr:`splitRanges` -- :class:`IbSplitGroupResource`); empty, an ordinary slot"))
+        .def_readwrite("splitRole", &AGRC::GIMIClassicFixer::Slot::splitRole, py::doc(
+            ":class:`str`: ``splits``: the role of the texture tested, ``\"diffuse\"`` or ``\"lightmap\"``"))
+        .def_readwrite("splitRanges", &AGRC::GIMIClassicFixer::Slot::splitRanges, py::doc(
+            "List[Tuple[:class:`int`, :class:`int`]]: ``splits``: the alpha ranges, inclusive, that take a triangle"));
 
     py::class_<AGRC::GIMIClassicFixer::Offset>(classicFixer, "Offset", R"doc(
 Where a component of a skin is moved to the target's height, as its position is merged (:meth:`VGComponentSplit.offsetPositionLine`)
@@ -777,7 +824,12 @@ One component of a skin of several components (see :attr:`GIMIClassicFixer.Table
             ":class:`int`: The game model's vertex count, for a component the mod does not carry"))
         .def_readwrite("slots", &AGRC::GIMIClassicFixer::Component::slots, py::doc("List[:class:`GIMIClassicFixer.Slot`]: Its slots"))
         .def_readwrite("offset", &AGRC::GIMIClassicFixer::Component::offset, py::doc(
-            "Optional[:class:`GIMIClassicFixer.Offset`]: Where it is moved to the target's height, as its position is merged; ``None``, not moved"));
+            "Optional[:class:`GIMIClassicFixer.Offset`]: Where it is moved to the target's height, as its position is merged; ``None``, not moved"))
+        .def_readwrite("texcoordStride", &AGRC::GIMIClassicFixer::Component::texcoordStride, py::doc(
+            ":class:`int`: ``splits``: the byte size of one vertex of its own Texcoord, for a split slot's UVs"))
+        .def_readwrite("splitGroups", &AGRC::GIMIClassicFixer::Component::splitGroups, py::doc(
+            "Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]: ``bufferMerge``: its groups whose weight is shared between "
+            "several target bones (:attr:`VGMergeComponentSpec.splitGroups`)"));
 
     using Table = AGRC::GIMIClassicFixer::Table;
     py::class_<Table>(classicFixer, "Table", R"doc(
@@ -841,7 +893,11 @@ character
             "onto the target's (the parser's table names them too)"))
         .def_readwrite("texFxGuards", &Table::texFxGuards, py::doc(
             "List[:class:`str`]: The target's objects no slot lands on, guarded where the mod calls TexFx: its outline draw would serve "
-            "the pending request by drawing its whole ib"));
+            "the pending request by drawing its whole ib"))
+        .def_readwrite("notOutlined", &Table::notOutlined, py::doc(
+            "List[Tuple[:class:`str`, :class:`str`]]: ``outlineGates``: the slots, as (component, slot), drawn only outside the "
+            "target's outline pass (``if vs !=`` :attr:`IniKeywords.ORFixOutlineFilter`) -- a skin slot its own outline shaders "
+            "draw, which the target's would draw wrong"));
 
     classicFixer
         .def_static("fixer", [](Table table) { return PyIniFixFactory{AGRC::GIMIClassicFixer::fixer(std::move(table))}; },

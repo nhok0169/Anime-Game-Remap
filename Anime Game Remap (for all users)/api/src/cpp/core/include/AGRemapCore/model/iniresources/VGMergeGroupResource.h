@@ -68,7 +68,7 @@ namespace AGRemapCore {
          * @brief
          @rst
          Applied to every line of this component's ``Position.buf`` as it is read, or empty -- eg. the
-         Eye moved to the target's eye height (:cpp:member:`GIMIMergeFixerConfig::Component::positionOffset`)
+         Eye moved to the target's eye height (:cpp:member:`GIMIClassicFixer::Component::offset`)
          @endrst
          */
         std::function<ByteVec(const ByteVec&)> positionLineEdit;
@@ -78,7 +78,7 @@ namespace AGRemapCore {
          @rst
          Pushes of this component's vertices by their weight share on the pushes' SOURCE groups, read off this
          component's own blend and positions before :cpp:member:`positionLineEdit` -- see
-         :cpp:member:`GIMIMergeFixerConfig::Component::pushAway`. Empty by default
+         :cpp:member:`GIMIClassicFixer::Component::pushAway`. Empty by default
          @endrst
          */
         std::vector<VGPushAway> pushAway;

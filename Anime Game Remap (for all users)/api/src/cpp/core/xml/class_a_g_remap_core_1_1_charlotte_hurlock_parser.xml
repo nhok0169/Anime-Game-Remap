@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.h" line="40" column="45" bodyfile="src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp" bodystart="85" bodyend="87"/>
+        <location file="include/AGRemapCore/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.h" line="40" column="45" bodyfile="src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp" bodystart="66" bodyend="68"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
 CharlotteHurlock&apos;s own parsers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A skin of FOUR components (Body, Bangs, Eyes, Camera), read one component at a time -- see
-:cpp:func:`makeGIMIComponentParser`. The Camera is an accessory rather than part of her, so it
+:cpp:func:`GIMIClassicParser::componentParser`. The Camera is an accessory rather than part of her, so it
 is not configured and nothing of it is read. Pair this with :cpp:class:`CharlotteHurlockFixer`
 </verbatim> </para>
     </detaileddescription>

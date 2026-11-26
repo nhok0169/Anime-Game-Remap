@@ -1333,7 +1333,7 @@ Kirara docs example and **reading the texture it wrote**:
   nothing, and saved the UNEDITED texture --- the face diffuse came out with the source's alpha,
   byte for byte. **Any binding that accepts a Python callable for a `std::function` taking a
   non-const reference has this bug** -- including one whose callable RETURNS such a function, the
-  shape of `GIMIMergeFixerConfig.lightMapEdit`. To prove an edit landed, run it with the filter as a
+  shape of `GIMIComponentFixerConfig.lightMapEdit`. To prove an edit landed, run it with the filter as a
   no-op and compare: the body diffuse averaged 75.4 with a no-op filter and 51.7 with the gamma
   filter, where the broken build gave the same number both times.
 

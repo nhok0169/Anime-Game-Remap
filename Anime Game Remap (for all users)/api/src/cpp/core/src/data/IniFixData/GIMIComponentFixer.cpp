@@ -179,7 +179,7 @@ namespace AGRemapCore {
 
             // EVERY ib the object's section binds through `run =`, each with its condition: a merged
             // master names one variant's per $swapvar branch. A branch that nulls the object is kept,
-            // as an entry with no file, so it can answer for itself -- see GIMIMergeFixer's
+            // as an entry with no file, so it can answer for itself -- see the old merge fixer's
             // SlotFiles::ibs for what dropping it cost.
             std::vector<BranchRow> ibs;
 
@@ -2047,7 +2047,7 @@ namespace AGRemapCore {
                         /*addNewKVPs*/ false);
 
                     // Rewritten where the section has them, filled in only where it has them nowhere
-                    // -- see GIMIMergeFixer's overrides_: addNewKVPs put a second, unguarded copy at
+                    // -- see the old merge fixer's overrides_: addNewKVPs put a second, unguarded copy at
                     // the root of a namespace-merged master's VertexLimitRaise (a 48-variant Yelan
                     // mod, 2026-10-21).
                     strideFill_ = std::make_unique<RegFillMissing<>>(
@@ -2282,7 +2282,7 @@ namespace AGRemapCore {
                             // The swap only for a mod on the pre-6.x register, when the config asks
                             // -- see GIMIComponentFixerConfig::faceSwapOnlyFromDiffuseReg.
                             //
-                            // And A FACE DRAW CARRIES NO FIX LIBRARY CALL -- GIMIMergeFixer's rule (the maintainer:
+                            // And A FACE DRAW CARRIES NO FIX LIBRARY CALL -- the old merge fixer's rule (the maintainer:
                             // "NNFix/ORFix does not work well for face in GI"). A mod's own call is stripped
                             // BEFORE the swap: Yaoyao10 binds diffuse / light map at ps-t0 / ps-t1 and runs NNFix,
                             // which re-slots them itself, so swapping and keeping the call moved them twice and put

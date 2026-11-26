@@ -26,9 +26,10 @@ namespace AGRemapCore {
      LumineHeaven's own fixers :raw-html:`<br />` :raw-html:`<br />`
 
      The SEVENTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-     :cpp:class:`LumineFixer`'s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
-     :cpp:class:`LumineHeavenParser`. One parser option came out of it -- downloads that follow a slot's resource
-     names (``GIMIComponentParser::Table::downloadsByName``)
+     :cpp:class:`LumineFixer`'s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
+     :cpp:class:`LumineHeavenParser`. Its main ``Head`` slot holds her back hair beside
+     the skin's sleeves, so its hair is split off onto her head by light map band (a split slot, :cpp:member:`GIMIClassicFixer::Slot::splitFrom`,
+     written by :cpp:class:`IbSplitGroupResource`)
      @endrst
      */
     class LumineHeavenFixer {

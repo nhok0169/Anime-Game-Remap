@@ -220,6 +220,8 @@ void initCppRemapTexAddResource(pybind11::module_ &m);
 void initCppRemapFileAddResource(pybind11::module_ &m);
 void initCppRemapTexEditResource(pybind11::module_ &m);
 void initCppTexGuideGroupResource(pybind11::module_ &m);
+void initCppIbSplitGroupResource(pybind11::module_ &m);
+void initCppGIMIClassicFixerPushes(pybind11::module_ &m);
 void initCppTextureRoles(pybind11::module_ &m);
 void initCppIniParseData(pybind11::module_ &m);
 void initCppBaseIniParser(pybind11::module_ &m);
@@ -476,12 +478,14 @@ PYBIND11_MODULE(core, m) {
     initCppRemapIniGroupedResource(m); // must come after initCppIniGroupedResource/initCppRemapIniResourceMixin (registers PyIniGroupedResource/RemapIniResourceMixin, its real bases)
     initCppVGSplitGroupResource(m); // must come after initCppIniGroupedResource/initCppRemapIniResourceMixin (registers its bases) and initCppVGComponentSplit (its specs)
     initCppVGMergeGroupResource(m); // must come after initCppIniGroupedResource/initCppRemapIniResourceMixin (registers its bases) and initCppVGComponentMerge (its specs)
+    initCppGIMIClassicFixerPushes(m); // must come after initCppVGSplitGroupResource (VGPushAway) and initCppGIMICharBuilders (the class it extends)
     initCppRemapIniDownload(m); // must come after initCppRemapIniResource (registers its base) and initCppFileDownload (constructor takes ownership of a FileDownload instance)
     initCppRemapBlendResource(m); // must come after initCppRemapIniFixResource (registers its base); VGRemap/BufElementType already registered above
     initCppRemapTexAddResource(m); // must come after initCppRemapIniResource (registers its base); CppTexCreator already registered above
     initCppRemapFileAddResource(m); // must come after initCppRemapIniResource (registers its base)
     initCppRemapTexEditResource(m); // must come after initCppRemapIniResource (registers its base); CppTexEditor likewise
     initCppTexGuideGroupResource(m); // must come after initCppIniGroupedResource (registers its base) and the texture filters
+    initCppIbSplitGroupResource(m);  // must come after initCppIniGroupedResource (registers its base)
 
     // ----- iniParsers (full replacement of the pure-Python BaseIniParser/GIMIParser pair --
     // see Architecture/CLAUDE.md's "Two different outcomes for porting a class") -----

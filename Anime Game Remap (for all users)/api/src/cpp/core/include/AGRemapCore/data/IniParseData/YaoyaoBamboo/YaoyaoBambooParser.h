@@ -25,7 +25,7 @@ namespace AGRemapCore {
      YaoyaoBamboo's own ``.ini`` parsers :raw-html:`<br />` :raw-html:`<br />`
 
      A skin of THREE components -- an UNNAMED main mesh (component ``""``: Head, Body), a ``Bang`` and an
-     ``Eye`` -- see :cpp:func:`GIMIComponentParser::parser`. Pair this with :cpp:class:`YaoyaoBambooFixer`
+     ``Eye`` -- see :cpp:func:`GIMIClassicParser::componentParser`. Pair this with :cpp:class:`YaoyaoBambooFixer`
      @endrst
      */
     class YaoyaoBambooParser {

@@ -1973,8 +1973,6 @@ namespace AGRemapCore {
         using CollectedRow = GraphCollectRow<>;
         using ObjSet = std::set<ModObj>;
         using KeySet = std::set<std::pair<std::string, std::string>>;
-        using Roles = std::map<std::string, std::string>;
-        using Named = std::map<std::string, std::optional<std::string>>;
         using Slot = GIMIClassicParser::Slot;
         using SlotTable = std::map<ModObj, Slot>;
 
@@ -2013,92 +2011,22 @@ namespace AGRemapCore {
             return k == IniKeywords::Ib && v != IniKeywords::Null ? LineUse::AtEnd : LineUse::Unused;
         }
 
-        // the texture role a resource's NAME says, or none
-        std::optional<std::string> roleOf(const std::string& resource) {
-            if (RegValChecks::isNormalMap(resource)) {
-                return "normalmap";
-            }
-            if (RegValChecks::isLightMap(resource)) {
-                return "lightmap";
-            }
-            if (RegValChecks::isDiffuse(resource)) {
-                return "diffuse";
-            }
-            return std::nullopt;
-        }
-
-        // a texture role's register in the normal-map layout or the plain one ("" for none)
-        Roles layoutRegs(bool normal) {
-            const TexRegLayout::Roles roles = TexRegLayout::fixLibraryRoles(normal);
-            return {{"normalmap", roles.normalMap}, {"diffuse", roles.diffuse}, {"lightmap", roles.lightMap}};
-        }
-
-        // the register each role sits at in one layout and not in the other: a role NAMED there says which layout a slot is in
-        Roles onlyIn(bool normal) {
-            Roles found;
-            const Roles here = layoutRegs(normal), there = layoutRegs(!normal);
-            for (const auto& [role, reg] : here) {
-                if (!reg.empty() && there.at(role) != reg) {
-                    found[role] = reg;
-                }
-            }
-            return found;
-        }
-
-        // the role each register slot 'slot' binds NAMES, by its first binding (none where the name says none)
-        Named namedRoles(const std::vector<CollectedRow>& rows, const ModObj& slot) {
-            Named named;
+        // how slot 'slot' is bound (TexRegLayout::read), off its OWN lines (before the parser's fills): its first binding at
+        // each texture register, the skin's layout (its table's normalMap) where they do not say -- and where it binds none,
+        // as its donor is (it draws with the donor's set)
+        TexRegLayout::Reading readingOf(const SlotTable& slots, const std::vector<CollectedRow>& rows, const ModObj& slot) {
+            std::vector<std::pair<std::string, std::string>> first;
             for (const std::string& reg : TexRegs) {
                 const std::vector<const CollectedRow*> bound = rowsOf(rows, slot, reg);
                 if (!bound.empty()) {
-                    named[reg] = roleOf(IniNamingTools::boundResource(std::string(StringTools::strip(bound.front()->value))));
+                    first.emplace_back(reg, IniNamingTools::boundResource(std::string(StringTools::strip(bound.front()->value))));
                 }
             }
-            return named;
-        }
-
-        // the registers the mod binds slot 'slot''s roles at, read off its OWN lines (before the parser's fills): the
-        // normal-map layout where it binds a ps-t2 or names a role where only that layout puts it, the plain one where it
-        // names a role where only the plain one does; where its lines do not say, the skin's (its table's normalMap) --
-        // and where it binds none, its donor's (it draws with the donor's set)
-        Roles layoutOf(const SlotTable& slots, const std::vector<CollectedRow>& rows, const ModObj& slot) {
-            const Named named = namedRoles(rows, slot);
             const Slot& info = slots.at(slot);
-            if (named.empty() && !info.donor.second.empty()) {
-                return layoutOf(slots, rows, info.donor);
+            if (first.empty() && !info.donor.second.empty()) {
+                return readingOf(slots, rows, info.donor);
             }
-            const auto saysIn = [&named](bool normal) {
-                const Roles only = onlyIn(normal);
-                return std::any_of(named.begin(), named.end(), [&only](const auto& entry) {
-                    if (!entry.second.has_value()) {
-                        return false;
-                    }
-                    const auto found = only.find(*entry.second);
-                    return found != only.end() && found->second == entry.first;
-                });
-            };
-            if (named.count("ps-t2") != 0 || saysIn(true)) {
-                return layoutRegs(true);
-            }
-            return layoutRegs(saysIn(false) ? false : info.normalMap);
-        }
-
-        // slot 'slot' is remapped by its resources' NAMES (where the pair says so): each it binds names one role, no two
-        // the same -- and where it binds none, its donor is (it draws with the donor's set)
-        bool byNamed(const SlotTable& slots, bool texRegsByName, const std::vector<CollectedRow>& rows, const ModObj& slot) {
-            const Named named = namedRoles(rows, slot);
-            const Slot& info = slots.at(slot);
-            if (named.empty()) {
-                return !info.donor.second.empty() && byNamed(slots, texRegsByName, rows, info.donor);
-            }
-            std::set<std::string> roles;
-            for (const auto& [reg, role] : named) {
-                if (!role.has_value()) {
-                    return false;
-                }
-                roles.insert(*role);
-            }
-            return texRegsByName && roles.size() == named.size();
+            return TexRegLayout::read(first, info.normalMap);
         }
 
         // the edits of one (component, mod object), wrapped
@@ -2357,58 +2285,45 @@ namespace AGRemapCore {
 
             // ---- THE LAYOUTS, each off the mod's OWN lines (before the fills below), each a set of slots -- for the fixer too:
             //   targetNormalMap: the target reads a normal map (the pair's data, for the fixer to read)
-            //   normalLayout: bound in the normal-map layout (`layoutOf`)
+            //   normalLayout: bound in the normal-map layout (`readingOf`)
             //   byName: its bound resources' NAMES can be believed (`byNamed`)
             const bool targetNormal = table.targetNormalMap, byNameOn = table.texRegsByName;
             steps.push_back(decide(TargetNormalMapVar, {}, [targetNormal](const auto&) { return Value::of(targetNormal); }));
             steps.push_back(decide(NormalLayoutVar, {ROWS}, [slots, slotObjs](const auto& in) {
                 ObjSet found;
                 for (const ModObj& slot : slotObjs) {
-                    if (!layoutOf(slots, ref<std::vector<CollectedRow>>(in, 0), slot).at("normalmap").empty()) {
+                    if (readingOf(slots, ref<std::vector<CollectedRow>>(in, 0), slot).normalMap) {
                         found.insert(slot);
                     }
                 }
                 return Value::of(std::move(found));
             }));
-            steps.push_back(decide(ByNameVar, {ROWS}, [slots, slotObjs, byNameOn](const auto& in) {
+            // remapped by its resources' NAMES
+            auto byNamed = [slots, byNameOn](const std::vector<CollectedRow>& rows, const ModObj& slot) {
+                return byNameOn && readingOf(slots, rows, slot).named;
+            };
+            steps.push_back(decide(ByNameVar, {ROWS}, [slotObjs, byNamed](const auto& in) {
                 ObjSet found;
                 for (const ModObj& slot : slotObjs) {
-                    if (byNamed(slots, byNameOn, ref<std::vector<CollectedRow>>(in, 0), slot)) {
+                    if (byNamed(ref<std::vector<CollectedRow>>(in, 0), slot)) {
                         found.insert(slot);
                     }
                 }
                 return Value::of(std::move(found));
             }));
 
-            // where the list puts slot 'slot''s roles: by name, the target's own registers (the remap by name sends the slot's
-            // named bindings there and leaves a resource naming no role where it is); else where its layout puts them
-            auto roleRegs = [slots, byNameOn, targetNormal](const std::vector<CollectedRow>& rows, const ModObj& slot) {
-                return byNamed(slots, byNameOn, rows, slot) ? layoutRegs(targetNormal) : layoutOf(slots, rows, slot);
-            };
-            // whether a line (key, value) of slot 'slot' binds role 'role': by name, a binding naming it; else one at its
-            // layout's register
-            auto bindsRole = [slots, byNameOn](const std::vector<CollectedRow>& rows, const ModObj& slot, const std::string& role) {
-                const bool named = byNamed(slots, byNameOn, rows, slot);
-                const std::string reg = layoutOf(slots, rows, slot).at(role);
+            // whether a line (key, value) of slot 'slot' binds role 'role': by name (`byNamed`), a binding naming it; else one
+            // at its layout's register
+            auto bindsRole = [slots, byNamed](const std::vector<CollectedRow>& rows, const ModObj& slot, const std::string& role) {
+                const bool named = byNamed(rows, slot);
+                const std::string reg = readingOf(slots, rows, slot).roles.of(role);
                 return [named, reg, role](const std::string& key, const std::string& value) {
                     if (named) {
-                        const std::string k = lowered(key);
-                        return std::find(TexRegs.begin(), TexRegs.end(), k) != TexRegs.end()
-                            && roleOf(IniNamingTools::boundResource(std::string(StringTools::strip(value)))) == role;
+                        return std::find(TexRegs.begin(), TexRegs.end(), lowered(key)) != TexRegs.end()
+                            && TexRegLayout::roleOf(IniNamingTools::boundResource(std::string(StringTools::strip(value)))) == role;
                     }
                     return !reg.empty() && lowered(key) == reg;
                 };
-            };
-            // slot 'slot''s own lines binding role 'role'
-            auto roleRows = [bindsRole](const std::vector<CollectedRow>& rows, const ModObj& slot, const std::string& role) {
-                const auto binds = bindsRole(rows, slot, role);
-                std::vector<const CollectedRow*> found;
-                for (const CollectedRow* row : rowsOf(rows, slot)) {
-                    if (binds(row->key, row->value)) {
-                        found.push_back(row);
-                    }
-                }
-                return found;
             };
 
             // slot 'slot''s sections (none: it has no section), and the states it draws in (IniSectionGraph::usedWhere; none,
@@ -2427,27 +2342,14 @@ namespace AGRemapCore {
             };
             auto slotOf = [](const File& f) { return ModObj(f.component, f.obj); };
 
-            // the bindings 'rows' make at register 'reg', each a row of the resource it binds under the `if` it is written
-            // under, the later ones keeping the last word. Where they hold together in every state the slot draws in
-            // ('drawn'; none, every state: GraphCollect::covers), the first is written with no `if` (it binds whatever the
-            // later ones do not), and one resource in all of them is one binding; where they do not, the drawn states they
-            // miss are left to her game file
-            auto bindingsOf = [](const std::vector<const CollectedRow*>& rows, const std::optional<Z3Predicate>& drawn, const std::string& reg) {
-                std::vector<CollectedRow> found, given;
+            // the resources 'rows' bind, each under its condition
+            auto resources = [](const std::vector<const CollectedRow*>& rows) {
+                std::vector<CollectedRow> found;
                 for (const CollectedRow* row : rows) {
-                    given.push_back(*row);
                     found.push_back(CollectedRow::conditioned(IniNamingTools::boundResource(std::string(StringTools::strip(row->value))),
-                                                     row->condition, reg));
+                                                              row->condition));
                 }
-                if (found.empty() || !GraphCollect<>::covers(given, drawn)) {
-                    return found;
-                }
-                std::vector<CollectedRow> covering{CollectedRow::conditioned(found.front().value, std::nullopt, reg)};
-                const bool oneResource = std::all_of(found.begin(), found.end(), [&](const CollectedRow& r) { return r.value == found.front().value; });
-                if (!oneResource) {
-                    covering.insert(covering.end(), found.begin() + 1, found.end());
-                }
-                return covering;
+                return found;
             };
 
             // ---- which of her game files the mod needs, one rule at a time, each over the files the rule before it kept
@@ -2515,7 +2417,7 @@ namespace AGRemapCore {
                 }
             }
             steps.push_back(decide(FilesVar, {FilesVar, ROWS, "selfBound", "adopted", LinkedBuffersVar},
-                                   [slots, shared, drawnOf, roleRows, bindingsOf, slotOf](const auto& in) {
+                                   [slots, shared, drawnOf, bindsRole, resources, slotOf](const auto& in) {
                 const auto& rows = ref<std::vector<CollectedRow>>(in, 1);
                 const auto& selfBound = ref<KeySet>(in, 2);
                 const auto& adopted = ref<ObjSet>(in, 3);
@@ -2529,8 +2431,15 @@ namespace AGRemapCore {
                     const std::optional<Z3Predicate> drawn = drawnOf(slot);
                     const std::pair<std::string, std::string>& donor = slots.at(slot).donor;
                     const bool ownMesh = linked || !rowsOf(rows, ModObj(slot.first, "position")).empty();
-                    const std::vector<const CollectedRow*> donorRows = !donor.second.empty() && ownMesh ? roleRows(rows, donor, f.role)
-                                                                                              : std::vector<const CollectedRow*>{};
+                    std::vector<const CollectedRow*> donorRows;
+                    if (!donor.second.empty() && ownMesh) {
+                        const auto binds = bindsRole(rows, donor, f.role);
+                        for (const CollectedRow* row : rowsOf(rows, donor)) {
+                            if (binds(row->key, row->value)) {
+                                donorRows.push_back(row);
+                            }
+                        }
+                    }
                     std::vector<const CollectedRow*> recolour;
                     bool recolourAdopted = false;
                     for (const ModObj& obj : shared.at(f.texture)) {
@@ -2541,12 +2450,12 @@ namespace AGRemapCore {
                     if (!recolour.empty() && recolourAdopted) {
                         f.bindings = {CollectedRow::conditioned(IniNamingTools::boundResource(std::string(StringTools::strip(recolour.front()->value))),
                                                        std::nullopt, f.reg)};
-                        const std::vector<CollectedRow> fromDonor = bindingsOf(donorRows, drawn, f.reg);
+                        const std::vector<CollectedRow> fromDonor = GraphCollect<>::lastWord(resources(donorRows), drawn, f.reg);
                         f.bindings.insert(f.bindings.end(), fromDonor.begin(), fromDonor.end());
                         continue;
                     }
                     recolour.insert(recolour.end(), donorRows.begin(), donorRows.end());
-                    f.bindings = bindingsOf(recolour, drawn, f.reg);
+                    f.bindings = GraphCollect<>::lastWord(resources(recolour), drawn, f.reg);
                 }
                 return Value::of(std::move(files));
             }));
@@ -2572,14 +2481,17 @@ namespace AGRemapCore {
             }));
             steps.back()->name = "notUndrawn";
 
-            //   onModLayout: each texture at the register the list puts its role at (`roleRegs`): of a texture's rows (one per
-            //   layout), the one at that register -- so a slot the mod binds in the plain layout gets her game light map at
-            //   ps-t1, never at ps-t2
-            steps.push_back(decide(FilesVar, {FilesVar, ROWS}, [roleRegs, slotOf](const auto& in) {
+            //   onModLayout: each texture at the register the list puts its role at -- by name, the target's (the remap by name
+            //   sends the slot's named bindings there); else its layout's: of a texture's rows (one per layout), the one at that
+            //   register, so a slot the mod binds in the plain layout gets her game light map at ps-t1, never at ps-t2
+            steps.push_back(decide(FilesVar, {FilesVar, ROWS}, [slots, byNamed, targetNormal, slotOf](const auto& in) {
                 const auto& rows = ref<std::vector<CollectedRow>>(in, 1);
+                const auto regOf = [&](const File& f) {
+                    return (byNamed(rows, slotOf(f)) ? TexRegLayout::fixLibraryRoles(targetNormal) : readingOf(slots, rows, slotOf(f)).roles).of(f.role);
+                };
                 Files files;
                 for (const File& f : ref<Files>(in, 0)) {
-                    if (f.texture.second.empty() || roleRegs(rows, slotOf(f)).at(f.role) == f.reg) {
+                    if (f.texture.second.empty() || regOf(f) == f.reg) {
                         files.push_back(f);
                     }
                 }
@@ -2661,18 +2573,16 @@ namespace AGRemapCore {
                     return std::nullopt;
                 }));
             }
-            //   gameDraw: her game's draw where the mod draws her mesh and no component writes the section -- her first
-            //     component's ib (the fixer skips its draw) and its vertex limit (the fixer raises it to the merged count): a
-            //     recolour only, or a mod leaving them to the game, would otherwise draw her own mesh under the merge, cut at
-            //     her vertex limit
+            //   gameDraw: her game's draw where the mod draws her mesh and its first component writes no section of it -- the
+            //     first component's ib (the fixer skips its draw) and vertex limit (the fixer raises it to the merged count), the
+            //     one the target has of each: a recolour only, or a mod leaving them to the game, would otherwise draw her own
+            //     mesh under the merge, cut at her vertex limit
             const std::vector<ModObj> gameDraws = {ModObj(first, "ib"), ModObj(first, "other")};
-            steps.push_back(decide(GameDrawVar, {FilesVar, ROWS}, [table, gameDraws](const auto& in) {
+            steps.push_back(decide(GameDrawVar, {FilesVar, ROWS}, [gameDraws](const auto& in) {
                 const auto& rows = ref<std::vector<CollectedRow>>(in, 1);
                 ObjSet found;
                 for (const ModObj& obj : gameDraws) {
-                    const bool written = std::any_of(table.components.begin(), table.components.end(), [&](const Component& c) {
-                        return !rowsOf(rows, ModObj(c.name, obj.second)).empty(); });
-                    if (!ref<Files>(in, 0).empty() && !written) {
+                    if (!ref<Files>(in, 0).empty() && rowsOf(rows, obj).empty()) {
                         found.insert(obj);
                     }
                 }

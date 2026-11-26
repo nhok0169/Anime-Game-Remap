@@ -26,7 +26,7 @@ namespace AGRemapCore {
      LumineHeaven's own ``.ini`` parsers :raw-html:`<br />` :raw-html:`<br />`
 
      A skin of THREE components -- an unnamed main mesh, a ``Bang`` and an ``Eye`` -- see
-     :cpp:func:`GIMIComponentParser::parser`. Pair this with :cpp:class:`LumineHeavenFixer`
+     :cpp:func:`GIMIClassicParser::componentParser`. Pair this with :cpp:class:`LumineHeavenFixer`
      @endrst
      */
     class LumineHeavenParser {

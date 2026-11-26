@@ -37,7 +37,6 @@
     <includedby refid="_fischl_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/Fischl/FischlParser.h</includedby>
     <includedby refid="_fischl_highness_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/FischlHighness/FischlHighnessParser.h</includedby>
     <includedby refid="_g_i_m_i_char_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/GIMICharParser.h</includedby>
-    <includedby refid="_g_i_m_i_component_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/GIMIComponentParser.h</includedby>
     <includedby refid="_ganyu_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/Ganyu/GanyuParser.h</includedby>
     <includedby refid="_ganyu_twilight_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/GanyuTwilight/GanyuTwilightParser.h</includedby>
     <includedby refid="_hu_tao_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/HuTao/HuTaoParser.h</includedby>

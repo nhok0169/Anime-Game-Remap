@@ -138,9 +138,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer" prot="public">AGRemapCore::GIMIClassicFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser" prot="public">AGRemapCore::GIMIClassicParser</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config" prot="public">AGRemapCore::GIMIComponentFixerConfig</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_component_parser" prot="public">AGRemapCore::GIMIComponentParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_fixer" prot="public">AGRemapCore::GIMIFixer</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config" prot="public">AGRemapCore::GIMIMergeFixerConfig</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter" prot="public">AGRemapCore::GIMIObjPartFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_parser" prot="public">AGRemapCore::GIMIParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier" prot="public">AGRemapCore::GIMISectionClassifier</innerclass>
@@ -2395,7 +2393,7 @@ keyed by that component&apos;s own :cpp:enum:`ModTypeId`
         <name>makeGIMIMergeFixer</name>
         <qualifiedname>AGRemapCore::makeGIMIMergeFixer</qualifiedname>
         <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config" kindref="compound">GIMIMergeFixerConfig</ref></type>
+          <type>GIMIMergeFixerConfig</type>
           <declname>config</declname>
         </param>
         <briefdescription>

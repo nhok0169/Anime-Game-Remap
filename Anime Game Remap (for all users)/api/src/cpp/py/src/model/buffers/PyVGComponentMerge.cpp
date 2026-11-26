@@ -66,7 +66,12 @@ remap: Union[:class:`VGRemap`, Dict[:class:`int`, :class:`int`]]
         }), py::arg("name"), py::arg("remap") = py::none())
         .def_readwrite("name", &AGRC::VGMergeComponentSpec::name, py::doc(":class:`str`: The component's name"))
         .def_readwrite("remap", &AGRC::VGMergeComponentSpec::remap,
-                       py::doc(":class:`VGRemap`: This component's vertex group to the target's bone"));
+                       py::doc(":class:`VGRemap`: This component's vertex group to the target's bone"))
+        .def_readwrite("splitGroups", &AGRC::VGMergeComponentSpec::splitGroups, py::doc(
+            "Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]: SHARED groups: a source group of this component whose "
+            "weight is spread over several TARGET bones, ``{source group: [(target bone, share), ...]}``, in place of :attr:`remap`'s "
+            "one bone -- the merge counterpart of :attr:`VGComponentSpec.splitGroups`. Each influence on such a group becomes one per "
+            "bone of the share, equal bones merged and the 4 largest kept, renormalised. Empty by default"));
 
     py::class_<AGRC::VGComponentMergeStats>(m, "VGComponentMergeStats", R"doc(
 Counts worth reporting about a merge

@@ -7,9 +7,10 @@
 # (Lumine point 9), so the binaries are compared as a multiset of md5s and the .ini files by their text with those
 # suffixes normalised. Each side runs in its own process, so neither sees the other's overrides.
 #
-#   py -3 abAether.py <work folder> <mod folder> [<mod folder> ...] [--download disabled] [--reverse]
+#   py -3 abAether.py <work folder> <mod folder> [<mod folder> ...] [--download disabled]
 #
-# --reverse A/Bs the compiled AetherHeaven -> Aether fix against aetherFromHeavenFix.py instead.
+# The reverse direction (AetherHeaven -> Aether) is checked against Tools/Misc/Prototypes/aetherHeavenList.py with
+# listAB.py.
 #
 # Prints SAME / DIFF per mod and exits 1 on any DIFF; a DIFF keeps both copies to read.
 #
@@ -24,7 +25,6 @@ import sys
 Here = os.path.dirname(os.path.abspath(__file__))
 Repo = os.environ.get("AG_REMAP_REPO") or os.path.abspath(os.path.join(Here, "..", "..", ".."))
 Prototype = os.path.join(Repo, "Tools", "Misc", "Prototypes", "aetherHeavenFix.py")
-ReversePrototype = os.path.join(Repo, "Tools", "Misc", "Prototypes", "aetherFromHeavenFix.py")
 
 Compiled = r'''
 import os, sys
@@ -64,9 +64,8 @@ def main():
     parser.add_argument("mods", nargs = "+")
     parser.add_argument("--download", default = "default")
     parser.add_argument("--protoArg", action = "append", default = [], help = "an extra prototype flag (eg. --noHeadAlpha) -- to prove the A/B can FAIL")
-    parser.add_argument("--reverse", action = "store_true", help = "AetherHeaven -> Aether: A/B against aetherFromHeavenFix.py instead")
     args = parser.parse_args()
-    prototype = ReversePrototype if args.reverse else Prototype
+    prototype = Prototype
     env = {**os.environ, "AG_REMAP_REPO": Repo, "PYTHONIOENCODING": "utf-8"}
     bad = 0
     for mod in args.mods:

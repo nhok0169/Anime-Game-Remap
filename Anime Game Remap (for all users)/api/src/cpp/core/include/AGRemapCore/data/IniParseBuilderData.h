@@ -825,7 +825,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              CitlaliWhisperofStars' 6.7 parser -- a skin of THREE components (a Body of four draw
-             slots, a Bangs and an Eyes), built by :cpp:func:`GIMIComponentParser::parser`
+             slots, a Bangs and an Eyes), built by :cpp:func:`GIMIClassicParser::componentParser`
              @endrst
              */
             static IniParseBuilder::Factory citlaliWhisperofStars6_7();
@@ -836,7 +836,7 @@ namespace AGRemapCore {
              The parser for a **CharlotteHurlock** ``.ini`` file :raw-html:`<br />` :raw-html:`<br />`
 
              A skin of several components, read one component at a time -- see
-             :cpp:func:`GIMIComponentParser::parser` and
+             :cpp:func:`GIMIClassicParser::componentParser` and
              ``data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp``
              @endrst
              */

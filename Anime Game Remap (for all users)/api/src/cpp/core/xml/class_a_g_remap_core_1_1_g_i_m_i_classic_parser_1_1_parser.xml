@@ -2157,7 +2157,6 @@ Adds to &apos;bound&apos; the resources this parser binds besides #textureBindin
         <argsstring>(const ModObj &amp;modObj) const</argsstring>
         <name>skipsBindCheck</name>
         <qualifiedname>AGRemapCore::GIMITemplateParser::skipsBindCheck</qualifiedname>
-        <reimplementedby refid="class_a_g_remap_core_1_1_g_i_m_i_component_parser_1_1_parser_1a5c9a3b5e5c8817207a154416fdb1b7c9">skipsBindCheck</reimplementedby>
         <param>
           <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa40bfb87502b1e568ca5cb2d1ce41322" kindref="member">ModObj</ref> &amp;</type>
           <declname>modObj</declname>

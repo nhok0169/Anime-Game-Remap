@@ -121,7 +121,7 @@ namespace AGRemapCore {
                 std::string obj;        //!< the object, eg. ``"dress"``
                 std::string root;       //!< the sibling's `section`_ for it
                 std::string sibling;    //!< the sibling ``.ini``'s path
-                std::string component;  //!< the object's component, for a skin of several (:cpp:class:`GIMIComponentParser`); empty for a classic character
+                std::string component;  //!< the object's component, for a skin of several (:cpp:func:`GIMIClassicParser::componentParser`); empty for a classic character
             };
 
             /**

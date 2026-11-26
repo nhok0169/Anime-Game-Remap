@@ -436,6 +436,29 @@ Returns
     The `section`_
     )doc"));
 
+    cls.def_static("lastWord", &CollectCore::lastWord, py::arg("rows"), py::arg("where"), py::arg("key"), py::doc(R"doc(
+The lines that bind what 'rows' bind, in order, each under its own condition, the later ones keeping the last word -- as
+3DMigoto runs them. Where they hold together in every state of 'where' (:meth:`covers`), the first is written with no
+condition (it binds whatever the later ones do not), and one value in all of them is one line; where they do not, they are
+written as they are, and the states they miss bind nothing of theirs
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The values bound, each with its condition, in the order they run
+
+where: Optional[:class:`Z3Predicate`]
+    The states asked about, or ``None`` for every state
+
+key: :class:`str`
+    The key each line binds, eg. ``ps-t0``
+
+Returns
+-------
+List[:class:`GraphCollect.Row`]
+    The lines, for :meth:`templateOf`
+    )doc"));
+
     cls.def_static("covers", &CollectCore::covers, py::arg("rows"), py::arg("where") = py::none(), py::doc(R"doc(
 Whether in every state of 'where' some row of 'rows' holds -- eg. whether lines written at the top of a `section`_, each
 under its own ``if``, bind something in every state the `section`_ draws in (:meth:`IniSectionGraph.usedWhere`). A row

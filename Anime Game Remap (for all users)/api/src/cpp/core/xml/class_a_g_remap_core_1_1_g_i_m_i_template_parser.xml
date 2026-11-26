@@ -3,7 +3,7 @@
   <compounddef id="class_a_g_remap_core_1_1_g_i_m_i_template_parser" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>AGRemapCore::GIMITemplateParser</compoundname>
     <basecompoundref refid="class_a_g_remap_core_1_1_template_parser" prot="public" virt="non-virtual">AGRemapCore::TemplateParser</basecompoundref>
-    <derivedcompoundref refid="class_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_parser" prot="public" virt="non-virtual">AGRemapCore::GIMIParseSteps::Parser</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser" prot="public" virt="non-virtual">AGRemapCore::GIMIClassicParser::Parser</derivedcompoundref>
     <includes refid="_g_i_m_i_template_parser_8h" local="no">GIMITemplateParser.h</includes>
     <sectiondef kind="protected-static-attrib">
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3565cfb9279721599d8a44e18e9b5976" prot="protected" static="yes" mutable="no">
@@ -145,7 +145,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="112" column="33" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="112" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="121" column="33" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="121" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -444,7 +444,7 @@ reaches through ``run =`` is named there already -- see #adoptSection
         <argsstring>(const std::string &amp;hash)=0</argsstring>
         <name>hashKeysOf</name>
         <qualifiedname>AGRemapCore::GIMITemplateParser::hashKeysOf</qualifiedname>
-        <reimplementedby refid="class_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_parser_1a9da83ebd3ef809dc0c2bb3315c983503">hashKeysOf</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aa0bf62f4be97ac5cb02fb421199d6fc5">hashKeysOf</reimplementedby>
         <param>
           <type>const std::string &amp;</type>
           <declname>hash</declname>
@@ -478,7 +478,6 @@ does not file it
         <argsstring>(std::set&lt; std::string &gt; &amp;bound) const</argsstring>
         <name>addBound</name>
         <qualifiedname>AGRemapCore::GIMITemplateParser::addBound</qualifiedname>
-        <reimplementedby refid="class_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_parser_1a2d3b014decc1a6328bfea97029b2224d">addBound</reimplementedby>
         <param>
           <type>std::set&lt; std::string &gt; &amp;</type>
           <declname>bound</declname>
@@ -624,7 +623,7 @@ binds a resource at ``ib``, ``vb0`` or ``vb1``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="155" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="214" bodyend="234"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="155" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="149" bodyend="169"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3a7bb1f50f7d300520cbb6bfd48a91bd" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -735,7 +734,7 @@ and declared for #declareSiblingRefs (#siblingRefs, #adoptedRefs)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="200" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="135" bodyend="212"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="200" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="135" bodyend="147"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6d3fa2adc04ea4ed687ca98cf8c7488f" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -750,7 +749,7 @@ and declared for #declareSiblingRefs (#siblingRefs, #adoptedRefs)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="206" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="236" bodyend="243"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="206" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="171" bodyend="178"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3e5f7e78966d0cc939f15b9a4e82d71c" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -775,7 +774,7 @@ declares -- a previous fix&apos;s, read before its undo -- is kept as it is. Eac
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="217" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="245" bodyend="292"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="217" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="180" bodyend="227"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3fc4244542611dc48532f66b1aa0358e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -794,7 +793,7 @@ well keeps the last word
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="227" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="294" bodyend="306"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="227" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="229" bodyend="241"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a778d0cc17389d374a2da6af84ba93db3" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -813,7 +812,7 @@ the file defines it -- binds something: a buffer, an index buffer, a texture reg
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="237" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="308" bodyend="361"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="237" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="243" bodyend="296"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ae5932df071fea74474a5b74488b2fa18" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a1498c57d0ba299a4187dfce4ed1c82ee" kindref="member">GraphGroup</ref> &gt;</type>
@@ -829,131 +828,7 @@ the file defines it -- binds something: a buffer, an index buffer, a texture reg
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="242" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="363" bodyend="376"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1ae776667cf96a60f5e22cad89b53a002d" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kindref="member">Classifier</ref> &amp;</type>
-        <definition>TemplateParser::Classifier &amp; AGRemapCore::TemplateParser::ownClassifier</definition>
-        <argsstring>(std::unique_ptr&lt; Classifier &gt; classifier)</argsstring>
-        <name>ownClassifier</name>
-        <qualifiedname>AGRemapCore::TemplateParser::ownClassifier</qualifiedname>
-        <param>
-          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kindref="member">Classifier</ref> &gt;</type>
-          <declname>classifier</declname>
-        </param>
-        <briefdescription>
-<para>Keeps &apos;classifier&apos; alive as long as the parser. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>classifier</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The classifier</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The classifier, now owned here </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="80" column="24" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="34" bodyend="37"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1a93f8d58e7ebf7ab830a7867b567a1d47" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &amp;</type>
-        <definition>TemplateParser::GroupEdit &amp; AGRemapCore::TemplateParser::ownStep</definition>
-        <argsstring>(std::unique_ptr&lt; GroupEdit &gt; step)</argsstring>
-        <name>ownStep</name>
-        <qualifiedname>AGRemapCore::TemplateParser::ownStep</qualifiedname>
-        <param>
-          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &gt;</type>
-          <declname>step</declname>
-        </param>
-        <briefdescription>
-<para>Keeps &apos;step&apos; alive as long as the parser, without running it <ndash/> for a step another edit runs. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>step</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The step</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The step, now owned here </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="89" column="23" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="39" bodyend="42"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1af3e447ad291d02c1e45ed5f982bbdbe5" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_base_res_edit" kindref="compound">BaseResEdit</ref> &amp;</type>
-        <definition>BaseResEdit &amp; AGRemapCore::TemplateParser::ownResEdit</definition>
-        <argsstring>(std::unique_ptr&lt; BaseResEdit&lt;&gt; &gt; edit)</argsstring>
-        <name>ownResEdit</name>
-        <qualifiedname>AGRemapCore::TemplateParser::ownResEdit</qualifiedname>
-        <param>
-          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_res_edit" kindref="compound">BaseResEdit</ref>&lt;&gt; &gt;</type>
-          <declname>edit</declname>
-        </param>
-        <briefdescription>
-<para>Keeps &apos;edit&apos; alive as long as the parser <ndash/> for a resource edit a collect borrows. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>edit</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The resource edit</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The edit, now owned here </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="98" column="14" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="44" bodyend="47"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &amp;</type>
-        <definition>TemplateParser::GroupEdit &amp; AGRemapCore::TemplateParser::addCommandEdit</definition>
-        <argsstring>(std::unique_ptr&lt; GroupEdit &gt; step)</argsstring>
-        <name>addCommandEdit</name>
-        <qualifiedname>AGRemapCore::TemplateParser::addCommandEdit</qualifiedname>
-        <param>
-          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &gt;</type>
-          <declname>step</declname>
-        </param>
-        <briefdescription>
-<para>Owns &apos;step&apos; and adds it to the end of :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0fd5972e2aaea4546b553af51b636cd4" kindref="member">GIMIParser::commandEdits</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>step</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The step</para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The step, now owned here </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="107" column="23" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="49" bodyend="53"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="242" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="298" bodyend="311"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1027,6 +902,159 @@ the file defines it -- binds something: a buffer, an index buffer, a texture reg
         <inbodydescription>
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="48" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1ae776667cf96a60f5e22cad89b53a002d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kindref="member">Classifier</ref> &amp;</type>
+        <definition>TemplateParser::Classifier &amp; AGRemapCore::TemplateParser::ownClassifier</definition>
+        <argsstring>(std::unique_ptr&lt; Classifier &gt; classifier)</argsstring>
+        <name>ownClassifier</name>
+        <qualifiedname>AGRemapCore::TemplateParser::ownClassifier</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kindref="member">Classifier</ref> &gt;</type>
+          <declname>classifier</declname>
+        </param>
+        <briefdescription>
+<para>Keeps &apos;classifier&apos; alive as long as the parser. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>classifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The classifier</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The classifier, now owned here </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="80" column="24" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="34" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1a93f8d58e7ebf7ab830a7867b567a1d47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &amp;</type>
+        <definition>TemplateParser::GroupEdit &amp; AGRemapCore::TemplateParser::ownStep</definition>
+        <argsstring>(std::unique_ptr&lt; GroupEdit &gt; step)</argsstring>
+        <name>ownStep</name>
+        <qualifiedname>AGRemapCore::TemplateParser::ownStep</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &gt;</type>
+          <declname>step</declname>
+        </param>
+        <briefdescription>
+<para>Keeps &apos;step&apos; alive as long as the parser, without running it <ndash/> for a step another edit runs. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>step</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The step, now owned here </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="89" column="23" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="39" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1af3e447ad291d02c1e45ed5f982bbdbe5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_base_res_edit" kindref="compound">BaseResEdit</ref> &amp;</type>
+        <definition>BaseResEdit &amp; AGRemapCore::TemplateParser::ownResEdit</definition>
+        <argsstring>(std::unique_ptr&lt; BaseResEdit&lt;&gt; &gt; edit)</argsstring>
+        <name>ownResEdit</name>
+        <qualifiedname>AGRemapCore::TemplateParser::ownResEdit</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_res_edit" kindref="compound">BaseResEdit</ref>&lt;&gt; &gt;</type>
+          <declname>edit</declname>
+        </param>
+        <briefdescription>
+<para>Keeps &apos;edit&apos; alive as long as the parser <ndash/> for a resource edit a collect borrows. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>edit</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The resource edit</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The edit, now owned here </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="98" column="14" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="44" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &amp;</type>
+        <definition>TemplateParser::GroupEdit &amp; AGRemapCore::TemplateParser::addCommandEdit</definition>
+        <argsstring>(std::unique_ptr&lt; GroupEdit &gt; step)</argsstring>
+        <name>addCommandEdit</name>
+        <qualifiedname>AGRemapCore::TemplateParser::addCommandEdit</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &gt;</type>
+          <declname>step</declname>
+        </param>
+        <briefdescription>
+<para>Owns &apos;step&apos; and adds it to the end of :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0fd5972e2aaea4546b553af51b636cd4" kindref="member">GIMIParser::commandEdits</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>step</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The step, now owned here </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="107" column="23" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="53" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1ababbc2c26e0f1b93c50aa35a0ace9218" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::TemplateParser::keepAlive</definition>
+        <argsstring>(std::shared_ptr&lt; void &gt; object)</argsstring>
+        <name>keepAlive</name>
+        <qualifiedname>AGRemapCore::TemplateParser::keepAlive</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; void &gt;</type>
+          <declname>object</declname>
+        </param>
+        <briefdescription>
+<para>Keeps &apos;object&apos; alive as long as the parser <ndash/> for what its steps borrow (a <computeroutput>section</computeroutput>_, a graph, a <computeroutput>Z3</computeroutput>_ context). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>object</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The object </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="115" column="18" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="49" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0785ce8b232e98af49e87b00552310c6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1155,10 +1183,10 @@ in. Duplicates are dropped on assignment, first occurrence winning
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniParsers/GIMIParser.h" line="479" column="31"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1a3e76fe2748e8e3170dbbd4025f69f1d3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1adf0464695cf8ad479cd856e4a421034b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa40bfb87502b1e568ca5cb2d1ce41322" kindref="member">ModObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ae6074f2ee408e1168b2ec854b9368cf2" kindref="member">Graph</ref> * &gt; &gt;</type>
         <definition>std::vector&lt; std::pair&lt; ModObj, Graph * &gt; &gt; AGRemapCore::GIMIParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::commandGraphs</definition>
-        <argsstring>() const</argsstring>
+        <argsstring>() const override</argsstring>
         <name>commandGraphs</name>
         <qualifiedname>AGRemapCore::GIMIParser::commandGraphs</qualifiedname>
         <briefdescription>
@@ -1623,7 +1651,7 @@ apply #commandEdits (#editCommands)
         <argsstring>()</argsstring>
         <name>getSectionTargets</name>
         <qualifiedname>AGRemapCore::GIMIParser::getSectionTargets</qualifiedname>
-        <reimplementedby refid="class_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_parser_1a88d1a0c340d3cbff607dae9cf3b1be5d">getSectionTargets</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser_1aea1b9b77622c804dff082c27da612d1c">getSectionTargets</reimplementedby>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1654,7 +1682,7 @@ Public rather than protected because the `Python`_ API exposes it as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="58" column="13" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="58" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="59" column="13" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="59" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa2c3f7738f47a6f629628e65f7028236" prot="public" static="no">
         <type>ParserBase</type>
@@ -1919,6 +1947,20 @@ other entry carries the mod object its search text stands for
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_parser_1add36ce816a46357011677f029752ed53" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;void&gt; &gt; AGRemapCore::TemplateParser::kept_</definition>
+        <argsstring></argsstring>
+        <name>kept_</name>
+        <qualifiedname>AGRemapCore::TemplateParser::kept_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="124" column="25" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_parser_1a2f48807a2a489d9c2574678e1c476f20" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" kindref="member">Classifier</ref> &gt; &gt;</type>
         <definition>std::vector&lt;std::unique_ptr&lt;Classifier&gt; &gt; AGRemapCore::TemplateParser::classifiers_</definition>
@@ -1931,7 +1973,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="116" column="25" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="116" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="126" column="25" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="126" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_parser_1ad4c59de790a96195e567479f915d7489" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" kindref="member">GroupEdit</ref> &gt; &gt;</type>
@@ -1945,7 +1987,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="117" column="25" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="117" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="127" column="25" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="127" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_parser_1a9071dc087e11e396e9862b9124ae2ac1" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_res_edit" kindref="compound">BaseResEdit</ref>&lt;&gt; &gt; &gt;</type>
@@ -1959,7 +2001,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="118" column="25" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="118" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/TemplateParser.h" line="128" column="25" bodyfile="include/AGRemapCore/data/IniParseData/TemplateParser.h" bodystart="128" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1ab2c830ccd80791c931b3088c439ab531" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa40bfb87502b1e568ca5cb2d1ce41322" kindref="member">ModObj</ref> &gt;</type>
@@ -2346,7 +2388,7 @@ matches no draw call -- so the file is fetched, written, referenced, and never u
 Left unset, the invented section carries only the download&apos;s register, so a parser that never
 invents one need not provide it. Set, an EMPTY answer means the object cannot be matched at
 all, and no section is invented for it -- nor its download declared (CherryHuTao has no
-face hash, so a mod of hers without a face section used to get a face section with none). :cpp:func:`GIMIParseSteps::parser` supplies it from the
+face hash, so a mod of hers without a face section used to get a face section with none). :cpp:func:`GIMIClassicParser::parser` supplies it from the
 same maps its classifier uses, which is the point: the assets that let the classifier
 RECOGNISE a section are exactly the ones an invented section has to CARRY
 </verbatim> </para>
@@ -2544,8 +2586,8 @@ graph that asked for it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 <para><verbatim>embed:rst 
 This class inherits from :cpp:class:`TemplateParser`
 
-The base of the two GIMI template parsers -- :cpp:func:`GIMIParseSteps::parser` and
-:cpp:func:`makeGIMIComponentParser` -- holding the steps both take: whether a ``.ini`` (or a sibling ``.ini`` of the
+The base of the GIMI template parsers -- :cpp:func:`GIMIClassicParser::parser` and
+:cpp:func:`GIMIClassicParser::componentParser` -- holding the steps both take: whether a ``.ini`` (or a sibling ``.ini`` of the
 mod&apos;s folder) draws the character&apos;s mesh or binds its position buffer, the texture bindings a texture override
 carries onto an object&apos;s entry section, the sibling textures declared as this file&apos;s own resources, and whether the
 file&apos;s own targeted sections bind anything :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
@@ -2556,8 +2598,8 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
     </detaileddescription>
     <inheritancegraph>
       <node id="5">
-        <label>AGRemapCore::GIMIParseSteps::Parser</label>
-        <link refid="class_a_g_remap_core_1_1_g_i_m_i_parse_steps_1_1_parser"/>
+        <label>AGRemapCore::GIMIClassicParser::Parser</label>
+        <link refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
@@ -2670,7 +2712,7 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
     <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="46" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="46" bodyend="273"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a70b40eb53dead1af71cdc3b9485ee5c4" prot="protected" virt="virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>addBound</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>addCommandEdit</name></member>
+      <member refid="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>addCommandEdit</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a6f94ad8c346904fecbbe75e926113c6a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>addDownloads</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac66dc3a01891b7a401699f2b8790b91d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>addedIfTemplateNames</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a9d4e3358156d39934b98789a370c5066" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>adoptable</name></member>
@@ -2688,7 +2730,7 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ae5932df071fea74474a5b74488b2fa18" prot="protected" virt="virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>collectParseResult</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a2a37ddc9dc439b733eb0fec9ce882c61" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>Colouring</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0fd5972e2aaea4546b553af51b636cd4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>commandEdits</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a3e76fe2748e8e3170dbbd4025f69f1d3" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>commandGraphs</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1adf0464695cf8ad479cd856e4a421034b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>commandGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a43a371e19b03ad649120b1b739134fa3" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>components</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a058f547d674c01eba2c7bc321549a6f6" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>components_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a083a1561b57ad97a7fb9aea4aceb9a8e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>config</name></member>
@@ -2729,6 +2771,8 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7c35bf4324ada87fee9ecbc35fc37113" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>GraphMapEntry</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>GroupEdit</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a83a927aecfbf5f52c3b96189d7606309" prot="protected" virt="pure-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>hashKeysOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_template_parser_1ababbc2c26e0f1b93c50aa35a0ace9218" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>keepAlive</name></member>
+      <member refid="class_a_g_remap_core_1_1_template_parser_1add36ce816a46357011677f029752ed53" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>kept_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a2ecb6aa4174c9c42985685c3facf61ad" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>keysToTrack</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a8aafe13c234d7851e4e30358db55a098" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>linkedInis</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a9884e677c16b9e934cff106b86dbf93f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>makeGlobalGraph</name></member>
@@ -2744,9 +2788,9 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ae6417d7ed1fa0dd9bc1593e7ff4556c9" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ObjTargetFunc</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa16ee63543137b037ff10380059ee72a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>objTargetFuncs</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a87d2c57f9568828ab445c1e9e1be6925" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>operator=</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_parser_1ae776667cf96a60f5e22cad89b53a002d" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownClassifier</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_parser_1af3e447ad291d02c1e45ed5f982bbdbe5" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownResEdit</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_parser_1a93f8d58e7ebf7ab830a7867b567a1d47" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownStep</name></member>
+      <member refid="class_a_g_remap_core_1_1_template_parser_1ae776667cf96a60f5e22cad89b53a002d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownClassifier</name></member>
+      <member refid="class_a_g_remap_core_1_1_template_parser_1af3e447ad291d02c1e45ed5f982bbdbe5" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownResEdit</name></member>
+      <member refid="class_a_g_remap_core_1_1_template_parser_1a93f8d58e7ebf7ab830a7867b567a1d47" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownStep</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a45f60ff69bfdf6397eefca7bfd3a14f0" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownTextureOverrides_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1af93c15b04646ae2e057a3e907f47757f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>parse</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a50d9fe2f57d6f4c6c5740d1d1eaa2831" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>parseCommands</name></member>

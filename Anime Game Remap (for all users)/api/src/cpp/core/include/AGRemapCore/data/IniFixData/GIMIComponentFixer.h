@@ -655,8 +655,7 @@ namespace AGRemapCore {
          Whether the edited diffuses and light maps are BC7-compressed :raw-html:`<br />`
          :raw-html:`<br />`
 
-         ON by default here, where :cpp:member:`GIMIMergeFixerConfig::compressTextures` is off.
-         Turning it off for a character is safe.
+         ON by default. Turning it off for a character is safe.
 
          Turn it OFF for any config with a band table. The thing being edited IS the alpha and the
          alpha IS a band selector, so the encoder is free to move a value that has to match exactly
@@ -758,8 +757,7 @@ namespace AGRemapCore {
          Whether each drawn object's texture bindings go to the register their resource NAME's
          role belongs on (``ps-t0`` diffuse / ``ps-t1`` light map, or ``ps-t0`` normal map /
          ``ps-t1`` diffuse / ``ps-t2`` light map when a normal map is among them) BEFORE any other
-         texture edit reads a register -- :cpp:member:`GIMIMergeFixerConfig::texRegsByName`'s rule,
-         through the same :cpp:class:`TexRegLayout` :raw-html:`<br />` :raw-html:`<br />`
+         texture edit reads a register, through :cpp:class:`TexRegLayout` :raw-html:`<br />` :raw-html:`<br />`
 
          A mod may be written in the GAME's register order rather than GIMI's: eg. a Neuvillette mod
          binding its Dress ``ps-t0 = <light map>`` / ``ps-t1 = <diffuse>`` with no fix call, which is

@@ -28,7 +28,6 @@
     <includedby refid="_g_i_m_i_classic_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h</includedby>
     <includedby refid="_g_i_m_i_steps_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMISteps.h</includedby>
     <includedby refid="_g_i_m_i_component_fixer_8cpp" local="yes">src/data/IniFixData/GIMIComponentFixer.cpp</includedby>
-    <includedby refid="_g_i_m_i_merge_fixer_8cpp" local="yes">src/data/IniFixData/GIMIMergeFixer.cpp</includedby>
     <includedby refid="_template_fixer_8cpp" local="yes">src/data/IniFixData/TemplateFixer.cpp</includedby>
     <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
     <includedby refid="_z_z_m_i_fixer_8cpp" local="yes">src/data/IniFixData/ZZMIFixer.cpp</includedby>

@@ -61,8 +61,12 @@
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IbSplitGroupResBuilder.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCopy.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseRows.h"
+#include "AGRemapCore/model/iftemplate/IfPredPart.h"
+#include "AGRemapCore/tools/parsing/ParseContext.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/BufEdit.h"
@@ -744,10 +748,16 @@ namespace AGRemapCore {
             std::map<std::string, long long> claims;
             std::vector<std::string> targetObjs;
             std::set<long long> filesOut;
+            std::vector<ModObj> allSlots;                 // every slot, the split ones (Slot::splitFrom) too
+            std::map<ModObj, ModObj> sourceOf;            // the slot a slot's sections come from: a split slot's, its splitFrom
             for (const F::Component& c : table.components) {
                 for (const F::Slot& slot : c.slots) {
                     const ModObj obj(c.name, slot.name);
-                    slotObjs.push_back(obj);
+                    if (slot.splitFrom.empty()) {
+                        slotObjs.push_back(obj);
+                    }
+                    allSlots.push_back(obj);
+                    sourceOf[obj] = slot.splitFrom.empty() ? obj : ModObj(c.name, slot.splitFrom);
                     slotTargets[obj] = slot.target;
                     groupOf[obj] = claims[slot.target]++;
                     filesOut.insert(groupOf[obj]);
@@ -887,15 +897,15 @@ namespace AGRemapCore {
             }));
             //   emptyCopies: the copy .ini files no slot of this file is drawn in -- the first component's position section,
             //   written into every file, stays out of them
-            steps.push_back(decide("emptyCopies", {FixRows}, [slotObjs, groupOf, filesOut](const auto& in) {
+            steps.push_back(decide("emptyCopies", {FixRows}, [allSlots, sourceOf, groupOf, filesOut](const auto& in) {
                 ObjSet empty;
                 for (long long group : filesOut) {
                     if (group != 0) {
                         empty.emplace("file", std::to_string(group));
                     }
                 }
-                for (const ModObj& slot : slotObjs) {
-                    if (!rowsOf(ref<std::vector<CollectedRow>>(in, 0), slot, IniKeywords::Hash).empty()) {
+                for (const ModObj& slot : allSlots) {
+                    if (!rowsOf(ref<std::vector<CollectedRow>>(in, 0), sourceOf.at(slot), IniKeywords::Hash).empty()) {
                         empty.erase(ModObj("file", std::to_string(groupOf.at(slot))));
                     }
                 }
@@ -924,40 +934,26 @@ namespace AGRemapCore {
                 }
                 for (const F::Component& c : table.components) {
                     for (const F::Slot& slot : c.slots) {
-                        if (!has(c)) {
+                        if (!has(c) && slot.splitFrom.empty()) {
                             none.emplace(c.name, slot.name);
                         }
                     }
                 }
                 return Value::of(std::move(none));
             }));
-            //   drawCarriers: her game draw's sections (DrawKinds), each from the first component writing it (the parser
-            //     invented the first component's where none does): the target has one of each, so every other component's
-            //     goes -- and none where every slot has nothing to draw (`noBuffers`): her game draw is then left to the game
-            steps.push_back(decide("drawCarriers", {FixRows, "noBuffers"}, [table, slotObjs, DrawKinds](const auto& in) {
-                ObjSet carriers;
-                const ObjSet& none = ref<ObjSet>(in, 1);
-                if (std::all_of(slotObjs.begin(), slotObjs.end(), [&](const ModObj& slot) { return none.count(slot) != 0; })) {
-                    return Value::of(std::move(carriers));
-                }
-                for (const std::string& kind : DrawKinds) {
-                    for (const F::Component& c : table.components) {
-                        if (!rowsOf(ref<std::vector<CollectedRow>>(in, 0), ModObj(c.name, kind)).empty()) {
-                            carriers.emplace(c.name, kind);
-                            break;
-                        }
-                    }
-                }
-                return Value::of(std::move(carriers));
+            //   drawsNothing: every slot has nothing to draw (`noBuffers`): her game's draw is then left to the game, never skipped
+            steps.push_back(decide("drawsNothing", {"noBuffers"}, [slotObjs](const auto& in) {
+                const ObjSet& none = ref<ObjSet>(in, 0);
+                return Value::of(std::all_of(slotObjs.begin(), slotObjs.end(), [&](const ModObj& slot) { return none.count(slot) != 0; }));
             }));
-            //   faceMoves: her face's diffuse sits on ps-t0, where the target reads the face's light map -- the binding there
+                        //   faceMoves: her face's diffuse sits on ps-t0, where the target reads the face's light map -- the binding there
             //   names a diffuse, or the face binds nothing on faceReg (a pre-6.x face of one texture). A 6.x face, its light
-            //   map on ps-t0 and its diffuse on faceReg, stays
+            //   map on ps-t0 and its diffuse on faceReg, stays; and a face not carried (faceReg empty) never moves
             const std::string faceReg = table.faceReg;
             steps.push_back(decide("faceMoves", {FixRows}, [Face, faceReg](const auto& in) {
                 const auto& rows = ref<std::vector<CollectedRow>>(in, 0);
                 const std::vector<const CollectedRow*> onZero = rowsOf(rows, Face, "ps-t0");
-                if (faceReg == "ps-t0" || onZero.empty()) {
+                if (faceReg.empty() || faceReg == "ps-t0" || onZero.empty()) {
                     return Value::of(false);
                 }
                 return Value::of(RegValChecks::isDiffuse(IniNamingTools::boundResource(std::string(StringTools::strip(onZero.front()->value))))
@@ -1000,7 +996,8 @@ namespace AGRemapCore {
             }));
             //   faceStays: the mod's own face section already does on the target what a copy would -- her face hash is the
             //     target's (one face mesh, one texture, on both) and its diffuse does not move (`faceMoves`): a copy would be a
-            //     second override of one hash, which 3DMigoto reports as a mod conflict
+            //     second override of one hash, which 3DMigoto reports as a mod conflict. And a face not carried (faceReg empty)
+            //     stays as the mod wrote it
             {
                 // her game's hash table, which holds the target's rows too (the hash remap reads both off it)
                 Hashes* hashes = run.ctx.modTypeHashes();
@@ -1008,26 +1005,14 @@ namespace AGRemapCore {
                 const std::optional<std::string> skinFace = hashes == nullptr ? std::nullopt
                     : hashes->get({first.modTypeName, faceKey}, fromVersion, false);
                 const bool sameFace = skinFace.has_value() && skinFace == hashes->get({toModName, faceKey}, toVersion, false);
-                steps.push_back(decide("faceStays", {"faceMoves"}, [sameFace](const auto& in) {
-                    return Value::of(sameFace && !ref<bool>(in, 0));
+                steps.push_back(decide("faceStays", {"faceMoves"}, [sameFace, carried = !faceReg.empty()](const auto& in) {
+                    return Value::of(!carried || (sameFace && !ref<bool>(in, 0)));
                 }));
             }
-            //   droppedDraws: her game draw's sections no component carries (`drawCarriers`): the target has one of each
             std::vector<ModObj> drawObjs;
-            for (const F::Component& c : table.components) {
-                for (const std::string& kind : DrawKinds) {
-                    drawObjs.emplace_back(c.name, kind);
-                }
+            for (const std::string& kind : DrawKinds) {
+                drawObjs.emplace_back(first.name, kind);
             }
-            steps.push_back(decide("droppedDraws", {"drawCarriers"}, [drawObjs](const auto& in) {
-                ObjSet dropped;
-                for (const ModObj& obj : drawObjs) {
-                    if (ref<ObjSet>(in, 0).count(obj) == 0) {
-                        dropped.insert(obj);
-                    }
-                }
-                return Value::of(std::move(dropped));
-            }));
             //   skipsGameFace: the mod hides the game's face (`handling = skip` on its face section) -- a component moved only with
             //     the game's face (Component::offset) stays
             steps.push_back(decide("skipsGameFace", {FixRows}, [Face](const auto& in) {
@@ -1153,6 +1138,62 @@ namespace AGRemapCore {
                 steps.push_back(edits("texFxLayout", std::move(texFx), "otherLayout"));
             }
 
+            // 2a. each split slot (Slot::splitFrom): a copy of the slot it comes from (its sections renamed after it), and that
+            //     slot's index buffer split between the two by one of its textures (IbSplitGroupResource): the triangles whose
+            //     texel of the role is in the ranges go to the split slot, the rest stay -- each state's index buffer against
+            //     that state's texcoord and texture, one collect a half. Neither keeps the mod's draws, which address the
+            //     unsplit buffer: each draws its whole half (step 9). After step 2, so the role is read where the target reads it
+            for (const F::Component& c : table.components) {
+                for (const F::Slot& slot : c.slots) {
+                    if (slot.splitFrom.empty()) {
+                        continue;
+                    }
+                    const ModObj split(c.name, slot.name), src(c.name, slot.splitFrom);
+                    steps.push_back(named(run, "splits", std::make_unique<GraphCopy<>>(graph(src), graph(split))));
+                    steps.push_back(edits("splits", {{split, {graphPart(std::make_unique<GraphRename<>>(
+                        [suffix = slot.name](const std::string& section) { return section + suffix; }))}}}));
+                    const std::string roleReg = slot.splitRole == "diffuse" ? (targetNormal ? "ps-t1" : "ps-t0") : (targetNormal ? "ps-t2" : "ps-t1");
+                    for (const bool taken : {true, false}) {
+                        const ModObj obj = taken ? split : src;
+                        const std::string half = taken ? "Taken" : "Rest";
+                        const GraphId ib(0, c.name, slot.name + "Ib" + half), uv(0, c.name, slot.name + "UV" + half),
+                                      texture(0, c.name, slot.name + "Texture" + half);
+                        BaseResEdit<>::ResEditConfig ibConfig = TemplateFixer::resEditConfig({{IniKeywords::Format, IniKeywords::FormatR32UInt}});
+                        ibConfig.filePerSection = true;
+                        auto* uvIdentity = run.keep(std::make_unique<ResIdentity<>>(uv, TemplateFixer::resEditConfig()));
+                        uvIdentity->resType = "texcoord";
+                        auto* textureIdentity = run.keep(std::make_unique<ResIdentity<>>(texture, TemplateFixer::resEditConfig()));
+                        textureIdentity->resType = "texture";
+                        GroupCollector::ByGraph<GroupCollector::ByGraph<std::string>> srcRegs;
+                        srcRegs[ib] = {{graph(obj), IniKeywords::Ib}};
+                        srcRegs[uv] = {{graph(ModObj(c.name, "texcoord")), IniKeywords::Vb1}};
+                        srcRegs[texture] = {{graph(src), roleReg}};
+                        GroupCollector::ByGraph<tsl::ordered_map<std::string, GroupCollector::ResEdit*>> resEdits;
+                        resEdits[ib] = {{"split", run.keep(std::make_unique<BufReplace<>>(ib, std::move(ibConfig), "ib", std::optional<std::string>(half)))}};
+                        resEdits[uv] = {{"split", uvIdentity}};
+                        resEdits[texture] = {{"split", textureIdentity}};
+                        IbSplitConfig config;
+                        config.ranges = slot.splitRanges;
+                        config.texcoordLayout = {{"COLOR", "R8G8B8A8_UNORM"}, {"TEXCOORD", "R32G32_FLOAT"}};
+                        if (c.texcoordStride > 12) {
+                            config.texcoordLayout.emplace_back("TEXCOORD1", "R32G32_FLOAT");
+                        }
+                        config.taken = taken;
+                        auto* builder = run.keep(std::make_unique<IbSplitGroupResBuilder>(obj.first + obj.second + "Split", std::move(config), iniFile));
+                        auto collect = std::make_unique<GroupCollector>(std::vector<std::string>{"split"}, std::move(srcRegs), std::move(resEdits),
+                            tsl::ordered_map<std::string, GroupCollector::GroupedResBuilder*>{{"split", builder}},
+                            [](const std::string& sectionName) { return sectionName; }, 0);
+                        collect->optionalResTypes.insert(uv);
+                        collect->optionalResTypes.insert(texture);
+                        collect->inputResTypes.insert(uv);
+                        collect->inputResTypes.insert(texture);
+                        steps.push_back(named(run, "splits", std::move(collect)));
+                    }
+                    steps.push_back(edits("splits", {{split, {reg(RegRemove<>::of(IniKeywords::DrawIndexed))}},
+                                                     {src, {reg(RegRemove<>::of(IniKeywords::DrawIndexed))}}}));
+                }
+            }
+
             // 3. her light map bands onto the target's, each slot's gated by the diffuse beside it: the two collected together,
             //    per state of the mod, the diffuse read only and handed to that slot's band filter as its guide
             //    (TexGuideGroupResource), and ONE edited file per source light map in each slot's collect, whichever states
@@ -1161,7 +1202,7 @@ namespace AGRemapCore {
             //    is read: no guide (a failed download, downloads off), and the mod's band stays
             if (!table.bands.empty()) {
                 const std::string diffuseReg = targetNormal ? "ps-t1" : "ps-t0", lightMapReg = targetNormal ? "ps-t2" : "ps-t1";
-                for (const ModObj& slot : slotObjs) {
+                for (const ModObj& slot : allSlots) {
                     auto band = std::make_shared<MaterialBandRemapFilter>(table.bands, "", 3, /*passUnguided*/ false);
                     const GraphId diffuse(0, slot.first, slot.second + "DiffuseGuide"), lightMap(0, slot.first, slot.second + "LightMapBands");
                     auto editor = std::make_shared<TexEditor>(std::vector<TexEditor::Filter>{[band](TextureFile& texture) { band->transform(texture); }},
@@ -1189,7 +1230,7 @@ namespace AGRemapCore {
             }
             //    ...and her diffuse edited on the slots drawn through a target object with an edit (Table::diffuseEdits): one
             //    edited file per diffuse each such slot binds
-            for (const ModObj& slot : slotObjs) {
+            for (const ModObj& slot : allSlots) {
                 const auto edit = table.diffuseEdits.find(slotTargets.at(slot));
                 if (edit == table.diffuseEdits.end()) {
                     continue;
@@ -1235,7 +1276,7 @@ namespace AGRemapCore {
                         }
                     }
                 }
-                for (const ModObj& slot : slotObjs) {
+                for (const ModObj& slot : allSlots) {
                     if (slot.first == first.name) {
                         continue;
                     }
@@ -1258,7 +1299,9 @@ namespace AGRemapCore {
                     component.spec.remap = need(modType == nullptr || modType->vgRemaps == nullptr ? std::nullopt
                         : modType->vgRemaps->get({source, c.name, toModName, std::string("")}, {fromVersion, toVersion}, false),
                         source + " " + c.name + " -> " + toModName + " vertex group remap");
+                    component.spec.splitGroups = c.splitGroups;
                     component.vertexCount = c.vertexCount;
+                    component.pushAway = c.pushAway;
                     components.push_back(std::move(component));
                 }
                 std::vector<std::optional<F::Offset>> offsets;
@@ -1343,17 +1386,18 @@ namespace AGRemapCore {
             //    the mod's own file, each later one in a copy of it); every component's buffers onto the target's through the
             //    first component's; the first component's position section into EVERY file, setting the mod's variables
             //    (`watchers`) there -- a merged mod's toggles read the `$active` a position section sets, and each copy has
-            //    toggles of its own; her game draw's sections from their carrier; and each recolour's override gone (the parser
-            //    bound the recolour on its slots)
-            for (const ModObj& slot : slotObjs) {
-                steps.push_back(gate(remapStep("dropSlots", {{graph(slot), {}}}), "noBuffers", slot));
+            //    toggles of its own; her game draw's sections from the first component (the parser invented them where it has
+            //    none), every other component's gone -- or the first's too where every slot draws nothing (`drawsNothing`); and
+            //    each recolour's override gone (the parser bound the recolour on its slots)
+            for (const ModObj& slot : allSlots) {
+                steps.push_back(gate(remapStep("dropSlots", {{graph(slot), {}}}), "noBuffers", sourceOf.at(slot)));
             }
-            for (const ModObj& obj : drawObjs) {
-                steps.push_back(gate(remapStep("dropDraws", {{graph(obj), {}}}), "droppedDraws", obj));
-            }
-            for (const ModObj& obj : drawObjs) {
-                steps.push_back(gate(remapStep("carry", {{graph(obj), {Remap::RemapTarget(GraphId(0, "", obj.second), keepName)}}}),
-                                     "drawCarriers", obj));
+            {
+                Remap::RemapList drop;
+                for (const ModObj& obj : drawObjs) {
+                    drop.emplace_back(graph(obj), std::vector<Remap::RemapTarget>{});
+                }
+                steps.push_back(gate(remapStep("dropGameDraw", std::move(drop)), "drawsNothing"));
             }
             {
                 auto* add = run.keep(std::make_unique<RegIfTemplateAdd<>>());
@@ -1364,9 +1408,6 @@ namespace AGRemapCore {
                 Remap::RemapList remap;
                 for (const F::Component& c : table.components) {
                     for (const std::string& kind : Kinds) {
-                        if (std::find(DrawKinds.begin(), DrawKinds.end(), kind) != DrawKinds.end()) {
-                            continue;                   // dropped or carried above
-                        }
                         std::vector<Remap::RemapTarget> to;
                         if (c.name == first.name && kind == "position") {
                             for (long long group : filesOut) {
@@ -1378,7 +1419,7 @@ namespace AGRemapCore {
                         remap.emplace_back(graph(ModObj(c.name, kind)), std::move(to));
                     }
                 }
-                for (const ModObj& slot : slotObjs) {
+                for (const ModObj& slot : allSlots) {
                     remap.emplace_back(graph(slot), std::vector<Remap::RemapTarget>{Remap::RemapTarget(GraphId(groupOf.at(slot), "", slotTargets.at(slot)))});
                 }
                 remap.emplace_back(graph(Face), std::vector<Remap::RemapTarget>{Remap::RemapTarget(graph(Face), keepName)});
@@ -1452,6 +1493,57 @@ namespace AGRemapCore {
                 steps.push_back(edits("draws", std::move(perObj), "", true));
                 steps.push_back(gate(edits("skipGameDraw", {{objOf("ib"), {fill(IniKeywords::Handling, IniKeywords::Skip)}}}, "", true),
                                      P::GameDrawVar, ModObj(first.name, "ib")));
+            }
+            //    ...and each slot `notOutlined` names drawn only outside the target's outline pass: its draws (the mod's, or the
+            //    one filled above) moved to the bottom of its section, each under its own `if` and `vs != <ORFix's outline
+            //    filter_index>`
+            if (!table.notOutlined.empty() && z3 != nullptr) {
+                const std::optional<Z3Predicate> notOutlined = IfPredPart::getLogicQuery(
+                    ParseContext("vs != " + IniKeywords::ORFixOutlineFilter), *z3);
+                const auto drawsOf = [&groupOf, &slotTargets](const ModObj& slot) {    // the graph the slot's draws are in, after step 7
+                    return GraphId(groupOf.at(slot), "", slotTargets.at(slot));
+                };
+                const auto varOf = [](const ModObj& slot) { return "notOutlined " + slot.first + "/" + slot.second; };
+                auto collect = std::make_unique<GraphCollect<>>();
+                for (const ModObj& slot : table.notOutlined) {
+                    collect->keyMatches[drawsOf(slot)] = [](const std::string& key) {
+                        return lowered(key) == IniKeywords::DrawIndexed || lowered(key) == IniKeywords::Draw;
+                    };
+                }
+                collect->name = "outlineDraws";
+                collect->withConditions = true;
+                steps.push_back(named(run, "outlineDraws", std::move(collect)));
+
+                //   notOutlined <slot>: slot `slot`'s draws as a template, each under its own `if` and outside the outline pass
+                for (const ModObj& slot : table.notOutlined) {
+                    steps.push_back(decide(varOf(slot), {"outlineDraws"}, [at = drawsOf(slot), notOutlined, z3](const auto& in) -> std::optional<Value> {
+                        std::vector<CollectedRow> drawn;
+                        for (const CollectedRow& r : ref<std::vector<CollectedRow>>(in, 0)) {
+                            if (r.graphId == at && notOutlined.has_value()) {
+                                // the row's own `if`, read back as a predicate (simplified, as the list's IfPredPart.reparent is)
+                                std::optional<Z3Predicate> own = r.condition.has_value() ? IfPredPart::reparent(*r.condition, *z3) : std::nullopt;
+                                if (!own.has_value() && r.condition.has_value()) {
+                                    own = *r.condition;
+                                }
+                                drawn.push_back(CollectedRow::conditioned(r.value, own.has_value() ? *own & *notOutlined : *notOutlined, r.key));
+                            }
+                        }
+                        if (drawn.empty()) {
+                            return std::nullopt;
+                        }
+                        return Value::of(std::move(*GraphCollect<>::templateOf(drawn, *z3)));
+                    }));
+                }
+                //   outlineGate: slot `slot`'s draws removed, and written back under that condition
+                for (const ModObj& slot : table.notOutlined) {
+                    auto* add = run.keep(std::make_unique<RegIfTemplateAdd<>>());
+                    add->position = RegIfTemplateAdd<>::Position::Bottom;
+                    add->templateVariable = varOf(slot);
+                    std::vector<ObjGroupEdit::IniEdits> groups(static_cast<std::size_t>(groupOf.at(slot)) + 1);
+                    groups.back().edits[objOf(slotTargets.at(slot))] = {reg(RegRemove<>::of(IniKeywords::DrawIndexed)), reg(RegRemove<>::of(IniKeywords::Draw)),
+                                                                        run.keep(std::make_unique<GraphPartEdit<>>(add))};
+                    steps.push_back(named(run, "outlineGate", std::make_unique<ObjGroupEdit>(std::move(groups))));
+                }
             }
             //    ...and on each target object `texFxGuards` picked, a section withdrawing the pending TexFx request: TexFx leaves
             //    that draw to the game's own shader

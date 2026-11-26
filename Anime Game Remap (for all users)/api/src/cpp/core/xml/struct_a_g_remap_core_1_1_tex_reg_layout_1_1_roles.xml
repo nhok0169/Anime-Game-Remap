@@ -50,6 +50,27 @@
         <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="76" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="76" bodyend="-1"/>
       </memberdef>
     </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1a9d61c6f61c448523c24f020c2a55f823" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; AGRemapCore::TexRegLayout::Roles::of</definition>
+        <argsstring>(const std::string &amp;role) const</argsstring>
+        <name>of</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::Roles::of</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>role</declname>
+        </param>
+        <briefdescription>
+<para>The register of role &apos;role&apos; (<computeroutput>"normalmap"</computeroutput>, <computeroutput>"<ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1a23a672422e9b3792451371b7962dfb61" kindref="member">diffuse</ref>"</computeroutput> or <computeroutput>"lightmap"</computeroutput>) <ndash/> empty for another. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="81" column="35" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="42" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
@@ -57,11 +78,12 @@
 A register per role -- empty for a role this layout has no slot for
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="61" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="61" bodyend="77"/>
+    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="61" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="61" bodyend="82"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1a23a672422e9b3792451371b7962dfb61" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Roles</scope><name>diffuse</name></member>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1acf276d06290c4f206ffbd7dd609f7880" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Roles</scope><name>lightMap</name></member>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1ab9365434a39a86f8fc9d241251395c49" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Roles</scope><name>normalMap</name></member>
+      <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles_1a9d61c6f61c448523c24f020c2a55f823" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Roles</scope><name>of</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

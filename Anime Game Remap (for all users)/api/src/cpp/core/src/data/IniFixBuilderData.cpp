@@ -379,7 +379,7 @@ namespace AGRemapCore {
                 // ONE row where the direction above needs three: a skin of several components onto
                 // a target of ONE draws through one set of buffer hashes, so the components are
                 // merged rather than split and two source slots landing on one target object become
-                // one draw. See makeGIMIMergeFixer.
+                // one draw. See GIMIClassicFixer's components list.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::YelanTranquil),
                   "6.1", ModTypeIdTools::getName(ModTypeId::Yelan)}, IniFixBuilderFuncs::yelanTranquilToYelan6_1()},
 
@@ -429,7 +429,7 @@ namespace AGRemapCore {
                 // ONE row where the direction above needs three: a skin of several components onto
                 // a target of ONE draws through one set of buffer hashes, so the components are
                 // merged rather than split and all six source slots landing on `body` become one
-                // draw. See makeGIMIMergeFixer.
+                // draw. See GIMIClassicFixer's components list.
                 {{"6.7", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStars),
                   "6.7", ModTypeIdTools::getName(ModTypeId::Citlali)},
                  IniFixBuilderFuncs::citlaliWhisperofStarsToCitlali6_7()},

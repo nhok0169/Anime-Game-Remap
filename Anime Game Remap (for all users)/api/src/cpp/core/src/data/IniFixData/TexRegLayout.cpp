@@ -14,6 +14,7 @@
 
 #include "AGRemapCore/data/IniFixData/TexRegLayout.h"
 
+#include <algorithm>
 #include <functional>
 
 #include "AGRemapCore/data/IniFixData/RegValChecks.h"
@@ -35,6 +36,59 @@ namespace AGRemapCore {
             return RegValChecks::isDiffuse(val) && !RegValChecks::isLightMap(val)
                     && !RegValChecks::isNormalMap(val);
         }
+    }
+
+
+    const std::string& TexRegLayout::Roles::of(const std::string& role) const {
+        static const std::string none;
+        return role == "normalmap" ? normalMap : role == "diffuse" ? diffuse : role == "lightmap" ? lightMap : none;
+    }
+
+
+    std::optional<std::string> TexRegLayout::roleOf(const std::string& resource) {
+        if (normalMapNamed(resource)) {
+            return "normalmap";
+        }
+        if (lightMapNamed(resource)) {
+            return "lightmap";
+        }
+        if (diffuseNamed(resource)) {
+            return "diffuse";
+        }
+        return std::nullopt;
+    }
+
+
+    TexRegLayout::Reading TexRegLayout::read(const std::vector<std::pair<std::string, std::string>>& bindings, bool normalMapByDefault) {
+        const Roles normal = fixLibraryRoles(true), plain = fixLibraryRoles(false);
+        // a role named at the register one layout puts it at and the other does not says that layout
+        const auto names = [&](const Roles& here, const Roles& there) {
+            return std::any_of(bindings.begin(), bindings.end(), [&](const auto& binding) {
+                const std::optional<std::string> role = roleOf(binding.second);
+                return role.has_value() && here.of(*role) == binding.first && there.of(*role) != binding.first;
+            });
+        };
+        // and so does a register only the normal-map layout has
+        const auto onlyNormal = std::any_of(bindings.begin(), bindings.end(), [&](const auto& binding) {
+            const std::string& reg = binding.first;
+            return (reg == normal.normalMap || reg == normal.diffuse || reg == normal.lightMap)
+                && reg != plain.diffuse && reg != plain.lightMap;
+        });
+
+        Reading reading;
+        reading.normalMap = onlyNormal || names(normal, plain) ? true : names(plain, normal) ? false : normalMapByDefault;
+        reading.roles = reading.normalMap ? normal : plain;
+
+        std::vector<std::string> roles;
+        for (const auto& binding : bindings) {
+            const std::optional<std::string> role = roleOf(binding.second);
+            if (!role.has_value() || std::find(roles.begin(), roles.end(), *role) != roles.end()) {
+                return reading;
+            }
+            roles.push_back(*role);
+        }
+        reading.named = !roles.empty();
+        return reading;
     }
 
 

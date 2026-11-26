@@ -134,7 +134,7 @@ namespace AGRemapCore {
                 /**
                  * @brief
                  @rst
-                 The component of a skin of several components whose object #obj is (:cpp:class:`GIMIComponentParser`):
+                 The component of a skin of several components whose object #obj is (:cpp:func:`GIMIClassicParser::componentParser`):
                  the mod object is ``(component, obj)``. Empty for a classic character, whose objects are ``("", obj)``
                  @endrst
                  */

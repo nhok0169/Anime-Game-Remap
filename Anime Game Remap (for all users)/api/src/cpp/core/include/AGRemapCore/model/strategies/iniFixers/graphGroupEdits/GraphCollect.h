@@ -342,6 +342,25 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The lines that bind what 'rows' bind, in order, each under its own condition, the later ones keeping the last word
+             -- as 3DMigoto runs them :raw-html:`<br />` :raw-html:`<br />`
+
+             Where they hold together in every state of 'where' (:cpp:func:`covers`), the first is written with no
+             condition (it binds whatever the later ones do not), and one value in all of them is one line; where they do
+             not, they are written as they are, and the states they miss bind nothing of theirs
+             @endrst
+             *
+             * @param rows The values bound, each with its condition, in the order they run
+             * @param where The states asked about, or ``std::nullopt`` for every state
+             * @param key The key each line binds, eg. ``ps-t0``
+             *
+             * @return The lines, for :cpp:func:`templateOf`
+             */
+            static std::vector<Row> lastWord(const std::vector<Row>& rows, const std::optional<Z3Predicate>& where, const K& key);
+
+            /**
+             * @brief
+             @rst
              The distinct states several branched values can be in together: starting from one state with no
              condition, each list of more than one row splits every state by the rows whose conditions can hold with
              it (the two conditions combined and simplified), and a state no row of a list splits is kept as it is.

@@ -507,10 +507,78 @@ member draws matched it. Check that the list side wrote its merged buffers befor
 * **A plain-layout slot on a normal-map target** binds nothing at `ps-t0` after the shift up (review epoch 16's (a)2), where
   the old merge bound the game's normal map download.
 
-**Still to do: Citlali and Lumine / Aether.** Citlali's Body B and C stay OUT of the target's outline pass (`Slot::outline`:
-the old merge wrote their draws under `if vs != 037730.0` as text) -- no edit puts a section's draws under an extra
-condition, so that is an API decision first. Lumine's and Aether's split slot (`Slot::splitFrom`, a slot drawn half by
-head and half by body by light-map band) lives only inside `GIMIMergeFixer.cpp` too.
+**THE SIMPLIFICATION PASS (2026-11-25): TWO GENERAL API PIECES, AND HER GAME DRAW AS ONE RULE.** The maintainer: the
+skin list was still twice `keqingList.py`, "almost like no progress was done". What came out, in all five lists and the C++:
+
+* **`TexRegLayout::read(bindings, normalMapByDefault)` -> `Reading{normalMap, named, roles}`, with `roleOf(resource)` and
+  `Roles::of(role)`.** A slot's layout and whether its resource NAMES can be believed were four helpers in each list
+  (`layoutOf`, `namedRoles`, `onlyIn`, `roleRegs`) and their copies in `GIMIClassicParser.cpp`. Reading by name is the one
+  texture heuristic the maintainer accepts (in use since GI 6.1); everything else is read off registers.
+* **`GraphCollect::lastWord(rows, where, key)`**: the lines that bind what `rows` bind, as 3DMigoto runs them (the later
+  ones keep the last word; where they cover every state of `where`, the first is unconditioned, and one value is one line).
+  It replaced the lists' `bindingsOf` and the C++ `bindingsOf`.
+* **Her game's draw**: the parser invents the FIRST component's ib / vertex-limit sections where it has none, the fixer
+  keeps them and drops every other component's (`split`), or drops the first's too where every slot draws nothing
+  (`drawsNothing` -> `dropGameDraw`). `drawCarriers`, `droppedDraws`, `carry` and `dropDraws` went.
+
+Lists 564 -> 519 code lines each (Keqing 226); the C++ parser lost 90 lines and the fixer 28. Checked: every list against
+the compiled fix, 288 of 288 runs identical (96 folders, normal / disabled / always); 291-folder sweep against slice D.
+**Considered and NOT done, each for a reason:** listing each texture once by role (its register chosen per slot) -- a
+`RegFillMissing` takes its register when the list is BUILT, so it needs a fill reading its register from a variable, an API
+change; folding `recolourOnly` back into `drawsMesh` -- epoch 5 split it out on purpose, and `GIMIComponentFixer` reads
+`RecolourOnlyVar`; and the review's "recolour as Keqing does, by remapping the override's hash" -- on a skin the target's
+slots bind the skin's DOWNLOADS (mod resources), and a hash override never fires on a mod resource, so a recolour must be
+bound onto the slot.
+
+**CITLALI, LUMINE AND AETHER ARE ON THE CLASSIC CLASSES TOO (2026-11-25): ALL EIGHT SKINS RUN ONE LIST.**
+`citlaliWhisperofStarsList.py`, `lumineHeavenList.py` and `aetherHeavenList.py` are the shared list with their data, and
+their C++ rows run `GIMIClassicParser::componentParser` / `GIMIClassicFixer::fixer`. What they needed, each a step present
+in every list (empty data makes it do nothing), and two general pieces of API the maintainer chose:
+
+* **A slot kept out of the target's outline pass** (`NOT_OUTLINED` / `GIMIClassicFixer::Table::notOutlined`; Citlali's dress,
+  Body B and C): its draws are collected (`GraphCollect`), removed and written back at the bottom of its section under
+  their own `if` AND `vs != ` `IniKeywords::ORFixOutlineFilter` (`GraphCollect::templateOf` + `RegIfTemplateAdd`). The API
+  piece: **3DMigoto's shader operands** (`vs`, `ps`, `cs`, `ds`, `gs`, `hs`) are variables of the `.ini` predicate grammar
+  now (`IfPredTokenizer::shaderOperands`, read by the tokenizer and written back by `Z3IfPredGenerator`), so
+  `IfPredPart::getLogicQuery(ParseContext("vs != 037730.0"), z3)` is a predicate; it was `None` before, and a mod's own
+  `if vs == ...` section had no query. The old merge fixer wrote the condition as text.
+* **A slot split by a texture** (`SPLITS` / `GIMIClassicFixer::Slot::splitFrom`, `splitRole`, `splitRanges`; Lumine's and
+  Aether's main Head, hair to the head and cloth to the body): a `GraphCopy` of the slot (renamed after the split slot), then
+  ONE `ResGroupCollect` per half over the slot's index buffer, its component's texcoord and the slot's light map, built by
+  the new **`IbSplitGroupResource`** (`IbSplitConfig`: the ranges, the texcoord layout, which half; C++
+  `IbSplitGroupResBuilder`). A split is two groups, one writing the taken triangles and one the rest -- a `BufReplace` of
+  kind `ib` cannot tell two halves of one source apart. Neither half keeps the mod's draws (they address the unsplit
+  buffer); each draws `drawindexed = auto`. On LumineHeaven's identity mod the halves are 4478 and 14569 triangles, the old
+  fixer's exact split.
+* **A face not carried** (`FACE_REG = ""` / `Table::faceReg` empty; Lumine and Aether draw different face meshes from their
+  skins): `faceStays` holds, so the mod's own face section stays as written.
+* **`PUSH_AWAY` / `SPLIT_GROUPS`** (`Component::pushAway` / `splitGroups`; Aether's drape and coat): each component's merge
+  input takes them (`VGMergeComponentFiles.pushAway` and `VGMergeComponentSpec.splitGroups`, bound now).
+
+Traps: a resource id is `(group, component, name)` -- `(0, *slot, kind)` is a 4-tuple and the collect silently bound
+nothing; a member typed in a binding registered LATER in `bindings.cpp` (`VGPushAway` for `Component.pushAway`) reads
+`list[...]` in the stub -- bind it in a step after (`initCppGIMIClassicFixerPushes`); and a header changed WHILE a build
+runs leaves objects of two `Table` layouts in one `.pyd`, which segfaults every list -- rebuild after the edit.
+
+Checked: every skin list against the compiled fix, 258 of 258 runs identical (the three new skins' 54 folders in normal,
+disabled and always; the five earlier skins' 96 in normal); the 291-folder sweep against the build before: 232 SAME, the
+59 that moved all Citlali / Lumine / Aether. Against the OLD merge fix by draws (`fixDrawTable.py`): the same split halves
+and members, and on the identity mods of Aether and Citlali byte-identical merged blend / position / texcoord (the pushes,
+shared groups and ground offsets carried exactly); every other difference is a known kind -- the old fix draws each merged
+ib whole, binds a copy's ib declared only in the mod's own file with downloads off (`NOIB`), or leaves a slot unsplit when
+its light map is a recolour or a plain-layout file. Unit Tester 3166 OK. Lists 519 -> 569 code lines (the outline and split
+steps).
+
+**`makeGIMIMergeFixer` / `GIMIMergeFixerConfig` and `GIMIComponentParser` are DELETED (2026-11-25, the maintainer's
+go-ahead)**, with their bindings, their unit tests, the seven per-pair reverse prototypes (`*FromHeavenFix.py`,
+`citlaliFromWhisperFix.py`, `charlotteFromHurlockFix.py`, `yaoyaoFromBambooFix.py`, `neuvilletteFromMelusentFix.py`,
+`adventureToBennettFix.py`) and the four `ab*Rev.py` oracles that ran them; `abAether.py` lost `--reverse`. Every older
+note naming them describes deleted code. Where their fields went: `Slot::splitFrom` / `splitBands` ->
+`GIMIClassicFixer::Slot::splitFrom` / `splitRanges`; `Component::positionOffset` / `positionOffsetFade` ->
+`Component::offset`; `pushAway`, `splitGroups`, `texcoordStride` -> the same names on `GIMIClassicFixer::Component`;
+`faceReg`, `diffuseEdits`, `sideMeshes` -> `GIMIClassicFixer::Table`; the parser's `Table` -> `GIMIClassicParser::Table`
+through `GIMIClassicParser::componentParser`. The reverse direction of every skin is checked against its list
+(`listAB.py`). The forward `makeGIMIComponentFixer` stays: rows still use it.
 
 ## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
 

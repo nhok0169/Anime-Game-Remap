@@ -90,7 +90,10 @@ vertexCount: :class:`int`
                 });
             },
             [](AGRC::VGMergeComponentFiles &self, const py::object &edit) { self.positionLineEdit = lineEditFromPy(edit); },
-            py::doc("Optional[Callable[[:class:`bytes`], :class:`bytes`]]: Applied to every line of this component's ``Position.buf`` as it is read"));
+            py::doc("Optional[Callable[[:class:`bytes`], :class:`bytes`]]: Applied to every line of this component's ``Position.buf`` as it is read"))
+        .def_readwrite("pushAway", &AGRC::VGMergeComponentFiles::pushAway, py::doc(
+            "List[:class:`VGPushAway`]: Pushes of this component's vertices by their weight share on the pushes' SOURCE groups, read "
+            "off this component's own blend and positions before :attr:`positionLineEdit`. Empty by default"));
 
     py::class_<AGRC::VGMergeObject>(m, "VGMergeObject", R"doc(
 One object of the TARGET, and the source objects drawn through it

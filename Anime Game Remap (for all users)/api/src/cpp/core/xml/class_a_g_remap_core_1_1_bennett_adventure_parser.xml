@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/BennettAdventure/BennettAdventureParser.h" line="41" column="45" bodyfile="src/data/IniParseData/BennettAdventure/BennettAdventureParser.cpp" bodystart="84" bodyend="86"/>
+        <location file="include/AGRemapCore/data/IniParseData/BennettAdventure/BennettAdventureParser.h" line="41" column="45" bodyfile="src/data/IniParseData/BennettAdventure/BennettAdventureParser.cpp" bodystart="61" bodyend="63"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -45,7 +45,7 @@ BennettAdventure&apos;s own ``.ini`` parsers -- the second skin of SEVERAL COMPO
 
 A ``Body`` (draw slots ``A`` and ``B``), a ``Bang`` and an ``Eye``, each with its own buffers
 and its own vertex-group index space -- the YelanTranquil shape. See
-:cpp:func:`makeGIMIComponentParser`. Pair this with :cpp:class:`BennettAdventureFixer`
+:cpp:func:`GIMIClassicParser::componentParser`. Pair this with :cpp:class:`BennettAdventureFixer`
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniParseData/BennettAdventure/BennettAdventureParser.h" line="33" column="5" bodyfile="include/AGRemapCore/data/IniParseData/BennettAdventure/BennettAdventureParser.h" bodystart="33" bodyend="42"/>

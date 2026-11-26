@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="182" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="182" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="188" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="188" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a42b4ecead7a765247202c81851d4bd6f" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="183" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="183" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="189" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="189" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1ab67e8e9b0fb2c6253bed829e50934540" prot="public" static="no" mutable="no">
         <type>long long</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="184" column="27" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="184" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="190" column="27" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="190" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a1ce517b9efd62af288ba21d1d1985b79" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot" kindref="compound">Slot</ref> &gt;</type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="185" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="185" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="191" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="191" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a6ff164ac80f57fd86e4fa07deece7341" prot="public" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset" kindref="compound">Offset</ref> &gt;</type>
@@ -78,7 +78,53 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="186" column="31" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="186" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="192" column="31" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="192" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a5bb9852e8b4cf2074cb59228cb9ffaf5" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::GIMIClassicFixer::Component::texcoordStride</definition>
+        <argsstring></argsstring>
+        <name>texcoordStride</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Component::texcoordStride</qualifiedname>
+        <initializer>= 12</initializer>
+        <briefdescription>
+<para><computeroutput>splits</computeroutput>: the byte size of one vertex of its own Texcoord, for a split slot&apos;s UVs (a colour, the UVs, a second UV set past 12) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="193" column="21" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="193" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a5276c112e02930c7bbe667a5965e207a" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_push_away" kindref="compound">VGPushAway</ref> &gt;</type>
+        <definition>std::vector&lt;VGPushAway&gt; AGRemapCore::GIMIClassicFixer::Component::pushAway</definition>
+        <argsstring></argsstring>
+        <name>pushAway</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Component::pushAway</qualifiedname>
+        <briefdescription>
+<para><computeroutput>bufferMerge</computeroutput>: pushes of its vertices by their weight share on the pushes&apos; groups (:cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_v_g_merge_component_files_1a682dc0aa8f8a280653957fd4bb43fdcf" kindref="member">VGMergeComponentFiles::pushAway</ref></computeroutput>) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="194" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="194" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1aeca17ca5da989c30830c4f8fc0940e98" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; long long, std::vector&lt; std::pair&lt; long long, double &gt; &gt; &gt;</type>
+        <definition>std::unordered_map&lt;long long, std::vector&lt;std::pair&lt;long long, double&gt; &gt; &gt; AGRemapCore::GIMIClassicFixer::Component::splitGroups</definition>
+        <argsstring></argsstring>
+        <name>splitGroups</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Component::splitGroups</qualifiedname>
+        <briefdescription>
+<para><computeroutput>bufferMerge</computeroutput>: its groups whose weight is shared between several target bones (:cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_v_g_merge_component_spec_1aa9aa9e3cc53e5bead2faa75b8a49348e" kindref="member">VGMergeComponentSpec::splitGroups</ref></computeroutput>) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="195" column="36" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="195" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -86,12 +132,15 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="181" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="181" bodyend="187"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="187" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="187" bodyend="196"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a42b4ecead7a765247202c81851d4bd6f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>modTypeName</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a42145450f5b67ee07b886ec65dd9aa22" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>name</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a6ff164ac80f57fd86e4fa07deece7341" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>offset</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a5276c112e02930c7bbe667a5965e207a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>pushAway</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a1ce517b9efd62af288ba21d1d1985b79" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>slots</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1aeca17ca5da989c30830c4f8fc0940e98" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>splitGroups</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a5bb9852e8b4cf2074cb59228cb9ffaf5" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>texcoordStride</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1ab67e8e9b0fb2c6253bed829e50934540" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Component</scope><name>vertexCount</name></member>
     </listofallmembers>
   </compounddef>

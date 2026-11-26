@@ -1439,6 +1439,17 @@ TexGuideGroupResBuilder
 
 :raw-html:`<br />`
 
+IbSplitGroupResBuilder
+----------------------
+
+.. cppattributetable:: AGRemapCore::IbSplitGroupResBuilder
+
+.. doxygenclass:: AGRemapCore::IbSplitGroupResBuilder
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 TexReplace
 ----------
 
@@ -1876,17 +1887,6 @@ GIMIFixer
 
 :raw-html:`<br />`
 
-GIMIMergeFixerConfig
---------------------
-
-.. cppattributetable:: AGRemapCore::GIMIMergeFixerConfig
-
-.. doxygenstruct:: AGRemapCore::GIMIMergeFixerConfig
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
 GIMIObjPartFilter
 -----------------
 
@@ -1936,13 +1936,6 @@ makeGIMIComponentFixer
 ----------------------
 
 .. doxygenfunction:: AGRemapCore::makeGIMIComponentFixer
-
-:raw-html:`<br />`
-
-makeGIMIMergeFixer
-------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMIMergeFixer
 
 :raw-html:`<br />`
 
@@ -2063,17 +2056,6 @@ GIMIClassicParser
 .. cppattributetable:: AGRemapCore::GIMIClassicParser
 
 .. doxygenclass:: AGRemapCore::GIMIClassicParser
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
-GIMIComponentParser
--------------------
-
-.. cppattributetable:: AGRemapCore::GIMIComponentParser
-
-.. doxygenclass:: AGRemapCore::GIMIComponentParser
     :members:
     :protected-members:
 
@@ -2528,6 +2510,25 @@ TexGuideGroupResource
 .. cppattributetable:: AGRemapCore::TexGuideGroupResource
 
 .. doxygenclass:: AGRemapCore::TexGuideGroupResource
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+IbSplitConfig
+-------------
+
+.. doxygenstruct:: AGRemapCore::IbSplitConfig
+    :members:
+
+:raw-html:`<br />`
+
+IbSplitGroupResource
+--------------------
+
+.. cppattributetable:: AGRemapCore::IbSplitGroupResource
+
+.. doxygenclass:: AGRemapCore::IbSplitGroupResource
     :members:
     :protected-members:
 

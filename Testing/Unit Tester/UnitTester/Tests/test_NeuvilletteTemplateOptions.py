@@ -96,23 +96,6 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         config.sideMeshes = ["ib_face", "ib_headupper"]
         self.assertEqual(config.sideMeshes, ["ib_face", "ib_headupper"])
 
-    def test_mergeFixerConfig_eyeOffsetSideMeshesTexFxGuard(self):
-        # all off by default: no merge config before these writes anything new
-        component = FRB.GIMIMergeFixerConfig.Component()
-        self.assertEqual(list(component.positionOffset), [0.0, 0.0, 0.0])
-        self.assertFalse(component.offsetOnlyWithGameFace)
-        component.positionOffset = [0.0, 0.01237, 0.00021]
-        component.offsetOnlyWithGameFace = True
-        self.assertAlmostEqual(component.positionOffset[1], 0.01237, places = 6)
-        self.assertTrue(component.offsetOnlyWithGameFace)
-
-        config = FRB.GIMIMergeFixerConfig()
-        self.assertEqual(config.sideMeshes, [])
-        self.assertFalse(config.texFxGuardUnreached)
-        config.sideMeshes = ["ib_face"]
-        config.texFxGuardUnreached = True
-        self.assertEqual((config.sideMeshes, config.texFxGuardUnreached), (["ib_face"], True))
-
     def test_mergeComponentFiles_positionLineEdit(self):
         files = FRB.VGMergeComponentFiles(FRB.VGMergeComponentSpec("Eye", FRB.VGRemap({})))
         self.assertIsNone(files.positionLineEdit)
@@ -145,19 +128,6 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         out = FRB.SideMeshes.build(back, FRB.Hashes(), "NeuvilletteMelusent", None, ["ib_face", "ib_headupper"], "Neuvillette", None)
         self.assertIn("hash = 8559c8e2", out)
         self.assertEqual(FRB.SideMeshes.build(back, FRB.Hashes(), "NeuvilletteMelusent", None, [], "Neuvillette", None), "")
-
-    def test_mergeFixerConfig_componentModTypeName(self):
-        component = FRB.GIMIMergeFixerConfig.Component()
-        self.assertEqual(component.modTypeName, "")
-        component.name = ""
-        component.modTypeName = "NeuvilletteMelusentMain"
-        self.assertEqual((component.name, component.modTypeName), ("", "NeuvilletteMelusentMain"))
-
-    def test_mergeFixerConfig_texcoordStride(self):
-        config = FRB.GIMIMergeFixerConfig()
-        self.assertEqual(config.texcoordStride, 0)
-        config.texcoordStride = 20
-        self.assertEqual(config.texcoordStride, 20)
 
     def _component(self, name, texcoordStride, fill):
         spec = FRB.VGMergeComponentSpec(name, FRB.VGRemap({0: 5}))

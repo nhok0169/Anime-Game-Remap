@@ -79,6 +79,44 @@ class GIMIClassicFixerTest(BaseUnitTest):
         FRB.RegRemove(FRB.TexRegLayout.removeNormalMap(["ps-t0", "ps-t1"])).edit(part, "root", None)
         self.compareList(part.entries(), [("ps-t1", "ResourceBodyDiffuse")])
 
+    def test_TexRegLayout_Roles_of(self):
+        roles = FRB.TexRegLayout.fixLibraryRoles(True)
+        self.assertEqual([roles.of(r) for r in ("normalmap", "diffuse", "lightmap", "shadowramp")], ["ps-t0", "ps-t1", "ps-t2", ""])
+
+    def test_TexRegLayout_roleOf_byNamePrecedence(self):
+        roleOf = FRB.TexRegLayout.roleOf
+        self.assertEqual([roleOf("ResourceBodyNormalMap"), roleOf("ResourceBodyLightMap"), roleOf("ResourceBodyDiffuse"),
+                          roleOf("ResourceBodyDiffuseLightMapRemapTex"), roleOf("ResourceShadowRamp")],
+                         ["normalmap", "lightmap", "diffuse", "lightmap", None])
+
+    def test_TexRegLayout_read_theGamesOrderIsTheNormalMapLayout_namesBelieved(self):
+        # a mod dumped from the game: light map / normal map / diffuse at ps-t0 / ps-t1 / ps-t2 -- it binds ps-t2
+        reading = FRB.TexRegLayout.read([("ps-t0", "ResourceBodyLightMap"), ("ps-t1", "ResourceBodyNormalMap"),
+                                         ("ps-t2", "ResourceBodyDiffuse")], False)
+        self.assertEqual((reading.normalMap, reading.named, reading.roles.diffuse), (True, True, "ps-t1"))
+
+    def test_TexRegLayout_read_aDiffuseAtPsT0IsThePlainLayout(self):
+        reading = FRB.TexRegLayout.read([("ps-t0", "ResourceBodyDiffuse"), ("ps-t1", "ResourceBodyLightMap")], True)
+        self.assertEqual((reading.normalMap, reading.named, reading.roles.lightMap), (False, True, "ps-t1"))
+
+    def test_TexRegLayout_read_aDiffuseAtPsT1IsTheNormalMapLayout(self):
+        # a normal-map slot leaving its light map to the game
+        reading = FRB.TexRegLayout.read([("ps-t0", "ResourceBodyNormalMap"), ("ps-t1", "ResourceBodyDiffuse")], False)
+        self.assertEqual((reading.normalMap, reading.named), (True, True))
+
+    def test_TexRegLayout_read_namesThatSayNothing_takeTheDefault_andAreNotBelieved(self):
+        bindings = [("ps-t0", "ResourceTex0"), ("ps-t1", "ResourceTex1")]
+        self.assertEqual([(r.normalMap, r.named) for r in (FRB.TexRegLayout.read(bindings, True), FRB.TexRegLayout.read(bindings, False))],
+                         [(True, False), (False, False)])
+
+    def test_TexRegLayout_read_twoBindingsOfOneRole_areNotBelieved(self):
+        reading = FRB.TexRegLayout.read([("ps-t0", "ResourceBodyDiffuse"), ("ps-t1", "ResourceBodyDiffuse2")], True)
+        self.assertFalse(reading.named)
+
+    def test_TexRegLayout_read_noBindings_theDefault_notBelieved(self):
+        reading = FRB.TexRegLayout.read([], True)
+        self.assertEqual((reading.normalMap, reading.named, reading.roles.normalMap), (True, False, "ps-t0"))
+
     # ================== what a list reads ==================
 
     def test_isFixLibraryCall_ignoresCaseAndSpaces(self):

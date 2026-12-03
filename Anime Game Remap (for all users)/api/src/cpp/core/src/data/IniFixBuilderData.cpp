@@ -309,15 +309,10 @@ namespace AGRemapCore {
 
                 // ===== Yelan @ toVersion 6.1 =====
                 //
-                // THREE rows for one source: the target skin is three components, each a fix
-                // target of its own (ModTypeId::YelanTranquilBody etc.) so the naming, the hash
-                // remap and the merge all work unchanged. See makeGIMIComponentFixer.
+                // ONE row for the skin of three components: the classic list split onto it
+                // (GIMIClassicFixer::Table::splitInto).
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Yelan),
-                  "6.1", ModTypeIdTools::getName(ModTypeId::YelanTranquilBody)}, IniFixBuilderFuncs::yelanTranquilBody6_1()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Yelan),
-                  "6.1", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang)}, IniFixBuilderFuncs::yelanTranquilBang6_1()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Yelan),
-                  "6.1", ModTypeIdTools::getName(ModTypeId::YelanTranquilEye)}, IniFixBuilderFuncs::yelanTranquilEye6_1()},
+                  "6.1", ModTypeIdTools::getName(ModTypeId::YelanTranquil)}, IniFixBuilderFuncs::yelanTranquil6_1()},
 
                 // ===== WuWa: Sanhua -> SanhuaExorcist @ toVersion 2.5 (2026-09-19) =====
                 //
@@ -384,19 +379,12 @@ namespace AGRemapCore {
                   "6.1", ModTypeIdTools::getName(ModTypeId::Yelan)}, IniFixBuilderFuncs::yelanTranquilToYelan6_1()},
 
                 // ===== Bennett @ toVersion 6.1 (2026-09-15) =====
-                // TWO rows where Yelan has three, one per target COMPONENT that actually receives
-                // geometry: each of BennettAdventure's components is a fix target of its own
-                // (ModTypeId::BennettAdventureBody etc.), so the naming, the hash rows and the index
-                // rows are all keyed by the component rather than by the skin.
                 //
-                // NO Bang row, deliberately. Bennett has no hair bone, so his forward Bang
-                // vertex-group row is empty and a Bang fixer would draw nothing -- his hair arrives
-                // through the Body component instead. See BennettFixer.cpp's closing note for what
-                // that leaves unhandled.
+                // ONE row for the skin of three components: the classic list split onto it
+                // (GIMIClassicFixer::Table::splitInto). Her Bang is hidden, not remapped onto: Bennett
+                // has no hair bone, so his hair arrives through her Body.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Bennett),
-                  "6.1", ModTypeIdTools::getName(ModTypeId::BennettAdventureBody)}, IniFixBuilderFuncs::bennettAdventureBody6_1()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Bennett),
-                  "6.1", ModTypeIdTools::getName(ModTypeId::BennettAdventureEye)}, IniFixBuilderFuncs::bennettAdventureEye6_1()},
+                  "6.1", ModTypeIdTools::getName(ModTypeId::BennettAdventure)}, IniFixBuilderFuncs::bennettAdventure6_1()},
 
                 // ===== BennettAdventure @ toVersion 6.1 (2026-09-15) =====
                 // ONE row, and one .ini group out: the merge is keyed by the SKIN rather than
@@ -405,24 +393,19 @@ namespace AGRemapCore {
                   "6.1", ModTypeIdTools::getName(ModTypeId::Bennett)}, IniFixBuilderFuncs::bennettAdventureToBennett6_1()},
 
                 // ===== Citlali @ toVersion 6.7 (2026-09-21) =====
-                // THREE rows, one per target component: her hair has bones of its own, so the
-                // skin's Bangs receives geometry (unlike BennettAdventure's). At 6.7 because the
-                // skin's hashes are filed there -- fixing to an earlier version would find none.
+                // ONE row for the skin of three components: the classic list split onto it
+                // (GIMIClassicFixer::Table::splitInto). Her hair has bones of its own, so the skin's
+                // Bangs receives geometry (unlike BennettAdventure's). At 6.7 because the skin's hashes
+                // are filed there -- fixing to an earlier version would find none.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Citlali),
-                  "6.7", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBody)}, IniFixBuilderFuncs::citlaliWhisperofStarsBody6_7()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Citlali),
-                  "6.7", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBangs)}, IniFixBuilderFuncs::citlaliWhisperofStarsBangs6_7()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Citlali),
-                  "6.7", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsEyes)}, IniFixBuilderFuncs::citlaliWhisperofStarsEyes6_7()},
+                  "6.7", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStars)}, IniFixBuilderFuncs::citlaliWhisperofStars6_7()},
 
                 // ===== Charlotte @ toVersion 6.7 (2026-09-23) =====
-                // TWO rows, onto the skin's Body and Eyes. Her fringe is on her head bone, so no
-                // forward vertex-group row reaches the Bangs, and the skin's Camera is an accessory
-                // rather than part of her: both are hidden by the Body fixer's config instead.
+                // ONE row for the skin of four components: the classic list split onto its Body and Eyes.
+                // Her fringe is on her head bone, so no forward vertex-group row reaches the Bangs, and the
+                // skin's Camera is an accessory rather than part of her: both are hidden.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Charlotte),
-                  "6.7", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBody)}, IniFixBuilderFuncs::charlotteHurlockBody6_7()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Charlotte),
-                  "6.7", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockEyes)}, IniFixBuilderFuncs::charlotteHurlockEyes6_7()},
+                  "6.7", ModTypeIdTools::getName(ModTypeId::CharlotteHurlock)}, IniFixBuilderFuncs::charlotteHurlock6_7()},
 
                 // ===== CitlaliWhisperofStars @ toVersion 6.7 (2026-09-22) =====
                 //
@@ -441,17 +424,10 @@ namespace AGRemapCore {
                  IniFixBuilderFuncs::charlotteHurlockToCharlotte6_7()},
 
                 // ===== Neuvillette @ toVersion 6.3 (2026-09-25) =====
-                // FOUR rows, one per target component, the Eye LAST: its fixer owns the hidden
-                // components and the TexFx guards and has to run after the other three. At 6.3 because
-                // the skin's hashes are filed there.
+                // ONE row for the skin of four components: the classic list split onto it
+                // (GIMIClassicFixer::Table::splitInto). At 6.3 because the skin's hashes are filed there.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Neuvillette),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentMain)}, IniFixBuilderFuncs::neuvilletteMelusentMain6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Neuvillette),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentCoat)}, IniFixBuilderFuncs::neuvilletteMelusentCoat6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Neuvillette),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentBang)}, IniFixBuilderFuncs::neuvilletteMelusentBang6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Neuvillette),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentEye)}, IniFixBuilderFuncs::neuvilletteMelusentEye6_3()},
+                  "6.3", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusent)}, IniFixBuilderFuncs::neuvilletteMelusent6_3()},
 
                 // ===== Yaoyao @ toVersion 6.3 (2026-09-27) =====
                 // THREE rows, one per target component, the Eye LAST: its fixer owns the hidden components

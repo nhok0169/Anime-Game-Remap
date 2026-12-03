@@ -36,9 +36,6 @@ namespace AGRemapCore {
         // character here invents. A normal map is a direction field, so the colour IS the data:
         // inventing the wrong one tilts every surface normal on the model, and nothing reports it.
 
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
     }
 
 
@@ -60,8 +57,6 @@ namespace AGRemapCore {
         S::Table t{};
         t.splits = S::oneToOne({"head", "body", "dress"});
 
-        t.removeRegs = {{"head", reflectionKeys("Head")},
-                       {"body", reflectionKeys("Body")}};
         // GUARDED remaps: the pure-Python says KeyRemapData.build([(..., _remapIsLightMap)],
         // keepKeyWithoutRemap = True), which is this shape -- move the register only where its
         // value still looks like a lightmap, and leave the key alone where it does not. That is
@@ -110,12 +105,9 @@ namespace AGRemapCore {
         S::Table t{};
         t.splits = S::oneToOne({"head", "body", "dress"});
 
-        t.removeRegs = {{"head", reflectionKeys("Head")},
-                       {"body", reflectionKeys("Body")},
-                       // Kirara's dress does not read ps-t2; this skin's binds one.
+        t.removeRegs = {// Kirara's dress does not read ps-t2; this skin's binds one.
                        {"dress", [] {
-                            std::vector<GIMIClassicFixer::RegRef> keys = reflectionKeys("Dress");
-                            keys.push_back("ps-t2");
+                            std::vector<GIMIClassicFixer::RegRef> keys = {"ps-t2"};
                             return keys;
                         }()}};
         t.removeFixCallPaths = {IniKeywords::TexFxTransparency0};

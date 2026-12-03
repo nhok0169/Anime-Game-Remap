@@ -17,6 +17,7 @@
 #include <array>
 #include <cstdint>
 #include <string>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -75,13 +76,18 @@ namespace AGRemapCore {
      This class inherits from :cpp:class:`AGRemapCore::RemapIniGroupedResource`
 
      A group that SPLITS an index buffer by a texture: a triangle is TAKEN when its centroid's UV lands on a texel whose
-     :cpp:member:`IbSplitConfig::channel` is in one of :cpp:member:`IbSplitConfig::ranges`, and the group writes the taken
-     triangles (:cpp:member:`IbSplitConfig::taken`) or the others of its index buffer member -- the member the fix writes (an
+     :cpp:member:`IbSplitConfig::channel` is in one of :cpp:member:`IbSplitConfig::ranges`, and the group writes its index buffer
+     member with only the taken triangles (:cpp:member:`IbSplitConfig::taken`), or only the others, drawn -- the member the fix writes (an
      :cpp:class:`IniFixResource` with a :cpp:member:`IniFixResource::fixedPath`), read from its
      :cpp:member:`IniResource::srcPath` and written at 32 bits an index whatever the source's width (its ``format``). A split
      is two groups over one index buffer, one writing each half: one slot of a skin drawn as two surfaces the target shades in
      different draws is the case -- LumineHeaven's ``Head`` holds her back hair and her sleeves, told apart by the light map
      band under them :raw-html:`<br />` :raw-html:`<br />`
+
+     Every triangle keeps its place: one the group does not write is written DEGENERATE (its first index three times, which
+     draws nothing), so each half holds as many indices as the source and a draw range written over the source --
+     ``drawindexed = <count>, <first>, 0``, a mod's toggled part -- draws that half's triangles of the same range
+     :raw-html:`<br />` :raw-html:`<br />`
 
      The UVs are the first of :cpp:member:`IbSplitConfig::uvElement` in the member of :cpp:member:`IbSplitConfig::texcoordType`,
      read through :cpp:member:`IbSplitConfig::texcoordLayout`, and the texels those of the member of
@@ -115,15 +121,16 @@ namespace AGRemapCore {
              * @param members The group's members
              * @param config How it splits
              *
-             * @return ``(taken, rest)``: how many triangles the test took and left. ``(0, 0)`` when there was nothing to split
+             * @return ``(taken, rest)``: how many triangles the test took and left -- ``(0, 0)`` for an index buffer with no
+             *     triangles, which is written empty. None when the index buffer cannot be read, and nothing is written
              */
-            static std::pair<std::size_t, std::size_t> split(const std::vector<IniResource*>& members, const IbSplitConfig& config);
+            static std::optional<std::pair<std::size_t, std::size_t>> split(const std::vector<IniResource*>& members, const IbSplitConfig& config);
 
         protected:
             /**
              * @brief Splits the index buffer -- see #split
              *
-             * @return Whether it was written
+             * @return Whether it wrote the half: ``false`` only for an index buffer it cannot read
              */
             bool _fix() override;
     };

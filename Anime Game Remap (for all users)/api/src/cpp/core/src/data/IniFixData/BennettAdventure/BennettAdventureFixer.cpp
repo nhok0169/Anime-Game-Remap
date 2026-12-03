@@ -33,7 +33,6 @@ namespace AGRemapCore {
         // NO band moves: her pale ramp sits at 176-178 and his hair band at 0, but band 0 is the default a lazy or ported mod
         // leaves everything on and his own band 0 is his hair-and-dark-cloth band, so a move onto it needs a diffuse gate
         // nobody has measured for this pair. A wrong move is not a no-op
-        t.faceReg = "ps-t1";
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return GIMIClassicFixer::fixer(std::move(t));

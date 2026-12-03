@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "AGRemapCore/data/IniFixBuilderData.h"
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/model/files/BufFile.h"
 #include "AGRemapCore/model/iniresources/VGSplitGroupResource.h"
@@ -61,6 +62,8 @@ namespace AGRemapCore {
      declareDownloads  each game file in the parser's :cpp:member:`GIMIClassicParser::FilesVar`, declared and fetched
                        (:cpp:class:`ResRegCollect` + :cpp:class:`FileDownloadCreate`), then each resource in its
                        :cpp:member:`GIMIClassicParser::AdoptedRefsVar` (:cpp:class:`GraphCreate`)
+     faceRows          what the mod writes for its face, each line with the ``if`` it sits under (:cpp:class:`GraphCollect`)
+     faceMoves         whether the face's diffuse sits where GI 6.x reads its light map (:cpp:func:`TemplateFixer::faceMoves`)
      split             each source object's graph moved to its targets (:cpp:class:`GraphGroupRemap`) -- when some source
                        object becomes another or several targets; otherwise it moves nothing
      blendRemap        the blend buffer onto the target's vertex groups (:cpp:class:`VGRemapBlendReplace`)
@@ -68,6 +71,7 @@ namespace AGRemapCore {
      texEdit           one step per #Table::texEdits entry (:cpp:class:`TexReplace`)
      firstIndex        each target object's ``match_first_index``, the target's (:cpp:class:`RegNewVals`)
      removeRegs        #Table::removeRegs (:cpp:class:`RegRemove`)
+     reflectionKeys    GIMI's old reflection keys (:cpp:func:`TemplateFixer::reflectionKeys`), off each drawn object
      srcRemoveRegs     #Table::srcRemoveRegs, keyed by the source object a target came from
      removeFixCalls    the mod's own ``ORFix`` / ``NNFix`` calls and #Table::removeFixCallPaths (:cpp:class:`RegRemove`)
      remapRegs         #Table::remapRegs (:cpp:class:`RegRemap`)
@@ -78,7 +82,8 @@ namespace AGRemapCore {
      fixCalls          each drawn object's fix library calls (#Table::fixCalls; ``NNFix`` for an object it does not name)
      remapHashes       every ``hash`` the target's (:cpp:class:`RegAssetRemap`)
      newVals           #Table::newVals (:cpp:class:`RegNewVals`)
-     faceSwap          the face's ``ps-t0`` and ``ps-t1`` swapped: GI 6.x reads its diffuse at ``ps-t1``
+     faceSwap          the face's diffuse and light map registers swapped, where ``faceMoves`` says the mod's face is in
+                       the older order (GI 6.x reads its diffuse at ``ps-t1``)
      texAdd            one step per #Table::texAdds entry (:cpp:class:`TexCreate`)
      ================= =================================================================================================
 
@@ -195,6 +200,38 @@ namespace AGRemapCore {
                 std::unordered_map<long long, std::vector<std::pair<long long, double>>> splitGroups; //!< ``bufferMerge``: its groups whose weight is shared between several target bones (:cpp:member:`VGMergeComponentSpec::splitGroups`)
             };
 
+            /**
+             * @brief
+             @rst
+             One component of a SKIN the classic character is split onto (see :cpp:member:`Table::splitInto`): the slot it
+             draws the mod through. It draws every source object it keeps a triangle of, which the split decides off the
+             mod's own files
+             @endrst
+             */
+            struct SplitComponent {
+                std::string name;              //!< the component, eg. ``"Body"``
+                std::string modTypeName;       //!< the mod type name its hashes and vertex groups are filed under, eg. ``"YelanTranquilBody"``
+                std::string slot;              //!< the slot it draws the mod through, eg. ``"C"``
+                std::string index;             //!< the slot's ``match_first_index`` (the skin's slot indices are not in the index table: see ``IndexData``)
+                bool negativeIndex = false;    //!< it draws every vertex of the mod, each bone of another component a sentinel (:cpp:member:`VGComponentSpec::negativeIndex`)
+                bool normalMap = false;        //!< its slot reads ``ORFix``'s layout, a normal map at ``ps-t0``; else ``NNFix``'s
+                bool face = false;             //!< it carries the face
+                int texcoordStride = 0;        //!< the width, in bytes, its split texcoord is written at -- each line resized to it before :cpp:member:`Table::splitTexcoordLine`, and its section's ``stride`` saying so; ``0``, the mod's own
+                std::vector<std::string> registers; //!< the texture registers its slot reads: every other ``ps-t`` binding of the slot removed, each kept one bound once (:cpp:class:`RegRestrict`); empty, every binding kept
+                std::map<std::string, std::pair<std::string, std::string>> objSlots; //!< an object it draws through ANOTHER of its slots: the object, and that slot and its ``match_first_index`` -- else #slot and #index
+                std::optional<Offset> offset;  //!< ``bufferSplit``: where its split position is moved to the target's height (one moved only with the game's face stays where the mod hides that face: the decision ``skipsGameFace``); empty, not moved
+                std::unordered_map<long long, long long> standIns; //!< ``bufferSplit``: a source group it does not own, onto the bone of its own that stands in for it (:cpp:member:`VGComponentSpec::secondary`); a group its own row maps is left to the row
+                std::size_t overlapRings = 0;  //!< ``bufferSplit``: how many rings of its neighbours' triangles it draws as well, to cover a seam that opens as the skin poses (:cpp:member:`VGComponentSpec::overlapRings`)
+                std::unordered_map<long long, std::vector<std::pair<long long, double>>> splitGroups; //!< ``bufferSplit``: source groups whose weight it shares among several of its bones (:cpp:member:`VGComponentSpec::splitGroups`)
+                std::vector<VGPushAway> pushAway; //!< ``bufferSplit``: its vertices pushed away from a point by their weight share on each push's groups (:cpp:member:`VGSplitGroupConfig::pushAway`)
+                std::optional<std::string> vgComponent; //!< the component its vertex group rows name as their target (eg. ``""``, a skin's unnamed main mesh); empty, #name
+                std::vector<std::string> mirroredObjs; //!< ``bufferSplit``: the source objects whose triangles it also draws mirrored, a back face for single-layer cloth its shader lights from inside (:cpp:member:`VGComponentSpec::mirroredIbs`)
+                float mirrorOffset = 0.005f;   //!< ``bufferSplit``: how far a mirrored twin sits behind its triangle (:cpp:member:`VGSplitGroupConfig::mirrorOffset`)
+                float mirrorBackedReach = 0.0f; //!< ``bufferSplit``: a triangle with a layer facing the other way within this reach behind it gets no twin (:cpp:member:`VGComponentSpec::mirrorBackedReach`); ``0``, every triangle one
+                bool dropTexFx = false;        //!< ``dropTexFx``: its slots lose the mod's `TexFx`_ calls and its ``ps-t69`` / ``ps-t70``, which its shaders do not serve
+                float seeThrough = 0.0f;       //!< ``seeThrough``: the opacity a draw the mod's `TexFx`_ mask marks see-through is blended at, through a ``CustomShader`` of its own; ``0``, none
+            };
+
             struct TexAdd {
                 std::string obj;
                 std::string reg;
@@ -212,7 +249,7 @@ namespace AGRemapCore {
              */
             struct Table {
                 Splits splits;                                  //!< the source's drawn objects onto the target's (:cpp:func:`oneToOne` when each stays itself)
-                std::vector<std::string> hiddenObjs = {"face"}; //!< the objects whose own `sections`_ the fix comments out, its copy replacing them (:cpp:member:`GIMIFixer::hiddenModObjs`)
+                std::vector<std::string> hiddenObjs = {GIMISteps::FaceObj}; //!< the objects whose own `sections`_ the fix comments out, its copy replacing them (:cpp:member:`GIMIFixer::hiddenModObjs`)
                 std::string copyPreamble;                       //!< what a generated copy of the ``.ini`` opens with (:cpp:member:`GIMIFixer::copyPreamble`)
                 BufFile::Filter positionEdit;                   //!< ``positionEdit``: each line of the position buffer edited, or empty for none
                 std::vector<TexEdit> texEdits;                  //!< ``texEdit``: the textures edited, in order
@@ -229,7 +266,9 @@ namespace AGRemapCore {
                  * @brief
                  @rst
                  A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order (the first takes vertex offset
-                 0) -- in place of #splits. Its list is ``Tools/Misc/Prototypes/yelanList.py``'s fixer step for step: the
+                 0) -- in place of #splits. Its list carries every step a skin's pair may need, each switched by the table; the skin
+                 lists in ``Tools/Misc/Prototypes`` (``yelanList.py`` ...) each carry the steps their own pair needs, under
+                 the same names and in this order: the
                  decisions off the mod's lines beside the parser's (:cpp:class:`GIMIClassicParser`'s ``targetNormalMap``,
                  ``normalLayout``, ``byName``, ``fetched`` ...), the game files it fetched declared, every slot onto the
                  target's layout, the light map bands (#bands), the components' buffers MERGED into one set
@@ -239,16 +278,46 @@ namespace AGRemapCore {
                  @endrst
                  */
                 std::vector<Component> components;
-                std::vector<MaterialBandRemapFilter::Band> bands; //!< ``lightMaps``: the skin's light map bands onto the target's; empty for none
-                std::map<std::string, std::vector<TexEditor::Filter>> diffuseEdits; //!< ``diffuseEdits``: a skin's diffuse edited, per TARGET object it is drawn through, by these filters in order; empty for none
-                std::string faceReg = "ps-t1";                  //!< where the target reads the face diffuse
+                /**
+                 * @brief
+                 @rst
+                 The skin of several components the source is SPLIT onto, one fixer for the whole skin -- in place of
+                 #splits. Each of #splitObjs goes in an ``.ini`` of its own (the first the mod's file, each later one a copy),
+                 moved onto the slot of every component drawing it; the mod's buffers are split per component and per state
+                 of its toggles (:cpp:class:`ResGroupCollect` + :cpp:class:`VGSplitGroupResource`). The list's steps, in order:
+                 the decisions (``fixRows``, ``faceMoves``, ``skipsGameFace``, ``noBuffers``, ``undrawn``, ``unkept`` and ``unkept <component>``
+                 -- the objects each component keeps no triangle of, read off the split of the mod's files --, ``hidden``,
+                 ``normalLayout``, ``plainLayout``, ``callsLibrary``, ``byName`` -- the objects whose bindings' resource names
+                 each say one distinct role --, ``seeThrough`` -- the draws a component's #SplitComponent::seeThrough blends --),
+                 ``overrides`` (each recolour by texture hash's own section:
+                 the parser bound it on its object), ``writeNothing``, ``declareDownloads``, ``split``,
+                 ``unkept`` (each component's graphs out of the files of the objects it keeps nothing of), ``byName`` (each binding
+                 a resource name places onto its register), ``texEdits`` (#bands, then #diffuseEdits), ``shift``, ``normalMap``,
+                 ``texFxLayout``, ``dropTexFx``, ``bufferSplit``, ``kept`` / ``draw``, ``seeThrough``, ``drawRanges``,
+                 ``seeThroughShaders``, ``trim``, ``firstIndex``, ``draws``, ``reflectionKeys``, ``removeFixCalls``, ``fixCalls``,
+                 ``remapHashes`` and ``renames`` (#sideMeshes among them), ``faceSwap``, ``hide`` and ``undrawnCopies``. The
+                 `Python`_ lists ``Tools/Misc/Prototypes/yelanTranquilList.py``, ``bennettToAdventureList.py``,
+                 ``charlotteToHurlockList.py``, ``citlaliToWhisperList.py`` and ``neuvilletteToMelusentList.py`` are this list
+                 for five skins. Empty for any other fix
+                 @endrst
+                 */
+                std::vector<SplitComponent> splitInto;
+                std::vector<std::string> splitObjs;             //!< ``splitInto``: the source's drawn objects, in draw order
+                VGSplitGroupConfig::LineEdit splitTexcoordLine; //!< ``splitInto``: each line of a component's split texcoord edited (:cpp:func:`VGComponentSplit::fitTexcoordLine`), or empty for none
+                Colour flatNormalMap = Colour(55, 55, 255, 255); //!< ``splitInto``: the flat normal map made for a component whose slot reads one
+                bool splitDetectLayout = false;                 //!< ``splitInto``: the source's own sections may already be on the normal-map layout (a file at ``ps-t2``): such a section keeps its layout and its own ``ORFix`` on a slot reading one, and is moved down a register, its normal map dropped, on a slot that does not. Else every section is on the plain layout
+                std::vector<std::string> bandObjs;              //!< ``splitInto``: the source objects whose light map takes #bands; empty, every one
+                std::vector<std::string> splitHidden;           //!< ``splitInto``: the skin's components (mod type names) whose own draw is hidden whatever the mod draws -- components no vertex of the source reaches
+                std::map<std::string, std::vector<std::string>> splitGuards; //!< ``splitInto``: per skin component (mod type name), its slots (``match_first_index``) nothing lands on: where the mod calls `TexFx`_, each withdraws the request the mod's draw made, which that slot's own outline draw would serve
+                std::vector<MaterialBandRemapFilter::Band> bands; //!< ``lightMaps`` (with #splitInto, ``texEdits``): the skin's light map bands onto the target's; empty for none
+                std::map<std::string, std::vector<TexEditor::Filter>> diffuseEdits; //!< ``diffuseEdits`` (with #splitInto, ``texEdits``): a skin's diffuse edited, per TARGET object it is drawn through (with #splitInto, per SOURCE object), by these filters in order; empty for none
+                std::string faceReg = TemplateFixer::faceDiffuseReg();  //!< where the target reads the face diffuse
                 int positionStride = 40;                        //!< the byte size of one position vertex
                 int blendStride = 32;                           //!< the byte size of one blend vertex
                 int texcoordStride = 0;                         //!< ``bufferMerge``: the TARGET's texcoord stride, the merged texcoord's; 0, the widest component's
                 long long texcoordPadFrom = -1;                 //!< ``bufferMerge``: where a widened texcoord line's padding is copied from (a byte offset into it); -1, zeros
-                std::vector<std::string> sideMeshes;            //!< a skin's side meshes (unskinned draws of no mod object), by hash type: a mod's section on one is carried onto the target's (the parser's table names them too)
-                std::vector<std::string> texFxGuards;           //!< the target's objects no slot lands on, guarded where the mod calls TexFx: its outline draw would serve the pending request by drawing its whole ib
-                std::vector<std::pair<std::string, std::string>> notOutlined; //!< ``outlineGates``: the slots, as (component, slot), drawn only outside the target's outline pass (``if vs != `` :cpp:member:`IniKeywords::ORFixOutlineFilter`) -- a skin slot its own outline shaders draw, which the target's would draw wrong
+                std::vector<std::string> sideMeshes;            //!< a skin's side meshes (unskinned draws of no mod object), by hash type: a mod's section on one is carried onto the target's hash, under the fix's name (the parser's table names them too)
+                std::vector<std::pair<std::string, std::string>> notOutlined; //!< ``outlineGate``: the slots, as (component, slot), drawn only outside the target's outline pass (``if vs != `` :cpp:member:`IniKeywords::ORFixOutlineFilter`) -- a skin slot its own outline shaders draw, which the target's would draw wrong
             };
 
             GIMIClassicFixer() = delete;
@@ -257,6 +326,16 @@ namespace AGRemapCore {
              * @brief The fixer factory of 'table': a :cpp:class:`TemplateFixer` running the list above over it
              */
             static IniFixBuilder::Factory fixer(Table table);
+
+            /**
+             * @brief
+             @rst
+             The elements of a GI texcoord buffer of 'stride' bytes a vertex, in order, as an
+             :cpp:member:`IbSplitConfig::texcoordLayout`: a colour (``COLOR``, ``R8G8B8A8_UNORM``) and the UVs
+             (``TEXCOORD``, ``R32G32_FLOAT``), and past 12 bytes a second UV set (``TEXCOORD1``)
+             @endrst
+             */
+            static std::vector<std::pair<std::string, std::string>> texcoordLayout(int stride);
 
             /**
              * @brief

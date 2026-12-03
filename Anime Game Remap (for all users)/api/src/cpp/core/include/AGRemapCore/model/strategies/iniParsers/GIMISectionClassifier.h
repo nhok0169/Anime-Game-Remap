@@ -35,6 +35,7 @@
 
 
 namespace AGRemapCore {
+    class IniFile;
 
     /**
      * @brief
@@ -335,6 +336,48 @@ namespace AGRemapCore {
              * @return The mod object
              */
             std::optional<ModObj> hashOnlyModObj(const V& hash) const;
+
+            /**
+             * @brief
+             @rst
+             Whether the ``.ini`` file 'ini' binds a buffer itself: a `section`_ whose ``hash`` identifies ALONE
+             (#hashOnlyModObj) an object named 'obj' -- eg. a component's ``position`` -- reaching a 'reg' binding (eg.
+             ``vb0``) through its `sections`_
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             * @param obj The object's name, the second half of a mod object, eg. ``"position"``
+             * @param reg The register the buffer is bound at, eg. ``"vb0"``
+             *
+             * @return Whether it binds it
+             */
+            bool bindsBuffer(IniFile& ini, const std::string& obj, const K& reg) const;
+
+            /**
+             * @brief
+             @rst
+             Whether the ``.ini`` file 'ini' binds the character's position buffer itself: #bindsBuffer of a ``position``
+             object at ``vb0``
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             *
+             * @return Whether it binds it
+             */
+            bool bindsPosition(IniFile& ini) const;
+
+            /**
+             * @brief
+             @rst
+             Whether a file linked to the ``.ini`` file 'ini' (:cpp:func:`IniFile::linkedInis`) binds the character's
+             position buffer (#bindsPosition)
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             *
+             * @return Whether a linked file binds it; ``false`` for a file with no linked files
+             */
+            bool linkedBindsPosition(IniFile& ini) const;
 
             /**
              * @brief

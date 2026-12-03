@@ -65,6 +65,49 @@ class GIMIClassicFixerTest(BaseUnitTest):
         roles = FRB.TexRegLayout.fixLibraryRoles(False)
         self.assertEqual((roles.normalMap, roles.diffuse, roles.lightMap), ("", "ps-t0", "ps-t1"))
 
+    def test_TexRegLayout_registers_theNormalMapLayoutsInOrder(self):
+        self.compareList(FRB.TexRegLayout.registers(), ["ps-t0", "ps-t1", "ps-t2"])
+
+    def test_TexRegLayout_shift_ontoPlain_dropsTheNormalMapAndMovesDown(self):
+        shift = FRB.TexRegLayout.shift(FRB.TexRegLayout.fixLibraryRoles(True), FRB.TexRegLayout.fixLibraryRoles(False))
+        self.compareList(shift.removed, ["ps-t0"])
+        self.compareList(shift.moves, [("ps-t1", "ps-t0"), ("ps-t2", "ps-t1")])
+
+    def test_TexRegLayout_shift_ontoNormalMap_aRotation(self):
+        plain = FRB.TexRegLayout.fixLibraryRoles(False)
+        shift = FRB.TexRegLayout.shift(FRB.TexRegLayout.Roles("ps-t2", plain.diffuse, plain.lightMap), FRB.TexRegLayout.fixLibraryRoles(True))
+        self.compareList(shift.removed, [])
+        self.compareList(shift.moves, [("ps-t0", "ps-t1"), ("ps-t1", "ps-t2"), ("ps-t2", "ps-t0")])
+
+    def test_TexRegLayout_shift_sameLayout_movesNothing(self):
+        shift = FRB.TexRegLayout.shift(FRB.TexRegLayout.fixLibraryRoles(True), FRB.TexRegLayout.fixLibraryRoles(True))
+        self.compareList(shift.removed, [])
+        self.compareList(shift.moves, [])
+
+    def test_texcoordLayout_aSecondUVSetPast12Bytes(self):
+        self.compareList(FRB.GIMIClassicFixer.texcoordLayout(12), [("COLOR", "R8G8B8A8_UNORM"), ("TEXCOORD", "R32G32_FLOAT")])
+        self.compareList(FRB.GIMIClassicFixer.texcoordLayout(20), [("COLOR", "R8G8B8A8_UNORM"), ("TEXCOORD", "R32G32_FLOAT"),
+                                                                   ("TEXCOORD1", "R32G32_FLOAT")])
+
+    def test_TexRegLayout_roleNames_areWhatRolesOfReads(self):
+        roles = FRB.TexRegLayout.fixLibraryRoles(True)
+        L = FRB.TexRegLayout
+        self.assertEqual((L.NormalMap, L.Diffuse, L.LightMap), ("normalmap", "diffuse", "lightmap"))
+        self.assertEqual((roles.of(L.NormalMap), roles.of(L.Diffuse), roles.of(L.LightMap)), ("ps-t0", "ps-t1", "ps-t2"))
+        self.assertEqual(L.roleOf("ResourceBodyLightMap"), L.LightMap)
+
+    def test_TexRegLayout_read_aRegisterAs3DMigotoReadsIt(self):
+        reading = FRB.TexRegLayout.read([(" PS-T0", "ResourceBodyDiffuse"), ("Ps-T1", "ResourceBodyLightMap")], False)
+        self.compareList(reading.regs, ["ps-t0", "ps-t1"])
+        self.assertTrue(reading.bindsRole(FRB.TexRegLayout.Diffuse, "ps-t0", "ResourceBodyDiffuse"))
+        self.assertFalse(reading.normalMap)
+
+    def test_IniKeywords_Vb2(self):
+        self.assertEqual(FRB.IniKeywords.Vb2, "vb2")
+
+    def test_faceLightMapReg(self):
+        self.assertEqual(FRB.GIMIFixer.faceLightMapReg(), "ps-t0")
+
     def test_TexRegLayout_byName_movesEachBindingToItsNamesRegister(self):
         # a mod dumped from the game binds light map / normal map / diffuse at ps-t0 / ps-t1 / ps-t2
         part = FRB.IfContentPart({"ps-t0": [(0, "ResourceBodyLightMap")], "ps-t1": [(1, "ResourceBodyNormalMap")],
@@ -78,6 +121,23 @@ class GIMIClassicFixerTest(BaseUnitTest):
         part = FRB.IfContentPart({"ps-t0": [(0, "ResourceBodyNormalMap")], "ps-t1": [(1, "ResourceBodyDiffuse")]}, 0)
         FRB.RegRemove(FRB.TexRegLayout.removeNormalMap(["ps-t0", "ps-t1"])).edit(part, "root", None)
         self.compareList(part.entries(), [("ps-t1", "ResourceBodyDiffuse")])
+
+    def test_TexRegLayout_Reading_bindsRole_byNameWhereTheNamesAreBelieved(self):
+        reading = FRB.TexRegLayout.read([("ps-t0", "ResourceBodyLightMap"), ("ps-t1", "ResourceBodyNormalMap"),
+                                         ("ps-t2", "ResourceBodyDiffuse")], False)
+        self.assertTrue(reading.named)
+        self.assertEqual(reading.regs, ["ps-t0", "ps-t1", "ps-t2"])
+        self.assertTrue(reading.bindsRole("diffuse", " PS-T2 ", " ResourceBodyDiffuse"))
+        self.assertTrue(reading.bindsRole("lightmap", "ps-t0", "ResourceBodyLightMap"))
+        self.assertFalse(reading.bindsRole("diffuse", "ps-t0", "ResourceBodyLightMap"))
+        self.assertFalse(reading.bindsRole("diffuse", "ps-t3", "ResourceBodyDiffuse"))      # not a register it was read at
+
+    def test_TexRegLayout_Reading_bindsRole_atItsLayoutsRegisterOtherwise(self):
+        reading = FRB.TexRegLayout.read([("ps-t0", "ResourceA")], False)
+        self.assertFalse(reading.named)
+        self.assertTrue(reading.bindsRole("diffuse", "ps-t0", "ResourceAnything"))
+        self.assertFalse(reading.bindsRole("lightmap", "ps-t0", "ResourceA"))
+        self.assertFalse(reading.bindsRole("normalmap", "ps-t0", "ResourceA"))             # the plain layout has none
 
     def test_TexRegLayout_Roles_of(self):
         roles = FRB.TexRegLayout.fixLibraryRoles(True)
@@ -124,6 +184,51 @@ class GIMIClassicFixerTest(BaseUnitTest):
         self.assertTrue(FRB.GIMIFixer.isFixLibraryCall(FRB.IniKeywords.NNFixPath))
         self.assertFalse(FRB.GIMIFixer.isFixLibraryCall("CommandList\\TexFx\\T.0"))
 
+    def test_TexFxLayout_isCall_anyCommandListUnderTexFx_ignoringCase(self):
+        self.assertTrue(FRB.TexFxLayout.isCall(FRB.IniKeywords.TexFxFolder + "\\T.0"))
+        self.assertTrue(FRB.TexFxLayout.isCall(" commandlist\\texfx\\Glow "))
+        self.assertFalse(FRB.TexFxLayout.isCall(FRB.IniKeywords.ORFixPath))
+        self.assertFalse(FRB.TexFxLayout.isCall(FRB.IniKeywords.TexFxFolder + "Other"))
+
+    def test_TexFxLayout_isCall_onlyAPathThatStartsThere(self):
+        self.assertFalse(FRB.TexFxLayout.isCall("CommandList\\Mod\\" + FRB.IniKeywords.TexFxFolder + "\\T.0"))
+
+    def test_TexFxLayout_isCall_theFolderAloneNamesNoCommandList(self):
+        self.assertFalse(FRB.TexFxLayout.isCall(FRB.IniKeywords.TexFxFolder + "\\"))
+        self.assertIsNone(FRB.TexFxLayout.retarget(FRB.IniKeywords.TexFxFolder + "\\", True))
+
+    def test_TexFxLayout_calledIn_anyRunLineOfTheFile(self):
+        called = FRB.IniFile(txt = "[TextureOverrideBody]\nhash = 1a2b3c4d\n\n[CommandListNobodyRuns]\n"
+                                   "run = CommandList\\TexFx\\T.0\n")
+        commented = FRB.IniFile(txt = "[TextureOverrideBody]\nhash = 1a2b3c4d\n;run = CommandList\\TexFx\\T.0\n")
+        otherKey = FRB.IniFile(txt = "[TextureOverrideBody]\nhash = 1a2b3c4d\n$x = CommandList\\TexFx\\T.0\n")
+        self.assertTrue(FRB.TexFxLayout.calledIn(called))
+        self.assertFalse(FRB.TexFxLayout.calledIn(commented))
+        self.assertFalse(FRB.TexFxLayout.calledIn(otherKey))
+
+    def test_texFxGuardKeys_hashFirstIndexAndTheWithdrawal(self):
+        self.compareList(FRB.GIMIFixer.texFxGuardKeys("1a2b3c4d", "120"),
+                         [(FRB.IniKeywords.Hash, "1a2b3c4d"), (FRB.IniKeywords.MatchFirstIndex, "120"),
+                          (FRB.IniKeywords.TexFxUseDefaultShader, "-1")])
+
+    def test_reflectionKeys_characterIBAndEveryObjectsRefs(self):
+        keys = FRB.GIMIFixer.reflectionKeys()
+        self.assertEqual(len(keys), 13)
+        self.assertIn("$CharacterIB", keys)
+        self.assertIn("ResourceRefHeadDiffuse", keys)
+        self.assertIn("ResourceRefExtraNormalMap", keys)
+
+    def test_faceMoves_onlyAFaceInTheOlderOrder(self):
+        row = FRB.GraphCollect.Row.conditioned        # a made row is of the object ("", "")
+        face = ("", "")
+        moves = lambda rows, faceReg = "ps-t1": FRB.GIMIFixer.faceMoves(rows, face, faceReg)
+        self.assertTrue(moves([row("ResourceFaceHeadDiffuse", None, "ps-t0"), row("ResourceFaceHeadLightMap", None, "ps-t1")]))
+        self.assertTrue(moves([row("ResourceFaceHeadNormalMap", None, "ps-t0")]))       # one texture, older
+        self.assertFalse(moves([row("ResourceFaceHeadLightMap", None, "ps-t0"), row("ResourceFaceHeadDiffuse", None, "ps-t1")]))
+        self.assertFalse(moves([row("ResourceFaceHeadDiffuse", None, "ps-t1")]))         # nothing at ps-t0
+        self.assertFalse(moves([row("ResourceFaceHeadDiffuse", None, "ps-t0")], ""))     # a face not carried
+        self.assertFalse(moves([row("ResourceFaceHeadDiffuse", None, "ps-t0")], "ps-t0"))
+
     def test_DownloadTools_resourceKVPs(self):
         self.assertEqual(FRB.DownloadTools.bufResourceKVPs(40), [("type", "Buffer"), ("stride", "40")])
         self.assertEqual(FRB.DownloadTools.ibResourceKVPs(), [("type", "Buffer"), ("format", "DXGI_FORMAT_R32_UINT")])
@@ -147,6 +252,53 @@ class GIMIClassicFixerTest(BaseUnitTest):
     def test_TexAdd_carriesItsFields(self):
         add = self._S.TexAdd("head", "ps-t0", "NormalMap", FRB.CppTexCreator(4, 4))
         self.assertEqual((add.obj, add.reg, add.name), ("head", "ps-t0", "NormalMap"))
+        self.assertEqual((add.creator.width, add.creator.height), (4, 4))
+
+    def test_TexEdit_filterAndCheck_readBack(self):
+        darken = lambda texFile: None
+        edit = self._S.TexEdit("head", "ps-t1", "DarkenDiffuse", darken, check = self._S.RegValChecks.isDiffuse)
+        self.assertIs(edit.filter, darken)
+        self.assertIs(edit.check, self._S.RegValChecks.isDiffuse)
+        self.assertTrue(edit.check("ResourceHeadDiffuse"))
+        self.assertFalse(edit.check("ResourceHeadLightMap"))
+        self.assertIsNone(self._S.TexEdit("head", "ps-t1", "Edit", darken).check)
+
+        edit.check = None
+        self.assertIsNone(edit.check)
+        brighten = lambda texFile: None
+        edit.filter = brighten
+        self.assertIs(edit.filter, brighten)
+
+    def test_RegRef_checkReadsBack(self):
+        isNormalMap = self._S.RegValChecks.isNormalMap
+        ref = self._S.RegRef("ps-t0", isNormalMap)
+        self.assertIs(ref.check, isNormalMap)
+        self.assertTrue(ref.check("ResourceBodyNormalMap"))
+        self.assertIsNone(self._S.RegRef("ps-t0").check)
+
+    def test_RegRef_checkSurvivesARuleAndTheTable(self):
+        isShadow = self._S.RegValChecks.isShadow
+        rule = self._S.RegRemapRule(("ps-t1", [self._S.RegRef("ps-t3", isShadow)], False))
+        self.assertIs(rule.to[0].check, isShadow)
+        table = self._S.Table()
+        table.removeRegs = [("head", ["ps-t2", self._S.RegRef("ps-t3", isShadow)])]
+        table.remapRegs = [("body", [rule])]
+        self.assertIs(table.removeRegs[0][1][1].check, isShadow)
+        self.assertIsNone(table.removeRegs[0][1][0].check)
+        self.assertIs(table.remapRegs[0][1][0].to[0].check, isShadow)
+
+    def test_GIMISteps_sharedObjs(self):
+        steps = FRB.GIMISteps
+        self.assertEqual(steps.BufferObjs, [steps.IbObj, steps.BlendObj, steps.PositionObj, steps.TexcoordObj])
+        self.assertEqual(steps.SharedObjs, ["ib", "blend", "position", "texcoord", "other", "face"])
+        self.assertIn(steps.FaceObj, self._S.Table().hiddenObjs)
+
+    def test_Table_diffuseEdits_handBackTheirFilters(self):
+        edit = lambda texFile: None
+        table = self._S.Table()
+        table.diffuseEdits = {"body": [edit]}
+        self.assertEqual(list(table.diffuseEdits), ["body"])
+        self.assertIs(table.diffuseEdits["body"][0], edit)
 
     # ================== splits ==================
 
@@ -215,14 +367,13 @@ class GIMIClassicFixerTest(BaseUnitTest):
 
     def test_Table_mergeAndSideFieldsDefaultToNothing(self):
         table = self._S.Table()
-        self.assertEqual((table.texcoordStride, table.texcoordPadFrom, table.sideMeshes, table.texFxGuards), (0, -1, [], []))
+        self.assertEqual((table.texcoordStride, table.texcoordPadFrom, table.sideMeshes), (0, -1, []))
 
     def test_Table_takesMergeAndSideFields(self):
         table = self._S.Table()
         table.texcoordStride, table.texcoordPadFrom = 20, 4
-        table.sideMeshes, table.texFxGuards = ["ib_face", "ib_headupper"], ["dress"]
-        self.assertEqual((table.texcoordStride, table.texcoordPadFrom, table.sideMeshes, table.texFxGuards),
-                         (20, 4, ["ib_face", "ib_headupper"], ["dress"]))
+        table.sideMeshes = ["ib_face", "ib_headupper"]
+        self.assertEqual((table.texcoordStride, table.texcoordPadFrom, table.sideMeshes), (20, 4, ["ib_face", "ib_headupper"]))
 
     def test_Component_offsetDefaultsToNone(self):
         self.assertIsNone(self._S.Component("Eye", "NeuvilletteMelusentEye", 168, [self._S.Slot("A", "head")]).offset)
@@ -246,83 +397,3 @@ class GIMIClassicFixerTest(BaseUnitTest):
 
     def test_fixer_buildsAFactory(self):
         self.assertEqual(type(self._S.fixer(self._S.Table())).__name__, "CppIniFixFactory")
-
-
-class GIMIClassicParserComponentsTest(BaseUnitTest):
-    """
-    :class:`GIMIClassicParser`'s table for a skin of several components: the game files it references. A slot with
-    textures of its own downloads its own; a slot with none downloads its DONOR's, every one of them (the textures the game
-    draws it with) -- each listed at the register of its role in BOTH layouts, for the parser to keep the one the mod's own
-    layout gives it -- and each texture file names the texture object a recolour of it is
-    """
-
-    def setUp(self):
-        P = FRB.GIMIClassicParser
-        self._table = P.Table()
-        self._table.folder, self._table.version, self._table.prefix = "YelanTranquil", "5_7", "YelanTranquil"
-        self._table.components = [
-            P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", True)]),
-            P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", False, ("Body", "A"))])]
-        self._files = P.files(self._table)
-
-    def _of(self, component, obj):
-        return [f for f in self._files if f.component == component and f.obj == obj]
-
-    _BODY_A = [("ps-t0", "BodyANormalMap", ("Body", "tex_a_normalmap")),
-               ("ps-t0", "BodyADiffuse", ("Body", "tex_a_diffuse")), ("ps-t1", "BodyADiffuse", ("Body", "tex_a_diffuse")),
-               ("ps-t1", "BodyALightMap", ("Body", "tex_a_lightmap")), ("ps-t2", "BodyALightMap", ("Body", "tex_a_lightmap"))]
-
-    def test_files_aSlotsOwnTexturesAtBothLayoutsAndIb(self):
-        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Body", "A")], self._BODY_A + [("ib", "BodyAIb", ("", ""))])
-
-    def test_files_aSlotWithNoTexturesTakesEveryOneOfItsDonors(self):
-        self.assertEqual([(f.reg, f.name, f.texture) for f in self._of("Eye", "A")], self._BODY_A + [("ib", "EyeAIb", ("", ""))])
-
-    def test_files_aPlainSlotHasNoNormalMap(self):
-        P = FRB.GIMIClassicParser
-        self._table.components = [P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", False)])]
-        self.assertEqual([f.role for f in P.files(self._table) if f.obj == "A" and f.role != "ib"],
-                         ["diffuse", "diffuse", "lightmap", "lightmap"])
-
-    def test_files_eachComponentsBuffers(self):
-        self.assertEqual([(f.reg, f.name) for f in self._of("Eye", "blend") + self._of("Eye", "position") + self._of("Eye", "texcoord")],
-                         [("vb1", "EyeBlend"), ("vb0", "EyePosition"), ("vb1", "EyeTexcoord")])
-
-    def test_files_noBindingUntilTheParseFindsOne(self):
-        self.assertTrue(all(f.bindings == [] for f in self._files))
-
-    def test_fileKey_isTheRowAndTheGameFile(self):
-        diffuse = self._of("Body", "A")[2]
-        self.assertEqual(FRB.GIMIClassicParser.fileKey(diffuse), ("BodyA@ps-t1", "BodyADiffuse"))
-
-    def test_Table_targetFactsDefaultToAPlainTarget(self):
-        table = FRB.GIMIClassicParser.Table()
-        self.assertEqual((table.targetNormalMap, table.texRegsByName), (False, False))
-
-    def test_Table_sideMeshesDefaultToNoneAndAreTaken(self):
-        table = FRB.GIMIClassicParser.Table()
-        self.assertEqual(table.sideMeshes, [])
-        table.sideMeshes = ["ib_face"]
-        self.assertEqual(table.sideMeshes, ["ib_face"])
-
-    def test_File_referenceAndUrl(self):
-        diffuse = self._of("Body", "A")[1]
-        self.assertEqual(diffuse.reference("YelanTranquil"), "ResourceYelanTranquilBodyADiffuseRemapDL")
-        self.assertEqual(FRB.GIMIClassicParser.Slot("A", "0", True).normalMap, True)
-        self.assertEqual(diffuse.url(), FRB.DownloadTools.url("GI", "YelanTranquil", "5_7", "YelanTranquil", "BodyADiffuse", ".dds"))
-
-    def test_Slot_donorIsAComponentAndSlot(self):
-        P = FRB.GIMIClassicParser
-        self.assertEqual(P.Slot("A", "0", donor = ("Body", "A")).donor, ("Body", "A"))
-        self.assertEqual(P.Slot("A", "0").donor, ("", ""))
-
-    def test_files_anUnnamedComponentsSlotsAndItsBorrower(self):
-        # a skin's unnamed main mesh (YaoyaoBamboo's: YaoyaoBambooHead.ib) -- a slot borrowing from it names ("", "Head")
-        P = FRB.GIMIClassicParser
-        self._table.components = [P.Component("", "YaoyaoBambooMain", 12, 27836, [P.Slot("Head", "0", True)]),
-                                  P.Component("Bang", "YaoyaoBambooBang", 12, 2829, [P.Slot("A", "0", True, ("", "Head"))])]
-        files = P.files(self._table)
-        self.assertEqual(sorted({f.name for f in files if f.component == "Bang" and f.obj == "A"}),
-                         ["BangAIb", "HeadDiffuse", "HeadLightMap", "HeadNormalMap"])
-        self.assertEqual([(f.obj, f.name) for f in files if f.component == "" and f.role in ("ib", "blend")],
-                         [("Head", "HeadIb"), ("blend", "Blend")])

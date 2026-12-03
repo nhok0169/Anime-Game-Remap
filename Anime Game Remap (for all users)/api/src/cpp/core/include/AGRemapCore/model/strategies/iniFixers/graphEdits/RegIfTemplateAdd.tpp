@@ -19,19 +19,21 @@
 #include <iterator>
 #include <memory>
 #include <optional>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
 #include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegFillMissing.h"
+#include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
 
 
 namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
-    RegIfTemplateAdd<K, V, KeyHash, KeyEqual>::RegIfTemplateAdd(const Section* ifTemplate, Position position, K key):
-        ifTemplate(ifTemplate), position(position), key(std::move(key)) {}
+    RegIfTemplateAdd<K, V, KeyHash, KeyEqual>::RegIfTemplateAdd(const Section* ifTemplate, Position position, K key, bool everySection):
+        ifTemplate(ifTemplate), position(position), key(std::move(key)), everySection(everySection) {}
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
@@ -70,6 +72,48 @@ namespace AGRemapCore {
             names = graph.roots();
         }
 
+        // the template's parts, shifted to 'depth' -- and, around 'wrapped', that KVP first in the body of its first `if`
+        // (after them all, with no `if`)
+        const auto templateParts = [added, z3Ctx](int depth, const std::pair<K, V>* wrapped) {
+            std::vector<std::unique_ptr<IfTemplatePart>> block;
+            int open = 0;
+            bool pending = false, placed = wrapped == nullptr;
+            for (const auto& part : added->parts()) {
+                if (const auto* content = dynamic_cast<const ContentPart*>(part.get())) {
+                    if (pending) {
+                        // the first `if`'s body: the KVP goes first in it
+                        std::vector<std::pair<K, V>> entries{*wrapped};
+                        const std::vector<std::pair<K, V>> own = content->entries();
+                        entries.insert(entries.end(), own.begin(), own.end());
+                        block.push_back(std::make_unique<ContentPart>(entries, content->depth() + depth));
+                        pending = false;
+                        continue;
+                    }
+                    std::unique_ptr<ContentPart> copy = content->clone(true);
+                    copy->setDepth(content->depth() + depth);
+                    block.push_back(std::move(copy));
+                } else if (const auto* pred = dynamic_cast<const IfPredPart*>(part.get())) {
+                    if (pending) {
+                        block.push_back(std::make_unique<ContentPart>(std::vector<std::pair<K, V>>{*wrapped}, depth + open));
+                        pending = false;
+                    }
+                    block.push_back(std::make_unique<IfPredPart>(pred->src, pred->type, *z3Ctx));
+                    if (pred->type == IfPredPartType::If) {
+                        ++open;
+                        if (!placed) {
+                            pending = placed = true;
+                        }
+                    } else if (pred->type == IfPredPartType::EndIf && open > 0) {
+                        --open;
+                    }
+                }
+            }
+            if (pending || !placed) {
+                block.push_back(std::make_unique<ContentPart>(std::vector<std::pair<K, V>>{*wrapped}, pending ? depth + open : depth));
+            }
+            return block;
+        };
+
         for (const std::string& rootName : names) {
             Section* section = graph.getSection(rootName, false);
             if (section == nullptr) {
@@ -97,8 +141,22 @@ namespace AGRemapCore {
             // where the parts go, and the depth they are shifted to
             std::size_t at = 0;
             int depth = 0;
+            // a key as 3DMigoto reads it: stripped, and without regard to case
             const auto keyMatches = [this](const std::pair<K, V>& kvp) {
-                return KeyEqual()(kvp.first, key) && (!value.has_value() || kvp.second == *value);
+                bool sameKey;
+                if constexpr (std::is_same_v<K, std::string>) {
+                    sameKey = StringTools::equalsIgnoreCase(std::string(StringTools::strip(kvp.first)), std::string(StringTools::strip(key)));
+                } else {
+                    sameKey = KeyEqual()(kvp.first, key);
+                }
+                if (!sameKey || !value.has_value()) {
+                    return sameKey;
+                }
+                if constexpr (std::is_same_v<V, std::string>) {
+                    return StringTools::equalsIgnoreCase(std::string(StringTools::strip(kvp.second)), std::string(StringTools::strip(*value)));
+                } else {
+                    return kvp.second == *value;
+                }
             };
 
             if (position == Position::BeforeTopKey || position == Position::BeforeFirstIf) {
@@ -184,18 +242,45 @@ namespace AGRemapCore {
                 if (!tail.empty()) {
                     parts.insert(parts.begin() + static_cast<std::ptrdiff_t>(at), std::make_unique<ContentPart>(tail, depth));
                 }
+            } else if (position == Position::AroundKey) {
+                // every matching KVP, at any depth, wrapped by the template where it stands
+                std::vector<std::unique_ptr<IfTemplatePart>> rebuilt;
+                bool changed = false;
+                for (auto& partPtr : parts) {
+                    auto* part = dynamic_cast<ContentPart*>(partPtr.get());
+                    const std::vector<std::pair<K, V>> entries = part == nullptr ? std::vector<std::pair<K, V>>{} : part->entries();
+                    if (part == nullptr || std::none_of(entries.begin(), entries.end(), keyMatches)) {
+                        rebuilt.push_back(std::move(partPtr));
+                        continue;
+                    }
+                    changed = true;
+                    const int partDepth = part->depth();
+                    std::vector<std::pair<K, V>> run;
+                    for (const auto& kvp : entries) {
+                        if (!keyMatches(kvp)) {
+                            run.push_back(kvp);
+                            continue;
+                        }
+                        if (!run.empty()) {
+                            rebuilt.push_back(std::make_unique<ContentPart>(run, partDepth));
+                            run.clear();
+                        }
+                        for (auto& wrappedPart : templateParts(partDepth, &kvp)) {
+                            rebuilt.push_back(std::move(wrappedPart));
+                        }
+                    }
+                    if (!run.empty()) {
+                        rebuilt.push_back(std::make_unique<ContentPart>(run, partDepth));
+                    }
+                }
+                parts = std::move(rebuilt);         // every part was moved into it, matched or not
+                if (changed) {
+                    section->rebuild();
+                }
+                continue;
             }
 
-            std::vector<std::unique_ptr<IfTemplatePart>> block;
-            for (const auto& part : added->parts()) {
-                if (const auto* content = dynamic_cast<const ContentPart*>(part.get())) {
-                    std::unique_ptr<ContentPart> copy = content->clone(true);
-                    copy->setDepth(content->depth() + depth);
-                    block.push_back(std::move(copy));
-                } else if (const auto* pred = dynamic_cast<const IfPredPart*>(part.get())) {
-                    block.push_back(std::make_unique<IfPredPart>(pred->src, pred->type, *z3Ctx));
-                }
-            }
+            std::vector<std::unique_ptr<IfTemplatePart>> block = templateParts(depth, nullptr);
             parts.insert(parts.begin() + static_cast<std::ptrdiff_t>(at),
                          std::make_move_iterator(block.begin()), std::make_move_iterator(block.end()));
             section->rebuild();

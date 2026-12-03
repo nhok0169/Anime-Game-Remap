@@ -120,8 +120,9 @@ namespace AGRemapCore {
                     const BaseIniGraphGroupEdit<>::GraphId globalGraph{0, "global", ""};
                     auto global = std::make_unique<GraphCreate<>>(globalGraph, nullptr);
                     global->graphOf = [this]() { return this->globalGraph(); };
-                    auto sections = std::make_unique<GraphCollect<>>();
-                    sections->name = IniParseRows::Sections;
+                    auto sections = std::make_unique<GraphCollect<>>(GraphCollect<>::ByGraph<std::vector<std::string>>{},
+                                                                      GraphCollect<>::ByGraph<std::vector<std::string>>{},
+                                                                      IniParseRows::Sections);
                     sections->keyMatches.insert_or_assign(globalGraph, [](const std::string&) { return true; });
 
                     this->deferCommandEdits = true;

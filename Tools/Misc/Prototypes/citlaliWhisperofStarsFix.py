@@ -570,7 +570,7 @@ def makeFixer(component: str, components: List[str]):
         dropFixCalls = FRB.RegRemove({"run": lambda _ind, val: val in (NNFix, ORFix)})
         fillDraw = FRB.RegFillMissing("drawindexed", "auto", fillMode = FRB.RegFillMissingMode.BottomCover)
         removeDraw = FRB.RegRemove({"drawindexed": None})
-        addFix = FRB.RegDelimitedAdd([("run", plan["fix"])], {"drawindexed": []}, pathEndOnlyWhenUndelimited = True,
+        addFix = FRB.RegDelimitedAdd([("run", plan["fix"])], {"drawindexed": []},
                                     mode = FRB.RegDelimitedAddMode.PerPath)   # ONE call per path: ORFix / NNFix re-slot the ps-t registers, so two undo each other
         normalBack = FRB.RegRemap({"ps-tNormal": ["ps-t0"]})
         # difference 3: swap the face registers only for a mod binding its face diffuse at ps-t0

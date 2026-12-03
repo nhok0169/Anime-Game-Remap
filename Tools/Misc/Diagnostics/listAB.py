@@ -49,9 +49,11 @@ def _files(folder):
 def _compiled(folder, listFile, downloadMode):
     FRB.CppStrategyOverrides.clear()
     modTypes = {modType.name: modType for modType in FRB.CppGlobalModTypes.all()}
+    # a list's COMPILED_TARGETS = None: every target the source remaps to (a skin's components are no registered type)
+    targets = getattr(listFile, "COMPILED_TARGETS", [listFile.TARGET])
     service = FRB.RemapService(path = folder, keepBackups = False, downloadMode = downloadMode,
                                fromModTypeIds = {modTypes[listFile.SOURCE].modTypeId},
-                               toModTypeIds = {modTypes[listFile.TARGET].modTypeId})
+                               **({} if targets is None else {"toModTypeIds": {modTypes[name].modTypeId for name in targets}}))
     service.fix()
     return service.stats
 

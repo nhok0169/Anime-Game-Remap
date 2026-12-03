@@ -33,7 +33,6 @@ namespace AGRemapCore {
                          {{"A", "body"}, {"B", "body"}, {"C", "body"}, {"D", "body"}}},
                         {"Bangs", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBangs), 1840, {{"A", "body"}}},
                         {"Eyes", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockEyes), 120, {{"A", "body"}}}};
-        t.faceReg = "ps-t1";
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return GIMIClassicFixer::fixer(std::move(t));

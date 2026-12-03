@@ -249,6 +249,24 @@ namespace AGRemapCore {
     /**
      * @brief
      @rst
+     The split :cpp:func:`fixVGSplitGroup` makes for the config's component, computed without writing anything: the
+     group's ``Blend.buf`` member over the index buffers it is given (the config's ``ibPaths``, else its ``ib`` members),
+     at their declared widths -- eg. how many vertices the component keeps (``stats.keptVertices``) and which source
+     triangles each of its index buffers keeps (``keptTriangleIds``, for moving a draw range onto the split buffer:
+     :cpp:func:`IbFile::remapDrawRange`). None when the group has no blend member or its file is not on disk yet (eg. a
+     game file downloaded only when the resources are fixed). The config's line edits do not change what it holds
+     @endrst
+     *
+     * @param group The group of resources
+     * @param config What to split and for which component
+     *
+     * @return The component's split buffers, or none
+     */
+    std::optional<VGComponentBuffers> vgSplitOf(const IniGroupedResource& group, const VGSplitGroupConfig& config);
+
+    /**
+     * @brief
+     @rst
      This class inherits from :cpp:class:`AGRemapCore::RemapIniGroupedResource`
 
      A group of one mod's buffers, fixed by :cpp:func:`fixVGSplitGroup` -- see there
@@ -270,6 +288,14 @@ namespace AGRemapCore {
                                   bool isBuilt = true);
 
             VGSplitGroupConfig config;
+
+            /**
+             * @brief
+             @rst
+             The split this group's fix writes, computed without writing it -- see :cpp:func:`vgSplitOf`
+             @endrst
+             */
+            std::optional<VGComponentBuffers> split() const;
 
         protected:
             bool _fix() override;

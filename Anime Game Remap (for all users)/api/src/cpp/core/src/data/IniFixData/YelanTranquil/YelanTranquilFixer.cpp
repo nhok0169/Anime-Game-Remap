@@ -86,7 +86,6 @@ namespace AGRemapCore {
                         {"Bang", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang), 2256, {{"A", "head"}}}, 
                         {"Eye", ModTypeIdTools::getName(ModTypeId::YelanTranquilEye), 120, {{"A", "head"}}}};
         t.bands = Bands;
-        t.faceReg = "ps-t1";
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return GIMIClassicFixer::fixer(std::move(t));

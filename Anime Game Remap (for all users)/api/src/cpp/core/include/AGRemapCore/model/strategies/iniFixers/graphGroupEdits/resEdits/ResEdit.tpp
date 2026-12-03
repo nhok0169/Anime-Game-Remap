@@ -273,6 +273,13 @@ namespace AGRemapCore {
                                                                                                                      const std::string& modName,
                                                                                                                      const ResourceFilter& resourceFilter,
                                                                                                                      bool copySections) {
+        // nothing collected and no graph yet: nothing is built, or the empty graph would stand in for the one a later
+        // collect of the same resource builds (a resource edit keeps a graph that exists)
+        if (collectedSections.empty() && (resModObj.iniIndex >= graphGroups.size()
+                                          || graphGroups.getGraph(resModObj.iniIndex, resModObj.modObj) == nullptr)) {
+            return graphGroups;
+        }
+
         Graph* graph = getResGraph(collectedSections, ctx, graphGroups, modName, true, copySections);
         if (graph == nullptr) {
             return graphGroups;

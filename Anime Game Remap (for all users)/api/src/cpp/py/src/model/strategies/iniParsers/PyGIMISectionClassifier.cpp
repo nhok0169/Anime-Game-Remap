@@ -22,6 +22,7 @@
 #include <pybind11/stl.h>
 
 #include "AGRemapCore/data/HashToModObjData.h"
+#include "AGRemapCore/model/files/IniFile.h"
 
 #include "../../PyVersion.h"
 #include "../PyStrategyFactory.h"  // resolveStrategyModType
@@ -440,6 +441,16 @@ List[Tuple[:class:`str`, :class:`str`]]
             return self.classifyFromPy(sectionName, section, kvps);
         }, py::arg("parser"), py::arg("sectionName"), py::arg("section"), py::arg("disjoint"), py::arg("part"), py::arg("kvps"))
 
+        .def_static("defaultIndexKeyToModObj", &defaultIndexKeyToModObj, py::doc(R"doc(
+The default :attr:`indexKeyToModObj`: for each ``ib``-suffixed hash type, the object each (mod type name, index) names --
+the table every default classifier is built with
+
+Returns
+-------
+Dict[:class:`str`, Dict[Tuple[:class:`str`, :class:`str`], Tuple[:class:`str`, :class:`str`]]]
+    The table
+        )doc"))
+
         .def_static("buildDefaultClassifier", [](const py::object &modType, const py::object &version) {
             // py::object(...) on both branches deliberately: a bare `cond ? py::none() : obj`
             // collapses to py::none, whose converting constructor then rejects the real object at
@@ -526,5 +537,69 @@ Returns
 -------
 :class:`GIMISectionClassifier`
     The built classifier
+        )doc"));
+}
+
+// Bound after initCppIniFile: each takes a IniFile, and pybind11 bakes a def()'s signature when it is registered
+void initCppGIMISectionClassifierLate(pybind11::module_ &m) {
+    auto cls = py::reinterpret_borrow<py::class_<PyGIMISectionClassifier>>(py::type::of<PyGIMISectionClassifier>());
+    cls
+        .def("linkedBindsPosition", [](PyGIMISectionClassifier &self, AGRC::IniFile &ini) {
+            self.refresh();
+            return self.linkedBindsPosition(ini);
+        }, py::arg("ini"), py::doc(R"doc(
+Whether a file linked to the .ini file 'ini' (:meth:`IniFile.linkedInis`) binds the character's position buffer
+(:meth:`bindsPosition`)
+
+Parameters
+----------
+ini: :class:`IniFile`
+    The .ini file
+
+Returns
+-------
+:class:`bool`
+    Whether a linked file binds it; ``False`` for a file with no linked files
+        )doc"))
+
+        .def("bindsPosition", [](PyGIMISectionClassifier &self, AGRC::IniFile &ini) {
+            self.refresh();
+            return self.bindsPosition(ini);
+        }, py::arg("ini"), py::doc(R"doc(
+Whether the .ini file 'ini' binds the character's position buffer itself: :meth:`bindsBuffer` of a ``position`` object at
+``vb0``
+
+Parameters
+----------
+ini: :class:`IniFile`
+    The .ini file
+
+Returns
+-------
+:class:`bool`
+    Whether it binds it
+        )doc"))
+        .def("bindsBuffer", [](PyGIMISectionClassifier &self, AGRC::IniFile &ini, const std::string &obj, const std::string &reg) {
+            self.refresh();
+            return self.bindsBuffer(ini, obj, reg);
+        }, py::arg("ini"), py::arg("obj"), py::arg("reg"), py::doc(R"doc(
+Whether the .ini file 'ini' binds a buffer itself: a `section`_ whose ``hash`` identifies ALONE (:meth:`hashOnlyModObj`)
+an object named 'obj' -- eg. a component's ``position`` -- reaching a 'reg' binding (eg. ``vb0``) through its `sections`_
+
+Parameters
+----------
+ini: :class:`IniFile`
+    The .ini file
+
+obj: :class:`str`
+    The object's name, the second half of a mod object, eg. ``"position"``
+
+reg: :class:`str`
+    The register the buffer is bound at, eg. ``"vb0"``
+
+Returns
+-------
+:class:`bool`
+    Whether it binds it
         )doc"));
 }

@@ -66,7 +66,6 @@ namespace AGRemapCore {
         // hash.json calls one is a global bound on every draw), and a slot's bindings go where their NAMES say, where they can
         // be believed
         config.targetNormalMap = false;
-        config.texRegsByName = true;
         return GIMIClassicParser::componentParser(std::move(config));
     }
 

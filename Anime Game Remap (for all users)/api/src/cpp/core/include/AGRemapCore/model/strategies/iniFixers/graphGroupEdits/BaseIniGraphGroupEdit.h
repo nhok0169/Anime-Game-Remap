@@ -234,6 +234,20 @@ namespace AGRemapCore {
              @endrst
              */
             std::string name;
+
+            /**
+             * @brief Names 'edit' 'name' (#name), as a step of a list
+             *
+             * @param name The step's name
+             * @param edit The edit to name
+             *
+             * @return 'edit'
+             */
+            template <typename Edit>
+            static Edit* named(const std::string& name, Edit* edit) {
+                edit->name = name;
+                return edit;
+            }
     };
 }
 

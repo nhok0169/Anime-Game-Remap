@@ -26,31 +26,12 @@
 
 
 namespace AGRemapCore {
-    namespace {
-        /**
-         * The keys a REFLECTION section binds, which the remap has no use for.
-         *
-         * A mod can ship a mirror-image copy of a character, drawn from the same geometry through a
-         * second set of resources. Those bindings name the SOURCE character's textures and its
-         * '$CharacterIB' variable, neither of which means anything once the sections have been
-         * remapped onto somebody else -- so they go, and the reflection simply stops drawing rather
-         * than drawing the wrong model.
-         *
-         * A mod without reflections is untouched: a key that is not in the part is not removed.
-         */
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap",
-                    "$CharacterIB"};
-        }
-    }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::xianglingCheer5_3() {
         using S = GIMIClassicFixer;
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
-        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
-        bodyRem.push_back({"ps-t0"});
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t0"};
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = {"ps-t0"};
         // THE 5.3 FIX for XianglingCheer -> Xiangling, verified only against the old script at
         // --version 5.3 --fromVersion 5.3 -- the game cannot be rolled back to play it.
         // THE SPLIT: Xiangling has a dress XianglingCheer does not draw, fed from her head.
@@ -77,10 +58,8 @@ namespace AGRemapCore {
         // BOTH TARGETS OFF THE HEAD NEED IT. These name the TARGET's objects and run after the
         // split, so an entry for 'head' alone would leave the 'dress' copy -- the same source graph
         // -- still binding a normal map on ps-t0 and its diffuse a slot too high.
-        std::vector<GIMIClassicFixer::RegRef> headRemovals = reflectionKeys("Head");
-        headRemovals.push_back("ps-t0");
-        std::vector<GIMIClassicFixer::RegRef> bodyRemovals = reflectionKeys("Body");
-        bodyRemovals.push_back("ps-t0");
+        std::vector<GIMIClassicFixer::RegRef> headRemovals = {"ps-t0"};
+        std::vector<GIMIClassicFixer::RegRef> bodyRemovals = {"ps-t0"};
         // One entry per object holding both renames, so the pass cannot re-read its own output.
         const std::vector<GIMIClassicFixer::RegRemapRule> shift = {
             {"ps-t1", {"ps-t0"}}, {"ps-t2", {"ps-t1"}}};

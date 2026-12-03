@@ -279,20 +279,20 @@ def readSteps(linked):
         FRB.GraphCreate(GLOBAL, sectionsOf = lambda group: list(ini().getIfTemplates().values()) if group == 0 else [], z3 = Z3),
         FRB.ResRegCollect({GLOBAL: anyKey}, {"": FRB.ResIdentity(RESOURCES, createResModel = False, fileOf = lambda value: ini().resourceNamed(value))},
                           resPredicates = {GLOBAL: lambda reg, value, iterData: ini().resourceNamed(value) != ""}),
-        FRB.GraphCollect({RESOURCES: [K.Filename]}, name = FRB.IniParseRows.Resources),
+        FRB.GraphCollect({RESOURCES: [K.Filename]}, into = FRB.IniParseRows.Resources),
         FRB.GraphCollect({GLOBAL: [K.Filename, K.Type, K.Format, K.Stride, K.Global + " " + K.WWMIMeshVertexCount]},
-                         name = FRB.IniParseRows.Declared),
-        FRB.GraphCollect({GLOBAL: anyKey}, name = FRB.IniParseRows.Sections),
+                         into = FRB.IniParseRows.Declared),
+        FRB.GraphCollect({GLOBAL: anyKey}, into = FRB.IniParseRows.Sections),
         FRB.GraphRemove([RESOURCES]),
-        FRB.GraphCollect({graphOf(obj): anyKey for obj in objs}, name = FRB.IniParseRows.Objs),
+        FRB.GraphCollect({graphOf(obj): anyKey for obj in objs}, into = FRB.IniParseRows.Objs),
 
         # 3: what each object's sections say
-        FRB.GraphCollect({graphOf(obj): [K.Hash, K.This, K.MatchPriority] for obj in allObjs}, name = ROWS["overrides"]),
-        FRB.GraphCollect(roleKeys, name = ROWS["roles"], withConditions = True),
-        FRB.GraphCollect(toggleKeys, name = ROWS["toggles"]),
+        FRB.GraphCollect({graphOf(obj): [K.Hash, K.This, K.MatchPriority] for obj in allObjs}, into = ROWS["overrides"]),
+        FRB.GraphCollect(roleKeys, into = ROWS["roles"], withConditions = True),
+        FRB.GraphCollect(toggleKeys, into = ROWS["toggles"]),
         FRB.GraphCollect({graphOf(obj): (lambda key: FRB.IniNamingTools.sameKey(key, FRB.RabbitFX.GlowMapKey))
                           for obj in (objs if linked and (ROLES or REGISTER_ROLES) else [])},
-                         name = ROWS["carried"], withConditions = True)]
+                         into = ROWS["carried"], withConditions = True)]
 
     # 4-5: the resource data, the files per role
     resourceInputs = [FRB.IniParseRows.Objs, FRB.IniParseRows.Resources, FRB.IniParseRows.Sections, ROWS["toggles"], ROWS["overrides"]]

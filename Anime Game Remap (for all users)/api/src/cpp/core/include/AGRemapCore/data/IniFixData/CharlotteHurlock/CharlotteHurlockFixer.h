@@ -26,9 +26,9 @@ namespace AGRemapCore {
 
      The FOURTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
      :cpp:class:`CharlotteFixer`'s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
-     :cpp:class:`CharlotteHurlockParser`. The same two template options CitlaliWhisperofStars
-     needs -- ``targetLayout`` and ``texRegsByName`` -- and nothing of Charlotte's own beyond the
-     config
+     :cpp:class:`CharlotteHurlockParser`. Like CitlaliWhisperofStars', her target reads a normal map
+     (:cpp:member:`GIMIClassicParser::Table::targetNormalMap`), and nothing of Charlotte's own goes
+     beyond the tables
      @endrst
      */
     class CharlotteHurlockFixer {

@@ -77,7 +77,6 @@ namespace AGRemapCore {
         // dress draw on a plain shader, but his own mods say ORFix serves it from the normal-map layout too), and a slot's
         // bindings go where their NAMES say, where they can be believed
         config.targetNormalMap = true;
-        config.texRegsByName = true;
         // her side meshes, carried onto his by hash (the fixer's table names them too)
         config.sideMeshes = {"ib_face", "ib_headupper"};
         return P::componentParser(std::move(config));

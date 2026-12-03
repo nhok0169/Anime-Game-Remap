@@ -409,7 +409,8 @@ class PythonParityTest(unittest.TestCase):
             FRB.CppStrategyOverrides.clear()
 
         # the list handed over is the whole fix: GIMIClassicFixer's list, by name
-        self.assertEqual(seen, ["declareDownloads", "split", "blendRemap", "positionEdit", "firstIndex", "removeRegs", "srcRemoveRegs",
+        self.assertEqual(seen, ["declareDownloads", "faceRows", "faceMoves", "split", "blendRemap", "positionEdit", "firstIndex",
+                                "removeRegs", "reflectionKeys", "srcRemoveRegs",
                                 "removeFixCalls", "remapRegs", "srcRemapRegs", "rename", "moveDrawIndexed", "fixCalls", "remapHashes",
                                 "newVals", "faceSwap"])
         self.assertEqual(dict(service.stats.ini.skipped), {})

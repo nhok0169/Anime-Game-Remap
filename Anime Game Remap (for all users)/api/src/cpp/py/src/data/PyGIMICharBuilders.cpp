@@ -14,7 +14,10 @@
 #include "PyGIMICharBuilders.h"
 
 #include <functional>
+#include <map>
 #include <memory>
+#include <optional>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -32,7 +35,10 @@
 #include "AGRemapCore/data/IniFixData/TexRegLayout.h"
 #include "../tools/orderedMultiMap/PyIOrderedMultiMap.h"
 #include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
+#include "AGRemapCore/data/IniParseData/GIMITemplateParser.h"
 #include "../model/strategies/texEditors/PyTexEditor.h"   // toTexFilter
+#include "../tools/PyRefFunction.h"   // fromPyRefFunction
+#include "../model/iniresources/PyVGSplitGroupResource.h"   // lineEditFromPy
 
 // TexEditor::Filter is std::function<void(TextureFile&)>, and pybind11/functional.h needs the
 // COMPLETE type to decide how to convert it -- TexEditor.h only forward-declares it.
@@ -42,8 +48,21 @@
 namespace py = pybind11;
 namespace AGRC = AGRemapCore;
 
-
 namespace {
+    // A register value check (GIMIClassicFixer::RegValCheck) as Python hands it, or None: through toPyRefFunction, so
+    // the Python callable itself reads back
+    using PyCheck = PyOptionalCallable<bool(const std::string&)>;
+
+    // A texture filter read back (a TexEdit's, a table's diffuse edit). 'filter' is never empty: neither field can be
+    // set to None, and a compiled table always names one -- so the result is never None
+    PyTexFilter texFilterOf(const AGRC::TexEditor::Filter& filter) {
+        if (!filter) {
+            throw std::logic_error("texFilterOf: a texture edit with no filter");
+        }
+        return py::reinterpret_borrow<PyTexFilter>(fromPyRefFunction<void(AGRC::TextureFile&)>(filter));
+    }
+
+
     // A Python list of steps as the C++ list a fixer runs, its Python objects kept alive by 'fixer'. 'who' names the
     // caller in the error a step that is a Python class raises: a Python subclass's override has no C++ vtable entry, so
     // a compiled fix would run the base's no-op
@@ -83,10 +102,8 @@ namespace {
                 return stepsOf("withList", (*held)(given), [&fixer](std::shared_ptr<void> object) { fixer.keepAlive(std::move(object)); });
             })};
     }
-}
 
 
-namespace {
     // a parser's rewrite: the parser's list handed to the Python function, its result as the list to run
     std::vector<AGRC::BaseIniGraphGroupEdit<>*> rewriteParseList(const std::shared_ptr<py::object>& held, const char* who,
                                                                  std::vector<AGRC::BaseIniGraphGroupEdit<>*> steps,
@@ -139,18 +156,30 @@ void initCppGIMIClassicParserRows(pybind11::module_ &m) {
         "List[:class:`GraphCollect.Row`]: What binds it in place of its download (:meth:`GIMIClassicParser.componentParser`'s "
         "``boundByMod``), each a row: the register, the resource and the ``if`` the mod writes it under -- a recolour's "
         "``this =``, or what a donor slot binds the role with. Empty for a file only downloaded"));
+
+    // bindsMesh, once GraphCollect.Row is bound, so its signature names it
+    auto classic = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicParser>>(py::type::of<AGRC::GIMIClassicParser>());
+    classic.def_static("bindsMesh", &AGRC::GIMITemplateParser::bindsMesh, py::arg("rows"), py::arg("objs"), R"doc(
+Whether any of the mod objects 'objs' has a row of 'rows' at one of the :meth:`meshKeys`: the mod binds some of the
+character's mesh -- a buffer, an ``ib``, a draw or a texture of a slot
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The rows a collect filed, eg. :meth:`IniParseData.collected` of :attr:`IniParseRows.Objs`
+
+objs: List[Tuple[:class:`str`, :class:`str`]]
+    The mod objects of the mesh: the drawn objects and the buffers
+
+Returns
+-------
+:class:`bool`
+    Whether any of them binds a :meth:`meshKeys` key
+        )doc");
     (void)m;
 }
 
 
-// GIMIClassicFixer.Component.pushAway, once VGPushAway is bound (initCppVGSplitGroupResource), so its signature names it
-void initCppGIMIClassicFixerPushes(pybind11::module_ &m) {
-    auto component = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicFixer::Component>>(py::type::of<AGRC::GIMIClassicFixer::Component>());
-    component.def_readwrite("pushAway", &AGRC::GIMIClassicFixer::Component::pushAway, py::doc(
-        "List[:class:`VGPushAway`]: ``bufferMerge``: pushes of its vertices by their weight share on the pushes' groups "
-        "(:attr:`VGMergeComponentFiles.pushAway`)"));
-    (void)m;
-}
 
 
 void initCppGIMICharBuilders(pybind11::module_ &m) {
@@ -171,7 +200,8 @@ The parser sorts the .ini's sections into the character's objects by their hashe
 edits, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: :meth:`parser`'s for a
 classic character, :meth:`componentParser`'s for a skin of several components -- each lists its steps. The fix reads
 what they leave in the parse data's variables :attr:`FilesVar` and :attr:`AdoptedRefsVar`. (:meth:`bindingParser` is the
-earlier list, kept for the multi-component skins whose merge fixer still reads the variables of :class:`GIMISteps`.)
+earlier list, which binds each recolour in place of its download: kept for the characters a skin is made from, whose
+split fix (``makeGIMIComponentFixer``) reads the bound recolours and the variables of :class:`GIMISteps`.)
 A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
 (:meth:`IniParseData.variables`); a step that EDITS builds the library's edits from them when it runs. To change a rule,
 give :meth:`parser` a rewrite of the list, eg. an object the mod leaves undrawn still referencing the game's files:
@@ -325,23 +355,20 @@ character's files differ from the usual set
         .def_readwrite("targetNormalMap", &AGRC::GIMIClassicParser::Table::targetNormalMap, py::doc(
             ":class:`bool`: A skin's: its target reads a normal map (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / "
             "``ps-t2`` under ``ORFix``), filed for the fix (:attr:`TargetNormalMapVar`). **Default**: ``False``"))
-        .def_readwrite("texRegsByName", &AGRC::GIMIClassicParser::Table::texRegsByName, py::doc(
-            ":class:`bool`: A skin's: a slot's bindings go where their NAMES say, where they can be believed (:attr:`ByNameVar`). "
-            "**Default**: ``False``"))
         .def_readwrite("sideMeshes", &AGRC::GIMIClassicParser::Table::sideMeshes, py::doc(
             "List[:class:`str`]: A skin's side meshes (unskinned draws of no mod object), by hash type, each an object "
-            "``(\"\", <type>)`` classified among the skin's own rows"));
+            "``(\"\", <type>)`` classified among the skin's own rows"))
+        .def_readwrite("bindRecolours", &AGRC::GIMIClassicParser::Table::bindRecolours, py::doc(
+            ":class:`bool`: A drawn object's recolour by texture hash is bound on the object (steps ``recoloured <obj>`` and "
+            "``bindRecolours``), its download kept while some state binds no recolour -- for a fix whose target has no "
+            "counterpart of the texture's hash (a classic character split onto a skin); else the fix remaps the override's "
+            "hash. **Default**: ``False``"));
 
-    py::class_<AGRC::GIMIClassicParser::Toggled>(classic, "Toggled", R"doc(
-A toggled recolour that replaces a download: the recolour, and the download it replaces
-    )doc")
-        .def_readwrite("recolour", &AGRC::GIMIClassicParser::Toggled::recolour, py::doc(":class:`GIMISteps.Recolour`: The recolour"))
-        .def_readwrite("download", &AGRC::GIMIClassicParser::Toggled::download, py::doc(
-            ":class:`str`: The ``RemapDL`` resource bound at its register before it"));
 
     classic
         .def_property_readonly_static("FilesVar", [](py::object) { return AGRC::GIMIClassicParser::FilesVar; },
-            ":class:`str`: The parse-data variable the ``everyFile`` step and the filters after it file the files the parse references in, "
+            ":class:`str`: The parse-data variable the ``everyFile`` step and the filters after it file the files the parse "
+            "references in, "
             "in the order the fix declares them")
         .def_property_readonly_static("AdoptedRefsVar", [](py::object) { return AGRC::GIMIClassicParser::AdoptedRefsVar; },
             ":class:`str`: The parse-data variable the ``adoptedRefs`` step files the linked .ini's resources an adopted "
@@ -362,7 +389,7 @@ A toggled recolour that replaces a download: the recolour, and the download it r
             ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`componentParser` files whether a linked .ini binds the buffers in")
         .def_static("fileKey", &AGRC::GIMIClassicParser::fileKey, py::arg("file"), R"doc(
 Tuple[:class:`str`, :class:`str`]: What a file of :meth:`componentParser` is known by in its decisions:
-``(<component><obj>@<reg>, <name>)`` -- one row of its table, and the game file it names
+``(<component><obj>@<role>, <name>)`` -- one row of its table, and the game file it names
         )doc")
         .def_property_readonly_static("RecolourOnlyVar", [](py::object) { return AGRC::GIMIClassicParser::RecolourOnlyVar; },
             ":class:`str`: The parse-data variable (a :class:`bool`) the ``recolourOnly`` step (of :meth:`componentParser` and "
@@ -383,6 +410,11 @@ List[:class:`GIMIClassicParser.File`]: The game files of 'table': per drawn obje
 :class:`GIMIClassicParser.ObjRegs` names one), diffuse, light map and index buffer; then the face diffuse; then the
 blend, position and texcoord buffers -- in the order the fix declares them
         )doc")
+        .def_static("meshKeys", &AGRC::GIMITemplateParser::meshKeys, R"doc(
+List[:class:`str`]: The keys whose lines bind a GI mesh (:meth:`bindsMesh`): its vertex
+buffers (``vb0``, ``vb1``, ``vb2`` -- a skin's ``vb2`` is its texcoord or blend), its ``ib``, a draw
+(:attr:`IniKeywords.DrawCommands`) and the textures of a slot (:meth:`TexRegLayout.registers`, and the register past them, ``ps-t<len(registers())>``, which a mod may write)
+        )doc")
         .def_static("bindingParser", &classicBindingParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
 The parser of the earlier shape, which binds each recolour in place of the download it replaces: for a character whose
 fix is a multi-component template, which reads the bound recolours rather than remapping their hashes. Takes the same
@@ -395,11 +427,13 @@ arguments as :meth:`parser`
         )doc")
         .def_static("componentParser", &classicComponentParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
 The parser of a skin of several components ('table' names its ``components``): ONE list of the library's edits --
-``givenAway``, ``giveAway``, ``adoptions``, ``adoptedRefs``, ``adopt``, ``collect``, ``everyFile``, ``recolourOnly``,
-``drawsMesh``, ``recoloured``, ``borrowed``, ``notUndrawn``, ``notSiblingSupplied``, ``filledFirst``, then with downloads on
-an ``invent`` per object, and ``fill`` (with downloads off too: the recolours and borrowed bindings only) -- or the list
-'rewrite' makes of it. ``Tools/Misc/Prototypes/charlotteHurlockList.py`` is this
-list in Python
+``givenAway``, a ``giveAway`` per object, ``adoptions``, ``adopted``, ``adoptedRefs``, an ``adopt`` per object,
+``collect``, ``downloadsOn``, ``linkedBuffers``, ``bindsMesh``, ``targetNormalMap``, ``normalLayout``, ``byName``,
+``everyFile``, ``recolourOnly``, ``drawsMesh``, ``atLayout``, ``notSelfBound``, ``boundByMod``, ``notUndrawn``,
+``readByTarget``, ``notSiblingSupplied``, ``fetched``, a ``bound <component><obj>@<role>/<name>`` per file, ``gameDraw``,
+``invented``, an ``invent`` per object, then a ``fetch`` per file (with downloads on) and a ``bind`` per file -- or the
+list 'rewrite' makes of it. The skin lists in ``Tools/Misc/Prototypes`` (``yelanList.py`` ...) each carry the steps of it
+their own pair needs, under the same names and in this order
 
 :param table: :class:`GIMIClassicParser.Table`: the skin's data table
 :param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
@@ -446,13 +480,32 @@ texture a sibling .ini names), in the order they are declared
         .def_readonly_static("GivenAwayVar", &AGRC::GIMISteps::GivenAwayVar, R"doc(
 :class:`str`: The parse-data variable a parser files the objects of the .ini a linked .ini adopts in (List[:class:`str`])
         )doc")
-        .def_static("parsedResource", &AGRC::GIMISteps::parsedResource, py::arg("data"), py::arg("resource"), R"doc(
-Optional[List[Tuple[:class:`str`, :class:`str`]]]: The `KVPs`_ of the resource `section`_ named 'resource' that the
-parser referenced for the fix to declare -- a :class:`GIMISteps.Download` (``filename`` first) or a
-:class:`GIMISteps.Ref` -- or ``None`` when it referenced none of that name
-
-:param data: :class:`IniParseData`: the parser's parse data
-:param resource: :class:`str`: the resource `section`_'s name
+        .def_readonly_static("IbObj", &AGRC::GIMISteps::IbObj, R"doc(
+:class:`str`: ``"ib"``, the object of a GI character's shared draw call: its index buffer's hash with no
+``match_first_index``. A skin of several components names each component's index buffer the same way
+        )doc")
+        .def_readonly_static("BlendObj", &AGRC::GIMISteps::BlendObj, R"doc(
+:class:`str`: ``"blend"``, the object of a GI character's blend buffer
+        )doc")
+        .def_readonly_static("PositionObj", &AGRC::GIMISteps::PositionObj, R"doc(
+:class:`str`: ``"position"``, the object of a GI character's position buffer
+        )doc")
+        .def_readonly_static("TexcoordObj", &AGRC::GIMISteps::TexcoordObj, R"doc(
+:class:`str`: ``"texcoord"``, the object of a GI character's texcoord buffer
+        )doc")
+        .def_readonly_static("OtherObj", &AGRC::GIMISteps::OtherObj, R"doc(
+:class:`str`: ``"other"``, the object of a GI character's ``VertexLimitRaise`` section
+        )doc")
+        .def_readonly_static("FaceObj", &AGRC::GIMISteps::FaceObj, R"doc(
+:class:`str`: ``"face"``, the object of a GI character's face: its diffuse's hash
+        )doc")
+        .def_readonly_static("BufferObjs", &AGRC::GIMISteps::BufferObjs, R"doc(
+List[:class:`str`]: The objects of a GI character's mesh buffers, in order: :attr:`IbObj`, :attr:`BlendObj`,
+:attr:`PositionObj`, :attr:`TexcoordObj`
+        )doc")
+        .def_readonly_static("SharedObjs", &AGRC::GIMISteps::SharedObjs, R"doc(
+List[:class:`str`]: Every object a GI character shares, each named by a hash of its own, in order: the
+:attr:`BufferObjs`, then :attr:`OtherObj` and :attr:`FaceObj`
         )doc");
 
     // A list of these filed as a parse-data variable is the C++ list the fixer reads (GraphEditVariables)
@@ -521,6 +574,14 @@ sibling's `section`_ for it, and every `section`_ that reaches through ``run =``
             ":class:`str`: The object's component, for a skin of several (:meth:`GIMIClassicParser.componentParser`); empty for a "
             "classic character"));
 
+    // After GIMISteps: its recolour is a GIMISteps.Recolour, and pybind11 bakes a def()'s signature when it is registered
+    py::class_<AGRC::GIMIClassicParser::Toggled>(classic, "Toggled", R"doc(
+A toggled recolour that replaces a download: the recolour, and the download it replaces
+    )doc")
+        .def_readwrite("recolour", &AGRC::GIMIClassicParser::Toggled::recolour, py::doc(":class:`GIMISteps.Recolour`: The recolour"))
+        .def_readwrite("download", &AGRC::GIMIClassicParser::Toggled::download, py::doc(
+            ":class:`str`: The ``RemapDL`` resource bound at its register before it"));
+
     // ------------------------------------------------------------------- the fixer: GIMIClassicFixer
     py::class_<AGRC::GIMIClassicFixer> classicFixer(m, "GIMIClassicFixer", R"doc(
 The FIXER of a classic-shape GI character (one mesh, its drawn objects told apart by ``ib`` + ``match_first_index``), as
@@ -538,10 +599,11 @@ source's drawn objects become, which registers go or move, which textures are ed
     t.removeRegs = [("head", ["ps-t2"]), ("body", ["ps-t3"])]
     CppStrategyOverrides.setFixer("Ayaka", "AyakaSpringBloom", F.fixer(t))
 
-The list, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each a library edit: ``declareDownloads``, ``split``,
-``blendRemap``, ``positionEdit``, ``texEdit`` (one per entry), ``firstIndex``, ``removeRegs``, ``srcRemoveRegs``,
-``removeFixCalls``, ``remapRegs``, ``srcRemapRegs``, ``rename``, ``moveDrawIndexed``, ``fixCalls``, ``remapHashes``,
-``newVals``, ``faceSwap``, ``texAdd`` (one per entry). Each field of the table is what one step reads, and an empty field
+The list, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each a library edit: ``declareDownloads``, ``faceRows``,
+``faceMoves``, ``split``, ``blendRemap``, ``positionEdit``, ``texEdit`` (one per entry), ``firstIndex``, ``removeRegs``,
+``reflectionKeys``, ``srcRemoveRegs``, ``removeFixCalls``, ``remapRegs``, ``srcRemapRegs``, ``rename``,
+``moveDrawIndexed``, ``fixCalls``, ``remapHashes``, ``newVals``, ``faceSwap`` (only where ``faceMoves`` says the face is
+in the older order), ``texAdd`` (one per entry). Each field of the table is what one step reads, and an empty field
 makes its step change nothing. A fix that leaves a step out, or changes the list any other way, goes through
 :meth:`CppIniFixFactory.withList`: ``F.fixer(t).withList(lambda steps: [s for s in steps if s.name != "faceSwap"])``
     )doc");
@@ -557,13 +619,13 @@ reg: :class:`str`
 check: Optional[Callable[[:class:`str`], :class:`bool`]]
     A test of the register's value. **Default**: ``None``, every occurrence
     )doc")
-        .def(py::init([](std::string reg, py::object check) {
-            if (check.is_none()) {
-                return AGRC::GIMIClassicFixer::RegRef(std::move(reg));
-            }
-            return AGRC::GIMIClassicFixer::RegRef(std::move(reg), check.cast<AGRC::GIMIClassicFixer::RegValCheck>());
+        .def(py::init([](std::string reg, const PyCheck& check) {
+            return AGRC::GIMIClassicFixer::RegRef(std::move(reg), toPyRefFunction<bool(const std::string&)>(check));
         }), py::arg("reg"), py::arg("check") = py::none())
-        .def_readwrite("reg", &AGRC::GIMIClassicFixer::RegRef::reg, py::doc(":class:`str`: The register"));
+        .def_readwrite("reg", &AGRC::GIMIClassicFixer::RegRef::reg, py::doc(":class:`str`: The register"))
+        .def_property("check",
+            [](const AGRC::GIMIClassicFixer::RegRef& self) { return fromPyRefFunction<bool(const std::string&)>(self.check); },
+            [](AGRC::GIMIClassicFixer::RegRef& self, const PyCheck& check) { self.check = toPyRefFunction<bool(const std::string&)>(check); }, py::doc("Optional[Callable[[:class:`str`], :class:`bool`]]: Only an occurrence whose value passes it; ``None``: every occurrence"));
     py::implicitly_convertible<py::str, AGRC::GIMIClassicFixer::RegRef>();
 
     py::class_<AGRC::GIMIClassicFixer::RegRemapRule>(classicFixer, "RegRemapRule", R"doc(
@@ -651,7 +713,34 @@ How one draw's textures are bound, read off what it binds: the layout and whethe
         .def_readwrite("named", &AGRC::TexRegLayout::Reading::named, py::doc(
             ":class:`bool`: Every binding NAMES a role (:meth:`TexRegLayout.roleOf`), no two the same -- each can be moved by its name"))
         .def_readwrite("roles", &AGRC::TexRegLayout::Reading::roles, py::doc(
-            ":class:`TexRegLayout.Roles`: The register of each role in that layout (:meth:`TexRegLayout.fixLibraryRoles`)"));
+            ":class:`TexRegLayout.Roles`: The register of each role in that layout (:meth:`TexRegLayout.fixLibraryRoles`)"))
+        .def_readwrite("regs", &AGRC::TexRegLayout::Reading::regs, py::doc(
+            "List[:class:`str`]: The registers it found a binding at, in order -- empty where the draw binds none"))
+        .def("bindsRole", &AGRC::TexRegLayout::Reading::bindsRole, py::arg("role"), py::arg("key"), py::arg("value"), R"doc(
+Whether the line ``key = value`` binds role 'role' (``normalmap``, ``diffuse`` or ``lightmap``): where the names can be
+believed (:attr:`named`), a line at one of :attr:`regs` whose resource NAMES the role (:meth:`TexRegLayout.roleOf`); else a
+line at the register :attr:`roles` gives the role. A key is compared stripped and without regard to case, as 3DMigoto
+reads it
+
+:param role: :class:`str`: The role
+:param key: :class:`str`: The line's key, eg. ``ps-t1``
+:param value: :class:`str`: The line's value, eg. ``ResourceBodyDiffuse``
+:returns: :class:`bool`
+            )doc");
+
+    texRegLayout
+        .def_readonly_static("NormalMap", &AGRC::TexRegLayout::NormalMap, ":class:`str`: The role of a normal map, ``normalmap``")
+        .def_readonly_static("Diffuse", &AGRC::TexRegLayout::Diffuse, ":class:`str`: The role of a diffuse, ``diffuse``")
+        .def_readonly_static("LightMap", &AGRC::TexRegLayout::LightMap, ":class:`str`: The role of a light map, ``lightmap``");
+
+    py::class_<AGRC::TexRegLayout::Shift>(texRegLayout, "Shift", R"doc(
+How a draw's textures move BY POSITION from one layout to another (:meth:`TexRegLayout.shift`): the registers to drop,
+then the moves -- run as one :class:`RegRemove` and then one :class:`RegRemap`
+    )doc")
+        .def_readwrite("removed", &AGRC::TexRegLayout::Shift::removed, py::doc(
+            "List[:class:`str`]: The registers of a role the other layout has no register for"))
+        .def_readwrite("moves", &AGRC::TexRegLayout::Shift::moves, py::doc(
+            "List[Tuple[:class:`str`, :class:`str`]]: Each role's register in 'from' and in 'to', where they differ"));
 
     texRegLayout
         .def_static("fixLibraryRoles", &AGRC::TexRegLayout::fixLibraryRoles, py::arg("normalMap"), R"doc(
@@ -660,6 +749,29 @@ The ``ps-t`` registers a GI character's shader reads its textures out of, as ``O
 
 :param normalMap: :class:`bool`: Whether the layout carries a normal map -- ``ORFix``'s, rather than ``NNFix``'s
 :returns: :class:`TexRegLayout.Roles`
+            )doc")
+        .def_static("registers", &AGRC::TexRegLayout::registers, R"doc(
+The ``ps-t`` registers the fix libraries read textures out of, in order: ``ps-t0``, ``ps-t1``, ``ps-t2`` -- the registers
+of :meth:`fixLibraryRoles`' normal-map layout
+
+:returns: List[:class:`str`]
+            )doc")
+        .def_static("plainFree", &AGRC::TexRegLayout::plainFree, R"doc(
+The one register of :meth:`registers` the plain layout (:meth:`fixLibraryRoles` without a normal map) leaves free:
+``ps-t2``. A slot bound in the plain layout keeps its normal map there, and a shift up onto the normal-map layout
+(:meth:`shift`, with this as the plain layout's normal map) is then a rotation that turns it onto ``ps-t0``
+
+:returns: :class:`str`
+            )doc")
+        .def_static("shift", &AGRC::TexRegLayout::shift, py::arg("fromRoles"), py::arg("toRoles"), R"doc(
+How a draw bound in layout 'fromRoles' is moved by position onto layout 'toRoles', role by role (diffuse, light map, normal
+map): a role's register in 'fromRoles' moves to its register in 'toRoles', and one 'toRoles' has no register for is
+removed. Onto a plain layout a normal-map draw loses its normal map and moves down; onto a normal-map layout a plain draw
+moves up, with a 'fromRoles' that names where the plain draw keeps a normal map, if anywhere
+
+:param fromRoles: :class:`TexRegLayout.Roles`: The layout the draw is bound in, eg. ``fixLibraryRoles(True)``
+:param toRoles: :class:`TexRegLayout.Roles`: The layout to move it onto, eg. ``fixLibraryRoles(False)``
+:returns: :class:`TexRegLayout.Shift`
             )doc")
         .def_static("roleOf", &AGRC::TexRegLayout::roleOf, py::arg("resource"), R"doc(
 The texture role a resource's NAME says -- ``normalmap``, ``lightmap`` or ``diffuse``, in that precedence (the same tests as
@@ -672,7 +784,8 @@ The texture role a resource's NAME says -- ``normalmap``, ``lightmap`` or ``diff
 How a draw's textures are bound, read off its first binding at each register. The normal-map layout where it binds a
 register only that layout has (``ps-t2``) or names a role where only that layout puts it (a diffuse at ``ps-t1``); the
 plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. The names can be believed
-where every binding names one role and no two the same
+where every binding names one role and no two the same. A register is read stripped and without regard to case, as
+3DMigoto reads it, and :attr:`Reading.regs` holds it so
 
 :param bindings: List[Tuple[:class:`str`, :class:`str`]]: Each register the draw binds and the resource its first binding there names
 :param normalMapByDefault: :class:`bool`: The layout where the bindings do not say
@@ -733,22 +846,6 @@ toReg: :class:`str`
 check: Optional[Callable[[:class:`str`], :class:`bool`]]
     Only an occurrence whose value passes it is edited. **Default**: ``None``, every occurrence
     )doc")
-        .def(py::init([](std::string obj, std::string reg, std::string name, const PyTexFilter &filter, bool compress,
-                          std::string srcObj, std::string toReg, py::object check) {
-            AGRC::GIMIClassicFixer::TexEdit edit{};
-            edit.obj = std::move(obj);
-            edit.reg = std::move(reg);
-            edit.name = std::move(name);
-            edit.filter = toTexFilter(filter);
-            edit.compress = compress;
-            edit.srcObj = std::move(srcObj);
-            edit.toReg = std::move(toReg);
-            if (!check.is_none()) {
-                edit.check = check.cast<AGRC::GIMIClassicFixer::RegValCheck>();
-            }
-            return edit;
-        }), py::arg("obj"), py::arg("reg"), py::arg("name"), py::arg("filter"), py::arg("compress") = true,
-            py::arg("srcObj") = "", py::arg("toReg") = "", py::arg("check") = py::none())
         .def_readwrite("obj", &AGRC::GIMIClassicFixer::TexEdit::obj, py::doc(":class:`str`: The **target** object whose register is read"))
         .def_readwrite("reg", &AGRC::GIMIClassicFixer::TexEdit::reg, py::doc(":class:`str`: The register, before any register edit"))
         .def_readwrite("name", &AGRC::GIMIClassicFixer::TexEdit::name, py::doc(":class:`str`: What the edit is called"))
@@ -756,7 +853,10 @@ check: Optional[Callable[[:class:`str`], :class:`bool`]]
         .def_readwrite("srcObj", &AGRC::GIMIClassicFixer::TexEdit::srcObj,
             py::doc(":class:`str`: Only where :attr:`obj` came from this source object, or ``\"\"``"))
         .def_readwrite("toReg", &AGRC::GIMIClassicFixer::TexEdit::toReg,
-            py::doc(":class:`str`: The register the copy is bound at, or ``\"\"`` for :attr:`reg`"));
+            py::doc(":class:`str`: The register the copy is bound at, or ``\"\"`` for :attr:`reg`"))
+        .def_property("check",
+            [](const AGRC::GIMIClassicFixer::TexEdit& self) { return fromPyRefFunction<bool(const std::string&)>(self.check); },
+            [](AGRC::GIMIClassicFixer::TexEdit& self, const PyCheck& check) { self.check = toPyRefFunction<bool(const std::string&)>(check); }, py::doc("Optional[Callable[[:class:`str`], :class:`bool`]]: Only an occurrence whose value passes it; ``None``: every occurrence"));
 
     py::class_<AGRC::GIMIClassicFixer::TexAdd>(classicFixer, "TexAdd", R"doc(
 A texture made from nothing and bound at one target object's register -- an entry of
@@ -773,9 +873,6 @@ name: :class:`str`
 creator: :class:`CppTexCreator`
     What makes it (its size and colour)
     )doc")
-        .def(py::init([](std::string obj, std::string reg, std::string name, const AGRC::TexCreator& creator) {
-            return AGRC::GIMIClassicFixer::TexAdd{std::move(obj), std::move(reg), std::move(name), creator};
-        }), py::arg("obj"), py::arg("reg"), py::arg("name"), py::arg("creator"))
         .def_readwrite("obj", &AGRC::GIMIClassicFixer::TexAdd::obj, py::doc(":class:`str`: The **target** object"))
         .def_readwrite("reg", &AGRC::GIMIClassicFixer::TexAdd::reg, py::doc(":class:`str`: The register it is bound at"))
         .def_readwrite("name", &AGRC::GIMIClassicFixer::TexAdd::name, py::doc(":class:`str`: What the texture is called"));
@@ -831,6 +928,70 @@ One component of a skin of several components (see :attr:`GIMIClassicFixer.Table
             "Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]: ``bufferMerge``: its groups whose weight is shared between "
             "several target bones (:attr:`VGMergeComponentSpec.splitGroups`)"));
 
+    using SplitComponent = AGRC::GIMIClassicFixer::SplitComponent;
+    py::class_<SplitComponent>(classicFixer, "SplitComponent", R"doc(
+One component of a skin a classic character is SPLIT onto (see :attr:`GIMIClassicFixer.Table.splitInto`). It draws every
+source object it keeps a triangle of, which the split decides off the mod's own files
+    )doc")
+        .def(py::init([](std::string name, std::string modTypeName, std::string slot, std::string index,
+                         bool negativeIndex, bool normalMap, bool face, int texcoordStride,
+                         std::vector<std::string> registers, std::map<std::string, std::pair<std::string, std::string>> objSlots) {
+            return SplitComponent{std::move(name), std::move(modTypeName), std::move(slot), std::move(index),
+                                  negativeIndex, normalMap, face, texcoordStride, std::move(registers),
+                                  std::move(objSlots)};
+        }), py::arg("name") = "", py::arg("modTypeName") = "", py::arg("slot") = "", py::arg("index") = "",
+            py::arg("negativeIndex") = false, py::arg("normalMap") = false,
+            py::arg("face") = false, py::arg("texcoordStride") = 0, py::arg("registers") = std::vector<std::string>{},
+            py::arg("objSlots") = std::map<std::string, std::pair<std::string, std::string>>{})
+        .def_readwrite("name", &SplitComponent::name, py::doc(":class:`str`: The component, eg. ``Body``"))
+        .def_readwrite("modTypeName", &SplitComponent::modTypeName, py::doc(
+            ":class:`str`: The mod type name its hashes and vertex groups are filed under, eg. ``YelanTranquilBody``"))
+        .def_readwrite("slot", &SplitComponent::slot, py::doc(":class:`str`: The slot it draws the mod through, eg. ``C``"))
+        .def_readwrite("index", &SplitComponent::index, py::doc(":class:`str`: The slot's ``match_first_index``"))
+        .def_readwrite("negativeIndex", &SplitComponent::negativeIndex, py::doc(
+            ":class:`bool`: It draws every vertex of the mod, every bone of another component a sentinel; ``False``, the vertices of its own bones"))
+        .def_readwrite("normalMap", &SplitComponent::normalMap, py::doc(
+            ":class:`bool`: Its slot reads a normal map (ORFix's layout); ``False``, NNFix's"))
+        .def_readwrite("face", &SplitComponent::face, py::doc(":class:`bool`: It carries her face"))
+        .def_readwrite("texcoordStride", &SplitComponent::texcoordStride, py::doc(
+            ":class:`int`: The width, in bytes, its split texcoord is written at -- each line resized to it before "
+            ":attr:`GIMIClassicFixer.Table.splitTexcoordLine`, and its section's ``stride`` saying so; ``0``, the mod's own"))
+        .def_readwrite("registers", &SplitComponent::registers, py::doc(
+            "List[:class:`str`]: The texture registers its slot reads: every other ``ps-t`` binding of the slot removed, each "
+            "kept one bound once (:class:`RegRestrict`); empty, every binding kept"))
+        .def_readwrite("objSlots", &SplitComponent::objSlots, py::doc(
+            "Dict[:class:`str`, Tuple[:class:`str`, :class:`str`]]: An object it draws through ANOTHER of its slots: the "
+            "object, and that slot and its ``match_first_index`` -- else :attr:`slot` and :attr:`index`"))
+        .def_readwrite("offset", &SplitComponent::offset, py::doc(
+            "Optional[:class:`GIMIClassicFixer.Offset`]: ``bufferSplit``: where its split position is moved to the target's height "
+            "(one moved only with the game's face stays where the mod hides that face); ``None``, not moved"))
+        .def_readwrite("standIns", &SplitComponent::standIns, py::doc(
+            "Dict[:class:`int`, :class:`int`]: ``bufferSplit``: a source group it does not own, onto the bone of its own that "
+            "stands in for it (:attr:`VGComponentSpec.secondary`); a group its own row maps is left to the row"))
+        .def_readwrite("overlapRings", &SplitComponent::overlapRings, py::doc(
+            ":class:`int`: ``bufferSplit``: how many rings of its neighbours' triangles it draws as well, to cover a seam that "
+            "opens as the skin poses (:attr:`VGComponentSpec.overlapRings`)"))
+        .def_readwrite("splitGroups", &SplitComponent::splitGroups, py::doc(
+            "Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]: ``bufferSplit``: source groups whose weight it "
+            "shares among several of its bones (:attr:`VGComponentSpec.splitGroups`)"))
+        .def_readwrite("vgComponent", &SplitComponent::vgComponent, py::doc(
+            "Optional[:class:`str`]: The component its vertex group rows name as their target (eg. ``\"\"``, a skin's unnamed "
+            "main mesh); ``None``, :attr:`name`"))
+        .def_readwrite("mirroredObjs", &SplitComponent::mirroredObjs, py::doc(
+            "List[:class:`str`]: ``bufferSplit``: the source objects whose triangles it also draws mirrored, a back face for "
+            "single-layer cloth its shader lights from inside (:attr:`VGComponentSpec.mirroredIbs`)"))
+        .def_readwrite("mirrorOffset", &SplitComponent::mirrorOffset, py::doc(
+            ":class:`float`: ``bufferSplit``: how far a mirrored twin sits behind its triangle (:attr:`VGSplitGroupResource.mirrorOffset`)"))
+        .def_readwrite("mirrorBackedReach", &SplitComponent::mirrorBackedReach, py::doc(
+            ":class:`float`: ``bufferSplit``: a triangle with a layer facing the other way within this reach behind it gets no "
+            "twin (:attr:`VGComponentSpec.mirrorBackedReach`); ``0``, every triangle one"))
+        .def_readwrite("dropTexFx", &SplitComponent::dropTexFx, py::doc(
+            ":class:`bool`: ``dropTexFx``: its slots lose the mod's `TexFx`_ calls and its ``ps-t69`` / ``ps-t70``, which its "
+            "shaders do not serve"))
+        .def_readwrite("seeThrough", &SplitComponent::seeThrough, py::doc(
+            ":class:`float`: ``seeThrough``: the opacity a draw the mod's `TexFx`_ mask marks see-through is blended at, through "
+            "a ``CustomShader`` of its own; ``0``, none"));
+
     using Table = AGRC::GIMIClassicFixer::Table;
     py::class_<Table>(classicFixer, "Table", R"doc(
 A classic fix's data table: where the source's drawn objects go, and the registers and textures that change on the way.
@@ -871,17 +1032,23 @@ per claim, each further claim in a copy of the .ini file
             py::doc("List[:class:`GIMIClassicFixer.TexAdd`]: ``texAdd``: the textures made, in order"))
         .def_readwrite("components", &Table::components, py::doc(R"doc(
 List[:class:`GIMIClassicFixer.Component`]: A SKIN OF SEVERAL COMPONENTS onto the target's one mesh, in merge order, in
-place of :attr:`splits`. Its list is ``Tools/Misc/Prototypes/yelanList.py``'s fixer step for step -- it reads the parser's
+place of :attr:`splits`. Its list carries every step a skin's pair may need, each switched by the table (the skin lists in
+``Tools/Misc/Prototypes``, ``yelanList.py`` ..., each carry the steps their own pair needs, under the same names and in
+this order) -- it reads the parser's
 decisions (:class:`GIMIClassicParser`'s ``targetNormalMap``, ``normalLayout``, ``byName``, ``fetched`` ...), and adds
 ``lightMaps`` (:attr:`bands`) and ``bufferMerge`` (the components' buffers merged into one set). Empty for a classic
 character
         )doc"))
-        .def_readwrite("bands", &Table::bands, py::doc(
-            "List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none"))
-        .def_readwrite("diffuseEdits", &Table::diffuseEdits, py::doc(
-            "Dict[:class:`str`, List[Callable[[:class:`CppTextureFile`], None]]]: ``diffuseEdits``: a skin's diffuse edited, per "
-            "TARGET object it is drawn through, by these filters in order; empty for none"))
-        .def_readwrite("faceReg", &Table::faceReg, py::doc(":class:`str`: Where the target reads the face diffuse. **Default**: ``ps-t1``"))
+        .def_readwrite("splitInto", &Table::splitInto, py::doc(R"doc(
+List[:class:`GIMIClassicFixer.SplitComponent`]: The skin of several components the source is SPLIT onto, one fixer for
+the whole skin -- in place of :attr:`splits`. Each of :attr:`splitObjs` goes in an ``.ini`` of its own (the first the
+mod's file, each later one a copy), moved onto the slot of every component drawing it; the mod's buffers are split per
+component and per state of its toggles. ``Tools/Misc/Prototypes/yelanTranquilList.py``, ``bennettToAdventureList.py``
+and ``charlotteToHurlockList.py`` are this list in Python for three skins. Empty for any other fix
+        )doc"))
+        .def_readwrite("splitObjs", &Table::splitObjs, py::doc(
+            "List[:class:`str`]: :attr:`splitInto`: the source's drawn objects, in draw order"))
+        .def_readwrite("faceReg", &Table::faceReg, py::doc(":class:`str`: Where the target reads the face diffuse. **Default**: :meth:`GIMIFixer.faceDiffuseReg` (``ps-t1``)"))
         .def_readwrite("positionStride", &Table::positionStride, py::doc(":class:`int`: The byte size of one position vertex. **Default**: ``40``"))
         .def_readwrite("blendStride", &Table::blendStride, py::doc(":class:`int`: The byte size of one blend vertex. **Default**: ``32``"))
         .def_readwrite("texcoordStride", &Table::texcoordStride, py::doc(
@@ -891,15 +1058,20 @@ character
         .def_readwrite("sideMeshes", &Table::sideMeshes, py::doc(
             "List[:class:`str`]: A skin's side meshes (unskinned draws of no mod object), by hash type: a mod's section on one is carried "
             "onto the target's (the parser's table names them too)"))
-        .def_readwrite("texFxGuards", &Table::texFxGuards, py::doc(
-            "List[:class:`str`]: The target's objects no slot lands on, guarded where the mod calls TexFx: its outline draw would serve "
-            "the pending request by drawing its whole ib"))
         .def_readwrite("notOutlined", &Table::notOutlined, py::doc(
-            "List[Tuple[:class:`str`, :class:`str`]]: ``outlineGates``: the slots, as (component, slot), drawn only outside the "
+            "List[Tuple[:class:`str`, :class:`str`]]: ``outlineGate``: the slots, as (component, slot), drawn only outside the "
             "target's outline pass (``if vs !=`` :attr:`IniKeywords.ORFixOutlineFilter`) -- a skin slot its own outline shaders "
             "draw, which the target's would draw wrong"));
 
     classicFixer
+        .def_static("texcoordLayout", &AGRC::GIMIClassicFixer::texcoordLayout, py::arg("stride"), R"doc(
+The elements of a GI texcoord buffer of 'stride' bytes a vertex, in order, as an :attr:`IbSplitConfig.texcoordLayout`: a
+colour (``COLOR``, ``R8G8B8A8_UNORM``) and the UVs (``TEXCOORD``, ``R32G32_FLOAT``), and past 12 bytes a second UV set
+(``TEXCOORD1``)
+
+:param stride: :class:`int`: The byte size of one vertex
+:returns: List[Tuple[:class:`str`, :class:`str`]]
+            )doc")
         .def_static("fixer", [](Table table) { return PyIniFixFactory{AGRC::GIMIClassicFixer::fixer(std::move(table))}; },
             py::arg("table"), R"doc(
 The fixer factory of 'table': a fixer running the classic list over it. To leave a step out or change the list in any
@@ -940,4 +1112,137 @@ be an edit the library binds (a Python subclass of an edit does not run in a com
     list, the list to run instead
 :returns: :class:`CppIniFixFactory`
         )doc");
+}
+
+
+// The defs whose signatures name a type bound after initCppGIMICharBuilders: pybind11 bakes a def()'s signature when
+// it is registered, so each is added here, after initCppIniFile (bindings.cpp), once every type it names is bound --
+// VGPushAway, CppTextureFile, CppTexCreator, CppMaterialBandRemapFilter.Band, GraphCollect.Row, IniParseData
+void initCppGIMICharBuildersLate(pybind11::module_ &m) {
+    using Table = AGRC::GIMIClassicFixer::Table;
+    auto component = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicFixer::Component>>(py::type::of<AGRC::GIMIClassicFixer::Component>());
+    component.def_readwrite("pushAway", &AGRC::GIMIClassicFixer::Component::pushAway, py::doc(
+        "List[:class:`VGPushAway`]: ``bufferMerge``: pushes of its vertices by their weight share on the pushes' groups "
+        "(:attr:`VGMergeComponentFiles.pushAway`)"));
+    auto splitComponent = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicFixer::SplitComponent>>(
+        py::type::of<AGRC::GIMIClassicFixer::SplitComponent>());
+    splitComponent.def_readwrite("pushAway", &AGRC::GIMIClassicFixer::SplitComponent::pushAway, py::doc(
+        "List[:class:`VGPushAway`]: ``bufferSplit``: its vertices pushed away from a point by their weight share on each "
+        "push's groups (:attr:`VGSplitGroupResource.pushAway`)"));
+
+    auto steps = py::reinterpret_borrow<py::class_<AGRC::GIMISteps>>(py::type::of<AGRC::GIMISteps>());
+    steps
+        .def_static("parsedResource", &AGRC::GIMISteps::parsedResource, py::arg("data"), py::arg("resource"), R"doc(
+Optional[List[Tuple[:class:`str`, :class:`str`]]]: The `KVPs`_ of the resource `section`_ named 'resource' that the
+parser referenced for the fix to declare -- a :class:`GIMISteps.Download` (``filename`` first) or a
+:class:`GIMISteps.Ref` -- or ``None`` when it referenced none of that name
+
+:param data: :class:`IniParseData`: the parser's parse data
+:param resource: :class:`str`: the resource `section`_'s name
+        )doc");
+
+    auto texRegLayout = py::reinterpret_borrow<py::class_<AGRC::TexRegLayout>>(py::type::of<AGRC::TexRegLayout>());
+    texRegLayout
+        .def_static("readRows", &AGRC::TexRegLayout::readRows, py::arg("rows"), py::arg("obj"), py::arg("regs"),
+                    py::arg("normalMapByDefault"), R"doc(
+How mod object 'obj' binds its textures, read off collected rows (:meth:`GraphCollect.rowsOf`): its first binding at each
+of 'regs', the resource it names, handed to :meth:`read`. An object that binds none of 'regs' (an empty
+:attr:`Reading.regs`) is read as :meth:`read` reads no bindings -- 'normalMapByDefault', no names to believe; a caller
+whose object draws with another's textures reads that one instead
+
+:param rows: List[:class:`GraphCollect.Row`]: The rows, eg. a collect's with conditions
+:param obj: Tuple[:class:`str`, :class:`str`]: The mod object whose rows are read
+:param regs: List[:class:`str`]: The texture registers, in order, eg. ``["ps-t0", "ps-t1", "ps-t2"]``
+:param normalMapByDefault: :class:`bool`: The layout where the bindings do not say
+:returns: :class:`TexRegLayout.Reading`
+            )doc");
+
+    auto texEdit = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicFixer::TexEdit>>(py::type::of<AGRC::GIMIClassicFixer::TexEdit>());
+    texEdit
+        .def(py::init([](std::string obj, std::string reg, std::string name, const PyTexFilter &filter, bool compress,
+                          std::string srcObj, std::string toReg, const PyCheck& check) {
+            AGRC::GIMIClassicFixer::TexEdit edit{};
+            edit.obj = std::move(obj);
+            edit.reg = std::move(reg);
+            edit.name = std::move(name);
+            edit.filter = toTexFilter(filter);
+            edit.compress = compress;
+            edit.srcObj = std::move(srcObj);
+            edit.toReg = std::move(toReg);
+            edit.check = toPyRefFunction<bool(const std::string&)>(check);
+            return edit;
+        }), py::arg("obj"), py::arg("reg"), py::arg("name"), py::arg("filter"), py::arg("compress") = true,
+            py::arg("srcObj") = "", py::arg("toReg") = "", py::arg("check") = py::none())
+        // A property over toTexFilter rather than def_readwrite, as the component config's lightMapEdit: the
+        // filter is handed the texture itself, so an edit written in Python edits in place
+        .def_property("filter",
+            [](const AGRC::GIMIClassicFixer::TexEdit& self) { return texFilterOf(self.filter); },
+            [](AGRC::GIMIClassicFixer::TexEdit& self, const PyTexFilter& filter) { self.filter = toTexFilter(filter); },
+            py::doc("Callable[[:class:`CppTextureFile`], ``None``]: The edit, handed the texture itself"));
+
+    auto texAdd = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicFixer::TexAdd>>(py::type::of<AGRC::GIMIClassicFixer::TexAdd>());
+    texAdd
+        .def(py::init([](std::string obj, std::string reg, std::string name, const AGRC::TexCreator& creator) {
+            return AGRC::GIMIClassicFixer::TexAdd{std::move(obj), std::move(reg), std::move(name), creator};
+        }), py::arg("obj"), py::arg("reg"), py::arg("name"), py::arg("creator"))
+        .def_readwrite("creator", &AGRC::GIMIClassicFixer::TexAdd::creator, py::doc(":class:`CppTexCreator`: What makes it (its size and colour)"));
+
+    auto table = py::reinterpret_borrow<py::class_<Table>>(py::type::of<Table>());
+    table
+        .def_readwrite("flatNormalMap", &Table::flatNormalMap, py::doc(
+            ":class:`Colour`: :attr:`splitInto`: the flat normal map made for a component whose slot reads one. **Default**: ``(55, 55, 255, 255)``"))
+        .def_property("splitTexcoordLine",
+            [](const Table& self) -> py::object {
+                if (!self.splitTexcoordLine) {
+                    return py::none();
+                }
+                auto edit = self.splitTexcoordLine;
+                return py::cpp_function([edit](const py::bytes& line) {
+                    const std::string in = line;
+                    const AGRC::ByteVec out = edit(AGRC::ByteVec(in.begin(), in.end()));
+                    return py::bytes(reinterpret_cast<const char*>(out.data()), out.size());
+                });
+            },
+            [](Table& self, const py::object& edit) { self.splitTexcoordLine = lineEditFromPy(edit); }, py::doc(
+            "Optional[Callable[[:class:`bytes`], :class:`bytes`]]: :attr:`splitInto`: each line of a component's split texcoord "
+            "edited (:meth:`VGComponentSplit.fitTexcoordLine`); ``None`` for none"))
+        .def_readwrite("bands", &Table::bands, py::doc(
+            "List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none"))
+        .def_readwrite("splitDetectLayout", &Table::splitDetectLayout, py::doc(
+            ":class:`bool`: :attr:`splitInto`: the source's own sections may already be on the normal-map layout (a file at "
+            "``ps-t2``): such a section keeps its layout and its own ``ORFix`` on a slot reading one, and is moved down a "
+            "register, its normal map dropped, on a slot that does not. ``False``, every section is on the plain layout. "
+            "**Default**: ``False``"))
+        .def_readwrite("bandObjs", &Table::bandObjs, py::doc(
+            "List[:class:`str`]: :attr:`splitInto`: the source objects whose light map takes :attr:`bands`; empty, every one"))
+        .def_readwrite("splitHidden", &Table::splitHidden, py::doc(
+            "List[:class:`str`]: :attr:`splitInto`: the skin's components (mod type names) whose own draw is hidden whatever "
+            "the mod draws -- components no vertex of the source reaches"))
+        .def_readwrite("splitGuards", &Table::splitGuards, py::doc(
+            "Dict[:class:`str`, List[:class:`str`]]: :attr:`splitInto`: per skin component (mod type name), its slots "
+            "(``match_first_index``) nothing lands on: where the mod calls TexFx, each withdraws the request the mod's "
+            "draw made, which that slot's own outline draw would serve"))
+        .def_property("diffuseEdits",
+            [](const Table& self) {
+                std::map<std::string, std::vector<PyTexFilter>> result;
+                for (const auto& [obj, filters] : self.diffuseEdits) {
+                    auto& edits = result[obj];
+                    for (const auto& filter : filters) {
+                        edits.push_back(texFilterOf(filter));
+                    }
+                }
+                return result;
+            },
+            [](Table& self, const std::map<std::string, std::vector<PyTexFilter>>& edits) {
+                self.diffuseEdits.clear();
+                for (const auto& [obj, filters] : edits) {
+                    auto& into = self.diffuseEdits[obj];
+                    for (const auto& filter : filters) {
+                        into.push_back(toTexFilter(filter));
+                    }
+                }
+            }, py::doc(
+            "Dict[:class:`str`, List[Callable[[:class:`CppTextureFile`], None]]]: ``diffuseEdits``: a skin's diffuse edited, per "
+            "TARGET object it is drawn through, by these filters in order, each handed the texture itself; empty for none"));
+    (void)m;
 }

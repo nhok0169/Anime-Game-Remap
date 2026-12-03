@@ -717,6 +717,12 @@ file only through it (:meth:`linkedInis`). ``None`` (the default) means none)doc
 ``None`` (the default) means nowhere -- messages are dropped rather than buffered. Set rather than
 passed: a .ini file is routinely built before the caller has decided where its output should go)doc"))
 
+        .def_property_readonly("z3Ctx", &AGRC::IniFile::getZ3Ctx, py::return_value_policy::reference_internal,
+    py::doc(R"doc(:class:`Z3Context`: The one `Z3`_ context this .ini file owns, which every condition its `sections`_ give
+(:attr:`GraphCollect.Row.condition` ...) is built in -- so :meth:`Z3Predicate.trueValue` / :meth:`Z3Predicate.falseValue`
+of it combine with them. The same object for the file's lifetime: :meth:`clear` replaces its contents, which every
+predicate built before then does not survive)doc"))
+
         .def_property("downloadMode",
                       [](const AGRC::IniFile &self) { return enumMember(self.downloadMode); },
                       [](AGRC::IniFile &self, const py::object &mode) { self.downloadMode = toDownloadMode(mode); },

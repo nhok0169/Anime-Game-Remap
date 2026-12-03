@@ -509,7 +509,7 @@ file: :class:`str`
     Its ``filename =``
        )doc")
        .def("collected", &AGRC::IniParseData::collected, py::arg("name"), py::return_value_policy::copy, R"doc(
-The rows of the :class:`GraphCollect` named 'name' among the parser's :attr:`GIMIParser.commandEdits`, in the order
+The rows of the :class:`GraphCollect` filing into 'name' in a parser's or a fixer's list, in the order
 it collected them. Empty for a name nothing filed
 
 .. warning::
@@ -520,7 +520,7 @@ it collected them. Empty for a name nothing filed
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 Returns
 -------
@@ -528,12 +528,12 @@ List[:class:`GraphCollect.Row`]
     The rows
        )doc")
        .def("collectedSections", &AGRC::IniParseData::collectedSections, py::arg("name"), py::return_value_policy::copy, R"doc(
-The `sections`_ the :class:`GraphCollect` named 'name' has rows in, in the order they are written in the .ini file
+The `sections`_ the :class:`GraphCollect` filing into 'name' has rows in, in the order they are written in the .ini file
 
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 Returns
 -------
@@ -547,14 +547,14 @@ List[:class:`str`]
                 }
                 return rows;
             }, py::arg("name"), py::arg("section"), R"doc(
-The rows of the :class:`GraphCollect` named 'name' in 'section', in the order they are written: each line once however
+The rows of the :class:`GraphCollect` filing into 'name' in 'section', in the order they are written: each line once however
 many graphs reached it, and a key's rows among the section's others rather than grouped by key as a collect files
 them. Empty for a section with none
 
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 section: :class:`str`
     The `section`_, as the file names it
@@ -569,14 +569,14 @@ List[:class:`GraphCollect.Row`]
                 const AGRC::IniParseData::CollectedRow* row = self.firstCollected(name, section, key);
                 return row == nullptr ? std::nullopt : std::optional<AGRC::IniParseData::CollectedRow>(*row);
             }, py::arg("name"), py::arg("section"), py::arg("key"), R"doc(
-The first row of the :class:`GraphCollect` named 'name' that holds 'key' in 'section' itself -- not in a section it
+The first row of the :class:`GraphCollect` filing into 'name' that holds 'key' in 'section' itself -- not in a section it
 ``run =``\s -- in the order the collect found them. 'section' is matched regardless of case, as 3DMigoto matches a
 section's name; 'key' exactly
 
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 section: :class:`str`
     The `section`_
@@ -887,7 +887,7 @@ The name of the variable :meth:`blendVersion` reads: a string, the version
        )doc")
        .def("variables", py::overload_cast<>(&AGRC::IniParseData::variables), py::return_value_policy::reference_internal, R"doc(
 The variables of the parse: what the parser's edits save for later ones to read. Each :class:`GraphCollect` files its
-rows in the variable named after it (a list of :class:`GraphCollect.Row`, read by :meth:`collected`), and a
+rows in the variable its :attr:`GraphCollect.into` names (a list of :class:`GraphCollect.Row`, read by :meth:`collected`), and a
 :class:`GraphVarApply` makes a variable from others. Asking for them runs the steps deferred to the first ask, like
 every other read of this data
 

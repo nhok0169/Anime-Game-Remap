@@ -57,7 +57,7 @@ namespace AGRemapCore {
 
      :raw-html:`<br />`
 
-     The rows stay until the next \ref edit or \ref clear. Run as one of :cpp:member:`GIMIParser::commandEdits`, a collect with a \ref name files its rows in the parser's
+     The rows stay until the next \ref edit or \ref clear. Run in a parser's or a fixer's list, a collect with an \ref into files its rows in the ``.ini`` file's
      :cpp:class:`IniParseData` (:cpp:func:`IniParseData::collected`) -- see :cpp:class:`IParseResult`
 
      .. warning::
@@ -99,6 +99,11 @@ namespace AGRemapCore {
              * @copydoc BaseIniGraphGroupEdit::GraphIdHash
              */
             using GraphIdHash = typename Base::GraphIdHash;
+
+            /**
+             * @copydoc BaseIniGraphGroupEdit::ModObj
+             */
+            using ModObj = typename Base::ModObj;
 
             /**
              * @brief The per-part iteration data the predicates are handed
@@ -233,20 +238,23 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The name the rows are filed under in :cpp:class:`IniParseData` when this runs as one of
-             :cpp:member:`GIMIParser::commandEdits` -- empty files nothing. **Default**: empty
+             The variable the rows are filed under in :cpp:class:`IniParseData` when this runs in a parser's or a fixer's
+             list -- empty files nothing. The constructor names the step after it; setting it later leaves the step's
+             :cpp:member:`BaseIniGraphGroupEdit::name` as it was. **Default**: empty
              @endrst
              */
-            std::string name;
+            std::string into;
 
             /**
              * @brief Constructs a new collect
              *
              * @param keys The keys to collect, keyed by which graph to search. **Default**: none
              * @param contextKeys The keys whose state is recorded with each row, keyed by graph. **Default**: none
-             * @param name The name the rows are filed under -- see \ref name. **Default**: empty
+             * @param into The variable the rows are filed under -- see \ref into; also the step's name, until it is named otherwise
+             *     (:cpp:member:`BaseIniGraphGroupEdit::name`), as a :cpp:class:`GraphVarApply` is named after its variable.
+             *     **Default**: empty
              */
-            GraphCollect(ByGraph<std::vector<K>> keys = {}, ByGraph<std::vector<K>> contextKeys = {}, std::string name = "");
+            GraphCollect(ByGraph<std::vector<K>> keys = {}, ByGraph<std::vector<K>> contextKeys = {}, std::string into = "");
 
             /**
              * @brief The rows the last \ref edit collected, in the order they were found
@@ -276,9 +284,28 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The value of 'rows' that holds under 'query': the first whose condition can hold together with it. The
-             first row when there is only one row or no query, and when none is compatible; 'fallback' when 'rows' is
-             empty
+             Of 'rows' (what a collect filed), the ones of the mod object 'modObj' -- and of those, the ones of 'key', if
+             given, and of 'value', if given: eg. the ``handling = skip`` lines of an object. A key and a value are compared
+             stripped and without regard to case, as 3DMigoto reads them
+             @endrst
+             *
+             * @param rows The rows, eg. a collect's \ref rows
+             * @param modObj The mod object whose rows to keep (a row's ``graphId.modObj``)
+             * @param key The key whose rows to keep, or ``std::nullopt`` for every key. **Default**: ``std::nullopt``
+             * @param value The value whose rows to keep, or ``std::nullopt`` for every value. **Default**: ``std::nullopt``
+             *
+             * @return The rows kept, in their order in 'rows'
+             */
+            static std::vector<const Row*> rowsOf(const std::vector<Row>& rows, const ModObj& modObj,
+                                                  const std::optional<K>& key = std::nullopt, const std::optional<V>& value = std::nullopt);
+
+            /**
+             * @brief
+             @rst
+             The value of 'rows' that holds under 'query': the LAST whose condition can hold together with it -- 'rows'
+             in the order 3DMigoto runs them, a later line overriding an earlier one (a binding the parser filled at the
+             top of a section, then the mod's own under a condition). The first row when there is only one row or no
+             query, and when none is compatible; 'fallback' when 'rows' is empty
              @endrst
              *
              * @param rows The values, each with its condition
@@ -361,6 +388,30 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The line ``key = value`` written where some row of 'rows' holds and no row of 'unless' does -- eg. a draw a
+             `section`_ needs in the states where another `section`_ drew and it draws nothing itself :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             Each condition is moved into 'z3Ctx' first, and the line's condition is simplified, so an ``else if``
+             branch's negations of the branches before it are evaluated away. A row with no condition holds in every
+             state: one in 'rows' leaves the line no condition but what 'unless' takes away, one in 'unless' leaves no
+             state at all
+             @endrst
+             *
+             * @param rows The values, each with its condition
+             * @param unless The values whose states are taken away, each with its condition
+             * @param value The value of the line
+             * @param key The key of the line, eg. ``drawindexed``
+             * @param z3Ctx The context the conditions are combined in -- it must outlive the result
+             *
+             * @return The line, for :cpp:func:`templateOf` -- or no line when 'rows' is empty or no state is left
+             */
+            static std::vector<Row> whereUnless(const std::vector<Row>& rows, const std::vector<Row>& unless, const V& value,
+                                                const K& key, Z3Context& z3Ctx);
+
+            /**
+             * @brief
+             @rst
              The distinct states several branched values can be in together: starting from one state with no
              condition, each list of more than one row splits every state by the rows whose conditions can hold with
              it (the two conditions combined and simplified), and a state no row of a list splits is kept as it is.
@@ -403,6 +454,21 @@ namespace AGRemapCore {
                                                                                   std::string name = "");
 
             /**
+             * @brief
+             @rst
+             The rows of 'rows' that are not lines of 'excluding', each line once (the first) -- a line being its key
+             (stripped, without regard to case, as 3DMigoto reads it), its value (stripped) and its condition: eg. the
+             variables later sections set, carried into a section that sets some of them already
+             @endrst
+             *
+             * @param rows The rows, in order
+             * @param excluding Rows whose lines are left out. **Default**: none
+             *
+             * @return The rows kept, in order
+             */
+            static std::vector<Row> distinctRows(const std::vector<Row>& rows, const std::vector<Row>& excluding = {});
+
+            /**
              * @brief Empties \ref rows
              */
             void clear() override;
@@ -410,7 +476,7 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Files \ref rows under \ref name with :cpp:func:`IniParseData::setCollected` -- nothing when \ref name is
+             Files \ref rows under \ref into with :cpp:func:`IniParseData::setCollected` -- nothing when \ref into is
              empty, or for an instantiation whose ``K``/``V`` are not ``std::string``
              @endrst
              *

@@ -49,8 +49,10 @@ namespace AGRemapCore {
         // Data/Mod Downloads/GI/Citlali is not on the branch the downloader reads yet, so the fetch
         // 404s and leaves a dangling reference. See GIMIClassicParser::Table::face.
         config.face = false;
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
 
-        return GIMIClassicParser::bindingParser(config);
+        return GIMIClassicParser::parser(config);
     }
 
 

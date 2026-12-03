@@ -6,22 +6,6 @@
     <derivedcompoundref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser" prot="public" virt="non-virtual">AGRemapCore::GIMIClassicParser::Parser</derivedcompoundref>
     <includes refid="_g_i_m_i_template_parser_8h" local="no">GIMITemplateParser.h</includes>
     <sectiondef kind="protected-static-attrib">
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3565cfb9279721599d8a44e18e9b5976" prot="protected" static="yes" mutable="no">
-        <type>const std::string</type>
-        <definition>const std::string AGRemapCore::GIMITemplateParser::PositionHashKey</definition>
-        <argsstring></argsstring>
-        <name>PositionHashKey</name>
-        <qualifiedname>AGRemapCore::GIMITemplateParser::PositionHashKey</qualifiedname>
-        <initializer>= &quot;position_vb&quot;</initializer>
-        <briefdescription>
-<para>The hash type of a character&apos;s position buffer in <computeroutput>HashData</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="72" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="72" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ae91f6060e5a56405822218ee3f02319c" prot="protected" static="yes" mutable="no">
         <type>const std::string</type>
         <definition>const std::string AGRemapCore::GIMITemplateParser::TexKeyPrefix</definition>
@@ -37,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="77" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="77" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="97" column="45" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="97" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
@@ -54,7 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="247" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="247" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="234" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="234" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a7525f8476269c5acb40e6b9d60720316" prot="protected" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -69,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="252" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="252" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="239" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="239" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af5aef7e5954693200445f21597737100" prot="protected" static="no" mutable="no">
         <type>std::map&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt;</type>
@@ -84,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="257" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="257" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="244" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="244" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af7441997882e695403498e986a8c49dd" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ae6074f2ee408e1168b2ec854b9368cf2" kindref="member">Graph</ref> * &gt; &gt;</type>
@@ -99,7 +83,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="262" column="25" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="262" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="249" column="25" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="249" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1aecf42f23e28297fea772ffe5f1ce975b" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
@@ -114,7 +98,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="267" column="25" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="267" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="254" column="25" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="254" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a45f60ff69bfdf6397eefca7bfd3a14f0" prot="protected" static="no" mutable="no">
         <type>bool</type>
@@ -130,7 +114,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="272" column="18" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="272" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="259" column="18" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="259" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_parser_1a09679e6aa755849e297486e07cda0591" prot="protected" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_ini_file_parse_context" kindref="compound">IniFileParseContext</ref></type>
@@ -186,7 +170,73 @@ Each comes as its hash, lowercased, and the row of its ``this =``: the resource 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="66" column="32" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="80" bodyend="100"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="66" column="32" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="63" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a04f315430131c05bc6b7eb90157888d1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::string &gt; &amp;</type>
+        <definition>const std::vector&lt; std::string &gt; &amp; AGRemapCore::GIMITemplateParser::meshKeys</definition>
+        <argsstring>()</argsstring>
+        <name>meshKeys</name>
+        <qualifiedname>AGRemapCore::GIMITemplateParser::meshKeys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The keys whose lines bind a GI mesh (#bindsMesh): its vertex
+buffers (``vb0``, ``vb1``, ``vb2`` -- a skin&apos;s ``vb2`` is its texcoord or blend), its ``ib``, a draw
+(:cpp:member:`IniKeywords::DrawCommands`) and the textures of a slot (:cpp:func:`TexRegLayout::registers`, and the register past
+them, ``ps-t&lt;registers().size()&gt;``, which a mod may write)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="77" column="38" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="41" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af7baaed8998de0fd58bbb9ab799a1382" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMITemplateParser::bindsMesh</definition>
+        <argsstring>(const std::vector&lt; GraphCollectRow&lt;&gt; &gt; &amp;rows, const std::vector&lt; ModObj &gt; &amp;objs)</argsstring>
+        <name>bindsMesh</name>
+        <qualifiedname>AGRemapCore::GIMITemplateParser::bindsMesh</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt;&gt; &gt; &amp;</type>
+          <declname>rows</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa40bfb87502b1e568ca5cb2d1ce41322" kindref="member">ModObj</ref> &gt; &amp;</type>
+          <declname>objs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether any of the mod objects &apos;objs&apos; has a row of &apos;rows&apos; at one of the #meshKeys: the mod binds some of
+the character&apos;s mesh -- a buffer, an ``ib``, a draw or a texture of a slot
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rows</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rows a collect filed, eg. :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a77d55fe1d6666a9e459a92c70a56bfd4" kindref="member">IniParseData::collected</ref></computeroutput> of <computeroutput><ref refid="struct_a_g_remap_core_1_1_ini_parse_rows_1ae072c1a06004a981191d68cdc06d4ee6" kindref="member">IniParseRows::Objs</ref></computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>objs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod objects of the mesh: the drawn objects and the buffers</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether any of them binds a <ref refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a04f315430131c05bc6b7eb90157888d1" kindref="member">meshKeys</ref> key </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="91" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="53" bodyend="60"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1a19eaf48948e6c2f6e0d2e265d610eff8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_parser_1_1_parser_config" kindref="compound">ParserConfig</ref></type>
@@ -404,7 +454,7 @@ share ``df127976`` -- and an override of that texture recolours all of them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="96" column="32" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="102" bodyend="112"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="116" column="32" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="85" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a9d4e3358156d39934b98789a370c5066" prot="protected" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -434,7 +484,7 @@ reaches through ``run =`` is named there already -- see #adoptSection
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="164" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="114" bodyend="122"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="156" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="97" bodyend="105"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -470,7 +520,7 @@ does not file it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="109" column="33"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="129" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a70b40eb53dead1af71cdc3b9485ee5c4" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -502,7 +552,7 @@ Adds to &apos;bound&apos; the resources this parser binds besides #textureBindin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="120" column="26" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="31" bodyend="33"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="140" column="26" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="32" bodyend="34"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ac9fbb1fd38a1e7c884253ecef7da2087" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -532,98 +582,7 @@ Adds to &apos;bound&apos; the resources this parser binds besides #textureBindin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="127" column="26" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="35" bodyend="38"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a8aafe13c234d7851e4e30358db55a098" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> * &gt;</type>
-        <definition>std::vector&lt; IniFile * &gt; AGRemapCore::GIMITemplateParser::linkedInis</definition>
-        <argsstring>() const</argsstring>
-        <name>linkedInis</name>
-        <qualifiedname>AGRemapCore::GIMITemplateParser::linkedInis</qualifiedname>
-        <briefdescription>
-<para>The other <computeroutput>.ini</computeroutput> files of the mod linked to this one <ndash/> :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_file_1a0e47d4bef6d1a9854404bc8d312ce5f2" kindref="member">IniFile::linkedInis</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="132" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="40" bodyend="43"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a4897555be933648c7a292024925c2287" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool AGRemapCore::GIMITemplateParser::drawsMesh</definition>
-        <argsstring>(const IfTemplates &amp;templates)</argsstring>
-        <name>drawsMesh</name>
-        <qualifiedname>AGRemapCore::GIMITemplateParser::drawsMesh</qualifiedname>
-        <param>
-          <type>const <ref refid="namespace_a_g_remap_core_1a853324456d50a0022a33cdf3e347652a" kindref="member">IfTemplates</ref> &amp;</type>
-          <declname>templates</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Whether &apos;templates&apos; draws the character&apos;s mesh: a `section`_ matching one of its non-texture hashes that
-binds a resource at ``ib``, ``vb0`` or ``vb1``
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>templates</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The <computeroutput>sections</computeroutput>_ </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="143" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="45" bodyend="69"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6e7bdddda5e084e85c129b2c905c08f0" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool AGRemapCore::GIMITemplateParser::siblingDrawsMesh</definition>
-        <argsstring>()</argsstring>
-        <name>siblingDrawsMesh</name>
-        <qualifiedname>AGRemapCore::GIMITemplateParser::siblingDrawsMesh</qualifiedname>
-        <briefdescription>
-<para>Whether a sibling <computeroutput>.ini</computeroutput> (<ref refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a8aafe13c234d7851e4e30358db55a098" kindref="member">linkedInis</ref>) draws the character&apos;s mesh <ndash/> see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a4897555be933648c7a292024925c2287" kindref="member">drawsMesh</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="148" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="71" bodyend="78"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a0554b0b2f02819e83939097f47fed3d2" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool AGRemapCore::GIMITemplateParser::bindsPosition</definition>
-        <argsstring>(IniFile &amp;ini)</argsstring>
-        <name>bindsPosition</name>
-        <qualifiedname>AGRemapCore::GIMITemplateParser::bindsPosition</qualifiedname>
-        <param>
-          <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> &amp;</type>
-          <declname>ini</declname>
-        </param>
-        <briefdescription>
-<para>Whether &apos;ini&apos; binds <computeroutput>vb0</computeroutput> on one of the character&apos;s position hashes, directly or through <computeroutput>run =</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>ini</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The <computeroutput>.ini</computeroutput> file </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="155" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="149" bodyend="169"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="147" column="26" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="36" bodyend="39"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3a7bb1f50f7d300520cbb6bfd48a91bd" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -687,7 +646,7 @@ so a buffer keeps its ``type`` and ``format``), and an undo removes only the dec
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="185" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="124" bodyend="133"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="177" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="107" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a29aff38a23eb2a757d2078199299583d" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
@@ -734,22 +693,7 @@ and declared for #declareSiblingRefs (#siblingRefs, #adoptedRefs)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="200" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="135" bodyend="147"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6d3fa2adc04ea4ed687ca98cf8c7488f" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool AGRemapCore::GIMITemplateParser::siblingBindsPosition</definition>
-        <argsstring>()</argsstring>
-        <name>siblingBindsPosition</name>
-        <qualifiedname>AGRemapCore::GIMITemplateParser::siblingBindsPosition</qualifiedname>
-        <briefdescription>
-<para>Whether a sibling <computeroutput>.ini</computeroutput> (<ref refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a8aafe13c234d7851e4e30358db55a098" kindref="member">linkedInis</ref>) binds the character&apos;s position buffer <ndash/> see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a0554b0b2f02819e83939097f47fed3d2" kindref="member">bindsPosition</ref>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="206" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="171" bodyend="178"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="192" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="118" bodyend="130"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3e5f7e78966d0cc939f15b9a4e82d71c" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -774,7 +718,7 @@ declares -- a previous fix&apos;s, read before its undo -- is kept as it is. Eac
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="217" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="180" bodyend="227"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="204" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="132" bodyend="179"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3fc4244542611dc48532f66b1aa0358e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -793,7 +737,7 @@ well keeps the last word
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="227" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="229" bodyend="241"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="214" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="181" bodyend="193"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a778d0cc17389d374a2da6af84ba93db3" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -812,7 +756,7 @@ the file defines it -- binds something: a buffer, an index buffer, a texture reg
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="237" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="243" bodyend="296"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="224" column="18" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="195" bodyend="246"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ae5932df071fea74474a5b74488b2fa18" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a1498c57d0ba299a4187dfce4ed1c82ee" kindref="member">GraphGroup</ref> &gt;</type>
@@ -828,7 +772,7 @@ the file defines it -- binds something: a buffer, an index buffer, a texture reg
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="242" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="298" bodyend="311"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="229" column="25" bodyfile="src/data/IniParseData/GIMITemplateParser.cpp" bodystart="248" bodyend="261"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -2709,7 +2653,7 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
         <label>BaseIniParser&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="46" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="46" bodyend="273"/>
+    <location file="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" line="46" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMITemplateParser.h" bodystart="46" bodyend="260"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a70b40eb53dead1af71cdc3b9485ee5c4" prot="protected" virt="virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>addBound</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>addCommandEdit</name></member>
@@ -2720,7 +2664,7 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af5aef7e5954693200445f21597737100" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>adoptedRefs_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3a7bb1f50f7d300520cbb6bfd48a91bd" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>adoptSection</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa2c3f7738f47a6f629628e65f7028236" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>Base</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a0554b0b2f02819e83939097f47fed3d2" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>bindsPosition</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af7baaed8998de0fd58bbb9ab799a1382" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>bindsMesh</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3fc4244542611dc48532f66b1aa0358e" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>bindTextureOverrides</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac22324b76b95548793b1798643f5aa1a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>buildGlobalGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a7a565d30ed7abefdb949e4f6f9f6c7c9" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>Classifier</name></member>
@@ -2755,7 +2699,6 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a25483cc4ddfb668103f3d46f70b233d1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>downloads</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a993cae5045a8ec4a45399057e9afaa28" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>downloadsAdded_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1abc4387d9540e9848db9e8e006b348cbe" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>drawsBeforeBound</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a4897555be933648c7a292024925c2287" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>drawsMesh</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a4d47b3d737fe7e557909cadc38853b70" prot="public" virt="virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>editCommands</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a46c31c873379fc81e47939cb61d58be4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>fileResult</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a0b644ba7cf8f4d167cbae687cc8d5d1e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>getCommandGraph</name></member>
@@ -2774,8 +2717,8 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_template_parser_1ababbc2c26e0f1b93c50aa35a0ace9218" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>keepAlive</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1add36ce816a46357011677f029752ed53" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>kept_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a2ecb6aa4174c9c42985685c3facf61ad" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>keysToTrack</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a8aafe13c234d7851e4e30358db55a098" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>linkedInis</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a9884e677c16b9e934cff106b86dbf93f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>makeGlobalGraph</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a04f315430131c05bc6b7eb90157888d1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>meshKeys</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa40bfb87502b1e568ca5cb2d1ce41322" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a57a1473dadd837de24c8399c861bcc93" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ModObjHash</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a02aa67871bc35ecd5384d95cbbd7e0c4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>modObjs</name></member>
@@ -2794,7 +2737,6 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a45f60ff69bfdf6397eefca7bfd3a14f0" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>ownTextureOverrides_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1af93c15b04646ae2e057a3e907f47757f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>parse</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a50d9fe2f57d6f4c6c5740d1d1eaa2831" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>parseCommands</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a3565cfb9279721599d8a44e18e9b5976" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>PositionHashKey</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a31c29bf008545fd60c087cc9079daa45" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>readDeclaredResources</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1af7441997882e695403498e986a8c49dd" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>refGraphs_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a99409a991ca589bb44c4d3113ed28077" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>refreshComponents</name></member>
@@ -2813,8 +2755,6 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a26eaf33a9c300acab37eb66b0585dca9" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>setGlobalGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a41a9cb3da08d35ffa0371abf6e7cfb7f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>setModObjs</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac8119931260c037232ded5a5b148335f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>setupDownloads</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6d3fa2adc04ea4ed687ca98cf8c7488f" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>siblingBindsPosition</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a6e7bdddda5e084e85c129b2c905c08f0" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>siblingDrawsMesh</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1aecf42f23e28297fea772ffe5f1ce975b" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>siblingRefDecls_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1a7525f8476269c5acb40e6b9d60720316" prot="protected" virt="non-virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>siblingRefs_</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ac9fbb1fd38a1e7c884253ecef7da2087" prot="protected" virt="virtual"><scope>AGRemapCore::GIMITemplateParser</scope><name>skipsBindCheck</name></member>

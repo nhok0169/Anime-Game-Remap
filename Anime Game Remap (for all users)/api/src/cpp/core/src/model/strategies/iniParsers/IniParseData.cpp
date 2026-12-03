@@ -25,6 +25,13 @@
 
 
 namespace AGRemapCore {
+    namespace {
+        // a lower-cased key that is one of IniKeywords::DrawCommands
+        bool isDraw(const std::string& key) {
+            return std::find(IniKeywords::DrawCommands.begin(), IniKeywords::DrawCommands.end(), key) != IniKeywords::DrawCommands.end();
+        }
+    }
+
     // An overload rather than a default argument: GCC rejects ResourceData() as a default argument inside the class that
     // encloses ResourceData, whose members have default initializers (MSVC accepts it).
     IniParseData::ResourceData IniParseData::resourceDataOf(const ResourceDataRules& rules, const GraphEditVariables& rows) {
@@ -165,7 +172,7 @@ namespace AGRemapCore {
             bool draws = false;
             for (const CollectedRow* row : rowsOf[obj]) {
                 const std::string key = StringTools::toLower(std::string(StringTools::strip(row->key)));
-                if (StringTools::startsWith(key, "draw")) {
+                if (isDraw(key)) {
                     draws = true;
                 } else if (key == runKey && rules.runDraws) {
                     draws = draws || rules.runDraws(std::string(StringTools::strip(row->value)));
@@ -196,7 +203,7 @@ namespace AGRemapCore {
                     (void)partAt;
                     (void)line;
                     const std::string key = StringTools::toLower(std::string(StringTools::strip(row->key)));
-                    if (StringTools::startsWith(key, "draw")) {
+                    if (isDraw(key)) {
                         drawPaths.push_back(row->blocks);
                         continue;
                     }

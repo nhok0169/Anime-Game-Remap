@@ -1287,38 +1287,20 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The 6.1 fix remapping **Yelan onto YelanTranquil's Body** -- **not** a stub
-             :raw-html:`<br />` :raw-html:`<br />`
+             The 6.1 fix remapping **Bennett onto BennettAdventure** :raw-html:`<br />` :raw-html:`<br />`
 
-             The first remap onto a skin of SEVERAL components: one fixer per component, three
-             rows, all built from one :cpp:class:`GIMIComponentFixerConfig` by
-             :cpp:func:`makeGIMIComponentFixer`. See ``data/IniFixData/Yelan/YelanFixer.cpp``
+             The SECOND remap onto a skin of several components, after :cpp:func:`yelanTranquil6_1`: ONE fixer for the
+             whole skin, :cpp:func:`GIMIClassicFixer::fixer` over a table with
+             :cpp:member:`GIMIClassicFixer::Table::splitInto`. See ``data/IniFixData/Bennett/BennettFixer.cpp``
              @endrst
              */
-            /**
-             * @brief
-             @rst
-             The 6.1 fix remapping **Bennett onto BennettAdventure's Body** :raw-html:`<br />`
-             :raw-html:`<br />`
-
-             The SECOND remap onto a skin of several components, after
-             :cpp:func:`yelanTranquilBody6_1`. One fixer per target component, all three built from
-             one :cpp:class:`GIMIComponentFixerConfig`. See
-             ``data/IniFixData/Bennett/BennettFixer.cpp``
-             @endrst
-             */
-            static IniFixBuilder::Factory bennettAdventureBody6_1();
-
-            /**
-             * @brief The 6.1 fix remapping **Bennett onto BennettAdventure's Eye** -- see :cpp:func:`bennettAdventureBody6_1`
-             */
-            static IniFixBuilder::Factory bennettAdventureEye6_1();
+            static IniFixBuilder::Factory bennettAdventure6_1();
 
             /**
              * @brief
              @rst
              The 6.1 fix remapping **BennettAdventure onto Bennett** -- the inverse of
-             :cpp:func:`bennettAdventureBody6_1` :raw-html:`<br />` :raw-html:`<br />`
+             :cpp:func:`bennettAdventure6_1` :raw-html:`<br />` :raw-html:`<br />`
 
              A skin of several components merged onto a target of one, always as ONE ``.ini`` group.
              BOTH of Bennett's objects are merged onto: his body takes her Body's two slots and his
@@ -1331,72 +1313,40 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The 6.7 fix remapping **Citlali onto CitlaliWhisperofStars's Body** :raw-html:`<br />`
+             The 6.7 fix remapping **Citlali onto CitlaliWhisperofStars** :raw-html:`<br />`
              :raw-html:`<br />`
 
-             The THIRD remap onto a skin of several components. One fixer per target component, all
-             three built from one :cpp:class:`GIMIComponentFixerConfig`. See
+             The third remap onto a skin of several components (``Body``, ``Bangs``, ``Eyes``): ONE fixer,
+             :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`. See
              ``data/IniFixData/Citlali/CitlaliFixer.cpp``
              @endrst
              */
-            static IniFixBuilder::Factory citlaliWhisperofStarsBody6_7();
-
-            /**
-             * @brief The 6.7 fix remapping **Citlali onto CitlaliWhisperofStars's Bangs** -- see :cpp:func:`citlaliWhisperofStarsBody6_7`
-             */
-            static IniFixBuilder::Factory citlaliWhisperofStarsBangs6_7();
-
-            /**
-             * @brief The 6.7 fix remapping **Citlali onto CitlaliWhisperofStars's Eyes** -- see :cpp:func:`citlaliWhisperofStarsBody6_7`
-             */
-            static IniFixBuilder::Factory citlaliWhisperofStarsEyes6_7();
+            static IniFixBuilder::Factory citlaliWhisperofStars6_7();
 
             /**
              * @brief
              @rst
-             The 6.7 fix remapping **Charlotte onto CharlotteHurlock's Body** :raw-html:`<br />`
-             :raw-html:`<br />`
+             The 6.7 fix remapping **Charlotte onto CharlotteHurlock** :raw-html:`<br />` :raw-html:`<br />`
 
-             The FOURTH remap onto a skin of several components. One fixer per target component the
-             mod reaches (the Body and the Eyes -- the skin's Bangs and Camera are hidden), both
-             built from one :cpp:class:`GIMIComponentFixerConfig`. See
-             ``data/IniFixData/Charlotte/CharlotteFixer.cpp``
+             The FOURTH remap onto a skin of several components: ONE fixer for the whole skin (its ``Body`` and ``Eyes``
+             draw her; its ``Bangs`` and ``Camera`` are hidden), :cpp:func:`GIMIClassicFixer::fixer` over a table with
+             :cpp:member:`GIMIClassicFixer::Table::splitInto`. See ``data/IniFixData/Charlotte/CharlotteFixer.cpp``
              @endrst
              */
-            static IniFixBuilder::Factory charlotteHurlockBody6_7();
-
-            /**
-             * @brief The 6.7 fix remapping **Charlotte onto CharlotteHurlock's Eyes** -- see :cpp:func:`charlotteHurlockBody6_7`
-             */
-            static IniFixBuilder::Factory charlotteHurlockEyes6_7();
+            static IniFixBuilder::Factory charlotteHurlock6_7();
 
             /**
              * @brief
              @rst
-             The 6.3 fix remapping **Neuvillette onto NeuvilletteMelusent's main mesh** :raw-html:`<br />`
+             The 6.3 fix remapping **Neuvillette onto NeuvilletteMelusent** :raw-html:`<br />`
              :raw-html:`<br />`
 
-             A skin of FOUR components whose main mesh is unnamed. One fixer per target component, all
-             four built from one :cpp:class:`GIMIComponentFixerConfig`. See
-             ``data/IniFixData/Neuvillette/NeuvilletteFixer.cpp``
+             The fourth remap onto a skin of several components (an unnamed main mesh, ``Coat``, ``Bang``, ``Eye``): ONE
+             fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`.
+             See ``data/IniFixData/Neuvillette/NeuvilletteFixer.cpp``
              @endrst
              */
-            static IniFixBuilder::Factory neuvilletteMelusentMain6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Neuvillette onto NeuvilletteMelusent's Coat** -- see :cpp:func:`neuvilletteMelusentMain6_3`
-             */
-            static IniFixBuilder::Factory neuvilletteMelusentCoat6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Neuvillette onto NeuvilletteMelusent's Bang** -- see :cpp:func:`neuvilletteMelusentMain6_3`
-             */
-            static IniFixBuilder::Factory neuvilletteMelusentBang6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Neuvillette onto NeuvilletteMelusent's Eye** -- see :cpp:func:`neuvilletteMelusentMain6_3`
-             */
-            static IniFixBuilder::Factory neuvilletteMelusentEye6_3();
+            static IniFixBuilder::Factory neuvilletteMelusent6_3();
 
             /**
              * @brief
@@ -1467,23 +1417,23 @@ namespace AGRemapCore {
              */
             static IniFixBuilder::Factory aetherHeavenEye6_3();
 
-            static IniFixBuilder::Factory yelanTranquilBody6_1();
-
             /**
-             * @brief The 6.1 fix remapping **Yelan onto YelanTranquil's Bang** -- see :cpp:func:`yelanTranquilBody6_1`
-             */
-            static IniFixBuilder::Factory yelanTranquilBang6_1();
+             * @brief
+             @rst
+             The 6.1 fix remapping **Yelan onto YelanTranquil** :raw-html:`<br />` :raw-html:`<br />`
 
-            /**
-             * @brief The 6.1 fix remapping **Yelan onto YelanTranquil's Eye** -- see :cpp:func:`yelanTranquilBody6_1`
+             The first remap onto a skin of SEVERAL components (a ``Body``, a ``Bang`` and an ``Eye``): ONE fixer
+             for the whole skin, :cpp:func:`GIMIClassicFixer::fixer` over a table with
+             :cpp:member:`GIMIClassicFixer::Table::splitInto`. See ``data/IniFixData/Yelan/YelanFixer.cpp``
+             @endrst
              */
-            static IniFixBuilder::Factory yelanTranquilEye6_1();
+            static IniFixBuilder::Factory yelanTranquil6_1();
 
             /**
              * @brief
              @rst
              The 6.1 fix remapping **YelanTranquil onto Yelan** -- the inverse of
-             :cpp:func:`yelanTranquilBody6_1` and the first remap of a skin of SEVERAL components
+             :cpp:func:`yelanTranquil6_1` and the first remap of a skin of SEVERAL components
              onto a target of ONE :raw-html:`<br />` :raw-html:`<br />`
 
              ONE row, not three: the target draws through one set of buffer hashes, so the source's
@@ -1509,7 +1459,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              The FOURTH merge of a skin of several components onto a target of one, and the
-             inverse of :cpp:func:`charlotteHurlockBody6_7` / :cpp:func:`charlotteHurlockEyes6_7`.
+             inverse of :cpp:func:`charlotteHurlock6_7`.
              See ``data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp``
              @endrst
              */
@@ -1522,7 +1472,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              The FIFTH merge of a skin of several components onto a target of one, and the inverse of
-             :cpp:func:`neuvilletteMelusentMain6_3` and its siblings. See
+             :cpp:func:`neuvilletteMelusent6_3`. See
              ``data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp``
              @endrst
              */

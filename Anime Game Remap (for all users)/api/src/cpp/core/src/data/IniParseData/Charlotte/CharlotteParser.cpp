@@ -51,8 +51,10 @@ namespace AGRemapCore {
         // because a mod overrides the face, and the ps-t0-only download could only ever fire wrongly.
         // See GIMIClassicParser::Table::face.
         config.face = false;
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
 
-        return GIMIClassicParser::bindingParser(config);
+        return GIMIClassicParser::parser(config);
     }
 
 

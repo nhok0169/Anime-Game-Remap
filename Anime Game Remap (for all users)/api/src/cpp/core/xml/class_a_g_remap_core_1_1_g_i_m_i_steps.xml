@@ -3,15 +3,10 @@
   <compounddef id="class_a_g_remap_core_1_1_g_i_m_i_steps" kind="class" language="C++" prot="public">
     <compoundname>AGRemapCore::GIMISteps</compoundname>
     <includes refid="_g_i_m_i_steps_8h" local="no">GIMISteps.h</includes>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref" prot="public">AGRemapCore::GIMISteps::RegRef</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule" prot="public">AGRemapCore::GIMISteps::RegRemapRule</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_edit" prot="public">AGRemapCore::GIMISteps::TexEdit</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add" prot="public">AGRemapCore::GIMISteps::TexAdd</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_download" prot="public">AGRemapCore::GIMISteps::Download</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_ref" prot="public">AGRemapCore::GIMISteps::Ref</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_recolour" prot="public">AGRemapCore::GIMISteps::Recolour</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption" prot="public">AGRemapCore::GIMISteps::Adoption</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" prot="public">AGRemapCore::GIMISteps::Run</innerclass>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit" kindref="compound">BaseIniGraphGroupEdit</ref>&lt; std::string, std::string &gt;</type>
@@ -25,111 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="68" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="68" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a04fc6f484aac2a3402539898839e806e" prot="public" static="no">
-        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> * &gt;</type>
-        <definition>using AGRemapCore::GIMISteps::Steps = std::vector&lt;Step*&gt;</definition>
-        <argsstring></argsstring>
-        <name>Steps</name>
-        <qualifiedname>AGRemapCore::GIMISteps::Steps</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="69" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="69" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" prot="public" static="no">
-        <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::string &gt; &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMISteps::Splits = std::vector&lt;std::pair&lt;std::string, std::vector&lt;std::string&gt;&gt;&gt;</definition>
-        <argsstring></argsstring>
-        <name>Splits</name>
-        <qualifiedname>AGRemapCore::GIMISteps::Splits</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Which of the target&apos;s objects each of the source&apos;s drawn objects becomes, in order:
-``{{&quot;head&quot;, {&quot;head&quot;}}, {&quot;body&quot;, {&quot;body&quot;, &quot;dress&quot;}}}``. An object claimed by several sources is written once
-per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`GraphGroupRemap`)
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="79" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="79" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c28b623af64be71fdbc298f8a56cf53" prot="public" static="no">
-        <type>std::function&lt; bool(const std::string &amp;val)&gt;</type>
-        <definition>using AGRemapCore::GIMISteps::RegValCheck = std::function&lt;bool(const std::string&amp; val)&gt;</definition>
-        <argsstring></argsstring>
-        <name>RegValCheck</name>
-        <qualifiedname>AGRemapCore::GIMISteps::RegValCheck</qualifiedname>
-        <briefdescription>
-<para>A check on a register&apos;s value: does an edit apply to this occurrence of the register? </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="84" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="84" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a957c1192662725b379824dc7f259576b" prot="public" static="no">
-        <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref" kindref="compound">RegRef</ref> &gt; &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMISteps::ObjRegs = std::vector&lt;std::pair&lt;std::string, std::vector&lt;RegRef&gt;&gt;&gt;</definition>
-        <argsstring></argsstring>
-        <name>ObjRegs</name>
-        <qualifiedname>AGRemapCore::GIMISteps::ObjRegs</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="118" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="118" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1aafdc1d9896c77358e853932725568c2d" prot="public" static="no">
-        <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule" kindref="compound">RegRemapRule</ref> &gt; &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMISteps::ObjRemaps = std::vector&lt;std::pair&lt;std::string, std::vector&lt;RegRemapRule&gt;&gt;&gt;</definition>
-        <argsstring></argsstring>
-        <name>ObjRemaps</name>
-        <qualifiedname>AGRemapCore::GIMISteps::ObjRemaps</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="119" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="119" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1ae3cc0978c70568b79fcea2d0bf969376" prot="public" static="no">
-        <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::string &gt; &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMISteps::ObjPaths = std::vector&lt;std::pair&lt;std::string, std::vector&lt;std::string&gt;&gt;&gt;</definition>
-        <argsstring></argsstring>
-        <name>ObjPaths</name>
-        <qualifiedname>AGRemapCore::GIMISteps::ObjPaths</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="120" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="120" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a871b5e4d670e200ca9b29b7f9a7e5256" prot="public" static="no">
-        <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMISteps::ObjVals = std::vector&lt;std::pair&lt;std::string, std::vector&lt;std::pair&lt;std::string, std::string&gt;&gt;&gt;&gt;</definition>
-        <argsstring></argsstring>
-        <name>ObjVals</name>
-        <qualifiedname>AGRemapCore::GIMISteps::ObjVals</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="121" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="121" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="39" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="39" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-attrib">
@@ -150,7 +41,7 @@ in, in the order their resources are declared: a ``std::vector`` of :cpp:struct:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="171" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="171" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="65" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="65" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1acee3ef0297c0cbf2ab4c21a459212ba1" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -169,28 +60,7 @@ a ``std::vector`` of :cpp:struct:`Ref`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="193" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="193" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a41a823323e765ebd497f31cc8e9f8650" prot="public" static="yes" mutable="no">
-        <type>const std::string</type>
-        <definition>const std::string AGRemapCore::GIMISteps::CarriedVar</definition>
-        <argsstring></argsstring>
-        <name>CarriedVar</name>
-        <qualifiedname>AGRemapCore::GIMISteps::CarriedVar</qualifiedname>
-        <initializer>= &quot;carried&quot;</initializer>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The parse-data variable a parser files the copies of a sibling ``.ini``&apos;s toggles in -- a ``[Constants]``
-declaring each copied variable and a copy of each key `section`_ that sets one -- for
-:cpp:func:`carryToggles` to declare in every ``.ini`` the fix writes: a ``std::vector`` of
-:cpp:struct:`Ref`, in the order they are declared
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="204" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="204" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="87" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a812e4ec5816a758b6c556b75604dbf25" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -209,7 +79,7 @@ bound: a ``std::vector`` of :cpp:struct:`Recolour`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="227" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="227" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="110" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="110" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac3c35d5af5653703c72f44e654b75108" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -228,7 +98,7 @@ The parse-data variable a parser files the :cpp:struct:`Adoption`\ s of the ``.i
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="250" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="250" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="134" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab47adca700777df198a4ce121ecc2a4b" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -247,7 +117,147 @@ leaves out of its own classification, so they are drawn once: a ``std::vector`` 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="259" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="259" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="143" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMISteps::IbObj</definition>
+        <argsstring></argsstring>
+        <name>IbObj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::IbObj</qualifiedname>
+        <initializer>= &quot;ib&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The names a GI parser gives the objects every GI character shares, each identified by a hash of its own
+with no ``match_first_index``: the shared draw call&apos;s index buffer, the blend, position and texcoord
+buffers, the ``VertexLimitRaise`` `section`_ (``other``) and the face&apos;s own diffuse (``face``). A skin of
+several components names its buffers the same way, under each component&apos;s name
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="154" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c731d10f2bf5a5d3a63dd364c0d99df" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMISteps::BlendObj</definition>
+        <argsstring></argsstring>
+        <name>BlendObj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::BlendObj</qualifiedname>
+        <initializer>= &quot;blend&quot;</initializer>
+        <briefdescription>
+<para>See :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" kindref="member">IbObj</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="155" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a9091c51d46cacfa3ee3b55899378f58b" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMISteps::PositionObj</definition>
+        <argsstring></argsstring>
+        <name>PositionObj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::PositionObj</qualifiedname>
+        <initializer>= &quot;position&quot;</initializer>
+        <briefdescription>
+<para>See :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" kindref="member">IbObj</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="156" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a5fc60ab8fca8a5491218a237caff5900" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMISteps::TexcoordObj</definition>
+        <argsstring></argsstring>
+        <name>TexcoordObj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::TexcoordObj</qualifiedname>
+        <initializer>= &quot;texcoord&quot;</initializer>
+        <briefdescription>
+<para>See :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" kindref="member">IbObj</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="157" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a85fdaba15dd2df0446e02e0286bd1aed" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMISteps::OtherObj</definition>
+        <argsstring></argsstring>
+        <name>OtherObj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::OtherObj</qualifiedname>
+        <initializer>= &quot;other&quot;</initializer>
+        <briefdescription>
+<para>See :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" kindref="member">IbObj</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="158" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1acddc01693fc7d5b81680d24e34e68f23" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::GIMISteps::FaceObj</definition>
+        <argsstring></argsstring>
+        <name>FaceObj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::FaceObj</qualifiedname>
+        <initializer>= &quot;face&quot;</initializer>
+        <briefdescription>
+<para>See :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" kindref="member">IbObj</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="159" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a2e8bb675a6f0f854a56b6f426e106e6b" prot="public" static="yes" mutable="no">
+        <type>const std::vector&lt; std::string &gt;</type>
+        <definition>const std::vector&lt;std::string&gt; AGRemapCore::GIMISteps::BufferObjs</definition>
+        <argsstring></argsstring>
+        <name>BufferObjs</name>
+        <qualifiedname>AGRemapCore::GIMISteps::BufferObjs</qualifiedname>
+        <initializer>= {<ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" kindref="member">IbObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c731d10f2bf5a5d3a63dd364c0d99df" kindref="member">BlendObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a9091c51d46cacfa3ee3b55899378f58b" kindref="member">PositionObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a5fc60ab8fca8a5491218a237caff5900" kindref="member">TexcoordObj</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The objects of a GI character&apos;s mesh buffers, in order: :cpp:member:`IbObj`, :cpp:member:`BlendObj`,
+:cpp:member:`PositionObj`, :cpp:member:`TexcoordObj`
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="168" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="168" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a4695655db4bca9080f2a66b9a0c5bc30" prot="public" static="yes" mutable="no">
+        <type>const std::vector&lt; std::string &gt;</type>
+        <definition>const std::vector&lt;std::string&gt; AGRemapCore::GIMISteps::SharedObjs</definition>
+        <argsstring></argsstring>
+        <name>SharedObjs</name>
+        <qualifiedname>AGRemapCore::GIMISteps::SharedObjs</qualifiedname>
+        <initializer>= {<ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" kindref="member">IbObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c731d10f2bf5a5d3a63dd364c0d99df" kindref="member">BlendObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a9091c51d46cacfa3ee3b55899378f58b" kindref="member">PositionObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a5fc60ab8fca8a5491218a237caff5900" kindref="member">TexcoordObj</ref>,
+                <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a85fdaba15dd2df0446e02e0286bd1aed" kindref="member">OtherObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1acddc01693fc7d5b81680d24e34e68f23" kindref="member">FaceObj</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Every object a GI character shares, each named by a hash of its own, in order: the :cpp:member:`BufferObjs`, then :cpp:member:`OtherObj`
+and :cpp:member:`FaceObj`
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="177" column="45" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="177" bodyend="178"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -276,620 +286,34 @@ referenced none of that name. For a reading that runs before :cpp:func:`declareD
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="269" column="34" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="340" bodyend="359"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="188" column="34" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="176" bodyend="195"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1af319de0570dc3b7e2d03335a9581fa1a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::GIMISteps::fixer</definition>
-        <argsstring>(std::function&lt; Steps(Run &amp;run)&gt; steps, std::vector&lt; std::string &gt; hiddenObjs={}, std::string copyPreamble=&quot;&quot;)</argsstring>
-        <name>fixer</name>
-        <qualifiedname>AGRemapCore::GIMISteps::fixer</qualifiedname>
-        <param>
-          <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a04fc6f484aac2a3402539898839e806e" kindref="member">Steps</ref>(<ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;run)&gt;</type>
-          <declname>steps</declname>
-        </param>
-        <param>
-          <type>std::vector&lt; std::string &gt;</type>
-          <declname>hiddenObjs</declname>
-          <defval>{}</defval>
-        </param>
-        <param>
-          <type>std::string</type>
-          <declname>copyPreamble</declname>
-          <defval>&quot;&quot;</defval>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-A fixer factory whose fixer runs the list &apos;steps&apos; builds for it, and nothing else. Its fixer also writes
-the sibling recolour state the parser carried (``CarriedVar``, its :cpp:func:`carryToggles` step) into every file it
-writes
-</verbatim> <parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>steps</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Builds the list for one run </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>hiddenObjs</parametername>
-</parameternamelist>
-<parameterdescription>
-<para><verbatim>embed:rst 
-The objects whose original `sections`_ the fix comments out, because its own copy replaces them (eg.
-``&quot;face&quot;``) -- :cpp:member:`GIMIFixer::hiddenModObjs`. **Default**: none
-</verbatim> </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>copyPreamble</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>What a generated copy of the <computeroutput>.ini</computeroutput> opens with (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab7ebcd6914b22794cef0bb9f2027d854" kindref="member">GIMIFixer::copyPreamble</ref></computeroutput>). <bold>Default</bold>: <computeroutput>""</computeroutput> </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="319" column="43" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="173" bodyend="190"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a6fc760200d1507ac94fc8a1d806a878f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref></type>
-        <definition>GIMISteps::Splits AGRemapCore::GIMISteps::oneToOne</definition>
-        <argsstring>(const std::vector&lt; std::string &gt; &amp;drawnObjs)</argsstring>
-        <name>oneToOne</name>
-        <qualifiedname>AGRemapCore::GIMISteps::oneToOne</qualifiedname>
-        <param>
-          <type>const std::vector&lt; std::string &gt; &amp;</type>
-          <declname>drawnObjs</declname>
-        </param>
-        <briefdescription>
-<para>The splits of a fix whose drawn objects each stay themselves: <computeroutput>{{obj, {obj}}, ...}</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="325" column="27" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="193" bodyend="199"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a4c0a6d175df09c5726b28f500538c98a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; std::string &gt;</type>
-        <definition>std::vector&lt; std::string &gt; AGRemapCore::GIMISteps::targetsOf</definition>
-        <argsstring>(const Splits &amp;splits)</argsstring>
-        <name>targetsOf</name>
-        <qualifiedname>AGRemapCore::GIMISteps::targetsOf</qualifiedname>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <briefdescription>
-<para>The target&apos;s objects &apos;splits&apos; lands on, in order of their first claim. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="330" column="32" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="202" bodyend="212"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3bdad44996668795045e5be5e7e141dc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::split</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits)</argsstring>
-        <name>split</name>
-        <qualifiedname>AGRemapCore::GIMISteps::split</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``split``: each source object&apos;s graph moved to its targets (a :cpp:class:`GraphGroupRemap`, renaming each
-section as it copies it). When a target is claimed more than once, the ``ib`` / ``blend`` / ``position`` /
-``texcoord`` / ``other`` / ``face`` graphs go into every group too
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="340" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="215" bodyend="237"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1af96d411698359fcc2063c6d79fb80e9f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::blendRemap</definition>
-        <argsstring>(Run &amp;run)</argsstring>
-        <name>blendRemap</name>
-        <qualifiedname>AGRemapCore::GIMISteps::blendRemap</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``blendRemap``: the mod&apos;s blend buffer (``vb1`` of the `section`_ carrying a ``blend_vb`` hash), remapped
-onto the target&apos;s vertex groups by a :cpp:class:`VGRemapBlendReplace` -- in each group
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="349" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="240" bodyend="261"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a15c91456721ccbbdddbe11418c4d9cc5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1aca1ecc68bdc635c9bfd1fdbcb161032c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
         <definition>GIMISteps::Step * AGRemapCore::GIMISteps::declareDownloads</definition>
-        <argsstring>(Run &amp;run)</argsstring>
+        <argsstring>(TemplateFixer &amp;fixer)</argsstring>
         <name>declareDownloads</name>
         <qualifiedname>AGRemapCore::GIMISteps::declareDownloads</qualifiedname>
         <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
+          <type><ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref> &amp;</type>
+          <declname>fixer</declname>
         </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-``declareDownloads``: each game file the parser referenced (:cpp:member:`DownloadsVar`) declared as its
-``[Resource...RemapDL]`` `section`_ and fetched -- a :cpp:class:`ResRegCollect` and a
+``declareDownloads``: each game file &apos;fixer&apos;&apos;s parser referenced (:cpp:member:`DownloadsVar`) declared as
+its ``[Resource...RemapDL]`` `section`_ and fetched -- a :cpp:class:`ResRegCollect` and a
 :cpp:class:`FileDownloadCreate` per file -- then each of the mod&apos;s files it bound that the ``.ini`` does not
 declare (:cpp:member:`RefsVar`), a :cpp:class:`GraphCreate` of its `section`_. Each `section`_ is filed under
 ``(IniGraphModObjKeywords::Download, &lt;its name&gt;)`` in group 0, so every ``.ini`` the fix writes that references
-it declares it too. First in the list, before anything renames or splits the objects
+it declares it too. First in a fixer&apos;s list, before anything renames or splits the objects. The step and its
+edits are owned by &apos;fixer&apos;
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="362" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="264" bodyend="311"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a8fd48aa2a9c64ed52a843d32e061e9a8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::carryToggles</definition>
-        <argsstring>(Run &amp;run)</argsstring>
-        <name>carryToggles</name>
-        <qualifiedname>AGRemapCore::GIMISteps::carryToggles</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``carryToggles``: the copies of a sibling ``.ini``&apos;s toggles the parser filed (:cpp:member:`CarriedVar`),
-each a :cpp:class:`GraphCreate` of its `section`_ in every group, so every ``.ini`` the fix writes declares
-them. Last in the list, once every group exists
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="372" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="314" bodyend="337"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a61e3cec0682fcb52dffae67383574831" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::positionEdit</definition>
-        <argsstring>(Run &amp;run, BufFile::Filter filter)</argsstring>
-        <name>positionEdit</name>
-        <qualifiedname>AGRemapCore::GIMISteps::positionEdit</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type><ref refid="class_a_g_remap_core_1_1_buf_file_1adbaba98ac1cd226a2f05090a64291afd" kindref="member">BufFile::Filter</ref></type>
-          <declname>filter</declname>
-        </param>
-        <briefdescription>
-<para><computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a61e3cec0682fcb52dffae67383574831" kindref="member">positionEdit</ref></computeroutput>: the mod&apos;s position buffer (<computeroutput>vb0</computeroutput> of <computeroutput>position</computeroutput>), edited by &apos;filter&apos; <ndash/> in each group </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="377" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="362" bodyend="375"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a5ff4611d383bcad3b1193cd7827b86e6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::texEdit</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits, TexEdit edit)</argsstring>
-        <name>texEdit</name>
-        <qualifiedname>AGRemapCore::GIMISteps::texEdit</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_edit" kindref="compound">TexEdit</ref></type>
-          <declname>edit</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``texEdit``: the texture of &apos;edit&apos; (a :cpp:class:`TexReplace`) -- in each group where its object came from
-its source object
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="386" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="378" bodyend="408"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a451a02fd313f40f074bc8b24d298bdcb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::firstIndex</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits)</argsstring>
-        <name>firstIndex</name>
-        <qualifiedname>AGRemapCore::GIMISteps::firstIndex</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``firstIndex``: each target object&apos;s ``match_first_index``, the target&apos;s, looked up forward in the source&apos;s
-index table at :cpp:func:`Run::toVersion`. Only the `KVPs`_ of the window of the source object it came from
-are edited (:cpp:class:`GIMIObjPartFilter`)
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="396" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="411" bodyend="433"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1af140784bb88bc30d52f081f89ab21cf2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::removeRegs</definition>
-        <argsstring>(Run &amp;run, const ObjRegs &amp;objRegs)</argsstring>
-        <name>removeRegs</name>
-        <qualifiedname>AGRemapCore::GIMISteps::removeRegs</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a957c1192662725b379824dc7f259576b" kindref="member">ObjRegs</ref> &amp;</type>
-          <declname>objRegs</declname>
-        </param>
-        <briefdescription>
-<para><computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1af140784bb88bc30d52f081f89ab21cf2" kindref="member">removeRegs</ref></computeroutput>: every line of each register named for each target object goes (a :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_reg_remove" kindref="compound">RegRemove</ref></computeroutput>) </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="401" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="436" bodyend="444"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac24bffca77cd55ff53665d3dce3bddf8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::srcRemoveRegs</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits, const ObjRegs &amp;srcObjRegs)</argsstring>
-        <name>srcRemoveRegs</name>
-        <qualifiedname>AGRemapCore::GIMISteps::srcRemoveRegs</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a957c1192662725b379824dc7f259576b" kindref="member">ObjRegs</ref> &amp;</type>
-          <declname>srcObjRegs</declname>
-        </param>
-        <briefdescription>
-<para><computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac24bffca77cd55ff53665d3dce3bddf8" kindref="member">srcRemoveRegs</ref></computeroutput>: as :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1af140784bb88bc30d52f081f89ab21cf2" kindref="member">removeRegs</ref></computeroutput>, keyed by the SOURCE object a target came from </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="406" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="447" bodyend="461"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a0e5f0c9948d3ab2a4a3474d085b7220c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::removeFixCalls</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits, bool libraries=true, std::vector&lt; std::string &gt; paths={}, std::vector&lt; std::string &gt; folders={})</argsstring>
-        <name>removeFixCalls</name>
-        <qualifiedname>AGRemapCore::GIMISteps::removeFixCalls</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <param>
-          <type>bool</type>
-          <declname>libraries</declname>
-          <defval>true</defval>
-        </param>
-        <param>
-          <type>std::vector&lt; std::string &gt;</type>
-          <declname>paths</declname>
-          <defval>{}</defval>
-        </param>
-        <param>
-          <type>std::vector&lt; std::string &gt;</type>
-          <declname>folders</declname>
-          <defval>{}</defval>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``removeFixCalls``: the mod&apos;s own ``run =`` calls each target object makes go, so the fix can issue them
-again (:cpp:func:`fixCalls`): of ``ORFix`` and ``NNFix`` when &apos;libraries&apos;, of each of &apos;paths&apos;, and of any
-path under one of &apos;folders&apos;
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="416" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="464" bodyend="485"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac2c899044c0304ce9f51e288e08062f0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::remapRegs</definition>
-        <argsstring>(Run &amp;run, const ObjRemaps &amp;objRemaps)</argsstring>
-        <name>remapRegs</name>
-        <qualifiedname>AGRemapCore::GIMISteps::remapRegs</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1aafdc1d9896c77358e853932725568c2d" kindref="member">ObjRemaps</ref> &amp;</type>
-          <declname>objRemaps</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``remapRegs``: each target object&apos;s registers renamed together in one pass (a :cpp:class:`RegRemap`)
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="425" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="488" bodyend="496"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1aa7c17e8d52373e089c22861e5ad63dbe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::srcRemapRegs</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits, const ObjRemaps &amp;srcObjRemaps)</argsstring>
-        <name>srcRemapRegs</name>
-        <qualifiedname>AGRemapCore::GIMISteps::srcRemapRegs</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1aafdc1d9896c77358e853932725568c2d" kindref="member">ObjRemaps</ref> &amp;</type>
-          <declname>srcObjRemaps</declname>
-        </param>
-        <briefdescription>
-<para><computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1aa7c17e8d52373e089c22861e5ad63dbe" kindref="member">srcRemapRegs</ref></computeroutput>: as :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac2c899044c0304ce9f51e288e08062f0" kindref="member">remapRegs</ref></computeroutput>, keyed by the SOURCE object a target came from </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="430" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="499" bodyend="513"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a823869e8b28ff5ef3677a991404eb008" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::rename</definition>
-        <argsstring>(Run &amp;run, const std::vector&lt; std::string &gt; &amp;drawnObjs)</argsstring>
-        <name>rename</name>
-        <qualifiedname>AGRemapCore::GIMISteps::rename</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const std::vector&lt; std::string &gt; &amp;</type>
-          <declname>drawnObjs</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``rename``: every copied `section`_ takes its remap name -- each of &apos;drawnObjs&apos;, ``other`` and ``face`` by
-:cpp:func:`IniNamingTools::getRemapFixName`, ``ib`` / ``blend`` / ``position`` / ``texcoord`` by their own
-naming convention. A fix with a :cpp:func:`split` names no drawn object: the split renamed them
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="440" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="516" bodyend="538"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a9f603f310edf8bc1add385d2c355d341" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::moveDrawIndexed</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits)</argsstring>
-        <name>moveDrawIndexed</name>
-        <qualifiedname>AGRemapCore::GIMISteps::moveDrawIndexed</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``moveDrawIndexed``: the shared ``drawindexed`` goes from the ``ib`` `sections`_ and a ``drawindexed = auto``
-is filled into each target object&apos;s (a :cpp:class:`RegFillMissing`; a part with ``handling = skip`` is left
-alone)
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="450" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="541" bodyend="556"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a364965a2b67b0fc9a2f17c9f0ab2d6e2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::fixCalls</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits, const ObjPaths &amp;objPaths={})</argsstring>
-        <name>fixCalls</name>
-        <qualifiedname>AGRemapCore::GIMISteps::fixCalls</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ae3cc0978c70568b79fcea2d0bf969376" kindref="member">ObjPaths</ref> &amp;</type>
-          <declname>objPaths</declname>
-          <defval>{}</defval>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``fixCalls``: each target object&apos;s fix library calls -- ``NNFix`` unless &apos;objPaths&apos; names others for it.
-``ORFix`` / ``NNFix`` are called once on each path before its draw (a :cpp:class:`RegDelimitedAdd`,
-:cpp:enumerator:`RegDelimitedAddMode::PerPath`); a `TexFx`_ call where the mod binds ``ps-t69`` / ``ps-t70``
-(a :cpp:class:`RegSurroundedAdd`)
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="461" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="559" bodyend="592"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a02686a392b966acd75bf2839f30f0e82" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::remapHashes</definition>
-        <argsstring>(Run &amp;run, const Splits &amp;splits)</argsstring>
-        <name>remapHashes</name>
-        <qualifiedname>AGRemapCore::GIMISteps::remapHashes</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" kindref="member">Splits</ref> &amp;</type>
-          <declname>splits</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``remapHashes``: every ``hash`` the target&apos;s (a :cpp:class:`RegAssetRemap` over the source&apos;s hash table) --
-in each target object and in ``ib`` / ``blend`` / ``position`` / ``texcoord`` / ``other`` a hash with no
-target becomes :cpp:member:`IniKeywords::HashNotFound`; the face keeps a hash with no target
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="471" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="595" bodyend="617"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1aff5f2848f81e513a677a62ed86e47af1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::newVals</definition>
-        <argsstring>(Run &amp;run, const ObjVals &amp;objVals)</argsstring>
-        <name>newVals</name>
-        <qualifiedname>AGRemapCore::GIMISteps::newVals</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a871b5e4d670e200ca9b29b7f9a7e5256" kindref="member">ObjVals</ref> &amp;</type>
-          <declname>objVals</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-``newVals``: registers forced onto each target object&apos;s parts (eg. ``{{&quot;dress&quot;, {{&quot;ib&quot;, &quot;null&quot;}}}}``): an
-existing value is replaced, a part without the register gets none (a :cpp:class:`RegNewVals`)
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="480" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="620" bodyend="632"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a1618d2d3ffd80730eef05c313d52f6ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::faceSwap</definition>
-        <argsstring>(Run &amp;run, const std::string &amp;diffuseReg=&quot;ps-t0&quot;, const std::string &amp;lightMapReg=&quot;ps-t1&quot;)</argsstring>
-        <name>faceSwap</name>
-        <qualifiedname>AGRemapCore::GIMISteps::faceSwap</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>diffuseReg</declname>
-          <defval>&quot;ps-t0&quot;</defval>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>lightMapReg</declname>
-          <defval>&quot;ps-t1&quot;</defval>
-        </param>
-        <briefdescription>
-<para><computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a1618d2d3ffd80730eef05c313d52f6ad" kindref="member">faceSwap</ref></computeroutput>: the face&apos;s diffuse and light map registers swapped (GI 6.x reads them the other way round) </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="485" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="635" bodyend="645"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a77862dc049e9130021f1d76f149b3b74" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" kindref="member">Step</ref> *</type>
-        <definition>GIMISteps::Step * AGRemapCore::GIMISteps::texAdd</definition>
-        <argsstring>(Run &amp;run, TexAdd add)</argsstring>
-        <name>texAdd</name>
-        <qualifiedname>AGRemapCore::GIMISteps::texAdd</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add" kindref="compound">TexAdd</ref></type>
-          <declname>add</declname>
-        </param>
-        <briefdescription>
-<para><computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a77862dc049e9130021f1d76f149b3b74" kindref="member">texAdd</ref></computeroutput>: the texture of &apos;add&apos; (a :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_tex_create" kindref="compound">TexCreate</ref></computeroutput>) <ndash/> in each group </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="490" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="648" bodyend="662"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="205" column="25" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="71" bodyend="172"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -905,111 +329,38 @@ existing value is replaced, a part without the register gets none (a :cpp:class:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="302" column="13"/>
-      </memberdef>
-    </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_steps_1a6948548ceec64b2f09652eb5ae87c575" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T *</type>
-        <definition>T * AGRemapCore::GIMISteps::keep</definition>
-        <argsstring>(Run &amp;run, std::unique_ptr&lt; T &gt; object)</argsstring>
-        <name>keep</name>
-        <qualifiedname>AGRemapCore::GIMISteps::keep</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kindref="compound">Run</ref> &amp;</type>
-          <declname>run</declname>
-        </param>
-        <param>
-          <type>std::unique_ptr&lt; T &gt;</type>
-          <declname>object</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="494" column="22" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="166" bodyend="170"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="191" column="13"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
 <para><verbatim>embed:rst 
-The steps of a GIMI character&apos;s fix, one function per step: each builds ONE step of a fixer&apos;s list out of the
-library&apos;s own edits -- a :cpp:class:`GraphGroupEdit`, a :cpp:class:`GraphGroupRemap`, or an
-:cpp:class:`IterGraphGroupEdit` making one :cpp:class:`ResRegCollect` per group -- named after the step
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-A character&apos;s fix is the list of these it returns from :cpp:func:`GIMISteps::fixer`, eg. Ayaka onto
-AyakaSpringbloom:
-
-.. code-block:: cpp
-
-   using S = GIMISteps;
-   const S::Splits objs = S::oneToOne({&quot;head&quot;, &quot;body&quot;, &quot;dress&quot;});
-
-   return S::fixer([objs](S::Run&amp; run) {
-       return S::Steps{
-           S::blendRemap(run),
-           S::texEdit(run, objs, {&quot;head&quot;, &quot;ps-t0&quot;, &quot;TransparentDiffuse&quot;, &amp;makeHeadTransparent}),
-           S::firstIndex(run, objs),
-           S::removeRegs(run, {{&quot;head&quot;, {&quot;ps-t2&quot;}}, {&quot;body&quot;, {&quot;ps-t3&quot;}}}),
-           ...
-       };
-   }, {&quot;face&quot;});
-
-The steps edit the target&apos;s objects. Which source object each one comes from is the row&apos;s
-:cpp:type:`GIMISteps::Splits`, handed to every step that needs it, and :cpp:func:`split` is the step that moves
-the graphs there. Every edit a step builds is owned by the fixer it runs in (:cpp:func:`GIMIFixer::keepAlive`)
+What a GI parser files for its fixer to read: the records and the parse-data variables
+(:cpp:func:`IniParseData::variables`) they are filed in, and the one step that declares what they reference,
+:cpp:func:`declareDownloads`. :cpp:class:`GIMIClassicParser` files them, and :cpp:class:`GIMIClassicFixer` and
+:cpp:func:`makeGIMIComponentFixer` read them
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="66" column="5" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="66" bodyend="495"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="37" column="5" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="37" bodyend="206"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac3c35d5af5653703c72f44e654b75108" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>AdoptedVar</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1af96d411698359fcc2063c6d79fb80e9f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>blendRemap</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a41a823323e765ebd497f31cc8e9f8650" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>CarriedVar</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a8fd48aa2a9c64ed52a843d32e061e9a8" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>carryToggles</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a15c91456721ccbbdddbe11418c4d9cc5" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>declareDownloads</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c731d10f2bf5a5d3a63dd364c0d99df" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>BlendObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a2e8bb675a6f0f854a56b6f426e106e6b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>BufferObjs</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1aca1ecc68bdc635c9bfd1fdbcb161032c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>declareDownloads</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a9cddfe7472bd26e18b62d6f9ae190453" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>DownloadsVar</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a1618d2d3ffd80730eef05c313d52f6ad" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>faceSwap</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a451a02fd313f40f074bc8b24d298bdcb" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>firstIndex</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a364965a2b67b0fc9a2f17c9f0ab2d6e2" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>fixCalls</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1af319de0570dc3b7e2d03335a9581fa1a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1acddc01693fc7d5b81680d24e34e68f23" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>FaceObj</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a7ec4fd6dc72df8b69730ecf16eb2a883" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>GIMISteps</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab47adca700777df198a4ce121ecc2a4b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>GivenAwayVar</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a6948548ceec64b2f09652eb5ae87c575" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>keep</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a9f603f310edf8bc1add385d2c355d341" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>moveDrawIndexed</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1aff5f2848f81e513a677a62ed86e47af1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>newVals</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ae3cc0978c70568b79fcea2d0bf969376" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>ObjPaths</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a957c1192662725b379824dc7f259576b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>ObjRegs</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1aafdc1d9896c77358e853932725568c2d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>ObjRemaps</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a871b5e4d670e200ca9b29b7f9a7e5256" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>ObjVals</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a6fc760200d1507ac94fc8a1d806a878f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>oneToOne</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac29a53e0d03ef035ee66852f729cdf61" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>IbObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a85fdaba15dd2df0446e02e0286bd1aed" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>OtherObj</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a46bab787eddeec62887dac776bea7c5e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>parsedResource</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a61e3cec0682fcb52dffae67383574831" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>positionEdit</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a9091c51d46cacfa3ee3b55899378f58b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>PositionObj</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a812e4ec5816a758b6c556b75604dbf25" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>RecoloursVar</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1acee3ef0297c0cbf2ab4c21a459212ba1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>RefsVar</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c28b623af64be71fdbc298f8a56cf53" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>RegValCheck</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a02686a392b966acd75bf2839f30f0e82" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>remapHashes</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac2c899044c0304ce9f51e288e08062f0" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>remapRegs</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a0e5f0c9948d3ab2a4a3474d085b7220c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>removeFixCalls</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1af140784bb88bc30d52f081f89ab21cf2" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>removeRegs</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a823869e8b28ff5ef3677a991404eb008" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>rename</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3bdad44996668795045e5be5e7e141dc" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>split</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a45541196763e2d3be4489192b6f41958" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>Splits</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1aa7c17e8d52373e089c22861e5ad63dbe" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>srcRemapRegs</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ac24bffca77cd55ff53665d3dce3bddf8" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>srcRemoveRegs</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a4695655db4bca9080f2a66b9a0c5bc30" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>SharedObjs</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1ab4c14f52220fc30ad7512b3f1a1dfb04" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>Step</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a04fc6f484aac2a3402539898839e806e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>Steps</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a4c0a6d175df09c5726b28f500538c98a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>targetsOf</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a77862dc049e9130021f1d76f149b3b74" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>texAdd</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a5ff4611d383bcad3b1193cd7827b86e6" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>texEdit</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a5fc60ab8fca8a5491218a237caff5900" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps</scope><name>TexcoordObj</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

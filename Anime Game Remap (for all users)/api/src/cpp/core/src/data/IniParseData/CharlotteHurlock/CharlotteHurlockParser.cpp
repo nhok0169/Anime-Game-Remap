@@ -58,7 +58,6 @@ namespace AGRemapCore {
         // the target, Charlotte, reads a normal map (normal map / diffuse / light map at ps-t0 / ps-t1 / ps-t2, ORFix), and a
         // slot's bindings go where their NAMES say, where they can be believed
         config.targetNormalMap = true;
-        config.texRegsByName = true;
         return GIMIClassicParser::componentParser(std::move(config));
     }
 

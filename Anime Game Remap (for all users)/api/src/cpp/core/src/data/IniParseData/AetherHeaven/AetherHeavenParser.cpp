@@ -57,7 +57,6 @@ namespace AGRemapCore {
         // Aether draws every object on the PLAIN shader (diffuse, light map, no normal map) under NNFix, and a slot's bindings
         // go where their NAMES say
         config.targetNormalMap = false;
-        config.texRegsByName = true;
         config.sideMeshes = {"ib_face", "ib_headupper"};
         return P::componentParser(std::move(config));
     }

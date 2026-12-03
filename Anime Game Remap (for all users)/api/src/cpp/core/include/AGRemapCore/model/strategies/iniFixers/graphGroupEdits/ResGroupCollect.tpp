@@ -1031,11 +1031,12 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::vector<std::unique_ptr<IfTemplatePart>> ResGroupCollect<K, V, KeyHash, KeyEqual>::splitIfContentPart(
         ContentPart& part, std::map<long long, std::vector<std::unique_ptr<IfTemplatePart>>>& ifPartsToAdd) {
-        // a reference rewritten with no condition (see perFileResTypes) is one line of the part's own depth: its value
-        // set in place, with no split
+        // a reference rewritten with no condition (see perFileResTypes) is one line, whatever depth it was built at: its
+        // value set in place, with no split (a split would leave the line in a part of its own, which a later edit of the
+        // part -- a register kept to its first binding, say -- would not see)
         for (auto it = ifPartsToAdd.begin(); it != ifPartsToAdd.end();) {
             ContentPart* single = it->second.size() == 1 ? dynamic_cast<ContentPart*>(it->second.front().get()) : nullptr;
-            if (single == nullptr || single->size() != 1 || single->depth() != part.depth()) {
+            if (single == nullptr || single->size() != 1) {
                 ++it;
                 continue;
             }

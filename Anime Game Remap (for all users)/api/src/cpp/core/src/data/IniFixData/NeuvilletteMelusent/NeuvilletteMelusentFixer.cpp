@@ -54,10 +54,8 @@ namespace AGRemapCore {
 
         // His dress receives nothing, and its outline draw would serve a TexFx request the mod's last draw left pending by
         // drawing his whole ib over the merged buffers
-        t.texFxGuards = {"dress"};
 
-        // Neuvillette binds his face diffuse at ps-t1, the GI 6.x layout
-        t.faceReg = "ps-t1";
+        // Neuvillette binds his face diffuse at ps-t1, the GI 6.x layout: the default faceReg
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return F::fixer(std::move(t));

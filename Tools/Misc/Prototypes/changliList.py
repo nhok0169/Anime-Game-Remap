@@ -271,12 +271,12 @@ def lists(FROM, TO):
     REF_NAME = lambda role: K.Resource + FRB.IniNamingTools.getModSuffixedName(CAPITAL(role), K.RemapRef, TARGET)
     PARSE = [
         FRB.GraphCreate(GLOBAL, z3 = Z3, sectionsOf = lambda group: list(ini().getIfTemplates().values()) if group == 0 else []),
-        FRB.GraphCollect({GLOBAL: [K.Filename, K.Type, K.Format, K.Stride]}, name = FRB.IniParseRows.Declared),
-        FRB.GraphCollect({GLOBAL: lambda key: True}, name = FRB.IniParseRows.Sections),
+        FRB.GraphCollect({GLOBAL: [K.Filename, K.Type, K.Format, K.Stride]}, into = FRB.IniParseRows.Declared),
+        FRB.GraphCollect({GLOBAL: lambda key: True}, into = FRB.IniParseRows.Sections),
         FRB.GraphRemove([GLOBAL]),
-        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, name = FRB.IniParseRows.Objs, withConditions = True),
+        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, into = FRB.IniParseRows.Objs, withConditions = True),
         FRB.GraphFilter([(0, "", "watch")], lambda owner, part, i: not data().collected(FRB.IniParseRows.Objs), removeEmptied = True),
-        FRB.GraphCollect({(0, TEXTURE, role): [K.Hash, K.This, K.MatchPriority] for _, role in ROLES}, name = "this", withConditions = True),
+        FRB.GraphCollect({(0, TEXTURE, role): [K.Hash, K.This, K.MatchPriority] for _, role in ROLES}, into = "this", withConditions = True),
         FRB.GraphVarApply([], lambda: boneNumbering(), "boneNumbering"),
         *[FRB.GraphFilter([(0, "", c)], lambda owner, part, i, c = c: KEPT(c), removeEmptied = True) for c in SLOTS],
         *[FRB.ResRegCollect({(0, TEXTURE, role): K.This}, {"": FRB.ResIdentity(ROLE(c, role), createResModel = False, fileOf = OWN)},
@@ -314,10 +314,10 @@ def lists(FROM, TO):
 
     LINKED_PARSE = [   # what is read of a linked .ini: its declarations, its sections, and every key of each component
         FRB.GraphCreate(GLOBAL, z3 = Z3, sectionsOf = lambda group: list(ini().getIfTemplates().values()) if group == 0 else []),
-        FRB.GraphCollect({GLOBAL: [K.Filename]}, name = FRB.IniParseRows.Declared),
-        FRB.GraphCollect({GLOBAL: lambda key: True}, name = FRB.IniParseRows.Sections),
+        FRB.GraphCollect({GLOBAL: [K.Filename]}, into = FRB.IniParseRows.Declared),
+        FRB.GraphCollect({GLOBAL: lambda key: True}, into = FRB.IniParseRows.Sections),
         FRB.GraphRemove([GLOBAL]),
-        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, name = FRB.IniParseRows.Objs, withConditions = True)]
+        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, into = FRB.IniParseRows.Objs, withConditions = True)]
 
     def linked():
         """What the LINKED .ini files set on the draws of the components the mod keeps: 'files', per (component, role), the file

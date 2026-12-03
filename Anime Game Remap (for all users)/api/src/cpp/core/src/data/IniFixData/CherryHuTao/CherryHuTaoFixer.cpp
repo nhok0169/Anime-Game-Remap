@@ -40,9 +40,6 @@ namespace AGRemapCore {
         const double NoGammaCorrection = 1.0;
 
 
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
 
 
         /**
@@ -81,10 +78,8 @@ namespace AGRemapCore {
         using S = GIMIClassicFixer;
         // All four objects drop the reflection-support keys; head and dress ALSO drop the
         // normal map at ps-t0 and shift up into the gap. Body and extra do not shift.
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
-        std::vector<GIMIClassicFixer::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t0"});
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t0"};
+        std::vector<GIMIClassicFixer::RegRef> dressRem = {"ps-t0"};
         // THE 5.3 FIX for CherryHuTao -> HuTao, verified only against the old script at
         // --version 5.3 --fromVersion 5.3 -- the game cannot be rolled back to play it.
         // THE MERGE back onto HuTao, who has no extra and no dress of her own: CherryHuTao's
@@ -106,9 +101,7 @@ namespace AGRemapCore {
         // (her dress shares her body's diffuse: one texture, one recolour, so it takes ONE edit -- the body's)
         t.texEdits.push_back({"tex_body_lightmap", IniKeywords::This, "OpaqueBodyLightMap", &flattenEmission, true});
         t.removeRegs = {{"head", headRem},
-                       {"body", reflectionKeys("Body")},
-                       {"dress", dressRem},
-                       {"extra", reflectionKeys("Extra")}};
+                       {"dress", dressRem}};
         t.remapRegs = {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}},
                       {"dress", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}}};
         // ---- what this row does with the 6.1-era defaults ----
@@ -118,19 +111,6 @@ namespace AGRemapCore {
 
     IniFixBuilder::Factory IniFixBuilderFuncs::cherryHuTao6_1() {
         using S = GIMIClassicFixer;
-        // ---- the reflection sections ----
-        //
-        // UNIONED per target rather than kept per source, which is safe in a way the shift below is
-        // not: a key that is not in the part is not removed, so handing the head's copy the extra's
-        // keys as well costs nothing and reads more simply than four source-keyed entries.
-        std::vector<GIMIClassicFixer::RegRef> headRemovals = reflectionKeys("Head");
-        for (const GIMIClassicFixer::RegRef& key : reflectionKeys("Extra")) {
-            headRemovals.push_back(key);
-        }
-        std::vector<GIMIClassicFixer::RegRef> bodyRemovals = reflectionKeys("Body");
-        for (const GIMIClassicFixer::RegRef& key : reflectionKeys("Dress")) {
-            bodyRemovals.push_back(key);
-        }
         // ---- the shift, and why it MUST be source-keyed ----
         //
         // The skin's head and its dress carry a normal map on ps-t0 that HuTao does not read, so
@@ -170,7 +150,6 @@ namespace AGRemapCore {
         t.texEdits.push_back({"tex_body_diffuse", IniKeywords::This, "TransparentBodyDiffuse", &invertAlpha, true});
         t.texEdits.push_back({"tex_body_lightmap", IniKeywords::This, "OpaqueBodyLightMap", &flattenEmission, true});
         // (her dress shares her body's diffuse: one texture, one recolour, so it takes ONE edit -- the body's)
-        t.removeRegs = {{"head", headRemovals}, {"body", bodyRemovals}};
         t.srcRemoveRegs = {{"head", {"ps-t0"}}, {"dress", {"ps-t0"}}};
         t.removeFixCallPaths = {IniKeywords::TexFxTransparency0};
         t.srcRemapRegs = {{"head", shift}, {"dress", shift}};

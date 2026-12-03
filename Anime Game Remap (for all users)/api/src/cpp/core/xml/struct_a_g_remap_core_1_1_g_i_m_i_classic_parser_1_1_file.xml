@@ -26,7 +26,7 @@
         <name>reg</name>
         <qualifiedname>AGRemapCore::GIMIClassicParser::File::reg</qualifiedname>
         <briefdescription>
-<para>the register it is referenced at, eg. <computeroutput>"ps-t0"</computeroutput>, <computeroutput>"ib"</computeroutput>, <computeroutput>"vb0"</computeroutput> </para>
+<para>the register it is referenced at, eg. <computeroutput>"ps-t0"</computeroutput>, <computeroutput>"ib"</computeroutput>, <computeroutput>"vb0"</computeroutput> <ndash/> for a texture of a skin, given per mod by <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a227175e7174bcc5055d4736212066baf" kindref="member">componentParser</ref>&apos;s <computeroutput>atLayout</computeroutput> step </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

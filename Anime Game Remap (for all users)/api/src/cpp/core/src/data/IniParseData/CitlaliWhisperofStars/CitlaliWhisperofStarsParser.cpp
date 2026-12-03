@@ -57,7 +57,6 @@ namespace AGRemapCore {
         // Citlali reads normal map / diffuse / light map at ps-t0 / ps-t1 / ps-t2 under ORFix, and the skin's mods bind light
         // map / normal map / diffuse at ps-t0 / ps-t1 / ps-t2 (the GAME's order): a slot's bindings go where their NAMES say
         config.targetNormalMap = true;
-        config.texRegsByName = true;
         return P::componentParser(std::move(config));
     }
 

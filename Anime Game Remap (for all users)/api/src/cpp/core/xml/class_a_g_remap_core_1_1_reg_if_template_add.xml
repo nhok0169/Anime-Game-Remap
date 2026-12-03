@@ -72,6 +72,31 @@ Right before the `section`_&apos;s first top-level ``if``
 </verbatim> </para>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68ea9aa40283dfaba729a7e380877dcd6a1f" prot="public">
+          <name>AroundKey</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><verbatim>embed:rst 
+Around EVERY `KVP`_ whose key is \ref key, at any depth: the template&apos;s parts take its place, at its depth,
+and the `KVP`_ itself goes right after the template&apos;s first ``if`` line (after all its parts, in a template
+with no ``if``). A template of one empty ``if`` block keeps each such `KVP`_ where it stands, under that
+``if`` -- eg. every draw of a `section`_ kept out of one pass, each after the textures bound before it:
+
+.. code-block:: ini
+
+   ; template: if vs != 037730.0 / endif, key = drawindexed
+   ps-t0 = ResourceA
+   if vs != 037730.0
+       drawindexed = 120, 0, 0
+   endif
+   ps-t0 = ResourceB
+   if vs != 037730.0
+       drawindexed = 60, 120, 0
+   endif
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
 <para>Where in each root the template&apos;s parts go. </para>
         </briefdescription>
@@ -79,7 +104,7 @@ Right before the `section`_&apos;s first top-level ``if``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="110" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="110" bodyend="142"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="110" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="110" bodyend="165"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_if_template_add_1a4716021452dc0038469df4e0aa412f2e" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_edit" kindref="compound">BaseIniGraphEdit</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -194,7 +219,7 @@ Which `sections`_ the edit adds to, asked of each with its name -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="151" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="151" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="174" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="174" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_base_ini_graph_edit_1a9fc446b1ec46854f86a9bc61d1eaf353" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_section_iter_data" kindref="compound">SectionIterData</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -247,7 +272,7 @@ edit runs. ``nullptr`` makes the edit a no-op
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="160" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="160" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="183" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="183" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_if_template_add_1a9addef1ba9587c3d53779d12140f0e4d" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -267,7 +292,7 @@ binding a decision writes under each condition the mod binds it under. Empty (th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="171" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="171" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="194" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="194" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_if_template_add_1a5132a7074c1b4bccb89979dd064a9fdc" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68e" kindref="member">Position</ref></type>
@@ -282,7 +307,7 @@ binding a decision writes under each condition the mod binds it under. Empty (th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="176" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="176" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="199" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="199" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_if_template_add_1a30d71cd4002ab44e11088ed92d15ff11" prot="public" static="no" mutable="no">
         <type>K</type>
@@ -291,13 +316,13 @@ binding a decision writes under each condition the mod binds it under. Empty (th
         <name>key</name>
         <qualifiedname>AGRemapCore::RegIfTemplateAdd::key</qualifiedname>
         <briefdescription>
-<para>The key <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68eaf4407bd5c53a75da5930676f0f3423ab" kindref="member">Position::AfterKey</ref> inserts after, and <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68ea92f9bf7412f771001cefd06317dd7360" kindref="member">Position::BeforeTopKey</ref> before. </para>
+<para>The key <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68eaf4407bd5c53a75da5930676f0f3423ab" kindref="member">Position::AfterKey</ref> inserts after, <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68ea92f9bf7412f771001cefd06317dd7360" kindref="member">Position::BeforeTopKey</ref> before, and <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68ea9aa40283dfaba729a7e380877dcd6a1f" kindref="member">Position::AroundKey</ref> around <ndash/> compared stripped and without regard to case, as 3DMigoto reads a key. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="181" column="15" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="181" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="205" column="15" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="205" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_if_template_add_1a195bea30ce1d263cf740795c9e909ff2" prot="public" static="no" mutable="no">
         <type>std::optional&lt; V &gt;</type>
@@ -309,13 +334,14 @@ binding a decision writes under each condition the mod binds it under. Empty (th
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-The value the \ref key `KVP`_ must have for \ref Position::AfterKey and
-\ref Position::BeforeTopKey to take it. ``std::nullopt`` (the default) takes any value
+The value the \ref key `KVP`_ must have for \ref Position::AfterKey,
+\ref Position::BeforeTopKey and \ref Position::AroundKey to take it, compared stripped and
+without regard to case, as 3DMigoto reads it. ``std::nullopt`` (the default) takes any value
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="190" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="190" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="215" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="215" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_if_template_add_1a04abc0e2d3524e5c5e32834e75021ae9" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -334,7 +360,7 @@ included -- rather than only its roots. **Default**: ``false``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="199" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="199" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="224" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="224" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_if_template_add_1a68c77f61a369101fe0b7c3dc41731853" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a5c2dab18dd780f2ecf04f7d5ca89ed10" kindref="member">SectionFilter</ref></type>
@@ -353,7 +379,7 @@ and only of a `section`_ that has a place for the parts
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="209" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="209" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="234" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="234" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
@@ -435,10 +461,10 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_if_template_add_1a004316a832a196274c58ea26075bd301" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_if_template_add_1a271eab20218479b981bb35e8dc4c04fa" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>AGRemapCore::RegIfTemplateAdd&lt; K, V, KeyHash, KeyEqual &gt;::RegIfTemplateAdd</definition>
-        <argsstring>(const Section *ifTemplate=nullptr, Position position=Position::Bottom, K key=K())</argsstring>
+        <argsstring>(const Section *ifTemplate=nullptr, Position position=Position::Bottom, K key=K(), bool everySection=false)</argsstring>
         <name>RegIfTemplateAdd</name>
         <qualifiedname>AGRemapCore::RegIfTemplateAdd::RegIfTemplateAdd</qualifiedname>
         <param>
@@ -455,6 +481,11 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
           <type>K</type>
           <declname>key</declname>
           <defval>K()</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>everySection</declname>
+          <defval>false</defval>
         </param>
         <briefdescription>
 <para>Constructs a new template-adding edit. </para>
@@ -481,7 +512,15 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
 <parametername>key</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The key <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68eaf4407bd5c53a75da5930676f0f3423ab" kindref="member">Position::AfterKey</ref> inserts after, and <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68ea92f9bf7412f771001cefd06317dd7360" kindref="member">Position::BeforeTopKey</ref> before. <bold>Default</bold>: empty </para>
+<para>The key <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68eaf4407bd5c53a75da5930676f0f3423ab" kindref="member">Position::AfterKey</ref> inserts after, <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68ea92f9bf7412f771001cefd06317dd7360" kindref="member">Position::BeforeTopKey</ref> before, and <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68ea9aa40283dfaba729a7e380877dcd6a1f" kindref="member">Position::AroundKey</ref> around <ndash/> see <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a30d71cd4002ab44e11088ed92d15ff11" kindref="member">key</ref>. <bold>Default</bold>: empty </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>everySection</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether the parts go into every <computeroutput>section</computeroutput>_ of the graph, not only its roots <ndash/> see <ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1a04abc0e2d3524e5c5e32834e75021ae9" kindref="member">everySection</ref>. <bold>Default</bold>: <computeroutput>false</computeroutput> </para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -489,7 +528,7 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="219" column="22"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="246" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_if_template_add_1a644d3f8be0708e6aca3193933467ad26" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1aa26822221835dab5d408894d9c025be4" kindref="member">Graph</ref> &amp;</type>
@@ -612,7 +651,7 @@ meaning &quot;every key&quot;, matching
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="232" column="19"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="260" column="19"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_edit_1a8cf7cc52f178d8774155d39261eb55a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_reg_if_template_add_1aa26822221835dab5d408894d9c025be4" kindref="member">Graph</ref> &amp;</type>
@@ -901,7 +940,7 @@ as text and parsed: the one `section`_ of an :cpp:class:`IniFile` made from it.
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="74" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="74" bodyend="234"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" line="74" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h" bodystart="74" bodyend="262"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a4716021452dc0038469df4e0aa412f2e" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>Base</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a419698944996a3f19b7f9be96ae1e049" prot="public" virt="virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>clear</name></member>
@@ -921,7 +960,7 @@ as text and parsed: the one `section`_ of an :cpp:class:`IniFile` made from it.
       <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a359e508905b9bb1b0749a2214cbb9dd1" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>PartFilter</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a7b23c3787b23c48c33f865f9216ef68e" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>Position</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a5132a7074c1b4bccb89979dd064a9fdc" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>position</name></member>
-      <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a004316a832a196274c58ea26075bd301" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>RegIfTemplateAdd</name></member>
+      <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a271eab20218479b981bb35e8dc4c04fa" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>RegIfTemplateAdd</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>runVariables</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a537f9605fc93dfea667713e971c43b65" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>Section</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_if_template_add_1a5c2dab18dd780f2ecf04f7d5ca89ed10" prot="public" virt="non-virtual"><scope>AGRemapCore::RegIfTemplateAdd</scope><name>SectionFilter</name></member>

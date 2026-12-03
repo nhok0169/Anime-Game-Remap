@@ -33,11 +33,6 @@ namespace AGRemapCore {
         // The flat normal map these rows invent, matching TexCreator(1024, 1024,
         // colour = Colours.NormalMapYellow) exactly.
         const int NormalMapSize4x = 1024;
-        // The 3dmigoto reflection-support keys. They name the SOURCE's texture slots, so
-        // carrying them into a remapped section aims the reflection pass at the wrong textures.
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
     }
 
 

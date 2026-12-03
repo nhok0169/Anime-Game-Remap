@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="135" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="135" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="179" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="179" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1aab0c295d43d2b7a4e07e35bc1c880a20" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_edit_1a03f90593d05d5a04e7368ea9d0dbe9a9" kindref="member">Base::Graph</ref></type>
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="137" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="137" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="181" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="181" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1abd6ebe94f784037e622d17b49ba6a17d" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_edit_1ab0649039e83478c63599c0fde5843b1c" kindref="member">Base::PartFilter</ref></type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="139" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="139" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="183" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="183" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1a130d29d4cc838ce35cdb8bc8e24f7142" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_edit_1a9fc446b1ec46854f86a9bc61d1eaf353" kindref="member">Base::IterData</ref></type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="141" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="141" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="185" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="185" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1a6af7230dbf3f8eb12e9b8f84d964c09f" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_edit_1a9b2f7dc1c8c04fc11431777be50e5a76" kindref="member">Base::OrderRanges</ref></type>
@@ -91,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="143" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="143" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="187" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1ae8d9dd8729d5671ded4cfa66464c1a17" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_edit_1ae924467fe4fb252b6f2299eee7d990c3" kindref="member">Base::KeySet</ref></type>
@@ -105,7 +105,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="145" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="145" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="189" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="189" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1aacad3853e12fcd1e95b6d0b8474dea62" prot="public" static="no">
         <type>typename Graph::ContentPart</type>
@@ -119,7 +119,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="147" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="147" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="191" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="191" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1a102fb0ecb937e51fd0f566cb72be4343" prot="public" static="no">
         <type>typename Graph::CallGraphType</type>
@@ -133,7 +133,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="149" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="149" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="193" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="193" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1a23d1e6402503d07ddba2590bec0c44be" prot="public" static="no">
         <type>typename CallGraphType::Node</type>
@@ -147,7 +147,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="151" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="151" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="195" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="195" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1a8e7c8bc206c5d05af664296753564057" prot="public" static="no">
         <type>typename CallGraphType::NodeHash</type>
@@ -162,7 +162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="156" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="156" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="200" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="200" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1a4c9114de630d1410a480088e56e6c36f" prot="public" static="no">
         <type>std::function&lt; bool(const V &amp;)&gt;</type>
@@ -181,7 +181,7 @@ convention as :cpp:type:`RegSurroundedAdd::Predicate`)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="166" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="166" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="210" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="210" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1af9596310ae35f02b63d7c947e0787e99" prot="public" static="no">
         <type>std::unordered_map&lt; K, <ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1a4c9114de630d1410a480088e56e6c36f" kindref="member">Predicate</ref>, KeyHash, KeyEqual &gt;</type>
@@ -200,7 +200,7 @@ are their \ref Predicate (empty accepts any value); same format as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="176" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="176" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="220" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="220" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_reg_delimited_add_1aa3fc3ed3e0c3139999c8a89a768f6310" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; K, V &gt; &gt;</type>
@@ -215,7 +215,7 @@ are their \ref Predicate (empty accepts any value); same format as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="181" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="181" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="225" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="225" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -235,7 +235,7 @@ consecutive lines in this order -- an empty list makes the edit a no-op
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="190" column="23" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="190" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="234" column="23" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="234" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_delimited_add_1aaae57748ee5cb1b8fcc52ec9eadf3ea4" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1af9596310ae35f02b63d7c947e0787e99" kindref="member">RegMap</ref></type>
@@ -258,7 +258,7 @@ once at the end of every path and nowhere else
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="204" column="20" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="204" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="248" column="20" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="248" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_delimited_add_1aa9abe8f181d4ef8a37704cfe79e4411e" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1af9596310ae35f02b63d7c947e0787e99" kindref="member">RegMap</ref></type>
@@ -287,7 +287,7 @@ Empty means one generation per path, which makes
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="224" column="20" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="224" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="268" column="20" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="268" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_delimited_add_1a3cb546dc65bf44169701b161d1444e60" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1af9596310ae35f02b63d7c947e0787e99" kindref="member">RegMap</ref></type>
@@ -313,7 +313,7 @@ since an addition is not always something a mod can supply
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="241" column="20" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="241" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="285" column="20" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="285" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_delimited_add_1a8066f882e3cc6e2f0006a738d87e90ef" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -338,14 +338,19 @@ end if there is no delimiter anywhere on the path&quot;. That is what the mandat
 libraries want: NNFix and ORFix belong immediately before each draw, and a call after
 the last draw is a surplus one that ORFix would use to swap the diffuse and lightmap
 registers back. A graph with no draw call at all still gets its single addition, which
-is what places NNFix on a character whose fix does not move the draw call
+is what places NNFix on a character whose fix does not move the draw call.
+A part&apos;s end has delimited when SOME path reaching it delimited: a branch that runs a list
+which draws has delimited, and the ``else`` beside it that only rebinds has not, so it still
+takes its addition at its end -- but a part after the two branches rejoin counts as
+delimited, and takes none. A list called from several paths counts as delimited for all of
+them once one of them has delimited before calling it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 **Default**: ``false``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="263" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="263" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="312" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="312" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_delimited_add_1aecf6f806080f4315442c879a01166855" prot="public" static="no" mutable="no">
         <type><ref refid="namespace_a_g_remap_core_1a579ef99bbb6290bdffba39f8ad9a274e" kindref="member">RegDelimitedAddMode</ref></type>
@@ -368,7 +373,85 @@ accumulates :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="276" column="33" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="276" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="325" column="33" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="325" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;void&gt; &gt; AGRemapCore::BaseIniPartEdit::owned</definition>
+        <argsstring></argsstring>
+        <name>owned</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::owned</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What the edit borrows that nothing else keeps alive -- eg. the `Python`_ objects an edit built in `Python`_
+holds (its tables, its adapters) -- kept as long as the edit
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="58" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables" kindref="compound">GraphEditVariables</ref> *</type>
+        <definition>const GraphEditVariables* AGRemapCore::BaseIniPartEdit::runVariables</definition>
+        <argsstring></argsstring>
+        <name>runVariables</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::runVariables</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The variables of the list the edit runs in -- a parser&apos;s or a fixer&apos;s parse data
+(:cpp:func:`IniParseData::variables`) -- set by the parser or fixer before each run, for an edit that takes a
+value by a variable&apos;s name (eg. :cpp:member:`RegNewVals::fromVariables`). ``nullptr`` outside a list
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="68" column="38" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::BaseIniPartEdit::onlyWhen</definition>
+        <argsstring></argsstring>
+        <name>onlyWhen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The decision of the list that runs this edit: the name of a variable in #runVariables -- a ``bool``, true to
+run, or a set of objects that #onlyWhenKey must be in: ``std::set&lt;std::pair&lt;std::string, std::string&gt;&gt;``, or
+one per .ini group (``std::set&lt;std::tuple&lt;long long, std::string, std::string&gt;&gt;``, in it in any group).
+A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per
+row of a pair&apos;s table, run only for the rows a decision kept. The parser or fixer running the list skips an
+edit whose gate is closed (#whenOpen). **Default**: empty, always runs
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="81" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::optional&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::BaseIniPartEdit::onlyWhenKey</definition>
+        <argsstring></argsstring>
+        <name>onlyWhenKey</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhenKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What must be in the set #onlyWhen names for the edit to run; unused when #onlyWhen names a ``bool``.
+**Default**: none
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="90" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="90" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -490,7 +573,7 @@ The registers whose occurence means a generation already HAS the addition -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="317" column="22"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="366" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_delimited_add_1a9020b7ee7268010db12bcd929565013c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; long long &gt;</type>
@@ -526,7 +609,7 @@ An insertion index ``i`` means &quot;insert before the `KVP`_ currently at order
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="335" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="384" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_delimited_add_1aca07dab900bf58b001b6f4b2c7947008" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -548,7 +631,7 @@ An insertion index ``i`` means &quot;insert before the `KVP`_ currently at order
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="391" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="454" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_delimited_add_1a7d999fb3f7d642f3d0049361ba2ac31d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1aab0c295d43d2b7a4e07e35bc1c880a20" kindref="member">Graph</ref> &amp;</type>
@@ -589,9 +672,11 @@ An insertion index ``i`` means &quot;insert before the `KVP`_ currently at order
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-Adds \ref additions exactly once into every delimiter-free segment of every execution
-path through &apos;graph&apos;, as late as possible -- see the class description for the two
-placement rules :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+Adds \ref additions into &apos;graph&apos; by \ref mode&apos;s rule: exactly once into every
+delimiter-free segment of every execution path, as late as possible (``PerSegment``),
+at most once per path (``PerPath``) or once per binding generation
+(``PerBindingGeneration``) -- see the class description and
+:cpp:enum:`RegDelimitedAddMode` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 .. note::
    &apos;modName&apos;/&apos;trackKeys&apos;/&apos;keysToTrack&apos; are the caller&apos;s defaults, handed down by
@@ -603,7 +688,7 @@ placement rules :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="408" column="19"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="473" column="19"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_edit_1a8cf7cc52f178d8774155d39261eb55a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1aab0c295d43d2b7a4e07e35bc1c880a20" kindref="member">Graph</ref> &amp;</type>
@@ -727,6 +812,7 @@ Edits the caller/callee graph with state info from &apos;ini&apos; :raw-html:`&l
         <argsstring>()</argsstring>
         <name>clear</name>
         <qualifiedname>AGRemapCore::BaseIniPartEdit::clear</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_collect_1a3c713562e17061d3032679949225e575">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_reg_collect_1a6dd26f6a26ecbeb5de1bb1bc70b572ed">clear</reimplementedby>
@@ -738,7 +824,28 @@ Edits the caller/callee graph with state info from &apos;ini&apos; :raw-html:`&l
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="42" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="18" bodyend="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="49" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::BaseIniPartEdit::whenOpen</definition>
+        <argsstring>() const</argsstring>
+        <name>whenOpen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::whenOpen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the edit runs, by #onlyWhen and #onlyWhenKey against #runVariables: always with no #onlyWhen, never
+when its variable is missing or of another type
+</verbatim></para>
+<para><simplesect kind="return"><para>Whether the edit runs </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="101" column="18" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="26" bodyend="52"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -784,7 +891,7 @@ Checks whether &apos;part&apos; is `path-terminal`: nothing more executes after 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="347" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="396" column="25"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -830,7 +937,7 @@ class&apos;s description for the four placement rules it implements
 <parametername>callGraph</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Its call graph, already built </para>
+<para>Its call graph, already built (this mode reads only its roots) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -854,12 +961,12 @@ class&apos;s description for the four placement rules it implements
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="363" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="412" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_delimited_add_1a96cf495c93102b096c8ac1c93406cb3a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_delimited_add_1a67364efb2cea21f4405e2ee11e8c35c5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void AGRemapCore::RegDelimitedAdd&lt; K, V, KeyHash, KeyEqual &gt;::editPerGeneration</definition>
-        <argsstring>(Graph &amp;graph, const CallGraphType &amp;callGraph, const ModType *modType, const PartFilter &amp;partFilter)</argsstring>
+        <argsstring>(Graph &amp;graph, const CallGraphType &amp;callGraph, const ModType *modType, const PartFilter &amp;partFilter, const std::unordered_set&lt; ContentPart * &gt; &amp;delimited)</argsstring>
         <name>editPerGeneration</name>
         <qualifiedname>AGRemapCore::RegDelimitedAdd::editPerGeneration</qualifiedname>
         <param>
@@ -877,6 +984,10 @@ class&apos;s description for the four placement rules it implements
         <param>
           <type>const <ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1abd6ebe94f784037e622d17b49ba6a17d" kindref="member">PartFilter</ref> &amp;</type>
           <declname>partFilter</declname>
+        </param>
+        <param>
+          <type>const std::unordered_set&lt; <ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1aacad3853e12fcd1e95b6d0b8474dea62" kindref="member">ContentPart</ref> * &gt; &amp;</type>
+          <declname>delimited</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -904,7 +1015,7 @@ uncovered here&quot; between parts -- a MUST analysis, like
 <parametername>callGraph</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Its call graph, already built </para>
+<para>Its call graph, already built (its roots and edges) </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -923,12 +1034,65 @@ uncovered here&quot; between parts -- a MUST analysis, like
 <para>The filter passed to <ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1a7d999fb3f7d642f3d0049361ba2ac31d" kindref="member">edit</ref> </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delimited</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The parts some path has delimited on by their end (<ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1a6cbaf37116ba2d81c41706a788642600" kindref="member">delimitedParts</ref>) <ndash/> for <ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1a8066f882e3cc6e2f0006a738d87e90ef" kindref="member">pathEndOnlyWhenUndelimited</ref> </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="384" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="434" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_delimited_add_1a6cbaf37116ba2d81c41706a788642600" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unordered_set&lt; <ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1aacad3853e12fcd1e95b6d0b8474dea62" kindref="member">ContentPart</ref> * &gt;</type>
+        <definition>std::unordered_set&lt; ContentPart * &gt; AGRemapCore::RegDelimitedAdd&lt; K, V, KeyHash, KeyEqual &gt;::delimitedParts</definition>
+        <argsstring>(Graph &amp;graph, const CallGraphType &amp;callGraph) const</argsstring>
+        <name>delimitedParts</name>
+        <qualifiedname>AGRemapCore::RegDelimitedAdd::delimitedParts</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1aab0c295d43d2b7a4e07e35bc1c880a20" kindref="member">Graph</ref> &amp;</type>
+          <declname>graph</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_reg_delimited_add_1a102fb0ecb937e51fd0f566cb72be4343" kindref="member">CallGraphType</ref> &amp;</type>
+          <declname>callGraph</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The parts at whose end some path through the `call graph`_ has delimited: the part itself, a list one of its
+`run =` lines calls (directly or through the lists that one calls), or a part before it on the path -- the
+MAY analysis \ref pathEndOnlyWhenUndelimited reads, per path rather than per section
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>graph</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The graph being edited </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callGraph</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Its call graph, already built (its edges) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="448" column="32"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -939,7 +1103,8 @@ This class inherits from :cpp:class:`BaseIniGraphEdit`
 
 Adds a `KVP`_ into some caller/callee graph of :cpp:class:`IniSectionGraph` **exactly once
 per delimiter-free stretch of every execution path** -- or, in
-:cpp:enumerator:`RegDelimitedAddMode::PerPath`, exactly once per execution path
+:cpp:enumerator:`RegDelimitedAddMode::PerPath`, at most once per execution path (and once on
+every path, except the shapes listed at the end)
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 Read :cpp:enum:`RegDelimitedAddMode` before choosing: an addition whose effect ACCUMULATES
@@ -958,8 +1123,9 @@ exactly once, as late as possible**, which it does with two placement rules:
 
 1. immediately before every accepted delimiter occurence, in every part, and
 2. at the end of every `path-terminal` part -- a part after which nothing more executes on
-   its path (its :cpp:func:`CallGraph::exitNodeOf` node has no successor: the end of a
-   `section`_ that no other section ``run``\\s)
+   its path (its :cpp:func:`CallGraph::exitNodeOf` node has no successor: a part a path through
+   a `section`_ no other section ``run``\\s can end at -- its last part, or one an ``if`` with no
+   ``else`` at its end can be skipped from)
 
 Both are exact by construction. A pre-delimiter insertion is followed on every path by its
 own delimiter, so it can only ever sit in a segment that ends at that delimiter; a path-end
@@ -1007,17 +1173,59 @@ segment -- the filter is the caller&apos;s statement that the part must not be t
 
 **The** ``PerPath`` **rule.** Only the FIRST segment of each path is given the addition, so a
 path receives it once however many times it delimits. The position is still as late as
-possible, which is the frontier of the region no delimiter can have executed before:
+possible, which is the frontier of the region no delimiter can have executed before. The unit
+is a STEP of a part: a part that ``run``\\s `section`_\\s IN the graph is split at each such call,
+its steps run in order with each callee in between (the step before a call leads into the
+callee, the callee&apos;s last parts return into the step after it); a ``run`` to a list outside the
+graph, or to one no path through which delimits (a list that only binds), splits nothing -- it
+is a plain line of its part.
 
-1. a part that can be reached with nothing delimited yet, **on every path that reaches it**, is
+1. a step that can be reached with nothing delimited yet, **on every path that reaches it**, is
    a candidate -- the candidates form a prefix of the graph, and every path leaves that prefix
    exactly once;
 2. a candidate holding a delimiter takes the addition immediately before its FIRST one;
-3. a candidate holding none takes it at its END, but only when it has to -- when it is a path
-   end, or when one of its successors is NOT a candidate (some path leaves the prefix there
-   without delimiting, and nothing further along could serve it);
-4. otherwise it defers to its successors, and once a part has taken the addition everything
-   reachable from it is covered and takes none.
+3. a candidate holding none takes it at its END (for a step before a call, just before that
+   ``run``), but only when it has to -- when it is a path end, or when a way on is NOT a
+   candidate and either some path through it still delimits or the candidate has no way on that
+   IS one (a way on made dirty only by OTHER paths joining it, with a clean way on beside it,
+   needs nothing here);
+4. otherwise it defers to what follows, and once a step has taken the addition everything
+   reachable from it is covered: a step that SOME path reaches with the addition already placed
+   takes none, and hands it back to each step leading into it that no path has served yet, which
+   takes it at its end (a list called from inside one root&apos;s skippable ``if``, which that root&apos;s
+   header serves, and from a second root, which takes it just before its ``run``). A step the
+   part filter refuses takes none, and a path whose only serving position the filter refuses
+   takes none either: the addition is never moved past it.
+
+Rule 3 places by draws, not bindings: a part before an ``if`` with no ``else`` whose branch
+binds and draws, followed by a draw after the ``endif``, serves both paths and takes the
+addition -- before the branch&apos;s binding. That holds inline in a `section`_ and in a called list
+whose first part runs on every path. Only the step before a call into a list a path can run
+NONE of (the list starts with the ``if``) is refused: there the branches take the addition
+after their own bindings, which is what every merged master&apos;s ``CommandList`` needs, and the
+path that skips the list is the first limit below.
+
+So a draw between two calls takes the addition when the list before it drew nothing, the
+second of two lists that both draw takes none, a list a part calls twice is served once,
+before the first call (and so before the list&apos;s own binding: this mode reads no bindings), and
+a list that only binds, called before a draw, leaves the addition right before the draw.
+
+This edit never doubles the addition -- except on a ``run`` cycle through lists that delimit
+nothing, which recurses without end, so an addition on it runs once a pass -- and these shapes
+get NONE on some path, each because no single position serves that path without serving
+another twice or before its binding:
+
+- a callee a path can run none of (an ``if`` chain with no ``else``), followed by a delimiter in
+  the caller -- or a root `section`_&apos;s leading ``if`` followed by one: the skipping path&apos;s only
+  position is before the ``run`` (or the ``if``), which on the branch&apos;s path is before the
+  branch&apos;s binding and before the addition the branch takes;
+- a root `section`_ that is also a ``run`` target: on the path that calls it a delimiter has
+  already executed, so its draw is not in the clean region of every path reaching it, and its
+  direct path gets none;
+- a list that calls itself (or lists that call each other) before it delimits, entered from no
+  step outside the cycle: a position a path reaches twice runs once per pass (a caller outside
+  the cycle takes the addition before its ``run``, by rule 4);
+- a path whose only serving position the part filter refuses (rule 4).
 
 Rule 3 is what a `section`_ whose draws are all inside INDEPENDENT ``if`` blocks needs -- there
 is no position inside the blocks that serves the paths through the other blocks, so the
@@ -1069,6 +1277,13 @@ delimits&quot; is what rules 1-3 already do
       <node id="4">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
       </node>
       <node id="1">
         <label>AGRemapCore::RegDelimitedAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
@@ -1077,7 +1292,7 @@ delimits&quot; is what rules 1-3 already do
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="132" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="132" bodyend="411"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" line="176" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegDelimitedAdd.h" bodystart="176" bodyend="476"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1aca07dab900bf58b001b6f4b2c7947008" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>addAdditionsAt</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1aa3fc3ed3e0c3139999c8a89a768f6310" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>Additions</name></member>
@@ -1087,10 +1302,11 @@ delimits&quot; is what rules 1-3 already do
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a419698944996a3f19b7f9be96ae1e049" prot="public" virt="virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>clear</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1aacad3853e12fcd1e95b6d0b8474dea62" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>ContentPart</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a3cb546dc65bf44169701b161d1444e60" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>coveredRegs</name></member>
+      <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a6cbaf37116ba2d81c41706a788642600" prot="private" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>delimitedParts</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1aaae57748ee5cb1b8fcc52ec9eadf3ea4" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>delimiterRegs</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a7d999fb3f7d642f3d0049361ba2ac31d" prot="public" virt="virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>edit</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_edit_1a8cf7cc52f178d8774155d39261eb55a6" prot="public" virt="virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>editFromIni</name></member>
-      <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a96cf495c93102b096c8ac1c93406cb3a" prot="private" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>editPerGeneration</name></member>
+      <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a67364efb2cea21f4405e2ee11e8c35c5" prot="private" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>editPerGeneration</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1ae16f9df5f71549cda4a5c60ab277a9e7" prot="private" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>editPerPath</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a9020b7ee7268010db12bcd929565013c" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>getDelimiterInds</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1aab0c295d43d2b7a4e07e35bc1c880a20" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>Graph</name></member>
@@ -1101,12 +1317,17 @@ delimits&quot; is what rules 1-3 already do
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1aecf6f806080f4315442c879a01166855" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>mode</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a23d1e6402503d07ddba2590bec0c44be" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>Node</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a8e7c8bc206c5d05af664296753564057" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>NodeHash</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>onlyWhen</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>onlyWhenKey</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a6af7230dbf3f8eb12e9b8f84d964c09f" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>OrderRanges</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>owned</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1abd6ebe94f784037e622d17b49ba6a17d" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>PartFilter</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a8066f882e3cc6e2f0006a738d87e90ef" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>pathEndOnlyWhenUndelimited</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1a4c9114de630d1410a480088e56e6c36f" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>Predicate</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1adf46467f7ce7f4b352db6b3457d88673" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>RegDelimitedAdd</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_delimited_add_1af9596310ae35f02b63d7c947e0787e99" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>RegMap</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>runVariables</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" virt="non-virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>whenOpen</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a6fe99a2a8c85c210afea84e182d00b44" prot="public" virt="virtual"><scope>AGRemapCore::RegDelimitedAdd</scope><name>~BaseIniPartEdit</name></member>
     </listofallmembers>
   </compounddef>

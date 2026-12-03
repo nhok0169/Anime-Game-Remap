@@ -84,18 +84,13 @@ namespace AGRemapCore {
         }
 
 
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
     }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom5_7() {
         using S = GIMIClassicFixer;
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t3"});
-        std::vector<GIMIClassicFixer::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t3"});
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t3"};
+        std::vector<GIMIClassicFixer::RegRef> dressRem = {"ps-t3"};
         // THE 5.7 FIX for AyakaSpringbloom -> Ayaka, verified only against the old script at
         // --version 5.7 --fromVersion 5.7 -- the game cannot be rolled back to play it.
         // THE HEAD/BODY SWAP again, and the same inversion care as ayakaSpringbloom5_6: target
@@ -106,8 +101,7 @@ namespace AGRemapCore {
 
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         // NO ps-t0 REMOVAL and no shift, unlike 5.6.
-        t.removeRegs = {{"head", headRem}, {"body", reflectionKeys("Body")},
-                       {"dress", dressRem}};
+        t.removeRegs = {{"head", headRem}, {"dress", dressRem}};
         t.fixCalls = {{"head", {IniKeywords::ORFixPath}},
                      {"body", {IniKeywords::ORFixPath}},
                      {"dress", std::vector<std::string>{}}};
@@ -119,13 +113,9 @@ namespace AGRemapCore {
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom5_6() {
         using S = GIMIClassicFixer;
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
-        headRem.push_back({"ps-t3"});
-        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
-        bodyRem.push_back({"ps-t0"});
-        std::vector<GIMIClassicFixer::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t3"});
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t0", "ps-t3"};
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = {"ps-t0"};
+        std::vector<GIMIClassicFixer::RegRef> dressRem = {"ps-t3"};
         // THE 5.6 FIX for AyakaSpringbloom -> Ayaka, verified only against the old script at
         // --version 5.6 --fromVersion 5.6 -- the game cannot be rolled back to play it.
         // THE MERGE, and it is the one that SWAPS head and body: AyakaSpringbloom's body feeds
@@ -154,15 +144,9 @@ namespace AGRemapCore {
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom4_0() {
         using S = GIMIClassicFixer;
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
-        headRem.push_back({"ps-t3"});
-        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
-        bodyRem.push_back({"ps-t0"});
-        bodyRem.push_back({"ResourceRefBodyDiffuse"});
-        std::vector<GIMIClassicFixer::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t3"});
-        dressRem.push_back({"ResourceRefDressDiffuse"});
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t0", "ps-t3"};
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = {"ps-t0"};
+        std::vector<GIMIClassicFixer::RegRef> dressRem = {"ps-t3"};
         // THE 4.0 FIX for AyakaSpringbloom -> Ayaka, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
         S::Table t{};
@@ -183,10 +167,8 @@ namespace AGRemapCore {
     IniFixBuilder::Factory IniFixBuilderFuncs::ayakaSpringbloom6_1() {
         using S = GIMIClassicFixer;
         // ---- what each target stops binding ----
-        std::vector<GIMIClassicFixer::RegRef> headRemovals = reflectionKeys("Head");
-        headRemovals.push_back("ps-t3");
-        std::vector<GIMIClassicFixer::RegRef> dressRemovals = reflectionKeys("Dress");
-        dressRemovals.push_back("ps-t3");
+        std::vector<GIMIClassicFixer::RegRef> headRemovals = {"ps-t3"};
+        std::vector<GIMIClassicFixer::RegRef> dressRemovals = {"ps-t3"};
         // ---- six texture edits, every one of them CONDITIONAL ----
         //
         // Each comes in a pair -- one for the register layout the mod is in, one "Alt" for the other
@@ -250,7 +232,6 @@ namespace AGRemapCore {
         t.texEdits.push_back({Head, "ps-t1", "BodyAltOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow});
         t.texEdits.push_back({Body, "ps-t1", "BodyAltOpaqueGreenLightMap", &makeGreenOpaque, true, Body, "", &RegValChecks::isShadow});
         t.removeRegs = {{"head", headRemovals},
-                       {"body", reflectionKeys("Body")},
                        {"dress", dressRemovals}};
         // The row's IbRemapData / IbDrawIndexedRename / IbTempToDrawIndexed plus its per-file
         // drawindexed removal (iniPostModelRegEditFilters, one entry per .ini file) are together

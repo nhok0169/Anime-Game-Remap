@@ -21,6 +21,7 @@
 
 #include "AGRemapCore/constants/IniGraphModObjKeywords.h"
 #include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/data/IniFixData/TexRegLayout.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/iftemplate/ListValue.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h"
@@ -37,45 +38,27 @@ namespace AGRemapCore {
         return false;
     }
 
-    std::vector<IniFile*> GIMITemplateParser::linkedInis() const {
-        IniFile* iniFile = const_cast<GIMITemplateParser*>(this)->getIniFile();
-        return iniFile == nullptr ? std::vector<IniFile*>{} : iniFile->linkedInis();
+    const std::vector<std::string>& GIMITemplateParser::meshKeys() {
+        static const std::vector<std::string> keys = [] {
+            std::vector<std::string> found = {IniKeywords::Vb0, IniKeywords::Vb1, IniKeywords::Vb2, IniKeywords::Ib};
+            found.insert(found.end(), IniKeywords::DrawCommands.begin(), IniKeywords::DrawCommands.end());
+            const std::vector<std::string>& texRegs = TexRegLayout::registers();
+            found.insert(found.end(), texRegs.begin(), texRegs.end());
+            found.push_back(IniKeywords::TexRegPrefix + std::to_string(texRegs.size()));      // the register past them
+            return found;
+        }();
+        return keys;
     }
 
-    bool GIMITemplateParser::drawsMesh(const IfTemplates& templates) {
-        for (const auto& entry : templates) {
-            if (entry.second == nullptr) {
-                continue;
-            }
-
-            const std::optional<std::string> hash = entry.second->firstVal(IniKeywords::Hash);
-            if (!hash.has_value()) {
-                continue;
-            }
-
-            for (const std::string& key : hashKeysOf(*hash)) {
-                if (key.empty() || StringTools::startsWith(key, TexKeyPrefix)) {
-                    continue;
-                }
-                for (const std::string& reg : {IniKeywords::Ib, IniKeywords::Vb0, IniKeywords::Vb1}) {
-                    const std::optional<std::string> value = entry.second->firstVal(reg);
-                    if (value.has_value() && !IniNamingTools::boundResource(value).empty()) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+    bool GIMITemplateParser::bindsMesh(const std::vector<GraphCollectRow<>>& rows, const std::vector<ModObj>& objs) {
+        const std::vector<std::string>& keys = meshKeys();
+        return std::any_of(objs.begin(), objs.end(), [&](const ModObj& obj) {
+            return std::any_of(keys.begin(), keys.end(), [&](const std::string& key) {
+                return !GraphCollect<>::rowsOf(rows, obj, key).empty();
+            });
+        });
     }
 
-    bool GIMITemplateParser::siblingDrawsMesh() {
-        for (IniFile* sibling : linkedInis()) {
-            if (drawsMesh(sibling->getIfTemplates())) {
-                return true;
-            }
-        }
-        return false;
-    }
 
     std::vector<std::pair<std::string, GraphCollectRow<>>> GIMITemplateParser::textureOverrides(IniFile& ini) {
         std::vector<std::pair<std::string, GraphCollectRow<>>> result;
@@ -144,37 +127,6 @@ namespace AGRemapCore {
             adoptedRefs_[name] = std::move(kvps);
         }
         return std::move(copy.sections);
-    }
-
-    bool GIMITemplateParser::bindsPosition(IniFile& ini) {
-        for (const auto& entry : ini.getIfTemplates()) {
-            if (entry.second == nullptr) {
-                continue;
-            }
-            const std::optional<std::string> hash = entry.second->firstVal(IniKeywords::Hash);
-            if (!hash.has_value()) {
-                continue;
-            }
-            for (const std::string& key : hashKeysOf(*hash)) {
-                if (key == PositionHashKey) {
-                    auto graph = ini.sectionGraph(entry.first);
-                    if (GraphCollect<>::rowsOf(graph, IniKeywords::Vb0).empty()) {
-                        continue;
-                    }
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    bool GIMITemplateParser::siblingBindsPosition() {
-        for (IniFile* sibling : linkedInis()) {
-            if (bindsPosition(*sibling)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     void GIMITemplateParser::declareSiblingRefs(bool declare) {
@@ -247,9 +199,7 @@ namespace AGRemapCore {
             }
             const auto& templates = iniFile->getIfTemplates();
 
-            static const std::vector<std::string> BindingKeys = {
-                IniKeywords::Vb0, IniKeywords::Vb1, "vb2", IniKeywords::Ib, IniKeywords::DrawIndexed,
-                "draw", "ps-t0", "ps-t1", "ps-t2", "ps-t3"};
+            const std::vector<std::string>& bindingKeys = meshKeys();
 
             // NOR THE FACE'S OWN SECTIONS AT ALL (2026-10-20), for the same reason: a face
             // recolour written with `ps-t` lines rather than `this` (Lumine12's
@@ -281,7 +231,7 @@ namespace AGRemapCore {
                     if (content == nullptr) {
                         continue;
                     }
-                    for (const std::string& key : BindingKeys) {
+                    for (const std::string& key : bindingKeys) {
                         if (content->containsKey(key)) {
                             return true;
                         }

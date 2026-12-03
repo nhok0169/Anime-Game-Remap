@@ -63,25 +63,50 @@ class IbSplitGroupResourceTest(BaseUnitTest):
     def test_taken_writesTheTrianglesOnTexelsInTheRanges_at32Bits(self):
         fixed = os.path.join(self._folder, "Taken.ib")
         self._group(fixed, True).fix()
-        self.assertEqual(self._indices(fixed), [0, 1, 2])
+        self.assertEqual(self._indices(fixed), [0, 1, 2, 3, 3, 3])          # the other triangle degenerate, in its place
 
     def test_rest_writesTheOthers(self):
         fixed = os.path.join(self._folder, "Rest.ib")
         self._group(fixed, False).fix()
-        self.assertEqual(self._indices(fixed), [3, 4, 5])
+        self.assertEqual(self._indices(fixed), [0, 0, 0, 3, 4, 5])
 
     def test_aSplitIsTwoGroups_whoseHalvesMakeTheWhole(self):
         taken, rest = os.path.join(self._folder, "Taken.ib"), os.path.join(self._folder, "Rest.ib")
         self._group(taken, True).fix()
         self._group(rest, False).fix()
-        self.assertEqual(sorted(self._indices(taken) + self._indices(rest)), [0, 1, 2, 3, 4, 5])
+        drawn = lambda path: [t for t in zip(*[iter(self._indices(path))] * 3) if len(set(t)) == 3]
+        self.assertEqual(sorted(drawn(taken) + drawn(rest)), [(0, 1, 2), (3, 4, 5)])
+
+    def test_eachHalfKeepsEveryTriangleInItsPlace_soADrawRangeOfTheSourceHolds(self):
+        taken, rest = os.path.join(self._folder, "Taken.ib"), os.path.join(self._folder, "Rest.ib")
+        self._group(taken, True).fix()
+        self._group(rest, False).fix()
+        self.assertEqual((len(self._indices(taken)), len(self._indices(rest))), (6, 6))
+        self.assertEqual((self._indices(taken)[3:], self._indices(rest)[3:]), ([3, 3, 3], [3, 4, 5]))    # `drawindexed = 3, 3, 0`
 
     def test_noTexture_leavesEveryTriangleToTheRest(self):
         taken, rest = os.path.join(self._folder, "Taken.ib"), os.path.join(self._folder, "Rest.ib")
         missing = os.path.join(self._folder, "Missing.dds")
         self._group(taken, True, missing).fix()
         self._group(rest, False, missing).fix()
-        self.assertEqual((self._indices(taken), self._indices(rest)), ([], [0, 1, 2, 3, 4, 5]))
+        self.assertEqual((self._indices(taken), self._indices(rest)), ([0, 0, 0, 3, 3, 3], [0, 1, 2, 3, 4, 5]))
+
+    def test_anUnreadableIndexBuffer_writesNothing_andSaysSo(self):
+        fixed = os.path.join(self._folder, "Taken.ib")
+        os.remove(self._ib)
+        self.assertFalse(self._group(fixed, True).fix())
+        self.assertFalse(os.path.exists(fixed))
+
+    def test_anUnreadableIndexBuffer_splitsToNone(self):
+        group = self._group(os.path.join(self._folder, "Taken.ib"), True)
+        os.remove(self._ib)
+        self.assertIsNone(FRB.IbSplitGroupResource.split(list(group.resources.values()), group.config))
+
+    def test_anEmptyIndexBuffer_writtenEmpty_andFixed(self):
+        fixed = os.path.join(self._folder, "Taken.ib")
+        open(self._ib, "wb").close()
+        self.assertTrue(self._group(fixed, True).fix())
+        self.assertEqual(os.path.getsize(fixed), 0)
 
     def test_split_countsWhatTheTestTookAndLeft(self):
         group = self._group(os.path.join(self._folder, "Taken.ib"), True, ranges = ((0, 255),))

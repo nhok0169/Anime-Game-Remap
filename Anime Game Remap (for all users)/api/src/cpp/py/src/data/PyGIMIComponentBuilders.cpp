@@ -79,6 +79,20 @@ Returns
 Optional[:class:`str`]
     The call for that layout
         )doc"))
+        .def_static("isCall", &AGRC::TexFxLayout::isCall, py::arg("value"), py::doc(R"doc(
+Whether a ``run =`` value calls one of TexFx's command lists: the value, stripped, is :attr:`IniKeywords.TexFxFolder`, a
+``\`` and a command list's name, matched without regard to case, as 3DMigoto matches a command list's path
+
+Parameters
+----------
+value: :class:`str`
+    The ``run =`` value
+
+Returns
+-------
+:class:`bool`
+    Whether it calls TexFx
+        )doc"))
         .def_static("calls", &AGRC::TexFxLayout::calls, py::arg("normalMap"), py::doc(R"doc(
 Every family's call for the given layout, in TexFx's order
 
@@ -220,10 +234,6 @@ back panel they blend into, sets a high one and the seam moves to where the weig
 :class:`int`: For a cut component, how many rings of its neighbours' triangles it draws as well, past its
 own edge -- a seam that opens when the skin poses is then covered by the other side's copy. Ownership is
 unchanged. See :attr:`VGComponentSpec.overlapRings`. **Default**: ``0``
-        )doc"))
-        .def_readwrite("pushAway", &AGRC::GIMIComponentFixerConfig::Component::pushAway, py::doc(R"doc(
-List[:class:`VGPushAway`]: Cloth pushed horizontally away from a point on this component, by its weight share on the
-push's source groups --- for cloth that clips a limb the target moves differently. Empty by default
         )doc"))
         .def_readwrite("innerOutlineObjs", &AGRC::GIMIComponentFixerConfig::Component::innerOutlineObjs, py::doc(R"doc(
 List[:class:`str`]: The SOURCE objects (lowercase, eg. ``"head"``) whose INNER layers draw no outline on this
@@ -385,21 +395,6 @@ List[Tuple[:class:`str`, Callable[[:class:`CppTextureFile`], ``None``]]]: A diff
 object, applied on normal-map slots only --- eg. a head diffuse brought to alpha 1. The edit is handed
 the texture itself and edits it in place
             )doc"))
-        .def_property("lightMapEdit",
-            [](const AGRC::GIMIComponentFixerConfig &self) {
-                return fromPyRefFunction<AGRC::TexEditor::Filter(const std::string&),
-                                         py::typing::Optional<PyTexFilter>(const std::string&)>(self.lightMapEdit);
-            },
-            [](AGRC::GIMIComponentFixerConfig &self, const PyOptionalCallable<py::typing::Optional<PyTexFilter>(const std::string&)> &lightMapEdit) {
-                self.lightMapEdit = toPyRefFunction<AGRC::TexEditor::Filter(const std::string&)>(lightMapEdit);
-            }, py::doc(R"doc(
-Optional[Callable[[:class:`str`], Optional[Callable[[:class:`CppTextureFile`], ``None``]]]]: Builds the
-light map edit for one object, closed over that object's diffuse path
-
-A light map's alpha is a material band and the legend is the mod AUTHOR's, so a band is moved by what
-the diffuse under the pixel shows. The edit it returns is handed the texture itself and edits it in
-place; returning ``None`` leaves that object's light map alone
-            )doc"))
         .def_readwrite("lightMapObjs", &AGRC::GIMIComponentFixerConfig::lightMapObjs, py::doc(R"doc(
 List[:class:`str`]: The SOURCE objects :attr:`lightMapEdit` applies to, or empty for every object ---
 a band number means a different material on each object
@@ -408,8 +403,6 @@ a band number means a different material on each object
 :class:`bool`: Whether a light map bound beside several diffuses (eg. a hair colour toggle that swaps only the
 diffuse) gets one :attr:`lightMapEdit` per diffuse, each bound where its diffuse is. **Default**: ``False``
         )doc"))
-        .def_readwrite("flatNormal", &AGRC::GIMIComponentFixerConfig::flatNormal,
-                        py::doc(":class:`CppColour`: The flat normal map created for a normal-map slot, sRGB pre-corrected. **Default**: ``(55, 55, 255, 255)``"))
         .def_readwrite("flatNormalSize", &AGRC::GIMIComponentFixerConfig::flatNormalSize,
                         py::doc(":class:`int`: The created normal map's size. **Default**: ``1024``"))
         .def_readwrite("mipmaps", &AGRC::GIMIComponentFixerConfig::mipmaps,
@@ -474,4 +467,53 @@ Returns
 :class:`CppIniFixFactory`
     The factory, for :meth:`CppStrategyOverrides.setFixer`
     )doc"));
+}
+
+// The defs whose signatures name a type bound after initCppGIMIComponentBuilders, added after initCppIniFile
+// (bindings.cpp): pybind11 bakes a def()'s signature when it is registered. TexFxLayout.calledIn takes a IniFile; the
+// config's pushAway, lightMapEdit and flatNormal name VGPushAway, CppTextureFile and CppColour
+void initCppGIMIComponentBuildersLate(pybind11::module_ &m) {
+    auto component = py::reinterpret_borrow<py::class_<AGRC::GIMIComponentFixerConfig::Component>>(py::type::of<AGRC::GIMIComponentFixerConfig::Component>());
+    component
+        .def_readwrite("pushAway", &AGRC::GIMIComponentFixerConfig::Component::pushAway, py::doc(R"doc(
+List[:class:`VGPushAway`]: Cloth pushed horizontally away from a point on this component, by its weight share on the
+push's source groups --- for cloth that clips a limb the target moves differently. Empty by default
+        )doc"));
+
+    auto config = py::reinterpret_borrow<py::class_<AGRC::GIMIComponentFixerConfig>>(py::type::of<AGRC::GIMIComponentFixerConfig>());
+    config
+        .def_property("lightMapEdit",
+            [](const AGRC::GIMIComponentFixerConfig &self) {
+                return fromPyRefFunction<AGRC::TexEditor::Filter(const std::string&),
+                                         py::typing::Optional<PyTexFilter>(const std::string&)>(self.lightMapEdit);
+            },
+            [](AGRC::GIMIComponentFixerConfig &self, const PyOptionalCallable<py::typing::Optional<PyTexFilter>(const std::string&)> &lightMapEdit) {
+                self.lightMapEdit = toPyRefFunction<AGRC::TexEditor::Filter(const std::string&)>(lightMapEdit);
+            }, py::doc(R"doc(
+Optional[Callable[[:class:`str`], Optional[Callable[[:class:`CppTextureFile`], ``None``]]]]: Builds the
+light map edit for one object, closed over that object's diffuse path
+
+A light map's alpha is a material band and the legend is the mod AUTHOR's, so a band is moved by what
+the diffuse under the pixel shows. The edit it returns is handed the texture itself and edits it in
+place; returning ``None`` leaves that object's light map alone
+            )doc"))
+        .def_readwrite("flatNormal", &AGRC::GIMIComponentFixerConfig::flatNormal,
+                        py::doc(":class:`CppColour`: The flat normal map created for a normal-map slot, sRGB pre-corrected. **Default**: ``(55, 55, 255, 255)``"));
+
+    auto cls = py::reinterpret_borrow<py::class_<AGRC::TexFxLayout>>(py::type::of<AGRC::TexFxLayout>());
+    cls
+        .def_static("calledIn", &AGRC::TexFxLayout::calledIn, py::arg("ini"), py::doc(R"doc(
+Whether the .ini file 'ini' calls `TexFx`_ anywhere: any ``run =`` line of the file's text that :meth:`isCall`. The
+whole file, not only what its objects reach: a pending TexFx request is left by any draw
+
+Parameters
+----------
+ini: :class:`IniFile`
+    The .ini file
+
+Returns
+-------
+:class:`bool`
+    Whether it calls TexFx
+        )doc"));
 }

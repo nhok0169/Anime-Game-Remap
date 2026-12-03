@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="272" column="32" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="272" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="290" column="32" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="290" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_grouped_resource_1a428e831585c4e6a1d66c149631a230a9" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="191" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="191" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="200" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="200" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_grouped_resource_1a94f04ef8bda03cf46992f546bed9cef4" prot="public" static="no" mutable="no">
         <type>std::unordered_map&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &gt; &gt;</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="196" column="32" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="196" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="205" column="32" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="205" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_grouped_resource_1abf9062268d77338804d50a56eba71eb3" prot="public" static="no" mutable="no">
         <type>std::function&lt; bool(<ref refid="class_a_g_remap_core_1_1_remap_ini_grouped_resource_1ad9484a31db82da19d581cae76f33ce3d" kindref="member">IniGroupedResource</ref> &amp;)&gt;</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="201" column="27" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="201" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="210" column="27" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="210" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_grouped_resource_1ad81a32c63df4b98a022b7760390bac43" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="206" column="18" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="206" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="215" column="18" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="215" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_grouped_resource_1a67ed5fe1ecf770d7075014acfbade161" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_logger" kindref="compound">BaseLogger</ref> &gt;</type>
@@ -105,7 +105,7 @@ than a ``fix`` parameter; the reasoning is the same, and #fixFunc is the same ob
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="225" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="225" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="234" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="234" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -186,7 +186,24 @@ than a ``fix`` parameter; the reasoning is the same, and #fixFunc is the same ob
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="268" column="13" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="373" bodyend="375"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="286" column="13" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="413" bodyend="415"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_split_group_resource_1a7fa15fd87dee915c0d5e0d65044a1320" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_component_buffers" kindref="compound">VGComponentBuffers</ref> &gt;</type>
+        <definition>std::optional&lt; VGComponentBuffers &gt; AGRemapCore::VGSplitGroupResource::split</definition>
+        <argsstring>() const</argsstring>
+        <name>split</name>
+        <qualifiedname>AGRemapCore::VGSplitGroupResource::split</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The split this group&apos;s fix writes, computed without writing it -- see :cpp:func:`vgSplitOf`
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="298" column="27" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="418" bodyend="420"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_ini_grouped_resource_1ad9484a31db82da19d581cae76f33ce3d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -328,7 +345,7 @@ The group of resources, keyed by the type of the resource :raw-html:`&lt;br /&gt
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="232" column="18" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="36" bodyend="42"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="241" column="18" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="36" bodyend="42"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_grouped_resource_1a120f751bdcbc61bb5a4250cf9af4d409" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -362,7 +379,7 @@ missing some type of resource from the given subset
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="245" column="18" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="44" bodyend="52"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="254" column="18" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="44" bodyend="52"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_grouped_resource_1af7289275d3ea094ccf2b704821c036ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -403,7 +420,7 @@ missing some type of resource from the given subset
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="253" column="18" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="54" bodyend="56"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="262" column="18" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="54" bodyend="56"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_grouped_resource_1a197fd7cd70ea7f09515c735390d78fe4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> * &gt;</type>
@@ -432,7 +449,7 @@ that. Read them through here, never off #resources
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="272" column="33" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="58" bodyend="69"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="281" column="33" bodyfile="src/model/iniresources/IniResource.cpp" bodystart="58" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a9acac27178b78b45048a4069138ee623" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -557,6 +574,7 @@ that. Read them through here, never off #resources
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_position_resource_1a670f70ea23c0af28d1a15896dd7fa181">fixIsFixed</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a58614ca86474a67a17051cdf3ac36970">fixIsFixed</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_edit_resource_1ae594c18d600de30d20c3d46a3f5b1889">fixIsFixed</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_resource_1a01cd26fdeae56f5be2306787c59e7616">fixIsFixed</reimplementedby>
         <param>
           <type>const <ref refid="class_a_g_remap_core_1_1_remap_stats" kindref="compound">RemapStats</ref> &amp;</type>
           <declname>stats</declname>
@@ -593,6 +611,7 @@ that. Read them through here, never off #resources
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_ini_fix_resource_1a9dd483f2278d47a391bed8f6ce9650db">fixExists</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_ini_resource_1a490ee356d15c7c5b896d949d90e91153">fixExists</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a8c7902eb77906d8172c3aa518907bd8b">fixExists</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_resource_1ac4f2e6edaedb429fa7ff2f60fcd841ef">fixExists</reimplementedby>
         <param>
           <type>const <ref refid="class_a_g_remap_core_1_1_remap_stats" kindref="compound">RemapStats</ref> &amp;</type>
           <declname>stats</declname>
@@ -658,7 +677,7 @@ that. Read them through here, never off #resources
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="275" column="18" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="378" bodyend="380"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="301" column="18" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="423" bodyend="425"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -725,7 +744,7 @@ A group of one mod&apos;s buffers, fixed by :cpp:func:`fixVGSplitGroup` -- see t
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="257" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="257" bodyend="276"/>
+    <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="275" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="275" bodyend="302"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a379cdbb292000313b31b99161b90cbf0" prot="protected" virt="virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>_fix</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_grouped_resource_1af7289275d3ea094ccf2b704821c036ac" prot="public" virt="non-virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>addResource</name></member>
@@ -747,6 +766,7 @@ A group of one mod&apos;s buffers, fixed by :cpp:func:`fixVGSplitGroup` -- see t
       <member refid="class_a_g_remap_core_1_1_ini_grouped_resource_1a8f3dbfc08d6e833588a7c7e12a90bfb6" prot="public" virt="non-virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>operator=</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_grouped_resource_1ac722aca40727fcbe1e6452dc79ad5313" prot="public" virt="non-virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>operator=</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_grouped_resource_1a94f04ef8bda03cf46992f546bed9cef4" prot="public" virt="non-virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>resources</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a7fa15fd87dee915c0d5e0d65044a1320" prot="public" virt="non-virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>split</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a9acac27178b78b45048a4069138ee623" prot="public" virt="virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>srcEncounteredError</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a6206223d798977172f9b26c4e880b027" prot="public" virt="virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>srcIsFixed</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a5ef8dd91208c9e496d1d69a3b105bf3d" prot="public" virt="non-virtual"><scope>AGRemapCore::VGSplitGroupResource</scope><name>VGSplitGroupResource</name></member>

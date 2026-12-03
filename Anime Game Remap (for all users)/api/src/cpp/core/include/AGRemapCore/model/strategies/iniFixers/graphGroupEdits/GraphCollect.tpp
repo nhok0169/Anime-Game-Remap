@@ -16,7 +16,9 @@
 
 #include <algorithm>
 #include <memory>
+#include <set>
 #include <stdexcept>
+#include <tuple>
 #include <tsl/ordered_map.h>
 #include <type_traits>
 #include <utility>
@@ -93,8 +95,10 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
-    GraphCollect<K, V, KeyHash, KeyEqual>::GraphCollect(ByGraph<std::vector<K>> keys, ByGraph<std::vector<K>> contextKeys, std::string name):
-        keys(std::move(keys)), contextKeys(std::move(contextKeys)), name(std::move(name)) {}
+    GraphCollect<K, V, KeyHash, KeyEqual>::GraphCollect(ByGraph<std::vector<K>> keys, ByGraph<std::vector<K>> contextKeys, std::string into):
+        keys(std::move(keys)), contextKeys(std::move(contextKeys)), into(std::move(into)) {
+        this->name = this->into;
+    }
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
@@ -177,6 +181,39 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<const typename GraphCollect<K, V, KeyHash, KeyEqual>::Row*> GraphCollect<K, V, KeyHash, KeyEqual>::rowsOf(
+            const std::vector<Row>& rows, const ModObj& modObj, const std::optional<K>& key, const std::optional<V>& value) {
+        std::vector<const Row*> found;
+        for (const Row& row : rows) {
+            if (row.graphId.modObj != modObj) {
+                continue;
+            }
+            bool keyMatches = !key.has_value();
+            if (!keyMatches) {
+                if constexpr (std::is_same_v<K, std::string>) {
+                    keyMatches = StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.key)),
+                                                               std::string(StringTools::strip(*key)));
+                } else {
+                    keyMatches = KeyEqual()(row.key, *key);
+                }
+            }
+            if (keyMatches && value.has_value()) {
+                if constexpr (std::is_same_v<V, std::string>) {
+                    keyMatches = StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.value)),
+                                                               std::string(StringTools::strip(*value)));
+                } else {
+                    keyMatches = row.value == *value;
+                }
+            }
+            if (keyMatches) {
+                found.push_back(&row);
+            }
+        }
+        return found;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     V GraphCollect<K, V, KeyHash, KeyEqual>::valueUnder(const std::vector<Row>& rows, const V& fallback,
                                                        const std::optional<Z3Predicate>& query, Z3Context* z3Ctx) {
         if (rows.empty()) {
@@ -187,9 +224,9 @@ namespace AGRemapCore {
             return rows.front().value;
         }
 
-        for (const Row& row : rows) {
-            if (row.condition.has_value() && GraphCollectDetail::compatible<K, V, KeyHash, KeyEqual>(*query, *row.condition, z3Ctx)) {
-                return row.value;
+        for (auto row = rows.rbegin(); row != rows.rend(); ++row) {
+            if (row->condition.has_value() && GraphCollectDetail::compatible<K, V, KeyHash, KeyEqual>(*query, *row->condition, z3Ctx)) {
+                return row->value;
             }
         }
 
@@ -281,6 +318,64 @@ namespace AGRemapCore {
             covering.insert(covering.end(), lines.begin() + 1, lines.end());
         }
         return covering;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<typename GraphCollect<K, V, KeyHash, KeyEqual>::Row> GraphCollect<K, V, KeyHash, KeyEqual>::whereUnless(
+            const std::vector<Row>& rows, const std::vector<Row>& unless, const V& value, const K& key, Z3Context& z3Ctx) {
+        const auto whenOf = [&z3Ctx](const Row& row) -> std::optional<Z3Predicate> {
+            if (!row.condition.has_value()) {
+                return std::nullopt;
+            }
+            std::optional<Z3Predicate> moved = IfPredPart::reparent(*row.condition, z3Ctx);
+            return moved.has_value() ? moved : row.condition;
+        };
+        const auto always = [](const Row& row) { return !row.condition.has_value(); };
+        if (rows.empty() || std::any_of(unless.begin(), unless.end(), always)) {
+            return {};
+        }
+
+        std::optional<Z3Predicate> when;                // the states the line holds in; none for every state
+        if (std::none_of(rows.begin(), rows.end(), always)) {
+            for (const Row& row : rows) {
+                when = when.has_value() ? (*when | *whenOf(row)) : *whenOf(row);
+            }
+        }
+        for (const Row& row : unless) {
+            const Z3Predicate taken = !whenOf(row)->solverSimplify();
+            when = when.has_value() ? (*when & taken) : taken;
+        }
+        if (when.has_value() && !when->isSatisfiable()) {
+            return {};
+        }
+        if (when.has_value()) {
+            when = when->solverSimplify();
+        }
+        return {Row::conditioned(value, when, key)};
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<typename GraphCollect<K, V, KeyHash, KeyEqual>::Row> GraphCollect<K, V, KeyHash, KeyEqual>::distinctRows(
+            const std::vector<Row>& rows, const std::vector<Row>& excluding) {
+        // a line: its key (stripped, lowered: 3DMigoto reads a key without regard to case) and value (stripped), and its
+        // condition as text
+        const auto line = [](const Row& r) {
+            return std::make_tuple(StringTools::toLower(std::string(StringTools::strip(r.key))), std::string(StringTools::strip(r.value)),
+                                   r.condition.has_value() ? r.condition->toString() : std::string());
+        };
+        std::set<std::tuple<std::string, std::string, std::string>> seen;
+        for (const Row& r : excluding) {
+            seen.insert(line(r));
+        }
+        std::vector<Row> kept;
+        for (const Row& r : rows) {
+            if (seen.insert(line(r)).second) {
+                kept.push_back(r);
+            }
+        }
+        return kept;
     }
 
 
@@ -386,8 +481,8 @@ namespace AGRemapCore {
     void GraphCollect<K, V, KeyHash, KeyEqual>::fileInto(IniParseData& data) const {
         // IniParseData holds std::string rows
         if constexpr (std::is_same_v<K, std::string> && std::is_same_v<V, std::string>) {
-            if (!name.empty()) {
-                data.setCollected(name, rows_);
+            if (!into.empty()) {
+                data.setCollected(into, rows_);
             }
         } else {
             (void)data;

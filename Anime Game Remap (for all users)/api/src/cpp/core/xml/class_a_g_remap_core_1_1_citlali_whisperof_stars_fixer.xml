@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.h" line="45" column="43" bodyfile="src/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.cpp" bodystart="90" bodyend="92"/>
+        <location file="include/AGRemapCore/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.h" line="45" column="43" bodyfile="src/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.cpp" bodystart="89" bodyend="91"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -47,8 +47,8 @@ The THIRD remap of a skin of SEVERAL components onto a target of ONE, and the in
 :cpp:class:`CitlaliWhisperofStarsParser` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 Her shader reads three registers under ``ORFix``, where Yelan&apos;s and Bennett&apos;s read two under ``NNFix``, and the
-skin&apos;s mods are written in the GAME&apos;s register order (:cpp:member:`GIMIClassicParser::Table::targetNormalMap` /
-``texRegsByName``); and the skin&apos;s dress slots are drawn only outside her outline pass
+skin&apos;s mods are written in the GAME&apos;s register order, which their resource names say
+(:cpp:member:`GIMIClassicParser::Table::targetNormalMap`, and bindings by name on every skin); and the skin&apos;s dress slots are drawn only outside her outline pass
 (:cpp:member:`GIMIClassicFixer::Table::notOutlined`)
 </verbatim> </para>
     </detaileddescription>

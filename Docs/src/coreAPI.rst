@@ -2554,6 +2554,10 @@ VGSplitGroupResource
     :members:
     :protected-members:
 
+.. doxygenfunction:: AGRemapCore::fixVGSplitGroup
+
+.. doxygenfunction:: AGRemapCore::vgSplitOf
+
 :raw-html:`<br />`
 :raw-html:`<br />`
 

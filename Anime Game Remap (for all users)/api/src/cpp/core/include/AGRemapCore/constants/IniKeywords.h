@@ -16,6 +16,7 @@
 
 #include <string>
 #include <unordered_set>
+#include <vector>
 
 
 namespace AGRemapCore {
@@ -350,6 +351,14 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The `KVP`_ key naming a `section`_'s third vertex buffer -- on a GI skin, its texcoord or blend
+             @endrst
+             */
+            static inline const std::string Vb2 = "vb2";
+
+            /**
+             * @brief
+             @rst
              The `KVP`_ key controlling how a draw call is handled -- ``skip`` is the only value
              this software writes, alongside \ref Draw, after a downloaded ``Blend.buf``
              @endrst
@@ -373,6 +382,17 @@ namespace AGRemapCore {
              @endrst
              */
             static inline const std::string DrawIndexed = "drawindexed";
+
+            /**
+             * @brief
+             @rst
+             Every `KVP`_ key by which 3DMigoto draws: \ref Draw, ``drawauto``, \ref DrawIndexed, ``drawinstanced``,
+             ``drawindexedinstanced`` and the two ``...indirect`` forms -- each reads the bound textures at its own line
+             (:cpp:func:`IniSectionGraph::drawUse`)
+             @endrst
+             */
+            static inline const std::vector<std::string> DrawCommands = {Draw, "drawauto", DrawIndexed, "drawinstanced",
+                "drawindexedinstanced", "drawinstancedindirect", "drawindexedinstancedindirect"};
 
             /**
              * @brief
@@ -936,6 +956,38 @@ namespace AGRemapCore {
              @endrst
              */
             static inline const std::string Alpha = "alpha";
+
+            /**
+             * @brief
+             @rst
+             A ``[CustomShader...]``'s blend factor of one channel, keyed ``blend_factor[<channel>]``: what ``BLEND_FACTOR`` in a blend state reads
+             @endrst
+             */
+            static inline const std::string BlendFactor = "blend_factor";
+
+            /**
+             * @brief
+             @rst
+             A blend state (:cpp:member:`BlendState`) that mixes a draw into its render target by the blend factor (:cpp:member:`BlendFactor`): the draw's share the factor, the target's the rest
+             @endrst
+             */
+            static inline const std::string BlendByFactor = "ADD BLEND_FACTOR INV_BLEND_FACTOR";
+
+            /**
+             * @brief
+             @rst
+             A blend state (:cpp:member:`BlendState`) that leaves its render target as it was under the draw
+             @endrst
+             */
+            static inline const std::string BlendKeepTarget = "ADD ZERO ONE";
+
+            /**
+             * @brief
+             @rst
+             The render target a GI character's draw writes its colour to (``o1``, the G-buffer's colour), as a ``[CustomShader...]``'s blend keys number it (``blend[1]``)
+             @endrst
+             */
+            static inline const std::string GIMIColourTarget = "1";
 
             /**
              * @brief

@@ -19,29 +19,18 @@
 
 
 namespace AGRemapCore {
-    namespace {
-        // The 3dmigoto reflection-support keys. They name the SOURCE's texture slots, so
-        // carrying them into a remapped section aims the reflection pass at the wrong
-        // textures -- the pure-Python row strips them as ReflectionXxxRemove.
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
-    }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeyaSailwind4_0() {
         using S = GIMIClassicFixer;
-        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
-        bodyRem.push_back({"ps-t0"});
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = {"ps-t0"};
         // THE 4.0 FIX for KaeyaSailwind -> Kaeya, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
         // THE SPLIT into four: his dress becomes Kaeya's dress AND his extra.
         S::Table t{};
         t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
 
-        t.removeRegs = {{"head", reflectionKeys("Head")},
-                       {"body", bodyRem},
-                       {"dress", reflectionKeys("Dress")}};
+        t.removeRegs = {{"body", bodyRem}};
         //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
         t.remapRegs = {{"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
                       {"ps-t3", {{"ps-t2"}}, true}}}};
@@ -51,8 +40,7 @@ namespace AGRemapCore {
     }
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeyaSailwind5_0() {
         using S = GIMIClassicFixer;
-        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
-        bodyRem.push_back({"ps-t0"});
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = {"ps-t0"};
         // THE 5.0 FIX, and it is kaeyaSailwind4_0 with ONE change: TexFx renamed its
         // transparency sub-commands at 5.0, T.0/T.1 becoming the Natlan TN.0/TN.1. That
         // rename is the entire difference between the pure-Python rows' ...4_0 and ...5_0
@@ -68,9 +56,7 @@ namespace AGRemapCore {
         S::Table t{};
         t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
 
-        t.removeRegs = {{"head", reflectionKeys("Head")},
-                       {"body", bodyRem},
-                       {"dress", reflectionKeys("Dress")}};
+        t.removeRegs = {{"body", bodyRem}};
         //   ^ its removal set carries ORFixCompleteRemoval, inside Reflection*Remove.
         t.remapRegs = {{"body", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true},
                       {"ps-t3", {{"ps-t2"}}, true}}}};
@@ -88,28 +74,12 @@ namespace AGRemapCore {
         S::Table t{};
         t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"dress", "extra"}}};
 
-        // ---- THE REFLECTION KEYS ----
-        //
-        // kaeyaSailwind6_1's Reflection<Obj>Remove sets. These are not registers: they are the
-        // 3dmigoto reflection-support keys a mod writes next to its bindings -- 'ResourceRef<Obj>
-        // Diffuse = reference ps-t1', 'ResourceRef<Obj>LightMap = reference ps-t2' and
-        // '$CharacterIB = N'. They name KaeyaSailwind's slots, so carried across unchanged they
-        // point the reflection pass at the wrong textures. The ORFix/NNFix half of those same sets
-        // is stripped by the template already.
-        //
-        // 'extra' is deliberately absent, matching the row: the pure-Python table defines a
-        // ReflectionExtraRemove and then does not use it here, so the extra copy keeps the dress's
-        // keys. Transcribed, not corrected.
-        t.removeRegs = {{"head", {"ResourceRefHeadDiffuse", "ResourceRefHeadLightMap",
-                                 "$CharacterIB"}},
-                       {"body", {"ResourceRefBodyDiffuse", "ResourceRefBodyLightMap",
-                                 "$CharacterIB"}},
-                       {"dress", {"ResourceRefDressDiffuse", "ResourceRefDressLightMap",
-                                  "$CharacterIB"}}};
+        // (kaeyaSailwind6_1's Reflection<Obj>Remove sets are the list's `reflectionKeys` step, on every object -- the
+        // pure-Python row left its extra copy out)
         t.removeFixCallPaths = {IniKeywords::TexFxTransparency0};
         // The body shifts DOWN a slot, the exact mirror of kaeya6_1 shifting it up: her ps-t0 normal
         // map is dropped by being overwritten rather than removed (ps-t1 lands on it), so there is
-        // no ps-t0 entry in the removals above. kaeyaSailwind4_0 DID remove it explicitly and 5_0
+        // no ps-t0 removal. kaeyaSailwind4_0 DID remove it explicitly and 5_0
         // and 6_1 do not -- the later rows rely on the overwrite.
         t.remapRegs = {{"body", {{"ps-t1", {"ps-t0"}}, {"ps-t2", {"ps-t1"}},
                       {"ps-t3", {"ps-t2"}}}}};

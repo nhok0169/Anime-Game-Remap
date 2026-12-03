@@ -56,8 +56,9 @@ namespace AGRemapCore {
      steps. The fix reads what they leave in the parse data's variables #FilesVar and #AdoptedRefsVar.
      :raw-html:`<br />` :raw-html:`<br />`
 
-     #bindingParser is the earlier list, kept for the multi-component skins whose merge fixer still reads the
-     variables of :cpp:class:`GIMISteps`:
+     #bindingParser is the earlier list, which binds each recolour in place of its download: kept for the characters a
+     skin is made from, whose split fix (``makeGIMIComponentFixer``) reads the bound recolours and the variables of
+     :cpp:class:`GIMISteps`:
 
      ==================== ================================================================================================
      step                 what it does
@@ -106,7 +107,7 @@ namespace AGRemapCore {
              */
             struct File {
                 std::string obj;            //!< the mod object it is for: a drawn object, ``"face"``, ``"blend"``, ``"position"`` or ``"texcoord"``
-                std::string reg;            //!< the register it is referenced at, eg. ``"ps-t0"``, ``"ib"``, ``"vb0"``
+                std::string reg;            //!< the register it is referenced at, eg. ``"ps-t0"``, ``"ib"``, ``"vb0"`` -- for a texture of a skin, given per mod by #componentParser's ``atLayout`` step
                 std::string role;           //!< what it is: ``"diffuse"``, ``"lightmap"``, ``"normalmap"``, ``"ib"``, ``"blend"``, ``"position"`` or ``"texcoord"``
                 std::string name;           //!< what the ``.ini`` calls it: ``Resource<Mod><name>RemapDL``
                 std::string file;           //!< the middle of its file name, eg. ``"HeadDiffuse"``
@@ -272,8 +273,8 @@ namespace AGRemapCore {
                 int blendStride = 32;                      //!< the byte size of one blend vertex
                 std::vector<Component> components;         //!< a skin of several components, in merge order; empty for a classic character (#drawnObjs)
                 bool targetNormalMap = false;              //!< a skin's: its target reads a normal map (normal map / diffuse / light map at ``ps-t0`` / ``ps-t1`` / ``ps-t2`` under ``ORFix``), filed for the fix (\ref TargetNormalMapVar)
-                bool texRegsByName = false;                //!< a skin's: a slot's bindings go where their NAMES say, where they can be believed (\ref ByNameVar)
-                std::vector<std::string> sideMeshes;       //!< a skin's side meshes (unskinned draws of no mod object), by hash type, each an object ``("", <type>)`` classified among the skin's own rows
+                std::vector<std::string> sideMeshes;       //!< a skin's side meshes (unskinned draws of no mod object), by hash type, each an object ``("", <type>)`` classified by its hash alone -- among a skin's own rows, or a character's mesh the skin he is split onto has its own of
+                bool bindRecolours = false;                //!< a drawn object's recolour by texture hash is bound on the object (steps ``recoloured <obj>`` and ``bindRecolours``), its download kept while some state binds no recolour -- for a fix whose target has no counterpart of the texture's hash (a classic character split onto a skin); else the fix remaps the override's hash
             };
 
             /**
@@ -287,7 +288,7 @@ namespace AGRemapCore {
             static Files files(const Table& table);
 
             /**
-             * @brief The parse-data variable the ``everyFile`` step and the filters after it file the files this parse references in, in the order the fix declares them
+             * @brief The parse-data variable the first files step (``everyFile``) and the filters after it file the files this parse references in, in the order the fix declares them
              */
             static inline const std::string FilesVar = "files";
 
@@ -322,7 +323,7 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             What a file of #componentParser is known by in its decisions: ``(<component><obj>@<reg>, <name>)`` -- one row
+             What a file of #componentParser is known by in its decisions: ``(<component><obj>@<role>, <name>)`` -- one row
              of its table, and the game file it names
              @endrst
              *
@@ -412,17 +413,22 @@ namespace AGRemapCore {
              everyFile          every game file of the table (#FilesVar)
              drawsMesh          none, for a file that binds none of the character's mesh (icons, a watcher, a recolour)
              notRecoloured      less a texture the mod recolours by hash: left to the game, where the remapped override
-                                replaces it
+                                replaces it -- with :cpp:member:`Table::bindRecolours`, a drawn object's only where every
+                                state binds a recolour
              notUndrawn         less an object the mod leaves undrawn (it skips the game's draw and has no section for it)
              notSiblingSupplied less the model's files, when a linked ``.ini`` binds the buffers
              notUnneeded        less an object's ib no state of the mod draws without (all its files, if it never draws)
              filledFirst        the files of the objects the mod has `sections`_ of first: the order the fix declares them in
              invent             a `section`_ for each object the mod has none for, carrying its hash (and
                                 ``match_first_index``) and the references to its files -- one step per object
-             fill               each game file referenced where the mod leaves it out (:cpp:class:`RegFillMissing`)
+             recoloured <obj>   with :cpp:member:`Table::bindRecolours`: the lines binding a drawn object's recolours by texture
+                                hash, at each texture's register under the override's own ``if`` (:cpp:func:`GraphCollect::lastWord`)
+             bindRecolours      ...put at the top of the object's root `sections`_ (:cpp:class:`RegIfTemplateAdd`)
+             fill               each game file referenced where the mod leaves it out (:cpp:class:`RegFillMissing`), above
+                                those lines where some state binds no recolour
              ================== ==================================================================================================
 
-             The last two run only when downloads are on; the fix declares and fetches each game file the ``files`` it
+             ``invent`` and ``fill`` run only when downloads are on; the fix declares and fetches each game file the ``files`` it
              leaves reference. A texture override (``hash = <her texture>`` / ``this =``)
              is an object of its own, named by its hash type, for the fix to remap its hash. ``Tools/Misc/Prototypes/
              amberList.py`` is this list in `Python`_
@@ -434,12 +440,14 @@ namespace AGRemapCore {
              * @brief
              @rst
              The parser of a skin of several components (a table with :cpp:member:`Table::components`; #parser hands such a
-             table here), ONE list: what a linked ``.ini`` gives away and adopts, the mod's lines (``collect``), the facts and
+             table here), ONE list: what a linked ``.ini`` gives away and adopts (``givenAway``, ``giveAway``,
+             ``adoptions``, ``adopted``, ``adoptedRefs``, ``adopt``), the mod's lines (``collect``), the facts and
              the layouts off them (``downloadsOn``, ``linkedBuffers``, ``bindsMesh``, ``targetNormalMap``, ``normalLayout``,
              ``byName``), which game files the mod needs one rule at a time (``everyFile``, ``recolourOnly``, ``drawsMesh``,
-             ``selfBound``, ``boundByMod``, ``notUndrawn``, ``onModLayout``, ``readByTarget``, ``notSiblingSupplied``), what
+             ``atLayout``, ``notSelfBound``, ``boundByMod``, ``notUndrawn``, ``readByTarget``, ``notSiblingSupplied``), what
              binds each (``fetched``, ``bound <row>``, ``gameDraw``, ``invented``), then the edits: ``invent``, ``fetch`` and
-             ``bind``. ``Tools/Misc/Prototypes/yelanList.py`` is this list in `Python`_, step for step
+             ``bind``. The skin lists in ``Tools/Misc/Prototypes`` (``yelanList.py`` ...) each carry the steps of it their own pair needs,
+             under the same names and in this order
              @endrst
              */
             static IniParseBuilder::Factory componentParser(Table table, Rewrite rewrite = nullptr);

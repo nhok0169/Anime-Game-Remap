@@ -23,6 +23,8 @@
 
 
 namespace AGRemapCore {
+    class IniFile;
+
 
     /**
      * @brief
@@ -43,6 +45,29 @@ namespace AGRemapCore {
      */
     class TexFxLayout {
         public:
+            /**
+             * @brief
+             @rst
+             Whether a ``run =`` value calls one of TexFx's command lists: the value, stripped, is
+             :cpp:member:`IniKeywords::TexFxFolder`, a ``\`` and a command list's name, matched case-insensitively, as
+             3DMigoto matches a command list's path
+             @endrst
+             *
+             * @param value The ``run =`` value
+             */
+            static bool isCall(const std::string& value);
+
+            /**
+             * @brief
+             @rst
+             Whether the ``.ini`` file 'ini' calls `TexFx`_ anywhere: any ``run =`` line of the file's text that
+             #isCall. The whole file, not only what its objects reach: a pending TexFx request is left by any draw
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             */
+            static bool calledIn(const IniFile& ini);
+
             /**
              * @brief
              @rst

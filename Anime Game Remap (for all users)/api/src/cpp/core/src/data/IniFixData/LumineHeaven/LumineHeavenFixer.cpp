@@ -19,6 +19,7 @@
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/data/IniFixData/TexRegLayout.h"
 
 
 namespace AGRemapCore {
@@ -39,7 +40,7 @@ namespace AGRemapCore {
         F::Table t{};
         F::Slot hair{"Hair", "head"};
         hair.splitFrom = "Head";
-        hair.splitRole = "lightmap";
+        hair.splitRole = TexRegLayout::LightMap;
         hair.splitRanges = {{100, 150}};
         F::Component main{"", ModTypeIdTools::getName(ModTypeId::LumineHeavenMain), 31179, {{"Head", "body"}, {"Body", "body"}, std::move(hair)}};
         F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::LumineHeavenBang), 2740, {{"A", "head"}}};
@@ -62,7 +63,6 @@ namespace AGRemapCore {
         t.sideMeshes = {"ib_face", "ib_headupper"};
 
         // Her dress is never reached, and may still hold a TexFx request.
-        t.texFxGuards = {"dress"};
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return F::fixer(std::move(t));

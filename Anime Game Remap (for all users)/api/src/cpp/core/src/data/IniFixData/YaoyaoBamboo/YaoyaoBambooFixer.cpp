@@ -38,7 +38,6 @@ namespace AGRemapCore {
         // white from the collar down on her (2026-09-27). Her head's alpha changed nothing measurable, so it is left; and no
         // band move: the skin's hair on 126-128 renders as hair on her head shader
         t.diffuseEdits = {{"body", {[](TextureFile& texture) { TexEditor::setTransparency(texture, 0); }}}};
-        t.faceReg = "ps-t1";
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return GIMIClassicFixer::fixer(std::move(t));

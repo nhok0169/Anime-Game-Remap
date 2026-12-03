@@ -105,6 +105,19 @@ Returns
     The simplified predicate
         )doc"))
 
+        .def("solverSimplify", &AGRC::Z3Predicate::solverSimplify,
+    py::doc(R"doc(
+A simplified, logically-equivalent form of this predicate that also uses what the predicate
+itself implies -- eg. the condition of branch *n* of an ``if`` / ``else if`` chain,
+``x != 0 AND x != 1 AND ... AND x == n``, comes back as ``x == n``, which :meth:`simplify`
+leaves as it found it
+
+Returns
+-------
+:class:`Z3Predicate`
+    The simplified predicate
+        )doc"))
+
         .def("isSatisfiable", &AGRC::Z3Predicate::isSatisfiable,
     py::doc(R"doc(
 Whether this predicate is satisfiable -- ie. whether some assignment of its free variables makes

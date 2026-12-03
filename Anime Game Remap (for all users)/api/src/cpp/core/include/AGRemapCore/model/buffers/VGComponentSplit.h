@@ -314,6 +314,29 @@ namespace AGRemapCore {
             static Triangles readIb(IbFile& ib);
 
             /**
+             * @brief
+             @rst
+             The split of a mod's buffers read from its files: its ``Blend.buf`` at 'blendPath' and the index buffer of
+             every drawn object at 'ibPaths' -- what :cpp:class:`VGSplitGroupResource` splits, with no resource group. The
+             mod's positions and normals are read from 'positionPath' when it is given and some component of 'specs' asks
+             about them (\ref needsGeometry). Eg. which objects a component keeps triangles of
+             (``split(component).stats.trianglesKept``), before anything is collected for it
+             @endrst
+             *
+             * @param blendPath The mod's ``Blend.buf``
+             * @param ibPaths The index buffer of every drawn object, in draw order
+             * @param specs Every component of the target -- the split is joint
+             * @param ibBytesPerIndex The width of an index of the index buffers that are not 4 bytes an index (a 16-bit ``.ib``)
+             * @param positionPath The mod's ``Position.buf``, or empty
+             *
+             * @return The split
+             */
+            static VGComponentSplit fromFiles(const std::string& blendPath, const std::vector<std::string>& ibPaths,
+                                              std::vector<VGComponentSpec> specs,
+                                              const std::unordered_map<std::string, std::size_t>& ibBytesPerIndex = {},
+                                              const std::string& positionPath = "");
+
+            /**
              * @brief Encodes weights and indices back into ``Blend.buf`` bytes (4 floats then 4 signed ints per line)
              */
             static ByteVec encodeBlend(const Weights& weights, const Indices& indices);

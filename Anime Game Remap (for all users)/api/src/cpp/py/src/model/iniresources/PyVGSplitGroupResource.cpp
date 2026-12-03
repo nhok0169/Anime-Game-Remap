@@ -269,6 +269,10 @@ isBuilt: :class:`bool`
         .def_property("ibPaths", [](const PyVGSplitGroupResource &self) { return self.config.ibPaths; },
                       [](PyVGSplitGroupResource &self, std::vector<std::string> ibPaths) { self.config.ibPaths = std::move(ibPaths); },
                       py::doc("List[:class:`str`]: The source ``.ib`` of every drawn object, in draw order"))
+        .def_property("ibBytesPerIndex", [](const PyVGSplitGroupResource &self) { return self.config.ibBytesPerIndex; },
+                      [](PyVGSplitGroupResource &self, std::unordered_map<std::string, std::size_t> widths) {
+                          self.config.ibBytesPerIndex = std::move(widths);
+                      }, py::doc(":class:`Dict[str, int]`: The bytes each index takes in a source index buffer, by its path, as the ``.ini`` declares its format --- 4 for a path not listed. **Default**: ``{}``"))
         .def_property("texcoordLineEdit", [](const PyVGSplitGroupResource &self) { return self.texcoordLineEditObj; },
                       [](PyVGSplitGroupResource &self, const py::object &edit) {
                           self.texcoordLineEditObj = edit;
@@ -293,5 +297,20 @@ isBuilt: :class:`bool`
                       [](PyVGSplitGroupResource &self, const py::object &edit) {
                           self.mirrorLineEditObj = edit;
                           self.config.mirrorLineEdit = lineEditFromPy(edit);
-                      }, py::doc("Optional[Callable[[:class:`bytes`], :class:`bytes`]]: Applied, after filtering, to the ``Position.buf`` lines of the vertices the split mirrored -- see :meth:`VGComponentSplit.mirrorPositionLine`"));
+                      }, py::doc("Optional[Callable[[:class:`bytes`], :class:`bytes`]]: Applied, after filtering, to the ``Position.buf`` lines of the vertices the split mirrored -- see :meth:`VGComponentSplit.mirrorPositionLine`"))
+        .def_property("mirrorOffset", [](const PyVGSplitGroupResource &self) { return self.config.mirrorOffset; },
+                      [](PyVGSplitGroupResource &self, float offset) { self.config.mirrorOffset = offset; },
+                      py::doc(":class:`float`: The inward offset :attr:`mirrorLineEdit` applies, so the split can tell a twin from the layer behind it -- ``0`` by default"))
+        .def("split", [](const PyVGSplitGroupResource &self) { return AGRC::vgSplitOf(self, self.config); }, R"doc(
+The split :meth:`fix` writes for :attr:`component`, computed without writing anything: the group's ``Blend.buf`` member
+over the index buffers it is given (:attr:`ibPaths`, else its ``ib`` members) at their widths (:attr:`ibBytesPerIndex`)
+-- eg. how many vertices the component keeps (``stats.keptVertices``) and which source triangles each index buffer
+keeps (``keptTriangleIds``, for moving a draw range onto the split buffer: :meth:`IbFile.remapDrawRange`). ``None``
+when the group has no blend member or its file is not on disk yet. The line edits do not change what it holds
+
+Returns
+-------
+Optional[:class:`VGComponentBuffers`]
+    The component's split buffers
+    )doc");
 }

@@ -89,6 +89,11 @@ Parameters
 src: Union[:class:`str`, :class:`bytes`]
     The source file or bytes for the ``.ib`` file
 
+bytesPerIndex: :class:`int`
+    The width of one index: ``4`` (``R32_UINT``) or ``2`` (``R16_UINT``, a 16-bit index buffer) :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``4``
+
 Raises
 ------
 :class:`BufFileNotRecognized`
@@ -98,11 +103,11 @@ Raises
     If 'src' holds raw bytes that are not valid for a ``.ib`` file
     )doc");
 
-    ibFile.def(py::init([](py::object src) {
+    ibFile.def(py::init([](py::object src, std::size_t bytesPerIndex) {
         return translateBufFileErrors([&]() {
-            return std::make_unique<AGRC::IbFile>(pyToBinarySrc(src));
+            return std::make_unique<AGRC::IbFile>(pyToBinarySrc(src), bytesPerIndex);
         });
-    }), py::arg("src"));
+    }), py::arg("src"), py::arg("bytesPerIndex") = 4);
 
     ibFile.attr("TriangleBufElementKey") = AGRC::IbFile::TriangleBufElementKey;
     ibFile.attr("VerticesPerTriangle") = AGRC::IbFile::VerticesPerTriangle;

@@ -196,6 +196,7 @@ namespace AGRemapCore {
             private:
                 using GroupEdit = BaseIniGraphGroupEdit<>;
                 using Collect = GraphCollect<>;
+                using Keys = Collect::ByGraph<std::vector<std::string>>;
                 using GraphId = GroupEdit::GraphId;
 
                 // The names the collects file their rows under (IniParseData::collected)
@@ -233,8 +234,7 @@ namespace AGRemapCore {
                  * (IniParseData::roleFilesOf); (7) the draw splits, added to the resource data.
                  */
                 void buildSteps() {
-                    auto overrides = std::make_unique<Collect>();
-                    overrides->name = TextureOverridesCollect;
+                    auto overrides = std::make_unique<Collect>(Keys{}, Keys{}, TextureOverridesCollect);
                     for (const ModObj& obj : this->modObjs()) {
                         overrides->keys.insert_or_assign(GraphId(0, obj.first, obj.second),
                                                          std::vector<std::string>{IniKeywords::Hash, IniKeywords::This,
@@ -246,11 +246,9 @@ namespace AGRemapCore {
                     // override's `this` (the role is its graph's), and the registers a slot's sections bind
                     // that WWMITextureFacts::registerRoles names. And the toggles: each texture override's own
                     // `this` and texture registers, with the branches they sit in.
-                    auto roles = std::make_unique<Collect>();
-                    roles->name = TextureRolesCollect;
+                    auto roles = std::make_unique<Collect>(Keys{}, Keys{}, TextureRolesCollect);
                     roles->withConditions = true;
-                    auto toggles = std::make_unique<Collect>();
-                    toggles->name = TextureTogglesCollect;
+                    auto toggles = std::make_unique<Collect>(Keys{}, Keys{}, TextureTogglesCollect);
                     const std::string regPrefix = StringTools::toLower(IniKeywords::TexRegPrefix);
                     const bool readsTextures = !config_.textures.roles.empty() || !config_.textures.registerRoles.empty();
                     for (const ModObj& obj : readsTextures ? this->modObjs() : std::vector<ModObj>{}) {
@@ -304,19 +302,14 @@ namespace AGRemapCore {
                     resourceSections->resEdits.insert_or_assign("", &this->ownResEdit(
                         std::make_unique<ResIdentity<>>(resourceGraph, std::move(resourceNames), false)));
 
-                    auto files = std::make_unique<Collect>(Collect::ByGraph<std::vector<std::string>>{
-                        {resourceGraph, {IniKeywords::Filename}}});
-                    files->name = IniParseRows::Resources;
-                    auto declared = std::make_unique<Collect>(Collect::ByGraph<std::vector<std::string>>{
+                    auto files = std::make_unique<Collect>(Keys{{resourceGraph, {IniKeywords::Filename}}}, Keys{}, IniParseRows::Resources);
+                    auto declared = std::make_unique<Collect>(Keys{
                         {globalGraph, {IniKeywords::Filename, IniKeywords::Type, IniKeywords::Format, IniKeywords::Stride,
-                                       IniKeywords::Global + " " + IniKeywords::WWMIMeshVertexCount}}});
-                    declared->name = IniParseRows::Declared;
-                    auto sections = std::make_unique<Collect>();
-                    sections->name = IniParseRows::Sections;
+                                       IniKeywords::Global + " " + IniKeywords::WWMIMeshVertexCount}}}, Keys{}, IniParseRows::Declared);
+                    auto sections = std::make_unique<Collect>(Keys{}, Keys{}, IniParseRows::Sections);
                     sections->keyMatches.insert_or_assign(globalGraph, anyKey);
                     auto removeGraphs = std::make_unique<GraphRemove<>>(std::vector<GraphId>{resourceGraph, globalGraph});
-                    auto slots = std::make_unique<Collect>();
-                    slots->name = SlotsCollect;
+                    auto slots = std::make_unique<Collect>(Keys{}, Keys{}, SlotsCollect);
                     for (const ModObj& obj : this->modObjs()) {
                         if (config_.slotOf(obj).has_value()) {
                             slots->keyMatches.insert_or_assign(GraphId(0, obj.first, obj.second), anyKey);
@@ -353,8 +346,7 @@ namespace AGRemapCore {
 
                     // WHAT A LINKED FILE SETS THAT A FIX CARRIES AS IT IS (IniParseData::LinkedLine): RabbitFX's glow
                     // map on a slot's draw, with its condition -- read from a file parsed in its only-this-file mode
-                    auto carried = std::make_unique<Collect>();
-                    carried->name = CarriedCollect;
+                    auto carried = std::make_unique<Collect>(Keys{}, Keys{}, CarriedCollect);
                     carried->withConditions = true;
                     for (const ModObj& obj : onlyThisFile_ && readsTextures ? this->modObjs() : std::vector<ModObj>{}) {
                         if (config_.slotOf(obj).has_value()) {

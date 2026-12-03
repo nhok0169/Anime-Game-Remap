@@ -65,12 +65,32 @@ namespace AGRemapCore {
              */
             static std::vector<std::pair<std::string, GraphCollectRow<>>> textureOverrides(IniFile& ini);
 
-        protected:
             /**
-             * @brief The hash type of a character's position buffer in ``HashData``
+             * @brief
+             @rst
+             The keys whose lines bind a GI mesh (#bindsMesh): its vertex
+             buffers (``vb0``, ``vb1``, ``vb2`` -- a skin's ``vb2`` is its texcoord or blend), its ``ib``, a draw
+             (:cpp:member:`IniKeywords::DrawCommands`) and the textures of a slot (:cpp:func:`TexRegLayout::registers`, and the register past
+             them, ``ps-t<registers().size()>``, which a mod may write)
+             @endrst
              */
-            static inline const std::string PositionHashKey = "position_vb";
+            static const std::vector<std::string>& meshKeys();
 
+            /**
+             * @brief
+             @rst
+             Whether any of the mod objects 'objs' has a row of 'rows' at one of the #meshKeys: the mod binds some of
+             the character's mesh -- a buffer, an ``ib``, a draw or a texture of a slot
+             @endrst
+             *
+             * @param rows The rows a collect filed, eg. :cpp:func:`IniParseData::collected` of ``IniParseRows::Objs``
+             * @param objs The mod objects of the mesh: the drawn objects and the buffers
+             *
+             * @return Whether any of them binds a #meshKeys key
+             */
+            static bool bindsMesh(const std::vector<GraphCollectRow<>>& rows, const std::vector<ModObj>& objs);
+
+        protected:
             /**
              * @brief The prefix of a texture's hash type in ``HashData`` (eg. ``tex_body_diffuse``)
              */
@@ -127,34 +147,6 @@ namespace AGRemapCore {
             virtual bool skipsBindCheck(const ModObj& modObj) const;
 
             /**
-             * @brief The other ``.ini`` files of the mod linked to this one -- :cpp:func:`IniFile::linkedInis`
-             */
-            std::vector<IniFile*> linkedInis() const;
-
-            /**
-             * @brief
-             @rst
-             Whether 'templates' draws the character's mesh: a `section`_ matching one of its non-texture hashes that
-             binds a resource at ``ib``, ``vb0`` or ``vb1``
-             @endrst
-             *
-             * @param templates The `sections`_
-             */
-            bool drawsMesh(const IfTemplates& templates);
-
-            /**
-             * @brief Whether a sibling ``.ini`` (#linkedInis) draws the character's mesh -- see #drawsMesh
-             */
-            bool siblingDrawsMesh();
-
-            /**
-             * @brief Whether 'ini' binds ``vb0`` on one of the character's position hashes, directly or through ``run =``
-             *
-             * @param ini The ``.ini`` file
-             */
-            bool bindsPosition(IniFile& ini);
-
-            /**
              * @brief
              @rst
              Whether 'root' of 'sibling' can move into the file whose `sections`_ are 'own': no `section`_ its graph
@@ -199,11 +191,6 @@ namespace AGRemapCore {
              */
             std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> adoptedCopies(
                 IniFile& sibling, const std::string& root);
-
-            /**
-             * @brief Whether a sibling ``.ini`` (#linkedInis) binds the character's position buffer -- see #bindsPosition
-             */
-            bool siblingBindsPosition();
 
             /**
              * @brief

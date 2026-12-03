@@ -13,6 +13,19 @@ class BaseIniGraphGroupEditTest(BaseUnitTest):
         return FRB.IniSectionGraph({name: FRB.IfTemplate([FRB.IfContentPart({"a": [(0, "1")]}, 0)], name = name)}, [name])
 
     # ================================================
+    # ==================== named =====================
+
+    def test_named_anEdit_namedAndReturned(self):
+        edit = FRB.GraphRemove([])
+        self.assertIs(FRB.BaseIniGraphGroupEdit.named("drop", edit), edit)
+        self.assertEqual(edit.name, "drop")
+
+    def test_named_aNestedList_everyEditNamed(self):
+        edits = [FRB.GraphRemove([]), [FRB.GraphRemove([]), FRB.GraphRemove([])]]
+        self.assertIs(FRB.BaseIniGraphGroupEdit.named("drop", edits), edits)
+        self.assertEqual([edits[0].name, edits[1][0].name, edits[1][1].name], ["drop"] * 3)
+
+    # ================================================
     # =================== getGraph ====================
 
     def test_getGraph_found_returnsTheSameGraphObject(self):

@@ -1,4 +1,7 @@
+import os
+import shutil
 import sys
+import tempfile
 
 from .baseUnitTest import BaseUnitTest
 from ..src.Config import Configs
@@ -177,6 +180,47 @@ class GIMISectionClassifierTest(BaseUnitTest):
         classifier = self._makeTwoTypeClassifier()
         self.assertEqual(tuple(classifier.hashOnlyModObj("body-pos")), ("Body", "position"))
         self.assertIsNone(classifier.hashOnlyModObj("unknown"))
+
+    def test_bindsBuffer_aSectionOfTheObjectsHashBindingTheRegister(self):
+        classifier = self._makeTwoTypeClassifier()
+        binds = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\nrun = CommandListPosition\n\n"
+                                  "[CommandListPosition]\nvb0 = ResourcePosition\n")
+        watches = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\n$active = 1\n")
+        other = FRB.IniFile(txt = "[TextureOverrideEye]\nhash = eye-ib\nvb0 = ResourcePosition\n")
+        self.assertTrue(classifier.bindsBuffer(binds, "position", "vb0"))
+        self.assertFalse(classifier.bindsBuffer(watches, "position", "vb0"))
+        self.assertFalse(classifier.bindsBuffer(other, "position", "vb0"))
+
+    def test_bindsPosition_isBindsBufferOfThePositionAtVb0(self):
+        classifier = self._makeTwoTypeClassifier()
+        binds = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\nvb0 = ResourcePosition\n")
+        other = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\nvb1 = ResourcePosition\n")
+        self.assertTrue(classifier.bindsPosition(binds))
+        self.assertFalse(classifier.bindsPosition(other))
+
+    def test_linkedBindsPosition_aLinkedFileBindsThePosition(self):
+        classifier = self._makeTwoTypeClassifier()
+        root = tempfile.mkdtemp(prefix = "AGRemapLinkedPosition")
+        try:
+            # linked: both name Position.buf; only the mesh file binds it
+            files = {"mesh.ini": "[TextureOverrideBodyPosition]\nhash = body-pos\nvb0 = ResourcePosition\n\n"
+                                 "[ResourcePosition]\nfilename = Position.buf\n",
+                     "side.ini": "[ResourcePosition]\nfilename = Position.buf\n"}
+            state = FRB.IniSharedState()
+            for name, text in files.items():
+                with open(os.path.join(root, name), "w", encoding = "utf-8") as f:
+                    f.write(text)
+                state.add(os.path.join(root, name))
+
+            side = FRB.IniFile(os.path.join(root, "side.ini"))
+            mesh = FRB.IniFile(os.path.join(root, "mesh.ini"))
+            self.assertFalse(classifier.linkedBindsPosition(side))      # no shared state: no linked files
+            side.sharedState = state
+            mesh.sharedState = state
+            self.assertTrue(classifier.linkedBindsPosition(side))
+            self.assertFalse(classifier.linkedBindsPosition(mesh))      # its one linked file binds nothing
+        finally:
+            shutil.rmtree(root, ignore_errors = True)
 
     def test_classify_indexOutOfTheHashsWindow_isIgnored(self):
         # The match_first_index sits *before* the hash it would otherwise qualify, so it belongs to

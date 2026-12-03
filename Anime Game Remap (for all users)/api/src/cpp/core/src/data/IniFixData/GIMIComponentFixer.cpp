@@ -1587,7 +1587,7 @@ namespace AGRemapCore {
 
                     // The skin's slots nothing is remapped onto withdraw a TexFx request -- see
                     // GIMIComponentFixerConfig::unremappedSlots. Only for a mod that calls TexFx.
-                    const bool callsTexFx = iniCallsTexFx();
+                    const bool callsTexFx = iniFile != nullptr && TexFxLayout::calledIn(*iniFile);
                     std::string guards;
                     for (const auto& [modTypeName, slotIndices] : (callsTexFx ? unremapped
                                                                               : decltype(unremapped){})) {
@@ -1975,25 +1975,19 @@ namespace AGRemapCore {
                     // these one by one (GIMIClassicFixer's removeRegs step, "Reflection<Obj>Remove" in
                     // the pure-Python rows); a skin of several components never wants them, so the
                     // template strips them for every character.
-                    std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> reflectionKeys = {
-                        {"$CharacterIB", std::nullopt}};
-                    for (const char* obj : {"Head", "Body", "Dress", "Extra"}) {
-                        for (const char* role : {"Diffuse", "LightMap", "NormalMap"}) {
-                            reflectionKeys.emplace_back(std::string("ResourceRef") + obj + role, std::nullopt);
-                        }
+                    std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> reflectionKeys;
+                    for (const std::string& key : TemplateFixer::reflectionKeys()) {
+                        reflectionKeys.emplace_back(key, std::nullopt);
                     }
                     removeReflectionKeys_ = std::make_unique<RegRemove<>>(std::move(reflectionKeys));
 
                     // The mod's TexFx transparency, for a slot whose shader TexFx cannot serve -- see
-                    // Component::dropTexFx. Case-insensitively, as 3DMigoto matches a CommandList path.
+                    // Component::dropTexFx.
                     if (component_.dropTexFx) {
-                        auto isTexFxCall = [](long long, const std::string& value) {
-                            const std::string path(StringTools::strip(value));
-                            return StringTools::startsWith(StringTools::toLower(path), StringTools::toLower(IniKeywords::TexFxFolder + "\\"));
-                        };
+                        auto isTexFxCall = [](long long, const std::string& value) { return TexFxLayout::isCall(value); };
                         removeTexFx_ = std::make_unique<RegRemove<>>(
                             std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>>{
-                                {"ps-t69", std::nullopt}, {"ps-t70", std::nullopt},
+                                {IniKeywords::PsT69, std::nullopt}, {IniKeywords::PsT70, std::nullopt},
                                 {IniKeywords::Run, RegRemove<>::RemoveKeyCheck(isTexFxCall)}});
                         removeTexFxAdapter_ = std::make_unique<RegPartEdit<>>(removeTexFx_.get());
                     }

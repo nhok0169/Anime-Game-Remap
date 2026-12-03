@@ -55,6 +55,13 @@ class BranchedValuesTest(unittest.TestCase):
         self.assertEqual(rows[1].guards, ["$swapvar == 0"])
         self.assertEqual(rows[2].guards, ["$swapvar == 1"])
 
+    def test_rowsOf_collectedRows_ofOneObjectAndKey(self):
+        row = FRB.GraphCollect.Row.conditioned
+        rows = [row("a", None, "ps-t0"), row("b", None, " PS-T1 ")]
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, ("", ""), "ps-t1")], ["b"])
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, ("", ""))], ["a", "b"])
+        self.assertEqual(FRB.GraphCollect.rowsOf(rows, ("", "body"), "ps-t0"), [])
+
     def test_sectionGraph_missingRoot_isEmpty(self):
         self.assertEqual(self._rows("TextureOverrideNothing", "ib"), [])
 
@@ -66,6 +73,13 @@ class BranchedValuesTest(unittest.TestCase):
         self.assertEqual(FRB.GraphCollect.valueUnder(rows, "", rows[1].condition, z3), "ResourceBody1")
         self.assertEqual(FRB.GraphCollect.valueUnder(rows, "", None, z3), "ResourceBody0")
         self.assertEqual(FRB.GraphCollect.valueUnder([], "fallback", None, z3), "fallback")
+
+    def test_valueUnder_aLaterLineOverridesAnEarlierOne(self):
+        # 3DMigoto runs a section's lines in order, so of two bindings that can both hold, the later one is bound: a
+        # download the parser filled at the top of a section, then the mod's own binding under its condition
+        earlier = self._rows("TextureOverrideBody", "ib")[1]
+        later = FRB.GraphCollect.Row.conditioned("ResourceLater", earlier.condition, "ib")
+        self.assertEqual(FRB.GraphCollect.valueUnder([earlier, later], "", earlier.condition, None), "ResourceLater")
 
     def test_onlyUnder_isTheOneCompatibleRow(self):
         rows = self._rows("TextureOverrideBody", "ib")[1:]

@@ -15,6 +15,8 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/IniNamingTools.h"
+#include "AGRemapCore/data/IniFixData/RegValChecks.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/iftemplate/IfContentPart.h"
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
@@ -240,9 +242,40 @@ namespace AGRemapCore {
                || StringTools::equalsIgnoreCase(StringTools::strip(value), IniKeywords::NNFixPath);
     }
 
+    std::vector<std::string> TemplateFixer::reflectionKeys() {
+        std::vector<std::string> keys = {"$CharacterIB"};
+        for (const char* obj : {"Head", "Body", "Dress", "Extra"}) {
+            for (const char* role : {"Diffuse", "LightMap", "NormalMap"}) {
+                keys.push_back(std::string("ResourceRef") + obj + role);
+            }
+        }
+        return keys;
+    }
+
+    std::string TemplateFixer::faceLightMapReg() {
+        return "ps-t0";
+    }
+
+    std::string TemplateFixer::faceDiffuseReg() {
+        return "ps-t1";
+    }
+
+    bool TemplateFixer::faceMoves(const std::vector<GraphCollectRow<>>& rows, const std::pair<std::string, std::string>& face,
+                                  const std::string& faceReg) {
+        const auto onZero = GraphCollect<>::rowsOf(rows, face, faceLightMapReg());
+        if (faceReg.empty() || faceReg == faceLightMapReg() || onZero.empty()) {
+            return false;
+        }
+        return RegValChecks::isDiffuse(IniNamingTools::boundResource(std::string(StringTools::strip(onZero.front()->value))))
+            || GraphCollect<>::rowsOf(rows, face, faceReg).empty();
+    }
+
+    TemplateFixer::KVPs TemplateFixer::texFxGuardKeys(const std::string& hash, const std::string& firstIndex) {
+        return {{IniKeywords::Hash, hash}, {IniKeywords::MatchFirstIndex, firstIndex}, {IniKeywords::TexFxUseDefaultShader, "-1"}};
+    }
+
     std::string TemplateFixer::texFxGuardSection(const std::string& name, const std::string& hash, const std::string& firstIndex) {
-        return renderSection(name, {{IniKeywords::Hash, hash}, {IniKeywords::MatchFirstIndex, firstIndex},
-                                    {IniKeywords::TexFxUseDefaultShader, "-1"}});
+        return renderSection(name, texFxGuardKeys(hash, firstIndex));
     }
 
     std::string TemplateFixer::fixSectionsVariable() {
@@ -322,10 +355,5 @@ namespace AGRemapCore {
     void TemplateFixer::giveUp(const std::string& logLine) {
         ctx_.log(logLine);
         giveUp();
-    }
-
-    bool TemplateFixer::iniCallsTexFx() const {
-        const IniFile* ini = ctx_.getIniFile();
-        return ini != nullptr && StringTools::containsIgnoreCase(ini->getFileTxt(), IniKeywords::TexFxFolder + "\\");
     }
 }

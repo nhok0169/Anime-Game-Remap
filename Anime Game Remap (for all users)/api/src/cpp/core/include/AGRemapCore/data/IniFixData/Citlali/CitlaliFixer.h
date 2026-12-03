@@ -25,9 +25,9 @@ namespace AGRemapCore {
      Citlali's own ``.ini`` fixers -- the third remap onto a skin of SEVERAL COMPONENTS
      :raw-html:`<br />` :raw-html:`<br />`
 
-     CitlaliWhisperofStars (6.7) is a ``Body``, a ``Bangs`` and an ``Eyes``, so Citlali is fixed
-     by THREE fixers, one per component, built from one :cpp:class:`GIMIComponentFixerConfig` --
-     see :cpp:func:`makeGIMIComponentFixer` for the shape and
+     CitlaliWhisperofStars (6.7) is a ``Body``, a ``Bangs`` and an ``Eyes``, and Citlali is fixed onto
+     them by ONE fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table with
+     :cpp:member:`GIMIClassicFixer::Table::splitInto` -- see
      ``data/IniFixData/Citlali/CitlaliFixer.cpp`` for Citlali's own choices. Pair it with
      :cpp:class:`CitlaliParser`
      @endrst
@@ -38,19 +38,9 @@ namespace AGRemapCore {
             CitlaliFixer() = delete;
 
             /**
-             * @brief The fixer onto CitlaliWhisperofStars's ``Body`` -- what :cpp:func:`IniFixBuilderFuncs::citlaliWhisperofStarsBody6_7` returns
+             * @brief The fixer onto CitlaliWhisperofStars -- what :cpp:func:`IniFixBuilderFuncs::citlaliWhisperofStars6_7` returns
              */
-            static IniFixBuilder::Factory body6_7();
-
-            /**
-             * @brief The fixer onto CitlaliWhisperofStars's ``Bangs`` -- what :cpp:func:`IniFixBuilderFuncs::citlaliWhisperofStarsBangs6_7` returns
-             */
-            static IniFixBuilder::Factory bangs6_7();
-
-            /**
-             * @brief The fixer onto CitlaliWhisperofStars's ``Eyes`` -- what :cpp:func:`IniFixBuilderFuncs::citlaliWhisperofStarsEyes6_7` returns
-             */
-            static IniFixBuilder::Factory eyes6_7();
+            static IniFixBuilder::Factory citlaliWhisperofStars6_7();
     };
 }
 

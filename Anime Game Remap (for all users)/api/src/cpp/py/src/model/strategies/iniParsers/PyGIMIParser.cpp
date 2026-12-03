@@ -1004,23 +1004,6 @@ For edits that only READ and may open many files, when most parsed .ini files ar
 run after :meth:`parse` has returned its graphs, so an edit that changes them has no effect on that result.
 **Default**: ``False``)doc"))
 
-       .def_static("textureOverrides", [](AGRC::IniFile &ini) { return AGRC::GIMITemplateParser::textureOverrides(ini); },
-            py::arg("ini"), py::doc(R"doc(The texture overrides of 'ini' (``hash = <a game texture>`` / ``this = Resource...``): per `section`_
-with a ``hash``, its first ``this =`` in the `section`_ itself :raw-html:`<br />` :raw-html:`<br />`
-
-Each comes as its hash, lowercased, and the row of its ``this =``: the resource is :attr:`GraphCollect.Row.value`,
-and the `section`_'s own ``if`` blocks around it are :attr:`GraphCollect.Row.guards` and
-:attr:`GraphCollect.Row.condition`
-
-Parameters
-----------
-ini: :class:`IniFile`
-    The ``.ini`` file
-
-Returns
--------
-list[tuple[:class:`str`, :class:`GraphCollect.Row`]]
-    The overrides, in the order of the `sections`_)doc"))
 
        .def("resourceNamed", &PyGIMIParser::resourceNamed, py::arg("value"),
             py::doc(R"doc(The resource `section`_ 'value' names, as a binding names one, under the name it is declared by -- or empty :raw-html:`<br />` :raw-html:`<br />`
@@ -1293,4 +1276,29 @@ List[Tuple[:class:`str`, :class:`str`]]
 Retrieves the "entry points" names of the ``TextureOverride`` `sections`_ for each mod object
 specified at :attr:`modObjs`
         )doc"));
+}
+
+
+// Bound after initCppIniFile (bindings.cpp): textureOverrides takes one, and pybind11 bakes a def()'s signature when it is registered
+void initCppGIMIParserLate(pybind11::module_ &m) {
+    auto cls = py::reinterpret_borrow<py::class_<PyGIMIParser>>(py::type::of<PyGIMIParser>());
+    cls
+       .def_static("textureOverrides", [](AGRC::IniFile &ini) { return AGRC::GIMITemplateParser::textureOverrides(ini); },
+            py::arg("ini"), py::doc(R"doc(The texture overrides of 'ini' (``hash = <a game texture>`` / ``this = Resource...``): per `section`_
+with a ``hash``, its first ``this =`` in the `section`_ itself :raw-html:`<br />` :raw-html:`<br />`
+
+Each comes as its hash, lowercased, and the row of its ``this =``: the resource is :attr:`GraphCollect.Row.value`,
+and the `section`_'s own ``if`` blocks around it are :attr:`GraphCollect.Row.guards` and
+:attr:`GraphCollect.Row.condition`
+
+Parameters
+----------
+ini: :class:`IniFile`
+    The ``.ini`` file
+
+Returns
+-------
+list[tuple[:class:`str`, :class:`GraphCollect.Row`]]
+    The overrides, in the order of the `sections`_)doc"));
+    (void)m;
 }

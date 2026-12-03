@@ -66,6 +66,7 @@ namespace AGRemapCore {
              * @brief Constructs a new ``.ib`` file and immediately reads it
              *
              * @param src The source file or bytes for the ``.ib`` file
+             * @param bytesPerIndex The width of one index: ``4`` (``R32_UINT``) or ``2`` (``R16_UINT``, a 16-bit index buffer)
              */
             explicit IbFile(BinarySrc src, std::size_t bytesPerIndex = 4);
 

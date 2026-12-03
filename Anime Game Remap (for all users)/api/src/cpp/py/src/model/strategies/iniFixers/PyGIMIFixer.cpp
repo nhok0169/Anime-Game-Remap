@@ -20,6 +20,7 @@
 
 #include "AGRemapCore/constants/FileSuffixes.h"
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 
 #include "graphGroupEdits/resEdits/PyResEdit.h"  // reuses pyCoreModule()
 #include "PyEditScope.h"
@@ -707,6 +708,74 @@ Returns
 -------
 :class:`bool`
     Whether it calls ORFix or NNFix
+        )doc"))
+       .def_static("texFxGuardKeys", &AGRC::TemplateFixer::texFxGuardKeys, py::arg("hash"), py::arg("firstIndex"), py::doc(R"doc(
+The lines of a `section`_ that withdraws a `TexFx`_ request for one draw the fix leaves to the game: ``hash``,
+``match_first_index`` and ``$\TexFx\use_default_shader = -1``
+
+Parameters
+----------
+hash: :class:`str`
+    The draw's ``hash``
+
+firstIndex: :class:`str`
+    The draw's ``match_first_index``
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The section's lines, as (key, value) pairs
+        )doc"))
+       .def_static("reflectionKeys", &AGRC::TemplateFixer::reflectionKeys, py::doc(R"doc(
+The keys of GIMI's old reflection support: ``$CharacterIB`` and ``ResourceRef<Obj><Role>``, for each of the ``Head`` /
+``Body`` / ``Dress`` / ``Extra`` objects and the ``Diffuse`` / ``LightMap`` / ``NormalMap`` roles. A pre-ORFix mod writes
+them beside an object's bindings for a global shader regex of its own, and they name the SOURCE's objects, so a remapped
+section carried with them aims that shader at the wrong draws: every remap removes them
+
+Returns
+-------
+List[:class:`str`]
+    The keys
+        )doc"))
+       .def_static("faceDiffuseReg", &AGRC::TemplateFixer::faceDiffuseReg, py::doc(R"doc(
+Where GI 6.x's face shader reads a face's diffuse, ``ps-t1`` -- the register :meth:`faceMoves` swaps with
+:meth:`faceLightMapReg` for a face in the older order. A register of the face shader, as :meth:`faceLightMapReg` is
+
+Returns
+-------
+:class:`str`
+    The register
+        )doc"))
+       .def_static("faceLightMapReg", &AGRC::TemplateFixer::faceLightMapReg, py::doc(R"doc(
+Where GI 6.x's face shader reads a face's light map, ``ps-t0`` -- and where a face in the older order binds its diffuse
+(:meth:`faceMoves`). A register of the face shader, not of the fix libraries' layout (a face draw calls no fix library)
+
+Returns
+-------
+:class:`str`
+    The register
+        )doc"))
+       .def_static("faceMoves", &AGRC::TemplateFixer::faceMoves, py::arg("rows"), py::arg("face"), py::arg("faceReg"), py::doc(R"doc(
+Whether a mod's face is in GI's older order, its diffuse at ``ps-t0`` where GI 6.x reads the face's light map, so the fix
+swaps ``ps-t0`` with 'faceReg' -- the face binds a diffuse at ``ps-t0`` (by its resource's name), or binds nothing at
+'faceReg' (an older face of one texture). A face already in the 6.x order (its light map at ``ps-t0``, its diffuse at
+'faceReg') stays, and so does a face with nothing at ``ps-t0`` or a 'faceReg' that is empty or ``ps-t0``
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    What a collect filed for the mod's objects
+
+face: Tuple[:class:`str`, :class:`str`]
+    The face's mod object
+
+faceReg: :class:`str`
+    Where the target reads the face's diffuse
+
+Returns
+-------
+:class:`bool`
+    Whether the face's ``ps-t0`` and 'faceReg' are swapped
         )doc"))
        .def("getModsToFix", [](PyGIMIFixer &self) {
             self.refresh();

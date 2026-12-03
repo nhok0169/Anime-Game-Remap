@@ -36,8 +36,7 @@ class PyIbSplitGroupResource: public PyIniGroupedResource, public AGRC::RemapIni
 
     protected:
         bool _fix() override {
-            AGRC::IbSplitGroupResource::split(memberResources(), config);
-            return true;
+            return AGRC::IbSplitGroupResource::split(memberResources(), config).has_value();
         }
 };
 
@@ -113,12 +112,17 @@ uvElement: :class:`str`
 This class inherits from :class:`IniGroupedResource` and :class:`RemapIniResourceMixin`
 
 A group that SPLITS an index buffer by a texture: a triangle is TAKEN when its centroid's UV lands on a texel whose
-:attr:`IbSplitConfig.channel` is in one of :attr:`IbSplitConfig.ranges`, and the group writes the taken triangles
-(:attr:`IbSplitConfig.taken`) or the others of its index buffer member -- the member the fix writes (one with an
+:attr:`IbSplitConfig.channel` is in one of :attr:`IbSplitConfig.ranges`, and the group writes its index buffer member
+with only the taken triangles (:attr:`IbSplitConfig.taken`), or only the others, drawn -- the member the fix writes (one with an
 :attr:`IniFixResource.fixedPath`), read from its :attr:`IniResource.srcPath` and written at 32 bits an index whatever the
 source's width (its ``format``). A split is two groups over one index buffer, one writing each half: one slot of a skin
 drawn as two surfaces the target shades in different draws is the case -- LumineHeaven's ``Head`` holds her back hair and her
 sleeves, told apart by the light map band under them :raw-html:`<br />` :raw-html:`<br />`
+
+Every triangle keeps its place: one the group does not write is written DEGENERATE (its first index three times, which draws
+nothing), so each half holds as many indices as the source and a draw range written over the source --
+``drawindexed = <count>, <first>, 0``, a mod's toggled part -- draws that half's triangles of the same range
+:raw-html:`<br />` :raw-html:`<br />`
 
 The UVs are the first of :attr:`IbSplitConfig.uvElement` in the member of :attr:`IbSplitConfig.texcoordType`, and the texels
 those of the member of :attr:`IbSplitConfig.textureType` -- both inputs (:attr:`ResGroupCollect.inputResTypes`), collected in
@@ -157,7 +161,8 @@ config: :class:`IbSplitConfig`
 
 Returns
 -------
-Tuple[:class:`int`, :class:`int`]
-    ``(taken, rest)``: how many triangles the test took and left. ``(0, 0)`` when there was nothing to split
+Optional[Tuple[:class:`int`, :class:`int`]]
+    ``(taken, rest)``: how many triangles the test took and left -- ``(0, 0)`` for an index buffer with no triangles,
+    which is written empty. ``None`` when the index buffer cannot be read, and nothing is written
         )doc");
 }

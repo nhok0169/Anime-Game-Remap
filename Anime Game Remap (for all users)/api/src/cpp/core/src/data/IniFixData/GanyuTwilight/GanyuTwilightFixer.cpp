@@ -23,30 +23,19 @@
 
 
 namespace AGRemapCore {
-    namespace {
-        // The 3dmigoto reflection-support keys. They name the SOURCE's texture slots, so
-        // carrying them into a remapped section aims the reflection pass at the wrong textures.
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
-    }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ganyuTwilight5_7() {
         using S = GIMIClassicFixer;
         // Only the head loses its normal map and shifts, exactly as in ganyuTwilight4_4 and 6_1:
         // Ganyu reads the head's diffuse on ps-t0 and its lightmap on ps-t1 at every version.
-        // Body and dress lose the reflection keys alone.
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t0"};
         // THE 5.7 FIX for GanyuTwilight -> Ganyu, verified only against the old script at
         // --version 5.7 --fromVersion 5.7 -- the game cannot be rolled back to play it.
         S::Table t{};
         t.splits = S::oneToOne({"head", "body", "dress"});
 
-        t.removeRegs = {{"head", headRem},
-                       {"body", reflectionKeys("Body")},
-                       {"dress", reflectionKeys("Dress")}};
+        t.removeRegs = {{"head", headRem}};
         t.removeFixCallPaths = {IniKeywords::TexFxTransparency0};
         // This row once had NO shift, which left the head's diffuse on ps-t1, its lightmap on
         // ps-t2 and nothing on ps-t0 (proven 2026-10-08 against the old script at --version 5.7,
@@ -62,18 +51,15 @@ namespace AGRemapCore {
 
     IniFixBuilder::Factory IniFixBuilderFuncs::ganyuTwilight4_4() {
         using S = GIMIClassicFixer;
-        // Only the HEAD loses its normal map and shifts. Body and dress lose the reflection
-        // keys and nothing else -- easy to make symmetric by eye and wrong.
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
+        // Only the HEAD loses its normal map and shifts, body and dress nothing -- easy to make
+        // symmetric by eye and wrong.
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t0"};
         // THE 4.4 FIX for GanyuTwilight -> Ganyu, verified only against the old script at
         // --version 4.4 --fromVersion 4.4 -- the game cannot be rolled back to play it.
         S::Table t{};
         t.splits = S::oneToOne({"head", "body", "dress"});
 
-        t.removeRegs = {{"head", headRem},
-                       {"body", reflectionKeys("Body")},
-                       {"dress", reflectionKeys("Dress")}};
+        t.removeRegs = {{"head", headRem}};
         t.remapRegs = {{"head", {{"ps-t1", {{"ps-t0"}}, true}, {"ps-t2", {{"ps-t1"}}, true}}}};
         // ---- what this row does with the 6.1-era defaults ----
         // (no face swap)
@@ -91,13 +77,8 @@ namespace AGRemapCore {
         S::Table t{};
         t.splits = S::oneToOne({"head", "body", "dress"});
 
-        // The head's normal map goes -- Ganyu has no slot for it -- along with the reflection
-        // resources and the shared IB reference, exactly as the pure-Python row's
-        // ReflectionHeadRemove/ReflectionBodyRemove/ReflectionDressRemove sets do.
-        t.removeRegs = {
-                       {"head", {"ps-t0", "ResourceRefHeadDiffuse", "ResourceRefHeadLightMap", "$CharacterIB"}},
-                       {"body", {"ResourceRefBodyDiffuse", "ResourceRefBodyLightMap", "$CharacterIB"}},
-                       {"dress", {"ResourceRefDressDiffuse", "ResourceRefDressLightMap", "$CharacterIB"}}};
+        // The head's normal map goes -- Ganyu has no slot for it
+        t.removeRegs = {{"head", {"ps-t0"}}};
         t.removeFixCallPaths = {IniKeywords::TexFxTransparency0};
         // ...and what is left slides down. Both renames are in ONE entry so they are applied in a
         // single pass -- ps-t1 -> ps-t0 must not then be re-read as the input to ps-t2 -> ps-t1.

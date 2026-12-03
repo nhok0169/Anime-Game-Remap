@@ -128,6 +128,33 @@ namespace AGRemapCore {
     }
 
 
+    std::optional<VGComponentBuffers> vgSplitOf(const IniGroupedResource& group, const VGSplitGroupConfig& config) {
+        const IniFixResource* blend = nullptr;
+        const IniFixResource* position = nullptr;
+        std::vector<std::string> ibPaths = config.ibPaths;
+        for (IniResource* member : group.memberResources()) {
+            const auto* fixResource = dynamic_cast<const IniFixResource*>(member);
+            if (fixResource == nullptr) {
+                continue;
+            }
+            if (member->type == BlendType) {
+                blend = fixResource;
+            } else if (member->type == PositionType) {
+                position = fixResource;
+            } else if (member->type == IbType && config.ibPaths.empty()) {
+                ibPaths.push_back(fixResource->srcPath);
+            }
+        }
+
+        if (blend == nullptr || FileService::fileSize(blend->srcPath).value_or(0) == 0) {
+            return std::nullopt;
+        }
+
+        return VGComponentSplit::fromFiles(blend->srcPath, ibPaths, config.specs, config.ibBytesPerIndex,
+                                           position == nullptr ? std::string() : position->srcPath).split(config.component);
+    }
+
+
     bool fixVGSplitGroup(IniGroupedResource& group, const VGSplitGroupConfig& config, BaseLogger* logger) {
         IniFixResource* blend = nullptr;
         IniFixResource* position = nullptr;
@@ -373,6 +400,11 @@ namespace AGRemapCore {
     VGSplitGroupResource::VGSplitGroupResource(std::string name, std::unordered_map<std::string, std::unique_ptr<IniResource>> resources,
                                                 VGSplitGroupConfig config, std::function<bool(IniGroupedResource&)> fixFunc, bool isBuilt):
         RemapIniGroupedResource(std::move(name), std::move(resources), std::move(fixFunc), isBuilt), config(std::move(config)) {}
+
+
+    std::optional<VGComponentBuffers> VGSplitGroupResource::split() const {
+        return vgSplitOf(*this, config);
+    }
 
 
     bool VGSplitGroupResource::_fix() {

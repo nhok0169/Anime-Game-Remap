@@ -9,6 +9,7 @@
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot" prot="public">AGRemapCore::GIMIClassicFixer::Slot</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset" prot="public">AGRemapCore::GIMIClassicFixer::Offset</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component" prot="public">AGRemapCore::GIMIClassicFixer::Component</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component" prot="public">AGRemapCore::GIMIClassicFixer::SplitComponent</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add" prot="public">AGRemapCore::GIMIClassicFixer::TexAdd</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" prot="public">AGRemapCore::GIMIClassicFixer::Table</innerclass>
     <sectiondef kind="public-type">
@@ -24,7 +25,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="92" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="92" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="97" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" prot="public" static="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a12675a420189f7c065388c1aaf0ef1e7" kindref="member">Step</ref> * &gt;</type>
@@ -38,7 +39,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="93" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="93" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="98" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::string &gt; &gt; &gt;</type>
@@ -57,7 +58,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="103" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="103" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="108" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="108" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a577b4ed2c0d6dbd1689b9d6663e941bb" prot="public" static="no">
         <type>std::function&lt; bool(const std::string &amp;val)&gt;</type>
@@ -72,7 +73,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="108" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="108" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="113" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="113" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref" kindref="compound">RegRef</ref> &gt; &gt; &gt;</type>
@@ -86,7 +87,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="142" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="142" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="147" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="147" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule" kindref="compound">RegRemapRule</ref> &gt; &gt; &gt;</type>
@@ -100,7 +101,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="143" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="143" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="148" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="148" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1aad3cfbd5cac8d64daaad66d33c23be38" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::string &gt; &gt; &gt;</type>
@@ -114,7 +115,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="144" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="144" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="149" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="149" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abfabbf376550a26be551be3e233994f2" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
@@ -128,7 +129,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="145" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="145" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="150" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="150" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -144,7 +145,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="254" column="13"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="323" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -165,7 +166,30 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="259" column="43" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="1609" bodyend="1624"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="328" column="43" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2895" bodyend="2911"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a57edcedc7c6259bc9cd554337422fe41" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; AGRemapCore::GIMIClassicFixer::texcoordLayout</definition>
+        <argsstring>(int stride)</argsstring>
+        <name>texcoordLayout</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::texcoordLayout</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>stride</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The elements of a GI texcoord buffer of &apos;stride&apos; bytes a vertex, in order, as an
+:cpp:member:`IbSplitConfig::texcoordLayout`: a colour (``COLOR``, ``R8G8B8A8_UNORM``) and the UVs
+(``TEXCOORD``, ``R32G32_FLOAT``), and past 12 bytes a second UV set (``TEXCOORD1``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="338" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2886" bodyend="2892"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1ace31132c5a48d67ab3f39cf0e3e2c507" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref>(<ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref> &amp;<ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kindref="member">fixer</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref> steps)&gt;</type>
@@ -186,7 +210,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="267" column="34" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="1627" bodyend="1635"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="346" column="34" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2914" bodyend="2922"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a60c9780e4b96bb1386ccbdb111864eaf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref></type>
@@ -205,7 +229,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="272" column="27" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="1638" bodyend="1644"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="351" column="27" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2925" bodyend="2931"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a279ce32bd5d4c8e1e08f297347cd4070" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -224,7 +248,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="277" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="1647" bodyend="1657"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="356" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2934" bodyend="2944"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -254,6 +278,8 @@ step              what it does
 declareDownloads  each game file in the parser&apos;s :cpp:member:`GIMIClassicParser::FilesVar`, declared and fetched
                   (:cpp:class:`ResRegCollect` + :cpp:class:`FileDownloadCreate`), then each resource in its
                   :cpp:member:`GIMIClassicParser::AdoptedRefsVar` (:cpp:class:`GraphCreate`)
+faceRows          what the mod writes for its face, each line with the ``if`` it sits under (:cpp:class:`GraphCollect`)
+faceMoves         whether the face&apos;s diffuse sits where GI 6.x reads its light map (:cpp:func:`TemplateFixer::faceMoves`)
 split             each source object&apos;s graph moved to its targets (:cpp:class:`GraphGroupRemap`) -- when some source
                   object becomes another or several targets; otherwise it moves nothing
 blendRemap        the blend buffer onto the target&apos;s vertex groups (:cpp:class:`VGRemapBlendReplace`)
@@ -261,6 +287,7 @@ positionEdit      the position buffer through #Table::positionEdit (:cpp:class:`
 texEdit           one step per #Table::texEdits entry (:cpp:class:`TexReplace`)
 firstIndex        each target object&apos;s ``match_first_index``, the target&apos;s (:cpp:class:`RegNewVals`)
 removeRegs        #Table::removeRegs (:cpp:class:`RegRemove`)
+reflectionKeys    GIMI&apos;s old reflection keys (:cpp:func:`TemplateFixer::reflectionKeys`), off each drawn object
 srcRemoveRegs     #Table::srcRemoveRegs, keyed by the source object a target came from
 removeFixCalls    the mod&apos;s own ``ORFix`` / ``NNFix`` calls and #Table::removeFixCallPaths (:cpp:class:`RegRemove`)
 remapRegs         #Table::remapRegs (:cpp:class:`RegRemap`)
@@ -271,7 +298,8 @@ moveDrawIndexed   the shared ``drawindexed`` off the ``ib`` `sections`_, ``drawi
 fixCalls          each drawn object&apos;s fix library calls (#Table::fixCalls; ``NNFix`` for an object it does not name)
 remapHashes       every ``hash`` the target&apos;s (:cpp:class:`RegAssetRemap`)
 newVals           #Table::newVals (:cpp:class:`RegNewVals`)
-faceSwap          the face&apos;s ``ps-t0`` and ``ps-t1`` swapped: GI 6.x reads its diffuse at ``ps-t1``
+faceSwap          the face&apos;s diffuse and light map registers swapped, where ``faceMoves`` says the mod&apos;s face is in
+                  the older order (GI 6.x reads its diffuse at ``ps-t1``)
 texAdd            one step per #Table::texAdds entry (:cpp:class:`TexCreate`)
 ================= =================================================================================================
 
@@ -280,7 +308,7 @@ table handed through :cpp:func:`TemplateFixer::withList` with :cpp:func:`without
 to the list is made. ``Tools/Misc/Prototypes/amberList.py`` is this list in `Python`_
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="90" column="5" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="90" bodyend="278"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="95" column="5" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="95" bodyend="357"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>fixer</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a6ef0a70016577c50c0a11fb399e8774c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>GIMIClassicFixer</name></member>
@@ -294,6 +322,7 @@ to the list is made. ``Tools/Misc/Prototypes/amberList.py`` is this list in `Pyt
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a12675a420189f7c065388c1aaf0ef1e7" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>Step</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>Steps</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a279ce32bd5d4c8e1e08f297347cd4070" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>targetsOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a57edcedc7c6259bc9cd554337422fe41" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>texcoordLayout</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1ace31132c5a48d67ab3f39cf0e3e2c507" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>without</name></member>
     </listofallmembers>
   </compounddef>

@@ -3,6 +3,7 @@
   <compounddef id="class_a_g_remap_core_1_1_ini_section_graph" kind="class" language="C++" prot="public">
     <compoundname>AGRemapCore::IniSectionGraph</compoundname>
     <includes refid="_ini_section_graph_8h" local="no">IniSectionGraph.h</includes>
+    <innerclass refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow" prot="public">AGRemapCore::IniSectionGraph::SectionFlow</innerclass>
     <templateparamlist>
       <param>
         <type>typename K</type>
@@ -146,7 +147,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="426" column="32" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="426" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="478" column="32" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="478" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_section_graph_1a4de824dfe637062a2e90c676badc1b65" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1a48f82278f5ae5137d55e7be22a2430fc" kindref="member">Section</ref> &gt; &gt;</type>
@@ -160,7 +161,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="427" column="25" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="427" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="479" column="25" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="479" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_section_graph_1a4c8e4921cb449beb112b4585700b4dd2" prot="private" static="no" mutable="no">
         <type>std::unordered_map&lt; std::string, std::vector&lt; std::string &gt; &gt;</type>
@@ -174,7 +175,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="428" column="32" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="428" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="480" column="32" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="480" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_section_graph_1aa14fd764ea700307f76ec9788638f044" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -188,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="429" column="25" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="429" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="481" column="25" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="481" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_section_graph_1adc696f78eaf0b6d3e331430e0bc021d1" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -202,7 +203,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="430" column="25" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="430" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="482" column="25" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="482" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_section_graph_1a0dd589be1c455664983c0d3cc49a9376" prot="private" static="no" mutable="no">
         <type><ref refid="struct_a_g_remap_core_1_1_if_template_run_config" kindref="compound">IfTemplateRunConfig</ref>&lt; K, V &gt;</type>
@@ -216,7 +217,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="431" column="33" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="431" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="483" column="33" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="483" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_section_graph_1ae8fc04843e65ff0e82c2c130e647f45e" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> *</type>
@@ -230,7 +231,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="432" column="23" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="432" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="484" column="23" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="484" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_section_graph_1a07060516ce2ce1ea38b44fc2a4fa2055" prot="private" static="no" mutable="yes">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt;</type>
@@ -244,7 +245,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="433" column="35" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="433" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="485" column="35" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="485" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1106,7 +1107,7 @@ The states in which a line that reads the keys runs: #uncoveredWhere with no lin
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="316" column="32"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="332" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1ad2474cb3fede22aa86eec0e15657cd25" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_map&lt; std::string, std::set&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt; &gt;</type>
@@ -1145,7 +1146,7 @@ this instead, or it will act on both the bubbled-up answer and the superseded on
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="334" column="32"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="350" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1afc558394e0773f507ff9b0c028774eeb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_map&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> *, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt; &gt;</type>
@@ -1163,7 +1164,7 @@ Builds a graph-wide version of #computeSectionPredecessors, additionally linking
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="353" column="32"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="405" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1a099e3d38496943e1a51219a86369781d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1a3138e7c36040249049477cb63321d35d" kindref="member">CallGraphType</ref> &gt;</type>
@@ -1181,7 +1182,7 @@ Builds a `call graph`_ over the #ContentPart\\s of this graph, modeling ``run =`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="362" column="29"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="414" column="29"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1aa7f6667577b3279a1001889464ce9aba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1196,7 +1197,7 @@ Builds a `call graph`_ over the #ContentPart\\s of this graph, modeling ``run =`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="367" column="18"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="419" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1aa23ce4483b819bf0a3f00544d69ab466" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_generator" kindref="compound">Generator</ref>&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1a361a63678d2f0450298ed2dee7654c20" kindref="member">IterData</ref> &gt;</type>
@@ -1226,7 +1227,7 @@ Builds a `call graph`_ over the #ContentPart\\s of this graph, modeling ``run =`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="383" column="23"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="435" column="23"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1a99cba1626c4208f5655a5e3f92a24e7e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_generator" kindref="compound">Generator</ref>&lt; std::pair&lt; std::string, <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1a48f82278f5ae5137d55e7be22a2430fc" kindref="member">Section</ref> * &gt; &gt;</type>
@@ -1243,7 +1244,7 @@ Iterates through all the `sections`_ of the graph using `DFS`_, yielding ``(sect
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="392" column="23"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="444" column="23"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1ab241a791aa210c40fd597373e6b09192" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_generator" kindref="compound">Generator</ref>&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1a3dee182378dc05948a6119c7738ad737" kindref="member">IterQueryData</ref> &gt;</type>
@@ -1286,7 +1287,7 @@ retrieves the conditional logical predicate that each #ContentPart resides in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="401" column="23"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="453" column="23"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1a3147ef820b95c92c6c6bdd1423cc01c0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1329,7 +1330,7 @@ every section, which is what a lone graph wants :raw-html:`&lt;br /&gt;` :raw-ht
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="422" column="25"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="474" column="25"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -1371,6 +1372,54 @@ library&apos;s hash order, which differs between platforms
         </inbodydescription>
         <location file="include/AGRemapCore/model/IniSectionGraph.h" line="126" column="32"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1a4a0c8164b720e662d55759af2f55178d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1" kindref="member">LineUse</ref></type>
+        <definition>static LineUse AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;::drawUse</definition>
+        <argsstring>(const K &amp;key, const V &amp;value)</argsstring>
+        <name>drawUse</name>
+        <qualifiedname>AGRemapCore::IniSectionGraph::drawUse</qualifiedname>
+        <param>
+          <type>const K &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const V &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What a line reads when the graph&apos;s `sections`_ DRAW, as 3DMigoto runs them -- a ``useOf`` for #usedWhere and
+#uncoveredWhere: a draw (:cpp:member:`IniKeywords::DrawCommands`) reads the bindings at its line (:cpp:enumerator:`LineUse::Here`),
+an ``ib =`` reads them once the `section`_ has run, when the game draws with it (:cpp:enumerator:`LineUse::AtEnd`),
+and every other line, ``ib = null`` included (it hides the draw), reads nothing
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The line&apos;s key </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The line&apos;s value</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>What the line reads </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="327" column="28"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1ae318ad46a646363dccba06a8c0e26044" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_map&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> *, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt; &gt;</type>
         <definition>static std::unordered_map&lt; ContentPart *, std::vector&lt; ContentPart * &gt; &gt; AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;::computeSectionPredecessors</definition>
@@ -1392,7 +1441,26 @@ path through this `section`_ alone (ie. ignoring any ``run =`` call)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="344" column="39"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="360" column="39"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1ae69e5e8696c7d45a97eadc32e509d8c2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow" kindref="compound">SectionFlow</ref></type>
+        <definition>static SectionFlow AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;::computeSectionFlow</definition>
+        <argsstring>(const std::vector&lt; std::unique_ptr&lt; IfTemplatePart &gt; &gt; &amp;parts)</argsstring>
+        <name>computeSectionFlow</name>
+        <qualifiedname>AGRemapCore::IniSectionGraph::computeSectionFlow</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template_part" kindref="compound">IfTemplatePart</ref> &gt; &gt; &amp;</type>
+          <declname>parts</declname>
+        </param>
+        <briefdescription>
+<para>Computes the <ref refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow" kindref="compound">SectionFlow</ref> of &apos;parts&apos; (a <computeroutput>section</computeroutput>_&apos;s flat, textually-ordered list). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="396" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1ab8af51053977440edd971a8cd23456c0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_generator" kindref="compound">Generator</ref>&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1a361a63678d2f0450298ed2dee7654c20" kindref="member">IterData</ref> &gt;</type>
@@ -1434,7 +1502,7 @@ path through this `section`_ alone (ie. ignoring any ``run =`` call)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="376" column="30"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="428" column="30"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1454,7 +1522,7 @@ path through this `section`_ alone (ie. ignoring any ``run =`` call)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="435" column="18"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="487" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1a3d362afb7bc12d53369d61eb38cac3b6" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref></type>
@@ -1468,7 +1536,7 @@ path through this `section`_ alone (ie. ignoring any ``run =`` call)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="444" column="25"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="496" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_section_graph_1a7bb881e884f38486659475e821605562" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref></type>
@@ -1490,7 +1558,7 @@ path through this `section`_ alone (ie. ignoring any ``run =`` call)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="445" column="25"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="497" column="25"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -1519,7 +1587,7 @@ path through this `section`_ alone (ie. ignoring any ``run =`` call)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="439" column="39"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="491" column="39"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1589,7 +1657,7 @@ Class for constructing a directed subgraph for how the `sections`_ in the .ini f
         <link refid="class_a_g_remap_core_1_1_z3_context"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/IniSectionGraph.h" line="69" column="5" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="69" bodyend="446"/>
+    <location file="include/AGRemapCore/model/IniSectionGraph.h" line="69" column="5" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="69" bodyend="498"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a5a7fb0712e743658550a5ceedc3deff1" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>build</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a099e3d38496943e1a51219a86369781d" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>buildCallGraph</name></member>
@@ -1598,10 +1666,12 @@ Class for constructing a directed subgraph for how the `sections`_ in the .ini f
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a761ac59c12adcee9d3bc445ae065f421" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>ColourChangeSet</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a108ab0724f0ac34ff4b3117a7c0a38eb" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>Colouring</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1aa0fdab79da58446a3b40bed30f27ac73" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>combine</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_section_graph_1ae69e5e8696c7d45a97eadc32e509d8c2" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>computeSectionFlow</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1ae318ad46a646363dccba06a8c0e26044" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>computeSectionPredecessors</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>ContentPart</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a6a3b2ea7d2e3b983ac4d6f113f94c5a4" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>deepcopy</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1acf7d359a9313901dc1c5e34c2f212c6d" prot="private" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>deepCopySections</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a4a0c8164b720e662d55759af2f55178d" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>drawUse</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a85d7d819e3059291d858f4910cf637cd" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>getChildren</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1a2a073bbebd2e13c97add391e5e3244ed" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>getKeyMissingParts</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_section_graph_1add12e45b621ea2f6f3a01b0b1c96b91a" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph</scope><name>getNeighbourNames</name></member>

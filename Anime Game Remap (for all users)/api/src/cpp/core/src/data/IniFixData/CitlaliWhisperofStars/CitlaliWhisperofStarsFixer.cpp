@@ -80,8 +80,7 @@ namespace AGRemapCore {
         // two cleared both in game.
         t.notOutlined = {{"Body", "B"}, {"Body", "C"}};
 
-        // Citlali's identity mod binds her face diffuse (9fb78572) at ps-t1, the GI 6.x layout
-        t.faceReg = "ps-t1";
+        // Citlali's identity mod binds her face diffuse (9fb78572) at ps-t1, the GI 6.x layout: the default faceReg
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return F::fixer(std::move(t));

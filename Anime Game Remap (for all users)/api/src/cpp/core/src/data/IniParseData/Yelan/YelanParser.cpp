@@ -38,8 +38,10 @@ namespace AGRemapCore {
         config.prefix = "Yelan";
         config.drawnObjs = {"head", "body", "dress", "extra"};
         config.texcoordStride = 20;
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
 
-        return GIMIClassicParser::bindingParser(config);
+        return GIMIClassicParser::parser(config);
     }
 
 

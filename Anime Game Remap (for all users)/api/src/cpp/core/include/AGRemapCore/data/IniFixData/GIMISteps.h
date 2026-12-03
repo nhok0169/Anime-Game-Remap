@@ -145,6 +145,41 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The names a GI parser gives the objects every GI character shares, each identified by a hash of its own
+             with no ``match_first_index``: the shared draw call's index buffer, the blend, position and texcoord
+             buffers, the ``VertexLimitRaise`` `section`_ (``other``) and the face's own diffuse (``face``). A skin of
+             several components names its buffers the same way, under each component's name
+             @endrst
+             */
+            static inline const std::string IbObj = "ib";
+            static inline const std::string BlendObj = "blend";         //!< See :cpp:member:`IbObj`
+            static inline const std::string PositionObj = "position";   //!< See :cpp:member:`IbObj`
+            static inline const std::string TexcoordObj = "texcoord";   //!< See :cpp:member:`IbObj`
+            static inline const std::string OtherObj = "other";         //!< See :cpp:member:`IbObj`
+            static inline const std::string FaceObj = "face";           //!< See :cpp:member:`IbObj`
+
+            /**
+             * @brief
+             @rst
+             The objects of a GI character's mesh buffers, in order: :cpp:member:`IbObj`, :cpp:member:`BlendObj`,
+             :cpp:member:`PositionObj`, :cpp:member:`TexcoordObj`
+             @endrst
+             */
+            static inline const std::vector<std::string> BufferObjs = {IbObj, BlendObj, PositionObj, TexcoordObj};
+
+            /**
+             * @brief
+             @rst
+             Every object a GI character shares, each named by a hash of its own, in order: the :cpp:member:`BufferObjs`, then :cpp:member:`OtherObj`
+             and :cpp:member:`FaceObj`
+             @endrst
+             */
+            static inline const std::vector<std::string> SharedObjs = {IbObj, BlendObj, PositionObj, TexcoordObj,
+                                                                       OtherObj, FaceObj};
+
+            /**
+             * @brief
+             @rst
              The `KVPs`_ of the resource `section`_ named 'resource' that the parser referenced for the fix to declare --
              a :cpp:struct:`Download` (``filename`` first) or a :cpp:struct:`Ref` -- or ``std::nullopt`` when it
              referenced none of that name. For a reading that runs before :cpp:func:`declareDownloads` declares them

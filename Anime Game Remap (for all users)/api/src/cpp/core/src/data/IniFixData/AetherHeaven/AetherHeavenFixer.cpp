@@ -20,6 +20,7 @@
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/data/IniFixData/TexRegLayout.h"
 
 
 namespace AGRemapCore {
@@ -37,7 +38,7 @@ namespace AGRemapCore {
         F::Table t{};
         F::Slot hair{"Hair", "head"};
         hair.splitFrom = "Head";
-        hair.splitRole = "lightmap";
+        hair.splitRole = TexRegLayout::LightMap;
         hair.splitRanges = {{0, 40}};
         F::Component main{"", ModTypeIdTools::getName(ModTypeId::AetherHeavenMain), 26421, {{"Head", "body"}, {"Body", "body"}, std::move(hair)}};
 

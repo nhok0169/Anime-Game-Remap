@@ -311,6 +311,22 @@ namespace AGRemapCore {
             Z3Predicate usedWhere(const std::function<LineUse(const K&, const V&)>& useOf, bool endIfUnused = false) const;
 
             /**
+             * @brief
+             @rst
+             What a line reads when the graph's `sections`_ DRAW, as 3DMigoto runs them -- a ``useOf`` for #usedWhere and
+             #uncoveredWhere: a draw (:cpp:member:`IniKeywords::DrawCommands`) reads the bindings at its line (:cpp:enumerator:`LineUse::Here`),
+             an ``ib =`` reads them once the `section`_ has run, when the game draws with it (:cpp:enumerator:`LineUse::AtEnd`),
+             and every other line, ``ib = null`` included (it hides the draw), reads nothing
+             @endrst
+             *
+             * @param key The line's key
+             * @param value The line's value
+             *
+             * @return What the line reads
+             */
+            static LineUse drawUse(const K& key, const V& value);
+
+            /**
              * @brief Retrieves the parts in the `sections`_ that are not covered by 'key'
              */
             std::unordered_map<std::string, std::set<ContentPart*>> getKeyMissingParts(const K& key) const;
@@ -342,6 +358,42 @@ namespace AGRemapCore {
              @endrst
              */
             static std::unordered_map<ContentPart*, std::vector<ContentPart*>> computeSectionPredecessors(const std::vector<std::unique_ptr<IfTemplatePart>>& parts);
+
+            /**
+             * @brief How control moves through one `section`_ alone: \ref computeSectionPredecessors plus where it starts
+             * and ends
+             */
+            struct SectionFlow {
+                /** @brief Each #ContentPart's predecessors in the `section`_ (\ref computeSectionPredecessors) */
+                std::unordered_map<ContentPart*, std::vector<ContentPart*>> predecessors;
+
+                /**
+                 * @brief
+                 @rst
+                 The parts a path can run FIRST: those with no predecessor, and those reached from the start by
+                 skipping an ``if`` with no ``else`` (the part after a leading ``if``)
+                 @endrst
+                 */
+                std::vector<ContentPart*> entries;
+
+                /**
+                 * @brief
+                 @rst
+                 The parts a path can run LAST: the last part, or, where the `section`_ ends with an ``if``, the last
+                 part of each of its branches -- and, where that ``if`` has no ``else``, the parts it can be skipped
+                 from
+                 @endrst
+                 */
+                std::vector<ContentPart*> ends;
+
+                /** @brief Whether a path can run no #ContentPart at all (the `section`_ is only ``if`` blocks that can all be skipped) */
+                bool passThrough = false;
+            };
+
+            /**
+             * @brief Computes the \ref SectionFlow of 'parts' (a `section`_'s flat, textually-ordered list)
+             */
+            static SectionFlow computeSectionFlow(const std::vector<std::unique_ptr<IfTemplatePart>>& parts);
 
             /**
              * @brief

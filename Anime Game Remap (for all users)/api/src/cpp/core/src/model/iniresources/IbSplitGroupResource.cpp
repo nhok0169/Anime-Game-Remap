@@ -66,7 +66,7 @@ namespace AGRemapCore {
         config(std::move(config)) {}
 
 
-    std::pair<std::size_t, std::size_t> IbSplitGroupResource::split(const std::vector<IniResource*>& members, const IbSplitConfig& config) {
+    std::optional<std::pair<std::size_t, std::size_t>> IbSplitGroupResource::split(const std::vector<IniResource*>& members, const IbSplitConfig& config) {
         // the index buffer: the member the fix writes, neither input
         IniFixResource* source = nullptr;
         for (IniResource* member : members) {
@@ -79,7 +79,7 @@ namespace AGRemapCore {
         const IniResource* texcoord = memberOf(members, config.texcoordType);
         const IniResource* texture = memberOf(members, config.textureType);
         if (source == nullptr || !readable(source->srcPath)) {
-            return {0, 0};
+            return std::nullopt;
         }
 
         IbFile ibFile(source->srcPath, bytesPerIndex(*source));
@@ -103,7 +103,8 @@ namespace AGRemapCore {
         const std::vector<std::uint8_t> channel = tested ? textureFile.shaderChannel(static_cast<std::size_t>(config.channel), true)
                                                          : std::vector<std::uint8_t>{};
 
-        VGComponentSplit::Triangles mine, others;
+        std::size_t taken = 0;
+        std::vector<bool> takenAt;
         for (const auto& triangle : triangles) {
             bool takes = tested;
             double u = 0.0, v = 0.0;
@@ -123,16 +124,23 @@ namespace AGRemapCore {
                     takes = takes || (value >= low && value <= high);
                 }
             }
-            (takes ? mine : others).push_back(triangle);
+            taken += takes ? 1 : 0;
+            takenAt.push_back(takes);
         }
 
-        BinaryFile::write(source->fixedPath, VGComponentSplit::encodeIb(config.taken ? mine : others));
-        return {mine.size(), others.size()};
+        // every triangle in its place, one this half does not draw degenerate: the source's draw ranges hold for the half
+        VGComponentSplit::Triangles written;
+        written.reserve(triangles.size());
+        for (std::size_t i = 0; i < triangles.size(); ++i) {
+            const auto& triangle = triangles[i];
+            written.push_back(takenAt[i] == config.taken ? triangle : std::array<unsigned long long, 3>{triangle[0], triangle[0], triangle[0]});
+        }
+        BinaryFile::write(source->fixedPath, VGComponentSplit::encodeIb(written));
+        return std::make_pair(taken, triangles.size() - taken);
     }
 
 
     bool IbSplitGroupResource::_fix() {
-        split(memberResources(), config);
-        return true;
+        return split(memberResources(), config).has_value();
     }
 }

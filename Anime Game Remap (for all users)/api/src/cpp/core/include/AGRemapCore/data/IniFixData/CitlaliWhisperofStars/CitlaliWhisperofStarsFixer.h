@@ -29,8 +29,8 @@ namespace AGRemapCore {
      :cpp:class:`CitlaliWhisperofStarsParser` :raw-html:`<br />` :raw-html:`<br />`
 
      Her shader reads three registers under ``ORFix``, where Yelan's and Bennett's read two under ``NNFix``, and the
-     skin's mods are written in the GAME's register order (:cpp:member:`GIMIClassicParser::Table::targetNormalMap` /
-     ``texRegsByName``); and the skin's dress slots are drawn only outside her outline pass
+     skin's mods are written in the GAME's register order, which their resource names say
+     (:cpp:member:`GIMIClassicParser::Table::targetNormalMap`, and bindings by name on every skin); and the skin's dress slots are drawn only outside her outline pass
      (:cpp:member:`GIMIClassicFixer::Table::notOutlined`)
      @endrst
      */

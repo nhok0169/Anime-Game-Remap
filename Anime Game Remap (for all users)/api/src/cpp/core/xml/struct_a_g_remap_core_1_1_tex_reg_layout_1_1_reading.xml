@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="92" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="92" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="93" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a47b842253dfb29fd2f7ef4393619ae38" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="93" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="93" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="94" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="94" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a41644071bfbbec5195cea46176ffa143" prot="public" static="no" mutable="no">
         <type><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref></type>
@@ -49,7 +49,56 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="94" column="23" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="94" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="95" column="23" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1aed438c866e2944ceab7ab4c67e1bc958" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::TexRegLayout::Reading::regs</definition>
+        <argsstring></argsstring>
+        <name>regs</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::Reading::regs</qualifiedname>
+        <briefdescription>
+<para>the registers it found a binding at, in order <ndash/> empty where the draw binds none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="96" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="96" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1aa708c4f1f544b7d416b1ee796190497d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::TexRegLayout::Reading::bindsRole</definition>
+        <argsstring>(const std::string &amp;role, const std::string &amp;key, const std::string &amp;value) const</argsstring>
+        <name>bindsRole</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::Reading::bindsRole</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>role</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the line ``key = value`` binds role &apos;role&apos; (``&quot;normalmap&quot;``, ``&quot;diffuse&quot;`` or ``&quot;lightmap&quot;``): where
+the names can be believed (#named), a line at one of #regs whose resource NAMES the role
+(:cpp:func:`roleOf`); else a line at the register #roles gives the role. A key is compared stripped and
+without regard to case, as 3DMigoto reads it
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="107" column="22" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="175" bodyend="183"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -73,10 +122,12 @@ How one draw&apos;s textures are bound, read off what it binds: the layout and w
         <link refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="91" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="91" bodyend="95"/>
+    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="92" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="92" bodyend="108"/>
     <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1aa708c4f1f544b7d416b1ee796190497d" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Reading</scope><name>bindsRole</name></member>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a47b842253dfb29fd2f7ef4393619ae38" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Reading</scope><name>named</name></member>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1af080a4901ab852bdcf1ff2979eb58d08" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Reading</scope><name>normalMap</name></member>
+      <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1aed438c866e2944ceab7ab4c67e1bc958" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Reading</scope><name>regs</name></member>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading_1a41644071bfbbec5195cea46176ffa143" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Reading</scope><name>roles</name></member>
     </listofallmembers>
   </compounddef>

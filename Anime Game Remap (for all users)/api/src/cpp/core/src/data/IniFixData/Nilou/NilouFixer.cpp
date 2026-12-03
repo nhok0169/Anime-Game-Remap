@@ -23,26 +23,15 @@
 
 namespace AGRemapCore {
 
-    namespace {
-        // The three keys a GIMI reflection block leaves behind -- two resource references and the
-        // '$CharacterIB' variable, neither of which means anything once the sections have been
-        // renamed for a different character.
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
-    }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::nilou4_0() {
         using S = GIMIClassicFixer;
         // UNCONDITIONAL removals, unlike nilou5_7's guarded ones: the 4.0 row strips ps-t0
         // outright rather than asking RegValChecks whether it still looks like a normal map.
-        std::vector<GIMIClassicFixer::RegRef> headRem = reflectionKeys("Head");
-        headRem.push_back({"ps-t0"});
-        std::vector<GIMIClassicFixer::RegRef> bodyRem = reflectionKeys("Body");
-        bodyRem.push_back({"ps-t0"});
-        std::vector<GIMIClassicFixer::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t0"});
+        std::vector<GIMIClassicFixer::RegRef> headRem = {"ps-t0"};
+        std::vector<GIMIClassicFixer::RegRef> bodyRem = {"ps-t0"};
+        std::vector<GIMIClassicFixer::RegRef> dressRem = {"ps-t0"};
         // THE 4.0 FIX for Nilou -> NilouBreeze, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
         S::Table t{};
@@ -71,12 +60,9 @@ namespace AGRemapCore {
         // removal fire only on an occurrence that still looks like a normal map, so a mod that has
         // already been fixed keeps whatever it put there. See RegValChecks for why a NAME is the
         // signal and why reading the texture's pixels was rejected.
-        std::vector<GIMIClassicFixer::RegRef> headRemovals = reflectionKeys("Head");
-        headRemovals.push_back({"ps-t0", &RegValChecks::isNormalMap});
-        std::vector<GIMIClassicFixer::RegRef> bodyRemovals = reflectionKeys("Body");
-        bodyRemovals.push_back({"ps-t0", &RegValChecks::isNormalMap});
-        std::vector<GIMIClassicFixer::RegRef> dressRemovals = reflectionKeys("Dress");
-        dressRemovals.push_back({"ps-t0", &RegValChecks::isNormalMap});
+        std::vector<GIMIClassicFixer::RegRef> headRemovals = {{"ps-t0", &RegValChecks::isNormalMap}};
+        std::vector<GIMIClassicFixer::RegRef> bodyRemovals = {{"ps-t0", &RegValChecks::isNormalMap}};
+        std::vector<GIMIClassicFixer::RegRef> dressRemovals = {{"ps-t0", &RegValChecks::isNormalMap}};
         // Remapped onto NilouBreeze, a genuinely different model -- see GIMIClassicFixer for what
         // that shape does. Only what Nilou does differently lives here.
         //

@@ -13,6 +13,7 @@
 
 #include "PyBaseIniGraphGroupEdit.h"
 
+#include <functional>
 #include <limits>
 #include <utility>
 
@@ -55,6 +56,36 @@ Base class for a filter that edits a group of caller/callee graphs across many .
     )doc")
 
         .def(py::init<>())
+
+        .def_static("named", [](const std::string& name, py::object step) {
+            // an edit, or a list of edits (lists nested in it included): each named
+            std::function<void(const py::handle&)> nameEach = [&](const py::handle& item) {
+                if (py::isinstance<py::list>(item)) {
+                    for (const py::handle& inner : item.cast<py::list>()) {
+                        nameEach(inner);
+                    }
+                } else {
+                    item.attr("name") = name;
+                }
+            };
+            nameEach(step);
+            return step;
+        }, py::arg("name"), py::arg("step"), R"doc(
+Names a step of a list: sets :attr:`name` on 'step', or on every edit of 'step' when it is a list (lists inside it included)
+
+Parameters
+----------
+name: :class:`str`
+    The step's name
+
+step: Union[:class:`BaseIniGraphGroupEdit`, List]
+    The edit, or the list of edits, to name
+
+Returns
+-------
+Union[:class:`BaseIniGraphGroupEdit`, List]
+    'step'
+        )doc")
 
         .def_readwrite("name", &PyBaseIniGraphGroupEdit::name, R"doc(
 :class:`str`: The edit's name as a step of a fixer's list -- how a user finds a step in the list

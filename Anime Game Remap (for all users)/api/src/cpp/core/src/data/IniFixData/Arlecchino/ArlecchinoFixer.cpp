@@ -85,16 +85,6 @@ namespace AGRemapCore {
         //
         // No objSplits: arlecchino5_7 is a GIMIObjRegEditFixer with an empty object list.
 
-        // The reflection-support keys, stripped per object exactly as KaeyaSailwind -> Kaeya strips
-        // them: ResourceRef<Obj>Diffuse, ResourceRef<Obj>LightMap and $CharacterIB name the SOURCE's
-        // slots. Unlike that row, this one covers every object it draws -- there is no fourth copy
-        // to leave out.
-        t.removeRegs = {{"head", {"ResourceRefHeadDiffuse", "ResourceRefHeadLightMap",
-                                 "$CharacterIB"}},
-                       {"body", {"ResourceRefBodyDiffuse", "ResourceRefBodyLightMap",
-                                 "$CharacterIB"}},
-                       {"dress", {"ResourceRefDressDiffuse", "ResourceRefDressLightMap",
-                                  "$CharacterIB"}}};
         // The Ib* entries on all three objects plus the postModel drawindexed removal.
         // ORFIX ON THE TWO OBJECTS THAT CARRY A NORMAL MAP, NNFix on the one that does not.
         // ORFix is the normal-map library, and head and body are exactly the two the texEdits

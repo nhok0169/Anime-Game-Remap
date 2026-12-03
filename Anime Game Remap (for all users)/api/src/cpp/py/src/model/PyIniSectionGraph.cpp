@@ -34,6 +34,17 @@ namespace AGRC = AGRemapCore;
 
 namespace {
 
+// IniSectionGraph::SectionFlow as Python sees it: the parts by their id(), as computeSectionPredecessors gives them,
+// with the parts' wrappers kept alive so the ids stay theirs
+struct PySectionFlow {
+    py::dict predecessors;
+    py::list entries;
+    py::list ends;
+    bool passThrough = false;
+    py::list partsKeepAlive;
+};
+
+
 AGRC::IfTemplateRunConfig<std::string, std::string> makeRunConfig() {
     return AGRC::IfTemplateRunConfig<std::string, std::string>{
         "run",
@@ -401,6 +412,26 @@ Returns
     The states
 )doc"))
 
+        .def_static("drawUse", &AGRC::IniSectionGraph<std::string, std::string>::drawUse, py::arg("key"), py::arg("value"), py::doc(R"doc(
+What a line reads when the graph's `sections`_ DRAW, as 3DMigoto runs them -- a ``useOf`` for :meth:`usedWhere` and
+:meth:`uncoveredWhere`: a draw (:attr:`IniKeywords.DrawCommands`) reads the bindings at its line (:attr:`LineUse.Here`), an ``ib =``
+reads them once the `section`_ has run, when the game draws with it (:attr:`LineUse.AtEnd`), and every other line,
+``ib = null`` included (it hides the draw), reads nothing (:attr:`LineUse.Unused`)
+
+Parameters
+----------
+key: :class:`str`
+    The line's key
+
+value: :class:`str`
+    The line's value
+
+Returns
+-------
+:class:`LineUse`
+    What the line reads
+)doc"))
+
         .def("getKeyMissingParts", [](PyIniSectionGraph &self, const std::string &key) {
             auto result = self.getKeyMissingParts(key);
             py::dict pyResult;
@@ -587,4 +618,69 @@ the conditional logical predicate that each :class:`IfContentPart` resides in
         }, py::arg("processIfContent"), py::arg("queryPath") = py::none(), py::arg("simplify") = false, py::arg("states") = 1,
            py::arg("colour") = false, py::arg("colourKeys") = py::none(),
     py::doc(R"doc(Processes all :class:`IfContentPart`\s of the graph that require the conditional logic predicate they reside in)doc"));
+
+    // SectionFlow is nested in IniSectionGraph, so it is registered once that class exists, and computeSectionFlow
+    // after it, so its signature names it
+    auto graphCls = py::reinterpret_borrow<py::class_<PyIniSectionGraph, py::smart_holder>>(m.attr("IniSectionGraph"));
+    py::class_<PySectionFlow>(graphCls, "SectionFlow", R"doc(
+How control moves through one `section`_ alone, returned by :meth:`IniSectionGraph.computeSectionFlow`: each
+:class:`IfContentPart`'s predecessors in the `section`_, plus where a path through it starts and ends. Parts are
+given by their ``id()``, as :meth:`IniSectionGraph.computeSectionPredecessors` gives them
+    )doc")
+        .def_readonly("predecessors", &PySectionFlow::predecessors, R"doc(
+Dict[:class:`int`, List[:class:`int`]]: as :meth:`IniSectionGraph.computeSectionPredecessors`
+        )doc")
+        .def_readonly("entries", &PySectionFlow::entries, R"doc(
+List[:class:`int`]: every :class:`IfContentPart` a path can run first -- those with no predecessor, and the part
+after a leading ``if`` with no ``else``
+        )doc")
+        .def_readonly("ends", &PySectionFlow::ends, R"doc(
+List[:class:`int`]: every :class:`IfContentPart` a path can run last -- the last part, or, where the `section`_ ends
+with an ``if``, the last part of each of its branches -- and, where that ``if`` has no ``else``, the parts it can be
+skipped from
+        )doc")
+        .def_readonly("passThrough", &PySectionFlow::passThrough, R"doc(
+:class:`bool`: whether a path can run no :class:`IfContentPart` at all (the `section`_ is only ``if`` blocks that can
+all be skipped)
+        )doc");
+
+    graphCls.def_static("computeSectionFlow", [](PyIfTemplate &section) {
+            PySectionFlow result;
+            for (const auto &part : section.parts()) {
+                if (part) {
+                    result.partsKeepAlive.append(partWrapperToPy(part.get()));
+                }
+            }
+
+            auto flow = PyIniSectionGraph::computeSectionFlow(section.parts());
+            for (auto &entry : flow.predecessors) {
+                py::list preds;
+                for (auto *p : entry.second) {
+                    preds.append(py::cast(pyIdOfPart(p)));
+                }
+                result.predecessors[py::cast(pyIdOfPart(entry.first))] = preds;
+            }
+            for (auto *p : flow.entries) {
+                result.entries.append(py::cast(pyIdOfPart(p)));
+            }
+            for (auto *p : flow.ends) {
+                result.ends.append(py::cast(pyIdOfPart(p)));
+            }
+            result.passThrough = flow.passThrough;
+            return result;
+        }, py::arg("section"),
+    py::doc(R"doc(
+How control moves through one `section`_ alone: :meth:`computeSectionPredecessors` plus where a path
+through it starts and ends
+
+Parameters
+----------
+section: :class:`IfTemplate`
+    The `section`_ to read
+
+Returns
+-------
+:class:`IniSectionGraph.SectionFlow`
+    The `section`_'s flow
+        )doc"));
 }

@@ -18,6 +18,9 @@
 #include <functional>
 
 #include "AGRemapCore/data/IniFixData/RegValChecks.h"
+#include "AGRemapCore/model/IniNamingTools.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
+#include "AGRemapCore/tools/StringTools.h"
 
 
 namespace AGRemapCore {
@@ -41,25 +44,30 @@ namespace AGRemapCore {
 
     const std::string& TexRegLayout::Roles::of(const std::string& role) const {
         static const std::string none;
-        return role == "normalmap" ? normalMap : role == "diffuse" ? diffuse : role == "lightmap" ? lightMap : none;
+        return role == NormalMap ? normalMap : role == Diffuse ? diffuse : role == LightMap ? lightMap : none;
     }
 
 
     std::optional<std::string> TexRegLayout::roleOf(const std::string& resource) {
         if (normalMapNamed(resource)) {
-            return "normalmap";
+            return NormalMap;
         }
         if (lightMapNamed(resource)) {
-            return "lightmap";
+            return LightMap;
         }
         if (diffuseNamed(resource)) {
-            return "diffuse";
+            return Diffuse;
         }
         return std::nullopt;
     }
 
 
-    TexRegLayout::Reading TexRegLayout::read(const std::vector<std::pair<std::string, std::string>>& bindings, bool normalMapByDefault) {
+    TexRegLayout::Reading TexRegLayout::read(const std::vector<std::pair<std::string, std::string>>& given, bool normalMapByDefault) {
+        // each register as 3DMigoto reads it: stripped and without regard to case
+        std::vector<std::pair<std::string, std::string>> bindings;
+        for (const auto& [reg, resource] : given) {
+            bindings.emplace_back(StringTools::toLower(std::string(StringTools::strip(reg))), resource);
+        }
         const Roles normal = fixLibraryRoles(true), plain = fixLibraryRoles(false);
         // a role named at the register one layout puts it at and the other does not says that layout
         const auto names = [&](const Roles& here, const Roles& there) {
@@ -78,6 +86,9 @@ namespace AGRemapCore {
         Reading reading;
         reading.normalMap = onlyNormal || names(normal, plain) ? true : names(plain, normal) ? false : normalMapByDefault;
         reading.roles = reading.normalMap ? normal : plain;
+        for (const auto& binding : bindings) {
+            reading.regs.push_back(binding.first);
+        }
 
         std::vector<std::string> roles;
         for (const auto& binding : bindings) {
@@ -89,6 +100,47 @@ namespace AGRemapCore {
         }
         reading.named = !roles.empty();
         return reading;
+    }
+
+
+    const std::vector<std::string>& TexRegLayout::registers() {
+        static const std::vector<std::string> regs = [] {
+            const Roles roles = fixLibraryRoles(true);
+            return std::vector<std::string>{roles.normalMap, roles.diffuse, roles.lightMap};
+        }();
+        return regs;
+    }
+
+
+    const std::string& TexRegLayout::plainFree() {
+        static const std::string reg = [] {
+            const Roles plain = fixLibraryRoles(false);
+            for (const std::string& candidate : registers()) {
+                if (candidate != plain.diffuse && candidate != plain.lightMap) {
+                    return candidate;
+                }
+            }
+            return std::string();
+        }();
+        return reg;
+    }
+
+
+    TexRegLayout::Shift TexRegLayout::shift(const Roles& from, const Roles& to) {
+        Shift result;
+        for (const std::string& role : {Diffuse, LightMap, NormalMap}) {
+            const std::string& fromReg = from.of(role);
+            const std::string& toReg = to.of(role);
+            if (fromReg.empty()) {
+                continue;
+            }
+            if (toReg.empty()) {
+                result.removed.push_back(fromReg);
+            } else if (fromReg != toReg) {
+                result.moves.emplace_back(fromReg, toReg);
+            }
+        }
+        return result;
     }
 
 
@@ -152,5 +204,27 @@ namespace AGRemapCore {
         }
 
         return keys;
+    }
+
+    TexRegLayout::Reading TexRegLayout::readRows(const std::vector<GraphCollectRow<>>& rows, const std::pair<std::string, std::string>& obj,
+                                                 const std::vector<std::string>& regs, bool normalMapByDefault) {
+        std::vector<std::pair<std::string, std::string>> first;
+        for (const std::string& reg : regs) {
+            const std::vector<const GraphCollectRow<>*> bound = GraphCollect<>::rowsOf(rows, obj, reg);
+            if (!bound.empty()) {
+                first.emplace_back(reg, IniNamingTools::boundResource(std::string(StringTools::strip(bound.front()->value))));
+            }
+        }
+        return read(first, normalMapByDefault);
+    }
+
+    bool TexRegLayout::Reading::bindsRole(const std::string& role, const std::string& key, const std::string& value) const {
+        const std::string reg = StringTools::toLower(std::string(StringTools::strip(key)));
+        if (named) {
+            return std::find(regs.begin(), regs.end(), reg) != regs.end()
+                && roleOf(IniNamingTools::boundResource(std::string(StringTools::strip(value)))) == role;
+        }
+        const std::string& at = roles.of(role);
+        return !at.empty() && reg == at;
     }
 }

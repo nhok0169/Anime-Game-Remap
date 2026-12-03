@@ -686,7 +686,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              The variables of the parse: what the parser's edits save for later ones to read. Each
-             :cpp:class:`GraphCollect` files its rows in the variable named after it (a list of
+             :cpp:class:`GraphCollect` files its rows in the variable its :cpp:member:`GraphCollect::into` names (a list of
              :cpp:type:`CollectedRow`, read by #collected), and a :cpp:class:`GraphVarApply` makes a variable from
              others. Asking for them runs the steps deferred to the first ask, like every other read of this data
              @endrst
@@ -701,8 +701,8 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The rows of the :cpp:class:`GraphCollect` named 'name' among the parser's
-             :cpp:member:`GIMIParser::commandEdits`, in the order it collected them: the variable of that name (see
+             The rows of the :cpp:class:`GraphCollect` filing into 'name' in a parser's or a fixer's list, in the
+             order it collected them: the variable of that name (see
              #variables). Empty for a name nothing filed, or a variable holding another type
 
              .. warning::
@@ -712,19 +712,19 @@ namespace AGRemapCore {
                 before its edits run. Asked first after an edit, the rows are read from the edited graphs
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              */
             const std::vector<CollectedRow>& collected(const std::string& name) const;
 
             /**
              * @brief
              @rst
-             The first row of the :cpp:class:`GraphCollect` named 'name' that holds 'key' in 'section' itself -- not in
+             The first row of the :cpp:class:`GraphCollect` filing into 'name' that holds 'key' in 'section' itself -- not in
              a section it ``run =``\s -- in the order the collect found them. 'section' is matched regardless of case,
              as 3DMigoto matches a section's name; 'key' exactly. ``nullptr`` when there is none
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              * @param section The `section`_
              * @param key The key
              */
@@ -733,23 +733,23 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The `sections`_ the :cpp:class:`GraphCollect` named 'name' has rows in, in the order they are written in the
+             The `sections`_ the :cpp:class:`GraphCollect` filing into 'name' has rows in, in the order they are written in the
              ``.ini`` file
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              */
             const std::vector<std::string>& collectedSections(const std::string& name) const;
 
             /**
              * @brief
              @rst
-             The rows of the :cpp:class:`GraphCollect` named 'name' in 'section', in the order they are written: each line
+             The rows of the :cpp:class:`GraphCollect` filing into 'name' in 'section', in the order they are written: each line
              once however many graphs reached it, and a key's rows among the section's others rather than grouped by key
              as a collect files them. Empty for a section with none
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              * @param section The `section`_, as the file names it
              */
             const std::vector<const CollectedRow*>& sectionRows(const std::string& name, const std::string& section) const;

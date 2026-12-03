@@ -44,7 +44,7 @@ namespace AGRemapCore {
         // ---- the three 6.1-era defaults this row predates ----
         //
         // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
-        // still belongs on faceDiffuseReg.
+        // still belongs on TemplateFixer::faceLightMapReg (ps-t0), where a 6.x face binds its light map.
         // (no face swap)
         return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
@@ -85,7 +85,7 @@ namespace AGRemapCore {
         // ---- the three 6.1-era defaults this row predates ----
         //
         // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
-        // still belongs on faceDiffuseReg.
+        // still belongs on TemplateFixer::faceLightMapReg (ps-t0), where a 6.x face binds its light map.
         // (no face swap)
         return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "faceSwap"}));
     }

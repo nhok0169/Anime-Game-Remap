@@ -59,12 +59,6 @@ namespace AGRemapCore {
         }
 
 
-        // The three keys a GIMI reflection block leaves behind -- two resource references and the
-        // '$CharacterIB' variable, neither of which means anything once the sections have been
-        // renamed for a different character.
-        std::vector<GIMIClassicFixer::RegRef> reflectionKeys(const std::string& obj) {
-            return {"ResourceRef" + obj + "Diffuse", "ResourceRef" + obj + "LightMap", "$CharacterIB"};
-        }
     }
 
 
@@ -72,16 +66,13 @@ namespace AGRemapCore {
         using S = GIMIClassicFixer;
         // The dress's ps-t0 goes only where it still LOOKS like a normal map -- the pure-Python
         // guards that one removal with _removeIsNormalMap and leaves the other two unguarded.
-        std::vector<GIMIClassicFixer::RegRef> dressRem = reflectionKeys("Dress");
-        dressRem.push_back({"ps-t0", &RegValChecks::isNormalMap});
+        std::vector<GIMIClassicFixer::RegRef> dressRem = {{"ps-t0", &RegValChecks::isNormalMap}};
         // THE 5.7 FIX for Kirara -> KiraraBoots, verified only against the old script at
         // --version 5.7 --fromVersion 5.7 -- the game cannot be rolled back to play it.
         S::Table t{};
         t.splits = S::oneToOne({"head", "body", "dress"});
 
-        t.removeRegs = {{"head", reflectionKeys("Head")},
-                       {"body", reflectionKeys("Body")},
-                       {"dress", dressRem}};
+        t.removeRegs = {{"dress", dressRem}};
         t.remapRegs = {{"body", {{"ps-t2", {{"ps-t2", &RegValChecks::isLightMap}}, true}}},
                       {"dress", {{"ps-t1", {{"ps-t0", &RegValChecks::isDiffuse}}, true},
                                  {"ps-t2", {{"ps-t1", &RegValChecks::isLightMap}}, true}}}};
@@ -138,9 +129,6 @@ namespace AGRemapCore {
         // the face's own section. Its own name: a second edit named like the first makes the same graph,
         // and takes over the first one's file
         t.texEdits.push_back({"face", IniKeywords::This, "OpaqueFaceRecolour", &makeFaceOpaque, true});
-        t.removeRegs = {{"head", reflectionKeys("Head")},
-                       {"body", reflectionKeys("Body")},
-                       {"dress", reflectionKeys("Dress")}};
         t.removeFixCallPaths = {IniKeywords::TexFxTransparency0};
         // ---- the dress shifts down a slot, CONDITIONALLY ----
         //

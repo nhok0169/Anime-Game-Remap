@@ -125,7 +125,8 @@ position: :class:`RegIfTemplateAdd.Position`
     **Default**: ``RegIfTemplateAdd.Position.Bottom``
 
 key: :class:`str`
-    The key :attr:`Position.AfterKey` inserts after, and :attr:`Position.BeforeTopKey` before
+    The key :attr:`Position.AfterKey` inserts after, :attr:`Position.BeforeTopKey` before, and :attr:`Position.AroundKey`
+    around
     :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``""``
@@ -158,7 +159,11 @@ Where in each root :class:`RegIfTemplateAdd` puts the template's parts
         .value("Bottom", PyRegIfTemplateAdd::Position::Bottom, "After everything the `section`_ has, at its own depth (inside a namespace-merge guard)")
         .value("AfterKey", PyRegIfTemplateAdd::Position::AfterKey, "Right after the first `KVP`_ whose key is :attr:`RegIfTemplateAdd.key`, at that `KVP`_'s depth")
         .value("BeforeTopKey", PyRegIfTemplateAdd::Position::BeforeTopKey, "Right before the first `KVP`_ at the `section`_'s top level (outside every ``if``) whose key is :attr:`RegIfTemplateAdd.key`")
-        .value("BeforeFirstIf", PyRegIfTemplateAdd::Position::BeforeFirstIf, "Right before the `section`_'s first top-level ``if``");
+        .value("BeforeFirstIf", PyRegIfTemplateAdd::Position::BeforeFirstIf, "Right before the `section`_'s first top-level ``if``")
+        .value("AroundKey", PyRegIfTemplateAdd::Position::AroundKey,
+               "Around EVERY `KVP`_ whose key is :attr:`RegIfTemplateAdd.key`, at any depth: the template's parts take its place, "
+               "and the `KVP`_ goes right after the template's first ``if`` line (after all its parts, in a template with no "
+               "``if``) -- a template of one empty ``if`` block keeps each such `KVP`_ where it stands, under that ``if``");
 
     cls.def(py::init([](py::object ifTemplate, PyRegIfTemplateAdd::Position position, std::string key,
                         std::optional<std::string> value, bool everySection, py::object sectionFilter, std::string templateVariable) {
@@ -208,12 +213,14 @@ no template, adds nothing
     )doc"));
 
     cls.def_readwrite("key", &PyRegIfTemplateAdd::key, py::doc(R"doc(
-:class:`str`: The key :attr:`Position.AfterKey` inserts after, and :attr:`Position.BeforeTopKey` before
+:class:`str`: The key :attr:`Position.AfterKey` inserts after, :attr:`Position.BeforeTopKey` before, and
+:attr:`Position.AroundKey` around -- compared stripped and without regard to case, as 3DMigoto reads a key
     )doc"));
 
     cls.def_readwrite("value", &PyRegIfTemplateAdd::value, py::doc(R"doc(
-Optional[:class:`str`]: The value the :attr:`key` `KVP`_ must have for :attr:`Position.AfterKey` and
-:attr:`Position.BeforeTopKey` to take it. ``None`` (the default) takes any value
+Optional[:class:`str`]: The value the :attr:`key` `KVP`_ must have for :attr:`Position.AfterKey`,
+:attr:`Position.BeforeTopKey` and :attr:`Position.AroundKey` to take it, compared stripped and without regard to case,
+as 3DMigoto reads it. ``None`` (the default) takes any value
     )doc"));
 
     cls.def_readwrite("everySection", &PyRegIfTemplateAdd::everySection, py::doc(R"doc(

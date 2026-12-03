@@ -25,9 +25,9 @@ namespace AGRemapCore {
      Bennett's own ``.ini`` fixers -- the second remap onto a skin of SEVERAL COMPONENTS
      :raw-html:`<br />` :raw-html:`<br />`
 
-     BennettAdventure (5.7) is a ``Body``, a ``Bang`` and an ``Eye``, so Bennett is fixed by THREE
-     fixers, one per component, built from one :cpp:class:`GIMIComponentFixerConfig` -- see
-     :cpp:func:`makeGIMIComponentFixer` for the shape and
+     BennettAdventure (5.7) is a ``Body``, a ``Bang`` and an ``Eye``, and Bennett is fixed onto them by ONE
+     fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table with
+     :cpp:member:`GIMIClassicFixer::Table::splitInto` -- see
      ``data/IniFixData/Bennett/BennettFixer.cpp`` for Bennett's own choices. Pair it with
      :cpp:class:`BennettParser`
      @endrst
@@ -38,14 +38,9 @@ namespace AGRemapCore {
             BennettFixer() = delete;
 
             /**
-             * @brief The fixer onto BennettAdventure's ``Body`` component -- what :cpp:func:`IniFixBuilderFuncs::bennettAdventureBody6_1` returns
+             * @brief The fixer onto BennettAdventure -- what :cpp:func:`IniFixBuilderFuncs::bennettAdventure6_1` returns
              */
-            static IniFixBuilder::Factory body6_1();
-
-            /**
-             * @brief The fixer onto BennettAdventure's ``Eye`` component -- what :cpp:func:`IniFixBuilderFuncs::bennettAdventureEye6_1` returns
-             */
-            static IniFixBuilder::Factory eye6_1();
+            static IniFixBuilder::Factory bennettAdventure6_1();
     };
 }
 

@@ -45,7 +45,7 @@ filename = Textures\BodyLM.dds
         return FRB.GraphGroupEdit(edits = [{self.Body: [FRB.RegRemove({"ps-t1": None})]}])
 
     def registers(self, name = "regs"):
-        return FRB.GraphCollect({self.BodyGraph: lambda key: key.startswith("ps-t")}, name = name)
+        return FRB.GraphCollect({self.BodyGraph: lambda key: key.startswith("ps-t")}, into = name)
 
     @classmethod
     def values(cls, rows):
@@ -131,15 +131,15 @@ filename = Textures\Unbound.dds
             edits.append(FRB.ResRegCollect({cls.GlobalGraph: anyKey},
                                            {"": FRB.ResIdentity(cls.ResourceGraph, createResModel = False, fileOf = parser.resourceNamed)},
                                            resPredicates = {cls.GlobalGraph: lambda reg, value, iterData: parser.resourceNamed(value) != ""}))
-            edits.append(FRB.GraphCollect({cls.ResourceGraph: [FRB.IniKeywords.Filename]}, name = FRB.IniParseRows.Resources))
+            edits.append(FRB.GraphCollect({cls.ResourceGraph: [FRB.IniKeywords.Filename]}, into = FRB.IniParseRows.Resources))
         edits.append(FRB.GraphCollect({cls.GlobalGraph: [FRB.IniKeywords.Filename, FRB.IniKeywords.Type, FRB.IniKeywords.Format,
                                                          FRB.IniKeywords.Stride, *declaredKeys]},
-                                      name = FRB.IniParseRows.Declared))
+                                      into = FRB.IniParseRows.Declared))
         if sections:
-            edits.append(FRB.GraphCollect({cls.GlobalGraph: anyKey}, name = FRB.IniParseRows.Sections))
+            edits.append(FRB.GraphCollect({cls.GlobalGraph: anyKey}, into = FRB.IniParseRows.Sections))
         edits.append(FRB.GraphRemove([cls.ResourceGraph, cls.GlobalGraph]))
         if objs:
-            edits.append(FRB.GraphCollect({(0, obj[0], obj[1]): anyKey for obj in objs}, name = FRB.IniParseRows.Objs))
+            edits.append(FRB.GraphCollect({(0, obj[0], obj[1]): anyKey for obj in objs}, into = FRB.IniParseRows.Objs))
         return edits
 
     def parseRows(self, objs = None, **rows):
@@ -170,7 +170,7 @@ filename = Textures\Unbound.dds
     def test_varApply_beforeTheCollectItReads_seesNone(self):
         seen = []
         early = FRB.GraphVarApply(["later"], lambda rows: seen.append(rows), "unused")
-        later = FRB.GraphCollect({self.BodyGraph: ["ps-t0"]}, name = "later")
+        later = FRB.GraphCollect({self.BodyGraph: ["ps-t0"]}, into = "later")
         data = self.parseRowsThen(early, later)
         self.assertEqual(len(data.collected("later")), 1)
         self.assertEqual(seen, [None])
@@ -234,7 +234,7 @@ filename = Textures\Unbound.dds
     def readResourceData(self, iniTxt = None, **rules):
         if (iniTxt is not None):
             self._stepsIniTxt = iniTxt
-        everyKey = FRB.GraphCollect({self.BodyGraph: lambda key: True}, name = FRB.IniParseRows.Objs)
+        everyKey = FRB.GraphCollect({self.BodyGraph: lambda key: True}, into = FRB.IniParseRows.Objs)
         parser = self.parseWith([everyKey])
         dataRules = FRB.IniParseData.ResourceDataRules()
         dataRules.rows = FRB.IniParseRows.Objs
@@ -464,10 +464,10 @@ drawindexed = 300, 0, 0
 
         texGraphs = [(0,) + self.Diffuse, (0,) + self.Normal]
         overrides = FRB.GraphCollect({graph: [FRB.IniKeywords.Hash, FRB.IniKeywords.This, FRB.IniKeywords.MatchPriority]
-                                      for graph in texGraphs}, name = "test.overrides")
+                                      for graph in texGraphs}, into = "test.overrides")
         roleKeys = {graph: [FRB.IniKeywords.This] for graph in texGraphs}
         roleKeys[self.BodyGraph] = lambda key: FRB.IniNamingTools.sameKey(key, "ps-t0") or FRB.IniNamingTools.sameKey(key, "ps-t1")
-        roleRows = FRB.GraphCollect(roleKeys, name = "test.roles", withConditions = True)
+        roleRows = FRB.GraphCollect(roleKeys, into = "test.roles", withConditions = True)
 
         self._parser = FRB.GIMIParser(self._iniFile, modObjs = [self.Body, self.Diffuse, self.Normal], objTargetFuncs = [target],
                                       disjointModObjs = False,
@@ -551,9 +551,9 @@ filename = G.dds
             parser = FRB.GIMIParser(linked, modObjs = [self.Body], objTargetFuncs = [target], disjointModObjs = False,
                                     keysToTrack = {FRB.IniKeywords.Hash, FRB.IniKeywords.MatchFirstIndex})
             roles = FRB.GraphCollect({self.BodyGraph: lambda key: FRB.IniNamingTools.sameKey(key, "ps-t0")},
-                                     name = "test.roles", withConditions = True)
+                                     into = "test.roles", withConditions = True)
             carried = FRB.GraphCollect({self.BodyGraph: lambda key: FRB.IniNamingTools.sameKey(key, FRB.RabbitFX.GlowMapKey)},
-                                       name = "test.carried", withConditions = True)
+                                       into = "test.carried", withConditions = True)
             parser.deferCommandEdits = True
             parser.commandEdits = [*self.standardRows(parser, objs = [self.Body]), roles, carried]
             parser.parse()
@@ -1025,7 +1025,7 @@ vb0 = ref ResourceBypassVB0
 
     def test_templateVariable_addsTheDecidedTemplate_underItsConditions(self):
         parser = self.parseWith([self.decide("t", self.toggled(self.TemplateZ3)), self.addFrom("t"),
-                                 FRB.GraphCollect({self.BodyGraph: lambda key: key == "ps-t5"}, name = "regs", withConditions = True)])
+                                 FRB.GraphCollect({self.BodyGraph: lambda key: key == "ps-t5"}, into = "regs", withConditions = True)])
         rows = parser.parseData.collected("regs")
         self.assertEqual(self.values(rows), ["ResourceToggled1", "ResourceToggled2"])
         self.assertEqual([FRB.IfPredPart.getIfPredStr(row.condition).replace(" ", "") for row in rows], ["$x==1", "$x==2"])

@@ -53,7 +53,12 @@ namespace AGRemapCore {
         // GIMIClassicParser::Table::face.
         config.face = false;
 
-        return GIMIClassicParser::bindingParser(config);
+        // Onto NeuvilletteMelusent, a skin: a recolour by texture hash is bound on its object (the skin has no
+        // counterpart of the hash), and a section on his face or head-upper mesh is an object of its own, carried onto
+        // the skin's (a mod hiding them by hash, Neuvillette9's mask)
+        config.bindRecolours = true;
+        config.sideMeshes = {"ib_face", "ib_headupper"};
+        return GIMIClassicParser::parser(config);
     }
 
 

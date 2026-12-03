@@ -320,6 +320,9 @@ The `KVP`_ key naming a `section`_'s position vertex buffer
 The `KVP`_ key naming a `section`_'s blend **or** texcoord vertex buffer -- which of
 the two it is depends on the `section`_, not on the key
         )doc"))
+        .def_readonly_static("Vb2", &AGRC::IniKeywords::Vb2, py::doc(R"doc(
+The `KVP`_ key naming a `section`_'s third vertex buffer -- on a GI skin, its texcoord or blend
+        )doc"))
         .def_readonly_static("Handling", &AGRC::IniKeywords::Handling, py::doc(R"doc(
 The `KVP`_ key controlling how a draw call is handled -- ``skip`` is the only value
 this software writes, alongside :attr:`Draw`, after a downloaded ``Blend.buf``
@@ -331,6 +334,11 @@ The `KVP`_ key issuing a non-indexed draw, written as ``<vertex count>,0`` -- th
         .def_readonly_static("DrawIndexed", &AGRC::IniKeywords::DrawIndexed, py::doc(R"doc(
 The `KVP`_ key that actually draws a model. What a texture fix has to be issued in
 front of -- see :class:`RegDelimitedAdd`
+        )doc"))
+        .def_readonly_static("DrawCommands", &AGRC::IniKeywords::DrawCommands, py::doc(R"doc(
+List[:class:`str`]: Every `KVP`_ key by which 3DMigoto draws: :attr:`Draw`, ``drawauto``, :attr:`DrawIndexed`,
+``drawinstanced``, ``drawindexedinstanced`` and the two ``...indirect`` forms -- each reads the bound textures at its
+own line (:meth:`IniSectionGraph.drawUse`)
         )doc"))
         .def_readonly_static("ORFixPath", &AGRC::IniKeywords::ORFixPath, py::doc(R"doc(
 The sub-command call to `ORFix`_ (Outline Reflection Fix) :raw-html:`<br />`
@@ -580,6 +588,18 @@ A ``[CustomShader...]``'s blend state
         )doc"))
         .def_readonly_static("Alpha", &AGRC::IniKeywords::Alpha, py::doc(R"doc(
 A ``[CustomShader...]``'s alpha blend state of one render target, keyed ``alpha[<target>]``
+        )doc"))
+        .def_readonly_static("BlendFactor", &AGRC::IniKeywords::BlendFactor, py::doc(R"doc(
+A ``[CustomShader...]``'s blend factor of one channel, keyed ``blend_factor[<channel>]``: what ``BLEND_FACTOR`` in a blend state reads
+        )doc"))
+        .def_readonly_static("BlendByFactor", &AGRC::IniKeywords::BlendByFactor, py::doc(R"doc(
+A blend state (:cpp:member:`BlendState`) that mixes a draw into its render target by the blend factor (:cpp:member:`BlendFactor`): the draw's share the factor, the target's the rest
+        )doc"))
+        .def_readonly_static("BlendKeepTarget", &AGRC::IniKeywords::BlendKeepTarget, py::doc(R"doc(
+A blend state (:cpp:member:`BlendState`) that leaves its render target as it was under the draw
+        )doc"))
+        .def_readonly_static("GIMIColourTarget", &AGRC::IniKeywords::GIMIColourTarget, py::doc(R"doc(
+The render target a GI character's draw writes its colour to (``o1``, the G-buffer's colour), as a ``[CustomShader...]``'s blend keys number it (``blend[1]``)
         )doc"))
         .def_readonly_static("Cull", &AGRC::IniKeywords::Cull, py::doc(R"doc(
 A ``[CustomShader...]``'s cull mode

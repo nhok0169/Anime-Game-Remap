@@ -204,6 +204,76 @@ class RegIfTemplateAddTest(BaseUnitTest):
         self.compareList(shape[1:6], self._BLOCK)
         self.assertEqual(shape[6], "if $x == 1")
 
+    def _gate(self):
+        """if vs != 1 / endif"""
+        return FRB.IfTemplate([FRB.IfPredPart("if vs != 1", FRB.IfPredPartType.If, _Z3CTX),
+                               FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)])
+
+    def test_edit_aroundKey_wrapsEveryMatchWhereItStands(self):
+        # two draws, a texture bound between them: each draw gated in its place, after the binding before it
+        section = FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A"), (2, "B")], "drawindexed": [(1, "3, 0, 0"), (3, "3, 3, 0")]}, 0)])
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+
+        FRB.RegIfTemplateAdd(self._gate(), Position.AroundKey, "drawindexed").edit(graph, None)
+
+        self.compareList(self._shape(section), [(0, [("ps-t0", "A")]), "if vs != 1", (1, [("drawindexed", "3, 0, 0")]), "endif",
+                                                (0, [("ps-t0", "B")]), "if vs != 1", (1, [("drawindexed", "3, 3, 0")]), "endif"])
+
+    def test_edit_aroundKey_insideABlock_keepsItsNesting(self):
+        section = self._section()
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+
+        FRB.RegIfTemplateAdd(self._gate(), Position.AroundKey, "drawindexed").edit(graph, None)
+
+        self.compareList(self._shape(section)[1:], ["if $x == 1", "if vs != 1", (2, [("drawindexed", "5, 0, 0")]), "endif", "endif"])
+
+    def test_edit_aroundKey_aTemplateWithNoIf_putsTheKVPAfterIt(self):
+        section = self._section()
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+
+        FRB.RegIfTemplateAdd(FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "X")]}, 0)]), Position.AroundKey, "ib").edit(graph, None)
+
+        self.compareList(self._shape(section)[:3], [(0, [("hash", "h"), ("match_first_index", "0")]), (0, [("run", "X")]),
+                                                    (0, [("ib", "I")])])
+
+    def test_edit_aroundKey_noMatch_leavesTheSectionAlone(self):
+        section = self._section()
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+        before = self._shape(section)
+
+        FRB.RegIfTemplateAdd(self._gate(), Position.AroundKey, "draw").edit(graph, None)
+
+        self.compareList(self._shape(section), before)
+
+    def test_edit_aroundKey_everySection_wrapsTheDrawsOfACalledList(self):
+        # a merged master: the section only calls a list, which draws
+        root = FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "CommandListA")]}, 0)])
+        called = FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "drawindexed": [(1, "3, 0, 0")]}, 0)])
+        graph = FRB.IniSectionGraph({"root": root, "CommandListA": called}, ["root"], z3Ctx = _Z3CTX)
+
+        FRB.RegIfTemplateAdd(self._gate(), Position.AroundKey, "drawindexed", everySection = True).edit(graph, None)
+
+        self.compareList(self._shape(called), [(0, [("ps-t0", "A")]), "if vs != 1", (1, [("drawindexed", "3, 0, 0")]), "endif"])
+        self.compareList(self._shape(root), [(0, [("run", "CommandListA")])])
+
+    def test_edit_aroundKey_aKeyOfAnotherCase_isTheSameKey(self):
+        # 3DMigoto reads a key stripped and without regard to case
+        section = FRB.IfTemplate([FRB.IfContentPart({"DrawIndexed ": [(0, "auto")]}, 0)])
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+
+        FRB.RegIfTemplateAdd(self._gate(), Position.AroundKey, "drawindexed").edit(graph, None)
+
+        self.compareList(self._shape(section), ["if vs != 1", (1, [("DrawIndexed ", "auto")]), "endif"])
+
+    def test_edit_aroundKey_aValueOfAnotherCase_isTheSameValue(self):
+        # and a value too
+        section = FRB.IfTemplate([FRB.IfContentPart({"handling": [(0, " Skip ")]}, 0)])
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+
+        FRB.RegIfTemplateAdd(self._gate(), Position.AroundKey, "handling", value = "skip").edit(graph, None)
+
+        self.compareList(self._shape(section), ["if vs != 1", (1, [("handling", " Skip ")]), "endif"])
+
     def test_edit_everySection_reachesCalledSections(self):
         root = FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "CommandListA")]}, 0)])
         called = FRB.IfTemplate([FRB.IfContentPart({"x": [(0, "1")]}, 0)])

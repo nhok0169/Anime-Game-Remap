@@ -32,6 +32,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarTake.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/GraphRename.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCreate.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphRemove.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegAssetRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFileFixContext.h"
@@ -287,6 +288,48 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The keys of GIMI's old reflection support: ``$CharacterIB`` and ``ResourceRef<Obj><Role>``, for each of the
+             ``Head`` / ``Body`` / ``Dress`` / ``Extra`` objects and the ``Diffuse`` / ``LightMap`` / ``NormalMap`` roles. A
+             pre-ORFix mod writes them beside an object's bindings for a global shader regex of its own, and they name the
+             SOURCE's objects, so a remapped section carried with them aims that shader at the wrong draws: every remap
+             removes them
+             @endrst
+             */
+            static std::vector<std::string> reflectionKeys();
+
+            /**
+             * @brief Where GI 6.x's face shader reads a face's light map, ``ps-t0`` -- and where a face in the older order
+             * binds its diffuse (#faceMoves). A register of the face shader, not of the fix libraries' layout (a face draw
+             * calls no fix library)
+             */
+            static std::string faceLightMapReg();
+
+            /**
+             * @brief Where GI 6.x's face shader reads a face's diffuse, ``ps-t1`` -- the register #faceMoves swaps with
+             * #faceLightMapReg for a face in the older order. A register of the face shader, as #faceLightMapReg is
+             */
+            static std::string faceDiffuseReg();
+
+            /**
+             * @brief
+             @rst
+             Whether a mod's face is in GI's older order, its diffuse at ``ps-t0`` where GI 6.x reads the face's light map,
+             so the fix swaps ``ps-t0`` with ``faceReg`` -- the face binds a diffuse at ``ps-t0`` (by its resource's name), or
+             binds nothing at ``faceReg`` (an older face of one texture). A face already in the 6.x order (its light map at
+             ``ps-t0``, its diffuse at ``faceReg``) stays, and so does a face with nothing at ``ps-t0`` or a ``faceReg`` that is
+             empty or ``ps-t0``
+             @endrst
+
+             \param rows    What a collect filed for the mod's objects (:cpp:class:`GraphCollect`)
+             \param face    The face's mod object
+             \param faceReg Where the target reads the face's diffuse
+             */
+            static bool faceMoves(const std::vector<GraphCollectRow<>>& rows, const std::pair<std::string, std::string>& face,
+                                  const std::string& faceReg);
+
+            /**
+             * @brief
+             @rst
              The text of a `section`_ that withdraws a `TexFx`_ request for one draw the fix leaves
              to the game: ``$\TexFx\use_default_shader = -1`` on that draw's ``hash`` and
              ``match_first_index``
@@ -297,6 +340,18 @@ namespace AGRemapCore {
              * @param firstIndex The draw's ``match_first_index``
              */
             static std::string texFxGuardSection(const std::string& name, const std::string& hash, const std::string& firstIndex);
+
+            /**
+             * @brief
+             @rst
+             The lines of the `section`_ :cpp:func:`texFxGuardSection` writes: ``hash``, ``match_first_index`` and
+             ``$\TexFx\use_default_shader = -1``
+             @endrst
+             *
+             * @param hash The draw's ``hash``
+             * @param firstIndex The draw's ``match_first_index``
+             */
+            static KVPs texFxGuardKeys(const std::string& hash, const std::string& firstIndex);
 
         protected:
             /**
@@ -336,15 +391,6 @@ namespace AGRemapCore {
              * @param logLine The line logged
              */
             void giveUp(const std::string& logLine);
-
-            /**
-             * @brief
-             @rst
-             Whether the ``.ini`` file calls `TexFx`_ anywhere -- a ``run =`` into
-             :cpp:member:`IniKeywords::TexFxFolder`
-             @endrst
-             */
-            bool iniCallsTexFx() const;
 
             /**
              * @brief The version the .ini file is fixed to, or ``std::nullopt`` when there is no .ini file or it names none

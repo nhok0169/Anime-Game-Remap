@@ -47,8 +47,10 @@ namespace AGRemapCore {
         config.prefix = "Bennett";
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
 
-        return GIMIClassicParser::bindingParser(config);
+        return GIMIClassicParser::parser(config);
     }
 
 

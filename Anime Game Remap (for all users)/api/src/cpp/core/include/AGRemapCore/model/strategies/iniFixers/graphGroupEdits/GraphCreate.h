@@ -152,9 +152,26 @@ namespace AGRemapCore {
             std::function<std::vector<Section*>(std::size_t group)> sectionsOf;
 
             /**
+             * @brief The `sections`_ \ref plainSections gives: each one's name and its `KVPs`_, in order
+             */
+            using PlainSections = std::vector<std::pair<std::string, std::vector<std::pair<K, V>>>>;
+
+            /**
              * @brief
              @rst
-             Whether a graph built from \ref sectionsOf is ADDED TO the graph already under \ref graphId's object in that
+             `Sections`_ of plain `KVPs`_ (no ``if``), asked for when the edit runs -- set, the edit builds them into a graph
+             and adds it to the group of \ref graphId's ``iniIndex`` (appending that group when it is the one past the end),
+             instead of adding \ref graph: eg. a section the fix invents for an object, or one withdrawing a request. A
+             section of a name given twice is written once, the first; no sections add nothing. Takes precedence over
+             \ref sectionsOf, which is unused while this is set. **Default**: unset
+             @endrst
+             */
+            std::function<PlainSections()> plainSections;
+
+            /**
+             * @brief
+             @rst
+             Whether a graph built from \ref plainSections or \ref sectionsOf is ADDED TO the graph already under \ref graphId's object in that
              group (its `sections`_ first, then these) rather than replacing it -- so several edits, each named for what it
              writes, can write one graph between them. **Default**: ``false``
              @endrst
@@ -216,6 +233,12 @@ namespace AGRemapCore {
              * @return The same groups that were passed in, after editing
              */
             GraphGroups& edit(GraphGroups& graphGroups, const ModType* modType, const std::string& modName = "") override;
+
+        private:
+
+            // A graph of these sections in group g (made when g is one past the last group); appended after the
+            // sections of the graph already there when `append` is set. Nothing is made for no sections.
+            void addGraphOf(GraphGroups& graphGroups, std::size_t g, const std::vector<Section*>& sections) const;
     };
 }
 

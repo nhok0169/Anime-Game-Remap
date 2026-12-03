@@ -179,6 +179,9 @@
     <innerclass refid="class_a_g_remap_core_1_1_hu_tao_fixer" prot="public">AGRemapCore::HuTaoFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_hu_tao_parser" prot="public">AGRemapCore::HuTaoParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_ib_file" prot="public">AGRemapCore::IbFile</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_ib_split_config" prot="public">AGRemapCore::IbSplitConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_ib_split_group_res_builder" prot="public">AGRemapCore::IbSplitGroupResBuilder</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_ib_split_group_resource" prot="public">AGRemapCore::IbSplitGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_if_content_part" prot="public">AGRemapCore::IfContentPart</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_if_content_part_colour_change" prot="public">AGRemapCore::IfContentPartColourChange</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_if_content_part_colouring" prot="public">AGRemapCore::IfContentPartColouring</innerclass>
@@ -412,6 +415,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_tex_creator" prot="public">AGRemapCore::TexCreator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_editor" prot="public">AGRemapCore::TexEditor</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_fx_layout" prot="public">AGRemapCore::TexFxLayout</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder" prot="public">AGRemapCore::TexGuideGroupResBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_guide_group_resource" prot="public">AGRemapCore::TexGuideGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_reg_layout" prot="public">AGRemapCore::TexRegLayout</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_replace" prot="public">AGRemapCore::TexReplace</innerclass>
@@ -2384,41 +2388,7 @@ keyed by that component&apos;s own :cpp:enum:`ModTypeId`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/GIMIComponentFixer.cpp" line="2459" column="28" bodyfile="src/data/IniFixData/GIMIComponentFixer.cpp" bodystart="2459" bodyend="2463" declfile="include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h" declline="803" declcolumn="28"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a6b7f466c05086ab110d37ffdefb77645" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::makeGIMIMergeFixer</definition>
-        <argsstring>(GIMIMergeFixerConfig config)</argsstring>
-        <name>makeGIMIMergeFixer</name>
-        <qualifiedname>AGRemapCore::makeGIMIMergeFixer</qualifiedname>
-        <param>
-          <type>GIMIMergeFixerConfig</type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the fixer for a mod of a skin of SEVERAL components onto a single-component target
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-One fixer, not one per component: the target draws through ONE set of buffer hashes, so all of
-the source&apos;s components end up in one ``.ini`` file over one merged set of buffers
-(:cpp:class:`VGMergeGroupResource`). Several source slots landing on one target object become a
-single draw rather than a second file, which is what the merge&apos;s concatenated index buffers are
-for :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-.. note::
-   A target of several components -- a WuWa skin onto a WuWa skin -- is NOT this function&apos;s
-   shape and is deliberately left open. The pieces that would serve it are here though: the
-   slots name their target object by string, and :cpp:class:`VGComponentMerge` knows nothing
-   about the target at all
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/GIMIMergeFixer.cpp" line="3343" column="28" bodyfile="src/data/IniFixData/GIMIMergeFixer.cpp" bodystart="3343" bodyend="3347" declfile="include/AGRemapCore/data/IniFixData/GIMIMergeFixer.h" declline="572" declcolumn="28"/>
+        <location file="src/data/IniFixData/GIMIComponentFixer.cpp" line="2453" column="28" bodyfile="src/data/IniFixData/GIMIComponentFixer.cpp" bodystart="2453" bodyend="2457" declfile="include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h" declline="801" declcolumn="28"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a725ad2ea6514c2a70bc2dccef27771d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
@@ -2902,7 +2872,7 @@ Builds the parser for a mod of one Wuthering Waves character -- see :cpp:struct:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/WWMIParser.cpp" line="560" column="30" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="560" bodyend="562" declfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" declline="471" declcolumn="30"/>
+        <location file="src/data/IniParseData/WWMIParser.cpp" line="552" column="30" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="552" bodyend="554" declfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" declline="471" declcolumn="30"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1aad3c3e3d2d3d9a180071dc09ae8b1565" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -2935,7 +2905,7 @@ the drawn objects resolved from :cpp:member:`ZZMIFixerConfig::Component::slots`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/ZZMIParser.cpp" line="139" column="30" bodyfile="src/data/IniParseData/ZZMIParser.cpp" bodystart="139" bodyend="149" declfile="include/AGRemapCore/data/IniParseData/ZZMIParser.h" declline="32" declcolumn="30"/>
+        <location file="src/data/IniParseData/ZZMIParser.cpp" line="140" column="30" bodyfile="src/data/IniParseData/ZZMIParser.cpp" bodystart="140" bodyend="150" declfile="include/AGRemapCore/data/IniParseData/ZZMIParser.h" declline="32" declcolumn="30"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1af345bf406bf262670fdd608726f76ee4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>long long</type>
@@ -3285,7 +3255,57 @@ and ``texcoord`` (at most one each) and ``buf`` (the index buffers, any number, 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="131" column="10" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="131" bodyend="370" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="247" declcolumn="10"/>
+        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="171" column="10" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="171" bodyend="410" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="247" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1addae35dda1a20da478c4ba2e27bcaa4b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_component_buffers" kindref="compound">VGComponentBuffers</ref> &gt;</type>
+        <definition>std::optional&lt; VGComponentBuffers &gt; AGRemapCore::vgSplitOf</definition>
+        <argsstring>(const IniGroupedResource &amp;group, const VGSplitGroupConfig &amp;config)</argsstring>
+        <name>vgSplitOf</name>
+        <qualifiedname>AGRemapCore::vgSplitOf</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>group</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config" kindref="compound">VGSplitGroupConfig</ref> &amp;</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The split :cpp:func:`fixVGSplitGroup` makes for the config&apos;s component, computed without writing anything: the
+group&apos;s ``Blend.buf`` member over the index buffers it is given (the config&apos;s ``ibPaths``, else its ``ib`` members),
+at their declared widths -- eg. how many vertices the component keeps (``stats.keptVertices``) and which source
+triangles each of its index buffers keeps (``keptTriangleIds``, for moving a draw range onto the split buffer:
+:cpp:func:`IbFile::remapDrawRange`). None when the group has no blend member or its file is not on disk yet (eg. a
+game file downloaded only when the resources are fixed). The config&apos;s line edits do not change what it holds
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>group</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The group of resources </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>What to split and for which component</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The component&apos;s split buffers, or none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="131" column="19" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="131" bodyend="168" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="265" declcolumn="19"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1acfa9613659a36bc4765c5f2fca7f218f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

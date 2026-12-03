@@ -138,7 +138,30 @@ namespace AGRemapCore {
                  Right before the `section`_'s first top-level ``if``
                  @endrst
                  */
-                BeforeFirstIf
+                BeforeFirstIf,
+
+                /**
+                 * @brief
+                 @rst
+                 Around EVERY `KVP`_ whose key is \ref key, at any depth: the template's parts take its place, at its depth,
+                 and the `KVP`_ itself goes right after the template's first ``if`` line (after all its parts, in a template
+                 with no ``if``). A template of one empty ``if`` block keeps each such `KVP`_ where it stands, under that
+                 ``if`` -- eg. every draw of a `section`_ kept out of one pass, each after the textures bound before it:
+
+                 .. code-block:: ini
+
+                    ; template: if vs != 037730.0 / endif, key = drawindexed
+                    ps-t0 = ResourceA
+                    if vs != 037730.0
+                        drawindexed = 120, 0, 0
+                    endif
+                    ps-t0 = ResourceB
+                    if vs != 037730.0
+                        drawindexed = 60, 120, 0
+                    endif
+                 @endrst
+                 */
+                AroundKey
             };
 
             /**
@@ -176,15 +199,17 @@ namespace AGRemapCore {
             Position position;
 
             /**
-             * @brief The key \ref Position::AfterKey inserts after, and \ref Position::BeforeTopKey before
+             * @brief The key \ref Position::AfterKey inserts after, \ref Position::BeforeTopKey before, and
+             *        \ref Position::AroundKey around -- compared stripped and without regard to case, as 3DMigoto reads a key
              */
             K key;
 
             /**
              * @brief
              @rst
-             The value the \ref key `KVP`_ must have for \ref Position::AfterKey and
-             \ref Position::BeforeTopKey to take it. ``std::nullopt`` (the default) takes any value
+             The value the \ref key `KVP`_ must have for \ref Position::AfterKey,
+             \ref Position::BeforeTopKey and \ref Position::AroundKey to take it, compared stripped and
+             without regard to case, as 3DMigoto reads it. ``std::nullopt`` (the default) takes any value
              @endrst
              */
             std::optional<V> value;
@@ -213,10 +238,13 @@ namespace AGRemapCore {
              *
              * @param ifTemplate The template whose parts are added -- see \ref ifTemplate
              * @param position Where in each root the parts go. **Default**: \ref Position::Bottom
-             * @param key The key \ref Position::AfterKey inserts after, and \ref Position::BeforeTopKey
-             *      before. **Default**: empty
+             * @param key The key \ref Position::AfterKey inserts after, \ref Position::BeforeTopKey before, and
+             *      \ref Position::AroundKey around -- see \ref key. **Default**: empty
+             * @param everySection Whether the parts go into every `section`_ of the graph, not only its roots -- see
+             *      \ref everySection. **Default**: ``false``
              */
-            explicit RegIfTemplateAdd(const Section* ifTemplate = nullptr, Position position = Position::Bottom, K key = K());
+            explicit RegIfTemplateAdd(const Section* ifTemplate = nullptr, Position position = Position::Bottom, K key = K(),
+                                      bool everySection = false);
 
             /**
              @rst

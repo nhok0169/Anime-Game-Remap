@@ -35096,9 +35096,19 @@ class VGMergeComponentFiles:
         See :attr:`vertexCount` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``0``
+    
+    positionLineEdit: Optional[Callable[[:class:`bytes`], :class:`bytes`]]
+        See :attr:`positionLineEdit` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    pushAway: Optional[List[:class:`VGPushAway`]]
+        See :attr:`pushAway`. If ``None``, nothing is pushed :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
-    def __init__(self, spec: VGMergeComponentSpec, blendPath: str = '', positionPath: str = '', texcoordPath: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0) -> None:
+    def __init__(self, spec: VGMergeComponentSpec, blendPath: str = '', positionPath: str = '', texcoordPath: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0, positionLineEdit: typing.Any = None, pushAway: typing.Any = None) -> None:
         ...
     @property
     def blendPath(self) -> str:
@@ -35170,9 +35180,14 @@ class VGMergeComponentSpec:
     remap: Union[:class:`VGRemap`, Dict[:class:`int`, :class:`int`]]
         This component's vertex group (source index) to the target's bone. Each component has a row of
         its OWN, which is the whole reason the components cannot be remapped together
+    
+    splitGroups: Optional[Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]]
+        See :attr:`splitGroups`. If ``None``, no group is shared :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
-    def __init__(self, name: str, remap: typing.Any = None) -> None:
+    def __init__(self, name: str, remap: typing.Any = None, splitGroups: typing.Any = None) -> None:
         ...
     @property
     def name(self) -> str:
@@ -35284,9 +35299,19 @@ class VGMergeGroupResource(IniGroupedResource, RemapIniResourceMixin):
         Whether the group is ready to be fixed :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``True``
+    
+    texcoordStride: :class:`int`
+        See :attr:`texcoordStride` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``0``, the widest component's
+    
+    texcoordPadFrom: :class:`int`
+        See :attr:`texcoordPadFrom` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``-1``, zeros
         
     """
-    def __init__(self, name: str, resources: typing.Any = None, components: typing.Any = None, objects: typing.Any = None, fixFunc: collections.abc.Callable[[IniGroupedResource], bool] | None = None, isBuilt: bool = True) -> None:
+    def __init__(self, name: str, resources: typing.Any = None, components: typing.Any = None, objects: typing.Any = None, fixFunc: collections.abc.Callable[[IniGroupedResource], bool] | None = None, isBuilt: bool = True, texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0, texcoordPadFrom: typing.SupportsInt | typing.SupportsIndex = -1) -> None:
         ...
     def addMember(self, component: str, resource: IniResource) -> None:
         """

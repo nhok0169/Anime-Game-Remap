@@ -60,10 +60,19 @@ name: :class:`str`
 remap: Union[:class:`VGRemap`, Dict[:class:`int`, :class:`int`]]
     This component's vertex group (source index) to the target's bone. Each component has a row of
     its OWN, which is the whole reason the components cannot be remapped together
+
+splitGroups: Optional[Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]]
+    See :attr:`splitGroups`. If ``None``, no group is shared :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc")
-        .def(py::init([](const std::string &name, const py::object &remap) {
-            return vgMergeComponentSpecFromPy(name, remap);
-        }), py::arg("name"), py::arg("remap") = py::none())
+        .def(py::init([](const std::string &name, const py::object &remap, const py::object &splitGroups) {
+            AGRC::VGMergeComponentSpec spec = vgMergeComponentSpecFromPy(name, remap);
+            if (!splitGroups.is_none()) {
+                spec.splitGroups = splitGroups.cast<decltype(spec.splitGroups)>();
+            }
+            return spec;
+        }), py::arg("name"), py::arg("remap") = py::none(), py::arg("splitGroups") = py::none())
         .def_readwrite("name", &AGRC::VGMergeComponentSpec::name, py::doc(":class:`str`: The component's name"))
         .def_readwrite("remap", &AGRC::VGMergeComponentSpec::remap,
                        py::doc(":class:`VGRemap`: This component's vertex group to the target's bone"))

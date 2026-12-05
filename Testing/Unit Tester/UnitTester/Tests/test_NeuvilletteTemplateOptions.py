@@ -179,3 +179,28 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         self.assertEqual(group.texcoordStride, 0)
         group.texcoordStride = 20
         self.assertEqual(group.texcoordStride, 20)
+
+    # ---- every setting of the merge is a constructor argument too ----
+
+    def test_mergeComponentSpec_splitGroupsArgument(self):
+        self.assertEqual(FRB.VGMergeComponentSpec("Body", {1: 2}).splitGroups, {})
+        spec = FRB.VGMergeComponentSpec("Body", {1: 2}, splitGroups = {3: [(4, 0.6), (5, 0.4)]})
+        self.assertEqual(spec.splitGroups, {3: [(4, 0.6), (5, 0.4)]})
+
+    def test_mergeComponentFiles_editArguments(self):
+        spec = FRB.VGMergeComponentSpec("Eye", FRB.VGRemap({}))
+        files = FRB.VGMergeComponentFiles(spec, vertexCount = 7, positionLineEdit = lambda line: line[::-1],
+                                          pushAway = [FRB.VGPushAway([3], [0.0, 1.0, 0.0], 0.05)])
+        self.assertEqual(files.vertexCount, 7)
+        self.assertEqual(files.positionLineEdit(b""), b"")
+        self.assertEqual([p.groups for p in files.pushAway], [[3]])
+
+        files = FRB.VGMergeComponentFiles(spec)
+        self.assertIsNone(files.positionLineEdit)
+        self.assertEqual(files.pushAway, [])
+
+    def test_mergeGroupResource_texcoordArguments(self):
+        group = FRB.VGMergeGroupResource("LumineHeavenLumineBuffers", texcoordStride = 20, texcoordPadFrom = 4)
+        self.assertEqual((group.texcoordStride, group.texcoordPadFrom), (20, 4))
+        group = FRB.VGMergeGroupResource("LumineHeavenLumineBuffers")
+        self.assertEqual((group.texcoordStride, group.texcoordPadFrom), (0, -1))

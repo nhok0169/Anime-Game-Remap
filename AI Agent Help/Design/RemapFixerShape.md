@@ -98,8 +98,44 @@ What landed, and where it differs from the proposal:
   compiled classic parser reads that field, and filling it would change the compiled fix. **`SLOT_TARGETS` stays a dict**
   rather than the fixer table's `Slot.target`. And bound `File`s have no `_replace`, so the per-mod register and binding
   of a file are parser variables (`regs`, `modBindings`) keyed by `(component + obj, role)`.
-* Checked: both lists identical to the compiled fix (Yelan 18, Keqing 8 real + 15 synthetic folders; downloads Normal,
-  Disabled, Always), the GI synthetic sweep SAME against the build before the change, the Unit Tester green.
+* Checked (2026-12-05): `yelanList.py` identical to the compiled fix on 21 YelanTranquil folders (15 synthetic, five real
+  mods, the identity), `keqingList.py` on 23 Keqing folders (8 real, 15 synthetic), downloads Normal, Disabled and Always,
+  every folder fixing something; the GI synthetic sweep 843 / 843 SAME against the build before the change; the Unit
+  Tester green.
+* **The first Yelan A/B was blind, and said "18 of 18 identical".** Its corpus was the `Yelan*` folders -- Yelan's OWN mods,
+  the other direction -- so the list fixed nothing and the two empty outputs agreed. On the skin's mods the list differed in
+  one thing, and had since before this change: the buffer merge's resources were named `...RemapBlend5_0_0_0` where the
+  compiled fix writes `...0_0_0_0`. A `ResGroupCollect` built from Python takes an auto-numbered `id` when none is given,
+  the id is part of the names it writes, and Yelan's list builds five light-map collects first; the compiled fix passes
+  `id = 0` to each. Every collect in a list now passes `id = 0`. **Pick an A/B corpus by the SOURCE's hashes, not folder
+  names, and read the harness's `ini fixed N/M` before its IDENTICAL**: a folder that fixed nothing is identical by
+  construction.
+* `bennettAdventureList.py` is in the shape too: `yelanList.py` with his pair data and without her light-map bands
+  (329 -> 261 code lines), identical to the compiled fix on 17 BennettAdventure folders (15 synthetic, one real mod, the
+  identity) in all three download modes.
+* So are `yaoyaoBambooList.py` (353 -> 274 code lines; Bennett's list plus her body's diffuse-alpha edit and `faceStays` /
+  `dropFace`) and `charlotteHurlockList.py` (368 -> 285; the normal-map target: names kept rather than the normal map
+  dropped, a plain slot shifted UP, ORFix per path or per binding generation where the mod's own call stays
+  (`keepsOwnFixAt` / `addsFixAt`), and a TexFx guard on each of her objects no slot lands on). Charlotte found one more
+  mismatch the earlier corpora had hidden: **the declare steps follow the parser's DECIDED `files`**, filtered and in their
+  order, per mod -- as the compiled fixer builds them -- not the table's `FILES`. On CharlotteHurlock4 a filtered row moved
+  one download's declaration. All four skin lists read `parser.parseData.variables()["files"]` there now, and are identical
+  to the compiled fix in all three download modes: Yelan 21 folders, Bennett 17, Yaoyao 17, Charlotte 19 (CharlotteHurlock3
+  carries none of the skin's hashes and is left out).
+* **Aether, Lumine, Neuvillette and Citlali needed an API change first**: their buffer merge SET properties after
+  construction, which the shape's rule (a setting is a constructor argument) rules out. Those properties are constructor
+  arguments now, binding only, each defaulting to the C++ member's default: `VGMergeComponentSpec(name, remap,
+  splitGroups)`, `VGMergeComponentFiles(..., positionLineEdit, pushAway)` and `VGMergeGroupResource(..., texcoordStride,
+  texcoordPadFrom)`. Each has a test in `test_NeuvilletteTemplateOptions.py`. All four lists are in the shape:
+  `lumineHeavenList.py` 381 -> 291 code lines (a light-map split of her hair onto the head, side meshes kept),
+  `aetherHeavenList.py` 379 -> 288 (Lumine's list with his pushes and split groups as tables), `neuvilletteMelusentList.py`
+  385 -> 294 (Charlotte's list with his coat, an eye offset that yields to the game's face), and
+  `citlaliWhisperofStarsList.py` 395 -> 303 (Neuvillette's list with her light-map bands, ground-plane offsets and the
+  outline gate on two plain slots). All four are identical to the compiled fix in all three download modes: Lumine on 32
+  folders (30 + synthetic identity + real identity; Lumine1-10 are LUMINE's mods and fix nothing in either), Aether on 15,
+  Neuvillette on 21 and Citlali on 20. One more naming trap: **the light-map split's two `ResGroupCollect`s pass
+  `id = 0` too**. The compiled fix names both halves `...RemapIB0_0_0_0`; without the argument the second half got
+  `IB1_...`, and only the identity mod, whose hair is split, showed it.
 
 ## Measurement
 

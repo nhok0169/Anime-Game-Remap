@@ -267,8 +267,9 @@ def makeFixer(parser, toModName, modTypeId):
             [r for r in C.rowsOf(rows or [], [(FIRST.name, POSITION_OBJ)]) if r.key.strip().startswith("$")]), "watcherRows"),
         FRB.GraphVarApply(["watcherRows"], lambda rows: C.templateOf(rows, z3) if rows else None, "watchers"),
 
-        # 1. each game file the parser fetched, declared once over every object naming it; then each resource an adopted
-        #    section binds; then a file carrying nothing of hers writes nothing
+        # 1. each game file the parser fetched, declared once over every object naming it, in the order of the parser's
+        #    decided `files` (none with downloads off); then each resource an adopted section binds; then a file carrying
+        #    nothing of hers writes nothing
         *[named("declare", FRB.ResRegCollect(
               srcRegs = {(0, f.component, f.obj): [g.reg for g in rows if (g.component, g.obj) == (f.component, f.obj)] if f.reg else TEX_REGS
                          for f in rows},
@@ -277,7 +278,9 @@ def makeFixer(parser, toModName, modTypeId):
               resPredicates = {(0, f.component, f.obj): lambda reg, value, d, resource = rows[0].reference(SOURCE): value.strip() == resource
                                for f in rows},
               onlyWhen = "downloads", onlyWhenKey = ("download", name)))
-          for name, rows in {f.name: [g for g in FILES if g.name == f.name] for f in FILES}.items()],
+          for name, rows in {f.name: [g for g in parser.parseData.variables()["files"] if g.name == f.name]
+                             for f in (parser.parseData.variables()["files"] if iniFile.downloadMode != FRB.DownloadMode.Disabled
+                                       and "files" in parser.parseData.variables() else [])}.items()],
         named("declareRefs", FRB.GraphCreate((0, FRB.IniGraphModObjKeywords.Download, "adoptedRefs"), z3 = z3,
                                              plainSections = lambda: FRB.EditScope.parseData().variables()["adoptedRefs"] or [])),
         named("writeNothing", FRB.GraphGroupRemove(onlyWhen = "carriesNothing")),
@@ -302,7 +305,7 @@ def makeFixer(parser, toModName, modTypeId):
                    FRB.TexEditor(filters = [BANDS], compress = False, mipmaps = True), "resourceRemapTexEdit", resSubType = "LightMap")}},
               {"bands": lambda query, isBuilt, slot = slot: FRB.TexGuideGroupResource(slot[0] + slot[1] + "Bands", "diffuse", [BANDS], isBuilt)},
               optionalResTypes = [(0, slot[0], slot[1] + "DiffuseGuide")], inputResTypes = [(0, slot[0], slot[1] + "DiffuseGuide")],
-              perFileResTypes = [(0, slot[0], slot[1] + "LightMapBands")])) for slot in SLOT_TARGETS],
+              perFileResTypes = [(0, slot[0], slot[1] + "LightMapBands")], id = 0)) for slot in SLOT_TARGETS],
 
         # 4. THE BUFFERS MERGED, one set per state of the mod's toggles: each component's blend, position and texcoord (the
         #    first component's take the merged ones; the others' are read only, and may be missing in a state), and the ib
@@ -322,7 +325,7 @@ def makeFixer(parser, toModName, modTypeId):
                                           vertexCount = c.vertexCount) for c in COMPONENTS])},
             optionalResTypes = [(0, f.component, f.obj + "Merged") for f in BUFFERS if f.component != FIRST.name]
                                + [(0, slot[1], slot[2] + "IbMerged") for slot in SLOT_REMAP if slot[1] != FIRST.name],
-            inputResTypes = [(0, f.component, f.obj + "Merged") for f in BUFFERS if f.component != FIRST.name])),
+            inputResTypes = [(0, f.component, f.obj + "Merged") for f in BUFFERS if f.component != FIRST.name], id = 0)),
         FRB.GraphVarApply([], lambda: max([g.vertexCount() for g in iniFile.getGroupedResources()
                                            if isinstance(g, FRB.VGMergeGroupResource)] or [None]), "mergedVertexCount"),
         FRB.GraphVarApply(["mergedVertexCount"], lambda count: None if count is None else f"{count},0", "mergedDraw"),

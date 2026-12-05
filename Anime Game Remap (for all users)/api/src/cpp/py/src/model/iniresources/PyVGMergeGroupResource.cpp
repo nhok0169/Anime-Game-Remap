@@ -58,18 +58,32 @@ vertexCount: :class:`int`
     See :attr:`vertexCount` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``0``
+
+positionLineEdit: Optional[Callable[[:class:`bytes`], :class:`bytes`]]
+    See :attr:`positionLineEdit` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+pushAway: Optional[List[:class:`VGPushAway`]]
+    See :attr:`pushAway`. If ``None``, nothing is pushed :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc")
         .def(py::init([](AGRC::VGMergeComponentSpec spec, std::string blendPath, std::string positionPath, std::string texcoordPath,
-                         long long vertexCount) {
+                         long long vertexCount, const py::object &positionLineEdit, const py::object &pushAway) {
             AGRC::VGMergeComponentFiles files;
             files.vertexCount = vertexCount;
             files.spec = std::move(spec);
             files.blendPath = std::move(blendPath);
             files.positionPath = std::move(positionPath);
             files.texcoordPath = std::move(texcoordPath);
+            files.positionLineEdit = lineEditFromPy(positionLineEdit);
+            if (!pushAway.is_none()) {
+                files.pushAway = pushAway.cast<decltype(files.pushAway)>();
+            }
             return files;
         }), py::arg("spec"), py::arg("blendPath") = "", py::arg("positionPath") = "", py::arg("texcoordPath") = "",
-            py::arg("vertexCount") = 0)
+            py::arg("vertexCount") = 0, py::arg("positionLineEdit") = py::none(), py::arg("pushAway") = py::none())
         .def_readwrite("spec", &AGRC::VGMergeComponentFiles::spec, py::doc(":class:`VGMergeComponentSpec`: The component and its row"))
         .def_readwrite("blendPath", &AGRC::VGMergeComponentFiles::blendPath, py::doc(":class:`str`: This component's ``Blend.buf``"))
         .def_readwrite("positionPath", &AGRC::VGMergeComponentFiles::positionPath, py::doc(":class:`str`: This component's ``Position.buf``"))
@@ -180,12 +194,25 @@ isBuilt: :class:`bool`
     Whether the group is ready to be fixed :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``True``
+
+texcoordStride: :class:`int`
+    See :attr:`texcoordStride` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``0``, the widest component's
+
+texcoordPadFrom: :class:`int`
+    See :attr:`texcoordPadFrom` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``-1``, zeros
     )doc")
         .def(py::init([](std::string name, const py::object &resources, const py::object &components, const py::object &objects,
-                         const PyOptionalCallable<bool(PyIniGroupedResource&)> &fixFunc, bool isBuilt) {
+                         const PyOptionalCallable<bool(PyIniGroupedResource&)> &fixFunc, bool isBuilt, std::size_t texcoordStride,
+                         long long texcoordPadFrom) {
             py::dict resourcesDict = resources.is_none() ? py::dict() : resources.cast<py::dict>();
 
             AGRC::VGMergeGroupConfig config;
+            config.texcoordStride = texcoordStride;
+            config.texcoordPadFrom = texcoordPadFrom;
             if (!components.is_none()) {
                 config.components = components.cast<std::vector<AGRC::VGMergeComponentFiles>>();
             }
@@ -196,7 +223,7 @@ isBuilt: :class:`bool`
             return std::make_unique<PyVGMergeGroupResource>(std::move(name), std::move(resourcesDict), std::move(config),
                                                              toPyRefFunction<bool(AGRC::IniGroupedResource&)>(fixFunc), isBuilt);
         }), py::arg("name"), py::arg("resources") = py::none(), py::arg("components") = py::none(), py::arg("objects") = py::none(),
-            py::arg("fixFunc") = py::none(), py::arg("isBuilt") = true)
+            py::arg("fixFunc") = py::none(), py::arg("isBuilt") = true, py::arg("texcoordStride") = 0, py::arg("texcoordPadFrom") = -1)
         .def_property("components", [](const PyVGMergeGroupResource &self) { return self.config.components; },
                       [](PyVGMergeGroupResource &self, std::vector<AGRC::VGMergeComponentFiles> components) {
                           self.config.components = std::move(components);

@@ -301,6 +301,9 @@ isBuilt: :class:`bool`
         .def_property("mirrorOffset", [](const PyVGSplitGroupResource &self) { return self.config.mirrorOffset; },
                       [](PyVGSplitGroupResource &self, float offset) { self.config.mirrorOffset = offset; },
                       py::doc(":class:`float`: The inward offset :attr:`mirrorLineEdit` applies, so the split can tell a twin from the layer behind it -- ``0`` by default"))
+        .def_property("mirrorBackUV", [](const PyVGSplitGroupResource &self) { return self.config.mirrorBackUV; },
+                      [](PyVGSplitGroupResource &self, bool backUV) { self.config.mirrorBackUV = backUV; },
+                      py::doc(":class:`bool`: Whether a mirrored twin reads the second UVs (``TEXCOORD1``), as a two-sided source shader textures a back face -- ``False`` by default"))
         .def("split", [](const PyVGSplitGroupResource &self) { return AGRC::vgSplitOf(self, self.config); }, R"doc(
 The split :meth:`fix` writes for :attr:`component`, computed without writing anything: the group's ``Blend.buf`` member
 over the index buffers it is given (:attr:`ibPaths`, else its ``ib`` members) at their widths (:attr:`ibBytesPerIndex`)

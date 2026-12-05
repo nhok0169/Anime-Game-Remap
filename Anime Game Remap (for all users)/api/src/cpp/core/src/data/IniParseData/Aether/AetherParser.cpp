@@ -50,7 +50,12 @@ namespace AGRemapCore {
         // face, which this fix leaves alone (see AetherFixer). See GIMIClassicParser::Table::face.
         config.face = false;
 
-        return GIMIClassicParser::bindingParser(config);
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
+        // his own face and head-upper meshes, classified by hash: the skin draws its own, under other hashes
+        config.sideMeshes = {"ib_face", "ib_headupper"};
+
+        return GIMIClassicParser::parser(config);
     }
 
 

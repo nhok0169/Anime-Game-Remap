@@ -40,6 +40,21 @@ class GIMIFixerTest(BaseIniFileTest):
         which mods the edits run for, and how the result is keyed.
     """
 
+    # ====================== the GI classes over the generic ones =================
+
+    def test_GIClasses_areTheMigotoClasses_withTheGIStatics(self):
+        self.assertTrue(issubclass(FRB.GIMIParser, FRB.MigotoParser))
+        self.assertTrue(issubclass(FRB.GIMIFixer, FRB.MigotoFixer))
+        for static in ["isFixLibraryCall", "reflectionKeys", "faceLightMapReg", "faceDiffuseReg", "faceMoves", "texFxGuardKeys"]:
+            self.assertTrue(hasattr(FRB.GIMIFixer, static), static)
+            self.assertFalse(hasattr(FRB.MigotoFixer, static), static)
+        for static in ["meshKeys", "bindsMesh"]:
+            self.assertTrue(hasattr(FRB.GIMIParser, static), static)
+            self.assertFalse(hasattr(FRB.MigotoParser, static), static)
+        self.assertTrue(hasattr(FRB.MigotoParser, "textureOverrides"))   # a 3DMigoto texture override, of any game
+        self.assertTrue(FRB.GIMIFixer.isFixLibraryCall(" " + FRB.IniKeywords.ORFixPath.lower() + " "))
+        self.assertEqual(FRB.GIMIFixer.faceLightMapReg(), "ps-t0")
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

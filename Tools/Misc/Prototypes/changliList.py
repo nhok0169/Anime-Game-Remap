@@ -375,7 +375,7 @@ def lists(FROM, TO):
         hashes = [row.value.strip().lower() for row in data().collected(FRB.IniParseRows.Objs) if row.key.strip().lower() == K.Hash]
         return next((VB0[h] for h in hashes if h in VB0), VERSIONS[0])
 
-    parser = lambda ini_, edits = None: FRB.GIMIParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
+    parser = lambda ini_, edits = None: FRB.MigotoParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
                                                        modTypeId = getattr(FRB.ModTypeId, SOURCE), keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount},
                                                        commandEdits = PARSE if edits is None else edits)
 
@@ -954,7 +954,7 @@ makeParser = lambda ini_, modTypeId: at(ini_).parser(ini_)
 
 
 def makeFixer(parser, toModName, modTypeId):
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
+    fixer = FRB.MigotoFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
     fixer.copyHiddenSectionNames = {name for name in parser._iniFile.getSectionNames() if name.startswith(K.TextureOverride)}
     fixer.copyPreamble = FRB.IniComments.GIMIObjMergerPreamble
     return fixer

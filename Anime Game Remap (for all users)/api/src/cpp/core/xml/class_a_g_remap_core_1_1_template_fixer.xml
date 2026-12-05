@@ -2,7 +2,8 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
   <compounddef id="class_a_g_remap_core_1_1_template_fixer" kind="class" language="C++" prot="public">
     <compoundname>AGRemapCore::TemplateFixer</compoundname>
-    <basecompoundref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer" prot="public" virt="non-virtual">AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;</basecompoundref>
+    <basecompoundref refid="class_a_g_remap_core_1_1_migoto_fixer" prot="public" virt="non-virtual">AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;</basecompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer" prot="public" virt="non-virtual">AGRemapCore::GIMIFixer</derivedcompoundref>
     <includes refid="_template_fixer_8h" local="no">TemplateFixer.h</includes>
     <sectiondef kind="public-type">
       <memberdef kind="enum" id="class_a_g_remap_core_1_1_template_fixer_1a5176870bd4dda8149672a951d4f43538" prot="public" static="no" strong="yes">
@@ -62,9 +63,9 @@ and a section that is no resource takes :cpp:func:`IniNamingTools::getRemapFixNa
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="101" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="101" bodyend="126"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_template_fixer_1aeb955c2f7277c0cc3cc9a66c872a1a74" prot="public" static="no">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a582e90393e44b4ef49203796dd32e3c6" kindref="member">GIMIFixer</ref>&lt; std::string, std::string &gt;</type>
-        <definition>using AGRemapCore::TemplateFixer::Fixer = GIMIFixer&lt;std::string, std::string&gt;</definition>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_template_fixer_1a558e667e0568f7ab48541f97aeadfd95" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a3cd1b75e59fd02aa320b2e0f470e180e" kindref="member">MigotoFixer</ref>&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::TemplateFixer::Fixer = MigotoFixer&lt;std::string, std::string&gt;</definition>
         <argsstring></argsstring>
         <name>Fixer</name>
         <qualifiedname>AGRemapCore::TemplateFixer::Fixer</qualifiedname>
@@ -140,40 +141,40 @@ What a renamed `section`_ is finally called, from its old name and the name
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="140" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="140" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a48836dbabf78fc8353a871dfd4d8cbf3" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1ad005958288ab6f6f3e1a25416edda845" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_fixer" kindref="compound">BaseIniFixer</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Base = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Base = </definition>
         <argsstring></argsstring>
         <name>Base</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::Base</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::Base</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="97" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="97" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="97" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="97" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a3fa8df9d2cfc70e1bee6e48ec192d7f1" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1af39b4bea9574d7c1159844a97d9b97d0" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_fixer" kindref="compound">BaseIniFixer</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Core = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Core = </definition>
         <argsstring></argsstring>
         <name>Core</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::Core</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::Core</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="98" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="98" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="98" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="98" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2ea43bd3e033adcfd162ba40f5d5c38a" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a3506c595ba882ead5b143c0a9e33d9a3" prot="public" static="no">
         <type>typename Core::ParseData</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ParseData = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ParseData = </definition>
         <argsstring></argsstring>
         <name>ParseData</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::ParseData</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::ParseData</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -189,14 +190,14 @@ what every ``graphEdits``/``graphGroupEdits`` filter does), and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="103" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="103" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="103" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="103" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a697c7277e73024af055a2164acf0cd99" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a683175c8f8614eb771da90434e562035" prot="public" static="no">
         <type>typename Core::FixResult</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::FixResult = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::FixResult = </definition>
         <argsstring></argsstring>
         <name>FixResult</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::FixResult</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::FixResult</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -207,14 +208,14 @@ path each one should be written to
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="108" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="108" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="108" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="108" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5464afcc74a1ab38ec3d3cf1c40d0d47" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1aa1216d8af0626239b3f757b9d9a8c368" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_ini_graph_group" kindref="compound">IniGraphGroup</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::GraphGroup = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::GraphGroup = </definition>
         <argsstring></argsstring>
         <name>GraphGroup</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::GraphGroup</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::GraphGroup</qualifiedname>
         <briefdescription>
 <para>The type of group this fixer edits. </para>
         </briefdescription>
@@ -222,14 +223,14 @@ path each one should be written to
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="113" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="113" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="113" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="113" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aad3455517baa883f0cf6bb55ed1fea62" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a7aebc65a705fd39a4a5745c340b38561" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_ini_section_graph" kindref="compound">IniSectionGraph</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Graph = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Graph = </definition>
         <argsstring></argsstring>
         <name>Graph</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::Graph</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::Graph</qualifiedname>
         <briefdescription>
 <para>The type of graph inside a group. </para>
         </briefdescription>
@@ -237,14 +238,14 @@ path each one should be written to
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="118" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="118" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="118" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="118" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a55ba66ec457cf085228b3794166dabd1" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" prot="public" static="no">
         <type>std::pair&lt; std::string, std::string &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ModObj = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ModObj = </definition>
         <argsstring></argsstring>
         <name>ModObj</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::ModObj</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::ModObj</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -255,14 +256,14 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="128" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="128" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="128" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="128" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4679067d2e786b4077ee89100360a371" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1aed58693ab27558efde3399d14e991598" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_ini_graph_group" kindref="compound">IniGraphGroup</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;::ModObjHash</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ModObjHash = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ModObjHash = </definition>
         <argsstring></argsstring>
         <name>ModObjHash</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::ModObjHash</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::ModObjHash</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -276,29 +277,29 @@ conventionally use
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="133" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="133" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="133" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="133" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit" kindref="compound">BaseIniGraphGroupEdit</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::GroupEdit = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::GroupEdit = </definition>
         <argsstring></argsstring>
         <name>GroupEdit</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::GroupEdit</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::GroupEdit</qualifiedname>
         <briefdescription>
-<para>The kind of edit <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aef6dedcf6548f3ee419093a4f87e008e" kindref="member">graphGroupEdits</ref> holds. </para>
+<para>The kind of edit <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a8e319ac848cf444315064d37b4c2258d" kindref="member">graphGroupEdits</ref> holds. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="138" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="138" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="138" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="138" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aeec8c9ee49d5ed873de7d3cc190568ec" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a267b5153ebf257d07df5fc3f344b37d9" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_context" kindref="compound">IniFixContext</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Context = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::Context = </definition>
         <argsstring></argsstring>
         <name>Context</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::Context</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::Context</qualifiedname>
         <briefdescription>
 <para>The <computeroutput>.ini</computeroutput> file this fixes. </para>
         </briefdescription>
@@ -306,14 +307,14 @@ conventionally use
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="143" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="143" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="143" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="143" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a0984802e6e220309334a6bde2ef0f0ac" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a51b3d042c18e5eab6e669e75d49031cf" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_i_ini_graph_groups" kindref="compound">IIniGraphGroups</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::GraphGroups = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::GraphGroups = </definition>
         <argsstring></argsstring>
         <name>GraphGroups</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::GraphGroups</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::GraphGroups</qualifiedname>
         <briefdescription>
 <para>Where this fixer&apos;s own groups live <ndash/> owned, see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_fix_context_1a0f968602d9dbf8ee122cc28c924087ae" kindref="member">IniFixContext::makeGraphGroups</ref></computeroutput>. </para>
         </briefdescription>
@@ -321,14 +322,14 @@ conventionally use
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="148" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="148" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="148" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="148" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5eac3c432029608e3d161aed56716ceb" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" prot="public" static="no">
         <type>std::vector&lt; std::optional&lt; std::string &gt; &gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::FixTargets = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::FixTargets = </definition>
         <argsstring></argsstring>
         <name>FixTargets</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::FixTargets</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::FixTargets</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -340,14 +341,14 @@ own note on why this isn&apos;t a ``Dict[Union[str, int], ...]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="158" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="158" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="158" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="158" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a8173db7e04d0a54256a0557476ddb6c6" prot="public" static="no">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_migoto_fixer_1ad9ae2e633addcaa3250c705a56852743" prot="public" static="no">
         <type>std::function&lt; std::string(<ref refid="class_a_g_remap_core_1_1_template_fixer_1a5456242ace6c7ac2e790482be4381c3c" kindref="member">Section</ref> &amp;, const std::string &amp;, bool)&gt;</type>
-        <definition>using AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::SectionToStr = </definition>
+        <definition>using AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::SectionToStr = </definition>
         <argsstring></argsstring>
         <name>SectionToStr</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::SectionToStr</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::SectionToStr</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -360,7 +361,7 @@ so what a `section`_ *looks like* is the caller&apos;s business
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="169" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="169" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="169" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="169" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
@@ -379,10 +380,10 @@ so what a `section`_ *looks like* is the caller&apos;s business
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="524" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="524" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="444" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="444" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1aa004d44190a4a6a35fcd1914cdabe252" prot="protected" static="no" mutable="no">
-        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt;</type>
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> * &gt;</type>
         <definition>std::vector&lt;GroupEdit*&gt; AGRemapCore::TemplateFixer::fixSectionEdits</definition>
         <argsstring></argsstring>
         <name>fixSectionEdits</name>
@@ -392,17 +393,17 @@ so what a `section`_ *looks like* is the caller&apos;s business
         <detaileddescription>
 <para><verbatim>embed:rst 
 The edits to run after :cpp:func:`addFixSection`&apos;s sections are in the groups, in order
--- **borrowed**, like :cpp:member:`GIMIFixer::graphGroupEdits` :raw-html:`&lt;br /&gt;`
+-- **borrowed**, like :cpp:member:`MigotoFixer::graphGroupEdits` :raw-html:`&lt;br /&gt;`
 :raw-html:`&lt;br /&gt;`
 
 What it is for: an edit that reads or changes the fix&apos;s own sections, or that has to run
-on every group :cpp:member:`GIMIFixer::graphGroupEdits` made (see
+on every group :cpp:member:`MigotoFixer::graphGroupEdits` made (see
 :cpp:class:`IterGraphGroupEdit`). :cpp:func:`giveUp` empties it
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="538" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="538" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="458" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="458" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1af6788d5f60a2f56df8ab8ef11db9235b" prot="protected" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> *</type>
@@ -421,7 +422,7 @@ The `Z3`_ context the conditions of :cpp:func:`addFixSection`&apos;s sections we
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="547" column="23" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="547" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="467" column="23" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="467" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a78cfb0ef699182832d22b25b1867eb61" prot="protected" static="no" mutable="no">
         <type>bool</type>
@@ -440,7 +441,7 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="561" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="561" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="481" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="481" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a9ab660168d0b1fdd6c032a133024d567" prot="protected" static="no" mutable="yes">
         <type><ref refid="class_a_g_remap_core_1_1_ini_file_fix_context" kindref="compound">IniFileFixContext</ref></type>
@@ -455,7 +456,7 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="566" column="39" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="566" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="486" column="39" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="486" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1af0410b53f9386ca84e2dcd9d1a8ae798" prot="protected" static="no" mutable="no">
         <type>std::string</type>
@@ -470,29 +471,29 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="571" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="571" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="491" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="491" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5ee6baf4220af9c4d3c4e29d9e5f803c" prot="protected" static="no" mutable="no">
-        <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a0984802e6e220309334a6bde2ef0f0ac" kindref="member">GraphGroups</ref> &gt;</type>
-        <definition>std::unique_ptr&lt;GraphGroups&gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::graphGroups_</definition>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1ad04cb7cb0273fe5c78ad04912d31a359" prot="protected" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a51b3d042c18e5eab6e669e75d49031cf" kindref="member">GraphGroups</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;GraphGroups&gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::graphGroups_</definition>
         <argsstring></argsstring>
         <name>graphGroups_</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::graphGroups_</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::graphGroups_</qualifiedname>
         <briefdescription>
-<para>This fixer&apos;s own groups <ndash/> owned, see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab29e16d0a2e7f666bc59150b079b64a7" kindref="member">graphGroups</ref>. </para>
+<para>This fixer&apos;s own groups <ndash/> owned, see <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6e5fc9cb88414406bf70d3f671add597" kindref="member">graphGroups</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="626" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="626" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="626" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="626" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a280d4bdafd151b00b2f0b10061d67c93" prot="protected" static="no" mutable="no">
-        <type>std::vector&lt; tsl::ordered_map&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a55ba66ec457cf085228b3794166dabd1" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4679067d2e786b4077ee89100360a371" kindref="member">ModObjHash</ref> &gt; &gt;</type>
-        <definition>std::vector&lt;tsl::ordered_map&lt;ModObj, std::vector&lt;std::string&gt;, ModObjHash&gt; &gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::preEditSectionNames_</definition>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1ae3567ebaba5e32cd8e1e8b831dbb1f01" prot="protected" static="no" mutable="no">
+        <type>std::vector&lt; tsl::ordered_map&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1aed58693ab27558efde3399d14e991598" kindref="member">ModObjHash</ref> &gt; &gt;</type>
+        <definition>std::vector&lt;tsl::ordered_map&lt;ModObj, std::vector&lt;std::string&gt;, ModObjHash&gt; &gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::preEditSectionNames_</definition>
         <argsstring></argsstring>
         <name>preEditSectionNames_</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::preEditSectionNames_</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::preEditSectionNames_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -511,37 +512,37 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="643" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="643" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="643" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="643" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a20fa330cc7b17baf32d8fe2019f3df26" prot="protected" static="no" mutable="no">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5eac3c432029608e3d161aed56716ceb" kindref="member">FixTargets</ref></type>
-        <definition>FixTargets AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixTargets_</definition>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a5eb975921d9c3c346ca0b4db94793ec9" prot="protected" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" kindref="member">FixTargets</ref></type>
+        <definition>FixTargets AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixTargets_</definition>
         <argsstring></argsstring>
         <name>fixTargets_</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::fixTargets_</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::fixTargets_</qualifiedname>
         <briefdescription>
-<para>Where each group of the last <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2d333cb908e828d8d82fa45c73431fd7" kindref="member">fixImpl</ref> was written <ndash/> see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a9139ad401288080bf8bc95da585f6634" kindref="member">fixTargets</ref>. </para>
+<para>Where each group of the last <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a4270e49bf6a83fe5c20f20a5fa217161" kindref="member">fixImpl</ref> was written <ndash/> see <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a1b12207c26390c12c865044298460ba6" kindref="member">fixTargets</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="648" column="24" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="648" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="648" column="24" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="648" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a1cec0133b1b43cbdedc741e848f8f33d" prot="protected" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a85aadd3e37f5dfb785e158dec760ed6f" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
-        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixedContents_</definition>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixedContents_</definition>
         <argsstring></argsstring>
         <name>fixedContents_</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::fixedContents_</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::fixedContents_</qualifiedname>
         <briefdescription>
-<para>The finished text of each group of the last <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2d333cb908e828d8d82fa45c73431fd7" kindref="member">fixImpl</ref> <ndash/> see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a8932760b0afad16b510b9b3c2e1526f2" kindref="member">fixedContents</ref>. </para>
+<para>The finished text of each group of the last <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a4270e49bf6a83fe5c20f20a5fa217161" kindref="member">fixImpl</ref> <ndash/> see <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a5d6ee0b983be20b7580f9657cceb9215" kindref="member">fixedContents</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="653" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="653" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="653" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="653" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -557,7 +558,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="581" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="581" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="501" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="501" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a0a02e7e9e1fe8c2552699d2eb9d44c9d" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_var_take" kindref="compound">GraphVarTake</ref> &gt; &gt;</type>
@@ -571,7 +572,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="582" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="582" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="502" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="502" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1ade5034ab5d2314fbb06390acace94e88" prot="private" static="no" mutable="no">
         <type>std::map&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_create" kindref="compound">GraphCreate</ref>&lt; std::string, std::string &gt; &gt; &gt;</type>
@@ -585,7 +586,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="583" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="583" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="503" column="22" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="503" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1aed1578cce3e4af47a3978b810af893a0" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -599,7 +600,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="584" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="584" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="504" column="25" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="504" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a1c8789814df39bd24cb2a286d91c5f1b" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -614,7 +615,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="585" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="585" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="505" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="505" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a0be54ceaeea2db488acaacb8276373e9" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_group_remove" kindref="compound">GraphGroupRemove</ref>&lt; std::string, std::string &gt;</type>
@@ -628,7 +629,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="586" column="30" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="586" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="506" column="30" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="506" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_template_fixer_1a32e5c6f80b1f53b4d0f84e0037dfccda" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -643,35 +644,35 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="589" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="589" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="509" column="18" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="509" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a22ec644e8c770afb76a76fe863aaba06" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a03773f7b2ea87fb6a319c032ed08b2e1" prot="private" static="no" mutable="no">
         <type>FixerConfig</type>
-        <definition>FixerConfig AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::config_</definition>
+        <definition>FixerConfig AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::config_</definition>
         <argsstring></argsstring>
         <name>config_</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::config_</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::config_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="656" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="656" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="656" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="656" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5d0dfeb103f4fbb2857e8758f379a8aa" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a679d8d279e4babc9e42cd1e04ce7d230" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
-        <definition>std::vector&lt;std::shared_ptr&lt;void&gt; &gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::keptAlive_</definition>
+        <definition>std::vector&lt;std::shared_ptr&lt;void&gt; &gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::keptAlive_</definition>
         <argsstring></argsstring>
         <name>keptAlive_</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::keptAlive_</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::keptAlive_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="657" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="657" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="657" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="657" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -792,7 +793,7 @@ The parser that read the ``.ini`` file -- **borrowed**, nullable. Its
 <para><verbatim>embed:rst 
 THE FIX&apos;S OWN SECTIONS (#addFixSection), as variables. A step&apos;s RESULT -- a :cpp:class:`GraphVarApply`&apos;s decision,
 a :cpp:class:`GraphCollect`&apos;s rows -- is filed in the parser&apos;s parse data (:cpp:func:`IniParseData::variables`)
-as :cpp:class:`GIMIFixer` files it, so a later step reads it and a step gated on it (``onlyWhen``) runs by it
+as :cpp:class:`MigotoFixer` files it, so a later step reads it and a step gated on it (``onlyWhen``) runs by it
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
@@ -800,7 +801,7 @@ as :cpp:class:`GIMIFixer` files it, so a later step reads it and a step gated on
         <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="172" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="130" bodyend="132"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a9f433572c198e34e87fc80019f587dcf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt;</type>
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> * &gt;</type>
         <definition>std::vector&lt; TemplateFixer::GroupEdit * &gt; AGRemapCore::TemplateFixer::list</definition>
         <argsstring>()</argsstring>
         <name>list</name>
@@ -809,11 +810,11 @@ as :cpp:class:`GIMIFixer` files it, so a later step reads it and a step gated on
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-THE FIXER&apos;S WHOLE LIST, in the order it runs: :cpp:member:`GIMIFixer::graphGroupEdits`, then the step
+THE FIXER&apos;S WHOLE LIST, in the order it runs: :cpp:member:`MigotoFixer::graphGroupEdits`, then the step
 named ``fixSections`` -- which puts the sections #addFixSection added into the groups, one graph per
 group (a :cpp:class:`GraphCreate`) -- and one step per kind of section (#addFixSection with a kind), each
 adding its kind&apos;s to that graph, then :cpp:member:`fixSectionEdits`, the steps that read or change
-those sections. Once #withList has replaced the list, it is :cpp:member:`GIMIFixer::graphGroupEdits`
+those sections. Once #withList has replaced the list, it is :cpp:member:`MigotoFixer::graphGroupEdits`
 alone. The steps are **borrowed** from the fixer
 </verbatim></para>
 <para><simplesect kind="return"><para>The steps </para>
@@ -831,7 +832,7 @@ alone. The steps are **borrowed** from the fixer
         <name>setList</name>
         <qualifiedname>AGRemapCore::TemplateFixer::setList</qualifiedname>
         <param>
-          <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt;</type>
+          <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> * &gt;</type>
           <declname>steps</declname>
         </param>
         <briefdescription>
@@ -858,7 +859,7 @@ run. A fixer that gave up keeps its list
         <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="199" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="134" bodyend="141"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a3256111b33c84e55b8b74f912d56023e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> *</type>
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> *</type>
         <definition>TemplateFixer::GroupEdit * AGRemapCore::TemplateFixer::fixSectionsStep</definition>
         <argsstring>(const std::string &amp;kind=&quot;&quot;)</argsstring>
         <name>fixSectionsStep</name>
@@ -890,14 +891,14 @@ or, given a kind, the step that adds that kind&apos;s after them, named for the 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="212" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="326" bodyend="353"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="212" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="285" bodyend="312"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1adba2efad110ec564487d149769f6be11" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a2d4fe579ad92368ddeb5381add810e44" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::keepAlive</definition>
+        <definition>void AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::keepAlive</definition>
         <argsstring>(std::shared_ptr&lt; void &gt; object)</argsstring>
         <name>keepAlive</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::keepAlive</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::keepAlive</qualifiedname>
         <param>
           <type>std::shared_ptr&lt; void &gt;</type>
           <declname>object</declname>
@@ -922,14 +923,14 @@ was built by someone else (a user&apos;s list, :cpp:func:`TemplateFixer::withLis
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="226" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="226" bodyend="228"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="226" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="226" bodyend="228"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a354493b8b21dc43a261a6885b1b39950" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aeec8c9ee49d5ed873de7d3cc190568ec" kindref="member">Context</ref> *</type>
-        <definition>Context * AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ctx</definition>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a2afac09b0496e0a4c819d0f8fdae0b0d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a267b5153ebf257d07df5fc3f344b37d9" kindref="member">Context</ref> *</type>
+        <definition>Context * AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::ctx</definition>
         <argsstring>() const</argsstring>
         <name>ctx</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::ctx</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::ctx</qualifiedname>
         <briefdescription>
 <para>The <computeroutput>.ini</computeroutput> file being fixed <ndash/> borrowed, see the constructor. </para>
         </briefdescription>
@@ -937,16 +938,16 @@ was built by someone else (a user&apos;s list, :cpp:func:`TemplateFixer::withLis
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="384" column="21"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="384" column="21"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ae2c624a14d5c090257cba4e57d62a9a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a96a3b10413362f22876e327cc300f5fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::setCtx</definition>
+        <definition>void AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::setCtx</definition>
         <argsstring>(Context *ctx)</argsstring>
         <name>setCtx</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::setCtx</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::setCtx</qualifiedname>
         <param>
-          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aeec8c9ee49d5ed873de7d3cc190568ec" kindref="member">Context</ref> *</type>
+          <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a267b5153ebf257d07df5fc3f344b37d9" kindref="member">Context</ref> *</type>
           <declname>ctx</declname>
         </param>
         <briefdescription>
@@ -956,14 +957,14 @@ was built by someone else (a user&apos;s list, :cpp:func:`TemplateFixer::withLis
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="389" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="389" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab29e16d0a2e7f666bc59150b079b64a7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a0984802e6e220309334a6bde2ef0f0ac" kindref="member">GraphGroups</ref> *</type>
-        <definition>GraphGroups * AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::graphGroups</definition>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a6e5fc9cb88414406bf70d3f671add597" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a51b3d042c18e5eab6e669e75d49031cf" kindref="member">GraphGroups</ref> *</type>
+        <definition>GraphGroups * AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::graphGroups</definition>
         <argsstring>() const</argsstring>
         <name>graphGroups</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::graphGroups</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::graphGroups</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -973,14 +974,14 @@ This fixer&apos;s own groups -- ``nullptr`` until the first #getFix builds them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="397" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="397" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aab3dbcce5dbd3bdc54955640acc728e5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a46c754eea5983f2b39296bb4cebaf6d4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const FixerConfig &amp;</type>
-        <definition>const FixerConfig &amp; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::config</definition>
+        <definition>const FixerConfig &amp; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::config</definition>
         <argsstring>() const</argsstring>
         <name>config</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::config</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::config</qualifiedname>
         <briefdescription>
 <para>The .ini-domain customization points this instance uses. </para>
         </briefdescription>
@@ -988,14 +989,14 @@ This fixer&apos;s own groups -- ``nullptr`` until the first #getFix builds them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="402" column="31"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="402" column="31"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a9139ad401288080bf8bc95da585f6634" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5eac3c432029608e3d161aed56716ceb" kindref="member">FixTargets</ref> &amp;</type>
-        <definition>const FixTargets &amp; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixTargets</definition>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a1b12207c26390c12c865044298460ba6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" kindref="member">FixTargets</ref> &amp;</type>
+        <definition>const FixTargets &amp; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixTargets</definition>
         <argsstring>() const</argsstring>
         <name>fixTargets</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::fixTargets</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::fixTargets</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1011,14 +1012,14 @@ would otherwise get a ``RemapFix`` copy that declares its hashes a second time
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="416" column="30"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="416" column="30"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a8932760b0afad16b510b9b3c2e1526f2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a5d6ee0b983be20b7580f9657cceb9215" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::string &gt; &amp;</type>
-        <definition>const std::vector&lt; std::string &gt; &amp; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixedContents</definition>
+        <definition>const std::vector&lt; std::string &gt; &amp; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixedContents</definition>
         <argsstring>() const</argsstring>
         <name>fixedContents</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::fixedContents</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::fixedContents</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1033,14 +1034,14 @@ necessarily drops those
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="429" column="31"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="429" column="31"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af09d678281a7085fe5bf84d970f8fcca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a859dda920bf78f3b3677cecc84011a0e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
-        <definition>std::vector&lt; std::string &gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::getModsToFix</definition>
+        <definition>std::vector&lt; std::string &gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::getModsToFix</definition>
         <argsstring>() const</argsstring>
         <name>getModsToFix</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::getModsToFix</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::getModsToFix</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1051,14 +1052,14 @@ The mods to fix to -- #modsToFix when it was set explicitly, otherwise whatever 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="438" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="438" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a7f7530373bbe67640f73148937563055" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a6e8fc5ac648842e9fd562e5d291e2415" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::clear</definition>
+        <definition>void AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::clear</definition>
         <argsstring>() override</argsstring>
         <name>clear</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::clear</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::clear</qualifiedname>
         <briefdescription>
 <para>Drops this fixer&apos;s groups. </para>
         </briefdescription>
@@ -1066,16 +1067,16 @@ The mods to fix to -- #modsToFix when it was set explicitly, otherwise whatever 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="443" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="443" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a7b7ca3c58f9e764065c856ab9b78462c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5eac3c432029608e3d161aed56716ceb" kindref="member">FixTargets</ref></type>
-        <definition>virtual FixTargets AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::getFix</definition>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1aa28ec9d4362431e35aa7cc459312e9d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" kindref="member">FixTargets</ref></type>
+        <definition>virtual FixTargets AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::getFix</definition>
         <argsstring>(ParseData &amp;parseData, bool onlyEditObjGraphs=false)</argsstring>
         <name>getFix</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::getFix</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::getFix</qualifiedname>
         <param>
-          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2ea43bd3e033adcfd162ba40f5d5c38a" kindref="member">ParseData</ref> &amp;</type>
+          <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a3506c595ba882ead5b143c0a9e33d9a3" kindref="member">ParseData</ref> &amp;</type>
           <declname>parseData</declname>
         </param>
         <param>
@@ -1111,20 +1112,20 @@ what a #prevFixer is run with. **Default**: ``false``
 </parameterdescription>
 </parameteritem>
 </parameterlist>
-<simplesect kind="return"><para>Where each group should be written <ndash/> see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5eac3c432029608e3d161aed56716ceb" kindref="member">FixTargets</ref> </para>
+<simplesect kind="return"><para>Where each group should be written <ndash/> see <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" kindref="member">FixTargets</ref> </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="462" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="462" column="32"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ad6ef77be01a727db3c636fbbf72ed51f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a14d59bb5664ba32aacacb9fddee12431" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::string</type>
-        <definition>virtual std::string AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::groupToStr</definition>
+        <definition>virtual std::string AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::groupToStr</definition>
         <argsstring>(std::size_t groupInd) const</argsstring>
         <name>groupToStr</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::groupToStr</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::groupToStr</qualifiedname>
         <param>
           <type>std::size_t</type>
           <declname>groupInd</declname>
@@ -1157,14 +1158,14 @@ remapped section against what it meant to write here)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="481" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="481" column="33"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a37e315f6fb844029a649ea10c0a902de" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a5bd68b41f642f8c6542a91924fa913fa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::string</type>
-        <definition>virtual std::string AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixKey</definition>
+        <definition>virtual std::string AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixKey</definition>
         <argsstring>(std::size_t groupInd, const std::optional&lt; std::string &gt; &amp;fixedFilePath) const</argsstring>
         <name>fixKey</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::fixKey</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::fixKey</qualifiedname>
         <param>
           <type>std::size_t</type>
           <declname>groupInd</declname>
@@ -1217,14 +1218,14 @@ Where that group will be written, or ``std::nullopt`` when there is nowhere -- s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="510" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="510" column="33"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af06a9cf5f45f8ce1ba6ae512447626a6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a45c153328f19eefcb37fe2e777af2a43" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
-        <definition>std::string AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::labelTargetBlock</definition>
+        <definition>std::string AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::labelTargetBlock</definition>
         <argsstring>(const std::string &amp;content) const</argsstring>
         <name>labelTargetBlock</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::labelTargetBlock</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::labelTargetBlock</qualifiedname>
         <param>
           <type>const std::string &amp;</type>
           <declname>content</declname>
@@ -1256,14 +1257,14 @@ more than one target to tell apart. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="529" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="529" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2b1221020a6bee72fe0271eda1ef27f0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a97c974fb5766766c570c7f9e22d44d91" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::string &gt;</type>
-        <definition>std::unordered_set&lt; std::string &gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::touchedSectionNames</definition>
+        <definition>std::unordered_set&lt; std::string &gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::touchedSectionNames</definition>
         <argsstring>() const</argsstring>
         <name>touchedSectionNames</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::touchedSectionNames</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::touchedSectionNames</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1289,7 +1290,7 @@ only the remap. Empty until #graphGroups has been built
    * any whose mod object carries :cpp:member:`IniKeywords::Remap` in *either* half of
      its ``(component, object)`` name, matched anywhere in it and case-insensitively.
      That is the same convention
-     :cpp:func:`GIMIParser::classifyByTextureOverrideName` uses to refuse to classify
+     :cpp:func:`MigotoParser::classifyByTextureOverrideName` uses to refuse to classify
      a `section`_ this software already wrote: such a mod object is the *output* of a
      remap, not part of the original mod, so hiding it would hide the fix
 
@@ -1300,14 +1301,14 @@ only the remap. Empty until #graphGroups has been built
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="564" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="564" column="32"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a0c9c06898d7ceb9f601b86463242c32d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a3531d8f2f7517bb6ca2bada43499ded1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::string &gt;</type>
-        <definition>std::unordered_set&lt; std::string &gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::hiddenSectionNames</definition>
+        <definition>std::unordered_set&lt; std::string &gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::hiddenSectionNames</definition>
         <argsstring>() const</argsstring>
         <name>hiddenSectionNames</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::hiddenSectionNames</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::hiddenSectionNames</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1325,7 +1326,7 @@ been built
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="580" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="580" column="32"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -1340,7 +1341,7 @@ been built
           <declname>factory</declname>
         </param>
         <param>
-          <type>std::function&lt; std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt;(<ref refid="class_a_g_remap_core_1_1_template_fixer_1a6c1a1b103e327c0e0b14427a54999b37" kindref="member">TemplateFixer</ref> &amp;fixer, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt; steps)&gt;</type>
+          <type>std::function&lt; std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> * &gt;(<ref refid="class_a_g_remap_core_1_1_template_fixer_1a6c1a1b103e327c0e0b14427a54999b37" kindref="member">TemplateFixer</ref> &amp;fixer, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> * &gt; steps)&gt;</type>
           <declname>rewrite</declname>
         </param>
         <briefdescription>
@@ -1485,252 +1486,6 @@ The text of the `section`_ :cpp:func:`makeSection` builds, rendered by
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="274" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="82" bodyend="85"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1af5d0855b00478d949963e4c229da48cf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool AGRemapCore::TemplateFixer::isFixLibraryCall</definition>
-        <argsstring>(const std::string &amp;value)</argsstring>
-        <name>isFixLibraryCall</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::isFixLibraryCall</qualifiedname>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>value</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Whether a ``run =`` value calls one of the fix libraries every remapped draw re-issues --
-:cpp:member:`IniKeywords::ORFixPath` or :cpp:member:`IniKeywords::NNFixPath` -- matched
-case-insensitively, as 3dmigoto matches a command list&apos;s path
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>value</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The <computeroutput>run =</computeroutput> value </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="286" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="240" bodyend="243"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a5fece9ab9c356a10bc9db96f155b9701" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; std::string &gt;</type>
-        <definition>std::vector&lt; std::string &gt; AGRemapCore::TemplateFixer::reflectionKeys</definition>
-        <argsstring>()</argsstring>
-        <name>reflectionKeys</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::reflectionKeys</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The keys of GIMI&apos;s old reflection support: ``$CharacterIB`` and ``ResourceRef&lt;Obj&gt;&lt;Role&gt;``, for each of the
-``Head`` / ``Body`` / ``Dress`` / ``Extra`` objects and the ``Diffuse`` / ``LightMap`` / ``NormalMap`` roles. A
-pre-ORFix mod writes them beside an object&apos;s bindings for a global shader regex of its own, and they name the
-SOURCE&apos;s objects, so a remapped section carried with them aims that shader at the wrong draws: every remap
-removes them
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="298" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="245" bodyend="253"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1aecb96e39b48a4448ee68994e99a0758c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string AGRemapCore::TemplateFixer::faceLightMapReg</definition>
-        <argsstring>()</argsstring>
-        <name>faceLightMapReg</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::faceLightMapReg</qualifiedname>
-        <briefdescription>
-<para>Where GI 6.x&apos;s face shader reads a face&apos;s light map, <computeroutput>ps-t0</computeroutput> <ndash/> and where a face in the older order binds its diffuse (<ref refid="class_a_g_remap_core_1_1_template_fixer_1a5d7477a2afb8f6ef8cb7910011dfd12a" kindref="member">faceMoves</ref>). </para>
-        </briefdescription>
-        <detaileddescription>
-<para>A register of the face shader, not of the fix libraries&apos; layout (a face draw calls no fix library) </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="305" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="255" bodyend="257"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1ae30d3b2ae4b2f550e2f069dad3b9f825" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string AGRemapCore::TemplateFixer::faceDiffuseReg</definition>
-        <argsstring>()</argsstring>
-        <name>faceDiffuseReg</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::faceDiffuseReg</qualifiedname>
-        <briefdescription>
-<para>Where GI 6.x&apos;s face shader reads a face&apos;s diffuse, <computeroutput>ps-t1</computeroutput> <ndash/> the register <ref refid="class_a_g_remap_core_1_1_template_fixer_1a5d7477a2afb8f6ef8cb7910011dfd12a" kindref="member">faceMoves</ref> swaps with <ref refid="class_a_g_remap_core_1_1_template_fixer_1aecb96e39b48a4448ee68994e99a0758c" kindref="member">faceLightMapReg</ref> for a face in the older order. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>A register of the face shader, as <ref refid="class_a_g_remap_core_1_1_template_fixer_1aecb96e39b48a4448ee68994e99a0758c" kindref="member">faceLightMapReg</ref> is </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="311" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="259" bodyend="261"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a5d7477a2afb8f6ef8cb7910011dfd12a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool AGRemapCore::TemplateFixer::faceMoves</definition>
-        <argsstring>(const std::vector&lt; GraphCollectRow&lt;&gt; &gt; &amp;rows, const std::pair&lt; std::string, std::string &gt; &amp;face, const std::string &amp;faceReg)</argsstring>
-        <name>faceMoves</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::faceMoves</qualifiedname>
-        <param>
-          <type>const std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt;&gt; &gt; &amp;</type>
-          <declname>rows</declname>
-        </param>
-        <param>
-          <type>const std::pair&lt; std::string, std::string &gt; &amp;</type>
-          <declname>face</declname>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>faceReg</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Whether a mod&apos;s face is in GI&apos;s older order, its diffuse at ``ps-t0`` where GI 6.x reads the face&apos;s light map,
-so the fix swaps ``ps-t0`` with ``faceReg`` -- the face binds a diffuse at ``ps-t0`` (by its resource&apos;s name), or
-binds nothing at ``faceReg`` (an older face of one texture). A face already in the 6.x order (its light map at
-``ps-t0``, its diffuse at ``faceReg``) stays, and so does a face with nothing at ``ps-t0`` or a ``faceReg`` that is
-empty or ``ps-t0``
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>rows</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>What a collect filed for the mod&apos;s objects (:cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_graph_collect" kindref="compound">GraphCollect</ref></computeroutput>) </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>face</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The face&apos;s mod object </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>faceReg</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Where the target reads the face&apos;s diffuse </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="327" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="263" bodyend="271"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a9124aee61a56e7d7035c1864612a6cb8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::string</type>
-        <definition>std::string AGRemapCore::TemplateFixer::texFxGuardSection</definition>
-        <argsstring>(const std::string &amp;name, const std::string &amp;hash, const std::string &amp;firstIndex)</argsstring>
-        <name>texFxGuardSection</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::texFxGuardSection</qualifiedname>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>name</declname>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>hash</declname>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>firstIndex</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The text of a `section`_ that withdraws a `TexFx`_ request for one draw the fix leaves
-to the game: ``$\TexFx\use_default_shader = -1`` on that draw&apos;s ``hash`` and
-``match_first_index``
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>name</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The <computeroutput>section</computeroutput>_&apos;s name </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>hash</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The draw&apos;s <computeroutput>hash</computeroutput> </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>firstIndex</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The draw&apos;s <computeroutput>match_first_index</computeroutput> </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="342" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="277" bodyend="279"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1abb13cbd4ee4aba07cb83ba6fb9d8c134" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_template_fixer_1a447dbeeaabe0228a59ce92b6584e3924" kindref="member">KVPs</ref></type>
-        <definition>TemplateFixer::KVPs AGRemapCore::TemplateFixer::texFxGuardKeys</definition>
-        <argsstring>(const std::string &amp;hash, const std::string &amp;firstIndex)</argsstring>
-        <name>texFxGuardKeys</name>
-        <qualifiedname>AGRemapCore::TemplateFixer::texFxGuardKeys</qualifiedname>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>hash</declname>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>firstIndex</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The lines of the `section`_ :cpp:func:`texFxGuardSection` writes: ``hash``, ``match_first_index`` and
-``$\TexFx\use_default_shader = -1``
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>hash</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The draw&apos;s <computeroutput>hash</computeroutput> </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>firstIndex</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The draw&apos;s <computeroutput>match_first_index</computeroutput> </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="354" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="273" bodyend="275"/>
-      </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a465abdf8216baddd56068c301c7961d9" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
@@ -1746,7 +1501,7 @@ The lines of the `section`_ :cpp:func:`texFxGuardSection` writes: ``hash``, ``ma
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="360" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="360" bodyend="362"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="280" column="32" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="280" bodyend="282"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1ad1330a6652783cf8e79dae68ddb2c7ea" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1754,7 +1509,7 @@ The lines of the `section`_ :cpp:func:`texFxGuardSection` writes: ``hash``, ``ma
         <argsstring>(const std::string &amp;modName) override</argsstring>
         <name>applyGraphGroupEdits</name>
         <qualifiedname>AGRemapCore::TemplateFixer::applyGraphGroupEdits</qualifiedname>
-        <reimplements refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a1ed24fea6441ec0ece5d87bd19f6987b">applyGraphGroupEdits</reimplements>
+        <reimplements refid="class_a_g_remap_core_1_1_migoto_fixer_1a33b00bc91f29b90d624513174b077649">applyGraphGroupEdits</reimplements>
         <param>
           <type>const std::string &amp;</type>
           <declname>modName</declname>
@@ -1783,7 +1538,7 @@ file&apos;s registered downloads
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="377" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="87" bodyend="114"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="297" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="87" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1adb5666b3659ce2be2cd5ed3f21e469b8" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1801,7 +1556,7 @@ nothing for the ``.ini`` file, and #hasGivenUp answers ``true``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="386" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="162" bodyend="168"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="306" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="162" bodyend="168"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a183b6c6de40c4298220e46cf207c961f" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1830,7 +1585,7 @@ nothing for the ``.ini`` file, and #hasGivenUp answers ``true``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="393" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="355" bodyend="358"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="313" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="314" bodyend="317"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a6b74654c01b7de93858b732554926d60" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
@@ -1845,7 +1600,7 @@ nothing for the ``.ini`` file, and #hasGivenUp answers ``true``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="398" column="27" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="177" bodyend="180"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="318" column="27" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="177" bodyend="180"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a733cbee06612af9dcbc7929d255b2e03" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1867,7 +1622,7 @@ of &apos;name&apos; for :cpp:member:`toModName_`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="407" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="182" bodyend="184"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="327" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="182" bodyend="184"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a0f1b0b58b25332e9604212798c9124c2" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1908,7 +1663,7 @@ of &apos;name&apos; for :cpp:member:`toModName_`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="415" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="186" bodyend="199"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="335" column="25" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="186" bodyend="199"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a8f1387e3e521c1000eb9a27ad55b2b23" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_rename" kindref="compound">GraphRename</ref>&lt; std::string, std::string &gt; &gt;</type>
@@ -1953,7 +1708,7 @@ to what &apos;wrap&apos; makes of the old name and that one
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="427" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="201" bodyend="226"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="347" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="201" bodyend="226"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a0b0c42176e6a6634f8bd9f067142edd7" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_reg_asset_remap" kindref="compound">RegAssetRemap</ref>&lt; std::string, std::string &gt; &gt;</type>
@@ -2023,7 +1778,7 @@ The :cpp:class:`RegAssetRemap` of a section&apos;s ``hash`` from &apos;fromName&
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="442" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="228" bodyend="238"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="362" column="29" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="228" bodyend="238"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a40840bf4a5084d9627dbc1e3339af2b5" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2049,7 +1804,7 @@ section on a draw the mod has none for -- to the ``.ini`` file the fix renders
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 The sections go into the groups as ONE graph per group (see :cpp:class:`GraphCreate`),
-after every :cpp:member:`GIMIFixer::graphGroupEdits` entry has run and before
+after every :cpp:member:`MigotoFixer::graphGroupEdits` entry has run and before
 :cpp:member:`fixSectionEdits`, so an edit run there reads and changes them as it does
 the mod&apos;s own. A section the group already renders with the same name and text is written
 once :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
@@ -2079,7 +1834,7 @@ its watching sections and nothing else
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="468" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="289" bodyend="291"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="388" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="248" bodyend="250"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a309f89fb45809aefea88b8e5d0a321dd" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2137,7 +1892,7 @@ replaces one kind of the fix&apos;s sections (its hide sections, say) as one ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="482" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="300" bodyend="305"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="402" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="259" bodyend="264"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a13a3157aae10f3909a681d8116f21246" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2169,16 +1924,16 @@ its choosing whichever it writes first. A kind given no section is a step that w
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="493" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="307" bodyend="320"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="413" column="18" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="266" bodyend="279"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a1f6eaa19989d9767e8d3ef350c636bb6" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> *</type>
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> *</type>
         <definition>TemplateFixer::GroupEdit * AGRemapCore::TemplateFixer::takeFixSections</definition>
         <argsstring>(const ModObj &amp;graph, std::vector&lt; std::string &gt; sections, const std::string &amp;comment=&quot;&quot;, bool inPlace=false)</argsstring>
         <name>takeFixSections</name>
         <qualifiedname>AGRemapCore::TemplateFixer::takeFixSections</qualifiedname>
         <param>
-          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a55ba66ec457cf085228b3794166dabd1" kindref="member">ModObj</ref> &amp;</type>
+          <type>const <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" kindref="member">ModObj</ref> &amp;</type>
           <declname>graph</declname>
         </param>
         <param>
@@ -2199,7 +1954,7 @@ its choosing whichever it writes first. A kind given no section is a step that w
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-An edit for :cpp:member:`GIMIFixer::graphGroupEdits` that makes `sections`_ an earlier
+An edit for :cpp:member:`MigotoFixer::graphGroupEdits` that makes `sections`_ an earlier
 edit built in a graph into the fix&apos;s own: each named `section`_ of graph &apos;graph&apos; goes to
 :cpp:func:`addFixSection`, and the graph is removed :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
@@ -2250,14 +2005,14 @@ before it and before the ones added after it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="518" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="170" bodyend="175"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="438" column="23" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="170" bodyend="175"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4a8599309d747e4d2800778803df0bd9" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a237389958e4dd2a29f7d58fde65957ed" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::snapshotPreEditSectionNames</definition>
+        <definition>void AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::snapshotPreEditSectionNames</definition>
         <argsstring>()</argsstring>
         <name>snapshotPreEditSectionNames</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::snapshotPreEditSectionNames</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::snapshotPreEditSectionNames</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2273,16 +2028,16 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="613" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="613" column="18"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2d333cb908e828d8d82fa45c73431fd7" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a697c7277e73024af055a2164acf0cd99" kindref="member">FixResult</ref></type>
-        <definition>FixResult AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixImpl</definition>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a4270e49bf6a83fe5c20f20a5fa217161" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a683175c8f8614eb771da90434e562035" kindref="member">FixResult</ref></type>
+        <definition>FixResult AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::fixImpl</definition>
         <argsstring>(ParseData &amp;parseData, bool keepBackup, bool fixOnly, bool hideOrig, bool withBoilerPlate, bool withSrc, IniFixingContext fixingCtx) override</argsstring>
         <name>fixImpl</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::fixImpl</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::fixImpl</qualifiedname>
         <param>
-          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2ea43bd3e033adcfd162ba40f5d5c38a" kindref="member">ParseData</ref> &amp;</type>
+          <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a3506c595ba882ead5b143c0a9e33d9a3" kindref="member">ParseData</ref> &amp;</type>
           <declname>parseData</declname>
         </param>
         <param>
@@ -2315,7 +2070,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="615" column="23"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="615" column="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-func">
@@ -2336,7 +2091,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="552" column="42" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="322" bodyend="324"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="472" column="42" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="281" bodyend="283"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -2352,7 +2107,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="576" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="281" bodyend="283"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="496" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="240" bodyend="242"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a4a9689132a7d25dede27525e5b35df37" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2370,7 +2125,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="577" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="285" bodyend="287"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="497" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="244" bodyend="246"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a8284d6e5f07a0f8da6475aedd805ae01" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2392,16 +2147,16 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="578" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="293" bodyend="298"/>
+        <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="498" column="32" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="252" bodyend="257"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aef6dedcf6548f3ee419093a4f87e008e" prot="public" static="no" mutable="no">
-        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" kindref="member">GroupEdit</ref> * &gt;</type>
-        <definition>std::vector&lt;GroupEdit*&gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::graphGroupEdits</definition>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a8e319ac848cf444315064d37b4c2258d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" kindref="member">GroupEdit</ref> * &gt;</type>
+        <definition>std::vector&lt;GroupEdit*&gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::graphGroupEdits</definition>
         <argsstring></argsstring>
         <name>graphGroupEdits</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::graphGroupEdits</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::graphGroupEdits</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2412,29 +2167,29 @@ borrowed, not owned
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="215" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="215" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="215" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="215" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a69dae513284d257e88c97583cd3db751" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a81fffb15ed1c2a8c367f492be37126a7" prot="public" static="no" mutable="no">
         <type>std::optional&lt; std::vector&lt; std::string &gt; &gt;</type>
-        <definition>std::optional&lt;std::vector&lt;std::string&gt; &gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::modsToFix</definition>
+        <definition>std::optional&lt;std::vector&lt;std::string&gt; &gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::modsToFix</definition>
         <argsstring></argsstring>
         <name>modsToFix</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::modsToFix</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::modsToFix</qualifiedname>
         <briefdescription>
-<para>The mods to fix to, or <computeroutput>std::nullopt</computeroutput> to ask the <computeroutput>.ini</computeroutput> file <ndash/> see <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af09d678281a7085fe5bf84d970f8fcca" kindref="member">getModsToFix</ref>. </para>
+<para>The mods to fix to, or <computeroutput>std::nullopt</computeroutput> to ask the <computeroutput>.ini</computeroutput> file <ndash/> see <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a859dda920bf78f3b3677cecc84011a0e" kindref="member">getModsToFix</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="233" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="233" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="233" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="233" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab7ebcd6914b22794cef0bb9f2027d854" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1ac61185921a788bc150acaae6401bd01d" prot="public" static="no" mutable="no">
         <type>std::string</type>
-        <definition>std::string AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::copyPreamble</definition>
+        <definition>std::string AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::copyPreamble</definition>
         <argsstring></argsstring>
         <name>copyPreamble</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::copyPreamble</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::copyPreamble</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2457,14 +2212,14 @@ itself is the quieter default, and a caller that wants the explanation opts in.
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="254" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="254" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="254" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="254" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a7e99fb87264ff2ce673f66060718e1fa" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a99412542205470ef0f166134e6384ff5" prot="public" static="no" mutable="no">
         <type>std::string</type>
-        <definition>std::string AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSections</definition>
+        <definition>std::string AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSections</definition>
         <argsstring></argsstring>
         <name>appendedSections</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::appendedSections</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::appendedSections</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2488,14 +2243,14 @@ section name lands in the file twice
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="276" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="276" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="276" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="276" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab2d7352d45fbd615b8ebae72d5aff841" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a95023fd26daaa30ede2efd16212184bc" prot="public" static="no" mutable="no">
         <type>bool</type>
-        <definition>bool AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSectionsInCopies</definition>
+        <definition>bool AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSectionsInCopies</definition>
         <argsstring></argsstring>
         <name>appendedSectionsInCopies</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::appendedSectionsInCopies</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::appendedSectionsInCopies</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2510,14 +2265,14 @@ body part is drawn with the FIRST claimant&apos;s textures. **Default**: ``false
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="289" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="289" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="289" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="289" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af242f039784066ef408ad35d5c0e92a2" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a17a5e719f8531d1d9d373ac5998ab715" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::size_t, std::string &gt;</type>
-        <definition>std::map&lt;std::size_t, std::string&gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSectionsPerGroup</definition>
+        <definition>std::map&lt;std::size_t, std::string&gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSectionsPerGroup</definition>
         <argsstring></argsstring>
         <name>appendedSectionsPerGroup</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::appendedSectionsPerGroup</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::appendedSectionsPerGroup</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2533,14 +2288,14 @@ slots that other files draw. **Default**: empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="303" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="303" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="303" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="303" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4ddd243e7d800bef749dd3caa68af6a6" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1af844c4bed3dfadc3e2e8c665650a86f6" prot="public" static="no" mutable="no">
         <type>bool</type>
-        <definition>bool AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSectionsDropRepeats</definition>
+        <definition>bool AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::appendedSectionsDropRepeats</definition>
         <argsstring></argsstring>
         <name>appendedSectionsDropRepeats</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::appendedSectionsDropRepeats</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::appendedSectionsDropRepeats</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2555,14 +2310,14 @@ so a real conflict still shows. **Default**: ``false``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="316" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="316" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="316" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="316" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ad73a119abc6ce34cd479aeab07f6793c" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1ae6e6cb198559c153fb39d852951fe340" prot="public" static="no" mutable="no">
         <type>std::unordered_set&lt; std::string &gt;</type>
-        <definition>std::unordered_set&lt;std::string&gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::copyHiddenSectionNames</definition>
+        <definition>std::unordered_set&lt;std::string&gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::copyHiddenSectionNames</definition>
         <argsstring></argsstring>
         <name>copyHiddenSectionNames</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::copyHiddenSectionNames</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::copyHiddenSectionNames</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2577,14 +2332,14 @@ one more remapped section onto a draw the first file already claimed. **Default*
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="329" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="329" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="329" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="329" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4d9123ab804410bcd9ce99afcc4580e2" prot="public" static="no" mutable="no">
-        <type>std::unordered_set&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a55ba66ec457cf085228b3794166dabd1" kindref="member">ModObj</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4679067d2e786b4077ee89100360a371" kindref="member">ModObjHash</ref> &gt;</type>
-        <definition>std::unordered_set&lt;ModObj, ModObjHash&gt; AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::hiddenModObjs</definition>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1aca8d406492a7585fbb8aadc435921264" prot="public" static="no" mutable="no">
+        <type>std::unordered_set&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" kindref="member">ModObj</ref>, <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1aed58693ab27558efde3399d14e991598" kindref="member">ModObjHash</ref> &gt;</type>
+        <definition>std::unordered_set&lt;ModObj, ModObjHash&gt; AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::hiddenModObjs</definition>
         <argsstring></argsstring>
         <name>hiddenModObjs</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::hiddenModObjs</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::hiddenModObjs</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2624,14 +2379,14 @@ in place, so the original three have to go :raw-html:`&lt;br /&gt;` :raw-html:`&
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="367" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="367" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="367" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="367" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a8bbfcfba559d366f4e4e35674affe1b9" prot="public" static="no" mutable="no">
-        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a582e90393e44b4ef49203796dd32e3c6" kindref="member">GIMIFixer</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_base_ini_fixer" kindref="compound">BaseIniFixer</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt; &gt; *</type>
-        <definition>GIMIFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt;&gt;* AGRemapCore::GIMIFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::prevFixer</definition>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1ac2aa084b2ab42221155a4669dbb23850" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a3cd1b75e59fd02aa320b2e0f470e180e" kindref="member">MigotoFixer</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_base_ini_fixer" kindref="compound">BaseIniFixer</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt; &gt; *</type>
+        <definition>MigotoFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt;&gt;* AGRemapCore::MigotoFixer&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;, BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt;::prevFixer</definition>
         <argsstring></argsstring>
         <name>prevFixer</name>
-        <qualifiedname>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;::prevFixer</qualifiedname>
+        <qualifiedname>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;::prevFixer</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -2645,7 +2400,7 @@ outright (a pointer move, not a copy), leaving it empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" line="379" column="23" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GIMIFixer.h" bodystart="379" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="379" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="379" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2656,16 +2411,16 @@ The base of a plain-C++ fixer that fixes one :cpp:class:`AGRemapCore::IniFile` b
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A subclass builds its edits in its constructor and puts them, in the order they run, in
-:cpp:member:`GIMIFixer::graphGroupEdits`. The sections it writes of its own (sections that belong
+:cpp:member:`MigotoFixer::graphGroupEdits`. The sections it writes of its own (sections that belong
 to no mod object) are built as `section`_\ s with :cpp:func:`makeSection` or
-:cpp:func:`renderSection` and handed over through :cpp:member:`GIMIFixer::appendedSections`.
+:cpp:func:`renderSection` and handed over through :cpp:member:`MigotoFixer::appendedSections`.
 This class then supplies what every such fixer needs and none of them is about:
 
 * the fix context: an :cpp:class:`IniFileFixContext` over the parser&apos;s ``.ini`` file, owned here
   and installed as the fixer&apos;s context
 * the section renderer: :cpp:func:`renderIfTemplate`
 * applying the edits: :cpp:func:`applyGraphGroupEdits` hands every edit the REAL ``.ini`` file, so
-  a :cpp:class:`ResRegCollect` can build the resources it collects (the :cpp:class:`GIMIFixer`
+  a :cpp:class:`ResRegCollect` can build the resources it collects (the :cpp:class:`MigotoFixer`
   default hands them ``nullptr``)
 * giving up: :cpp:func:`giveUp` replaces the edit list with one :cpp:class:`GraphGroupRemove`, so
   the fixer writes nothing for the ``.ini`` file rather than the mod&apos;s own sections again under
@@ -2675,14 +2430,20 @@ This class then supplies what every such fixer needs and none of them is about:
 
 .. note::
    `C++`_ only. A fixer built from `Python`_ gets the same behaviour from the bound
-   :cpp:class:`GIMIFixer`, whose `pybind11`_ layer already hands its edits the real `Python`_
+   :cpp:class:`MigotoFixer`, whose `pybind11`_ layer already hands its edits the real `Python`_
    ``IniFile``, so there is nothing of this class for such a fixer to reach
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
-      <node id="2">
-        <label>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;</label>
+      <node id="4">
+        <label>AGRemapCore::GIMIFixer</label>
         <link refid="class_a_g_remap_core_1_1_g_i_m_i_fixer"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_migoto_fixer"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
@@ -2712,12 +2473,6 @@ This class then supplies what every such fixer needs and none of them is about:
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
         <childnode refid="10" relation="usage">
           <edgelabel>runVariables</edgelabel>
-        </childnode>
-      </node>
-      <node id="2">
-        <label>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;</label>
-        <link refid="class_a_g_remap_core_1_1_g_i_m_i_fixer"/>
-        <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
       <node id="10">
@@ -2753,6 +2508,12 @@ This class then supplies what every such fixer needs and none of them is about:
         <label>AGRemapCore::IniFixContext&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_ini_fix_context"/>
       </node>
+      <node id="2">
+        <label>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_migoto_fixer"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="6">
         <label>AGRemapCore::RemapIniFixContext&lt; std::string, std::string &gt;</label>
         <link refid="class_a_g_remap_core_1_1_remap_ini_fix_context"/>
@@ -2785,37 +2546,34 @@ This class then supplies what every such fixer needs and none of them is about:
         <label>BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="76" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="76" bodyend="590"/>
+    <location file="include/AGRemapCore/data/IniFixData/TemplateFixer.h" line="76" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TemplateFixer.h" bodystart="76" bodyend="510"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a40840bf4a5084d9627dbc1e3339af2b5" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>addFixSection</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a309f89fb45809aefea88b8e5d0a321dd" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>addFixSection</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a7e99fb87264ff2ce673f66060718e1fa" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSections</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4ddd243e7d800bef749dd3caa68af6a6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsDropRepeats</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab2d7352d45fbd615b8ebae72d5aff841" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsInCopies</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af242f039784066ef408ad35d5c0e92a2" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsPerGroup</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a99412542205470ef0f166134e6384ff5" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSections</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1af844c4bed3dfadc3e2e8c665650a86f6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsDropRepeats</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a95023fd26daaa30ede2efd16212184bc" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsInCopies</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a17a5e719f8531d1d9d373ac5998ab715" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>appendedSectionsPerGroup</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1ad1330a6652783cf8e79dae68ddb2c7ea" prot="protected" virt="virtual"><scope>AGRemapCore::TemplateFixer</scope><name>applyGraphGroupEdits</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a7e4fad889b2e3541830f297aaab21fda" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>AssetSpecs</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a48836dbabf78fc8353a871dfd4d8cbf3" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Base</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a7f7530373bbe67640f73148937563055" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>clear</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aab3dbcce5dbd3bdc54955640acc728e5" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>config</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a22ec644e8c770afb76a76fe863aaba06" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>config_</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aeec8c9ee49d5ed873de7d3cc190568ec" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Context</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ad73a119abc6ce34cd479aeab07f6793c" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>copyHiddenSectionNames</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab7ebcd6914b22794cef0bb9f2027d854" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>copyPreamble</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a3fa8df9d2cfc70e1bee6e48ec192d7f1" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Core</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1ad005958288ab6f6f3e1a25416edda845" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Base</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a6e8fc5ac648842e9fd562e5d291e2415" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>clear</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a46c754eea5983f2b39296bb4cebaf6d4" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>config</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a03773f7b2ea87fb6a319c032ed08b2e1" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>config_</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a267b5153ebf257d07df5fc3f344b37d9" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Context</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1ae6e6cb198559c153fb39d852951fe340" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>copyHiddenSectionNames</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1ac61185921a788bc150acaae6401bd01d" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>copyPreamble</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1af39b4bea9574d7c1159844a97d9b97d0" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Core</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1ade5034ab5d2314fbb06390acace94e88" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>createEdits_</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a354493b8b21dc43a261a6885b1b39950" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ctx</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a2afac09b0496e0a4c819d0f8fdae0b0d" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ctx</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a9ab660168d0b1fdd6c032a133024d567" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ctx_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a13a3157aae10f3909a681d8116f21246" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>declareFixSectionKinds</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1ae30d3b2ae4b2f550e2f069dad3b9f825" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>faceDiffuseReg</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1aecb96e39b48a4448ee68994e99a0758c" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>faceLightMapReg</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1a5d7477a2afb8f6ef8cb7910011dfd12a" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>faceMoves</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a8932760b0afad16b510b9b3c2e1526f2" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixedContents</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a1cec0133b1b43cbdedc741e848f8f33d" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixedContents_</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1aeb955c2f7277c0cc3cc9a66c872a1a74" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Fixer</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2d333cb908e828d8d82fa45c73431fd7" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixImpl</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a37e315f6fb844029a649ea10c0a902de" prot="public" virt="virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixKey</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a697c7277e73024af055a2164acf0cd99" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>FixResult</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a5d6ee0b983be20b7580f9657cceb9215" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixedContents</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a85aadd3e37f5dfb785e158dec760ed6f" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixedContents_</name></member>
+      <member refid="class_a_g_remap_core_1_1_template_fixer_1a558e667e0568f7ab48541f97aeadfd95" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a4270e49bf6a83fe5c20f20a5fa217161" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixImpl</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a5bd68b41f642f8c6542a91924fa913fa" prot="public" virt="virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixKey</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a683175c8f8614eb771da90434e562035" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>FixResult</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1aa004d44190a4a6a35fcd1914cdabe252" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixSectionEdits</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1aed1578cce3e4af47a3978b810af893a0" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixSectionKinds_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1aefc9b02bedaae3f41b27cde0afd95fbd" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixSectionsGraphId</name></member>
@@ -2825,47 +2583,45 @@ This class then supplies what every such fixer needs and none of them is about:
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a4a9689132a7d25dede27525e5b35df37" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixSectionsVariable</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a8284d6e5f07a0f8da6475aedd805ae01" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixSectionsVariable</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1af6788d5f60a2f56df8ab8ef11db9235b" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixSectionsZ3</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5eac3c432029608e3d161aed56716ceb" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>FixTargets</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a9139ad401288080bf8bc95da585f6634" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixTargets</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a20fa330cc7b17baf32d8fe2019f3df26" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixTargets_</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>FixTargets</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a1b12207c26390c12c865044298460ba6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixTargets</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a5eb975921d9c3c346ca0b4db94793ec9" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixTargets_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1af48872786cba82066a7382199b6a6613" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixVariables</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1aa3323d222dea73a37deb6db5feb65916" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>fixVariables_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a1c8789814df39bd24cb2a286d91c5f1b" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>gaveUp_</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a7b7ca3c58f9e764065c856ab9b78462c" prot="public" virt="virtual"><scope>AGRemapCore::TemplateFixer</scope><name>getFix</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af09d678281a7085fe5bf84d970f8fcca" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>getModsToFix</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a582e90393e44b4ef49203796dd32e3c6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>GIMIFixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1aa28ec9d4362431e35aa7cc459312e9d4" prot="public" virt="virtual"><scope>AGRemapCore::TemplateFixer</scope><name>getFix</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a859dda920bf78f3b3677cecc84011a0e" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>getModsToFix</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1adb5666b3659ce2be2cd5ed3f21e469b8" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>giveUp</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a183b6c6de40c4298220e46cf207c961f" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>giveUp</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aad3455517baa883f0cf6bb55ed1fea62" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Graph</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5464afcc74a1ab38ec3d3cf1c40d0d47" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>GraphGroup</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1aef6dedcf6548f3ee419093a4f87e008e" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>graphGroupEdits</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a0984802e6e220309334a6bde2ef0f0ac" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>GraphGroups</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab29e16d0a2e7f666bc59150b079b64a7" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>graphGroups</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5ee6baf4220af9c4d3c4e29d9e5f803c" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>graphGroups_</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5bcddb1d5c9ab03248f9d3fd3c880870" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>GroupEdit</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ad6ef77be01a727db3c636fbbf72ed51f" prot="public" virt="virtual"><scope>AGRemapCore::TemplateFixer</scope><name>groupToStr</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a7aebc65a705fd39a4a5745c340b38561" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Graph</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1aa1216d8af0626239b3f757b9d9a8c368" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>GraphGroup</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a8e319ac848cf444315064d37b4c2258d" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>graphGroupEdits</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a51b3d042c18e5eab6e669e75d49031cf" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>GraphGroups</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a6e5fc9cb88414406bf70d3f671add597" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>graphGroups</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1ad04cb7cb0273fe5c78ad04912d31a359" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>graphGroups_</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a6a60405c7f9acabea0ace0d0d0f510db" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>GroupEdit</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a14d59bb5664ba32aacacb9fddee12431" prot="public" virt="virtual"><scope>AGRemapCore::TemplateFixer</scope><name>groupToStr</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a05aec703fea29a46c471bdd8c9d54905" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>hasGivenUp</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a0b0c42176e6a6634f8bd9f067142edd7" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>hashRemap</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4d9123ab804410bcd9ce99afcc4580e2" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>hiddenModObjs</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a0c9c06898d7ceb9f601b86463242c32d" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>hiddenSectionNames</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1aca8d406492a7585fbb8aadc435921264" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>hiddenModObjs</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a3531d8f2f7517bb6ca2bada43499ded1" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>hiddenSectionNames</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a6b74654c01b7de93858b732554926d60" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>iniToVersion</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1af5d0855b00478d949963e4c229da48cf" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>isFixLibraryCall</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1adba2efad110ec564487d149769f6be11" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>keepAlive</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a5d0dfeb103f4fbb2857e8758f379a8aa" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>keptAlive_</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a2d4fe579ad92368ddeb5381add810e44" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>keepAlive</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a679d8d279e4babc9e42cd1e04ce7d230" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>keptAlive_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a447dbeeaabe0228a59ce92b6584e3924" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>KVPs</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af06a9cf5f45f8ce1ba6ae512447626a6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>labelTargetBlock</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a45c153328f19eefcb37fe2e777af2a43" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>labelTargetBlock</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a9f433572c198e34e87fc80019f587dcf" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>list</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a32e5c6f80b1f53b4d0f84e0037dfccda" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>listRewritten_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a07c7c4ede1aa254dc6d00f072fcdf254" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>makeSection</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a55ba66ec457cf085228b3794166dabd1" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ModObj</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4679067d2e786b4077ee89100360a371" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ModObjHash</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a69dae513284d257e88c97583cd3db751" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>modsToFix</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a3cd1b75e59fd02aa320b2e0f470e180e" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>MigotoFixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1aed58693ab27558efde3399d14e991598" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ModObjHash</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a81fffb15ed1c2a8c367f492be37126a7" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>modsToFix</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a517168ed813b6b716ed29987a17c326d" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>operator=</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2ea43bd3e033adcfd162ba40f5d5c38a" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ParseData</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a3506c595ba882ead5b143c0a9e33d9a3" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>ParseData</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a465abdf8216baddd56068c301c7961d9" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>parseData</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a280d4bdafd151b00b2f0b10061d67c93" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>preEditSectionNames_</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a8bbfcfba559d366f4e4e35674affe1b9" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>prevFixer</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1a5fece9ab9c356a10bc9db96f155b9701" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>reflectionKeys</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1ae3567ebaba5e32cd8e1e8b831dbb1f01" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>preEditSectionNames_</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1ac2aa084b2ab42221155a4669dbb23850" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>prevFixer</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a733cbee06612af9dcbc7929d255b2e03" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>remapFixName</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a5176870bd4dda8149672a951d4f43538" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>RemapName</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a0f1b0b58b25332e9604212798c9124c2" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>remapName</name></member>
@@ -2876,18 +2632,16 @@ This class then supplies what every such fixer needs and none of them is about:
       <member refid="class_a_g_remap_core_1_1_template_fixer_1ac575d09b495e5748cf36e06e85089bf6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>resEditConfig</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a5456242ace6c7ac2e790482be4381c3c" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>Section</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1ab9175e1806d6e53368634f953072790e" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>sectionRunConfig</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a8173db7e04d0a54256a0557476ddb6c6" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>SectionToStr</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ae2c624a14d5c090257cba4e57d62a9a2" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>setCtx</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1ad9ae2e633addcaa3250c705a56852743" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>SectionToStr</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a96a3b10413362f22876e327cc300f5fe" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>setCtx</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1addcdaa3c79ca7288abc5879f459aea63" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>setList</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4a8599309d747e4d2800778803df0bd9" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>snapshotPreEditSectionNames</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a237389958e4dd2a29f7d58fde65957ed" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>snapshotPreEditSectionNames</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a0a02e7e9e1fe8c2552699d2eb9d44c9d" prot="private" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>takeEdits_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a1f6eaa19989d9767e8d3ef350c636bb6" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>takeFixSections</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a6c1a1b103e327c0e0b14427a54999b37" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>TemplateFixer</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a94dea6ebb916551710b5a02c9ab0e148" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>TemplateFixer</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1abb13cbd4ee4aba07cb83ba6fb9d8c134" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>texFxGuardKeys</name></member>
-      <member refid="class_a_g_remap_core_1_1_template_fixer_1a9124aee61a56e7d7035c1864612a6cb8" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>texFxGuardSection</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1af0410b53f9386ca84e2dcd9d1a8ae798" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>toModName_</name></member>
-      <member refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a2b1221020a6bee72fe0271eda1ef27f0" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>touchedSectionNames</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a97c974fb5766766c570c7f9e22d44d91" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>touchedSectionNames</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a78cfb0ef699182832d22b25b1867eb61" prot="protected" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>withdrawDownloadsOnGiveUp</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a28073233bd25ad257e68b5e8878d9404" prot="public" virt="non-virtual"><scope>AGRemapCore::TemplateFixer</scope><name>withList</name></member>
     </listofallmembers>

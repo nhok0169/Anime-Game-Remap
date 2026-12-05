@@ -629,7 +629,7 @@ namespace AGRemapCore {
              @rst
              The parser for a 6.1-era **Raiden** ``.ini`` file :raw-html:`<br />` :raw-html:`<br />`
 
-             Builds a :cpp:class:`GIMIParser` over four mod objects, classified by a single
+             Builds a :cpp:class:`MigotoParser` over four mod objects, classified by a single
              :cpp:class:`GIMISectionClassifier` in the two ways it supports:
              :raw-html:`<br />` :raw-html:`<br />`
 

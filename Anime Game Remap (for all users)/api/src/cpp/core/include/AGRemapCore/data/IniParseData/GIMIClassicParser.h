@@ -56,39 +56,9 @@ namespace AGRemapCore {
      steps. The fix reads what they leave in the parse data's variables #FilesVar and #AdoptedRefsVar.
      :raw-html:`<br />` :raw-html:`<br />`
 
-     #bindingParser is the earlier list, which binds each recolour in place of its download: kept for the characters a
-     skin is made from, whose split fix (``makeGIMIComponentFixer``) reads the bound recolours and the variables of
-     :cpp:class:`GIMISteps`:
-
-     ==================== ================================================================================================
-     step                 what it does
-     ==================== ================================================================================================
-     readRecolours        the ``this =`` overrides of the character's textures (``RecoloursVar``, #NeedsModelVar,
-                          #OwnOverridesVar)
-     readAdoptions        the objects a linked ``.ini`` draws that this file, which binds the buffers, adopts
-                          (``AdoptedVar``)
-     adopt                each adopted object's `sections`_ copied into its graph
-     everyFile            every game file of the table (#FilesVar)
-     notRecoloured        less a texture a plain recolour replaces
-     notUndrawn           less an object the mod leaves undrawn (it skips the game's draw and has no section for it)
-     notSiblingSupplied   less the model's files, when a linked ``.ini`` binds the buffers
-     notUnneeded          less an object's ib no state of the mod draws without (all its files, if it never draws)
-     noFiles              none, for a file with nothing of the character to remap
-     noRecolours          no recolours, for the same file
-     recolourOnly         whether the file is a recolour, whose downloads ARE the mesh it draws (#RecolourOnlyVar)
-     invent               a `section`_ for each object the mod has none for, referencing its files (#InventedVar)
-     fill                 each game file referenced where the mod leaves it out (``DownloadsVar``)
-     bindPlain            each plain recolour at the top of its object's entry `section`_
-     toggledBound         which toggled recolours replace a download (#ToggledBoundVar)
-     bindToggled          each of those in place of the download, under its own ``if``
-     declareRefs          the linked ``.ini``'s resources this file binds, for the fix to declare (``RefsVar``)
-     skipGameDraw         for a recolour: the game's draw turned off (its ``ib`` skipped)
-     raiseVertexLimit     for a recolour: the vertex limit raised
-     ==================== ================================================================================================
-
      A step that DECIDES is a :cpp:class:`GraphVarApply`, reading and filing the parse data's variables
      (:cpp:func:`IniParseData::variables`); a step that EDITS builds the library's edits (:cpp:class:`RegFillMissing`,
-     :cpp:class:`RegIfTemplateAdd`, :cpp:class:`RegRemove`, :cpp:class:`GraphCreate`) from those variables when it runs.
+     :cpp:class:`RegRemove`, :cpp:class:`GraphCreate`, ...) from those variables when it runs.
      To change a rule, hand :cpp:func:`parser` a rewrite of the list
      @endrst
      */
@@ -334,53 +304,12 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The parse-data variable (a ``bool``) the ``recolourOnly`` step (of #componentParser and #bindingParser) files
+             The parse-data variable (a ``bool``) #componentParser's ``recolourOnly`` step files
              whether the ``.ini`` is a RECOLOUR in: it overrides textures of the character and draws none of its mesh, so
              the downloads ARE the mesh it draws
              @endrst
              */
             static inline const std::string RecolourOnlyVar = "recolourOnly";
-
-            /**
-             * @brief
-             @rst
-             The parse-data variable (a ``bool``) #bindingParser's ``readRecolours`` files whether one of the file's own
-             recolours is of a texture only this character draws -- so a file with nothing else needs the character's model
-             @endrst
-             */
-            static inline const std::string NeedsModelVar = "needsModel";
-
-            /**
-             * @brief The parse-data variable (a ``bool``) #bindingParser's ``readRecolours`` files whether the file overrides any of the character's textures itself
-             */
-            static inline const std::string OwnOverridesVar = "ownOverrides";
-
-            /**
-             * @brief
-             @rst
-             The parse-data variable #bindingParser's ``invent`` step files the downloads of the `sections`_ it invented in, for
-             ``fill`` to leave those objects alone and file after its own: a ``std::vector`` of
-             :cpp:struct:`GIMISteps::Download`
-             @endrst
-             */
-            static inline const std::string InventedVar = "invented";
-
-            /**
-             * @brief
-             @rst
-             The parse-data variable #bindingParser's ``toggledBound`` step files the toggled recolours that replace a download in:
-             a ``std::vector`` of :cpp:struct:`Toggled`
-             @endrst
-             */
-            static inline const std::string ToggledBoundVar = "toggledBound";
-
-            /**
-             * @brief A toggled recolour that replaces a download: the recolour, and the download it replaces
-             */
-            struct Toggled {
-                GIMISteps::Recolour recolour;      //!< the recolour
-                std::string download;              //!< the ``RemapDL`` resource bound at its register before it
-            };
 
             /**
              * @brief
@@ -451,20 +380,6 @@ namespace AGRemapCore {
              @endrst
              */
             static IniParseBuilder::Factory componentParser(Table table, Rewrite rewrite = nullptr);
-
-            /**
-             * @brief
-             @rst
-             The parser of the earlier shape, which binds each recolour in place of the download it replaces (the
-             ``readRecolours`` .. ``raiseVertexLimit`` steps of the class's table): for a character whose fix is a
-             multi-component template (:cpp:func:`makeGIMIComponentFixer`), which reads the bound recolours rather than
-             remapping their hashes
-             @endrst
-             */
-            static IniParseBuilder::Factory bindingParser(Table table, Rewrite rewrite = nullptr);
-
-        private:
-            class Parser;
     };
 }
 

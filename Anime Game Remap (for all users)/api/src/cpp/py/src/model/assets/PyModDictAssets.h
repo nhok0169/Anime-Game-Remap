@@ -131,7 +131,7 @@ std::vector<AGRC::Row<std::string, std::string>> convertRowsOrNestedDict(const p
  'raw' being ``None`` *or* ``UnHashableNone`` (``FixRaidenBoss2.tools.DictTools.UnHashableNone``,
  the whole argument, not an element within it -- resolved lazily via a Python import, see this
  function's own implementation) means "no values given at all" (every position wildcarded) --
- still the documented default for real callers like ``GIMIParser.py``'s
+ still the documented default for real callers like ``MigotoParser.py``'s
  ``hashNonVersionVals``/``indexNonVersionVals`` and ``ModType.py``'s ``getHashRanges``. Otherwise:
 
  * A ``list`` is taken positionally, element-for-element, with ``std::nullopt`` for any position

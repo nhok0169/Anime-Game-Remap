@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="179" column="28" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="179" bodyend="179"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="184" column="28" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="184" bodyend="184"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1a96b35c96622d63a2e659def086b2f3e4" prot="public" static="no" mutable="no">
         <type>std::array&lt; float, 2 &gt;</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="180" column="28" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="180" bodyend="180"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="185" column="28" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="185" bodyend="185"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1aa4f532aa3e44b9d158a71a981e0c6e81" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="181" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="181" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="186" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="186" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -58,7 +58,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="178" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="178" bodyend="182"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="183" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="183" bodyend="187"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1a96b35c96622d63a2e659def086b2f3e4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Offset</scope><name>fade</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1af8835cfae95c08452ee3997c41c4a71a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Offset</scope><name>offset</name></member>

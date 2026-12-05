@@ -1186,6 +1186,17 @@ GraphVarApply
 
 :raw-html:`<br />`
 
+GraphVarFilter
+--------------
+
+.. cppattributetable:: AGRemapCore::GraphVarFilter
+
+.. doxygenclass:: AGRemapCore::GraphVarFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 GraphVarTake
 ---------------
 
@@ -1865,17 +1876,6 @@ GIMISteps
 
 :raw-html:`<br />`
 
-GIMIComponentFixerConfig
-------------------------
-
-.. cppattributetable:: AGRemapCore::GIMIComponentFixerConfig
-
-.. doxygenstruct:: AGRemapCore::GIMIComponentFixerConfig
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
 GIMIFixer
 ---------
 
@@ -1893,6 +1893,17 @@ GIMIObjPartFilter
 .. cppattributetable:: AGRemapCore::GIMIObjPartFilter
 
 .. doxygenclass:: AGRemapCore::GIMIObjPartFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+MigotoFixer
+-----------
+
+.. cppattributetable:: AGRemapCore::MigotoFixer
+
+.. doxygenclass:: AGRemapCore::MigotoFixer
     :members:
     :protected-members:
 
@@ -1931,13 +1942,6 @@ IniFixingContext
 
 :raw-html:`<br />`
 
-
-makeGIMIComponentFixer
-----------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMIComponentFixer
-
-:raw-html:`<br />`
 
 makeWWMIFixer
 -------------
@@ -2061,17 +2065,6 @@ GIMIClassicParser
 
 :raw-html:`<br />`
 
-GIMITemplateParser
-------------------
-
-.. cppattributetable:: AGRemapCore::GIMITemplateParser
-
-.. doxygenclass:: AGRemapCore::GIMITemplateParser
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
 GIMIParser
 ----------
 
@@ -2089,6 +2082,17 @@ GIMISectionClassifier
 .. cppattributetable:: AGRemapCore::GIMISectionClassifier
 
 .. doxygenclass:: AGRemapCore::GIMISectionClassifier
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+MigotoParser
+------------
+
+.. cppattributetable:: AGRemapCore::MigotoParser
+
+.. doxygenclass:: AGRemapCore::MigotoParser
     :members:
     :protected-members:
 
@@ -3053,6 +3057,17 @@ ChannelMapFilter
 
 :raw-html:`<br />`
 
+CoolGlowFilter
+--------------
+
+.. cppattributetable:: AGRemapCore::CoolGlowFilter
+
+.. doxygenclass:: AGRemapCore::CoolGlowFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 GuidedScaleFilter
 -----------------
 
@@ -3768,6 +3783,17 @@ UuidIdGenerator
 
 Z3
 ==
+
+:raw-html:`<br />`
+
+LogicTools
+----------
+
+.. cppattributetable:: AGRemapCore::LogicTools
+
+.. doxygenclass:: AGRemapCore::LogicTools
+    :members:
+    :protected-members:
 
 :raw-html:`<br />`
 

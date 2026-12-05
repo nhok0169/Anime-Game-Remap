@@ -103,6 +103,7 @@ namespace AGRemapCore {
             Additions additions;
             Additions replacements;
             std::vector<K> removals;
+            std::vector<std::pair<K, std::vector<V>>> perOccurrence;
         };
 
         tsl::ordered_map<std::string, Claim> claims;
@@ -127,12 +128,13 @@ namespace AGRemapCore {
             }
 
             Branch branch = branchOf(queryData.query, iterData);
-            if (branch.key.empty() || (branch.additions.empty() && branch.replacements.empty() && branch.removals.empty())) {
+            if (branch.key.empty() || (branch.additions.empty() && branch.replacements.empty() && branch.removals.empty()
+                                       && branch.perOccurrence.empty())) {
                 continue;
             }
 
             claims[branch.key] = Claim{iterData.part, std::move(branch.additions), std::move(branch.replacements),
-                                       std::move(branch.removals)};
+                                       std::move(branch.removals), std::move(branch.perOccurrence)};
         }
 
         for (const auto& entry : claims) {
@@ -143,6 +145,16 @@ namespace AGRemapCore {
 
             for (const K& key : claim.removals) {
                 claim.part->removeKey(key);
+            }
+
+            if (!claim.perOccurrence.empty()) {
+                std::vector<std::pair<K, typename ContentPart::ReplaceSpec>> newVals;
+                newVals.reserve(claim.perOccurrence.size());
+                for (const auto& [key, values] : claim.perOccurrence) {
+                    newVals.emplace_back(key, typename ContentPart::ReplaceSpec(values));
+                }
+
+                claim.part->replaceVals(newVals, /*addNew*/ false);
             }
 
             if (!claim.replacements.empty()) {

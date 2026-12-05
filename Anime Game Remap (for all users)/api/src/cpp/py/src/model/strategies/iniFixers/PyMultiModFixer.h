@@ -26,7 +26,7 @@
 namespace py = pybind11;
 namespace AGRC = AGRemapCore;
 
-// Spliced on top of PyBaseIniFixer, the same way PyGIMIFixerCore is: that is what makes
+// Spliced on top of PyBaseIniFixer, the same way PyMigotoFixerCore is: that is what makes
 // py::class_<PyMultiModFixer, PyBaseIniFixer> genuine C++ inheritance, and it is also what lets a
 // Python-side fixer be one of this class's children.
 using PyMultiModFixerCore = AGRC::MultiModFixer<std::string, std::string, std::hash<std::string>,
@@ -36,7 +36,7 @@ class PyMultiModFixer: public PyMultiModFixerCore {
     public:
         using Core = PyMultiModFixerCore;
 
-        // 'parser' is a py::object rather than a Parser*, matching PyGIMIFixer: a Python-side
+        // 'parser' is a py::object rather than a Parser*, matching PyMigotoFixer: a Python-side
         // fixer's parser is a Python object with no C++ counterpart to point at, and the bound
         // BaseIniParser is a PyBaseIniParser, not the raw core instantiation this class's
         // Child::Parser names.

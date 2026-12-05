@@ -26,10 +26,9 @@ namespace AGRemapCore {
      Aether's own ``.ini`` fixers -- onto AetherHeaven, a skin of THREE components whose main mesh is unnamed
      :raw-html:`<br />` :raw-html:`<br />`
 
-     AetherHeaven (6.3) is a main mesh (component ``""``, two draw slots), a ``Bang`` and an ``Eye``, so Aether is
-     fixed by THREE fixers, one per component, built from one :cpp:class:`GIMIComponentFixerConfig` -- see
-     :cpp:func:`makeGIMIComponentFixer` for the shape and ``data/IniFixData/Aether/AetherFixer.cpp`` for his own
-     choices. Pair it with :cpp:class:`AetherParser`
+     AetherHeaven (6.3) is a main mesh (component ``""``), a ``Bang`` and an ``Eye``, and Aether is fixed onto them by ONE
+     fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto` --
+     see ``data/IniFixData/Aether/AetherFixer.cpp`` for the choices of the pair. Pair it with :cpp:class:`AetherParser`
      @endrst
      */
     class AetherFixer {
@@ -38,19 +37,9 @@ namespace AGRemapCore {
             AetherFixer() = delete;
 
             /**
-             * @brief The fixer onto AetherHeaven's main mesh -- what :cpp:func:`IniFixBuilderFuncs::aetherHeavenMain6_3` returns
+             * @brief The fixer onto AetherHeaven -- what :cpp:func:`IniFixBuilderFuncs::aetherHeaven6_3` returns
              */
-            static IniFixBuilder::Factory main6_3();
-
-            /**
-             * @brief The fixer onto AetherHeaven's ``Bang`` -- what :cpp:func:`IniFixBuilderFuncs::aetherHeavenBang6_3` returns
-             */
-            static IniFixBuilder::Factory bang6_3();
-
-            /**
-             * @brief The fixer onto AetherHeaven's ``Eye`` -- what :cpp:func:`IniFixBuilderFuncs::aetherHeavenEye6_3` returns
-             */
-            static IniFixBuilder::Factory eye6_3();
+            static IniFixBuilder::Factory aetherHeaven6_3();
     };
 }
 

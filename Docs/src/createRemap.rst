@@ -193,8 +193,8 @@ Most fixers are a configuration for one of the shared templates:
       - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table`
       - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A one-mesh character onto a skin made of several components
-      - :cpp:struct:`AGRemapCore::GIMIComponentFixerConfig`
-      - :cpp:func:`AGRemapCore::makeGIMIComponentFixer`
+      - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table` (its ``splitInto``)
+      - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A skin made of several components onto a one-mesh character
       - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table` (its ``components``)
       - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`

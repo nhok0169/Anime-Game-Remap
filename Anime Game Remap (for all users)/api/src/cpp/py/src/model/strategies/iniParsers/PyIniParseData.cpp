@@ -514,7 +514,7 @@ it collected them. Empty for a name nothing filed
 
 .. warning::
     The rows describe the graphs as they were when the collect ran (see :class:`GraphCollect`). A collect among
-    deferred :attr:`GIMIParser.commandEdits` runs on the FIRST ask of this data, so that first ask has to come
+    deferred :attr:`MigotoParser.commandEdits` runs on the FIRST ask of this data, so that first ask has to come
     before any edit to the graphs it reads. Asked first after an edit, the rows are read from the edited graphs
 
 Parameters

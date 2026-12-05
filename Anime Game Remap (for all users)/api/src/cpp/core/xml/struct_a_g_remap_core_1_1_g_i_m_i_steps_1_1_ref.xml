@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="182" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="182" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="76" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_ref_1acac5f479c82e92f7e004757e30b29bdf" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="183" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="183" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="77" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="77" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -44,7 +44,7 @@ sibling ``.ini`` names, which the parser binds -- and :cpp:func:`declareDownload
 downloads. Its name carries ``RemapRef``, so an undo keeps the file
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="181" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="181" bodyend="184"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="75" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="75" bodyend="78"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_ref_1acac5f479c82e92f7e004757e30b29bdf" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Ref</scope><name>keys</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_ref_1ad6c854db714ebf572945932dd4a8ad19" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Ref</scope><name>name</name></member>

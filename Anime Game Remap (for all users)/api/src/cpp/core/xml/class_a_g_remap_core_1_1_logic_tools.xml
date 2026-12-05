@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_logic_tools" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::LogicTools</compoundname>
+    <includes refid="_logic_tools_8h" local="no">LogicTools.h</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_logic_tools_1a120e4884b594d08e17d9c770badeb090" prot="public" static="no">
+        <type><ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::LogicTools::Row = GraphCollectRow&lt;std::string, std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>Row</name>
+        <qualifiedname>AGRemapCore::LogicTools::Row</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/LogicTools.h" line="42" column="13" bodyfile="include/AGRemapCore/tools/z3/LogicTools.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_logic_tools_1a8eb8fecff32190b2f01fd6b21a5fd07a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref></type>
+        <definition>Z3Predicate AGRemapCore::LogicTools::conditionOf</definition>
+        <argsstring>(const std::vector&lt; const Row * &gt; &amp;rows, Z3Context &amp;z3Ctx)</argsstring>
+        <name>conditionOf</name>
+        <qualifiedname>AGRemapCore::LogicTools::conditionOf</qualifiedname>
+        <param>
+          <type>const std::vector&lt; const <ref refid="class_a_g_remap_core_1_1_logic_tools_1a120e4884b594d08e17d9c770badeb090" kindref="member">Row</ref> * &gt; &amp;</type>
+          <declname>rows</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> &amp;</type>
+          <declname>z3Ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+When some row of &apos;rows&apos; holds: the OR of their conditions, in &apos;z3Ctx&apos; (a condition of another context is
+reparented into it). ``true`` when a row has no condition -- it always holds -- and ``false`` when
+&apos;rows&apos; is empty
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rows</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rows, eg. what :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_graph_collect_1af3d96c452c6d6cfb5ec12fbb5f18198c" kindref="member">GraphCollect::rowsOf</ref></computeroutput> keeps of a collect&apos;s rows </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>z3Ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context the condition is built in</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If a condition cannot be reparented into &apos;z3Ctx&apos;</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The condition </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/LogicTools.h" line="59" column="32" bodyfile="src/tools/z3/LogicTools.cpp" bodystart="24" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_logic_tools_1a299573c97ec04abc8088653a9ace5477" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref></type>
+        <definition>Z3Predicate AGRemapCore::LogicTools::conditionOf</definition>
+        <argsstring>(const std::vector&lt; Row &gt; &amp;rows, Z3Context &amp;z3Ctx)</argsstring>
+        <name>conditionOf</name>
+        <qualifiedname>AGRemapCore::LogicTools::conditionOf</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_a_g_remap_core_1_1_logic_tools_1a120e4884b594d08e17d9c770badeb090" kindref="member">Row</ref> &gt; &amp;</type>
+          <declname>rows</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> &amp;</type>
+          <declname>z3Ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+When some row of &apos;rows&apos; holds -- see the overload taking pointers
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/LogicTools.h" line="67" column="32" bodyfile="src/tools/z3/LogicTools.cpp" bodystart="45" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_logic_tools_1ad6f978deb4e168dc1f71182a42cc25c0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::LogicTools::sometimes</definition>
+        <argsstring>(const Z3Predicate &amp;predicate)</argsstring>
+        <name>sometimes</name>
+        <qualifiedname>AGRemapCore::LogicTools::sometimes</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &amp;</type>
+          <declname>predicate</declname>
+        </param>
+        <briefdescription>
+<para>Whether &apos;predicate&apos; holds in SOME state of its variables (it is satisfiable). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/LogicTools.h" line="72" column="25" bodyfile="src/tools/z3/LogicTools.cpp" bodystart="55" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_logic_tools_1a28157c236fc63066c080b0398e96a258" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::LogicTools::always</definition>
+        <argsstring>(const Z3Predicate &amp;predicate)</argsstring>
+        <name>always</name>
+        <qualifiedname>AGRemapCore::LogicTools::always</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &amp;</type>
+          <declname>predicate</declname>
+        </param>
+        <briefdescription>
+<para>Whether &apos;predicate&apos; holds in EVERY state of its variables (its negation is not satisfiable). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/LogicTools.h" line="77" column="25" bodyfile="src/tools/z3/LogicTools.cpp" bodystart="60" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_logic_tools_1ac50adf9ea2b3be44a06e8f61888d4600" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::LogicTools::never</definition>
+        <argsstring>(const Z3Predicate &amp;predicate)</argsstring>
+        <name>never</name>
+        <qualifiedname>AGRemapCore::LogicTools::never</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &amp;</type>
+          <declname>predicate</declname>
+        </param>
+        <briefdescription>
+<para>Whether &apos;predicate&apos; holds in NO state of its variables (it is not satisfiable). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/LogicTools.h" line="82" column="25" bodyfile="src/tools/z3/LogicTools.cpp" bodystart="65" bodyend="67"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+Predicates over the conditions an .ini&apos;s lines hold under: when a set of rows holds (#conditionOf), and whether a
+condition can hold (#sometimes), must hold (#always) or cannot hold (#never) over every state of the .ini&apos;s variables
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A row a collect filed with conditions (:cpp:class:`GraphCollect`&apos;s ``withConditions``) carries the condition its
+part runs under. So &quot;does the mod ever bind a diffuse on its body&quot; is
+``sometimes(conditionOf(GraphCollect::rowsOf(rows, body, &quot;ps-t0&quot;), z3))``, and &quot;does its body always skip the game&apos;s
+draw&quot; is ``always(conditionOf(GraphCollect::rowsOf(rows, body, &quot;handling&quot;, &quot;skip&quot;), z3))``
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/tools/z3/LogicTools.h" line="40" column="5" bodyfile="include/AGRemapCore/tools/z3/LogicTools.h" bodystart="40" bodyend="83"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_logic_tools_1a28157c236fc63066c080b0398e96a258" prot="public" virt="non-virtual"><scope>AGRemapCore::LogicTools</scope><name>always</name></member>
+      <member refid="class_a_g_remap_core_1_1_logic_tools_1a8eb8fecff32190b2f01fd6b21a5fd07a" prot="public" virt="non-virtual"><scope>AGRemapCore::LogicTools</scope><name>conditionOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_logic_tools_1a299573c97ec04abc8088653a9ace5477" prot="public" virt="non-virtual"><scope>AGRemapCore::LogicTools</scope><name>conditionOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_logic_tools_1ac50adf9ea2b3be44a06e8f61888d4600" prot="public" virt="non-virtual"><scope>AGRemapCore::LogicTools</scope><name>never</name></member>
+      <member refid="class_a_g_remap_core_1_1_logic_tools_1a120e4884b594d08e17d9c770badeb090" prot="public" virt="non-virtual"><scope>AGRemapCore::LogicTools</scope><name>Row</name></member>
+      <member refid="class_a_g_remap_core_1_1_logic_tools_1ad6f978deb4e168dc1f71182a42cc25c0" prot="public" virt="non-virtual"><scope>AGRemapCore::LogicTools</scope><name>sometimes</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

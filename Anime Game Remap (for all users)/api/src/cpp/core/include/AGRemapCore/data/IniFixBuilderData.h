@@ -31,7 +31,7 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      .. note::
-        :cpp:func:`IniFixBuilder::defaultFactory` builds a real ``GIMIFixer`` with no object
+        :cpp:func:`IniFixBuilder::defaultFactory` builds a real ``MigotoFixer`` with no object
         awareness. A method that returns it is either a genuine fallback
         (:cpp:func:`IniFixBuilderFuncs::giDefault`) or a stub for a pair with no dedicated fix
         yet (:cpp:func:`IniFixBuilderFuncs::wwmiStub`). Read the method before assuming which
@@ -835,7 +835,7 @@ namespace AGRemapCore {
              @rst
              The 6.1 fix remapping **Raiden onto RaidenBoss** :raw-html:`<br />` :raw-html:`<br />`
 
-             Builds a :cpp:class:`GIMIFixer` over the four mod objects
+             Builds a :cpp:class:`MigotoFixer` over the four mod objects
              :cpp:func:`IniParseBuilderFuncs::raiden6_1` classifies, doing three things:
 
              #. **Remaps the** ``Blend.buf``. A :cpp:class:`ResRegCollect` over the
@@ -850,7 +850,7 @@ namespace AGRemapCore {
                 both), then uses :cpp:class:`RegDelimitedAdd` to reissue ``NNFix`` immediately
                 before every ``drawindexed`` and once at the end of any path that draws nothing
              #. **Hides the originals.** ``head``/``body``/``dress`` go into
-                :cpp:member:`GIMIFixer::hiddenModObjs`, since this fix rewrites them in place
+                :cpp:member:`MigotoFixer::hiddenModObjs`, since this fix rewrites them in place
                 rather than adding beside them. ``blend`` deliberately does not -- its `section`_
                 is what the remapped ``Blend.buf`` is referenced from
              @endrst
@@ -1351,71 +1351,38 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The 6.3 fix remapping **Yaoyao onto YaoyaoBamboo's main mesh** :raw-html:`<br />`
-             :raw-html:`<br />`
+             The 6.3 fix remapping **Yaoyao onto YaoyaoBamboo** :raw-html:`<br />` :raw-html:`<br />`
 
-             A skin of THREE components whose main mesh is unnamed. One fixer per target component, all
-             three built from one :cpp:class:`GIMIComponentFixerConfig`. See
-             ``data/IniFixData/Yaoyao/YaoyaoFixer.cpp``
+             A skin of three components whose main mesh is unnamed (``""``, a ``Bang``, an ``Eye``): ONE fixer,
+             :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`.
+             See ``data/IniFixData/Yaoyao/YaoyaoFixer.cpp``
              @endrst
              */
-            static IniFixBuilder::Factory yaoyaoBambooMain6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Yaoyao onto YaoyaoBamboo's Bang** -- see :cpp:func:`yaoyaoBambooMain6_3`
-             */
-            static IniFixBuilder::Factory yaoyaoBambooBang6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Yaoyao onto YaoyaoBamboo's Eye** -- see :cpp:func:`yaoyaoBambooMain6_3`
-             */
-            static IniFixBuilder::Factory yaoyaoBambooEye6_3();
+            static IniFixBuilder::Factory yaoyaoBamboo6_3();
 
             /**
              * @brief
              @rst
-             The 6.3 fix remapping **Lumine onto LumineHeaven's main mesh** :raw-html:`<br />`
-             :raw-html:`<br />`
+             The 6.3 fix remapping **Lumine onto LumineHeaven** :raw-html:`<br />` :raw-html:`<br />`
 
-             A skin of THREE components whose main mesh is unnamed. One fixer per target component, all
-             three built from one :cpp:class:`GIMIComponentFixerConfig`. See
-             ``data/IniFixData/Lumine/LumineFixer.cpp``
+             A skin of three components whose main mesh is unnamed (``""``, a ``Bang``, an ``Eye``): ONE fixer,
+             :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`.
+             See ``data/IniFixData/Lumine/LumineFixer.cpp``
              @endrst
              */
-            static IniFixBuilder::Factory lumineHeavenMain6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Lumine onto LumineHeaven's Bang** -- see :cpp:func:`lumineHeavenMain6_3`
-             */
-            static IniFixBuilder::Factory lumineHeavenBang6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Lumine onto LumineHeaven's Eye** -- see :cpp:func:`lumineHeavenMain6_3`
-             */
-            static IniFixBuilder::Factory lumineHeavenEye6_3();
+            static IniFixBuilder::Factory lumineHeaven6_3();
 
             /**
              * @brief
              @rst
-             The 6.3 fix remapping **Aether onto AetherHeaven's main mesh** :raw-html:`<br />`
-             :raw-html:`<br />`
+             The 6.3 fix remapping **Aether onto AetherHeaven** :raw-html:`<br />` :raw-html:`<br />`
 
-             A skin of THREE components whose main mesh is unnamed. One fixer per target component, all
-             three built from one :cpp:class:`GIMIComponentFixerConfig`. See
-             ``data/IniFixData/Aether/AetherFixer.cpp``
+             A skin of three components whose main mesh is unnamed (``""``, a ``Bang``, an ``Eye``): ONE fixer,
+             :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`.
+             See ``data/IniFixData/Aether/AetherFixer.cpp``
              @endrst
              */
-            static IniFixBuilder::Factory aetherHeavenMain6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Aether onto AetherHeaven's Bang** -- see :cpp:func:`aetherHeavenMain6_3`
-             */
-            static IniFixBuilder::Factory aetherHeavenBang6_3();
-
-            /**
-             * @brief The 6.3 fix remapping **Aether onto AetherHeaven's Eye** -- see :cpp:func:`aetherHeavenMain6_3`
-             */
-            static IniFixBuilder::Factory aetherHeavenEye6_3();
+            static IniFixBuilder::Factory aetherHeaven6_3();
 
             /**
              * @brief
@@ -1485,7 +1452,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              The SIXTH merge of a skin of several components onto a target of one, and the inverse of
-             :cpp:func:`yaoyaoBambooMain6_3` and its siblings. See
+             :cpp:func:`yaoyaoBamboo6_3`. See
              ``data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp``
              @endrst
              */
@@ -1498,7 +1465,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              The SEVENTH merge of a skin of several components onto a target of one, and the inverse of
-             :cpp:func:`lumineHeavenMain6_3` and its siblings. See
+             :cpp:func:`lumineHeaven6_3`. See
              ``data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp``
              @endrst
              */
@@ -1511,7 +1478,7 @@ namespace AGRemapCore {
              :raw-html:`<br />`
 
              A merge of a skin of several components onto a target of one, and the inverse of
-             :cpp:func:`aetherHeavenMain6_3` and its siblings. See
+             :cpp:func:`aetherHeaven6_3`. See
              ``data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp``
              @endrst
              */

@@ -22,18 +22,18 @@
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/strategies/ModType.h"
-#include "AGRemapCore/model/strategies/iniFixers/GIMIFixer.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniFixers/MigotoFixer.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 
 
 namespace AGRemapCore {
     namespace {
 
-        // Taken from the *parser's* defaults, not the fixer's: GIMIFixer::FixerConfig carries only a
+        // Taken from the *parser's* defaults, not the fixer's: MigotoFixer::FixerConfig carries only a
         // section renderer, and the graphs a fixer's groups hold are copies of ones a parser built,
         // so they have to follow the same "run =" edges those did.
         IfTemplateRunConfig<std::string, std::string> fixRunConfig() {
-            return GIMIParser<>::defaultConfig().runConfig;
+            return MigotoParser<>::defaultConfig().runConfig;
         }
     }
 
@@ -129,7 +129,7 @@ namespace AGRemapCore {
         // "ini.availableType.getModsToFix()", which reads ModMappedAssets.fixTo -- a set the
         // pure-Python original declares and never populates anywhere, so it is always empty there
         // too (see PyModMappedAssets' own note on it). A caller that knows better sets
-        // GIMIFixer::modsToFix explicitly, which is what IniFile::fix's own fixers do.
+        // MigotoFixer::modsToFix explicitly, which is what IniFile::fix's own fixers do.
         return {};
     }
 

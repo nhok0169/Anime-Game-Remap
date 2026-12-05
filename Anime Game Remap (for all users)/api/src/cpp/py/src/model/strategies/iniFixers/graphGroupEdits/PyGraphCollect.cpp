@@ -157,7 +157,7 @@ void PyGraphCollect::refresh() {
 
 void initCppIParseResult(pybind11::module_ &m) {
     py::class_<AGRC::IParseResult, py::smart_holder>(m, "IParseResult", R"doc(
-An edit with a result a parser keeps: after running an edit of :attr:`GIMIParser.commandEdits`, the parser hands its :class:`IniParseData` to the edit's :meth:`fileInto`
+An edit with a result a parser keeps: after running an edit of :attr:`MigotoParser.commandEdits`, the parser hands its :class:`IniParseData` to the edit's :meth:`fileInto`
 when the edit is one of these
 
 :class:`GraphCollect` files its rows this way
@@ -343,28 +343,46 @@ List[:class:`GraphCollect.Row`]
     The rows
     )doc"));
 
-    cls.def_static("rowsOf", [](const std::vector<CollectCore::Row>& rows, const std::pair<std::string, std::string>& modObj,
-                                const std::optional<std::string>& key, const std::optional<std::string>& value) {
+    cls.def_static("rowsOf", [](const std::vector<CollectCore::Row>& rows, const py::object& modObj,
+                                const py::object& key, const std::optional<std::string>& value) {
+        // one object or a list of them, one key or a list of them -- the list form of the core function either way
+        std::vector<std::pair<std::string, std::string>> modObjs;
+        if (py::isinstance<py::list>(modObj)) {
+            modObjs = modObj.cast<std::vector<std::pair<std::string, std::string>>>();
+        } else {
+            modObjs.push_back(modObj.cast<std::pair<std::string, std::string>>());
+        }
+        std::optional<std::vector<std::string>> keys;
+        if (py::isinstance<py::list>(key)) {
+            keys = key.cast<std::vector<std::string>>();
+        } else if (!key.is_none()) {
+            keys = std::vector<std::string>{key.cast<std::string>()};
+        }
+
         std::vector<CollectCore::Row> found;
-        for (const CollectCore::Row* row : CollectCore::rowsOf(rows, modObj, key, value)) {
+        for (const CollectCore::Row* row : CollectCore::rowsOf(rows, modObjs, keys, value)) {
             found.push_back(*row);
         }
         return found;
     }, py::arg("rows"), py::arg("modObj"), py::arg("key") = py::none(), py::arg("value") = py::none(), py::doc(R"doc(
 Of 'rows' (what a collect filed), the ones of the mod object 'modObj' -- and of those, the ones of 'key', if given, and of
 'value', if given: eg. the ``handling = skip`` lines of an object. A key and a value are compared stripped and without
-regard to case, as 3DMigoto reads them
+regard to case, as 3DMigoto reads them :raw-html:`<br />` :raw-html:`<br />`
+
+'modObj' and 'key' may each be a LIST, keeping the rows of any of the objects and any of the keys -- eg. every texture
+binding of an object's main and outline sections, ``rowsOf(rows, [body, bodyOutline], ["ps-t0", "ps-t1"])``. A row is
+kept once, in its order in 'rows'
 
 Parameters
 ----------
 rows: List[:class:`GraphCollect.Row`]
     The rows, eg. a collect's :attr:`rows`
 
-modObj: Tuple[:class:`str`, :class:`str`]
-    The mod object whose rows to keep (a row's ``graphId`` without its .ini index)
+modObj: Union[Tuple[:class:`str`, :class:`str`], List[Tuple[:class:`str`, :class:`str`]]]
+    The mod object whose rows to keep (a row's ``graphId`` without its .ini index), or a list of them
 
-key: Optional[:class:`str`]
-    The key whose rows to keep, or ``None`` for every key. **Default**: ``None``
+key: Optional[Union[:class:`str`, List[:class:`str`]]]
+    The key whose rows to keep, a list of them, or ``None`` for every key. **Default**: ``None``
 
 value: Optional[:class:`str`]
     The value whose rows to keep, or ``None`` for every value. **Default**: ``None``

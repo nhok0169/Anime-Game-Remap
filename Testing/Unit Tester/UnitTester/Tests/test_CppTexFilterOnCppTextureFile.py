@@ -8,8 +8,7 @@ import src.py.FixRaidenBoss2 as FRB
 
 
 def _bareTexFile(pixels, width = 1, height = 1):
-    # A CppTextureFile is what a fixer opens inside C++ and hands to a config's filter (a GIMIComponentFixerConfig's
-    # diffuseEdits, a GIMIClassicFixer.TexEdit): it has no Pillow 'img' attribute, unlike the pure-Python
+    # A CppTextureFile is what a fixer opens inside C++ and hands to a config's filter (a GIMIClassicFixer.TexEdit): it has no Pillow 'img' attribute, unlike the pure-Python
     # TextureFile the rest of these filters' tests build.
     tf = FRB.CppTextureFile("never_touched.dds")
     tf.setPixels(bytes(pixels), width, height)

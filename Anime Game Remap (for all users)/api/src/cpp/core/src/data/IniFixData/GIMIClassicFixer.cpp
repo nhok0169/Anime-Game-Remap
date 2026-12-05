@@ -30,6 +30,7 @@
 #include "AGRemapCore/model/buffers/BufElementType.h"
 #include "AGRemapCore/model/buffers/DrawUVCoverage.h"
 #include "AGRemapCore/model/buffers/VGComponentSplit.h"
+#include "AGRemapCore/model/buffers/InnerLayerOutline.h"
 #include "AGRemapCore/model/files/IbFile.h"
 #include "AGRemapCore/model/files/TexcoordFile.h"
 #include "AGRemapCore/model/files/VbFile.h"
@@ -56,7 +57,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRestrict.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/data/IniFixData/TexFxLayout.h"
 #include "AGRemapCore/data/IniFixData/TexRegLayout.h"
 #include "AGRemapCore/data/HashToModObjData.h"
@@ -67,6 +68,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCreate.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileDownloadEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegBranchAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IbSplitGroupResBuilder.h"
@@ -142,7 +144,7 @@ namespace AGRemapCore {
         std::vector<std::string> textureObjsOf(Run& run) {
             static const std::string texPrefix = "tex_";
             std::vector<std::string> found;
-            const auto* parser = dynamic_cast<const GIMIParser<>*>(run.fixer.getParser());
+            const auto* parser = dynamic_cast<const MigotoParser<>*>(run.fixer.getParser());
             if (parser == nullptr) {
                 return found;
             }
@@ -163,11 +165,16 @@ namespace AGRemapCore {
         };
 
         std::vector<Claim> claimsOf(const F::Splits& splits) {
-            std::vector<Claim> claims;
-            std::map<std::string, std::size_t> counts;
+            std::vector<std::pair<ModObj, ModObj>> pairs;
             for (const auto& [src, targets] : splits) {
                 for (const std::string& tgt : targets) {
-                    claims.push_back({src, tgt, counts[tgt]++});
+                    pairs.emplace_back(ModObj("", src), ModObj("", tgt));
+                }
+            }
+            std::vector<Claim> claims;
+            for (const auto& [from, targets] : GraphGroupRemap<>::copies(pairs)) {
+                for (const auto& target : targets) {
+                    claims.push_back({from.modObj.second, target.id.modObj.second, target.id.iniIndex});
                 }
             }
             return claims;
@@ -196,10 +203,10 @@ namespace AGRemapCore {
             return run.keep(std::move(step));
         }
 
-        // The face's two registers swapped: its light map's (TemplateFixer::faceLightMapReg) and 'faceReg', where the target
-        // reads its diffuse -- GI 6.x's order for a face written in the older one (TemplateFixer::faceMoves)
+        // The face's two registers swapped: its light map's (GIMIFixer::faceLightMapReg) and 'faceReg', where the target
+        // reads its diffuse -- GI 6.x's order for a face written in the older one (GIMIFixer::faceMoves)
         std::unique_ptr<RegRemap<>> faceSwap(const std::string& faceReg) {
-            const std::string lightMap = TemplateFixer::faceLightMapReg();
+            const std::string lightMap = GIMIFixer::faceLightMapReg();
             return std::make_unique<RegRemap<>>(std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>>{
                 RegRemap<>::renameRule(lightMap, {faceReg}), RegRemap<>::renameRule(faceReg, {lightMap})});
         }
@@ -358,7 +365,7 @@ namespace AGRemapCore {
             steps.push_back(declareDownloads(run, run.fixer.getParser()));
 
             // faceRows: what the mod writes for its face, each line with the `if` it sits under; faceMoves: its diffuse sits
-            // where GI 6.x reads the face's light map (TemplateFixer::faceLightMapReg, ::faceMoves) -- a face already in the 6.x order
+            // where GI 6.x reads the face's light map (GIMIFixer::faceLightMapReg, ::faceMoves) -- a face already in the 6.x order
             // is not swapped
             {
                 auto collect = std::make_unique<GraphCollect<>>();
@@ -369,7 +376,7 @@ namespace AGRemapCore {
                 steps.push_back(named(run, "faceMoves", std::make_unique<GraphVarApply>(std::vector<std::string>{"faceRows"},
                     [faceReg = table.faceReg](const std::vector<const GraphEditVariables::Value*>& in) -> std::optional<GraphEditVariables::Value> {
                         const auto* rows = in.empty() || in[0] == nullptr ? nullptr : in[0]->as<std::vector<GraphCollectRow<>>>();
-                        return GraphEditVariables::Value::of(rows != nullptr && TemplateFixer::faceMoves(*rows, objOf(GIMISteps::FaceObj), faceReg));
+                        return GraphEditVariables::Value::of(rows != nullptr && GIMIFixer::faceMoves(*rows, objOf(GIMISteps::FaceObj), faceReg));
                     }, "faceMoves")));
             }
 
@@ -500,11 +507,11 @@ namespace AGRemapCore {
                 steps.push_back(everyGroupStep(run, "removeRegs", std::move(edits)));
             }
 
-            // reflectionKeys: GIMI's old reflection keys (TemplateFixer::reflectionKeys), which name the source's objects, on
+            // reflectionKeys: GIMI's old reflection keys (GIMIFixer::reflectionKeys), which name the source's objects, on
             // each drawn object
             {
                 std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> keys;
-                for (const std::string& key : TemplateFixer::reflectionKeys()) {
+                for (const std::string& key : GIMIFixer::reflectionKeys()) {
                     keys.emplace_back(key, std::nullopt);
                 }
                 PartEdit* part = run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::make_unique<RegRemove<>>(std::move(keys)))));
@@ -531,7 +538,7 @@ namespace AGRemapCore {
             {
                 auto* edit = run.keep(RegRemove<>::of(IniKeywords::Run, RegRemove<>::RemoveKeyCheck(
                     [paths = table.removeFixCallPaths](long long, const std::string& value) {
-                        return TemplateFixer::isFixLibraryCall(value)
+                        return GIMIFixer::isFixLibraryCall(value)
                             || std::find(paths.begin(), paths.end(), value) != paths.end();
                     })));
                 PartEdit* part = run.keep(std::make_unique<RegPartEdit<>>(edit));
@@ -699,7 +706,7 @@ namespace AGRemapCore {
                 steps.push_back(everyGroupStep(run, "newVals", std::move(edits)));
             }
 
-            // faceSwap: GI 6.x reads the face's diffuse at faceReg and its light map at TemplateFixer::faceLightMapReg --
+            // faceSwap: GI 6.x reads the face's diffuse at faceReg and its light map at GIMIFixer::faceLightMapReg --
             // where `faceMoves` says the mod's face is in the older order
             {
                 auto* edit = run.keep(faceSwap(table.faceReg));
@@ -735,7 +742,7 @@ namespace AGRemapCore {
         // The list of a skin of several components onto the target's one mesh: every step a skin's pair may need, each
         // switched by the table -- the skin lists of Tools/Misc/Prototypes (yelanList.py ...) each carry the steps their own
         // pair needs, under the same names and in this order. Its decisions are GraphVarApply steps filed in the parse data (TemplateFixer files a step's result
-        // there, as GIMIFixer does) beside the parser's -- GIMIClassicParser's targetNormalMap, normalLayout, byName,
+        // there, as MigotoFixer does) beside the parser's -- GIMIClassicParser's targetNormalMap, normalLayout, byName,
         // fetched, gameDraw, downloadsOn and linkedBuffers -- and its edits are built once, each gated on a decision
         using P = GIMIClassicParser;
         using ObjSet = std::set<ModObj>;
@@ -772,7 +779,7 @@ namespace AGRemapCore {
             const std::optional<Version> fromVersion = run.ctx.version(), toVersion = run.toVersion();
             const auto* parsed = parser == nullptr ? nullptr : &parser->parseData().variables();
             const auto var = [parsed](const std::string& name) { return parsed == nullptr ? nullptr : parsed->value(name); };
-            const auto isFixCall = [](const std::string& value) { return TemplateFixer::isFixLibraryCall(value); };
+            const auto isFixCall = [](const std::string& value) { return GIMIFixer::isFixLibraryCall(value); };
 
             // the target's layout and fix library, as the parser has it
             const bool targetNormal = var(P::TargetNormalMapVar) != nullptr && var(P::TargetNormalMapVar)->as<bool>() != nullptr
@@ -785,7 +792,7 @@ namespace AGRemapCore {
             std::vector<ModObj> slotObjs, textures;
             std::map<ModObj, std::string> slotTargets;
             std::map<ModObj, long long> groupOf;
-            std::map<std::string, long long> claims;
+            std::vector<std::pair<ModObj, ModObj>> claims;     // each slot onto its target object, in order (Remap::copies)
             std::vector<std::string> targetObjs;
             std::set<long long> filesOut;
             std::vector<ModObj> allSlots;                 // every slot, the split ones (Slot::splitFrom) too
@@ -799,15 +806,18 @@ namespace AGRemapCore {
                     allSlots.push_back(obj);
                     sourceOf[obj] = slot.splitFrom.empty() ? obj : ModObj(c.name, slot.splitFrom);
                     slotTargets[obj] = slot.target;
-                    groupOf[obj] = claims[slot.target]++;
-                    filesOut.insert(groupOf[obj]);
+                    claims.emplace_back(obj, ModObj("", slot.target));
                     if (std::find(targetObjs.begin(), targetObjs.end(), slot.target) == targetObjs.end()) {
                         targetObjs.push_back(slot.target);
                     }
                 }
             }
+            for (const auto& [from, targets] : Remap::copies(claims)) {
+                groupOf[from.modObj] = static_cast<long long>(targets.front().id.iniIndex);
+                filesOut.insert(groupOf[from.modObj]);
+            }
             std::vector<ModObj> objs;
-            if (const auto* gimi = dynamic_cast<const GIMIParser<>*>(parser)) {
+            if (const auto* gimi = dynamic_cast<const MigotoParser<>*>(parser)) {
                 objs = gimi->modObjs();
             }
             std::set<std::string> componentNames;
@@ -971,12 +981,12 @@ namespace AGRemapCore {
                 const ObjSet& none = ref<ObjSet>(in, 0);
                 return Value::of(std::all_of(slotObjs.begin(), slotObjs.end(), [&](const ModObj& slot) { return none.count(slot) != 0; }));
             }));
-            //   faceMoves: her face's diffuse sits where the target reads the face's light map (TemplateFixer::faceLightMapReg) -- the binding there
+            //   faceMoves: her face's diffuse sits where the target reads the face's light map (GIMIFixer::faceLightMapReg) -- the binding there
             //   names a diffuse, or the face binds nothing on faceReg (a pre-6.x face of one texture). A 6.x face, its light
             //   map on ps-t0 and its diffuse on faceReg, stays; and a face not carried (faceReg empty) never moves
             const std::string faceReg = table.faceReg;
             steps.push_back(decide("faceMoves", {FixRows}, [Face, faceReg](const auto& in) {
-                return Value::of(TemplateFixer::faceMoves(ref<std::vector<CollectedRow>>(in, 0), Face, faceReg));
+                return Value::of(GIMIFixer::faceMoves(ref<std::vector<CollectedRow>>(in, 0), Face, faceReg));
             }));
             //   watchers: the lines setting the mod's own variables (`$active = 1`, ...) in her later components' position
             //     sections, as a template -- their sections go, so the first component's position section, written into every
@@ -1581,7 +1591,7 @@ namespace AGRemapCore {
                 const std::string index = need(indices == nullptr ? std::nullopt : indices->get({toModName, "", obj}, toVersion, false),
                                                toModName + " " + obj + " index");
                 const GraphCreate<>::PlainSections section = {{IniNamingTools::getTextureOverrideRemapFix("", obj + "TexFxGuard", toModName),
-                    TemplateFixer::texFxGuardKeys(ib, index)}};
+                    GIMIFixer::texFxGuardKeys(ib, index)}};
                 auto create = std::make_unique<GraphCreate<>>(GraphId(0, "", obj + "TexFxGuard"), nullptr);
                 create->z3 = z3;
                 create->plainSections = [section]() { return section; };
@@ -1610,9 +1620,9 @@ namespace AGRemapCore {
                     keeps[objOf(obj)] = {perGeneration};
                 }
                 steps.push_back(edits("removeFixCalls", std::move(removes), "addsFixAt", true));
-                // ...and GIMI's old reflection keys, which name her objects (TemplateFixer::reflectionKeys)
+                // ...and GIMI's old reflection keys, which name her objects (GIMIFixer::reflectionKeys)
                 std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> reflectionKeys;
-                for (const std::string& key : TemplateFixer::reflectionKeys()) {
+                for (const std::string& key : GIMIFixer::reflectionKeys()) {
                     reflectionKeys.emplace_back(key, std::nullopt);
                 }
                 PartEdit* removeReflection = reg(std::make_unique<RegRemove<>>(std::move(reflectionKeys)));
@@ -1625,7 +1635,7 @@ namespace AGRemapCore {
                 steps.push_back(edits("keepsFix", std::move(keeps), "keepsOwnFixAt", true));
 
                 // 11. the face: no fix call, and its diffuse onto faceReg where `faceMoves` says it sits on the face's light
-                //     map register (TemplateFixer::faceLightMapReg) -- swapped with what faceReg binds, the face's light map
+                //     map register (GIMIFixer::faceLightMapReg) -- swapped with what faceReg binds, the face's light map
                 steps.push_back(edits("faceNoFix", {{Face, {removeFixCall}}}, "", true));
                 steps.push_back(gate(edits("faceSwap", {{Face, {reg(faceSwap(faceReg))}}}, "", true), "faceMoves"));
             }
@@ -1649,7 +1659,7 @@ namespace AGRemapCore {
             const std::optional<Version> fromVersion = run.ctx.version(), toVersion = run.toVersion();
             const auto* parsed = parser == nullptr ? nullptr : &parser->parseData().variables();
             const auto var = [parsed](const std::string& name) { return parsed == nullptr ? nullptr : parsed->value(name); };
-            const auto isFixCall = [](const std::string& value) { return TemplateFixer::isFixLibraryCall(value); };
+            const auto isFixCall = [](const std::string& value) { return GIMIFixer::isFixLibraryCall(value); };
             const std::vector<F::SplitComponent>& components = table.splitInto;
             const std::vector<std::string>& drawn = table.splitObjs;
 
@@ -1657,7 +1667,7 @@ namespace AGRemapCore {
                 Texcoord("", GIMISteps::TexcoordObj), Other("", GIMISteps::OtherObj), Face("", GIMISteps::FaceObj);
             const std::vector<ModObj> buffers = {Ib, Blend, Position, Texcoord, Other};
             std::vector<ModObj> objs;                       // every object the parser classified
-            if (const auto* gimi = dynamic_cast<const GIMIParser<>*>(parser)) {
+            if (const auto* gimi = dynamic_cast<const MigotoParser<>*>(parser)) {
                 objs = gimi->modObjs();
             }
             std::map<std::string, long long> groupOf;       // each source object in an .ini of its own, in draw order
@@ -1822,7 +1832,7 @@ namespace AGRemapCore {
             }
             //   faceMoves: her face's diffuse sits where GI 6.x reads its light map (it then swaps with the 6.x face register)
             steps.push_back(decide("faceMoves", {FixRows}, [Face, faceReg = table.faceReg](const auto& in) {
-                return Value::of(TemplateFixer::faceMoves(ref<std::vector<CollectedRow>>(in, 0), Face, faceReg));
+                return Value::of(GIMIFixer::faceMoves(ref<std::vector<CollectedRow>>(in, 0), Face, faceReg));
             }));
             //   noBuffers: the file binds no blend of the mod's (a side .ini naming nothing of the mod's main one: at most the
             //     game's, downloaded; or one naming a file not on disk), so it has none of her buffers to split and writes
@@ -1969,16 +1979,12 @@ namespace AGRemapCore {
                 }
                 return Value::of(std::move(hidden));
             }));
-            //   normalLayout: the objects whose section is on the normal-map layout already (Table::splitDetectLayout): a file
-            //     of its own at ps-t2, the light map after the normal map and the diffuse -- or no texture file of its own at
-            //     all with the game's filled in, which the parser binds on the source's own layout; plainLayout: every other
-            //     object the mod has; callsLibrary: the objects whose slot gets the fix library -- all but one on the
-            //     normal-map layout calling ORFix itself
-            //   (a binding the PARSER placed -- a game file it filled, or a recolour by texture hash it bound on the object
-            //   (GIMIClassicParser::Table::bindRecolours) -- is on the source's own layout, not a file of the mod's: a head
-            //   with no textures but a recolour read as plain was shifted a second time. Which layout that is, its register
-            //   says for its role: a placed diffuse at ps-t1 is the normal-map layout, at ps-t0 the plain one -- Neuvillette's
-            //   head is plain where Citlali's is not)
+            //   normalLayout: the objects whose section is on the normal-map layout already, as TexRegLayout::readRows reads
+            //     it -- the mod's own bindings, else what the parser placed on it by its role (a game file it filled in, or a
+            //     recolour by texture hash: a placed diffuse at ps-t1 is the normal-map layout, at ps-t0 the plain one), and
+            //     a section calling NNFix itself and no ORFix plain; plainLayout: every other object the mod has;
+            //     callsLibrary: the objects whose slot gets the fix library -- all but one on the normal-map layout calling
+            //     ORFix itself
             std::vector<ModObj> recolourObjs;
             for (const ModObj& obj : objs) {
                 if (obj.first.empty() && obj != Face && std::find(buffers.begin(), buffers.end(), obj) == buffers.end()
@@ -1986,14 +1992,19 @@ namespace AGRemapCore {
                     recolourObjs.push_back(obj);
                 }
             }
-            steps.push_back(decide("normalLayout", {FixRows}, [rowsOf, iniFile, adoptedRefs, drawn, parsed, source, recolourObjs,
-                                                               detect = table.splitDetectLayout](const auto&) {
-                const auto* files = parsed == nullptr ? nullptr : parsed->find<GIMIClassicParser::Files>(GIMIClassicParser::FilesVar);
-                const auto bindsFile = [&](const CollectedRow* r) {
-                    const auto kvps = iniFile->resourceKVPs(std::string(StringTools::strip(r->value)), adoptedRefs());
-                    return kvps.has_value() && std::any_of(kvps->begin(), kvps->end(), [](const auto& kvp) {
-                        return StringTools::equalsIgnoreCase(kvp.first, IniKeywords::Filename); });
+            //   ownCallPlain: of the sections calling NNFix itself and no ORFix, those binding something at ps-t2, which the
+            //     shift's light map is about to land on
+            const auto ownCallPlain = [rowsOf](const ModObj& obj) {
+                const std::vector<const CollectedRow*> runs = rowsOf(obj, IniKeywords::Run);
+                const auto calls = [&runs](const std::string& path) {
+                    return std::any_of(runs.begin(), runs.end(), [&path](const CollectedRow* r) {
+                        return StringTools::equalsIgnoreCase(StringTools::strip(r->value), path); });
                 };
+                return calls(IniKeywords::NNFixPath) && !calls(IniKeywords::ORFixPath);
+            };
+            steps.push_back(decide("normalLayout", {FixRows}, [rowsOf, drawn, parsed, source, recolourObjs](const auto& in) {
+                const auto& rows = ref<std::vector<CollectedRow>>(in, 0);
+                const auto* files = parsed == nullptr ? nullptr : parsed->find<GIMIClassicParser::Files>(GIMIClassicParser::FilesVar);
                 // each placed binding's role: a game file's own, a recolour's from its hash type's name (tex_head_diffuse)
                 std::unordered_map<std::string, std::string> placedRoles;
                 if (files != nullptr) {
@@ -2007,31 +2018,9 @@ namespace AGRemapCore {
                         placedRoles.emplace(std::string(StringTools::strip(r->value)), role.value_or(""));
                     }
                 }
-                const auto placed = [&](const CollectedRow* r) {
-                    return placedRoles.count(std::string(StringTools::strip(r->value))) > 0;
-                };
-                const TexRegLayout::Roles normalRoles = TexRegLayout::fixLibraryRoles(true);
-                const TexRegLayout::Roles plainRoles = TexRegLayout::fixLibraryRoles(false);
-                const auto placedNormal = [&](const CollectedRow* r) {
-                    const auto found = placedRoles.find(std::string(StringTools::strip(r->value)));
-                    if (found == placedRoles.end() || found->second.empty()) {
-                        return false;
-                    }
-                    const std::string& role = found->second;
-                    const std::string key(StringTools::strip(r->key));
-                    return StringTools::equalsIgnoreCase(key, normalRoles.of(role)) && !StringTools::equalsIgnoreCase(key, plainRoles.of(role));
-                };
-                const auto ownFile = [&](const CollectedRow* r) { return bindsFile(r) && !placed(r); };
                 ObjSet normal;
                 for (const std::string& obj : drawn) {
-                    std::vector<const CollectedRow*> textures;
-                    for (const std::string reg : {"ps-t0", "ps-t1", "ps-t2"}) {
-                        const std::vector<const CollectedRow*> found = rowsOf(objOf(obj), reg);
-                        textures.insert(textures.end(), found.begin(), found.end());
-                    }
-                    const std::vector<const CollectedRow*> lightMaps = rowsOf(objOf(obj), "ps-t2");
-                    if (detect && iniFile != nullptr && (std::any_of(lightMaps.begin(), lightMaps.end(), ownFile)
-                            || std::none_of(textures.begin(), textures.end(), ownFile) && std::any_of(textures.begin(), textures.end(), placedNormal))) {
+                    if (TexRegLayout::readRows(rows, objOf(obj), TexRegLayout::registers(), false, placedRoles).normalMap) {
                         normal.insert(objOf(obj));
                     }
                 }
@@ -2042,6 +2031,15 @@ namespace AGRemapCore {
                 ObjSet plain;
                 for (const std::string& obj : drawn) {
                     if (!rowsOf(objOf(obj)).empty() && normal.count(objOf(obj)) == 0) {
+                        plain.insert(objOf(obj));
+                    }
+                }
+                return Value::of(std::move(plain));
+            }));
+            steps.push_back(decide("ownCallPlain", {FixRows}, [rowsOf, drawn, ownCallPlain](const auto&) {
+                ObjSet plain;
+                for (const std::string& obj : drawn) {
+                    if (ownCallPlain(objOf(obj)) && !rowsOf(objOf(obj), "ps-t2").empty()) {
                         plain.insert(objOf(obj));
                     }
                 }
@@ -2305,7 +2303,9 @@ namespace AGRemapCore {
                     }
                     const TexRegLayout::Roles roles = TexRegLayout::fixLibraryRoles(normalMapLayout);
                     const long long group = groupOf.at(obj);
-                    auto band = std::make_shared<MaterialBandRemapFilter>(table.bands);
+                    // a gated move applies only where the diffuse is read, as in the merge: with no guide (a section
+                    // binding no diffuse, a failed download) a gate cannot be decided, and only the ungated moves apply
+                    auto band = std::make_shared<MaterialBandRemapFilter>(table.bands, "", 3, /*passUnguided*/ false);
                     const GraphId diffuse(group, "", obj + "DiffuseGuide"), lightMap(group, "", obj + "LightMapBands");
                     // not BC7-compressed: the alpha is a band SELECTOR, which a lossy block format moves
                     auto editor = std::make_shared<TexEditor>(std::vector<TexEditor::Filter>{[band](TextureFile& texture) { band->transform(texture); }},
@@ -2317,14 +2317,18 @@ namespace AGRemapCore {
                     replace->modObj = obj;
                     auto* builder = run.keep(std::make_unique<TexGuideGroupResBuilder>(obj + "Bands", "diffuse",
                         std::vector<std::shared_ptr<BaseTexFilter>>{band}, iniFile));
+                    // the light map first: a collect's groups start from its first type, and the diffuse is optional (a
+                    // section binding no diffuse still has its ungated moves applied)
                     GroupCollector::ByGraph<GroupCollector::ByGraph<std::string>> srcRegs;
                     for (const GraphId& slot : slots) {
-                        srcRegs[diffuse][slot] = roles.diffuse;
                         srcRegs[lightMap][slot] = roles.lightMap;
                     }
+                    for (const GraphId& slot : slots) {
+                        srcRegs[diffuse][slot] = roles.diffuse;
+                    }
                     GroupCollector::ByGraph<tsl::ordered_map<std::string, GroupCollector::ResEdit*>> resEdits;
-                    resEdits[diffuse] = {{"bands", identity}};
                     resEdits[lightMap] = {{"bands", replace}};
+                    resEdits[diffuse] = {{"bands", identity}};
                     auto collect = std::make_unique<GroupCollector>(std::vector<std::string>{"bands"}, std::move(srcRegs), std::move(resEdits),
                         tsl::ordered_map<std::string, GroupCollector::GroupedResBuilder*>{{"bands", builder}},
                         [](const std::string& sectionName) { return sectionName; }, 0);
@@ -2335,22 +2339,25 @@ namespace AGRemapCore {
                   }
                 }
             }
+            //    ...and the diffuse edited where the mod's section has it, in the same two layouts
             for (const std::string& obj : drawn) {
+              for (const auto& [layout, normalMapLayout] : bandLayouts) {
                 const auto edit = table.diffuseEdits.find(obj);
                 const std::vector<GraphId> slots = bandSlots(obj);
                 if (edit == table.diffuseEdits.end() || slots.empty()) {
                     continue;
                 }
-                auto editor = std::make_shared<TexEditor>(edit->second, true, true);
+                auto editor = std::make_shared<TexEditor>(edit->second, table.diffuseEditsCompressed, true);
                 auto* replace = run.keep(std::make_unique<TexReplace<>>(GraphId(groupOf.at(obj), "", obj + "RemapTexDiffuse"), editor,
                     TemplateFixer::resEditConfig(), "resourceRemapTexEdit", "Diffuse"));
                 replace->modObj = obj;
                 auto collect = std::make_unique<Collector>();
                 for (const GraphId& slot : slots) {
-                    collect->srcRegs.emplace(slot, "ps-t0");
+                    collect->srcRegs.emplace(slot, TexRegLayout::fixLibraryRoles(normalMapLayout).diffuse);
                 }
                 collect->resEdits = {{obj, replace}};
-                steps.push_back(named(run, "texEdits", std::move(collect)));
+                steps.push_back(gate(named(run, "texEdits", std::move(collect)), layout, objOf(obj)));
+              }
             }
             //    ...each slot onto the layout it reads, per source object: a section on the plain layout (`plainLayout`), on a
             //    slot reading a normal map, has each texture up a slot (the diffuse also at ps-t0, for the normal map to
@@ -2362,9 +2369,17 @@ namespace AGRemapCore {
             {
                 PartEdit* up = reg(std::make_unique<RegRemap<>>(std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>>{
                     RegRemap<>::renameRule("ps-t1", {"ps-t2"}), RegRemap<>::renameRule("ps-t0", {"ps-t0", "ps-t1"})}));
-                PartEdit* dropNormalMap = reg(RegRemove<>::of("ps-t0"));
-                PartEdit* down = reg(std::make_unique<RegRemap<>>(std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>>{
-                    RegRemap<>::renameRule("ps-t1", {"ps-t0"}), RegRemap<>::renameRule("ps-t2", {"ps-t1"})}));
+                //    (down is the normal-map layout moved by position onto the plain one: TexRegLayout::shift)
+                const TexRegLayout::Shift downShift = TexRegLayout::shift(TexRegLayout::fixLibraryRoles(true), TexRegLayout::fixLibraryRoles(false));
+                std::vector<PartEdit*> down;
+                for (const std::string& removed : downShift.removed) {
+                    down.push_back(reg(RegRemove<>::of(removed)));
+                }
+                std::vector<std::pair<std::string, RegRemap<>::KeyRemapValue>> downMoves;
+                for (const auto& [from, to] : downShift.moves) {
+                    downMoves.push_back(RegRemap<>::renameRule(from, {to}));
+                }
+                down.push_back(reg(std::make_unique<RegRemap<>>(std::move(downMoves))));
                 std::map<bool, std::vector<PartEdit*>> texFx;
                 for (bool normalMap : {true, false}) {
                     for (auto& edit : TexFxLayout::switches(normalMap)) {
@@ -2391,9 +2406,11 @@ namespace AGRemapCore {
                     RegFillMissing<>::makeFillMissing("ps-t0", flatMarker, true), RegFillMissingMode::TopdownCover, false, false,
                     std::nullopt, true));
                 PartEdit* markMissing = run.keep(std::make_unique<GraphPartEdit<>>(markFill));
+                PartEdit* dropOwnLightMap = reg(RegRemove<>::of("ps-t2"));
                 for (const std::string& obj : drawn) {
+                    steps.push_back(gate(onObj("ownCallPlain", obj, onSlots(obj, true, {dropOwnLightMap})), "ownCallPlain", objOf(obj)));
                     steps.push_back(gate(onObj("shift", obj, onSlots(obj, true, {up})), "plainLayout", objOf(obj)));
-                    steps.push_back(gate(onObj("shift", obj, onSlots(obj, false, {dropNormalMap, down})), "normalLayout", objOf(obj)));
+                    steps.push_back(gate(onObj("shift", obj, onSlots(obj, false, down)), "normalLayout", objOf(obj)));
                     for (const F::SplitComponent& c : normal) {
                         auto collect = std::make_unique<Collector>();
                         collect->srcRegs.emplace(graph(slotOf(c, obj), groupOf.at(obj)), "ps-t0");
@@ -2475,7 +2492,8 @@ namespace AGRemapCore {
                     //    its position moved by its offset (not one moved only with the game's face, where the mod hides that face)
                     const auto resolve = [ibOf, drawn, specs, components, name = c.name, line, z3, var, offset = c.offset,
                                           pushAway = c.pushAway, mirrored = !c.mirroredObjs.empty(),
-                                          mirrorOffset = c.mirrorOffset](const Z3Predicate* query) {
+                                          mirrorOffset = c.mirrorOffset, mirrorBackUV = c.mirrorBackUV,
+                                          innerOutlineObjs = c.innerOutlineObjs](const Z3Predicate* query) {
                         std::optional<Z3Predicate> local;
                         if (query != nullptr && z3 != nullptr) {
                             local = GroupCollector::combineQueries(*query, Z3Predicate::trueValue(*z3), z3);
@@ -2514,6 +2532,16 @@ namespace AGRemapCore {
                             config.mirrorLineEdit = [mirrorOffset](const ByteVec& position) {
                                 return VGComponentSplit::mirrorPositionLine(position, mirrorOffset); };
                             config.mirrorOffset = mirrorOffset;
+                            config.mirrorBackUV = mirrorBackUV;
+                        }
+                        //    no outline on the inner layers of its innerOutlineObjs drawn in this state, by their position in its ibs
+                        for (std::size_t i = 0; i < objsOfState.size(); ++i) {
+                            if (std::find(innerOutlineObjs.begin(), innerOutlineObjs.end(), objsOfState[i]) != innerOutlineObjs.end()) {
+                                config.innerOutlineIbs.push_back(i);
+                            }
+                        }
+                        if (!config.innerOutlineIbs.empty()) {
+                            config.innerOutline = InnerLayerOutline();
                         }
                         config.texcoordLineEdit = line;
                         const Value* skips = var("skipsGameFace");
@@ -2565,10 +2593,12 @@ namespace AGRemapCore {
                 }));
             }
             //    ...and each numbered draw of the mod's (`drawindexed = <count>, <first>, <base>`, eg. a toggled part) moved onto
-            //    the component's split index buffer: it keeps only some of the object's triangles
-            const auto remapRange = [ibOf, splitsOf](const std::string& obj, const std::string& component, const std::string& old) -> std::string {
+            //    the component's split index buffer of the state it draws in (`local`): it keeps only some of the object's
+            //    triangles, and in a merged master each variant's own
+            const auto remapRange = [ibOf, splitsOf](const std::string& obj, const std::string& component, const std::string& old,
+                                                     const std::optional<Z3Predicate>& local) -> std::string {
                 const std::optional<IniParseData::DrawRange> numbered = IniParseData::drawRangeOf(old);
-                const std::string file = ibOf(obj, std::nullopt).first;
+                const std::string file = ibOf(obj, local).first;
                 if (!numbered.has_value()) {
                     return old;
                 }
@@ -2622,7 +2652,7 @@ namespace AGRemapCore {
                                 return std::nullopt;
                             }
                             return std::vector<std::pair<std::string, std::string>>{
-                                {IniKeywords::Run, seeThroughShader(c, remapRange(obj, c.name, std::string(StringTools::strip(value))))}};
+                                {IniKeywords::Run, seeThroughShader(c, remapRange(obj, c.name, std::string(StringTools::strip(value)), std::nullopt))}};
                         }, RegAnchorAdd<>::Placement::Replace));
                     steps.push_back(onObj(SeeThrough, obj, {{slotOf(c, obj), {reroute}}}));
                 }
@@ -2631,12 +2661,26 @@ namespace AGRemapCore {
                 std::vector<ObjGroupEdit::IniEdits> perGroup(drawn.size());
                 for (const std::string& obj : drawn) {
                     for (const F::SplitComponent& c : components) {
-                        const RegNewVals<>::OldValProducer remap = [remapRange, obj, name = c.name](const std::string& old, const ModType*) {
-                            return remapRange(obj, name, old);
-                        };
+                        //    each part's draws, every one remapped through the ib of the state the part runs under
+                        auto ranges = std::make_unique<RegBranchAdd<>>([remapRange, obj, name = c.name, z3](const Z3Predicate& query,
+                                                                                                           const RegBranchAdd<>::IterData& part) {
+                            RegBranchAdd<>::Branch branch;
+                            const std::vector<std::string> olds = part.part == nullptr ? std::vector<std::string>{}
+                                                                                       : part.part->getVals(IniKeywords::DrawIndexed);
+                            if (olds.empty() || z3 == nullptr) {
+                                return branch;
+                            }
+                            const std::optional<Z3Predicate> local = GroupCollector::combineQueries(query, Z3Predicate::trueValue(*z3), z3);
+                            std::vector<std::string> remapped;
+                            for (const std::string& old : olds) {
+                                remapped.push_back(remapRange(obj, name, std::string(StringTools::strip(old)), local));
+                            }
+                            branch.key = part.sectionName + ";" + std::to_string(part.part->id());
+                            branch.perOccurrence = {{IniKeywords::DrawIndexed, std::move(remapped)}};
+                            return branch;
+                        });
                         ObjGroupEdit::IniEdits& edits = perGroup[static_cast<std::size_t>(groupOf.at(obj))];
-                        edits.edits[slotOf(c, obj)] = {reg(std::make_unique<RegNewVals<>>(std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>>{
-                            {IniKeywords::DrawIndexed, RegNewVals<>::NewValSpec(RegNewVals<>::NewVal(remap))}}))};
+                        edits.edits[slotOf(c, obj)] = {graphPart(std::move(ranges))};
                         edits.trackKeys[slotOf(c, obj)] = false;
                     }
                 }
@@ -2662,7 +2706,7 @@ namespace AGRemapCore {
                         }
                         const std::string factor = std::to_string(c.seeThrough);
                         for (const std::string& value : draws->second) {
-                            const std::string remapped = remapRange(obj, c.name, value);
+                            const std::string remapped = remapRange(obj, c.name, value, std::nullopt);
                             const std::string name = seeThroughShader(c, remapped);
                             if (!written.insert(name).second) {
                                 continue;
@@ -2722,7 +2766,7 @@ namespace AGRemapCore {
                 steps.push_back(perGroupStep(run, "firstIndex", std::move(perGroup)));
             }
 
-            // 7. THE DRAWS: each slot drawn where it draws nothing itself, the ib section's draw off, the blend skinning the
+            // 7. THE DRAWS: each slot drawn where it draws nothing itself (anywhere, with `splitDrawOnlyWhenUndrawn`), the ib section's draw off, the blend skinning the
             //    component's kept vertices, the vertex limit raised to them
             {
                 using Fill = RegFillMissing<>;
@@ -2743,7 +2787,8 @@ namespace AGRemapCore {
                 for (const F::SplitComponent& c : components) {
                     const std::string kept = "kept " + c.name, draw = "draw " + c.name;
                     PartEdit* drawAuto = graphPart(std::make_unique<Fill>(IniKeywords::DrawIndexed, Fill::makeFillMissing(IniKeywords::DrawIndexed, "auto"),
-                        RegFillMissingMode::BottomCover, false, false, std::nullopt, false, false, std::make_pair(IniKeywords::Handling, IniKeywords::Skip)));
+                        RegFillMissingMode::BottomCover, false, false, std::nullopt, false, false, std::make_pair(IniKeywords::Handling, IniKeywords::Skip),
+                        std::nullopt, std::vector<std::string>{}, /*onlyWhenAbsent*/ table.splitDrawOnlyWhenUndrawn));
                     for (const ModObj& slot : slotsOf(c)) {
                         perObj[slot] = {drawAuto};
                     }
@@ -2761,7 +2806,7 @@ namespace AGRemapCore {
             //    layout already calling ORFix keeps it (`callsLibrary`). The face takes none
             {
                 std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> reflectionKeys;
-                for (const std::string& key : TemplateFixer::reflectionKeys()) {
+                for (const std::string& key : GIMIFixer::reflectionKeys()) {
                     reflectionKeys.emplace_back(key, std::nullopt);
                 }
                 PartEdit* removeReflection = reg(std::make_unique<RegRemove<>>(std::move(reflectionKeys)));
@@ -2895,7 +2940,7 @@ namespace AGRemapCore {
                         for (const std::string& index : indices) {
                             if (ib.has_value()) {
                                 sections.push_back({"TextureOverride" + name + index + IniKeywords::Remap + "TexFxGuard",
-                                                    TemplateFixer::texFxGuardKeys(*ib, index)});
+                                                    GIMIFixer::texFxGuardKeys(*ib, index)});
                             }
                         }
                     }
@@ -2926,7 +2971,7 @@ namespace AGRemapCore {
 
     IniFixBuilder::Factory GIMIClassicFixer::fixer(Table table) {
         return [table = std::move(table)](BaseIniParser<>* parser, const std::string& toModName, std::optional<int> modTypeId) {
-            auto fixer = std::make_shared<TemplateFixer>(parser, toModName, modTypeId);
+            auto fixer = std::make_shared<GIMIFixer>(parser, toModName, modTypeId);
             for (const std::string& obj : table.hiddenObjs) {
                 fixer->hiddenModObjs.insert(objOf(obj));
             }

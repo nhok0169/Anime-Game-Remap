@@ -21,9 +21,10 @@
 
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseRows.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/ResEdit.h"
 
 
@@ -42,17 +43,35 @@ namespace AGRemapCore {
        parser's context
      * owning what the parser is built from: its :cpp:class:`GIMISectionClassifier`\\ s (:cpp:func:`ownClassifier`)
        and its edits (:cpp:func:`addCommandEdit`, :cpp:func:`ownStep`, :cpp:func:`ownResEdit`), which
-       :cpp:class:`GIMIParser` itself only borrows
+       :cpp:class:`MigotoParser` itself only borrows
 
      The steps worth sharing between parsers are edits of their own -- a :cpp:class:`GraphCollect` of the standard rows
      (:cpp:struct:`IniParseRows`), a :cpp:class:`GraphVarApply` making a variable from them -- and
      another ``.ini`` of the mod is read through :cpp:func:`IniFile::linkedInis`. All of them live on
-     :cpp:class:`GIMIParser`, so a parser built from `Python`_ on the bound ``GIMIParser`` has the same pieces; what is
+     :cpp:class:`MigotoParser`, so a parser built from `Python`_ on the bound ``MigotoParser`` has the same pieces; what is
      here is only the C++ ownership a `Python`_ list gives for free
      @endrst
      */
-    class TemplateParser: public GIMIParser<> {
+    class TemplateParser: public MigotoParser<> {
         public:
+            /**
+             * @brief
+             @rst
+             The texture overrides of 'ini' (``hash = <a game texture>`` / ``this = Resource...``): per `section`_
+             with a ``hash``, its first ``this =`` in the `section`_ itself :raw-html:`<br />` :raw-html:`<br />`
+
+             Each comes as its hash, lowercased, and the row of its ``this =``: the resource is
+             :cpp:member:`GraphCollectRow::value`, and the `section`_'s own ``if`` blocks around it are
+             :cpp:member:`GraphCollectRow::guards` and :cpp:member:`GraphCollectRow::condition` -- the
+             `section`_ is its graph's root, so no caller adds a condition
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             *
+             * @return The overrides, in the order of the `sections`_
+             */
+            static std::vector<std::pair<std::string, GraphCollectRow<>>> textureOverrides(IniFile& ini);
+
             /**
              * @brief A step of the parser
              */
@@ -98,7 +117,7 @@ namespace AGRemapCore {
             BaseResEdit<>& ownResEdit(std::unique_ptr<BaseResEdit<>> edit);
 
             /**
-             * @brief Owns 'step' and adds it to the end of :cpp:member:`GIMIParser::commandEdits`
+             * @brief Owns 'step' and adds it to the end of :cpp:member:`MigotoParser::commandEdits`
              *
              * @param step The step
              *

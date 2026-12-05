@@ -35,7 +35,7 @@
 #include "AGRemapCore/data/IniFixData/TexRegLayout.h"
 #include "../tools/orderedMultiMap/PyIOrderedMultiMap.h"
 #include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
-#include "AGRemapCore/data/IniParseData/GIMITemplateParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParser.h"
 #include "../model/strategies/texEditors/PyTexEditor.h"   // toTexFilter
 #include "../tools/PyRefFunction.h"   // fromPyRefFunction
 #include "../model/iniresources/PyVGSplitGroupResource.h"   // lineEditFromPy
@@ -129,10 +129,6 @@ namespace {
     PyIniParseFactory classicComponentParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
         return classicParserOf(&AGRC::GIMIClassicParser::componentParser, std::move(table), std::move(rewrite));
     }
-
-    PyIniParseFactory classicBindingParser(AGRC::GIMIClassicParser::Table table, py::object rewrite) {
-        return classicParserOf(&AGRC::GIMIClassicParser::bindingParser, std::move(table), std::move(rewrite));
-    }
 }
 
 
@@ -157,25 +153,6 @@ void initCppGIMIClassicParserRows(pybind11::module_ &m) {
         "``boundByMod``), each a row: the register, the resource and the ``if`` the mod writes it under -- a recolour's "
         "``this =``, or what a donor slot binds the role with. Empty for a file only downloaded"));
 
-    // bindsMesh, once GraphCollect.Row is bound, so its signature names it
-    auto classic = py::reinterpret_borrow<py::class_<AGRC::GIMIClassicParser>>(py::type::of<AGRC::GIMIClassicParser>());
-    classic.def_static("bindsMesh", &AGRC::GIMITemplateParser::bindsMesh, py::arg("rows"), py::arg("objs"), R"doc(
-Whether any of the mod objects 'objs' has a row of 'rows' at one of the :meth:`meshKeys`: the mod binds some of the
-character's mesh -- a buffer, an ``ib``, a draw or a texture of a slot
-
-Parameters
-----------
-rows: List[:class:`GraphCollect.Row`]
-    The rows a collect filed, eg. :meth:`IniParseData.collected` of :attr:`IniParseRows.Objs`
-
-objs: List[Tuple[:class:`str`, :class:`str`]]
-    The mod objects of the mesh: the drawn objects and the buffers
-
-Returns
--------
-:class:`bool`
-    Whether any of them binds a :meth:`meshKeys` key
-        )doc");
     (void)m;
 }
 
@@ -199,9 +176,7 @@ are published, which objects it draws, its buffer strides:
 The parser sorts the .ini's sections into the character's objects by their hashes, then runs ONE list of the library's
 edits, each step named (:attr:`BaseIniGraphGroupEdit.name`) and each rule a step of its own: :meth:`parser`'s for a
 classic character, :meth:`componentParser`'s for a skin of several components -- each lists its steps. The fix reads
-what they leave in the parse data's variables :attr:`FilesVar` and :attr:`AdoptedRefsVar`. (:meth:`bindingParser` is the
-earlier list, which binds each recolour in place of its download: kept for the characters a skin is made from, whose
-split fix (``makeGIMIComponentFixer``) reads the bound recolours and the variables of :class:`GIMISteps`.)
+what they leave in the parse data's variables :attr:`FilesVar` and :attr:`AdoptedRefsVar`.
 A step that DECIDES is a :class:`GraphVarApply` over the parse data's variables
 (:meth:`IniParseData.variables`); a step that EDITS builds the library's edits from them when it runs. To change a rule,
 give :meth:`parser` a rewrite of the list, eg. an object the mod leaves undrawn still referencing the game's files:
@@ -392,38 +367,12 @@ Tuple[:class:`str`, :class:`str`]: What a file of :meth:`componentParser` is kno
 ``(<component><obj>@<role>, <name>)`` -- one row of its table, and the game file it names
         )doc")
         .def_property_readonly_static("RecolourOnlyVar", [](py::object) { return AGRC::GIMIClassicParser::RecolourOnlyVar; },
-            ":class:`str`: The parse-data variable (a :class:`bool`) the ``recolourOnly`` step (of :meth:`componentParser` and "
-            ":meth:`bindingParser`) files whether the .ini is a recolour in")
-        .def_property_readonly_static("NeedsModelVar", [](py::object) { return AGRC::GIMIClassicParser::NeedsModelVar; },
-            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`bindingParser`'s ``readRecolours`` files whether one of the file's own "
-            "recolours is of a texture only this character draws")
-        .def_property_readonly_static("OwnOverridesVar", [](py::object) { return AGRC::GIMIClassicParser::OwnOverridesVar; },
-            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`bindingParser`'s ``readRecolours`` files whether the file overrides any of "
-            "the character's textures itself")
-        .def_property_readonly_static("InventedVar", [](py::object) { return AGRC::GIMIClassicParser::InventedVar; },
-            ":class:`str`: The parse-data variable :meth:`bindingParser`'s ``invent`` step files the downloads of the sections it invented in")
-        .def_property_readonly_static("ToggledBoundVar", [](py::object) { return AGRC::GIMIClassicParser::ToggledBoundVar; },
-            ":class:`str`: The parse-data variable :meth:`bindingParser`'s ``toggledBound`` step files the toggled recolours that replace a "
-            "download in (List[:class:`GIMIClassicParser.Toggled`])")
+            ":class:`str`: The parse-data variable (a :class:`bool`) :meth:`componentParser`'s ``recolourOnly`` step "
+            "files whether the .ini is a recolour in")
         .def_static("files", &AGRC::GIMIClassicParser::files, py::arg("table"), R"doc(
 List[:class:`GIMIClassicParser.File`]: The game files of 'table': per drawn object its normal map (where
 :class:`GIMIClassicParser.ObjRegs` names one), diffuse, light map and index buffer; then the face diffuse; then the
 blend, position and texcoord buffers -- in the order the fix declares them
-        )doc")
-        .def_static("meshKeys", &AGRC::GIMITemplateParser::meshKeys, R"doc(
-List[:class:`str`]: The keys whose lines bind a GI mesh (:meth:`bindsMesh`): its vertex
-buffers (``vb0``, ``vb1``, ``vb2`` -- a skin's ``vb2`` is its texcoord or blend), its ``ib``, a draw
-(:attr:`IniKeywords.DrawCommands`) and the textures of a slot (:meth:`TexRegLayout.registers`, and the register past them, ``ps-t<len(registers())>``, which a mod may write)
-        )doc")
-        .def_static("bindingParser", &classicBindingParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
-The parser of the earlier shape, which binds each recolour in place of the download it replaces: for a character whose
-fix is a multi-component template, which reads the bound recolours rather than remapping their hashes. Takes the same
-arguments as :meth:`parser`
-
-:param table: :class:`GIMIClassicParser.Table`: the character's data table
-:param rewrite: Optional[Callable[[List[:class:`BaseIniGraphGroupEdit`]], List[:class:`BaseIniGraphGroupEdit`]]]: given
-    a parser's list (each step named), the list to run instead
-:returns: :class:`CppIniParseFactory`, for :meth:`CppStrategyOverrides.setParser`
         )doc")
         .def_static("componentParser", &classicComponentParser, py::arg("table"), py::arg("rewrite") = py::none(), R"doc(
 The parser of a skin of several components ('table' names its ``components``): ONE list of the library's edits --
@@ -575,12 +524,6 @@ sibling's `section`_ for it, and every `section`_ that reaches through ``run =``
             "classic character"));
 
     // After GIMISteps: its recolour is a GIMISteps.Recolour, and pybind11 bakes a def()'s signature when it is registered
-    py::class_<AGRC::GIMIClassicParser::Toggled>(classic, "Toggled", R"doc(
-A toggled recolour that replaces a download: the recolour, and the download it replaces
-    )doc")
-        .def_readwrite("recolour", &AGRC::GIMIClassicParser::Toggled::recolour, py::doc(":class:`GIMISteps.Recolour`: The recolour"))
-        .def_readwrite("download", &AGRC::GIMIClassicParser::Toggled::download, py::doc(
-            ":class:`str`: The ``RemapDL`` resource bound at its register before it"));
 
     // ------------------------------------------------------------------- the fixer: GIMIClassicFixer
     py::class_<AGRC::GIMIClassicFixer> classicFixer(m, "GIMIClassicFixer", R"doc(
@@ -783,8 +726,9 @@ The texture role a resource's NAME says -- ``normalmap``, ``lightmap`` or ``diff
         .def_static("read", &AGRC::TexRegLayout::read, py::arg("bindings"), py::arg("normalMapByDefault"), R"doc(
 How a draw's textures are bound, read off its first binding at each register. The normal-map layout where it binds a
 register only that layout has (``ps-t2``) or names a role where only that layout puts it (a diffuse at ``ps-t1``); the
-plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. The names can be believed
-where every binding names one role and no two the same. A register is read stripped and without regard to case, as
+plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. A binding whose name says
+a texture neither layout reads -- a metal map or a shadow ramp, which an older GIMI export binds at ``ps-t2`` / ``ps-t3``
+-- says nothing of the layout. The names can be believed where every binding names one role and no two the same. A register is read stripped and without regard to case, as
 3DMigoto reads it, and :attr:`Reading.regs` holds it so
 
 :param bindings: List[Tuple[:class:`str`, :class:`str`]]: Each register the draw binds and the resource its first binding there names
@@ -985,6 +929,12 @@ source object it keeps a triangle of, which the split decides off the mod's own 
         .def_readwrite("mirrorBackedReach", &SplitComponent::mirrorBackedReach, py::doc(
             ":class:`float`: ``bufferSplit``: a triangle with a layer facing the other way within this reach behind it gets no "
             "twin (:attr:`VGComponentSpec.mirrorBackedReach`); ``0``, every triangle one"))
+        .def_readwrite("mirrorBackUV", &SplitComponent::mirrorBackUV, py::doc(
+            ":class:`bool`: ``bufferSplit``: its mirrored twins read the second UVs, as a two-sided source shader textures a "
+            "back face (:attr:`VGSplitGroupResource.mirrorBackUV`). **Default**: ``False``"))
+        .def_readwrite("innerOutlineObjs", &SplitComponent::innerOutlineObjs, py::doc(
+            "List[:class:`str`]: ``bufferSplit``: the source objects whose inner layers draw no outline in its split "
+            "(:attr:`VGSplitGroupResource.innerOutline`, at :class:`InnerLayerOutline`'s defaults); empty, none"))
         .def_readwrite("dropTexFx", &SplitComponent::dropTexFx, py::doc(
             ":class:`bool`: ``dropTexFx``: its slots lose the mod's `TexFx`_ calls and its ``ps-t69`` / ``ps-t70``, which its "
             "shaders do not serve"))
@@ -1144,16 +1094,32 @@ parser referenced for the fix to declare -- a :class:`GIMISteps.Download` (``fil
     auto texRegLayout = py::reinterpret_borrow<py::class_<AGRC::TexRegLayout>>(py::type::of<AGRC::TexRegLayout>());
     texRegLayout
         .def_static("readRows", &AGRC::TexRegLayout::readRows, py::arg("rows"), py::arg("obj"), py::arg("regs"),
-                    py::arg("normalMapByDefault"), R"doc(
+                    py::arg("normalMapByDefault"), py::arg("placedRoles") = std::unordered_map<std::string, std::string>{},
+                    py::arg("donor") = py::none(), py::arg("donorNormalMapByDefault") = py::none(), R"doc(
 How mod object 'obj' binds its textures, read off collected rows (:meth:`GraphCollect.rowsOf`): its first binding at each
 of 'regs', the resource it names, handed to :meth:`read`. An object that binds none of 'regs' (an empty
 :attr:`Reading.regs`) is read as :meth:`read` reads no bindings -- 'normalMapByDefault', no names to believe; a caller
 whose object draws with another's textures reads that one instead
 
+A binding of a resource in 'placedRoles' -- one the fix PLACED on the object, a game file it filled in or a recolour by
+texture hash, rather than one of the mod's own -- is left out, and read only where the object binds nothing of its own:
+then as the role 'placedRoles' gives it (a placed diffuse at ``ps-t1`` says the normal-map layout, at ``ps-t0`` the plain
+one; an empty role says nothing). And an object that calls ``NNFix`` itself and no ``ORFix`` is on the plain layout
+whatever it binds: ``NNFix`` reads only ``ps-t0`` and ``ps-t1``
+
+An object that binds none of 'regs' and draws with another's textures names that one as its 'donor': it is then read as
+the donor is, with the donor's own default layout
+
 :param rows: List[:class:`GraphCollect.Row`]: The rows, eg. a collect's with conditions
 :param obj: Tuple[:class:`str`, :class:`str`]: The mod object whose rows are read
 :param regs: List[:class:`str`]: The texture registers, in order, eg. ``["ps-t0", "ps-t1", "ps-t2"]``
 :param normalMapByDefault: :class:`bool`: The layout where the bindings do not say
+:param placedRoles: Dict[:class:`str`, :class:`str`]: The role of each resource placed on the object (``"normalmap"``,
+    ``"diffuse"``, ``"lightmap"`` or empty), by name. **Default**: none
+:param donor: Optional[Tuple[:class:`str`, :class:`str`]]: The mod object whose textures 'obj' draws with when it binds
+    none of its own, or ``None`` for none. **Default**: ``None``
+:param donorNormalMapByDefault: Optional[:class:`bool`]: The layout where the donor's bindings do not say, or ``None``
+    for 'normalMapByDefault'. **Default**: ``None``
 :returns: :class:`TexRegLayout.Reading`
             )doc");
 
@@ -1208,11 +1174,11 @@ whose object draws with another's textures reads that one instead
             "edited (:meth:`VGComponentSplit.fitTexcoordLine`); ``None`` for none"))
         .def_readwrite("bands", &Table::bands, py::doc(
             "List[:class:`CppMaterialBandRemapFilter.Band`]: ``lightMaps``: the skin's light map bands onto the target's; empty for none"))
-        .def_readwrite("splitDetectLayout", &Table::splitDetectLayout, py::doc(
-            ":class:`bool`: :attr:`splitInto`: the source's own sections may already be on the normal-map layout (a file at "
-            "``ps-t2``): such a section keeps its layout and its own ``ORFix`` on a slot reading one, and is moved down a "
-            "register, its normal map dropped, on a slot that does not. ``False``, every section is on the plain layout. "
-            "**Default**: ``False``"))
+        .def_readwrite("splitDrawOnlyWhenUndrawn", &Table::splitDrawOnlyWhenUndrawn, py::doc(
+            ":class:`bool`: :attr:`splitInto`: a slot section gets ``drawindexed = auto`` only when the mod's own section draws on "
+            "NO path (:attr:`RegFillMissing.onlyWhenAbsent`) -- off, wherever some path lacks a draw, which draws every variant "
+            "of an ``if`` / ``else if`` chain with no ``else`` at once, and a section drawing through a called ``CustomShader`` "
+            "twice. **Default**: ``False``"))
         .def_readwrite("bandObjs", &Table::bandObjs, py::doc(
             "List[:class:`str`]: :attr:`splitInto`: the source objects whose light map takes :attr:`bands`; empty, every one"))
         .def_readwrite("splitHidden", &Table::splitHidden, py::doc(
@@ -1243,6 +1209,11 @@ whose object draws with another's textures reads that one instead
                 }
             }, py::doc(
             "Dict[:class:`str`, List[Callable[[:class:`CppTextureFile`], None]]]: ``diffuseEdits``: a skin's diffuse edited, per "
-            "TARGET object it is drawn through, by these filters in order, each handed the texture itself; empty for none"));
+            "TARGET object it is drawn through (with :attr:`splitInto`, per SOURCE object), by these filters in order, each "
+            "handed the texture itself; empty for none"))
+        .def_readwrite("diffuseEditsCompressed", &Table::diffuseEditsCompressed, py::doc(
+            ":class:`bool`: :attr:`splitInto`: whether each diffuse :attr:`diffuseEdits` writes is saved block-compressed "
+            "(BC7); off, uncompressed -- an alpha a target shader reads as a code (a glow, a cut-out) is exact only "
+            "uncompressed"));
     (void)m;
 }

@@ -19,6 +19,7 @@
     <includes refid="_tex_creator_8h" local="yes">AGRemapCore/model/strategies/texEditors/TexCreator.h</includes>
     <includes refid="_tex_editor_8h" local="yes">AGRemapCore/model/strategies/texEditors/TexEditor.h</includes>
     <includes refid="_material_band_remap_filter_8h" local="yes">AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h</includes>
+    <includedby refid="_aether_fixer_8cpp" local="yes">src/data/IniFixData/Aether/AetherFixer.cpp</includedby>
     <includedby refid="_aether_heaven_fixer_8cpp" local="yes">src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp</includedby>
     <includedby refid="_amber_fixer_8cpp" local="yes">src/data/IniFixData/Amber/AmberFixer.cpp</includedby>
     <includedby refid="_amber_c_n_fixer_8cpp" local="yes">src/data/IniFixData/AmberCN/AmberCNFixer.cpp</includedby>
@@ -55,6 +56,7 @@
     <includedby refid="_klee_blossoming_starlight_fixer_8cpp" local="yes">src/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.cpp</includedby>
     <includedby refid="_lisa_fixer_8cpp" local="yes">src/data/IniFixData/Lisa/LisaFixer.cpp</includedby>
     <includedby refid="_lisa_student_fixer_8cpp" local="yes">src/data/IniFixData/LisaStudent/LisaStudentFixer.cpp</includedby>
+    <includedby refid="_lumine_fixer_8cpp" local="yes">src/data/IniFixData/Lumine/LumineFixer.cpp</includedby>
     <includedby refid="_lumine_heaven_fixer_8cpp" local="yes">src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp</includedby>
     <includedby refid="_mona_fixer_8cpp" local="yes">src/data/IniFixData/Mona/MonaFixer.cpp</includedby>
     <includedby refid="_mona_c_n_fixer_8cpp" local="yes">src/data/IniFixData/MonaCN/MonaCNFixer.cpp</includedby>
@@ -72,6 +74,7 @@
     <includedby refid="_xiangling_cheer_fixer_8cpp" local="yes">src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp</includedby>
     <includedby refid="_xingqiu_fixer_8cpp" local="yes">src/data/IniFixData/Xingqiu/XingqiuFixer.cpp</includedby>
     <includedby refid="_xingqiu_bamboo_fixer_8cpp" local="yes">src/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.cpp</includedby>
+    <includedby refid="_yaoyao_fixer_8cpp" local="yes">src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp</includedby>
     <includedby refid="_yaoyao_bamboo_fixer_8cpp" local="yes">src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp</includedby>
     <includedby refid="_yelan_fixer_8cpp" local="yes">src/data/IniFixData/Yelan/YelanFixer.cpp</includedby>
     <includedby refid="_yelan_tranquil_fixer_8cpp" local="yes">src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp</includedby>
@@ -2028,228 +2031,246 @@
         </childnode>
         <childnode refid="57" relation="include">
         </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
       </node>
       <node id="2">
+        <label>src/data/IniFixData/Aether/AetherFixer.cpp</label>
+        <link refid="_aether_fixer_8cpp"/>
+      </node>
+      <node id="3">
         <label>src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp</label>
         <link refid="_aether_heaven_fixer_8cpp"/>
       </node>
-      <node id="3">
+      <node id="4">
         <label>src/data/IniFixData/Amber/AmberFixer.cpp</label>
         <link refid="_amber_fixer_8cpp"/>
       </node>
-      <node id="4">
+      <node id="5">
         <label>src/data/IniFixData/AmberCN/AmberCNFixer.cpp</label>
         <link refid="_amber_c_n_fixer_8cpp"/>
       </node>
-      <node id="5">
+      <node id="6">
         <label>src/data/IniFixData/Arlecchino/ArlecchinoFixer.cpp</label>
         <link refid="_arlecchino_fixer_8cpp"/>
       </node>
-      <node id="6">
+      <node id="7">
         <label>src/data/IniFixData/Ayaka/AyakaFixer.cpp</label>
         <link refid="_ayaka_fixer_8cpp"/>
       </node>
-      <node id="7">
+      <node id="8">
         <label>src/data/IniFixData/AyakaSpringbloom/AyakaSpringbloomFixer.cpp</label>
         <link refid="_ayaka_springbloom_fixer_8cpp"/>
       </node>
-      <node id="8">
+      <node id="9">
         <label>src/data/IniFixData/Barbara/BarbaraFixer.cpp</label>
         <link refid="_barbara_fixer_8cpp"/>
       </node>
-      <node id="9">
+      <node id="10">
         <label>src/data/IniFixData/BarbaraSummertime/BarbaraSummertimeFixer.cpp</label>
         <link refid="_barbara_summertime_fixer_8cpp"/>
       </node>
-      <node id="10">
+      <node id="11">
         <label>src/data/IniFixData/Bennett/BennettFixer.cpp</label>
         <link refid="_bennett_fixer_8cpp"/>
       </node>
-      <node id="11">
+      <node id="12">
         <label>src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp</label>
         <link refid="_bennett_adventure_fixer_8cpp"/>
       </node>
-      <node id="12">
+      <node id="13">
         <label>src/data/IniFixData/Charlotte/CharlotteFixer.cpp</label>
         <link refid="_charlotte_fixer_8cpp"/>
       </node>
-      <node id="13">
+      <node id="14">
         <label>src/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp</label>
         <link refid="_charlotte_hurlock_fixer_8cpp"/>
       </node>
-      <node id="14">
+      <node id="15">
         <label>src/data/IniFixData/CherryHuTao/CherryHuTaoFixer.cpp</label>
         <link refid="_cherry_hu_tao_fixer_8cpp"/>
       </node>
-      <node id="15">
+      <node id="16">
         <label>src/data/IniFixData/Citlali/CitlaliFixer.cpp</label>
         <link refid="_citlali_fixer_8cpp"/>
       </node>
-      <node id="16">
+      <node id="17">
         <label>src/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.cpp</label>
         <link refid="_citlali_whisperof_stars_fixer_8cpp"/>
       </node>
-      <node id="17">
+      <node id="18">
         <label>src/data/IniFixData/Diluc/DilucFixer.cpp</label>
         <link refid="_diluc_fixer_8cpp"/>
       </node>
-      <node id="18">
+      <node id="19">
         <label>src/data/IniFixData/DilucFlamme/DilucFlammeFixer.cpp</label>
         <link refid="_diluc_flamme_fixer_8cpp"/>
       </node>
-      <node id="19">
+      <node id="20">
         <label>src/data/IniFixData/Fischl/FischlFixer.cpp</label>
         <link refid="_fischl_fixer_8cpp"/>
       </node>
-      <node id="20">
+      <node id="21">
         <label>src/data/IniFixData/FischlHighness/FischlHighnessFixer.cpp</label>
         <link refid="_fischl_highness_fixer_8cpp"/>
       </node>
-      <node id="21">
+      <node id="22">
         <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
-      <node id="22">
+      <node id="23">
         <label>src/data/IniFixData/Ganyu/GanyuFixer.cpp</label>
         <link refid="_ganyu_fixer_8cpp"/>
       </node>
-      <node id="23">
+      <node id="24">
         <label>src/data/IniFixData/GanyuTwilight/GanyuTwilightFixer.cpp</label>
         <link refid="_ganyu_twilight_fixer_8cpp"/>
       </node>
-      <node id="24">
+      <node id="25">
         <label>src/data/IniFixData/HuTao/HuTaoFixer.cpp</label>
         <link refid="_hu_tao_fixer_8cpp"/>
       </node>
-      <node id="25">
+      <node id="26">
         <label>src/data/IniFixData/Jean/JeanFixer.cpp</label>
         <link refid="_jean_fixer_8cpp"/>
       </node>
-      <node id="26">
+      <node id="27">
         <label>src/data/IniFixData/JeanCN/JeanCNFixer.cpp</label>
         <link refid="_jean_c_n_fixer_8cpp"/>
       </node>
-      <node id="27">
+      <node id="28">
         <label>src/data/IniFixData/JeanSea/JeanSeaFixer.cpp</label>
         <link refid="_jean_sea_fixer_8cpp"/>
       </node>
-      <node id="28">
+      <node id="29">
         <label>src/data/IniFixData/Kaeya/KaeyaFixer.cpp</label>
         <link refid="_kaeya_fixer_8cpp"/>
       </node>
-      <node id="29">
+      <node id="30">
         <label>src/data/IniFixData/KaeyaSailwind/KaeyaSailwindFixer.cpp</label>
         <link refid="_kaeya_sailwind_fixer_8cpp"/>
       </node>
-      <node id="30">
+      <node id="31">
         <label>src/data/IniFixData/Keqing/KeqingFixer.cpp</label>
         <link refid="_keqing_fixer_8cpp"/>
       </node>
-      <node id="31">
+      <node id="32">
         <label>src/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.cpp</label>
         <link refid="_keqing_opulent_fixer_8cpp"/>
       </node>
-      <node id="32">
+      <node id="33">
         <label>src/data/IniFixData/Kirara/KiraraFixer.cpp</label>
         <link refid="_kirara_fixer_8cpp"/>
       </node>
-      <node id="33">
+      <node id="34">
         <label>src/data/IniFixData/KiraraBoots/KiraraBootsFixer.cpp</label>
         <link refid="_kirara_boots_fixer_8cpp"/>
       </node>
-      <node id="34">
+      <node id="35">
         <label>src/data/IniFixData/Klee/KleeFixer.cpp</label>
         <link refid="_klee_fixer_8cpp"/>
       </node>
-      <node id="35">
+      <node id="36">
         <label>src/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.cpp</label>
         <link refid="_klee_blossoming_starlight_fixer_8cpp"/>
       </node>
-      <node id="36">
+      <node id="37">
         <label>src/data/IniFixData/Lisa/LisaFixer.cpp</label>
         <link refid="_lisa_fixer_8cpp"/>
       </node>
-      <node id="37">
+      <node id="38">
         <label>src/data/IniFixData/LisaStudent/LisaStudentFixer.cpp</label>
         <link refid="_lisa_student_fixer_8cpp"/>
       </node>
-      <node id="38">
+      <node id="39">
+        <label>src/data/IniFixData/Lumine/LumineFixer.cpp</label>
+        <link refid="_lumine_fixer_8cpp"/>
+      </node>
+      <node id="40">
         <label>src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp</label>
         <link refid="_lumine_heaven_fixer_8cpp"/>
       </node>
-      <node id="39">
+      <node id="41">
         <label>src/data/IniFixData/Mona/MonaFixer.cpp</label>
         <link refid="_mona_fixer_8cpp"/>
       </node>
-      <node id="40">
+      <node id="42">
         <label>src/data/IniFixData/MonaCN/MonaCNFixer.cpp</label>
         <link refid="_mona_c_n_fixer_8cpp"/>
       </node>
-      <node id="41">
+      <node id="43">
         <label>src/data/IniFixData/Neuvillette/NeuvilletteFixer.cpp</label>
         <link refid="_neuvillette_fixer_8cpp"/>
       </node>
-      <node id="42">
+      <node id="44">
         <label>src/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp</label>
         <link refid="_neuvillette_melusent_fixer_8cpp"/>
       </node>
-      <node id="43">
+      <node id="45">
         <label>src/data/IniFixData/Nilou/NilouFixer.cpp</label>
         <link refid="_nilou_fixer_8cpp"/>
       </node>
-      <node id="44">
+      <node id="46">
         <label>src/data/IniFixData/NilouBreeze/NilouBreezeFixer.cpp</label>
         <link refid="_nilou_breeze_fixer_8cpp"/>
       </node>
-      <node id="45">
+      <node id="47">
         <label>src/data/IniFixData/Ningguang/NingguangFixer.cpp</label>
         <link refid="_ningguang_fixer_8cpp"/>
       </node>
-      <node id="46">
+      <node id="48">
         <label>src/data/IniFixData/NingguangOrchid/NingguangOrchidFixer.cpp</label>
         <link refid="_ningguang_orchid_fixer_8cpp"/>
       </node>
-      <node id="47">
+      <node id="49">
         <label>src/data/IniFixData/Rosaria/RosariaFixer.cpp</label>
         <link refid="_rosaria_fixer_8cpp"/>
       </node>
-      <node id="48">
+      <node id="50">
         <label>src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp</label>
         <link refid="_rosaria_c_n_fixer_8cpp"/>
       </node>
-      <node id="49">
+      <node id="51">
         <label>src/data/IniFixData/Shenhe/ShenheFixer.cpp</label>
         <link refid="_shenhe_fixer_8cpp"/>
       </node>
-      <node id="50">
+      <node id="52">
         <label>src/data/IniFixData/ShenheFrostFlower/ShenheFrostFlowerFixer.cpp</label>
         <link refid="_shenhe_frost_flower_fixer_8cpp"/>
       </node>
-      <node id="51">
+      <node id="53">
         <label>src/data/IniFixData/Xiangling/XianglingFixer.cpp</label>
         <link refid="_xiangling_fixer_8cpp"/>
       </node>
-      <node id="52">
+      <node id="54">
         <label>src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp</label>
         <link refid="_xiangling_cheer_fixer_8cpp"/>
       </node>
-      <node id="53">
+      <node id="55">
         <label>src/data/IniFixData/Xingqiu/XingqiuFixer.cpp</label>
         <link refid="_xingqiu_fixer_8cpp"/>
       </node>
-      <node id="54">
+      <node id="56">
         <label>src/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.cpp</label>
         <link refid="_xingqiu_bamboo_fixer_8cpp"/>
       </node>
-      <node id="55">
+      <node id="57">
+        <label>src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp</label>
+        <link refid="_yaoyao_fixer_8cpp"/>
+      </node>
+      <node id="58">
         <label>src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp</label>
         <link refid="_yaoyao_bamboo_fixer_8cpp"/>
       </node>
-      <node id="56">
+      <node id="59">
         <label>src/data/IniFixData/Yelan/YelanFixer.cpp</label>
         <link refid="_yelan_fixer_8cpp"/>
       </node>
-      <node id="57">
+      <node id="60">
         <label>src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp</label>
         <link refid="_yelan_tranquil_fixer_8cpp"/>
       </node>
@@ -2396,67 +2417,70 @@
 <codeline lineno="228" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a07a3d8a6aa5b71677ff99b90397a04de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a07a3d8a6aa5b71677ff99b90397a04de" kindref="member">mirroredObjs</ref>;<sp/></highlight></codeline>
 <codeline lineno="229" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a342b4987a5b8f0feb4b2218fa7036a01" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a342b4987a5b8f0feb4b2218fa7036a01" kindref="member">mirrorOffset</ref><sp/>=<sp/>0.005f;<sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="230" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a2999ae3f09d584e477e58a132d2bc8c2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a2999ae3f09d584e477e58a132d2bc8c2" kindref="member">mirrorBackedReach</ref><sp/>=<sp/>0.0f;<sp/></highlight></codeline>
-<codeline lineno="231" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a47fb336058f6196b45337ccb0655a448" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a47fb336058f6196b45337ccb0655a448" kindref="member">dropTexFx</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="232" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a63cc96822156cf12330109439b27f0fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a63cc96822156cf12330109439b27f0fa" kindref="member">seeThrough</ref><sp/>=<sp/>0.0f;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="234"><highlight class="normal"></highlight></codeline>
-<codeline lineno="235" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add" kindref="compound">TexAdd</ref><sp/>{</highlight></codeline>
-<codeline lineno="236" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a4860b3daaca2bc813f6845c85ef8ac43" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a4860b3daaca2bc813f6845c85ef8ac43" kindref="member">obj</ref>;</highlight></codeline>
-<codeline lineno="237" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1aff9d4ae339ad4011c60857eef97c9794" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1aff9d4ae339ad4011c60857eef97c9794" kindref="member">reg</ref>;</highlight></codeline>
-<codeline lineno="238" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a28dee61320ad025caefb750960190752" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a28dee61320ad025caefb750960190752" kindref="member">name</ref>;</highlight></codeline>
-<codeline lineno="239" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a5fddddaf2f381f40f9143ed24c9bab8e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_tex_creator" kindref="compound">TexCreator</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a5fddddaf2f381f40f9143ed24c9bab8e" kindref="member">creator</ref>;</highlight></codeline>
-<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="241"><highlight class="normal"></highlight></codeline>
-<codeline lineno="250" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" kindref="compound">Table</ref><sp/>{</highlight></codeline>
-<codeline lineno="251" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aac78cac56f58c8d3f3b3b10dbb4ef2f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aac78cac56f58c8d3f3b3b10dbb4ef2f3" kindref="member">splits</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="252" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cfc5ff2e6be92e54417a58054d3914b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cfc5ff2e6be92e54417a58054d3914b" kindref="member">hiddenObjs</ref><sp/>=<sp/>{<ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1acddc01693fc7d5b81680d24e34e68f23" kindref="member">GIMISteps::FaceObj</ref>};<sp/></highlight></codeline>
-<codeline lineno="253" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1f64fe7caab8ecac6a24b5fba3349517" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1f64fe7caab8ecac6a24b5fba3349517" kindref="member">copyPreamble</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="254" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_buf_file_1adbaba98ac1cd226a2f05090a64291afd" kindref="member">BufFile::Filter</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" kindref="member">positionEdit</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="255" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;TexEdit&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" kindref="member">texEdits</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="256" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" kindref="member">ObjRegs</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" kindref="member">removeRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="257" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" kindref="member">ObjRegs</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" kindref="member">srcRemoveRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="258" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5c0c59d730ff6fea1574280942aff5d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5c0c59d730ff6fea1574280942aff5d1" kindref="member">removeFixCallPaths</ref>;<sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="259" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" kindref="member">ObjRemaps</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" kindref="member">remapRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="260" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" kindref="member">ObjRemaps</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" kindref="member">srcRemapRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="261" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1aad3cfbd5cac8d64daaad66d33c23be38" kindref="member">ObjPaths</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" kindref="member">fixCalls</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="262" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abfabbf376550a26be551be3e233994f2" kindref="member">ObjVals</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" kindref="member">newVals</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="263" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;TexAdd&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" kindref="member">texAdds</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="264"><highlight class="normal"></highlight></codeline>
-<codeline lineno="280" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;Component&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" kindref="member">components</ref>;</highlight></codeline>
-<codeline lineno="304" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;SplitComponent&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref>;</highlight></codeline>
-<codeline lineno="305" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8339466ad365ecd16803c02ba05f3f40" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8339466ad365ecd16803c02ba05f3f40" kindref="member">splitObjs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="306" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a45542bd72c94c6d224768840ffeab44e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config_1a3e9174cf0f745d58259601f8e4b5c6f4" kindref="member">VGSplitGroupConfig::LineEdit</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a45542bd72c94c6d224768840ffeab44e" kindref="member">splitTexcoordLine</ref>;<sp/></highlight></codeline>
-<codeline lineno="307" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7cd0e548a7abd5a87e032fa07c593319" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_colour" kindref="compound">Colour</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7cd0e548a7abd5a87e032fa07c593319" kindref="member">flatNormalMap</ref><sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_colour" kindref="compound">Colour</ref>(55,<sp/>55,<sp/>255,<sp/>255);<sp/></highlight></codeline>
-<codeline lineno="308" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a365fb10bd89ba4340c8ed48c64cf0905" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a365fb10bd89ba4340c8ed48c64cf0905" kindref="member">splitDetectLayout</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="309" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad328eb3b383b0d0ae5445d297a2ba06" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad328eb3b383b0d0ae5445d297a2ba06" kindref="member">bandObjs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="310" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab44e39c8dccbd1cde79a84cbdd13826e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab44e39c8dccbd1cde79a84cbdd13826e" kindref="member">splitHidden</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="311" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a415275a81573a8eaac349591a06599cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>std::vector&lt;std::string&gt;&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a415275a81573a8eaac349591a06599cf" kindref="member">splitGuards</ref>;<sp/></highlight></codeline>
-<codeline lineno="312" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;MaterialBandRemapFilter::Band&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" kindref="member">bands</ref>;<sp/></highlight></codeline>
-<codeline lineno="313" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>std::vector&lt;TexEditor::Filter&gt;&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" kindref="member">diffuseEdits</ref>;<sp/></highlight></codeline>
-<codeline lineno="314" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" kindref="member">faceReg</ref><sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_template_fixer_1ae30d3b2ae4b2f550e2f069dad3b9f825" kindref="member">TemplateFixer::faceDiffuseReg</ref>();<sp/><sp/></highlight></codeline>
-<codeline lineno="315" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" kindref="member">positionStride</ref><sp/>=<sp/>40;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="316" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" kindref="member">blendStride</ref><sp/>=<sp/>32;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="317" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1dec4c45584e41dabe0963a8aaf53427" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1dec4c45584e41dabe0963a8aaf53427" kindref="member">texcoordStride</ref><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="318" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cf1d2c1b8a0ad482a020d7d570b5ead" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cf1d2c1b8a0ad482a020d7d570b5ead" kindref="member">texcoordPadFrom</ref><sp/>=<sp/>-1;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="319" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3759309ff0ab67318d11b78d19410537" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3759309ff0ab67318d11b78d19410537" kindref="member">sideMeshes</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="320" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d770d28f91ccca15286ec6c71c15dbc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::string&gt;&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d770d28f91ccca15286ec6c71c15dbc" kindref="member">notOutlined</ref>;<sp/></highlight></codeline>
-<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="322"><highlight class="normal"></highlight></codeline>
-<codeline lineno="323" refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a6ef0a70016577c50c0a11fb399e8774c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a6ef0a70016577c50c0a11fb399e8774c" kindref="member">GIMIClassicFixer</ref>()<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="324"><highlight class="normal"></highlight></codeline>
-<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kindref="member">fixer</ref>(<ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" kindref="compound">Table</ref><sp/>table);</highlight></codeline>
-<codeline lineno="329"><highlight class="normal"></highlight></codeline>
-<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::string&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a57edcedc7c6259bc9cd554337422fe41" kindref="member">texcoordLayout</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>stride);</highlight></codeline>
-<codeline lineno="339"><highlight class="normal"></highlight></codeline>
-<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::function&lt;<ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref>(<ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref>&amp;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kindref="member">fixer</ref>,<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref><sp/>steps)&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1ace31132c5a48d67ab3f39cf0e3e2c507" kindref="member">without</ref>(std::vector&lt;std::string&gt;<sp/>names);</highlight></codeline>
-<codeline lineno="347"><highlight class="normal"></highlight></codeline>
-<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a60c9780e4b96bb1386ccbdb111864eaf" kindref="member">oneToOne</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>drawnObjs);</highlight></codeline>
-<codeline lineno="352"><highlight class="normal"></highlight></codeline>
-<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a279ce32bd5d4c8e1e08f297347cd4070" kindref="member">targetsOf</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref>&amp;<sp/>splits);</highlight></codeline>
-<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="358"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="359"><highlight class="normal"></highlight></codeline>
-<codeline lineno="360"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="231" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1ac304d87f785de23dc51611eb01cfe1fc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1ac304d87f785de23dc51611eb01cfe1fc" kindref="member">mirrorBackUV</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="232" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a6905dd62d13677d0ea0b236f7ec8a178" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a6905dd62d13677d0ea0b236f7ec8a178" kindref="member">innerOutlineObjs</ref>;<sp/></highlight></codeline>
+<codeline lineno="233" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a47fb336058f6196b45337ccb0655a448" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a47fb336058f6196b45337ccb0655a448" kindref="member">dropTexFx</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="234" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a63cc96822156cf12330109439b27f0fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a63cc96822156cf12330109439b27f0fa" kindref="member">seeThrough</ref><sp/>=<sp/>0.0f;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="237" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add" kindref="compound">TexAdd</ref><sp/>{</highlight></codeline>
+<codeline lineno="238" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a4860b3daaca2bc813f6845c85ef8ac43" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a4860b3daaca2bc813f6845c85ef8ac43" kindref="member">obj</ref>;</highlight></codeline>
+<codeline lineno="239" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1aff9d4ae339ad4011c60857eef97c9794" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1aff9d4ae339ad4011c60857eef97c9794" kindref="member">reg</ref>;</highlight></codeline>
+<codeline lineno="240" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a28dee61320ad025caefb750960190752" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a28dee61320ad025caefb750960190752" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="241" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a5fddddaf2f381f40f9143ed24c9bab8e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_tex_creator" kindref="compound">TexCreator</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add_1a5fddddaf2f381f40f9143ed24c9bab8e" kindref="member">creator</ref>;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"></highlight></codeline>
+<codeline lineno="252" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" kindref="compound">Table</ref><sp/>{</highlight></codeline>
+<codeline lineno="253" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aac78cac56f58c8d3f3b3b10dbb4ef2f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aac78cac56f58c8d3f3b3b10dbb4ef2f3" kindref="member">splits</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="254" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cfc5ff2e6be92e54417a58054d3914b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cfc5ff2e6be92e54417a58054d3914b" kindref="member">hiddenObjs</ref><sp/>=<sp/>{<ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1acddc01693fc7d5b81680d24e34e68f23" kindref="member">GIMISteps::FaceObj</ref>};<sp/></highlight></codeline>
+<codeline lineno="255" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1f64fe7caab8ecac6a24b5fba3349517" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1f64fe7caab8ecac6a24b5fba3349517" kindref="member">copyPreamble</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="256" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_buf_file_1adbaba98ac1cd226a2f05090a64291afd" kindref="member">BufFile::Filter</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" kindref="member">positionEdit</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="257" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;TexEdit&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" kindref="member">texEdits</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="258" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" kindref="member">ObjRegs</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" kindref="member">removeRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="259" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" kindref="member">ObjRegs</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" kindref="member">srcRemoveRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="260" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5c0c59d730ff6fea1574280942aff5d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5c0c59d730ff6fea1574280942aff5d1" kindref="member">removeFixCallPaths</ref>;<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="261" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" kindref="member">ObjRemaps</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" kindref="member">remapRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="262" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" kindref="member">ObjRemaps</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" kindref="member">srcRemapRegs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="263" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1aad3cfbd5cac8d64daaad66d33c23be38" kindref="member">ObjPaths</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" kindref="member">fixCalls</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="264" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abfabbf376550a26be551be3e233994f2" kindref="member">ObjVals</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" kindref="member">newVals</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="265" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;TexAdd&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" kindref="member">texAdds</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight></codeline>
+<codeline lineno="282" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;Component&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" kindref="member">components</ref>;</highlight></codeline>
+<codeline lineno="307" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;SplitComponent&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref>;</highlight></codeline>
+<codeline lineno="308" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8339466ad365ecd16803c02ba05f3f40" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8339466ad365ecd16803c02ba05f3f40" kindref="member">splitObjs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="309" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a45542bd72c94c6d224768840ffeab44e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config_1a3e9174cf0f745d58259601f8e4b5c6f4" kindref="member">VGSplitGroupConfig::LineEdit</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a45542bd72c94c6d224768840ffeab44e" kindref="member">splitTexcoordLine</ref>;<sp/></highlight></codeline>
+<codeline lineno="310" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7cd0e548a7abd5a87e032fa07c593319" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_colour" kindref="compound">Colour</ref><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7cd0e548a7abd5a87e032fa07c593319" kindref="member">flatNormalMap</ref><sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_colour" kindref="compound">Colour</ref>(55,<sp/>55,<sp/>255,<sp/>255);<sp/></highlight></codeline>
+<codeline lineno="311" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7b3fc382c3652367c1f9f06e155f619a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7b3fc382c3652367c1f9f06e155f619a" kindref="member">splitDrawOnlyWhenUndrawn</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="312" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad328eb3b383b0d0ae5445d297a2ba06" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad328eb3b383b0d0ae5445d297a2ba06" kindref="member">bandObjs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="313" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab44e39c8dccbd1cde79a84cbdd13826e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab44e39c8dccbd1cde79a84cbdd13826e" kindref="member">splitHidden</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="314" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a415275a81573a8eaac349591a06599cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>std::vector&lt;std::string&gt;&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a415275a81573a8eaac349591a06599cf" kindref="member">splitGuards</ref>;<sp/></highlight></codeline>
+<codeline lineno="315" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;MaterialBandRemapFilter::Band&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" kindref="member">bands</ref>;<sp/></highlight></codeline>
+<codeline lineno="316" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>std::vector&lt;TexEditor::Filter&gt;&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" kindref="member">diffuseEdits</ref>;<sp/></highlight></codeline>
+<codeline lineno="317" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae8f728c161f1b5d6570afb06212843fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae8f728c161f1b5d6570afb06212843fa" kindref="member">diffuseEditsCompressed</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="318" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" kindref="member">faceReg</ref><sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_template_fixer_1ae30d3b2ae4b2f550e2f069dad3b9f825" kindref="member">TemplateFixer::faceDiffuseReg</ref>();<sp/><sp/></highlight></codeline>
+<codeline lineno="319" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" kindref="member">positionStride</ref><sp/>=<sp/>40;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="320" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" kindref="member">blendStride</ref><sp/>=<sp/>32;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="321" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1dec4c45584e41dabe0963a8aaf53427" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1dec4c45584e41dabe0963a8aaf53427" kindref="member">texcoordStride</ref><sp/>=<sp/>0;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="322" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cf1d2c1b8a0ad482a020d7d570b5ead" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cf1d2c1b8a0ad482a020d7d570b5ead" kindref="member">texcoordPadFrom</ref><sp/>=<sp/>-1;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="323" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3759309ff0ab67318d11b78d19410537" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3759309ff0ab67318d11b78d19410537" kindref="member">sideMeshes</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="324" refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d770d28f91ccca15286ec6c71c15dbc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::string&gt;&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d770d28f91ccca15286ec6c71c15dbc" kindref="member">notOutlined</ref>;<sp/></highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"></highlight></codeline>
+<codeline lineno="327" refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a6ef0a70016577c50c0a11fb399e8774c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a6ef0a70016577c50c0a11fb399e8774c" kindref="member">GIMIClassicFixer</ref>()<sp/>=<sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"></highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kindref="member">fixer</ref>(<ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" kindref="compound">Table</ref><sp/>table);</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"></highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::pair&lt;std::string,<sp/>std::string&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a57edcedc7c6259bc9cd554337422fe41" kindref="member">texcoordLayout</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>stride);</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"></highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::function&lt;<ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref>(<ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref>&amp;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kindref="member">fixer</ref>,<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref><sp/>steps)&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1ace31132c5a48d67ab3f39cf0e3e2c507" kindref="member">without</ref>(std::vector&lt;std::string&gt;<sp/>names);</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"></highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a60c9780e4b96bb1386ccbdb111864eaf" kindref="member">oneToOne</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>drawnObjs);</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"></highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a279ce32bd5d4c8e1e08f297347cd4070" kindref="member">targetsOf</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref>&amp;<sp/>splits);</highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="362"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"></highlight></codeline>
+<codeline lineno="364"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h"/>
   </compounddef>

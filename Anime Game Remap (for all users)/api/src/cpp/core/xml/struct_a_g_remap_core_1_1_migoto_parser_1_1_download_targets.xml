@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::MigotoParser::DownloadTargets</compoundname>
+    <includes refid="_migoto_parser_8h" local="no">MigotoParser.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1aade597081be3b27d7028f0ae3b866e93" prot="public" static="no" mutable="no">
+        <type>std::set&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a3cf3bf72e5f7de3c1297afc2c4241eed" kindref="member">ContentPart</ref> * &gt;</type>
+        <definition>std::set&lt;ContentPart*&gt; AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::DownloadTargets::parts</definition>
+        <argsstring></argsstring>
+        <name>parts</name>
+        <qualifiedname>AGRemapCore::MigotoParser::DownloadTargets::parts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The :cpp:class:`IfContentPart`\\s missing the register, when the download is
+referenced per-part (:cpp:func:`IniParseDownloadData::refToSection` is ``false``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="213" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1ad03529f0053e73a94c42b04f96437464" prot="public" static="no" mutable="no">
+        <type>std::set&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1aacedd6f95a6d408c8624372bb0eaa82e" kindref="member">Section</ref> * &gt;</type>
+        <definition>std::set&lt;Section*&gt; AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::DownloadTargets::sections</definition>
+        <argsstring></argsstring>
+        <name>sections</name>
+        <qualifiedname>AGRemapCore::MigotoParser::DownloadTargets::sections</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The `sections`_ missing the register, when the download is referenced once at the
+top of a `section`_ (:cpp:func:`IniParseDownloadData::refToSection` is ``true``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="222" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1a11c65baeb6ad20214ae376f26d843253" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::DownloadTargets::refToSection</definition>
+        <argsstring></argsstring>
+        <name>refToSection</name>
+        <qualifiedname>AGRemapCore::MigotoParser::DownloadTargets::refToSection</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Whether this entry populated <ref refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1ad03529f0053e73a94c42b04f96437464" kindref="member">sections</ref> rather than <ref refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1aade597081be3b27d7028f0ae3b866e93" kindref="member">parts</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="227" column="22" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="227" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+Where one register&apos;s missing file has to be referenced from: either a set of parts or
+a set of `sections`_, see this class&apos;s own note
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="205" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="205" bodyend="228"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1aade597081be3b27d7028f0ae3b866e93" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::DownloadTargets</scope><name>parts</name></member>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1a11c65baeb6ad20214ae376f26d843253" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::DownloadTargets</scope><name>refToSection</name></member>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_download_targets_1ad03529f0053e73a94c42b04f96437464" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::DownloadTargets</scope><name>sections</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

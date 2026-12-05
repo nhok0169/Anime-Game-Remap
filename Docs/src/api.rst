@@ -746,6 +746,17 @@ ChannelMapFilter
 
 :raw-html:`<br />`
 
+CoolGlowFilter
+==============
+
+.. attributetable:: FixRaidenBoss2.CoolGlowFilter
+
+.. autoclass:: FixRaidenBoss2.CoolGlowFilter
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 GuidedScaleFilter
 =================
 
@@ -1084,17 +1095,6 @@ GIMIClassicParser
 
 :raw-html:`<br />`
 
-GIMIComponentFixerConfig
-========================
-
-.. attributetable:: FixRaidenBoss2.GIMIComponentFixerConfig
-
-.. autoclass:: FixRaidenBoss2.GIMIComponentFixerConfig
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
 GIMIFixer
 =========
 
@@ -1134,6 +1134,28 @@ GIMISectionClassifier
 .. attributetable:: FixRaidenBoss2.GIMISectionClassifier
 
 .. autoclass:: FixRaidenBoss2.GIMISectionClassifier
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MigotoFixer
+===========
+
+.. attributetable:: FixRaidenBoss2.MigotoFixer
+
+.. autoclass:: FixRaidenBoss2.MigotoFixer
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MigotoParser
+============
+
+.. attributetable:: FixRaidenBoss2.MigotoParser
+
+.. autoclass:: FixRaidenBoss2.MigotoParser
     :members:
     :private-members:
 
@@ -1199,6 +1221,17 @@ GraphVarApply
 .. attributetable:: FixRaidenBoss2.GraphVarApply
 
 .. autoclass:: FixRaidenBoss2.GraphVarApply
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GraphVarFilter
+==============
+
+.. attributetable:: FixRaidenBoss2.GraphVarFilter
+
+.. autoclass:: FixRaidenBoss2.GraphVarFilter
     :members:
     :private-members:
 
@@ -1864,13 +1897,6 @@ IterGraphGroupEdit
 
 :raw-html:`<br />`
 
-
-makeGIMIComponentFixer
-======================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIComponentFixer
-
-:raw-html:`<br />`
 
 makeWWMIFixer
 =============
@@ -4307,6 +4333,17 @@ Trie
 .. attributetable:: FixRaidenBoss2.Trie
 
 .. autoclass:: FixRaidenBoss2.Trie
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+LogicTools
+==========
+
+.. attributetable:: FixRaidenBoss2.LogicTools
+
+.. autoclass:: FixRaidenBoss2.LogicTools
     :members:
     :private-members:
 

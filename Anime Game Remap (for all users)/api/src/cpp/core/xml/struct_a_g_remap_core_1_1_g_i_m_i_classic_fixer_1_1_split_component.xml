@@ -296,6 +296,37 @@
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="230" column="23" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="230" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1ac304d87f785de23dc51611eb01cfe1fc" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMIClassicFixer::SplitComponent::mirrorBackUV</definition>
+        <argsstring></argsstring>
+        <name>mirrorBackUV</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::SplitComponent::mirrorBackUV</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para><computeroutput>bufferSplit</computeroutput>: its mirrored twins read the second UVs, as a two-sided source shader textures a back face (:cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config_1acaea6cfbeaad84fd129560de6e4c9f35" kindref="member">VGSplitGroupConfig::mirrorBackUV</ref></computeroutput>) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="231" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="231" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a6905dd62d13677d0ea0b236f7ec8a178" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicFixer::SplitComponent::innerOutlineObjs</definition>
+        <argsstring></argsstring>
+        <name>innerOutlineObjs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::SplitComponent::innerOutlineObjs</qualifiedname>
+        <briefdescription>
+<para><computeroutput>bufferSplit</computeroutput>: the source objects whose inner layers draw no outline in its split (:cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config_1a58596afadcd965271fe6b651c02f9e81" kindref="member">VGSplitGroupConfig::innerOutline</ref></computeroutput>, at :cpp:class:<computeroutput><ref refid="struct_a_g_remap_core_1_1_inner_layer_outline" kindref="compound">InnerLayerOutline</ref></computeroutput>&apos;s defaults); empty, none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="232" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="232" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a47fb336058f6196b45337ccb0655a448" prot="public" static="no" mutable="no">
         <type>bool</type>
         <definition>bool AGRemapCore::GIMIClassicFixer::SplitComponent::dropTexFx</definition>
@@ -310,7 +341,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="231" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="231" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="233" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="233" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a63cc96822156cf12330109439b27f0fa" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -326,7 +357,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="232" column="23" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="232" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="234" column="23" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="234" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -338,12 +369,14 @@ draws the mod through. It draws every source object it keeps a triangle of, whic
 mod&apos;s own files
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="211" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="211" bodyend="233"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="211" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="211" bodyend="235"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a47fb336058f6196b45337ccb0655a448" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>dropTexFx</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1aaeba489d85816232c1e81cb1fee40a2f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>face</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1aa25efa55d06b3e9a80d269960ee76ca2" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>index</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a6905dd62d13677d0ea0b236f7ec8a178" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>innerOutlineObjs</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a2999ae3f09d584e477e58a132d2bc8c2" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>mirrorBackedReach</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1ac304d87f785de23dc51611eb01cfe1fc" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>mirrorBackUV</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a07a3d8a6aa5b71677ff99b90397a04de" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>mirroredObjs</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a342b4987a5b8f0feb4b2218fa7036a01" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>mirrorOffset</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component_1a97575b03ec3a5c25837cbb85535045f7" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::SplitComponent</scope><name>modTypeName</name></member>

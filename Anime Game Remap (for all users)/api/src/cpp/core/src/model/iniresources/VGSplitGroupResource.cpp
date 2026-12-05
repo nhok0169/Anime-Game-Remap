@@ -95,7 +95,7 @@ namespace AGRemapCore {
                 // component a buffer of ITS width: a 12-byte Texcoord (COLOR + TEXCOORD) onto a slot
                 // whose shader also reads TEXCOORD1 at offset 12 puts every such read into the NEXT
                 // vertex's COLOR. Widening is the writer's job because nothing downstream can resize
-                // a line -- see GIMIComponentFixerConfig::Component::texcoordStride.
+                // a line -- see GIMIClassicFixer::SplitComponent::texcoordStride.
                 ByteVec edited;
                 edited.reserve(data.size());
                 std::size_t outStride = 0;

@@ -96,7 +96,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              The #Factory used when nothing else supplies one -- constructs a default-configured
-             :cpp:class:`GIMIParser` reading the given file through its own
+             :cpp:class:`MigotoParser` reading the given file through its own
              :cpp:class:`IniFileParseContext` :raw-html:`<br />` :raw-html:`<br />`
 
              Every fallback path in this class goes through this one function
@@ -105,7 +105,7 @@ namespace AGRemapCore {
             static Factory defaultFactory();
 
             /**
-             * @brief Constructs a builder that always builds a default :cpp:class:`GIMIParser` --
+             * @brief Constructs a builder that always builds a default :cpp:class:`MigotoParser` --
              *      see #defaultFactory
              */
             IniParseBuilder();

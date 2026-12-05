@@ -147,7 +147,7 @@ namespace AGRemapCore {
          the parser's order
          @endrst
          *
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          * @param sectionNames The ``.ini``'s sections, in the order it writes them; empty keeps the parser's order
          *
          * @return Draw slot -> its sections
@@ -163,7 +163,7 @@ namespace AGRemapCore {
          @endrst
          *
          * @param objRows The rows filed under :cpp:member:`IniParseRows::Objs`
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          * @param slots How many draw slots count; a slot graph at or past it is not read. ``-1`` for no limit
          *
          * @return Whether it is a merged-skeleton mod
@@ -187,7 +187,7 @@ namespace AGRemapCore {
          :cpp:member:`IniKeywords::WWMIObjectDetected` (or ``$object_detected==1``) not a toggle
          @endrst
          *
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          * @param sectionNames The ``.ini``'s sections
          * @param onlyThisFile Whether the rules are for a linked ``.ini`` a fix reads only the resource data of
          * @param log Where the reading logs what it has to say. **Default**: nowhere
@@ -206,7 +206,7 @@ namespace AGRemapCore {
          @endrst
          *
          * @param overrideRows The rows filed under :cpp:member:`WWMINames::TextureOverridesRows`
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          *
          * @return Whether it does
          */
@@ -237,7 +237,7 @@ namespace AGRemapCore {
          and 'self'
          @endrst
          *
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          * @param sectionNames The ``.ini``'s sections, in the order it writes them
          * @param self The character's mod type, or ``nullptr`` for none: no hash is then read off her :cpp:class:`Hashes`
          * @param iniPath The ``.ini``'s path
@@ -260,7 +260,7 @@ namespace AGRemapCore {
          *
          * @param objRows The rows filed under :cpp:member:`IniParseRows::Objs`
          * @param resourceRows The rows filed under :cpp:member:`IniParseRows::Resources`
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          * @param iniFolder The ``.ini``'s folder, which the resources' files are relative to
          * @param log Where the probe's answer is logged. **Default**: nowhere
          *
@@ -283,7 +283,7 @@ namespace AGRemapCore {
          *
          * @param data The resource data (:cpp:member:`IniParseData::ResourceDataVar`), or ``nullptr``
          * @param roles The role files (:cpp:member:`IniParseData::RoleFilesVar`), or ``nullptr``
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          * @param iniPath The ``.ini``'s path
          * @param iniFolder The ``.ini``'s folder, which the resources' files are relative to
          * @param log Where a map that cannot be read is logged. **Default**: nowhere

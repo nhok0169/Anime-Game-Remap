@@ -2,7 +2,7 @@
 DIFFED by identity rather than compared by count.
 
     python unitTestIds.py <out.txt>                                   the whole suite, shared package
-    python unitTestIds.py <out.txt> --only GIMIComponentBuilders ...  only test classes whose name contains a filter
+    python unitTestIds.py <out.txt> --only GIMIClassicFixer ...      only test classes whose name contains a filter
     python unitTestIds.py <out.txt> --api /tmp/oldApi/api             against ANOTHER copy of the API
 
 --api is how a new test is proved to FAIL on the build before your fix without copying an old .so

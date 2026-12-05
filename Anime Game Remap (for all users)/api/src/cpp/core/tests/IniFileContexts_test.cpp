@@ -21,7 +21,7 @@
 // interfaces (PyIniParseContext / PyIniFixContext, covered from Python), and nothing in
 // the Python suite ever instantiates these. They are reachable only from a caller with a
 // real C++ AGRemapCore::IniFile, so they are covered here or nowhere -- the same reason
-// GIMIFixer_test.cpp and IniFileResEditContext_test.cpp exist.
+// MigotoFixer_test.cpp and IniFileResEditContext_test.cpp exist.
 //
 // These two are what a core-side IniParseBuilder/IniFixBuilder default factory would
 // build its strategies against, in place of the do-nothing BaseIniParser/BaseIniFixer

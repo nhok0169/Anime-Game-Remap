@@ -55,7 +55,7 @@ The mirror image of :attr:`IniFixingContext.isLastModType`, and there for the sa
 fixers chain over one .ini file, so anything that touches the file itself rather than only the fix
 has to happen exactly once :raw-html:`<br />` :raw-html:`<br />`
 
-:meth:`GIMIFixer.fix` uses it to gate ``keepBackup`` -- disabling the existing .ini file as a backup
+:meth:`MigotoFixer.fix` uses it to gate ``keepBackup`` -- disabling the existing .ini file as a backup
 is the whole file's business, and a later mod type doing it again would be backing up a file the
 first pass already moved aside. The backup also needs ``fixOnly`` and an .ini file that already exists on disk :raw-html:`<br />` :raw-html:`<br />`
 
@@ -70,7 +70,7 @@ One .ini file can be fixed by several fixers in turn -- one per mod type it was 
 one per target mod each of those fixes to. They chain over the same file, so anything that rewrites
 the file's own text rather than only adding to the fix has to happen exactly once, at the end :raw-html:`<br />` :raw-html:`<br />`
 
-:meth:`GIMIFixer.fix` uses it for its ``hideOrig`` pass for that reason: commenting out the original
+:meth:`MigotoFixer.fix` uses it for its ``hideOrig`` pass for that reason: commenting out the original
 mod's `sections`_ is the whole file's business, not one mod type's. With this ``False``, ``hideOrig``
 is ignored :raw-html:`<br />` :raw-html:`<br />`
 

@@ -18,6 +18,7 @@
 #include <functional>
 
 #include "AGRemapCore/data/IniFixData/RegValChecks.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/IniNamingTools.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 #include "AGRemapCore/tools/StringTools.h"
@@ -76,11 +77,13 @@ namespace AGRemapCore {
                 return role.has_value() && here.of(*role) == binding.first && there.of(*role) != binding.first;
             });
         };
-        // and so does a register only the normal-map layout has
+        // and so does a register only the normal-map layout has -- unless what it binds is named as a texture neither
+        // layout reads (an older GIMI export's metal map or shadow ramp)
         const auto onlyNormal = std::any_of(bindings.begin(), bindings.end(), [&](const auto& binding) {
             const std::string& reg = binding.first;
             return (reg == normal.normalMap || reg == normal.diffuse || reg == normal.lightMap)
-                && reg != plain.diffuse && reg != plain.lightMap;
+                && reg != plain.diffuse && reg != plain.lightMap
+                && !RegValChecks::isMetalMap(binding.second) && !RegValChecks::isShadow(binding.second);
         });
 
         Reading reading;
@@ -207,15 +210,49 @@ namespace AGRemapCore {
     }
 
     TexRegLayout::Reading TexRegLayout::readRows(const std::vector<GraphCollectRow<>>& rows, const std::pair<std::string, std::string>& obj,
-                                                 const std::vector<std::string>& regs, bool normalMapByDefault) {
-        std::vector<std::pair<std::string, std::string>> first;
+                                                 const std::vector<std::string>& regs, bool normalMapByDefault,
+                                                 const std::unordered_map<std::string, std::string>& placedRoles,
+                                                 const std::optional<std::pair<std::string, std::string>>& donor,
+                                                 std::optional<bool> donorNormalMapByDefault) {
+        // the first binding at each register of the object's own, and of what was placed on it (as its role)
+        std::vector<std::pair<std::string, std::string>> own, placed;
         for (const std::string& reg : regs) {
-            const std::vector<const GraphCollectRow<>*> bound = GraphCollect<>::rowsOf(rows, obj, reg);
-            if (!bound.empty()) {
-                first.emplace_back(reg, IniNamingTools::boundResource(std::string(StringTools::strip(bound.front()->value))));
+            bool ownFound = false, placedFound = false;
+            for (const GraphCollectRow<>* row : GraphCollect<>::rowsOf(rows, obj, reg)) {
+                const std::string value(StringTools::strip(row->value));
+                const auto role = placedRoles.find(value);
+                if (role == placedRoles.end() && !ownFound) {
+                    own.emplace_back(reg, IniNamingTools::boundResource(value));
+                    ownFound = true;
+                } else if (role != placedRoles.end() && !role->second.empty() && !placedFound) {
+                    placed.emplace_back(reg, role->second);
+                    placedFound = true;
+                }
             }
         }
-        return read(first, normalMapByDefault);
+
+        Reading reading = read(own.empty() ? placed : own, normalMapByDefault);
+        if (own.empty() && !placed.empty()) {
+            // a placed binding is the fix's: it says the layout, and nothing of names to believe
+            reading.named = false;
+        }
+
+        // a section calling NNFix itself and no ORFix is plain: NNFix reads only ps-t0 and ps-t1
+        const std::vector<const GraphCollectRow<>*> runs = GraphCollect<>::rowsOf(rows, obj, IniKeywords::Run);
+        const auto calls = [&runs](const std::string& path) {
+            return std::any_of(runs.begin(), runs.end(), [&path](const GraphCollectRow<>* r) {
+                return StringTools::equalsIgnoreCase(StringTools::strip(r->value), path); });
+        };
+        if (reading.normalMap && calls(IniKeywords::NNFixPath) && !calls(IniKeywords::ORFixPath)) {
+            reading.normalMap = false;
+            reading.roles = fixLibraryRoles(false);
+        }
+
+        // binding none, it draws with its donor's set
+        if (reading.regs.empty() && donor.has_value()) {
+            return readRows(rows, *donor, regs, donorNormalMapByDefault.value_or(normalMapByDefault), placedRoles);
+        }
+        return reading;
     }
 
     bool TexRegLayout::Reading::bindsRole(const std::string& role, const std::string& key, const std::string& value) const {

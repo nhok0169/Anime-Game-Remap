@@ -11,9 +11,10 @@ import src.py.FixRaidenBoss2 as FRB
 
 class NeuvilletteTemplateOptionsTest(BaseUnitTest):
     """
-    The template options the Neuvillette <-> NeuvilletteMelusent pair added, at the binding: each field's
-    default is the behaviour every earlier config was confirmed with (so no compiled character moved), and each
-    one set from Python reads back. The behaviour behind them is pinned by the compiled pair's A/B against its
+    The options the Neuvillette <-> NeuvilletteMelusent pair added, at the binding (on
+    :class:`GIMIClassicFixer.SplitComponent` and the parser's table since the split rows): each field's default is the
+    behaviour every earlier config was confirmed with (so no compiled character moved), and each one set from Python
+    reads back. The behaviour behind them is pinned by the compiled pair's A/B against its
     prototypes and by ``core/tests/VGComponentMerge_test.cpp``; the merge's texcoord floor is checked here too,
     because a stride is only visible in the bytes
     """
@@ -27,61 +28,38 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         regs.coverRegs = ["ps-t1"]
         self.assertEqual(regs.coverRegs, ["ps-t1"])
 
-    def test_componentFixerConfig_texRegsByName(self):
-        config = FRB.GIMIComponentFixerConfig()
-        self.assertFalse(config.texRegsByName)
-        config.texRegsByName = True
-        self.assertTrue(config.texRegsByName)
+    def test_splitComponent_objSlots(self):
+        component = FRB.GIMIClassicFixer.SplitComponent("Main")
+        self.assertEqual(component.objSlots, {})
+        component.objSlots = {"dress": ("B", "46620")}
+        self.assertEqual(component.objSlots, {"dress": ("B", "46620")})
 
-    def test_componentFixerConfig_slotIndices(self):
-        component = FRB.GIMIComponentFixerConfig.Component()
-        self.assertEqual(component.slotIndices, [])
-        component.slotIndices = ["0", "46620", "71025"]
-        self.assertEqual(component.slotIndices, ["0", "46620", "71025"])
-
-    def test_componentFixerConfig_positionOffset(self):
-        # all zeros writes the mod's own positions (no line edit at all), which every earlier config relies on
-        component = FRB.GIMIComponentFixerConfig.Component()
-        self.assertEqual(list(component.positionOffset), [0.0, 0.0, 0.0])
-        component.positionOffset = [0.0, -0.01237, -0.00021]
-        self.assertAlmostEqual(component.positionOffset[1], -0.01237, places = 6)
-        self.assertAlmostEqual(component.positionOffset[2], -0.00021, places = 6)
-
-    def test_componentFixerConfig_offsetOnlyWithGameFace(self):
-        # off by default: the offset always applies, as every earlier config was confirmed with
-        component = FRB.GIMIComponentFixerConfig.Component()
-        self.assertFalse(component.offsetOnlyWithGameFace)
-        component.offsetOnlyWithGameFace = True
-        self.assertTrue(component.offsetOnlyWithGameFace)
-
-    def test_componentFixerConfig_seamOptions(self):
+    def test_splitComponent_seamOptions(self):
         # all off by default: the plain-majority split every earlier config was confirmed with
-        component = FRB.GIMIComponentFixerConfig.Component()
-        self.assertEqual((component.claimShare, component.standIns, component.overlapRings), (0.0, {}, 0))
-        component.claimShare = 0.9
+        component = FRB.GIMIClassicFixer.SplitComponent("Bang")
+        self.assertEqual((component.standIns, component.overlapRings), ({}, 0))
         component.standIns = {32: 85, 35: 73}
         component.overlapRings = 1
-        self.assertAlmostEqual(component.claimShare, 0.9)
         self.assertEqual(component.standIns, {32: 85, 35: 73})
         self.assertEqual(component.overlapRings, 1)
 
-    def test_componentFixerConfig_dropTexFx(self):
+    def test_splitComponent_dropTexFx(self):
         # off by default: a mod's TexFx lines are carried as before
-        component = FRB.GIMIComponentFixerConfig.Component()
+        component = FRB.GIMIClassicFixer.SplitComponent("Main")
         self.assertFalse(component.dropTexFx)
         component.dropTexFx = True
         self.assertTrue(component.dropTexFx)
 
-    def test_componentFixerConfig_texFxBlend(self):
-        # 0 by default: a dropped TexFx draw stays opaque, as before
-        component = FRB.GIMIComponentFixerConfig.Component()
-        self.assertEqual(component.texFxBlend, 0.0)
-        component.texFxBlend = 0.9
-        self.assertAlmostEqual(component.texFxBlend, 0.9, places = 6)
+    def test_splitComponent_seeThrough(self):
+        # 0 by default: a draw the mod's TexFx mask marks see-through stays opaque, as before
+        component = FRB.GIMIClassicFixer.SplitComponent("Main")
+        self.assertEqual(component.seeThrough, 0.0)
+        component.seeThrough = 0.9
+        self.assertAlmostEqual(component.seeThrough, 0.9, places = 6)
 
-    def test_componentFixerConfig_mirroredObjs(self):
+    def test_splitComponent_mirroredObjs(self):
         # empty by default: no object gets an inner layer
-        component = FRB.GIMIComponentFixerConfig.Component()
+        component = FRB.GIMIClassicFixer.SplitComponent("Main")
         self.assertEqual(component.mirroredObjs, [])
         self.assertAlmostEqual(component.mirrorOffset, 0.005, places = 6)
         component.mirroredObjs = ["dress"]
@@ -89,12 +67,12 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         self.assertEqual(component.mirroredObjs, ["dress"])
         self.assertAlmostEqual(component.mirrorOffset, 0.002, places = 6)
 
-    def test_componentFixerConfig_sideMeshes(self):
-        # empty by default: no earlier config re-issues any section on a side mesh
-        config = FRB.GIMIComponentFixerConfig()
-        self.assertEqual(config.sideMeshes, [])
-        config.sideMeshes = ["ib_face", "ib_headupper"]
-        self.assertEqual(config.sideMeshes, ["ib_face", "ib_headupper"])
+    def test_parserTable_sideMeshes(self):
+        # empty by default: no earlier table classifies a side mesh
+        table = FRB.GIMIClassicParser.Table()
+        self.assertEqual(table.sideMeshes, [])
+        table.sideMeshes = ["ib_face", "ib_headupper"]
+        self.assertEqual(table.sideMeshes, ["ib_face", "ib_headupper"])
 
     def test_mergeComponentFiles_positionLineEdit(self):
         files = FRB.VGMergeComponentFiles(FRB.VGMergeComponentSpec("Eye", FRB.VGRemap({})))
@@ -102,8 +80,8 @@ class NeuvilletteTemplateOptionsTest(BaseUnitTest):
         files.positionLineEdit = lambda line: line[::-1]
         self.assertEqual(files.positionLineEdit(b"\x01\x02\x03"), b"\x03\x02\x01")
 
-    def test_componentFixerConfig_splitGroups(self):
-        component = FRB.GIMIComponentFixerConfig.Component()
+    def test_splitComponent_splitGroups(self):
+        component = FRB.GIMIClassicFixer.SplitComponent("Main")
         self.assertEqual(component.splitGroups, {})
         component.splitGroups = {49: [(0, 0.75), (23, 0.25)]}
         self.assertEqual(component.splitGroups, {49: [(0, 0.75), (23, 0.25)]})

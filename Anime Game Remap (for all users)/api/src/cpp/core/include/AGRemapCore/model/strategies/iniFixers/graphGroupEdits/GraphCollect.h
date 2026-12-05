@@ -302,6 +302,24 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Of 'rows', the ones of ANY of the mod objects 'modObjs' -- and of those, the ones of any of 'keys', if given,
+             and of 'value', if given: eg. every texture binding of an object's main and outline sections. Compared as
+             #rowsOf of one object compares
+             @endrst
+             *
+             * @param rows The rows, eg. a collect's \ref rows
+             * @param modObjs The mod objects whose rows to keep
+             * @param keys The keys whose rows to keep, or ``std::nullopt`` for every key
+             * @param value The value whose rows to keep, or ``std::nullopt`` for every value. **Default**: ``std::nullopt``
+             *
+             * @return The rows kept, in their order in 'rows'
+             */
+            static std::vector<const Row*> rowsOf(const std::vector<Row>& rows, const std::vector<ModObj>& modObjs,
+                                                  const std::optional<std::vector<K>>& keys, const std::optional<V>& value = std::nullopt);
+
+            /**
+             * @brief
+             @rst
              The value of 'rows' that holds under 'query': the LAST whose condition can hold together with it -- 'rows'
              in the order 3DMigoto runs them, a later line overriding an earlier one (a binding the parser filled at the
              top of a section, then the mod's own under a condition). The first row when there is only one row or no

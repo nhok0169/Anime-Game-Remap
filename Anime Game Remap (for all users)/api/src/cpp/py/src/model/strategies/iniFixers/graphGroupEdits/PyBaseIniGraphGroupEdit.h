@@ -34,7 +34,7 @@ namespace AGRC = AGRemapCore;
  has been removed :raw-html:`<br />` :raw-html:`<br />`
 
  A plain alias, not a subclass -- nothing on the C++ side ever holds a graph-group edit through
- this base and calls ``edit`` itself (its only consumer, ``GIMIFixer``, is still pure `Python`_),
+ this base and calls ``edit`` itself (its only consumer, ``MigotoFixer``, is still pure `Python`_),
  so no trampoline is needed: a `Python`_ subclass overriding ``edit`` is resolved by ordinary
  `Python`_ method lookup before anything reaches C++
  @endrst

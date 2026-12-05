@@ -16,7 +16,7 @@
 #include "AGRemapCore/constants/StrategyOverrides.h"
 
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
-#include "AGRemapCore/model/strategies/iniFixers/GIMIFixer.h"
+#include "AGRemapCore/model/strategies/iniFixers/MigotoFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFileFixContext.h"
 #include "AGRemapCore/model/strategies/iniParsers/BaseIniParser.h"
 
@@ -27,19 +27,19 @@
 
 namespace AGRemapCore {
     namespace {
-        // A GIMIFixer that owns the context it fixes through -- the same arrangement
-        // IniParseBuilder::defaultFactory uses for its parser, and for the same reason: GIMIFixer
+        // A MigotoFixer that owns the context it fixes through -- the same arrangement
+        // IniParseBuilder::defaultFactory uses for its parser, and for the same reason: MigotoFixer
         // holds a bare Context* and a Factory hands back only the fixer, so something has to keep
         // one alive for exactly as long as it. The context is declared after the base so it is
         // constructed before the constructor body, where setCtx can take its address.
-        class OwnedContextGIMIFixer: public GIMIFixer<> {
+        class OwnedContextMigotoFixer: public MigotoFixer<> {
             public:
-                OwnedContextGIMIFixer(BaseIniParser<>* parser, const std::string& toModName,
+                OwnedContextMigotoFixer(BaseIniParser<>* parser, const std::string& toModName,
                                        std::optional<int> modTypeId):
-                    GIMIFixer<>(parser, nullptr, {},
+                    MigotoFixer<>(parser, nullptr, {},
                                  // THE target for this fixer, not all of the mod type's. buildAll
                                  // fans out one fixer per target precisely so each handles one, and
-                                 // GIMIFixer::getFix loops over getModsToFix() -- leaving it unset
+                                 // MigotoFixer::getFix loops over getModsToFix() -- leaving it unset
                                  // falls through to IniFileFixContext::modsToFix(), which is empty,
                                  // and the fix loop then runs zero times.
                                  toModName.empty() ? std::optional<std::vector<std::string>>(std::nullopt)
@@ -67,15 +67,15 @@ namespace AGRemapCore {
     }
 
     IniFixBuilder::Factory IniFixBuilder::defaultFactory() {
-        // A real GIMIFixer rather than a do-nothing BaseIniFixer, mirroring the pure-Python
-        // ModType.__init__'s own "IniFixBuilder(GIMIFixer)" default -- the bare base was a
+        // A real MigotoFixer rather than a do-nothing BaseIniFixer, mirroring the pure-Python
+        // ModType.__init__'s own "IniFixBuilder(MigotoFixer)" default -- the bare base was a
         // divergence, the same one IniParseBuilder::defaultFactory had on the parse side.
         //
-        // It is handed renderIfTemplate as its sectionToStr: without one, GIMIFixer::groupToStr
+        // It is handed renderIfTemplate as its sectionToStr: without one, MigotoFixer::groupToStr
         // returns an empty string and the fixer builds its groups correctly and then renders
         // NOTHING. That callback is the whole reason IfTemplate has no toStr of its own.
         return [](BaseIniParser<>* parser, const std::string& toModName, std::optional<int> modTypeId) {
-            return std::make_shared<OwnedContextGIMIFixer>(parser, toModName, modTypeId);
+            return std::make_shared<OwnedContextMigotoFixer>(parser, toModName, modTypeId);
         };
     }
 

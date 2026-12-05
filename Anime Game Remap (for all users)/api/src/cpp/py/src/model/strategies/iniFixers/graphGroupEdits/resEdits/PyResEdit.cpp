@@ -527,7 +527,7 @@ createResModel: :class:`bool`
     **Default**: ``True``
 
 fileOf: Optional[Callable[[:class:`str`], :class:`str`]]
-    The resource `section`_ a register's value names -- eg. :meth:`GIMIParser.resourceNamed`, which finds it
+    The resource `section`_ a register's value names -- eg. :meth:`MigotoParser.resourceNamed`, which finds it
     without regard to case -- or ``None`` for the value itself :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``

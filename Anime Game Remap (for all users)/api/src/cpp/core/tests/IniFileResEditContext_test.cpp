@@ -19,7 +19,7 @@
 // (PyIniResEditContext, covered from Python through the ResRegCollect/ResGroupCollect
 // tests), and nothing in the Python suite ever instantiates this one. It is reachable
 // only from a caller with a real C++ AGRemapCore::IniFile, so it is covered here or
-// nowhere -- the same reason GIMIFixer_test.cpp exists.
+// nowhere -- the same reason MigotoFixer_test.cpp exists.
 //
 // What it pins is the part that is easy to get quietly wrong: which of the three
 // destinations a stored model lands in, and that takeCollectedResources' raw pointers

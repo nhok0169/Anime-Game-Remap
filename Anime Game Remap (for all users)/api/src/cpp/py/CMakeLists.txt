@@ -112,6 +112,7 @@ pybind11_add_module(core
     src/model/iftemplate/PyIfPredParser.cpp
     src/tools/z3/PyZ3Context.cpp
     src/tools/z3/PyZ3Predicate.cpp
+    src/tools/z3/PyLogicTools.cpp
     src/model/iftemplate/PyIfPredPart.cpp
     src/model/iftemplate/PyIfTemplateNode.cpp
     src/model/iftemplate/PyIfTemplateTree.cpp
@@ -123,7 +124,7 @@ pybind11_add_module(core
     src/model/strategies/iniFixers/regEdits/PyBaseRegEdit.cpp
     src/model/strategies/iniFixers/regEdits/PyRegAdd.cpp
     src/data/PyGIMICharBuilders.cpp
-    src/data/PyGIMIComponentBuilders.cpp
+    src/data/PyGIMIFixTools.cpp
     src/data/PyWWMIBuilders.cpp
     src/data/PyLynaeData.cpp
     src/data/PyWWMISections.cpp
@@ -169,11 +170,11 @@ pybind11_add_module(core
     src/model/strategies/iniParsers/PyBaseIniParser.cpp
     src/model/strategies/iniParsers/PyIniParseData.cpp
     src/model/strategies/iniParsers/PyGIMISectionClassifier.cpp
-    src/model/strategies/iniParsers/PyGIMIParser.cpp
+    src/model/strategies/iniParsers/PyMigotoParser.cpp
     src/model/strategies/iniParsers/PyDownloadData.cpp
     src/model/strategies/iniParsers/PyIniParseBuilder.cpp
     src/model/strategies/iniFixers/PyBaseIniFixer.cpp
-    src/model/strategies/iniFixers/PyGIMIFixer.cpp
+    src/model/strategies/iniFixers/PyMigotoFixer.cpp
     src/model/strategies/iniFixers/PyMultiModFixer.cpp
     src/model/strategies/iniFixers/PyIniFixBuilder.cpp
     src/model/strategies/iniRemovers/PyBaseIniRemover.cpp
@@ -270,7 +271,7 @@ target_link_libraries(core PRIVATE AGRemapCore::AGRemapCore)
 #
 # Measured on this target, one file at a time, at the flags the dev build actually uses:
 #     a small binding (PyInvertAlpha.cpp, 17 lines)  : 5.4s -> 2.7s
-#     a large one     (PyGIMIFixer.cpp)              : 10.9s -> 7.9s
+#     a large one     (PyMigotoFixer.cpp)              : 10.9s -> 7.9s
 #
 # As with AGRemapCore's PCH: third-party and standard-library headers only, nothing from
 #   core/include, or a single header edit would invalidate the PCH and force all 149 to rebuild.

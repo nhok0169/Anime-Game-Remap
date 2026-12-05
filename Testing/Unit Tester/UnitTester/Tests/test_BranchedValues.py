@@ -93,6 +93,30 @@ class BranchedValuesTest(unittest.TestCase):
         self.assertTrue(FRB.GraphCollect.anyUnder(rows[:1], rows[1].condition, None))
         self.assertFalse(FRB.GraphCollect.anyUnder([], None, None))
 
+    def test_rowsOf_listsOfObjectsAndKeys_eachRowOnceInItsOrder(self):
+        row = FRB.GraphCollect.Row.conditioned
+        rows = [row("a", None, "ps-t0"), row("b", None, " PS-T1 "), row("c", None, "ps-t2")]
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, [("", ""), ("", "x")], ["ps-t2", "ps-t0"])], ["a", "c"])
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, [("", "")])], ["a", "b", "c"])
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, ("", ""), ["ps-t1"], "B")], ["b"])
+        self.assertEqual(FRB.GraphCollect.rowsOf(rows, [("", "x")], ["ps-t0"]), [])
+        self.assertEqual(FRB.GraphCollect.rowsOf(rows, ("", ""), []), [])
+
+    # ====================== LogicTools =================================
+
+    def test_logicTools_conditionOf_theOrOfTheRows(self):
+        L = FRB.LogicTools
+        z3 = FRB.Z3Context()
+        ibs = self._rows("TextureOverrideBody", "ib")
+        self.assertTrue(L.always(L.conditionOf(ibs[:1], z3)))           # no condition: always holds
+        self.assertTrue(L.never(L.conditionOf([], z3)))                 # no rows: never
+        either = L.conditionOf(ibs[1:], z3)                             # $swapvar == 0 or 1
+        self.assertTrue(L.sometimes(either))
+        self.assertFalse(L.always(either))
+        self.assertFalse(L.never(either))
+        self.assertTrue(L.sometimes(L.conditionOf(ibs[1:2], z3)))
+        self.assertFalse(L.sometimes(L.conditionOf(ibs[1:2], z3) & L.conditionOf(ibs[2:3], z3)))
+
     # ====================== states =====================================
 
     def test_states_oneSharedBlend_twoIbs_isTwoStates(self):

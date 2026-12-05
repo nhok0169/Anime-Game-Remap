@@ -23,7 +23,7 @@
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
-#include "AGRemapCore/model/strategies/iniFixers/GIMIFixer.h"
+#include "AGRemapCore/model/strategies/iniFixers/MigotoFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/GIMIObjPartFilter.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFileFixContext.h"
 #include "AGRemapCore/model/IniNamingTools.h"
@@ -69,9 +69,9 @@ namespace AGRemapCore {
             };
         }
 
-        using Fixer = GIMIFixer<>;
+        using Fixer = MigotoFixer<>;
         using ModObj = Fixer::ModObj;
-        // NOT named 'GroupEdit': GIMIFixer already inherits an alias of that name for
+        // NOT named 'GroupEdit': MigotoFixer already inherits an alias of that name for
         // BaseIniGraphGroupEdit, and inside RaidenFixer the inherited one wins.
         using ObjGroupEdit = GraphGroupEdit<>;
         using GraphId = BaseIniGraphGroupEdit<>::GraphId;
@@ -125,8 +125,8 @@ namespace AGRemapCore {
         }
 
         /**
-         * Everything AGRemapCore::GIMIFixer borrows rather than owns, kept alive for exactly as
-         * long as the fixer: its context (as OwnedContextGIMIFixer already does), plus the resource
+         * Everything AGRemapCore::MigotoFixer borrows rather than owns, kept alive for exactly as
+         * long as the fixer: its context (as OwnedContextMigotoFixer already does), plus the resource
          * edit, the two register/graph edits, and the two group edits it is handed by pointer.
          *
          * Declaration order matters twice over: ctx_ before the constructor body so setCtx can take
@@ -149,7 +149,7 @@ namespace AGRemapCore {
 
                     // The fix rewrites head/body/dress in place rather than adding beside them, so
                     // the originals have to go from the source text it appends -- see
-                    // GIMIFixer::hiddenModObjs. 'blend' is NOT hidden: its section is what the
+                    // MigotoFixer::hiddenModObjs. 'blend' is NOT hidden: its section is what the
                     // remapped Blend.buf is pointed at from, and commenting it out would break the
                     // very fix this is protecting.
                     this->hiddenModObjs.insert(RaidenDrawnObjs.begin(), RaidenDrawnObjs.end());
@@ -169,7 +169,7 @@ namespace AGRemapCore {
 
             protected:
                 /**
-                 * GIMIFixer's own applyGraphGroupEdits hands every group edit a nullptr .ini file,
+                 * MigotoFixer's own applyGraphGroupEdits hands every group edit a nullptr .ini file,
                  * because the base has nothing castable to give -- see its own note. That is fine
                  * for an edit that only rewrites graphs, and fatal for one that has to BUILD
                  * something: ResRegCollect collects its references either way, but only ever
@@ -211,7 +211,7 @@ namespace AGRemapCore {
                     // own newly-created graph goes, and pointing it at blendGraph would have the
                     // resource overwrite the very graph it was collected from. The 'remap' keyword
                     // in the name is what marks it as something this software wrote rather than
-                    // something the mod shipped -- see GIMIFixer::touchedSectionNames.
+                    // something the mod shipped -- see MigotoFixer::touchedSectionNames.
                     const GraphId blendResGraph(0, RaidenBlendObj.first, RaidenBlendObj.second + "RemapBlend");
 
                     blendReplace_ = std::make_unique<VGRemapBlendReplace<>>(
@@ -236,7 +236,7 @@ namespace AGRemapCore {
                     blendAssetAdapter_ = std::make_unique<RegPartEdit<>>(blendAssetRemap_.get());
 
                     // 'remaps' is deliberately left EMPTY. It exists to build a remapped *copy* of
-                    // the graph, and this fix does not want one -- the copy GIMIFixer already made
+                    // the graph, and this fix does not want one -- the copy MigotoFixer already made
                     // is the thing being turned into the remap, so the vb1 references are repointed
                     // in place and the graph is renamed by the edit list below.
                     //
@@ -313,7 +313,7 @@ namespace AGRemapCore {
                         RegDelimitedAdd<>::Additions{{IniKeywords::Run, IniKeywords::NNFixPath}},
                         RegDelimitedAdd<>::RegMap{{IniKeywords::DrawIndexed, {}}});
 
-                    // 0. Rename the graph. GIMIFixer edits a deep COPY of what the parser found, so
+                    // 0. Rename the graph. MigotoFixer edits a deep COPY of what the parser found, so
                     //    renaming that copy is what turns it into the remapped mod -- the original
                     //    sections are untouched and come back via the appended source text. The
                     //    rename also rewrites every 'run =' pointing at a renamed section, so the

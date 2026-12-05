@@ -56,8 +56,7 @@ namespace AGRemapCore {
             // What differs in KIND from Bennett: Citlali's own sections are already the normal-map
             // layout her target slots read, so a mod's normal map, diffuse and light map pass through
             // -- no register shift and no invented normal map -- and a mod still on the plain layout
-            // (no ps-t2) gets Bennett's shift. Per object, read off the mod's own section.
-            table.splitDetectLayout = true;
+            // (no ps-t2) gets Bennett's shift -- per object, as the fixer reads its section.
 
             // Both characters read the face diffuse at ps-t1 (GI 6.x): only a mod still on ps-t0 is
             // swapped (the list's ``faceMoves``).

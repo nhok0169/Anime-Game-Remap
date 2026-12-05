@@ -607,7 +607,7 @@ namespace AGRemapCore {
 
         // RESTORE THE FILE IF ANYTHING BELOW THROWS.
         //
-        // A fix moves the .ini file aside before it writes one (GIMIFixer -> disableIni, which
+        // A fix moves the .ini file aside before it writes one (MigotoFixer -> disableIni, which
         // renames it to RemapBKUP<name>.txt and does NOT copy it back), so from that rename until
         // the write there is no .ini file on disk. Any exception in that window -- and the fixers
         // below can throw for a dozen reasons, an unmapped asset among them -- used to leave the

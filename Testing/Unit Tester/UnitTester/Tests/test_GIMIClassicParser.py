@@ -13,16 +13,20 @@ class GIMIClassicParserTest(BaseUnitTest):
     """
 
     def test_meshKeys_theBuffersTheDrawsAndTheTextures(self):
-        self.compareList(FRB.GIMIClassicParser.meshKeys(), ["vb0", "vb1", "vb2", "ib", *FRB.IniKeywords.DrawCommands, "ps-t0", "ps-t1", "ps-t2", "ps-t3"])
+        self.compareList(FRB.GIMIParser.meshKeys(), ["vb0", "vb1", "vb2", "ib", *FRB.IniKeywords.DrawCommands, "ps-t0", "ps-t1", "ps-t2", "ps-t3"])
+
+    def test_hashObjects_eachSharedObjectByItsHashType(self):
+        self.compareList(FRB.GIMIParser.hashObjects(), [("ib", "ib"), ("blend_vb", "blend"), ("position_vb", "position"),
+                                                        ("texcoord_vb", "texcoord"), ("draw_vb", "other")])
 
     def test_bindsMesh_anObjectsRowAtAMeshKey(self):
         row = FRB.GraphCollect.Row.conditioned
         rows = [row("ResourcePosition", None, "vb0"), row("1", None, "$active")]
         watches = [row("1", None, "$active")]
-        self.assertTrue(FRB.GIMIClassicParser.bindsMesh(rows, [("", "body"), ("", "")]))
-        self.assertFalse(FRB.GIMIClassicParser.bindsMesh(rows, [("", "body")]))
-        self.assertFalse(FRB.GIMIClassicParser.bindsMesh(watches, [("", "")]))
-        self.assertFalse(FRB.GIMIClassicParser.bindsMesh(rows, []))
+        self.assertTrue(FRB.GIMIParser.bindsMesh(rows, [("", "body"), ("", "")]))
+        self.assertFalse(FRB.GIMIParser.bindsMesh(rows, [("", "body")]))
+        self.assertFalse(FRB.GIMIParser.bindsMesh(watches, [("", "")]))
+        self.assertFalse(FRB.GIMIParser.bindsMesh(rows, []))
 
 
 class GIMIClassicParserComponentsTest(BaseUnitTest):

@@ -65,7 +65,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              A parser's graphs and the sections it placed in each, in the parser's order: the shape of
-             :cpp:func:`GIMIParser::sectionTargets` as a list
+             :cpp:func:`MigotoParser::sectionTargets` as a list
              @endrst
              */
             using SectionTargets = std::vector<std::pair<ModObj, std::vector<std::string>>>;
@@ -76,7 +76,7 @@ namespace AGRemapCore {
              A parser's graphs and their sections as a #SectionTargets list, in the order 'targets' gives them
              @endrst
              *
-             * @tparam Targets A map of a mod object to its sections, such as :cpp:func:`GIMIParser::sectionTargets`
+             * @tparam Targets A map of a mod object to its sections, such as :cpp:func:`MigotoParser::sectionTargets`
              *
              * @param targets The graphs and their sections
              *
@@ -707,7 +707,7 @@ namespace AGRemapCore {
 
              .. warning::
                 The rows describe the graphs as they were when the collect ran (see :cpp:class:`GraphCollect`).
-                A collect among deferred :cpp:member:`GIMIParser::commandEdits` runs on the FIRST ask of this data, so
+                A collect among deferred :cpp:member:`MigotoParser::commandEdits` runs on the FIRST ask of this data, so
                 that first ask has to come before any edit to the graphs it reads: a fixer asks in its constructor,
                 before its edits run. Asked first after an edit, the rows are read from the edited graphs
              @endrst

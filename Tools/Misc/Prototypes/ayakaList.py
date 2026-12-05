@@ -104,7 +104,7 @@ def makeParser(iniFile, modTypeId):
     # ---- which of Ayaka's game files the mod needs, one rule at a time
     def drawsMesh(files):
         """a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing"""
-        return files if FRB.GIMIClassicParser.bindsMesh(var(FRB.IniParseRows.Objs), MESH) else []
+        return files if FRB.GIMIParser.bindsMesh(var(FRB.IniParseRows.Objs), MESH) else []
 
     def notRecoloured(files):
         """a texture the mod recolours by hash is left to the game, where the remapped override replaces it"""

@@ -120,8 +120,9 @@ list uses the Python `GIMIFixer`; and a Python fixer reaches its parser's file o
 `GIMIParser._iniFile`. **Python** has the same table: `FixRaidenBoss2.GIMIClassicFixer.fixer(t)` with a
 `GIMIClassicFixer.Table`, and `overrideScript.py --ab` (GanyuTwilight) builds its row that way.
 
-**Still a template, still to do:** the two multi-component templates (`makeGIMIComponentFixer`, `makeGIMIMergeFixer`).
-The parser is a list since 2026-11-16 -- see the next section.
+**Both multi-component templates are deleted** (`makeGIMIMergeFixer` 2026-11-25, `makeGIMIComponentFixer` with slice 5,
+2026-12-03): every GI row is a `GIMIClassicFixer::Table`, a split onto a skin through `Table::splitInto`. The parser is a
+list since 2026-11-16 -- see the next section.
 **Binding gaps this found**: `TexReplace.modObj`; `GIMIObjPartFilter.filter` / `hashTypeParts` return callables that
 BORROW the filter (a filter that was a local variable goes away, and the predicate silently matches nothing; call
 `fixer.keepAlive(filter)`); the `DownloadTools` helpers (`make`, `bufResourceKVPs`, `ibResourceKVPs`,
@@ -249,8 +250,7 @@ new row disagreeing with the identity-like expectation, not with each other:
 * **A recolour's resource is not the mod's own file when deciding a layout.** The split's `normalLayout` asked whether a
   slot binds "a file of the mod's own" at `ps-t2`; a resource a recolour's `this =` names (bound by `bindRecolours`) or a
   game file from `files` was counted as one, so `CitlaliRecolourOwn`'s head was shifted twice and recolour A was lost.
-  Both are PLACED by the parser on the source's layout now (`placed` / `ownFile` in the C++ decision and in
-  `charlotteToHurlockList.py` / `citlaliToWhisperList.py`).
+  Both are PLACED by the parser on the source's layout now (since slice 5, `TexRegLayout::readRows`' `placedRoles`).
 
 Against the OLD compiled Citlali rows, merged masters write fewer buffer files (one per content, as on Yelan), and in
 Always mode Citlali5 and the two merged masters draw fewer sections; the old rows' own differences were not chased further.
@@ -283,7 +283,7 @@ Two gaps the old fix's draws found (`fixDrawTable.py`, old build against new, ev
   on either layout, and on a head with `ps-t1` / `ps-t2` and no `ps-t0` the parser filled his diffuse download at `ps-t0`,
   the normal-map register (the "hair ribbon drawn flat green" his parse table warns of). An object's textures with cover
   registers are now ONE fill (step `fill`), as in `bindingParser`: separate fills would each count the one before as a
-  cover. Only his, Lumine's, Aether's and Yaoyao's tables set cover registers, and the last three run `bindingParser`.
+  cover. Only his, Lumine's, Aether's and Yaoyao's tables set cover registers (all four on this parser since slice 5).
   **A register the object's recolours bind is no cover** (`Table::bindRecolours` writes them above the fill): the first
   build counted a recoloured diffuse at `ps-t1` as the section's own set and dropped the light map download with it
   (NeuvilletteRecolourOwn's head drew with nothing at `ps-t2`).
@@ -318,6 +318,48 @@ ALWAYS, the split groups of such a mod take the downloaded blend in every state 
 fails and the remapped sections name blend files that are never written; the old component fixer wrote nothing for the same
 `.ini`. A crash that only one download mode reaches is found only by running every mode: `listAB.py` reports it as
 `the compiled fix of ... failed` with an EMPTY stderr, which is the tell of a native crash.
+
+**SLICE 5 (2026-12-03/04): LUMINE, AETHER AND YAOYAO ON THE SAME ROW SHAPE, AND A SECTION'S LAYOUT IS ONE READER.** With
+`lumineToHeavenList.py`, `aetherToHeavenList.py` and `yaoyaoToBambooList.py` all eight split pairs are `splitInto` rows;
+`GIMIComponentFixer`, `GIMIComponentFixerConfig` and `bindingParser`'s last users are gone. The rows had carried two
+switches for how a section's layout is read (`splitDetectLayout`, `splitLayoutFromOwnCall`; `DETECT_LAYOUT` /
+`LAYOUT_FROM_OWN_CALL` in the lists) and the decisions three helpers (`placed`, `ownFile`, `ownCallPlain`). Measured
+before deleting them -- every split decision on every corpus folder, reader against the shipped rule -- one reader agrees
+with all of them, so the switches went and every split row and list reads a section with
+**`TexRegLayout::readRows(rows, obj, registers(), false, placedRoles)`**:
+
+* **A binding the parser PLACED says nothing where the object binds its own.** `placedRoles` maps each resource the fix
+  placed (a game file `files` filled, a recolour `bindRecolours` bound) to its role; such bindings are read only when the
+  section binds nothing of the mod's, and then as their role (a placed diffuse at `ps-t1` says normal-map layout). This is
+  what `placed` / `ownFile` did by hand (slice 3).
+* **A section calling `NNFix` itself and no `ORFix` is plain**, whatever it binds: NNFix reads only `ps-t0` / `ps-t1`. This
+  was Yaoyao's `splitLayoutFromOwnCall` (Yaoyao3 / Yaoyao10 bind a "normal map" beside NNFix).
+* **A metal map or a shadow ramp says nothing** (`TexRegLayout::read`, by `RegValChecks::isMetalMap` / `isShadow`): an
+  older GIMI export binds them at `ps-t2` / `ps-t3`, which read as a normal-map layout turned Lumine4's kimono vivid green.
+  This was why Lumine and Aether had Detect switched off.
+
+What it changes, measured old build against new by draws: Citlali4's `long-boots/DISABLED_Citlali.ini` binds only a normal
+map at `ps-t0` with `ORFix`; the shipped rule read it plain, the reader reads it as the normal-map layout (right). And
+Citlali5 (a merged master binding `Diffuse` / `LightMap` / `Shadow` at `ps-t0/1/2` with `ORFix`) went the other way: the
+shipped rule took its shadow ramp at `ps-t2` for the normal-map layout and drew her diffuse on the normal-map slot; the
+reader reads it plain and shifts it up (right -- the Lumine4 fault on a real Citlali mod). Two
+more things moved onto the API in the same change: the shift DOWN (normal-map layout onto plain) is built from
+`TexRegLayout::shift(fixLibraryRoles(true), fixLibraryRoles(false))` -- a `RegRemove` of what it removes and one `RegRemap`
+of its moves -- while the shift UP stays hand-written, because it COPIES `ps-t0` (the flat normal map replaces the copy)
+and a rotation would move a mod's metal map at `ps-t2` onto the normal map; and Lumine's and Aether's diffuse glow pass is
+the texture filter **`CoolGlowFilter`** (bound, defaults = their numbers), where both rows and both lists had a pixel loop.
+
+**A `ResGroupCollect`'s groups START from its first resource type** (the first key of `resEdits`, not of `srcRegs`), and
+every later type only extends them. So an OPTIONAL type listed first makes the whole collect depend on it: the split's
+band edit listed the diffuse (optional, the gate's guide) first, and a section binding a light map and NO diffuse got no
+band edit at all -- the synthetic `YaoyaoNoDiffuse` drew her hair on band 255 where every older fix moved it to 127, and
+the list did the same, so only the old-against-new comparison saw it. The split's band collect (and every split list's)
+takes the light map first now. **The merge direction's band collect still lists the diffuse first** (its comment means "no
+guide, the mod's band stays", but an UNGATED move is lost with it) -- the maintainer's call, as is making the collector
+start from its first REQUIRED type, which would retire this trap for every caller.
+
+**Still open from slice 5:** a see-through part inside a MERGED MASTER (a `TexFx` mask under `$swapvar` branches) is not
+routed through `seeThrough`; `RegBranchAdd::perOccurrence` carries the per-branch draws, not the shader.
 
 <br>
 

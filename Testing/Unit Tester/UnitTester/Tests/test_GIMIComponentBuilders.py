@@ -9,41 +9,32 @@ import src.py.FixRaidenBoss2 as FRB
 
 class GIMIComponentBuildersTest(BaseUnitTest):
     """
-    The Python face of :class:`GIMIComponentFixerConfig` -- the config a prototype hands to
-    :func:`makeGIMIComponentFixer`: the callables and fixed-length fields its binding converts
+    The Python face of the fields a skin's components take in a classic table (:class:`GIMIClassicFixer.Offset`,
+    :class:`GIMIClassicFixer.SplitComponent`): the fixed-length fields their bindings convert
     """
 
-    # lightMapEdit
+    # Offset
     # -------------------------------------------------------------------------------------
-    def test_lightMapEdit_readsBackTheSameCallable(self):
-        def lightMapEdit(diffusePath):
-            return None
+    def test_offset_defaultsToNoMoveAndNoFade(self):
+        offset = FRB.GIMIClassicFixer.Offset()
+        self.assertEqual(list(offset.offset), [0.0, 0.0, 0.0])
+        self.assertEqual(list(offset.fade), [0.0, 0.0])
+        self.assertFalse(offset.onlyWithGameFace)
 
-        config = FRB.GIMIComponentFixerConfig()
-        self.assertIsNone(config.lightMapEdit)
+        offset.fade = [-0.0629, 1.4]
+        self.assertAlmostEqual(offset.fade[0], -0.0629, places = 5)
+        self.assertAlmostEqual(offset.fade[1], 1.4, places = 5)
 
-        config.lightMapEdit = lightMapEdit
-        self.assertIs(config.lightMapEdit, lightMapEdit)
-
-        config.lightMapEdit = None
-        self.assertIsNone(config.lightMapEdit)
-
-    def test_lightMapEdit_rejectsANonCallable(self):
-        config = FRB.GIMIComponentFixerConfig()
+    def test_offset_rejectsAWrongLengthSequence(self):
+        offset = FRB.GIMIClassicFixer.Offset()
         with self.assertRaises(TypeError):
-            config.lightMapEdit = "notCallable"
+            offset.fade = [1.0, 2.0, 3.0]
 
-    # positionOffsetFade
-    # -------------------------------------------------------------------------------------
-    def test_positionOffsetFade_defaultsToNoFade(self):
-        component = FRB.GIMIComponentFixerConfig.Component()
-        self.assertEqual(list(component.positionOffsetFade), [0.0, 0.0])
+    def test_splitComponent_offset_noneByDefault(self):
+        component = FRB.GIMIClassicFixer.SplitComponent("Body")
+        self.assertIsNone(component.offset)
 
-        component.positionOffsetFade = [-0.0629, 1.4]
-        self.assertAlmostEqual(component.positionOffsetFade[0], -0.0629, places = 5)
-        self.assertAlmostEqual(component.positionOffsetFade[1], 1.4, places = 5)
-
-    def test_positionOffsetFade_rejectsAWrongLengthSequence(self):
-        component = FRB.GIMIComponentFixerConfig.Component()
-        with self.assertRaises(TypeError):
-            component.positionOffsetFade = [1.0, 2.0, 3.0]
+        component.offset = FRB.GIMIClassicFixer.Offset([0.0, -0.01237, -0.00021], [1.22, 1.32], True)
+        self.assertAlmostEqual(component.offset.offset[1], -0.01237, places = 6)
+        self.assertAlmostEqual(component.offset.fade[1], 1.32, places = 5)
+        self.assertTrue(component.offset.onlyWithGameFace)

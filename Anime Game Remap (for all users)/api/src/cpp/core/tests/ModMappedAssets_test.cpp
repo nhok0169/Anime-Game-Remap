@@ -130,7 +130,7 @@ void testGetKey() {
 
     // getKey() deliberately only returns the resolved key, not the version it was resolved at
     // (matching the pure-Python original's contract exactly -- see ModMappedAssets.h's note on
-    // GIMIParser.py's real destructuring dependency on this). Floor-vs-exact version resolution
+    // MigotoParser.py's real destructuring dependency on this). Floor-vs-exact version resolution
     // is still exercised, just observed indirectly: "dual" resolves to a DIFFERENT key depending
     // on which version it's queried from, so which key comes back proves which version won.
     std::vector<Row<std::string, std::string>> dualRows = {

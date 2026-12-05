@@ -403,6 +403,64 @@ ps-t0 = ResourceE
         self.assertTrue(reading.normalMap)
         self.assertFalse(reading.named)
 
+    def test_TexRegLayout_readRows_placedBindings_leftOut_whereTheObjectBindsItsOwn(self):
+        rows = self.collect(["ps-t0", "ps-t1", "ps-t2"], withConditions = True)
+        reading = FRB.TexRegLayout.readRows(rows, ("", "body"), ["ps-t0", "ps-t1", "ps-t2"], False, {"ResourceD": "lightmap"})
+        self.assertEqual(reading.regs, ["ps-t0", "ps-t1"])  # ResourceD at ps-t2 was placed: it says nothing
+        self.assertFalse(reading.normalMap)
+
+    def test_TexRegLayout_readRows_onlyPlacedBindings_readAsTheirRoles(self):
+        rows = self.collect(["ps-t0", "ps-t1", "ps-t2"], withConditions = True)
+        placed = {"ResourceA": "diffuse", "ResourceB": "lightmap", "ResourceC": "lightmap", "ResourceD": ""}
+        reading = FRB.TexRegLayout.readRows(rows, ("", "body"), ["ps-t0", "ps-t1", "ps-t2"], True, placed)
+        self.assertEqual(reading.regs, ["ps-t0", "ps-t1"])  # an empty role says nothing
+        self.assertFalse(reading.normalMap)                 # a diffuse at ps-t0: the plain layout
+        self.assertFalse(reading.named)                     # the fix's bindings, not names to believe
+
+        placed = {"ResourceA": "normalmap", "ResourceB": "diffuse", "ResourceC": "diffuse"}
+        reading = FRB.TexRegLayout.readRows(rows, ("", "body"), ["ps-t0", "ps-t1"], False, placed)
+        self.assertTrue(reading.normalMap)                  # a diffuse at ps-t1: the normal-map layout
+
+    def test_TexRegLayout_readRows_anObjectBindingNone_readsAsItsDonor_withTheDonorsDefault(self):
+        rows = self.collect(["ps-t0", "ps-t1", "ps-t2"], withConditions = True)
+        regs = ["ps-t0", "ps-t1", "ps-t2"]
+        own = FRB.TexRegLayout.readRows(rows, ("", "body"), regs, False)
+        reading = FRB.TexRegLayout.readRows(rows, ("", "head"), regs, False, donor = ("", "body"))
+        self.assertEqual(reading.regs, own.regs)
+        self.assertEqual(reading.normalMap, own.normalMap)
+
+        # a donor that binds none either: the donor's own default, else the object's
+        reading = FRB.TexRegLayout.readRows(rows, ("", "head"), regs, False, donor = ("", "eye"), donorNormalMapByDefault = True)
+        self.assertTrue(reading.normalMap)
+        reading = FRB.TexRegLayout.readRows(rows, ("", "head"), regs, False, donor = ("", "eye"))
+        self.assertFalse(reading.normalMap)
+
+        # an object binding its own is read as itself
+        reading = FRB.TexRegLayout.readRows(rows, ("", "body"), regs, False, donor = ("", "eye"), donorNormalMapByDefault = True)
+        self.assertEqual(reading.regs, own.regs)
+
+    def test_TexRegLayout_readRows_aSectionCallingNNFixAlone_isPlain(self):
+        K = FRB.IniKeywords
+        for call, normalMap in [(K.NNFixPath, False), (K.ORFixPath, True)]:
+            with self.subTest(call = call):
+                self.setupIniTxt(f"""
+[TextureOverrideBody]
+hash = 1
+match_first_index = 0
+ps-t0 = ResourceBodyNormalMap
+ps-t1 = ResourceBodyDiffuse
+ps-t2 = ResourceBodyLightMap
+run = {call}
+""")
+                self.createIniFile()
+                collect = FRB.GraphCollect({self.Body: ["ps-t0", "ps-t1", "ps-t2", K.Run]}, withConditions = True)
+                parser = FRB.GIMIParser(self._iniFile, modObjs = [("", "body")], trackKeys = False, commandEdits = [collect])
+                self.useStrategies(parser = parser)
+                self._iniFile.parse()
+                reading = FRB.TexRegLayout.readRows(collect.rows, ("", "body"), FRB.TexRegLayout.registers(), True)
+                self.assertEqual(reading.normalMap, normalMap)
+                self.assertEqual(reading.roles.diffuse, FRB.TexRegLayout.fixLibraryRoles(normalMap).diffuse)
+
     def test_clear_emptiesTheRows(self):
         collect = FRB.GraphCollect({self.Body: ["ps-t2"]})
         self.parseWith([collect])

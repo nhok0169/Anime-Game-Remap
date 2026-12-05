@@ -21,14 +21,14 @@
 #include <vector>
 
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
 
 
 namespace AGRemapCore {
     namespace {
-        using Parser = GIMIParser<>;
+        using Parser = MigotoParser<>;
         using Classifier = Parser::Classifier;
         using ModObj = Parser::ModObj;
 
@@ -46,22 +46,22 @@ namespace AGRemapCore {
         const std::string FaceDiffuseHashKey = "tex_face_diffuse";
 
         /**
-         * A GIMIParser that owns both the context it reads through and the classifier it
-         * classifies with. GIMIParser holds a bare Context* and stores its ObjTargetFuncs as
+         * A MigotoParser that owns both the context it reads through and the classifier it
+         * classifies with. MigotoParser holds a bare Context* and stores its ObjTargetFuncs as
          * std::functions, so something has to keep both alive for exactly as long as the parser --
          * and a Factory hands back only the parser. Same shape (and same member-ordering reason)
-         * as IniParseBuilder.cpp's own OwnedContextGIMIParser, plus the classifier.
+         * as IniParseBuilder.cpp's own OwnedContextMigotoParser, plus the classifier.
          */
-        class ObjClassifiedGIMIParser: public Parser {
+        class ObjClassifiedMigotoParser: public Parser {
             public:
-                ObjClassifiedGIMIParser(IniFile* iniFile, std::optional<int> modTypeId, std::vector<ModObj> modObjs,
+                ObjClassifiedMigotoParser(IniFile* iniFile, std::optional<int> modTypeId, std::vector<ModObj> modObjs,
                                          std::unordered_map<std::string, ModObj> hashKeyOnlyToModObj,
                                          std::unordered_map<std::string, Classifier::IndexModObjs> indexKeyToModObj):
                     Parser(nullptr, std::move(modObjs)), ctx_(iniFile, modTypeId) {
                     this->setCtx(&ctx_);
 
-                    // See OwnedContextGIMIParser's own note: a fixer takes its .ini file from
-                    // parser->getIniFile(), which GIMIParser's constructor never sets.
+                    // See OwnedContextMigotoParser's own note: a fixer takes its .ini file from
+                    // parser->getIniFile(), which MigotoParser's constructor never sets.
                     this->setIniFile(iniFile);
 
                     // One section may belong to several mod objects. 3dmigoto reads only the FIRST
@@ -136,7 +136,7 @@ namespace AGRemapCore {
         const std::unordered_map<std::string, Classifier::IndexModObjs> indexKeyToModObj = {{IbHashKey, std::move(indexModObjs)}};
 
         return [modObjs, hashKeyOnlyToModObj, indexKeyToModObj](IniFile* iniFile, std::optional<int> modTypeId) {
-            return std::make_shared<ObjClassifiedGIMIParser>(iniFile, modTypeId, modObjs, hashKeyOnlyToModObj,
+            return std::make_shared<ObjClassifiedMigotoParser>(iniFile, modTypeId, modObjs, hashKeyOnlyToModObj,
                                                               indexKeyToModObj);
         };
     }

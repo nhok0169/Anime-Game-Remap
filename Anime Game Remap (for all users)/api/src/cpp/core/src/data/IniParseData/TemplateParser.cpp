@@ -25,7 +25,7 @@
 
 namespace AGRemapCore {
     TemplateParser::TemplateParser(IniFile* iniFile, std::optional<int> modTypeId, std::vector<ModObj> modObjs):
-        GIMIParser<>(nullptr, std::move(modObjs)), ctx_(iniFile, modTypeId) {
+        MigotoParser<>(nullptr, std::move(modObjs)), ctx_(iniFile, modTypeId) {
         // The context is a member, so it can only be handed to the base after that base is built
         this->setCtx(&ctx_);
         this->setIniFile(iniFile);
@@ -54,5 +54,28 @@ namespace AGRemapCore {
         GroupEdit& owned = ownStep(std::move(step));
         this->commandEdits.push_back(&owned);
         return owned;
+    }
+
+
+    std::vector<std::pair<std::string, GraphCollectRow<>>> TemplateParser::textureOverrides(IniFile& ini) {
+        std::vector<std::pair<std::string, GraphCollectRow<>>> result;
+        for (const auto& entry : ini.getIfTemplates()) {
+            if (entry.second == nullptr) {
+                continue;
+            }
+            const std::optional<std::string> hash = entry.second->firstVal(IniKeywords::Hash);
+            if (!hash.has_value()) {
+                continue;
+            }
+
+            auto graph = ini.sectionGraph(entry.first);
+            for (GraphCollectRow<>& row : GraphCollect<>::rowsOf(graph, IniKeywords::This)) {
+                if (row.section == entry.first) {
+                    result.emplace_back(StringTools::toLower(*hash), std::move(row));
+                    break;
+                }
+            }
+        }
+        return result;
     }
 }

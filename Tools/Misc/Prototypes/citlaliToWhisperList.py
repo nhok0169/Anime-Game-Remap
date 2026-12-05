@@ -154,7 +154,7 @@ def makeParser(iniFile, modTypeId):
     # ---- which of her game files the mod needs, one rule at a time
     def drawsMesh(files):
         """a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing"""
-        return files if FRB.GIMIClassicParser.bindsMesh(var(FRB.IniParseRows.Objs), MESH) else []
+        return files if FRB.GIMIParser.bindsMesh(var(FRB.IniParseRows.Objs), MESH) else []
 
     # a drawn object's texture recoloured by hash is bound on the object (the skin has no counterpart of the texture's hash
     # to remap the override onto): the lines binding what the override's `this =` lines bind, at the file's register, each
@@ -296,20 +296,11 @@ def makeFixer(parser, toModName, modTypeId):
                 for name, keys in var("adoptedRefs") or []]
     declare = onGroup0(declareDownloads)
 
-    bindsFile = lambda row: any(k.lower() == K.Filename for k, _ in iniFile.resourceKVPs(row.value.strip(), var("adoptedRefs") or []) or [])
-    isGameFile = lambda row: row.value.strip() in {RESOURCE(f[NAME]) for f in var("files") or []}
-    # a binding the PARSER placed -- a game file it filled, or a recolour by texture hash it bound on the object -- is on
-    # her own layout, not a file of the mod's
-    placed = lambda row: isGameFile(row) or row.value.strip() in {r.value.strip() for obj in TEXTURES for r in rows(obj, K.This)}
-    # ...and which layout that is, its register says for its role (a game file's hash type, a recolour's): a placed diffuse
-    # at ps-t1 is the normal-map layout, at ps-t0 the plain one
-    def placedNormal(row):
-        roles = {RESOURCE(f[NAME]): FRB.TexRegLayout.roleOf(f[TEX]) for f in var("files") or [] if f[TEX]}
-        roles.update({r.value.strip(): FRB.TexRegLayout.roleOf(obj[1]) for obj in TEXTURES for r in rows(obj, K.This)})
-        role, key = roles.get(row.value.strip()), row.key.strip().lower()
-        return bool(role) and key == FRB.TexRegLayout.fixLibraryRoles(True).of(role) != FRB.TexRegLayout.fixLibraryRoles(False).of(role)
-    ownFile = lambda row: bindsFile(row) and not placed(row)
-    textures = lambda obj: [r for reg in ("ps-t0", "ps-t1", "ps-t2") for r in rows(obj, reg)]
+    # the role of each binding the PARSER placed -- a game file it filled, or a recolour by texture hash it bound on the
+    # object: not a file of the mod's, and read only where the object binds none of its own (TexRegLayout.readRows)
+    placedRoles = lambda: {**{r.value.strip(): FRB.TexRegLayout.roleOf(obj[1]) or "" for obj in TEXTURES for r in rows(obj, K.This)},
+                           **{RESOURCE(f[NAME]): FRB.TexRegLayout.roleOf(f[TEX]) or "" for f in var("files") or [] if f[TEX]}}
+    ownCalls = lambda obj, path: any(r.value.strip().lower() == path.lower() for r in rows(obj, K.Run))
 
     def gate(step, onlyWhen, key):
         """'step' run only where 'key' is in the decision 'onlyWhen'"""
@@ -378,13 +369,15 @@ def makeFixer(parser, toModName, modTypeId):
                                                                                         obj not in (u or {}).get(c.name, ())
                                                                                         for obj in DRAWN)}
                        if any(rows(obj) for obj in DRAWN) else set(), "hidden"),
-                 # each object's section on her own layout (a file of its own at ps-t2: the light map, after the normal map
-                 # and the diffuse; or no texture file of its own at all with her game's filled in, which the parser binds on
-                 # her layout) or the plain one; and the ones of hers that call ORFix themselves, which keep it
-                 apply([ROWS], lambda rs: {obj for obj in DRAWN if any(ownFile(r) for r in rows(obj, "ps-t2")) or
-                                           not any(ownFile(r) for r in textures(obj)) and any(placedNormal(r) for r in textures(obj))},
-                       "normalLayout"),
+                 # each object's section on her own layout (the normal-map one) or the plain one, as TexRegLayout.readRows
+                 # reads it; of the plain ones, those calling NNFix themselves and binding something at ps-t2, which the
+                 # shift's light map is about to land on (ownCallPlain); and the ones of hers that call ORFix themselves,
+                 # which keep it
+                 apply([ROWS], lambda rs: {obj for obj in DRAWN if FRB.TexRegLayout.readRows(
+                     rs or [], obj, FRB.TexRegLayout.registers(), False, placedRoles()).normalMap}, "normalLayout"),
                  apply([ROWS, "normalLayout"], lambda rs, normal: {obj for obj in DRAWN if rows(obj) and obj not in normal}, "plainLayout"),
+                 apply([ROWS], lambda rs: {obj for obj in DRAWN if ownCalls(obj, K.NNFixPath) and not ownCalls(obj, K.ORFixPath)
+                                           and rows(obj, "ps-t2")}, "ownCallPlain"),
                  apply([ROWS, "normalLayout"], lambda rs, normal: {obj for obj in DRAWN if not (obj in normal and any(
                      r.value.strip().lower() == K.ORFixPath.lower() for r in rows(obj, K.Run)))}, "callsLibrary"),
                  # the objects whose bound resources' NAMES can be believed: each binding then goes where its name says, in
@@ -435,19 +428,23 @@ def makeFixer(parser, toModName, modTypeId):
         group, roles = GROUP[obj], FRB.TexRegLayout.fixLibraryRoles(normalLayout)
         slots = [(group, *SLOT(c, obj)) for c in COMPONENTS if c.normalMap]    # one texture, edited ONCE
         diffuse, lightMap = (group, "", obj[1] + "DiffuseGuide"), (group, "", obj[1] + "LightMapBands")
-        band = FRB.CppMaterialBandRemapFilter(BANDS)
+        band = FRB.CppMaterialBandRemapFilter(BANDS, passUnguided = False)    # a gate with no diffuse to read stays shut
         editor = FRB.TexEditor(filters = [band], compress = False, mipmaps = True)    # the alpha is a band SELECTOR: never BC7
-        step = FRB.ResGroupCollect(["bands"], {diffuse: {slot: roles.diffuse for slot in slots}, lightMap: {slot: roles.lightMap for slot in slots}},
-            {diffuse: {"bands": FRB.ResIdentity(diffuse, resType = "diffuse")},
-             lightMap: {"bands": FRB.TexReplace((group, "", obj[1] + "RemapTexLightMap"), editor, "resourceRemapTexEdit",
-                                                resSubType = "LightMap", modObj = obj[1])}},
+        # the light map first: a collect's groups start from its first type, and the diffuse is optional (no diffuse,
+        # and the ungated moves still apply)
+        step = FRB.ResGroupCollect(["bands"], {lightMap: {slot: roles.lightMap for slot in slots}, diffuse: {slot: roles.diffuse for slot in slots}},
+            {lightMap: {"bands": FRB.TexReplace((group, "", obj[1] + "RemapTexLightMap"), editor, "resourceRemapTexEdit",
+                                                resSubType = "LightMap", modObj = obj[1])},
+             diffuse: {"bands": FRB.ResIdentity(diffuse, resType = "diffuse")}},
             {"bands": lambda query, isBuilt: FRB.TexGuideGroupResource(obj[1] + "Bands", "diffuse", [band], isBuilt)},
             optionalResTypes = [diffuse], inputResTypes = [diffuse], perFileResTypes = [lightMap])
         return gate(step, "normalLayout" if normalLayout else "plainLayout", obj)
 
     texEdits = [bands(obj, normalLayout) for obj in BAND_OBJS for normalLayout in (False, True)]
     up = [FRB.RegRemap({"ps-t1": ["ps-t2"], "ps-t0": ["ps-t0", "ps-t1"]})]
-    down = [FRB.RegRemove({"ps-t0": None}), FRB.RegRemap({"ps-t1": ["ps-t0"], "ps-t2": ["ps-t1"]})]
+    # (down: the normal-map layout moved by position onto the plain one)
+    shiftDown = FRB.TexRegLayout.shift(FRB.TexRegLayout.fixLibraryRoles(True), FRB.TexRegLayout.fixLibraryRoles(False))
+    down = [FRB.RegRemove({reg: None for reg in shiftDown.removed}), FRB.RegRemap({src: [dst] for src, dst in shiftDown.moves})]
     onSlots = lambda obj, normalMap, regEdits: {SLOT(c, obj): regEdits for c in COMPONENTS if c.normalMap == normalMap}
     # a section on the normal-map layout binding no normal map of its own, on a slot reading one, gets the flat one there:
     # a marker filled where ps-t0 is missing, and only the marker collected (a normal map of the mod's own is never replaced)
@@ -459,6 +456,8 @@ def makeFixer(parser, toModName, modTypeId):
     for obj in DRAWN:
         plain = lambda step, obj = obj: gate(step, "plainLayout", obj)
         normal = lambda step, obj = obj: gate(step, "normalLayout", obj)
+        # the mod's own ps-t2 off a section ownCallPlain names, before the shift puts the light map there
+        layoutSteps += [named("ownCallPlain", gate(perObj(obj, onSlots(obj, True, [FRB.RegRemove({"ps-t2": None})])), "ownCallPlain", obj))]
         layoutSteps += [named("shift", plain(perObj(obj, onSlots(obj, True, up)))),
                         named("shift", normal(perObj(obj, onSlots(obj, False, down)))),
                         *[named("normalMap", plain(flatNormalMap(c, obj))) for c in COMPONENTS if c.normalMap],
@@ -539,10 +538,11 @@ def makeFixer(parser, toModName, modTypeId):
               apply(["kept " + c.name], lambda n: None if n is None else f"{n},0", "draw " + c.name))]
 
     # ...and each numbered draw of the mod's (`drawindexed = <count>, <first>, <base>`, eg. a toggled part) moved onto the
-    # component's split index buffer: it keeps only some of the object's triangles
+    # component's split index buffer of the state it draws in (`local`): it keeps only some of the object's triangles, and in
+    # a merged master each variant's own
     def onSplit(c, obj):
-        def remap(old, modType):
-            numbered, file = FRB.IniParseData.drawRangeOf(old), ibOf(obj)[0]
+        def remap(old, local):
+            numbered, file = FRB.IniParseData.drawRangeOf(old), ibOf(obj, local)[0]
             for g in iniFile.getGroupedResources():
                 if numbered is None or not isinstance(g, FRB.VGSplitGroupResource) or g.component != c.name or file not in g.ibPaths:
                     continue
@@ -551,7 +551,13 @@ def makeFixer(parser, toModName, modTypeId):
                     count, first = FRB.IbFile.remapDrawRange(*numbered, split.keptTriangleIds[g.ibPaths.index(file)])
                     return ", ".join([str(count), str(first), *[field.strip() for field in old.split(",")[2:]]])
             return old
-        return FRB.RegNewVals({K.DrawIndexed: FRB.FromOldVal(remap)})
+        def branchOf(query, part):
+            olds = [] if part.part is None else part.part.getVals(K.DrawIndexed)
+            if not olds:
+                return None
+            local = FRB.ResGroupCollect.combineQueries(query, FRB.Z3Predicate.trueValue(Z3), Z3)
+            return (f"{part.sectionName};{part.part.id}", [], [], [], [(K.DrawIndexed, [remap(old.strip(), local) for old in olds])])
+        return FRB.RegBranchAdd(branchOf)
     drawRanges = FRB.GraphGroupEdit([{SLOT(c, obj): [onSplit(c, obj)] for c in COMPONENTS} for obj in DRAWN])
 
     # 6. each slot's index the skin's, written only in the window of her object it came from

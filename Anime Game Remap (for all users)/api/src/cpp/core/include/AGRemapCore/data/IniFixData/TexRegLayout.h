@@ -16,6 +16,7 @@
 
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -183,7 +184,8 @@ namespace AGRemapCore {
 
              The normal-map layout where it binds a register only that layout has (``ps-t2``) or names a role where only that
              layout puts it (a diffuse at ``ps-t1``); the plain one where it names a role where only the plain layout puts it;
-             else 'normalMapByDefault'. The names can be believed (:cpp:member:`Reading::named`) where every binding names
+             else 'normalMapByDefault'. A binding whose name says a texture neither layout reads -- a metal map or a shadow
+             ramp, which an older GIMI export binds at ``ps-t2`` / ``ps-t3`` -- says nothing of the layout. The names can be believed (:cpp:member:`Reading::named`) where every binding names
              one role and no two the same. A register is read stripped and without regard to case, as 3DMigoto reads it,
              and :cpp:member:`Reading::regs` holds it so
              @endrst
@@ -200,16 +202,34 @@ namespace AGRemapCore {
              binding at each of 'regs', the resource it names, handed to #read :raw-html:`<br />` :raw-html:`<br />`
              An object that binds none of 'regs' (an empty :cpp:member:`Reading::regs`) is read as #read reads no
              bindings -- 'normalMapByDefault', no names to believe; a caller whose object draws with another's textures
-             reads that one instead
+             reads that one instead :raw-html:`<br />` :raw-html:`<br />`
+
+             A binding of a resource in 'placedRoles' -- one the fix PLACED on the object, a game file it filled in or a
+             recolour by texture hash, rather than one of the mod's own -- is left out, and read only where the object binds
+             nothing of its own: then as the role 'placedRoles' gives it (a placed diffuse at ``ps-t1`` says the normal-map
+             layout, at ``ps-t0`` the plain one; an empty role says nothing). And an object that calls ``NNFix`` itself and
+             no ``ORFix`` is on the plain layout whatever it binds: ``NNFix`` reads only ``ps-t0`` and ``ps-t1`` :raw-html:`<br />` :raw-html:`<br />`
+
+             An object that binds none of 'regs' and draws with another's textures names that one as its 'donor': it is
+             then read as the donor is, with the donor's own default layout
              @endrst
              *
              * @param rows The rows, eg. a collect's with conditions
              * @param obj The mod object whose rows are read
              * @param regs The texture registers, in order, eg. ``{"ps-t0", "ps-t1", "ps-t2"}``
              * @param normalMapByDefault The layout where the bindings do not say
+             * @param placedRoles The role of each resource placed on the object (``"normalmap"``, ``"diffuse"``,
+             *     ``"lightmap"`` or empty), by name. **Default**: none
+             * @param donor The mod object whose textures 'obj' draws with when it binds none of its own, or
+             *     ``std::nullopt`` for none. **Default**: ``std::nullopt``
+             * @param donorNormalMapByDefault The layout where the donor's bindings do not say, or ``std::nullopt`` for
+             *     'normalMapByDefault'. **Default**: ``std::nullopt``
              */
             static Reading readRows(const std::vector<GraphCollectRow<>>& rows, const std::pair<std::string, std::string>& obj,
-                                    const std::vector<std::string>& regs, bool normalMapByDefault);
+                                    const std::vector<std::string>& regs, bool normalMapByDefault,
+                                    const std::unordered_map<std::string, std::string>& placedRoles = {},
+                                    const std::optional<std::pair<std::string, std::string>>& donor = std::nullopt,
+                                    std::optional<bool> donorNormalMapByDefault = std::nullopt);
 
             /**
              * @brief

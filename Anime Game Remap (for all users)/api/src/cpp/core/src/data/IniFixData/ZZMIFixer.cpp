@@ -52,7 +52,7 @@
 #include "AGRemapCore/model/iniresources/RemapIniResource.h"
 #include "AGRemapCore/model/iniresources/RemapTexResource.h"
 #include "AGRemapCore/model/strategies/ModType.h"
-#include "AGRemapCore/model/strategies/iniFixers/GIMIFixer.h"
+#include "AGRemapCore/model/strategies/iniFixers/MigotoFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFileFixContext.h"
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/ShaderFilterTags.h"
@@ -78,7 +78,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemap.h"
 #include "AGRemapCore/model/strategies/iniParsers/BaseIniParser.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
@@ -92,15 +92,15 @@
 
 namespace AGRemapCore {
     namespace {
-        using Parser = GIMIParser<>;
+        using Parser = MigotoParser<>;
         using Classifier = Parser::Classifier;
-        using Fixer = GIMIFixer<>;
+        using Fixer = MigotoFixer<>;
         using ModObj = Fixer::ModObj;
         using GraphId = BaseIniGraphGroupEdit<>::GraphId;
         using Collector = ResRegCollect<>;
         using ObjGroupEdit = GraphGroupEdit<>;
 
-        // NOT 'GroupRemap': GIMIFixer inherits an alias of that name -- see RaidenFixer
+        // NOT 'GroupRemap': MigotoFixer inherits an alias of that name -- see RaidenFixer
         using ObjGroupRemap = GraphGroupRemap<>;
 
         using ZZMIModObjs::HashKinds;

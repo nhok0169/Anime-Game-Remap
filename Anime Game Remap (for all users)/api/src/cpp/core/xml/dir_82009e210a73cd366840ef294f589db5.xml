@@ -72,7 +72,6 @@
     <innerdir refid="dir_e31a1f38e0294e2911de92e9c3b15e07">src/data/IniFixData/YelanTranquil</innerdir>
     <innerfile refid="_dark_diffuse_8cpp">DarkDiffuse.cpp</innerfile>
     <innerfile refid="_g_i_m_i_char_fixer_8cpp">GIMICharFixer.cpp</innerfile>
-    <innerfile refid="_g_i_m_i_component_fixer_8cpp">GIMIComponentFixer.cpp</innerfile>
     <innerfile refid="_jean_shading_8cpp">JeanShading.cpp</innerfile>
     <innerfile refid="_reg_val_checks_8cpp">RegValChecks.cpp</innerfile>
     <innerfile refid="_side_meshes_8cpp">SideMeshes.cpp</innerfile>

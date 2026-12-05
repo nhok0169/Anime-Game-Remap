@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="138" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="138" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="153" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="153" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift_1a89aa7510529ebfd213cae9fa08d28f43" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="139" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="139" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="154" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="154" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@ How a draw&apos;s textures move BY POSITION from one layout to another (:cpp:fun
 then the moves -- run as one :cpp:class:`RegRemove` and then one :cpp:class:`RegRemap`
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="137" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="137" bodyend="140"/>
+    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="152" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="152" bodyend="155"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift_1a89aa7510529ebfd213cae9fa08d28f43" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Shift</scope><name>moves</name></member>
       <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift_1aff8e82c10767101c9229392953a15db0" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Shift</scope><name>removed</name></member>

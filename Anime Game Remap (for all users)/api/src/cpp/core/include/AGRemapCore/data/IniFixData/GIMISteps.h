@@ -30,8 +30,8 @@ namespace AGRemapCore {
      @rst
      What a GI parser files for its fixer to read: the records and the parse-data variables
      (:cpp:func:`IniParseData::variables`) they are filed in, and the one step that declares what they reference,
-     :cpp:func:`declareDownloads`. :cpp:class:`GIMIClassicParser` files them, and :cpp:class:`GIMIClassicFixer` and
-     :cpp:func:`makeGIMIComponentFixer` read them
+     :cpp:func:`declareDownloads`. :cpp:class:`GIMIClassicParser` files them, and :cpp:class:`GIMIClassicFixer`
+     reads them
      @endrst
      */
     class GIMISteps {

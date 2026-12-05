@@ -129,7 +129,6 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.cpp
     src/data/IniParseData/Keqing/KeqingParser.cpp
     src/data/IniParseData/KeqingOpulent/KeqingOpulentParser.cpp
-    src/data/IniFixData/GIMIComponentFixer.cpp
     src/data/IniFixData/WWMIFixer.cpp
     src/data/IniFixData/WWMISections.cpp
     src/data/IniFixData/Chisa/ChisaFixer.cpp
@@ -270,6 +269,7 @@ add_library(AGRemapCore STATIC
     src/model/iftemplate/IfPredPart.cpp
     src/tools/z3/Z3Context.cpp
     src/tools/z3/Z3Predicate.cpp
+    src/tools/z3/LogicTools.cpp
     src/model/strategies/ModTypeIdData.cpp
     src/model/assets/Hashes.cpp
     src/model/assets/Indices.cpp
@@ -330,13 +330,15 @@ add_library(AGRemapCore STATIC
     src/model/strategies/iniFixers/IniFixBuilder.cpp
     src/model/strategies/iniFixers/IniFileFixContext.cpp
     src/data/IniFixData/TemplateFixer.cpp
+    src/data/IniFixData/GIMIFixer.cpp
     src/model/strategies/iniFixers/GraphEditVariables.cpp
     src/model/strategies/iniFixers/ShaderFilterTags.cpp
     src/model/strategies/iniFixers/CustomShaderBackups.cpp
     src/model/strategies/iniFixers/graphGroupEdits/GraphVarTake.cpp
     src/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.cpp
+    src/model/strategies/iniFixers/graphGroupEdits/GraphVarFilter.cpp
     src/model/strategies/iniParsers/IniFileParseContext.cpp
-    src/data/IniParseData/GIMITemplateParser.cpp
+    src/data/IniParseData/GIMIParser.cpp
     src/data/IniParseData/TemplateParser.cpp
     src/model/strategies/iniFixers/graphGroupEdits/IniFileResEditContext.cpp
     src/model/strategies/iniFixers/graphGroupEdits/ResGroupCollectInstantiation.cpp
@@ -349,8 +351,8 @@ add_library(AGRemapCore STATIC
     src/model/IniNamingTools.cpp
     src/model/IniSectionGraphInstantiation.cpp
     src/model/strategies/iniRemovers/RemapIniRemoverInstantiation.cpp
-    src/model/strategies/iniFixers/GIMIFixerInstantiation.cpp
-    src/model/strategies/iniParsers/GIMIParserInstantiation.cpp
+    src/model/strategies/iniFixers/MigotoFixerInstantiation.cpp
+    src/model/strategies/iniParsers/MigotoParserInstantiation.cpp
     src/model/strategies/iniParsers/IniParseDownloadDataInstantiation.cpp
     src/model/strategies/iniParsers/GIMISectionClassifierInstantiation.cpp
     src/model/strategies/iniFixers/RemapIniFixContextInstantiation.cpp
@@ -398,6 +400,7 @@ add_library(AGRemapCore STATIC
     src/model/strategies/texEditors/texFilters/ChannelMapFilter.cpp
     src/model/strategies/texEditors/texFilters/RegionFilter.cpp
     src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp
+    src/model/strategies/texEditors/texFilters/CoolGlowFilter.cpp
     src/model/strategies/texEditors/texFilters/HueAdjust.cpp
     src/model/strategies/texEditors/texFilters/PixelFilter.cpp
     src/model/strategies/texEditors/BaseTexEditor.cpp

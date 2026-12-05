@@ -39,11 +39,9 @@ namespace AGRemapCore {
             // Her own sections are the normal-map layout (her head and body draw on shader
             // 2c157719180b096c / 6546504e7a226d3a, bound LND): such a section passes through, and
             // keeps its own ORFix, on a slot reading a normal map; a mod still on the plain layout (no
-            // file at ps-t2) gets the shift up. Per object, read off the mod's own section. Both
+            // file at ps-t2) gets the shift up -- per object, as the fixer reads its section. Both
             // characters read the face diffuse at ps-t1 (GI 6.x): only a mod still on ps-t0 is
             // swapped (the list's ``faceMoves``).
-            table.splitDetectLayout = true;
-
             // Her HEAD draws through Body slot A and her BODY through slot B, spelled out rather than
             // read from IndexData. The slot decides the PIXEL SHADER: the skin draws slot A (hair,
             // skin) on 92544cbc, a hair shader, and slot B (the outfit) on 6546504e -- Charlotte's own.

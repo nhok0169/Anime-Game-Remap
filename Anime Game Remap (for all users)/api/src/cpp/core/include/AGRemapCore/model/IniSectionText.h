@@ -37,8 +37,8 @@ namespace AGRemapCore {
      part of a fix is edited through, and once as text of its own
      @endrst
      */
-    // Two callers still build a section by hand and are candidates for this -- GIMIComponentFixer.cpp's translucency
-    // block and SideMeshes.cpp -- but converting either moves GI output (the renderer indents with a TAB where
+    // One caller still builds a section by hand and is a candidate for this -- SideMeshes.cpp -- but converting it
+    // moves GI output (the renderer indents with a TAB where
     // hand-written text usually has nothing), so each needs a GI corpus sweep of its own rather than a tidy-up.
     class SectionText {
         public:

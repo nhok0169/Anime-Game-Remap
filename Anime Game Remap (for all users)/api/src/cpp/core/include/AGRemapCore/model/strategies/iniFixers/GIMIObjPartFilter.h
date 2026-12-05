@@ -48,7 +48,7 @@ namespace AGRemapCore {
 
      **Why a fixer needs this at all.** A parser built with ``disjointModObjs = false`` routinely
      classifies one `section`_ into several mod objects at once -- see
-     :cpp:member:`GIMIParser::disjointModObjs` -- and only the stretch of that `section`_ governed
+     :cpp:member:`MigotoParser::disjointModObjs` -- and only the stretch of that `section`_ governed
      by a given object's own ``hash``/``match_first_index`` pair actually belongs to it. An edit run
      over the whole `section`_ for each of its mod objects would rewrite ``head``'s registers while
      "fixing" ``body``. Restricting each edit to \\ref window is what keeps them apart

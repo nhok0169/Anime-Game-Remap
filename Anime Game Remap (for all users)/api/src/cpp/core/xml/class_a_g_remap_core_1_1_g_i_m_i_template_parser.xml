@@ -3,7 +3,6 @@
   <compounddef id="class_a_g_remap_core_1_1_g_i_m_i_template_parser" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>AGRemapCore::GIMITemplateParser</compoundname>
     <basecompoundref refid="class_a_g_remap_core_1_1_template_parser" prot="public" virt="non-virtual">AGRemapCore::TemplateParser</basecompoundref>
-    <derivedcompoundref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser" prot="public" virt="non-virtual">AGRemapCore::GIMIClassicParser::Parser</derivedcompoundref>
     <includes refid="_g_i_m_i_template_parser_8h" local="no">GIMITemplateParser.h</includes>
     <sectiondef kind="protected-static-attrib">
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_template_parser_1ae91f6060e5a56405822218ee3f02319c" prot="protected" static="yes" mutable="no">
@@ -2541,12 +2540,6 @@ A subclass names the hash types a hash is filed under for it (#hashKeysOf) and f
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
-      <node id="5">
-        <label>AGRemapCore::GIMIClassicParser::Parser</label>
-        <link refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_parser"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
       <node id="3">
         <label>AGRemapCore::GIMIParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;</label>
         <link refid="class_a_g_remap_core_1_1_g_i_m_i_parser"/>

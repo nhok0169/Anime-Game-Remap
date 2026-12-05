@@ -174,7 +174,7 @@ from .test_CppTransparencyAdjustFilter import CppTransparencyAdjustFilterTest
 from .test_CppTexFilterOnCppTextureFile import CppTexFilterOnCppTextureFileTest
 from .test_CppInvertAlphaFilter import CppInvertAlphaFilterTest
 from .test_CppMaterialBandRemapFilter import CppMaterialBandRemapFilterTest
-from .test_ChannelFilters import ChannelMapFilterTest, GuidedScaleFilterTest, RegionFilterTest
+from .test_ChannelFilters import ChannelMapFilterTest, CoolGlowFilterTest, GuidedScaleFilterTest, RegionFilterTest
 from .test_WWMIHelpers import WWMIHelpersTest
 from .test_NeuvilletteTemplateOptions import NeuvilletteTemplateOptionsTest
 from .test_InnerLayerOutline import InnerLayerOutlineTest, VGSplitGroupInnerOutlineTest

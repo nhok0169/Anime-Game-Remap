@@ -116,7 +116,7 @@ def makeParser(iniFile, modTypeId):
     # ---- which of her game files the mod needs, one rule at a time
     def drawsMesh(files):
         """a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing"""
-        return files if FRB.GIMIClassicParser.bindsMesh(var(FRB.IniParseRows.Objs), MESH) else []
+        return files if FRB.GIMIParser.bindsMesh(var(FRB.IniParseRows.Objs), MESH) else []
 
     # a drawn object's texture recoloured by hash is bound on the object (the skin has no counterpart of the texture's hash
     # to remap the override onto): the lines binding what the override's `this =` lines bind, at the file's register, each
@@ -369,12 +369,14 @@ def makeFixer(parser, toModName, modTypeId):
     def bands(obj):
         group = GROUP[obj]
         diffuse, lightMap = (group, "", obj[1] + "DiffuseGuide"), (group, "", obj[1] + "LightMapBands")
-        band = FRB.CppMaterialBandRemapFilter(BANDS)
+        band = FRB.CppMaterialBandRemapFilter(BANDS, passUnguided = False)    # a gate with no diffuse to read stays shut
         editor = FRB.TexEditor(filters = [band], compress = False, mipmaps = True)    # the alpha is a band SELECTOR: never BC7
-        return FRB.ResGroupCollect(["bands"], {diffuse: {slot: "ps-t0" for slot in slotsOf(obj)}, lightMap: {slot: "ps-t1" for slot in slotsOf(obj)}},
-            {diffuse: {"bands": FRB.ResIdentity(diffuse, resType = "diffuse")},
-             lightMap: {"bands": FRB.TexReplace((group, "", obj[1] + "RemapTexLightMap"), editor, "resourceRemapTexEdit",
-                                                resSubType = "LightMap", modObj = obj[1])}},
+        # the light map first: a collect's groups start from its first type, and the diffuse is optional (no diffuse,
+        # and the ungated moves still apply)
+        return FRB.ResGroupCollect(["bands"], {lightMap: {slot: "ps-t1" for slot in slotsOf(obj)}, diffuse: {slot: "ps-t0" for slot in slotsOf(obj)}},
+            {lightMap: {"bands": FRB.TexReplace((group, "", obj[1] + "RemapTexLightMap"), editor, "resourceRemapTexEdit",
+                                                resSubType = "LightMap", modObj = obj[1])},
+             diffuse: {"bands": FRB.ResIdentity(diffuse, resType = "diffuse")}},
             {"bands": lambda query, isBuilt: FRB.TexGuideGroupResource(obj[1] + "Bands", "diffuse", [band], isBuilt)},
             optionalResTypes = [diffuse], inputResTypes = [diffuse], perFileResTypes = [lightMap])
 
@@ -448,10 +450,11 @@ def makeFixer(parser, toModName, modTypeId):
               apply(["kept " + c.name], lambda n: None if n is None else f"{n},0", "draw " + c.name))]
 
     # ...and each numbered draw of the mod's (`drawindexed = <count>, <first>, <base>`, eg. a toggled part) moved onto the
-    # component's split index buffer: it keeps only some of the object's triangles
+    # component's split index buffer of the state it draws in (`local`): it keeps only some of the object's triangles, and in
+    # a merged master each variant's own
     def onSplit(c, obj):
-        def remap(old, modType):
-            numbered, file = FRB.IniParseData.drawRangeOf(old), ibOf(obj)[0]
+        def remap(old, local):
+            numbered, file = FRB.IniParseData.drawRangeOf(old), ibOf(obj, local)[0]
             for g in iniFile.getGroupedResources():
                 if numbered is None or not isinstance(g, FRB.VGSplitGroupResource) or g.component != c.name or file not in g.ibPaths:
                     continue
@@ -460,7 +463,13 @@ def makeFixer(parser, toModName, modTypeId):
                     count, first = FRB.IbFile.remapDrawRange(*numbered, split.keptTriangleIds[g.ibPaths.index(file)])
                     return ", ".join([str(count), str(first), *[field.strip() for field in old.split(",")[2:]]])
             return old
-        return FRB.RegNewVals({K.DrawIndexed: FRB.FromOldVal(remap)})
+        def branchOf(query, part):
+            olds = [] if part.part is None else part.part.getVals(K.DrawIndexed)
+            if not olds:
+                return None
+            local = FRB.ResGroupCollect.combineQueries(query, FRB.Z3Predicate.trueValue(Z3), Z3)
+            return (f"{part.sectionName};{part.part.id}", [], [], [], [(K.DrawIndexed, [remap(old.strip(), local) for old in olds])])
+        return FRB.RegBranchAdd(branchOf)
     drawRanges = FRB.GraphGroupEdit([{SLOT(c): [onSplit(c, obj)] for c in COMPONENTS} for obj in DRAWN])
 
     # 6. each slot's index the skin's, written only in the window of her object it came from

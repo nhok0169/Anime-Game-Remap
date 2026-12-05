@@ -51,7 +51,10 @@ namespace AGRemapCore {
         // only ever fire wrongly. See GIMIClassicParser::Table::face.
         config.face = false;
 
-        return GIMIClassicParser::bindingParser(config);
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
+
+        return GIMIClassicParser::parser(config);
     }
 
 

@@ -1199,7 +1199,7 @@ def hashOnlyObjs(shapeKeys: bool) -> Dict[str, Tuple[str, str]]:
 
 def makeParser(sourceType, shapeKeys: bool = False, plannedRoles: Optional[List[str]] = None):
     """
-    A GIMIParser whose sections are sorted by the API's hash / index classifier -- the seven draw
+    A MigotoParser whose sections are sorted by the API's hash / index classifier -- the seven draw
     slots by the vb0 hash plus their match_first_index, the bone-data and shape-key overrides by a
     hash of their own. The texture overrides carry hashes the library does not know and stay
     unclassified: they keep serving the mod on Chisa and never fire while the Parfait skin is drawn.
@@ -1230,7 +1230,7 @@ def makeParser(sourceType, shapeKeys: bool = False, plannedRoles: Optional[List[
             _alive.append(data)
         texObjs = [roleObj(r) for r in sorted(roles.graphRoles)]
         # disjointModObjs off: one atlas may play two roles, so one override section may be two objects
-        parser = FRB.GIMIParser(iniFile, modObjs = SlotObjs + list(hashOnly.values()) + texObjs, objTargetFuncs = [classifier, texTargets],
+        parser = FRB.MigotoParser(iniFile, modObjs = SlotObjs + list(hashOnly.values()) + texObjs, objTargetFuncs = [classifier, texTargets],
                                 downloads = downloads, modTypeId = modTypeId, disjointModObjs = False)
         parser.trackKeys = True
         parser.keysToTrack = {"hash", "match_first_index", "match_index_count"}
@@ -2989,7 +2989,7 @@ def makeFixer(sourceType, targetType, remapOverride: Optional[Dict[int, int]] = 
                 print(line)
 
         _alive.extend(graphEdits)
-        fixer = FRB.GIMIFixer(parser, graphGroupEdits = graphEdits, modsToFix = [toModName])
+        fixer = FRB.MigotoFixer(parser, graphGroupEdits = graphEdits, modsToFix = [toModName])
         fixer.appendedSections = "\n".join(appended)
         _alive.append(fixer)
 

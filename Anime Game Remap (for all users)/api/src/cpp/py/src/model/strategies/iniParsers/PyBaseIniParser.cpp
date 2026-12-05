@@ -77,7 +77,7 @@ records nothing leaves its defaults
         )doc"))
         .def_property_readonly("iniFile", [](PyBaseIniParserCore& self) { return self.getIniFile(); },
                                py::return_value_policy::reference, py::doc(R"doc(
-Optional[:class:`IniFile`]: The .ini file this parser parses -- so a fixer built in `Python`_ (a :class:`GIMIFixer`, a
+Optional[:class:`IniFile`]: The .ini file this parser parses -- so a fixer built in `Python`_ (a :class:`MigotoFixer`, a
 list of edits) can run over a parser built on the C++ side, as it does over one built in `Python`_. Not owned: it lives
 as long as the run that made the parser
         )doc"))
@@ -107,6 +107,6 @@ Returns
 -------
 List[:class:`IniGraphGroup`]
     The parsed groups of caller/callee graphs found in the .ini file -- always empty here, since
-    this base class parses nothing. See :meth:`GIMIParser.parse` for a real one
+    this base class parses nothing. See :meth:`MigotoParser.parse` for a real one
     )doc");
 }

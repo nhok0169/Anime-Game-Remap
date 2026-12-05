@@ -37,7 +37,7 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      Removing EVERY group is how a fixer that has given up writes nothing. A
-     :cpp:class:`GIMIFixer` renders every graph the parser handed it whether or not an edit touched
+     :cpp:class:`MigotoFixer` renders every graph the parser handed it whether or not an edit touched
      it, so a fixer that simply stops building its edits writes the mod's own sections out again after
      the remap header, under the SOURCE's names -- which the remover cannot tell from the author's,
      so every later run appends another copy. With no groups there is nothing to render, and a fixer

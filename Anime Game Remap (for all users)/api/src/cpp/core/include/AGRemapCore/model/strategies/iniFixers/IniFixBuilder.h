@@ -106,18 +106,18 @@ namespace AGRemapCore {
              * @brief
              @rst
              The #Factory used when nothing else supplies one -- constructs a
-             :cpp:class:`GIMIFixer` over an :cpp:class:`IniFileFixContext`, rendering through
+             :cpp:class:`MigotoFixer` over an :cpp:class:`IniFileFixContext`, rendering through
              :cpp:func:`renderIfTemplate` :raw-html:`<br />` :raw-html:`<br />`
 
-             It is handed a renderer because a ``GIMIFixer`` without one builds its groups
-             correctly and then renders **nothing** -- see :cpp:type:`GIMIFixer::SectionToStr`
+             It is handed a renderer because a ``MigotoFixer`` without one builds its groups
+             correctly and then renders **nothing** -- see :cpp:type:`MigotoFixer::SectionToStr`
              @endrst
              */
             static Factory defaultFactory();
 
             /**
              * @brief Constructs a builder that always builds the fixer #defaultFactory builds
-             *      (a :cpp:class:`GIMIFixer`)
+             *      (a :cpp:class:`MigotoFixer`)
              */
             IniFixBuilder();
 

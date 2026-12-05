@@ -11,8 +11,8 @@
 #
 # Per object it pairs <...><Object>LightMap.dds with <...><Object>LightMapRemapTex.dds and <...><Object>Diffuse.dds
 # in each folder. For a toggled diffuse (a hair colour key) pass its FILE name as --diffuse and its own edited light map
-# as --fixed: with GIMIComponentFixerConfig::lightMapPerDiffuse each diffuse gets a copy of its own
-# (<Component><Object>LightMap<n>RemapTex...dds), and against the first diffuse's copy it would read as "0 moved".
+# as --fixed: a split row's band edit (one per diffuse its gate reads) gives each diffuse a copy of its own
+# (<Skin><Object>RemapTex...dds), and against the first diffuse's copy it would read as "0 moved".
 # The three must be the same size; a set that is not is reported and skipped.
 import argparse
 import os

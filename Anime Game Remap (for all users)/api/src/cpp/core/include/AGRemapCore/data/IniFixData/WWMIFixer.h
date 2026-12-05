@@ -1463,7 +1463,7 @@ namespace AGRemapCore {
         std::map<int, std::string> targetLabels;
 
         /**
-         * @brief What every generated ``.ini`` copy opens with -- see :cpp:member:`GIMIFixer::copyPreamble`
+         * @brief What every generated ``.ini`` copy opens with -- see :cpp:member:`MigotoFixer::copyPreamble`
          */
         std::string copyPreamble;
 
@@ -2419,7 +2419,7 @@ namespace AGRemapCore {
          @endrst
          *
          * @param data The parser's data of the mod's ``.ini``
-         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`GIMIParser::sectionTargets`)
+         * @param targets The parser's graphs and their sections, in its order (:cpp:func:`MigotoParser::sectionTargets`)
          * @param sourceSlots How many draw slots the source has at the fix's source version; a slot graph at or past it
          *      is not a component. ``-1`` for no limit
          * @param sourceName The source character's name, for the notes

@@ -31,7 +31,7 @@ namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::giDefault() {
         // THE FALLBACK PARSE ROW, and like its fix-side twin it needs no config: its
-        // pure-Python body is (GIMIParser, [], {}) -- a plain GIMI parser with no object
+        // pure-Python body is (MigotoParser, [], {}) -- a plain GIMI parser with no object
         // awareness -- and IniParseBuilder::defaultFactory already builds exactly that.
         //
         // So this was never a stub either. It is the last line in either table that LOOKS

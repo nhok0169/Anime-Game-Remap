@@ -1102,7 +1102,7 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
         // is amplitude, and it is handled where it belongs rather than by picking a different bone:
         // the skin's lock stops at y 1.241, 3.8 cm below bone 7's pivot, while Citlali's runs on to
         // 1.037, 24 cm below it, so the skin's own hair sim moves her tip about six times too far.
-        // GIMIComponentFixerConfig::Component::splitGroups shares the two lower links' weight with
+        // GIMIClassicFixer::SplitComponent::splitGroups shares the two lower links' weight with
         // the Bangs' head bone (0), which damps the swing to roughly the travel the skin's own lock
         // has -- see CitlaliFixer.cpp, where the shares and the measurement are.
         // The rest is PROPOSED, NOT YET CONFIRMED IN GAME.

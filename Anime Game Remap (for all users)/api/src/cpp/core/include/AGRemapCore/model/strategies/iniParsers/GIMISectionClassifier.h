@@ -43,10 +43,10 @@ namespace AGRemapCore {
      Classifies a `section`_ into the mod object(s) it belongs to, by its ``hash`` and
      ``match_first_index`` `KVP`_ values :raw-html:`<br />` :raw-html:`<br />`
 
-     This is the default :cpp:type:`GIMIParser::ObjTargetFunc` whenever a ``.ini`` file was
+     This is the default :cpp:type:`MigotoParser::ObjTargetFunc` whenever a ``.ini`` file was
      actually classified as some mod type and the parser is tracking `KVPs`_ -- ie. the "look at
-     what the `section`_ *does*" half of the two ways :cpp:class:`GIMIParser` finds its mod
-     objects. The other half (:cpp:func:`GIMIParser::classifyByTextureOverrideName`, "look at what
+     what the `section`_ *does*" half of the two ways :cpp:class:`MigotoParser` finds its mod
+     objects. The other half (:cpp:func:`MigotoParser::classifyByTextureOverrideName`, "look at what
      the `section`_ is *called*") is the fallback used when there's nothing to match against.
 
      :raw-html:`<br />`

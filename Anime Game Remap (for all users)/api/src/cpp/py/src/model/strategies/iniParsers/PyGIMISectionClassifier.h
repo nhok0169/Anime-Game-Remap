@@ -39,7 +39,7 @@ using PyGIMISectionClassifierCore = AGRC::GIMISectionClassifier<std::string, std
  :raw-html:`<br />`
 
  That is option 3 of the three ways a binding can hold a `Python`_-supplied container (see this
- project's own architecture notes), and it is forced here rather than chosen: ``GIMIParser``'s own
+ project's own architecture notes), and it is forced here rather than chosen: ``MigotoParser``'s own
  test suite builds a default classifier and then *assigns into*
  ``hashKeyOnlyToModObj``/``indexKeyToModObj`` afterwards, so a parse-once-at-construction binding
  would silently ignore everything the caller set up. Keeping the raw dicts also preserves object

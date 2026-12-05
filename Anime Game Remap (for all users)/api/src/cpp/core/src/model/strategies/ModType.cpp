@@ -126,8 +126,8 @@ namespace AGRemapCore {
         }
 
         // Mirrors the pure-Python original's own "if (iniParseBuilder is None): iniParseBuilder =
-        // IniParseBuilder(GIMIParser)" fallback -- a default-constructed IniParseBuilder builds a
-        // plain BaseIniParser, since no concrete GIMIParser equivalent exists in C++ yet (see
+        // IniParseBuilder(MigotoParser)" fallback -- a default-constructed IniParseBuilder builds a
+        // plain BaseIniParser, since no concrete MigotoParser equivalent exists in C++ yet (see
         // IniParseBuilder::defaultFactory, the single place to change when one lands).
         if (this->iniParseBuilder == nullptr) {
             this->iniParseBuilder = std::make_shared<IniParseBuilder>();

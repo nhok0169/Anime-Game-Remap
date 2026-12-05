@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::MigotoParser::ParserConfig</compoundname>
+    <includes refid="_migoto_parser_8h" local="no">MigotoParser.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1a934d5eb0bcbc8bd59f064e792cc66416" prot="public" static="no" mutable="no">
+        <type>Classifier::ClassifierConfig</type>
+        <definition>Classifier::ClassifierConfig AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig::classifier</definition>
+        <argsstring></argsstring>
+        <name>classifier</name>
+        <qualifiedname>AGRemapCore::MigotoParser::ParserConfig::classifier</qualifiedname>
+        <briefdescription>
+<para>The customization points the default :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier" kindref="compound">GIMISectionClassifier</ref></computeroutput> uses. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="257" column="55" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="257" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1a8f6ec5b16669839fdcba94119c1ace1b" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_a_g_remap_core_1_1_if_template_run_config" kindref="compound">IfTemplateRunConfig</ref>&lt; K, V &gt;</type>
+        <definition>IfTemplateRunConfig&lt;K, V&gt; AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig::runConfig</definition>
+        <argsstring></argsstring>
+        <name>runConfig</name>
+        <qualifiedname>AGRemapCore::MigotoParser::ParserConfig::runConfig</qualifiedname>
+        <briefdescription>
+<para>The run configuration any <computeroutput>section</computeroutput>_ built by this parser uses. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="262" column="37" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="262" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1aa091769dcafd0821a0a116bc895e0d52" prot="public" static="no" mutable="no">
+        <type>std::function&lt; V(const std::string &amp;)&gt;</type>
+        <definition>std::function&lt;V(const std::string&amp;)&gt; AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig::valOfSectionName</definition>
+        <argsstring></argsstring>
+        <name>valOfSectionName</name>
+        <qualifiedname>AGRemapCore::MigotoParser::ParserConfig::valOfSectionName</qualifiedname>
+        <briefdescription>
+<para>Converts a <computeroutput>section</computeroutput>_ name into the <computeroutput>KVP</computeroutput>_ value that references it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="267" column="31" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="267" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1af1c1dc17112f81e162177a0cc4922dcf" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; K &gt;</type>
+        <definition>std::optional&lt;K&gt; AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig::drawKey</definition>
+        <argsstring></argsstring>
+        <name>drawKey</name>
+        <qualifiedname>AGRemapCore::MigotoParser::ParserConfig::drawKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The draw `KVP`_ (``drawindexed``), which makes a download&apos;s coverage test
+ORDERED -- empty for the unordered test :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A `section`_-level download is added where the mod does not cover the register.
+Under the unordered test &quot;cover&quot; means &quot;binds it ANYWHERE&quot;, so a mod that DRAWS
+before it binds is taken for covered, and that draw renders with whatever the game
+had bound -- the TARGET&apos;s own textures once remapped (for example, Citlali&apos;s gloves,
+boots and hat drawn on a CitlaliWhisperofStars mod). With this set, a root whose
+first draw comes before the register is bound counts as uncovered, and the download
+lands at the top of the `section`_ where the mod&apos;s own binding overrides it for the
+draws that follow
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="285" column="31" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="285" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1a6b12f7c3b69599faa93792255960d39c" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>, std::unordered_map&lt; K, std::vector&lt; K &gt;, KeyHash, KeyEqual &gt;, <ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref> &gt;</type>
+        <definition>std::unordered_map&lt;ModObj, std::unordered_map&lt;K, std::vector&lt;K&gt;, KeyHash, KeyEqual&gt;, ModObjHash&gt; AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig::downloadAltRegs</definition>
+        <argsstring></argsstring>
+        <name>downloadAltRegs</name>
+        <qualifiedname>AGRemapCore::MigotoParser::ParserConfig::downloadAltRegs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Per mod object, per download register: other registers ANY of which, bound in a
+`section`_, satisfy that register&apos;s download too -- empty for the one-register test
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A download keyed on one register fires whenever THAT register is unbound, and a
+character&apos;s mods need not agree on which register a texture goes to. Neuvillette&apos;s
+head is written in two layouts -- plain (diffuse ``ps-t0``, light map ``ps-t1``) and
+normal-map (diffuse ``ps-t1``, light map ``ps-t2``) -- so a diffuse download on
+``ps-t0`` would fire on every normal-map mod and put the diffuse in the NORMAL MAP
+slot (a hair ribbon drawn flat green). A section binding any of its object&apos;s
+texture registers brings its own set; this says so. Only the section-level
+(``refToSection``) test reads it -- see :cpp:func:`getDownloads`
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="304" column="36" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="304" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+The ``.ini``-domain customization points this class needs -- ``K``/``V`` are not
+``std::string`` for every instantiation, so no ``.ini`` keyword can be spelled as a
+literal here
+</verbatim> </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>AGRemapCore::GIMISectionClassifier&lt; K, V, KeyHash, KeyEqual &gt;::ClassifierConfig</label>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig</label>
+        <link refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>classifier</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="253" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="253" bodyend="305"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1a934d5eb0bcbc8bd59f064e792cc66416" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::ParserConfig</scope><name>classifier</name></member>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1a6b12f7c3b69599faa93792255960d39c" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::ParserConfig</scope><name>downloadAltRegs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1af1c1dc17112f81e162177a0cc4922dcf" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::ParserConfig</scope><name>drawKey</name></member>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1a8f6ec5b16669839fdcba94119c1ace1b" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::ParserConfig</scope><name>runConfig</name></member>
+      <member refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config_1aa091769dcafd0821a0a116bc895e0d52" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoParser::ParserConfig</scope><name>valOfSectionName</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

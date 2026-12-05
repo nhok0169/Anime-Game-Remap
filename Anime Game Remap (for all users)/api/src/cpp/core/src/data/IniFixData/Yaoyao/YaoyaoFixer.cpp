@@ -18,7 +18,9 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIComponentFixer.h"
+#include "AGRemapCore/constants/IniComments.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/model/buffers/VGComponentSplit.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
@@ -56,76 +58,57 @@ namespace AGRemapCore {
         }
 
 
-        GIMIComponentFixerConfig yaoyaoBambooConfig() {
+        GIMIClassicFixer::Table yaoyaoBambooTable() {
             // Remapped onto YaoyaoBamboo ("Rainlit Bamboo Reverie", 6.3) -- a skin of THREE components, the
             // NeuvilletteMelusent shape without a Coat. Every value was read off the prototype
             // (Tools/Misc/Prototypes/yaoyaoBambooFix.py), confirmed in game on her identity mod and ten real ones,
             // and off the two frame dumps of the outfit shop's previews (Tools/Misc/Diagnostics/giDrawTable.py).
-            GIMIComponentFixerConfig config{};
-            config.targetSkin = ModTypeIdTools::getName(ModTypeId::YaoyaoBamboo);
-            config.drawnObjs = {"head", "body"};
+            GIMIClassicFixer::Table table{};
+            table.splitObjs = {"head", "body"};
 
             // Per object: a section binding ps-t2 is on the normal-map layout; otherwise it is plain (hers) and
-            // shifted up onto the skin's normal-map slots with a flat normal map...
-            config.sourceLayout = GIMIComponentFixerConfig::SourceLayout::Detect;
-
-            // ...but a section rendering through its OWN NNFix is plain whatever it binds at ps-t2: Yaoyao3 and
-            // Yaoyao10 bind a third texture they call a normal map beside NNFix, and read by ps-t2 their light maps
-            // became the skin's diffuse -- the whole outfit vivid green (2026-09-27).
-            config.layoutFromOwnFixCall = true;
-
-            // ...and each binding read by its resource NAME, where the names can be believed.
-            config.texRegsByName = true;
-
-            // Both characters read the face diffuse at ps-t1 (GI 6.x) -- and it is the SAME texture, c70ae897, on
-            // the same shared face meshes. Swap only a mod still on ps-t0.
-            config.faceSwapOnlyFromDiffuseReg = true;
-
-            // A mod toggling variants of one object on an if / else if chain with no else (Yaoyao2's three
-            // hairstyles on $Hair) drew EVERY variant at once under the template's drawindexed = auto -- the
-            // skin's braids over her hair, her hair clips gone (2026-09-27).
-            config.fillDrawOnlyWhenUndrawn = true;
+            // shifted up onto the skin's normal-map slots with a flat normal map -- but a section rendering through its
+            // OWN NNFix is plain whatever it binds at ps-t2 (TexRegLayout::readRows): Yaoyao3 and Yaoyao10 bind a third
+            // texture they call a normal map beside NNFix, and read by ps-t2 their light maps became the skin's diffuse.
 
             // The main mesh. Its component name is EMPTY -- its files are YaoyaoBambooHead.ib,
             // YaoyaoBambooPosition.buf -- and only its fix-target id carries a name. Her head (hair, face skin,
             // the rabbit) through the Head slot, her body through the Body slot: the same kind of part on each side.
-            GIMIComponentFixerConfig::Component main{};
-            main.name = "";
+            GIMIClassicFixer::SplitComponent main{};
+            main.name = "Main";
+            main.vgComponent = "";
             main.modTypeName = ModTypeIdTools::getName(ModTypeId::YaoyaoBambooMain);
             main.slot = "Head";
-            main.slotIndex = HeadSlot;
-            main.objSlotIndices = {{"body", BodySlot}};
-            main.slotIndices = {HeadSlot, BodySlot};
+            main.index = HeadSlot;
+            main.objSlots = {{"body", {"Head", BodySlot}}};
             main.negativeIndex = false;
             main.normalMap = true;
             main.face = true;
             main.texcoordStride = 12;       // YaoyaoBambooTexcoord.buf: 334032 / 27836
-            main.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            main.registers = {"ps-t0", "ps-t1", "ps-t2"};
 
             // The Bang: one slot, on the normal-map layout with the Head's textures.
-            GIMIComponentFixerConfig::Component bang{};
+            GIMIClassicFixer::SplitComponent bang{};
             bang.name = "Bang";
             bang.modTypeName = ModTypeIdTools::getName(ModTypeId::YaoyaoBambooBang);
             bang.slot = "A";
-            bang.slotIndex = "0";
-            bang.slotIndices = {"0"};
+            bang.index = "0";
             bang.negativeIndex = false;
             bang.normalMap = true;
             bang.face = false;
             bang.texcoordStride = 12;       // YaoyaoBambooBangTexcoord.buf: 33948 / 2829
-            bang.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            bang.registers = {"ps-t0", "ps-t1", "ps-t2"};
 
             // Her eyes (vertex groups 4 / 5) are in her HEAD object. The skin draws its Eye on the PLAIN shader
             // 95aa6cdb with a diffuse / light map at ps-t0 / ps-t1 under NNFix. Her eye mesh already sits where the
             // skin's does -- 0.7 mm apart on average over the identity mod, bounding boxes within 0.2 mm -- so no
             // position offset, unlike Neuvillette's.
-            GIMIComponentFixerConfig::Component eye = bang;
+            GIMIClassicFixer::SplitComponent eye = bang;
             eye.name = "Eye";
             eye.modTypeName = ModTypeIdTools::getName(ModTypeId::YaoyaoBambooEye);
             eye.normalMap = false;
             eye.texcoordStride = 12;        // YaoyaoBambooEyeTexcoord.buf: 2856 / 238
-            eye.slotRegisters = {"ps-t0", "ps-t1"};
-            eye.offsetOnlyWithGameFace = true;
+            eye.registers = {"ps-t0", "ps-t1"};
 
             // Her hair's INNER layers draw no outline. A mod of close two-sided hair sheets (Yaoyao5's long hair) got
             // small dark shards all over it on the skin: the inner faces' outline shell, pushed out further by the
@@ -135,55 +118,38 @@ namespace AGRemapCore {
             main.innerOutlineObjs = {"head"};
             bang.innerOutlineObjs = {"head"};
 
-            // The Eye LAST: it owns the hidden components and the TexFx guards, so it has to be the last fixer to
-            // run -- the same order as the rows in IniFixBuilderData.
-            config.components = {main, bang, eye};
-
-            // Every component receives a forward vertex-group row, so none is hidden by request; a mod can still
-            // put nothing on a component's bones, and the template hides such a component by the result.
-            config.hiddenComponents = {};
-            config.unremappedSlots = {};
-
             // Her face meshes are drawn by the skin under the SAME hashes, so a mod hiding one by hash hides it on
             // the skin too: no side meshes to translate.
-            config.sideMeshes = {};
+            table.sideMeshes = {};
 
-            config.diffuseEdits = {{"head", &alphaOne}};
-            config.lightMapEdit = MaterialBandRemapFilter::lightMapEdit(HeadBands);
-            config.lightMapObjs = {"head"};
-            config.compressTextures = false;    // a band selector is exact; BC7 would move it
+            // saved uncompressed: the alpha an edit writes is read as a code (a glow on her body shader), which BC7 moves
+            table.diffuseEditsCompressed = false;
 
-            return config;
+            // A mod toggling variants of one object on an if / else if chain with no else would draw EVERY variant at once
+            // under a drawindexed = auto added wherever a path lacks one (Yaoyao2's lesson), and a section drawing through a
+            // called CustomShader would draw twice
+            table.splitDrawOnlyWhenUndrawn = true;
+            table.diffuseEdits = {{"head", {&alphaOne}}};
+            table.bands = HeadBands;
+            table.bandObjs = {"head"};
+
+            table.splitInto = {main, bang, eye};
+            table.splitTexcoordLine = [](const ByteVec& line) {
+                return VGComponentSplit::fitTexcoordLine(line, 0, true, true);
+            };
+            table.hiddenObjs = {};
+            table.copyPreamble = IniComments::GIMIObjMergerPreamble;
+            return table;
         }
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::yaoyaoBambooMain6_3() {
-        return makeGIMIComponentFixer(yaoyaoBambooConfig(), "");
+    IniFixBuilder::Factory IniFixBuilderFuncs::yaoyaoBamboo6_3() {
+        return GIMIClassicFixer::fixer(yaoyaoBambooTable());
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::yaoyaoBambooBang6_3() {
-        return makeGIMIComponentFixer(yaoyaoBambooConfig(), "Bang");
-    }
-
-
-    IniFixBuilder::Factory IniFixBuilderFuncs::yaoyaoBambooEye6_3() {
-        return makeGIMIComponentFixer(yaoyaoBambooConfig(), "Eye");
-    }
-
-
-    IniFixBuilder::Factory YaoyaoFixer::main6_3() {
-        return IniFixBuilderFuncs::yaoyaoBambooMain6_3();
-    }
-
-
-    IniFixBuilder::Factory YaoyaoFixer::bang6_3() {
-        return IniFixBuilderFuncs::yaoyaoBambooBang6_3();
-    }
-
-
-    IniFixBuilder::Factory YaoyaoFixer::eye6_3() {
-        return IniFixBuilderFuncs::yaoyaoBambooEye6_3();
+    IniFixBuilder::Factory YaoyaoFixer::yaoyaoBamboo6_3() {
+        return IniFixBuilderFuncs::yaoyaoBamboo6_3();
     }
 }

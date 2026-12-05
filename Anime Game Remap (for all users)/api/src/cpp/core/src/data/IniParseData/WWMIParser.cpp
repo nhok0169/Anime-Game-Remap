@@ -49,7 +49,7 @@
 #include "AGRemapCore/data/IniFixData/WWMIFixer.h"
 #include "AGRemapCore/model/strategies/ModType.h"
 #include "AGRemapCore/model/files/IniFile.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
 
@@ -62,7 +62,7 @@ namespace AGRemapCore {
 
 
         /**
-         * A GIMIParser that owns its context and its classifier -- the same ownership story as
+         * A MigotoParser that owns its context and its classifier -- the same ownership story as
          * GIMICharGIMIParser, minus the downloads a WuWa character does not register (yet).
          *
          * The draw slots are counted off the character's OWN mod type here (ModType::getComponentCount), at parse time, and not
@@ -172,7 +172,7 @@ namespace AGRemapCore {
 
                     Classifier* classifier = classifier_;
                     this->objTargetFuncs.emplace_back(
-                        [this, classifier](GIMIParser<>&, const std::string& sectionName, Section* section, bool,
+                        [this, classifier](MigotoParser<>&, const std::string& sectionName, Section* section, bool,
                                      ContentPart* part, const Colouring* kvps) {
                             if (kvps == nullptr) {
                                 return std::vector<ModObj>();

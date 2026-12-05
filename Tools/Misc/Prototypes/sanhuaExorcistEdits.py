@@ -5,7 +5,7 @@ the API cannot say something is marked `GAP:`.
 
     import sanhuaExorcistEdits as E
     E.use(FRB.ModTypeId.Chisa, FRB.ModTypeId.ChisaParfait)     # the pair; Sanhua -> SanhuaExorcist by default
-    E.makeParser(iniFile, modTypeId)                           # -> GIMIParser
+    E.makeParser(iniFile, modTypeId)                           # -> MigotoParser
 
 The compiled makeWWMIParser / makeWWMIFixer for the pair is the oracle.
 """
@@ -188,7 +188,7 @@ def makeParser(iniFile, modTypeId, onlyThisFile = False):
             objs = [(TEXTURE, "")]
         return objs
 
-    parser = FRB.GIMIParser(iniFile, modObjs = modObjs, objTargetFuncs = [target], disjointModObjs = False,
+    parser = FRB.MigotoParser(iniFile, modObjs = modObjs, objTargetFuncs = [target], disjointModObjs = False,
                             keysToTrack = {FRB.IniKeywords.Hash, FRB.IniKeywords.MatchFirstIndex, FRB.IniKeywords.MatchIndexCount},
                             modTypeId = modTypeId)
 
@@ -406,7 +406,7 @@ def makeFixer(parser, toModName, modTypeId):
             edit.name = name
             steps.append(edit)
 
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = steps, modsToFix = [toModName])
+    fixer = FRB.MigotoFixer(parser, graphGroupEdits = steps, modsToFix = [toModName])
     fixer.keepAlive(stages)               # what the stages' edits borrow lives as long as the fixer
     # a copy carries the fix's own sections and none of the mod's texture overrides live: the mod's own file keeps
     # serving the mod on its own character

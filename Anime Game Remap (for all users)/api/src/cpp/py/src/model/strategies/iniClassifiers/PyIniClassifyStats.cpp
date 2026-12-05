@@ -56,7 +56,7 @@ void initCppIniClassifyStats(pybind11::module_ &m) {
     // Registered under the bare 'IniClassifyStats' name -- the pure-Python original
     // ('IniClassifyStatsOld') has been deleted outright, so this graduates out of the temporary
     // 'Cpp'-prefixed wrapper-outcome-1 naming per Architecture/CLAUDE.md's "Two different outcomes
-    // for porting a class" checklist, same as IniFile/GIMIFixer/MultiModFixer/RemapIniRemover
+    // for porting a class" checklist, same as IniFile/MigotoFixer/MultiModFixer/RemapIniRemover
     // before it. No wrapper subclass needed here (unlike when 'modType' was a py::object template
     // param) -- AGRC::IniClassifyStats is a concrete, non-template class now, so it's bound
     // directly.

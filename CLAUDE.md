@@ -600,6 +600,19 @@ deleted the new file (500 of 2000 calls, measured). `IniFile` is watched and `py
 both lends by reference and creates by owning return is exposed the same way. See
 [Architecture](AI%20Agent%20Help/Architecture/CLAUDE.md)'s "A pybind11 wrapper for a raw, non-owning pointer".
 
+**THE APPROVED SHAPE OF A FIX, AND THE MIGOTO / GI SPLIT (2026-12-04).** The maintainer approved
+[`AI Agent Help/Design/RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md) as the end goal: a parser is a
+`GIMIParser` with a classifier and ONE list, a fixer a `GIMIFixer` with ONE list around one explicit `GraphGroupRemap`,
+every rule written out where it runs (`GraphVarFilter`, list `GraphCollect.rowsOf`, `LogicTools.conditionOf` /
+`sometimes` / `always` / `never` where a rule reasons over conditions), no helper functions hiding a rule and no local
+aliases -- `keqingList.py` and `yelanList.py` are written in it. **A rule that asks whether a line EXISTS must not be
+rewritten as `sometimes(conditionOf(...))`**: on a variant whose lines can never run, the two disagree, and the list then
+stops matching the compiled fix (the design file has the measured case). The generic graph classes are now **`MigotoParser` / `MigotoFixer`** (the old template `GIMIParser` /
+`GIMIFixer`, used by WuWa and ZZZ too); **`GIMIParser` / `GIMIFixer` are the GI classes** under `TemplateParser` /
+`TemplateFixer`, holding the GI statics (`isFixLibraryCall`, `reflectionKeys`, `faceMoves`, ..., `meshKeys`,
+`bindsMesh`). `GIMITemplateParser` is that `GIMIParser` now, and `textureOverrides` moved to `TemplateParser` (older
+notes below still say `GIMITemplateParser::textureOverrides`).
+
 **THE CLASSIC GI FIXER IS ONE LIST OVER A TABLE (2026-11-17): `GIMIClassicFixer`.** `makeGIMICharFixer` /
 `GIMICharFixerConfig` went on 2026-11-15 and `GIMISteps`' step functions on 2026-11-17. Every classic row is its
 `GIMIClassicFixer::Table` (splits, register removals and remaps, texture edits, fix calls, ...) and `S::fixer(t)` runs ONE
@@ -640,8 +653,10 @@ moved CharlotteHurlock -> Charlotte** (`charlotteHurlockList.py`; a target that 
 slots bound nothing, a recolour-only file drew nothing, and a slot that draws got a second `drawindexed = auto`. Compare
 two fix layouts by what they DRAW (`Tools/Misc/Diagnostics/fixDrawTable.py`). **Since 2026-11-25 all eight skins run the
 classic classes** (Citlali's outline gate through `vs` as a predicate variable, Lumine's and Aether's hair split by
-`IbSplitGroupResource`), and `makeGIMIMergeFixer` / `GIMIComponentParser` are deleted (2026-11-25). See Creating Remaps' "THE
-MERGE FIX AS A LIST" and "CITLALI, LUMINE AND AETHER ARE ON THE CLASSIC CLASSES TOO".
+`IbSplitGroupResource`), and `makeGIMIMergeFixer` / `GIMIComponentParser` are deleted (2026-11-25). **Since 2026-12-04 so
+are the eight forward splits onto a skin** (`GIMIClassicFixer::Table::splitInto`; `makeGIMIComponentFixer` and
+`bindingParser` deleted), and a section's layout is one reader, `TexRegLayout::readRows(..., placedRoles)`. See Creating
+Remaps' "THE MERGE FIX AS A LIST", "CITLALI, LUMINE AND AETHER ARE ON THE CLASSIC CLASSES TOO" and "SLICE 5".
 **AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
 `GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
 maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a

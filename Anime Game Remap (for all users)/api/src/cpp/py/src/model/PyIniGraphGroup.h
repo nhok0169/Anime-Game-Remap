@@ -26,7 +26,7 @@
 // itself was fully replaced in an earlier migration), and this class does no graph algorithms of
 // its own -- it's just add/remove/toStr over a dict. #graphs is a genuine Python ``dict`` (not a
 // converted std::unordered_map) specifically because real call sites depend on Python dict
-// reference semantics: GIMIParser.py does `IniGraphGroup(graphs = self.commandGraphs)` then later
+// reference semantics: MigotoParser.py does `IniGraphGroup(graphs = self.commandGraphs)` then later
 // reads `graphGroups[0].graphs` back out, expecting the *same* dict object identity throughout
 // (this is exactly how the pure-Python original behaved too -- `self.graphs = graphs` is a bare
 // reference assignment, not a copy). A py::dict handle naturally replicates that; a converted

@@ -65,9 +65,9 @@ namespace {
         return parsed;
     }
 
-    py::dict remapToPy(const PyGraphGroupRemap &edit) {
+    py::dict remapToPy(const PyGraphGroupRemap::RemapList &remap) {
         py::dict result;
-        for (const auto &[from, targets] : edit.remap) {
+        for (const auto &[from, targets] : remap) {
             py::list given;
             for (const PyGraphGroupRemap::RemapTarget &target : targets) {
                 py::tuple id = graphIdToPy(target.id);
@@ -129,12 +129,34 @@ onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
     }), py::arg("remap"), py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none());
 
     cls.def_property("remap", [](const PyGraphGroupRemap &self) {
-        return remapToPy(self);
+        return remapToPy(self.remap);
     }, [](PyGraphGroupRemap &self, py::object remap) {
         self.remap = parseRemap(remap);
     }, py::doc(R"doc(
 Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], List[Union[Tuple[:class:`int`, :class:`str`, :class:`str`], Tuple[:class:`int`, :class:`str`, :class:`str`, Callable[[:class:`str`], :class:`str`]]]]]:
 The remap for the graphs
+    )doc"));
+
+    cls.def_static("copies", [](const std::vector<std::pair<PyGraphGroupRemap::ModObj, PyGraphGroupRemap::ModObj>> &claims) {
+        return remapToPy(PyGraphGroupRemap::copies(claims));
+    }, py::arg("claims"), py::doc(R"doc(
+The :attr:`remap` of a map of mod objects onto other mod objects, where several sources onto ONE target are drawn from
+copies of the .ini: the k-th claim of a target object (counting from 0, in the order of 'claims') goes to .ini group k
+-- the first the .ini file itself, each later one a copy (see :meth:`remapGraphs` on a target past the last group)
+:raw-html:`<br />` :raw-html:`<br />`
+
+Every source is read from group 0. A source with several claims (one object split onto several) gets one target per
+claim, in the order of 'claims', and the sources are in the order of their first claim
+
+Parameters
+----------
+claims: List[Tuple[Tuple[:class:`str`, :class:`str`], Tuple[:class:`str`, :class:`str`]]]
+    The ``(source mod object, target mod object)`` claims, in order
+
+Returns
+-------
+Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], List[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
+    The remap: each source's ``(0, *source)`` -> its ``(k, *target)``\ s
     )doc"));
 
     cls.def_static("copyGraph", [](py::object fromGraph, const py::object &modObj, const py::object &newModObj,

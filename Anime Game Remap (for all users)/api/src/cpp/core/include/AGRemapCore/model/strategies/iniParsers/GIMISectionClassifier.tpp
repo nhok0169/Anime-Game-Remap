@@ -223,7 +223,7 @@ namespace AGRemapCore {
         std::vector<ModObj> result;
 
         // A section this software wrote is not part of the original mod, and must never be
-        // classified as one of its mod objects. GIMIParser::classifyByTextureOverrideName has
+        // classified as one of its mod objects. MigotoParser::classifyByTextureOverrideName has
         // always refused these; the by-KVP path did not, and that asymmetry is a real bug: a
         // remapped section keeps a perfectly valid 'hash' (the TARGET mod's), so it classifies
         // just as convincingly as the original it was made from.

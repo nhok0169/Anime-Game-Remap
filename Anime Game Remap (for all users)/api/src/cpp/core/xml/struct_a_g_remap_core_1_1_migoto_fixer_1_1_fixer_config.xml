@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_migoto_fixer_1_1_fixer_config" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::MigotoFixer::FixerConfig</compoundname>
+    <includes refid="_migoto_fixer_8h" local="no">MigotoFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_migoto_fixer_1_1_fixer_config_1a194745a20d97119d0f3b45ce4b7edfa9" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1ad9ae2e633addcaa3250c705a56852743" kindref="member">SectionToStr</ref></type>
+        <definition>SectionToStr AGRemapCore::MigotoFixer&lt; K, V, KeyHash, KeyEqual, FixerBase &gt;::FixerConfig::sectionToStr</definition>
+        <argsstring></argsstring>
+        <name>sectionToStr</name>
+        <qualifiedname>AGRemapCore::MigotoFixer::FixerConfig::sectionToStr</qualifiedname>
+        <briefdescription>
+<para>How to render one <computeroutput>section</computeroutput>_. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a14d59bb5664ba32aacacb9fddee12431" kindref="member">groupToStr</ref> renders nothing when this is empty </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="181" column="30" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="181" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+The ``.ini``-domain customization points this class needs -- see #SectionToStr
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="177" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="177" bodyend="182"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_migoto_fixer_1_1_fixer_config_1a194745a20d97119d0f3b45ce4b7edfa9" prot="public" virt="non-virtual"><scope>AGRemapCore::MigotoFixer::FixerConfig</scope><name>sectionToStr</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

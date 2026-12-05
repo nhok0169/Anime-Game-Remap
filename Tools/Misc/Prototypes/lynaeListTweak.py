@@ -506,7 +506,7 @@ def lists(FROM, TO):
                     found.setdefault((c, role), os.path.relpath(os.path.join(sibling.folder, declared.value.strip()), here.folder))
         return found
 
-    parser = lambda ini_, edits = None: FRB.GIMIParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
+    parser = lambda ini_, edits = None: FRB.MigotoParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
                                                        modTypeId = getattr(FRB.ModTypeId, SOURCE), keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount},
                                                        commandEdits = PARSE if edits is None else edits)
 
@@ -925,7 +925,7 @@ makeParser = lambda ini_, modTypeId: at(ini_).parser(ini_)
 
 
 def makeFixer(parser, toModName, modTypeId):
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
+    fixer = FRB.MigotoFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
     fixer.copyHiddenSectionNames = {name for name in parser._iniFile.getSectionNames() if name.startswith(K.TextureOverride)}
     fixer.copyPreamble = FRB.IniComments.GIMIObjMergerPreamble
     return fixer

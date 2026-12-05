@@ -33,7 +33,7 @@ void initCppConstantStrings(pybind11::module_ &m) {
     py::class_<AGRC::IniComments> comments(m, "IniComments", R"doc(
 Comment blocks this software writes into the .ini files it generates
 
-Nothing in the library assigns these on its own -- each is the text a setting such as :attr:`GIMIFixer.copyPreamble` is
+Nothing in the library assigns these on its own -- each is the text a setting such as :attr:`MigotoFixer.copyPreamble` is
 meant to be set to, kept as a named constant so a caller opting in does not have to carry the paragraph itself
     )doc");
     comments.attr("GIMIObjMergerPreamble") = py::str(AGRC::IniComments::GIMIObjMergerPreamble);

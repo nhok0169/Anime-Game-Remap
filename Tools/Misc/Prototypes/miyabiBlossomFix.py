@@ -49,10 +49,10 @@
 #   3. the slot indices (Hair B 15132 -> 14916) live in a private Indices table: filing a "0" in the
 #      shared IndexData would capture other characters' reverse lookups (Creating Remaps, Yelan)
 #   4. no texcoord stride edit outside the GI templates' configs: a fixFunc writes the 20-byte file
-#   5. GIMIParser re-points every GIMISectionClassifier at the classified mod type's tables, so a classifier
+#   5. MigotoParser re-points every GIMISectionClassifier at the classified mod type's tables, so a classifier
 #      with a table of its own (the slot indices) is handed over wrapped in a plain function
 #   6. no fallback texture for a role a recolour does not cover outside the GI templates: the sections go in
-#      through GIMIFixer.appendedSections and the files are copied from the download folder after the run
+#      through MigotoFixer.appendedSections and the files are copied from the download folder after the run
 #   7. MaterialBandRemapFilter edits the ALPHA channel (GI's band); ZZZ's band is RED, so the edit is a
 #      TexEditor filter of this script's own
 #   8. ResRegCollect does not strip a binding's `ref ` prefix (IniNamingTools::removeRefPrefix), which every
@@ -214,12 +214,12 @@ def makeParser(modType, indices):
             classifier.hashNonVersionVals = {"name": name}
             classifier.indexNonVersionVals = {"name": name}
             _alive.append(classifier)
-            # GAP 5: handed over as a PLAIN function. GIMIParser re-points every GIMISectionClassifier it
+            # GAP 5: handed over as a PLAIN function. MigotoParser re-points every GIMISectionClassifier it
             # is given at the classified mod type's own hashes and indices (the pure-Python original's
             # behaviour), which would throw the slot-index table above away -- A and B then fall through
             # to the hash-only ib entry and every object is fixed as the shared IB section
             funcs.append(lambda parser, name, section, disjoint, part, colouring, c = classifier: c(parser, name, section, disjoint, part, colouring))
-        parser = FRB.GIMIParser(iniFile, modObjs = list(modObjs), objTargetFuncs = funcs, modTypeId = modTypeId)
+        parser = FRB.MigotoParser(iniFile, modObjs = list(modObjs), objTargetFuncs = funcs, modTypeId = modTypeId)
         parser.disjointModObjs = False
         parser.trackKeys = True
         parser.keysToTrack = {"hash", "match_first_index"}
@@ -748,7 +748,7 @@ def makeFixer(comp, modType, indices):
             edits += [FRB.GraphInherit(intoGraph, g, "run", True, partFilter = onlyInto, adder = atBottom) for g in listGraphs]
 
         _alive.extend(edits)
-        fixer = FRB.GIMIFixer(parser, graphGroupEdits = edits, modsToFix = [toModName])
+        fixer = FRB.MigotoFixer(parser, graphGroupEdits = edits, modsToFix = [toModName])
         # a section of the mod's own on the component's ib (`hash = ...` line, not a substring: a help overlay or a
         # commented line naming the hash is no reason to add fallbacks)
         ownText = open(ini.file, encoding = "utf-8", errors = "replace").read().split("; --------------- Miyabi Remap")[0]

@@ -34,7 +34,7 @@ namespace AGRemapCore {
 
     IniFixBuilder::Factory IniFixBuilderFuncs::giDefault() {
         // THE FALLBACK ROW, and it needs no config: its pure-Python body is
-        // (GIMIFixer, [], {}) -- a plain GIMI fixer with no object awareness at all -- and
+        // (MigotoFixer, [], {}) -- a plain GIMI fixer with no object awareness at all -- and
         // IniFixBuilder::defaultFactory already builds exactly that, handed renderIfTemplate
         // as its section renderer.
         //
@@ -430,36 +430,22 @@ namespace AGRemapCore {
                   "6.3", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusent)}, IniFixBuilderFuncs::neuvilletteMelusent6_3()},
 
                 // ===== Yaoyao @ toVersion 6.3 (2026-09-27) =====
-                // THREE rows, one per target component, the Eye LAST: its fixer owns the hidden components
-                // and the TexFx guards and has to run after the other two. At 6.3 because the skin's hashes
-                // are filed there.
+                // ONE row for the skin of three components: the classic list split onto it
+                // (GIMIClassicFixer::Table::splitInto). At 6.3 because the skin's hashes are filed there.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Yaoyao),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooMain)}, IniFixBuilderFuncs::yaoyaoBambooMain6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Yaoyao),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooBang)}, IniFixBuilderFuncs::yaoyaoBambooBang6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Yaoyao),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooEye)}, IniFixBuilderFuncs::yaoyaoBambooEye6_3()},
+                  "6.3", ModTypeIdTools::getName(ModTypeId::YaoyaoBamboo)}, IniFixBuilderFuncs::yaoyaoBamboo6_3()},
 
                 // ===== Lumine @ toVersion 6.3 (2026-09-29) =====
-                // THREE rows, one per target component, the Eye LAST: its fixer owns the hidden components
-                // and the TexFx guards and has to run after the other two. At 6.3 because the skin's hashes
-                // are filed there.
+                // ONE row for the skin of three components: the classic list split onto it
+                // (GIMIClassicFixer::Table::splitInto). At 6.3 because the skin's hashes are filed there.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Lumine),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::LumineHeavenMain)}, IniFixBuilderFuncs::lumineHeavenMain6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Lumine),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::LumineHeavenBang)}, IniFixBuilderFuncs::lumineHeavenBang6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Lumine),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::LumineHeavenEye)}, IniFixBuilderFuncs::lumineHeavenEye6_3()},
+                  "6.3", ModTypeIdTools::getName(ModTypeId::LumineHeaven)}, IniFixBuilderFuncs::lumineHeaven6_3()},
 
                 // ===== Aether @ toVersion 6.3 (2026-10-24) =====
-                // THREE rows, one per target component, the Eye LAST -- Lumine's arrangement: its fixer owns the
-                // hidden components and the TexFx guards and has to run after the other two.
+                // ONE row for the skin of three components: the classic list split onto it
+                // (GIMIClassicFixer::Table::splitInto). At 6.3 because the skin's hashes are filed there.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Aether),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::AetherHeavenMain)}, IniFixBuilderFuncs::aetherHeavenMain6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Aether),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::AetherHeavenBang)}, IniFixBuilderFuncs::aetherHeavenBang6_3()},
-                {{"1.0", ModTypeIdTools::getName(ModTypeId::Aether),
-                  "6.3", ModTypeIdTools::getName(ModTypeId::AetherHeavenEye)}, IniFixBuilderFuncs::aetherHeavenEye6_3()},
+                  "6.3", ModTypeIdTools::getName(ModTypeId::AetherHeaven)}, IniFixBuilderFuncs::aetherHeaven6_3()},
 
                 // ===== NeuvilletteMelusent @ toVersion 6.3 (2026-09-25) =====
                 // The merge back: ONE row, the skin's components folded onto Neuvillette's one mesh.

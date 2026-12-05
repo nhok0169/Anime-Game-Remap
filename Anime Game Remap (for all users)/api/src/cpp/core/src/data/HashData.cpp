@@ -1486,7 +1486,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"4.3", "Neuvillette", "ib"}, "f055eadd"},
 
         // His SIDE MESHES -- his own unskinned draws that are no mod object -- for a mod that hides one by
-        // hash (Neuvillette9's mask: `ib = null` on each). See GIMIComponentFixerConfig::sideMeshes. Read
+        // hash (Neuvillette9's mask: `ib = null` on each). See GIMIClassicFixer::Table::sideMeshes. Read
         // off FrameAnalysis-Neuvillette-2026-09-24-205101: the face (6996 indices), the head-upper (3648)
         // and the eyebrows, which the skin draws under the SAME hash (f151ddf7) and so are not filed.
         {{"4.0", "Neuvillette", "ib_face"}, "24f8b383"},
@@ -1623,7 +1623,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"6.3", "Lumine", "tex_dress_lightmap"}, "d298f0bc"},
 
         // Her SIDE MESHES -- unskinned draws that are no mod object -- for a mod that hides one by hash (see
-        // GIMIComponentFixerConfig::sideMeshes). Read off the same dump: the face (4014 indices, binding the face
+        // GIMIClassicFixer::Table::sideMeshes). Read off the same dump: the face (4014 indices, binding the face
         // diffuse) and the head-upper (4290); the eyebrows (b33b1c97) the skin draws under the SAME hash, so they are
         // not filed.
         {{"4.0", "Lumine", "ib_face"}, "3049e662"},
@@ -1690,7 +1690,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"4.3", "Aether", "ib"}, "8ed7c5f0"},
 
         // His SIDE MESHES -- unskinned draws that are no mod object -- for a mod that hides one by hash (see
-        // GIMIComponentFixerConfig::sideMeshes). Read off the same dump: the face (4416 indices, the jaw-to-brow mesh)
+        // GIMIClassicFixer::Table::sideMeshes). Read off the same dump: the face (4416 indices, the jaw-to-brow mesh)
         // and the head-upper (2814). The 48-vertex eyebrows share one vertex buffer (2cfd04ad) with the skin's own, under
         // a different ib (3fc06416 here, a5a65960 there); nothing reads an eyebrow row, so neither is filed.
         {{"4.0", "Aether", "ib_face"}, "3e0837e2"},

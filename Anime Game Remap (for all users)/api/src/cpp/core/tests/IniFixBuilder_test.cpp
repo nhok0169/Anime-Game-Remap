@@ -100,7 +100,7 @@ void check(bool condition, const char* description) {
     }
 }
 
-// Reports which row of the args table built it, standing in for the concrete GIMIFixer/
+// Reports which row of the args table built it, standing in for the concrete MigotoFixer/
 // GIMIObjRegEditFixer subclasses the pure-Python IniFixBuilderData picks between.
 class TaggedFixer: public BaseIniFixer<> {
     public:
@@ -371,7 +371,7 @@ void testIniFileUsesTheBuilder() {
     auto log = std::make_shared<std::vector<BuildRecord>>();
     auto loggingFactory = [log](std::string tag) {
         // The Factory takes the target mod AND the source mod type's id now -- the first so the
-        // default fixer can tell its GIMIFixer which mod it is fixing onto, the second so that
+        // default fixer can tell its MigotoFixer which mod it is fixing onto, the second so that
         // fixer's context can resolve which mod type it is fixing FROM. Both ignored here: this
         // fake only records which factory ran.
         return IniFixBuilder::Factory{[log, tag](BaseIniParser<>* parser, const std::string&,

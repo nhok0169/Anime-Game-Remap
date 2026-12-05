@@ -46,7 +46,6 @@ namespace AGRemapCore {
             // resource NAMES can be believed goes where its name says first: one of his mods writes its dress in the
             // GAME's register order -- ps-t0 light map, ps-t1 diffuse, no fix call -- which read positionally drew his
             // hair ribbon's tails flat green, 2026-09-24. The list's ``byName``, for every mod.)
-            table.splitDetectLayout = true;
 
             // Both characters read the face diffuse at ps-t1 (GI 6.x): only a mod still on ps-t0 is swapped (the list's
             // ``faceMoves``).

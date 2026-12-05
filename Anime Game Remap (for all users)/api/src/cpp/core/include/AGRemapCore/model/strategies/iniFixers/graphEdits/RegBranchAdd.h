@@ -170,6 +170,20 @@ namespace AGRemapCore {
                  @endrst
                  */
                 std::vector<K> removals;
+
+                /**
+                 * @brief
+                 @rst
+                 A key's values SET occurrence by occurrence in the branch's part, in its left-to-right order: the
+                 n-th value replaces the n-th occurrence, an occurrence past the list keeps its value, and nothing is
+                 added where the part carries no such key :raw-html:`<br />` :raw-html:`<br />`
+
+                 For a key whose every occurrence the branch rewrites from its own value, where one value for the
+                 whole part would not do: each numbered ``drawindexed`` of a variant moved onto that variant's own
+                 index buffer, say
+                 @endrst
+                 */
+                std::vector<std::pair<K, std::vector<V>>> perOccurrence;
             };
 
             /**

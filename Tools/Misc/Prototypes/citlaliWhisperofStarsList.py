@@ -188,7 +188,7 @@ def makeParser(iniFile, modTypeId):
     facts = [
         apply([], lambda: iniFile.downloadMode != FRB.DownloadMode.Disabled, "downloadsOn"),
         apply([], lambda: classifier.linkedBindsPosition(iniFile), "linkedBuffers"),     # a linked .ini binds her buffers
-        apply([ROWS], lambda rows: FRB.GIMIClassicParser.bindsMesh(rows, MESH), "bindsMesh"),
+        apply([ROWS], lambda rows: FRB.GIMIParser.bindsMesh(rows, MESH), "bindsMesh"),
         apply([], lambda: TARGET_NORMAL, "targetNormalMap"),            # the pair's data
         # each slot's layout and whether its names can be believed, off the mod's own lines -- read by the fixer too
         apply([ROWS], lambda rows: {s for s in SLOT_OBJS if readingOf(rows, s).normalMap}, "normalLayout"),

@@ -86,7 +86,7 @@ It is a prototyping aid. A fix worth keeping belongs in the C++ tables.
 
     import FixRaidenBoss2 as FRB
 
-    class MyParser(FRB.GIMIParser):
+    class MyParser(FRB.MigotoParser):
         pass
 
     FRB.CppStrategyOverrides.setParser("Raiden", lambda iniFile, modTypeId: MyParser(iniFile), version = "6.1")

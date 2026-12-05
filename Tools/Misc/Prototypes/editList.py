@@ -113,7 +113,7 @@ SOURCES = [SRC(c) for c in PLAN]
 
 
 # ======================================================================================================== parser
-# THE PARSER CLASSIFIES, AND NOTHING ELSE: a GIMIParser whose classifier sorts the .ini's sections into the graphs the fix
+# THE PARSER CLASSIFIES, AND NOTHING ELSE: a MigotoParser whose classifier sorts the .ini's sections into the graphs the fix
 # needs -- the source's objects (by its index table), one object per hash-only type and per texture role (by its hash
 # table), every other texture override, and the sections that only watch the source's object hash. It is built once per
 # version a mod is read at (CLASSIFIERS); the factory only hands it the .ini
@@ -164,7 +164,7 @@ def makeParser(iniFile, modTypeId, commandEdits = None):
     """The parser of a mod's .ini: its classification ('commandEdits': a list it runs as it parses -- READ_LINKED, for a
     linked .ini no fixer runs on)"""
     objs, classify = classifierOf(iniFile.fromVersion if iniFile.fromVersion is not None else FRB.Version.parse(PARSE.version))
-    return FRB.GIMIParser(iniFile, modObjs = objs, objTargetFuncs = [classify], disjointModObjs = False,
+    return FRB.MigotoParser(iniFile, modObjs = objs, objTargetFuncs = [classify], disjointModObjs = False,
                           keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount}, modTypeId = modTypeId,
                           commandEdits = commandEdits)
 
@@ -696,7 +696,7 @@ LIST_OF_EDITS = READ + ROLE_STEPS + STEPS
 
 def makeFixer(parser, toModName, modTypeId):
     """The fixer runs LIST_OF_EDITS; a copy file the remap makes carries the fix's sections and none of the mod's own draws"""
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = LIST_OF_EDITS, modsToFix = [toModName])
+    fixer = FRB.MigotoFixer(parser, graphGroupEdits = LIST_OF_EDITS, modsToFix = [toModName])
     fixer.copyHiddenSectionNames = {section for section in parser._iniFile.getSectionNames() if section.startswith(K.TextureOverride)}
     fixer.copyPreamble = FIX.copyPreamble
     return fixer

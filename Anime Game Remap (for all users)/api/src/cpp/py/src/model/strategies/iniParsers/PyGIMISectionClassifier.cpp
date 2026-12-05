@@ -265,7 +265,7 @@ A callable class used to classify `sections`_ based on their ``hash`` value and 
     .. describe:: x(parser, sectionName, section, disjoint, part, kvps)
 
         Classifies the mod objects based on the current :class:`IfContentPart`. For more details on
-        the arguments to pass, see :attr:`GIMIParser.objTargetFuncs`
+        the arguments to pass, see :attr:`MigotoParser.objTargetFuncs`
 
 Parameters
 ----------
@@ -495,7 +495,7 @@ Returns
         .def_static("buildDefaultClassifierFromIni", [](const py::object &ini, std::optional<int> modTypeId) {
             // 'modTypeId' rather than ini.availableType: a .ini file can classify as several mod
             // types, and this classifier is built for one parser, which was built for one of them.
-            // The core's own GIMIParser reaches this through its context (which knows its
+            // The core's own MigotoParser reaches this through its context (which knows its
             // modTypeId), so this is the Python-facing entry point catching up.
             py::object modType = resolveStrategyModType(ini, modTypeId);
             // py::object(...) on both branches deliberately: a bare `cond ? py::none() : obj`

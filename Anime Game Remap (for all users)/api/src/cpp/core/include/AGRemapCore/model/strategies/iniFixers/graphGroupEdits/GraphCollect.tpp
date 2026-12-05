@@ -177,6 +177,28 @@ namespace AGRemapCore {
         bool compatible(const Z3Predicate& a, const Z3Predicate& b, Z3Context* z3Ctx) {
             return ResGroupCollect<K, V, KeyHash, KeyEqual>::combineQueries(a, b, z3Ctx).isSatisfiable();
         }
+
+        // Whether a row is of 'key' (if given) and of 'value' (if given), compared stripped and without regard to case
+        template <typename K, typename V, typename KeyHash, typename KeyEqual>
+        bool rowMatches(const GraphCollectRow<K, V, KeyHash, KeyEqual>& row, const std::optional<K>& key, const std::optional<V>& value) {
+            if (key.has_value()) {
+                if constexpr (std::is_same_v<K, std::string>) {
+                    if (!StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.key)), std::string(StringTools::strip(*key)))) {
+                        return false;
+                    }
+                } else if (!KeyEqual()(row.key, *key)) {
+                    return false;
+                }
+            }
+            if (value.has_value()) {
+                if constexpr (std::is_same_v<V, std::string>) {
+                    return StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.value)), std::string(StringTools::strip(*value)));
+                } else {
+                    return row.value == *value;
+                }
+            }
+            return true;
+        }
     }
 
 
@@ -185,27 +207,29 @@ namespace AGRemapCore {
             const std::vector<Row>& rows, const ModObj& modObj, const std::optional<K>& key, const std::optional<V>& value) {
         std::vector<const Row*> found;
         for (const Row& row : rows) {
-            if (row.graphId.modObj != modObj) {
+            if (row.graphId.modObj == modObj && GraphCollectDetail::rowMatches<K, V, KeyHash, KeyEqual>(row, key, value)) {
+                found.push_back(&row);
+            }
+        }
+        return found;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<const typename GraphCollect<K, V, KeyHash, KeyEqual>::Row*> GraphCollect<K, V, KeyHash, KeyEqual>::rowsOf(
+            const std::vector<Row>& rows, const std::vector<ModObj>& modObjs, const std::optional<std::vector<K>>& keys,
+            const std::optional<V>& value) {
+        // each row once and in its own order, however many of the objects and keys it matches
+        std::vector<const Row*> found;
+        for (const Row& row : rows) {
+            if (std::find(modObjs.begin(), modObjs.end(), row.graphId.modObj) == modObjs.end()) {
                 continue;
             }
-            bool keyMatches = !key.has_value();
-            if (!keyMatches) {
-                if constexpr (std::is_same_v<K, std::string>) {
-                    keyMatches = StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.key)),
-                                                               std::string(StringTools::strip(*key)));
-                } else {
-                    keyMatches = KeyEqual()(row.key, *key);
-                }
-            }
-            if (keyMatches && value.has_value()) {
-                if constexpr (std::is_same_v<V, std::string>) {
-                    keyMatches = StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.value)),
-                                                               std::string(StringTools::strip(*value)));
-                } else {
-                    keyMatches = row.value == *value;
-                }
-            }
-            if (keyMatches) {
+            const bool kept = !keys.has_value()
+                ? GraphCollectDetail::rowMatches<K, V, KeyHash, KeyEqual>(row, std::nullopt, value)
+                : std::any_of(keys->begin(), keys->end(), [&row, &value](const K& key) {
+                      return GraphCollectDetail::rowMatches<K, V, KeyHash, KeyEqual>(row, key, value); });
+            if (kept) {
                 found.push_back(&row);
             }
         }

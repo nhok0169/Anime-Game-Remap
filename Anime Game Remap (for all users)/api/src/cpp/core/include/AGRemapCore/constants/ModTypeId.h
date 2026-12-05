@@ -517,8 +517,8 @@ namespace AGRemapCore {
          @rst
          YelanTranquil's ``Body`` component, as a fix TARGET :raw-html:`<br />` :raw-html:`<br />`
 
-         A skin of several components is fixed by one fixer per component (see
-         :cpp:func:`makeGIMIComponentFixer`), and the tables the fixer reads --
+         A skin of several components is a fix target per component (see
+         :cpp:member:`GIMIClassicFixer::Table::splitInto`), and the tables the fixer reads --
          :cpp:class:`IniFixBuilderData`, :cpp:class:`HashData`, :cpp:class:`IndexData` -- are keyed
          by a mod type NAME. So each component is a mod type of its own for those tables' purposes:
          ``YelanTranquilBody`` carries the Body's hashes and slot indices, and Yelan remaps onto it.

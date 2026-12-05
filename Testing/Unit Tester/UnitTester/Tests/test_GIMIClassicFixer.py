@@ -102,6 +102,14 @@ class GIMIClassicFixerTest(BaseUnitTest):
         self.assertTrue(reading.bindsRole(FRB.TexRegLayout.Diffuse, "ps-t0", "ResourceBodyDiffuse"))
         self.assertFalse(reading.normalMap)
 
+    def test_TexRegLayout_read_aMetalMapOrShadowRampAtPsT2_saysNothing(self):
+        L = FRB.TexRegLayout
+        for other in ["ResourceBodyMetalMap", "ResourceHeadShadowRamp"]:
+            with self.subTest(other = other):
+                self.assertFalse(L.read([("ps-t0", "ResourceBodyDiffuse"), ("ps-t1", "ResourceBodyLightMap"), ("ps-t2", other)], True).normalMap)
+                self.assertTrue(L.read([("ps-t2", other)], True).normalMap)     # where nothing else says: the default
+        self.assertTrue(L.read([("ps-t2", "ResourceBodyTex")], False).normalMap)  # an unnamed ps-t2 still says it
+
     def test_IniKeywords_Vb2(self):
         self.assertEqual(FRB.IniKeywords.Vb2, "vb2")
 

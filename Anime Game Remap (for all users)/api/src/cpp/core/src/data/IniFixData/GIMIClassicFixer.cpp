@@ -1769,22 +1769,13 @@ namespace AGRemapCore {
                 for (const CollectedRow* r : rowsOf(objOf(obj), IniKeywords::Ib)) {
                     ibs.push_back(*r);
                 }
-                const std::string value(StringTools::strip(GraphCollect<>::valueUnder(ibs, std::string(), local, z3)));
-                if (iniFile == nullptr || value.empty() || StringTools::equalsIgnoreCase(value, IniKeywords::Null)) {
+                const std::string value = GraphCollect<>::valueUnder(ibs, std::string(), local, z3);
+                const std::optional<std::string> file = iniFile == nullptr ? std::nullopt : iniFile->resourcePath(value, adoptedRefs());
+                if (!file.has_value()) {
                     return {"", 4};
                 }
-                const auto kvps = iniFile->resourceKVPs(value, adoptedRefs());
-                std::string file;
-                std::size_t width = 4;
-                for (const auto& [key, val] : kvps.value_or(std::vector<std::pair<std::string, std::string>>{})) {
-                    if (StringTools::equalsIgnoreCase(key, IniKeywords::Filename) && file.empty()) {
-                        file = val;
-                    } else if (StringTools::equalsIgnoreCase(key, IniKeywords::Format)
-                               && StringTools::equalsIgnoreCase(StringTools::strip(val), IniKeywords::FormatR16UInt)) {
-                        width = 2;
-                    }
-                }
-                return {file.empty() ? std::string() : FileService::absPathOfRelPath(file, iniFile->getFolder()), width};
+                return {*file, IbFile::bytesPerIndexOf(iniFile->resourceKVPs(value, adoptedRefs()).value_or(
+                    std::vector<std::pair<std::string, std::string>>{}))};
             };
             //    each component's bones; for one drawing every vertex, its own bones mapped back as well (the reverse row)
             std::vector<VGComponentSpec> specs;
@@ -1847,14 +1838,11 @@ namespace AGRemapCore {
                 const std::vector<const CollectedRow*> blends = rowsOf(Blend, IniKeywords::Vb1);
                 return Value::of(iniFile == nullptr || std::none_of(blends.begin(), blends.end(), [&](const CollectedRow* r) {
                     const std::string binding(StringTools::strip(r->value));
-                    const auto own = iniFile->resourceKVPs(binding);
-                    if (!own.has_value()) {
+                    if (!iniFile->resourceKVPs(binding).has_value()) {
                         return iniFile->resourceKVPs(binding, adoptedRefs()).has_value();
                     }
-                    const auto file = std::find_if(own->begin(), own->end(), [](const auto& kvp) {
-                        return StringTools::equalsIgnoreCase(kvp.first, IniKeywords::Filename); });
-                    return file == own->end() || FileService::fileSize(FileService::absPathOfRelPath(
-                        std::string(StringTools::strip(file->second)), iniFile->getFolder())).has_value();
+                    const std::optional<std::string> file = iniFile->resourcePath(binding);
+                    return !file.has_value() || FileService::fileSize(*file).has_value();
                 }));
             }));
             //   undrawn: the objects the file draws in no state -- no section of theirs here, or every ib null: nothing of them
@@ -1874,16 +1862,7 @@ namespace AGRemapCore {
             //     mod's files, state by state, before anything is collected (VGComponentSplit::fromFiles). A state whose files
             //     are not all on disk (eg. a linked .ini's, from another folder) counts every object it draws as kept
             const auto fileOf = [iniFile, adoptedRefs](const std::string& binding) -> std::string {
-                if (iniFile == nullptr || binding.empty() || StringTools::equalsIgnoreCase(binding, IniKeywords::Null)) {
-                    return "";
-                }
-                const auto kvps = iniFile->resourceKVPs(binding, adoptedRefs());
-                for (const auto& [key, val] : kvps.value_or(std::vector<std::pair<std::string, std::string>>{})) {
-                    if (StringTools::equalsIgnoreCase(key, IniKeywords::Filename)) {
-                        return FileService::absPathOfRelPath(std::string(StringTools::strip(val)), iniFile->getFolder());
-                    }
-                }
-                return "";
+                return iniFile == nullptr ? std::string() : iniFile->resourcePath(binding, adoptedRefs()).value_or(std::string());
             };
             steps.push_back(decide("unkept", {FixRows}, [rowsOf, ibOf, fileOf, specs, drawn, components, Blend, Position, z3](const auto&) {
                 const auto copied = [&rowsOf](const ModObj& obj, const std::string& key) {
@@ -2565,27 +2544,10 @@ namespace AGRemapCore {
                 }
             }
             //    ...and how many vertices each component keeps (the largest state's), read off the groups registered above
-            const auto splitsOf = [iniFile](const std::string& component) {
-                std::vector<std::pair<const VGSplitGroupResource*, VGComponentBuffers>> found;
-                for (const auto& group : iniFile == nullptr ? std::vector<std::shared_ptr<IniGroupedResource>>{} : iniFile->getGroupedResources()) {
-                    const auto* split = dynamic_cast<const VGSplitGroupResource*>(group.get());
-                    if (split == nullptr || split->config.component != component) {
-                        continue;
-                    }
-                    if (std::optional<VGComponentBuffers> buffers = split->split()) {
-                        found.emplace_back(split, std::move(*buffers));
-                    }
-                }
-                return found;
-            };
             for (const F::SplitComponent& c : components) {
-                steps.push_back(decide("kept " + c.name, {}, [splitsOf, name = c.name](const auto&) -> std::optional<Value> {
-                    std::optional<long long> most;
-                    for (const auto& [group, buffers] : splitsOf(name)) {
-                        const long long kept = static_cast<long long>(buffers.stats.keptVertices);
-                        most = std::max(most.value_or(kept), kept);
-                    }
-                    return most.has_value() ? std::optional<Value>(Value::of(*most)) : std::nullopt;
+                steps.push_back(decide("kept " + c.name, {}, [iniFile, name = c.name](const auto&) -> std::optional<Value> {
+                    const std::optional<std::size_t> most = iniFile == nullptr ? std::nullopt : VGSplitGroupResource::keptVertices(*iniFile, name);
+                    return most.has_value() ? std::optional<Value>(Value::of(static_cast<long long>(*most))) : std::nullopt;
                 }));
                 steps.push_back(decide("draw " + c.name, {"kept " + c.name}, [](const auto& in) -> std::optional<Value> {
                     const long long* count = in.empty() || in[0] == nullptr ? nullptr : in[0]->template as<long long>();
@@ -2595,34 +2557,9 @@ namespace AGRemapCore {
             //    ...and each numbered draw of the mod's (`drawindexed = <count>, <first>, <base>`, eg. a toggled part) moved onto
             //    the component's split index buffer of the state it draws in (`local`): it keeps only some of the object's
             //    triangles, and in a merged master each variant's own
-            const auto remapRange = [ibOf, splitsOf](const std::string& obj, const std::string& component, const std::string& old,
-                                                     const std::optional<Z3Predicate>& local) -> std::string {
-                const std::optional<IniParseData::DrawRange> numbered = IniParseData::drawRangeOf(old);
-                const std::string file = ibOf(obj, local).first;
-                if (!numbered.has_value()) {
-                    return old;
-                }
-                for (const auto& [group, buffers] : splitsOf(component)) {
-                    const std::vector<std::string>& ibPaths = group->config.ibPaths;
-                    const auto at = std::find(ibPaths.begin(), ibPaths.end(), file);
-                    if (at == ibPaths.end()) {
-                        continue;
-                    }
-                    const auto [count, first] = IbFile::remapDrawRange(static_cast<std::size_t>(numbered->first),
-                        static_cast<std::size_t>(numbered->second), buffers.keptTriangleIds[static_cast<std::size_t>(at - ibPaths.begin())]);
-                    // every field past the first two kept, as the mod wrote it
-                    std::string remapped = std::to_string(count) + ", " + std::to_string(first);
-                    std::size_t start = 0;
-                    for (std::size_t field = 0; start <= old.size(); ++field) {
-                        const std::size_t end = std::min(old.find(',', start), old.size());
-                        if (field >= 2) {
-                            remapped += ", " + std::string(StringTools::strip(std::string_view(old).substr(start, end - start)));
-                        }
-                        start = end + 1;
-                    }
-                    return remapped;
-                }
-                return old;
+            const auto remapRange = [ibOf, iniFile](const std::string& obj, const std::string& component, const std::string& old,
+                                                    const std::optional<Z3Predicate>& local) -> std::string {
+                return iniFile == nullptr ? old : VGSplitGroupResource::remapDrawRange(*iniFile, component, ibOf(obj, local).first, old);
             };
             //    (a see-through draw is a `run =` of its own CustomShader, named after the component and the remapped range)
             const auto seeThroughShader = [](const F::SplitComponent& c, const std::string& remapped) {

@@ -575,6 +575,28 @@ Optional[List[Tuple[:class:`str`, :class:`str`]]]
     The resource's `KVPs`_, eg. its ``filename`` and ``format``
         )doc"))
 
+        .def("resourcePath", &AGRC::IniFile::resourcePath, py::arg("binding"), py::arg("elsewhere") = AGRC::IniFile::Resources{},
+            py::doc(R"doc(
+The file the resource a binding names reads (its ``filename``), as an absolute path from this file's folder -- the
+resource found as :meth:`resourceKVPs` finds it. ``None`` for no binding, ``null``, a resource neither here nor in
+'elsewhere', or one with no ``filename``. Whether the file is on disk is not asked
+
+Parameters
+----------
+binding: :class:`str`
+    The value of the binding, eg. ``ResourceBodyIB`` or ``ref ResourceBodyIB``
+
+elsewhere: List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]
+    Resources declared somewhere other than this file's text :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+Returns
+-------
+Optional[:class:`str`]
+    The file's absolute path
+        )doc"))
+
         .def("adoptions", [](AGRC::IniFile& self, const std::vector<AGRC::IniFile::Identity>& identities, py::function bindsBuffers) {
             AGRC::IniFile::BindsBuffers binds = [bindsBuffers](AGRC::IniFile& ini) {
                 return py::cast<bool>(bindsBuffers(py::cast(&ini, py::return_value_policy::reference)));

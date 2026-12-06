@@ -27,7 +27,9 @@ import sys
 import FixRaidenBoss2 as FRB
 
 
-K, N = FRB.IniKeywords, FRB.IniNamingTools
+K, N, L, C = FRB.IniKeywords, FRB.IniNamingTools, FRB.LogicTools, FRB.GraphCollect
+named = FRB.BaseIniGraphGroupEdit.named      # a step's name, the compiled list's (a decision is named after its variable)
+ROWS = FRB.IniParseRows.Objs
 Component = collections.namedtuple("Component", "name modTypeName slot index negativeIndex normalMap face texcoordStride registers objSlots "
                                                 "offset standIns overlapRings pushAway", defaults = [None, {}, 0, []])
 
@@ -86,13 +88,12 @@ isTextureRegister = lambda key: key.startswith("ps-t") and key not in (K.PsT69, 
 
 # ============================================================================================ what the data implies
 
-IB, BLEND, POSITION, TEXCOORD, OTHER, FACE = [("", obj) for obj in FRB.GIMISteps.SharedObjs]
+IB, BLEND, POSITION, TEXCOORD, OTHER, FACE = SHARED = [("", obj) for obj in FRB.GIMISteps.SharedObjs]
 MESH = DRAWN + [IB, BLEND, POSITION, TEXCOORD]  # every object of her mesh a file may bind
-HASH_OBJECTS = {"ib": IB, "blend_vb": BLEND, "position_vb": POSITION, "texcoord_vb": TEXCOORD, "draw_vb": OTHER,
-                "tex_face_diffuse": FACE}
+HASH_OBJECTS = {**{key: ("", kind) for key, kind in FRB.GIMIParser.hashObjects()}, "tex_face_diffuse": FACE}
 TEXTURES = sorted(obj for key, obj in FRB.GIMISectionClassifier.buildDefaultClassifier(CHAR).hashKeyOnlyToModObj.items()
                   if key.startswith("tex_") and key not in HASH_OBJECTS)
-OBJS = DRAWN + [IB, BLEND, POSITION, TEXCOORD, OTHER, FACE] + TEXTURES
+OBJS = DRAWN + SHARED + TEXTURES
 BUFFERS = [IB, BLEND, POSITION, TEXCOORD, OTHER]
 graph = lambda obj: (0, *obj)
 
@@ -109,161 +110,136 @@ FIX_PATH = lambda c: K.ORFixPath if c.normalMap else K.NNFixPath
 # her game files, published under GI/Citlali/5_3, on her own layout (normal map / diffuse / light map at ps-t0 / ps-t1 /
 # ps-t2), and no face (the skin draws hers): (object, register, the texture hash type it stands for, its name in the .ini,
 # file, extension, its resource's keys, keys after a reference to it, referenced once per section)
+File = collections.namedtuple("File", "obj reg texture name file ext resKeys refKeys perSection")
 FOLDER, VERSION, PREFIX = SOURCE, "5_3", SOURCE
-BUFFER, INDEX_BUFFER = FRB.DownloadTools.bufResourceKVPs, FRB.DownloadTools.ibResourceKVPs()
-BLEND_DRAW = FRB.DownloadData.blendRefKVPs(CHAR.getVertexCount(FRB.Version.parse("5.3")))
-FILES = [row for obj in DRAWN for name in [obj[1].capitalize()] for row in [
-            (obj, "ps-t0", f"tex_{obj[1]}_normalmap", name + "NormalMap", name + "NormalMap", ".dds", [], [], True),
-            (obj, "ps-t1", f"tex_{obj[1]}_diffuse", name + "Diffuse", name + "Diffuse", ".dds", [], [], True),
-            (obj, "ps-t2", f"tex_{obj[1]}_lightmap", name + "LightMap", name + "LightMap", ".dds", [], [], True),
-            (obj, K.Ib, None, name + "Ib", name, ".ib", INDEX_BUFFER, [], True)]] + [
-         (BLEND, K.Vb1, None, K.Blend, "Blend", ".buf", BUFFER(32), BLEND_DRAW, False),
-         (POSITION, K.Vb0, None, K.Position, "Position", ".buf", BUFFER(40), [], False),
-         (TEXCOORD, K.Vb1, None, K.Texcoord, "Texcoord", ".buf", BUFFER(20), [], False)]
+FILES = [file for obj in DRAWN for name in [obj[1].capitalize()] for file in [
+            File(obj, "ps-t0", ("", f"tex_{obj[1]}_normalmap"), name + "NormalMap", name + "NormalMap", ".dds", [], [], True),
+            File(obj, "ps-t1", ("", f"tex_{obj[1]}_diffuse"), name + "Diffuse", name + "Diffuse", ".dds", [], [], True),
+            File(obj, "ps-t2", ("", f"tex_{obj[1]}_lightmap"), name + "LightMap", name + "LightMap", ".dds", [], [], True),
+            File(obj, K.Ib, None, name + "Ib", name, ".ib", FRB.DownloadTools.ibResourceKVPs(), [], True)]] + [
+         File(BLEND, K.Vb1, None, K.Blend, "Blend", ".buf", FRB.DownloadTools.bufResourceKVPs(32), FRB.DownloadData.blendRefKVPs(CHAR.getVertexCount(FRB.Version.parse("5.3"))), False),
+         File(POSITION, K.Vb0, None, K.Position, "Position", ".buf", FRB.DownloadTools.bufResourceKVPs(40), [], False),
+         File(TEXCOORD, K.Vb1, None, K.Texcoord, "Texcoord", ".buf", FRB.DownloadTools.bufResourceKVPs(20), [], False)]
 OBJ, REG, TEX, NAME, FILE, EXT, RES_KEYS, REF_KEYS, PER_SECTION = range(9)
-RESOURCE = lambda name: N.getRemapDLResourceName(SOURCE + name)       # Resource<Mod><Name>RemapDL
+RESOURCE = {f.name: N.getRemapDLResourceName(SOURCE + f.name) for f in FILES}      # Resource<Mod><Name>RemapDL
 
 edits = lambda perObj: FRB.GraphGroupEdit([perObj])
 everyGroup = lambda perObj: FRB.GraphGroupEdit([perObj], everyGroup = True)
 onGroup0 = lambda make: FRB.IterGraphGroupEdit(lambda group, groups: make() if group == 0 else [])
 apply = FRB.GraphVarApply
-named = FRB.BaseIniGraphGroupEdit.named
 
 
 # ============================================================================================================ parser
 
 def makeParser(iniFile, modTypeId):
-    Z3 = iniFile.z3Ctx  # the file's own context, where every condition of its sections is built (the compiled list's)
+    z3 = iniFile.z3Ctx  # the file's own context, where every condition of its sections is built
     classifier = FRB.GIMISectionClassifier.buildDefaultClassifier(CHAR, iniFile.fromVersion)
     classifier.hashKeyOnlyToModObj = {**classifier.hashKeyOnlyToModObj, **HASH_OBJECTS}
     classifier.hashNonVersionVals = {"name": SOURCE}      # a hash lookup only among the source's own rows
-    var = lambda name: parser.parseData.variables()[name]
-    rows = lambda obj, key = None, value = None: FRB.GraphCollect.rowsOf(var(FRB.IniParseRows.Objs), obj, key, value)
-    identity = lambda obj: dict(classifier.identityOf(obj, SOURCE))
-    identities = lambda: [list(identity(obj).items()) if K.MatchFirstIndex in identity(obj) else [] for obj in DRAWN]
 
-    # ---- an object a linked .ini draws moves to the file that binds the buffers: given away here, adopted there
-    givenAway = lambda: [DRAWN[i] for i in iniFile.givenAway(identities(), classifier.bindsPosition)]
-    giveAway = onGroup0(lambda: [FRB.GraphGroupRemap({graph(obj): [] for obj in var("givenAway")})] if var("givenAway") else [])
-    adoptions = lambda: [(DRAWN[i], sections, resources) for i, (sections, resources), _source in
-                         iniFile.adoptions(identities(), classifier.bindsPosition)]
-    adopt = onGroup0(lambda: [FRB.GraphCreate(graph(obj), z3 = Z3, sectionsOf = lambda group, sections = sections:
-                                              [section for _, section in sections] if group == 0 else [])
-                              for obj, sections, _ in var("adoptions")])
+    return FRB.GIMIParser(iniFile, modObjs = OBJS, objTargetFuncs = [classifier], disjointModObjs = False, modTypeId = modTypeId,
+      commandEdits = [
+        # ---- correlated .ini states: an object a linked .ini draws goes to the file that binds the buffers -- given away
+        #      here, adopted (with every section it reaches) there; the adopted sections' resources renamed <name>RemapRef.
+        #      A drawn object is found by its hash AND index: one with no index row by nothing
+        FRB.GraphVarApply([], lambda: [identity if any(key == K.MatchFirstIndex for key, _ in identity) else []
+                                       for identity in (classifier.identityOf(obj, SOURCE) for obj in DRAWN)], "identities"),
+        FRB.GraphVarApply(["identities"], lambda identities: {DRAWN[i] for i in iniFile.givenAway(identities, classifier.bindsPosition)},
+                          "givenAway"),
+        *[named("giveAway", FRB.GraphGroupRemap({(0, *obj): []}, onlyWhen = "givenAway", onlyWhenKey = obj)) for obj in DRAWN],
+        FRB.GraphVarApply(["identities"], lambda identities: {DRAWN[i]: found for i, found, _ in iniFile.adoptions(
+            identities, classifier.bindsPosition)}, "adoptions"),
+        FRB.GraphVarApply(["adoptions"], lambda found: set(found or {}), "adopted"),
+        FRB.GraphVarApply(["adoptions"], lambda found: sorted(r for _, resources in (found or {}).values() for r in resources), "adoptedRefs"),
+        *[named("adopt", FRB.GraphCreate((0, *obj), z3 = z3, sectionsOf = lambda group, obj = obj:
+              [s for _, s in FRB.EditScope.parseData().variables()["adoptions"][obj][0]] if group == 0 else [],
+              onlyWhen = "adopted", onlyWhenKey = obj)) for obj in DRAWN],
 
-    # ---- which of her game files the mod needs, one rule at a time
-    def drawsMesh(files):
-        """a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing"""
-        return files if FRB.GIMIParser.bindsMesh(var(FRB.IniParseRows.Objs), MESH) else []
+        # ---- what the mod writes for each object, each line with its `if`
+        named("collect", C({(0, *obj): lambda key: True for obj in OBJS}, into = ROWS, withConditions = True)),
 
-    # a drawn object's texture recoloured by hash is bound on the object (the skin has no counterpart of the texture's hash
-    # to remap the override onto): the lines binding what the override's `this =` lines bind, at the file's register, each
-    # under its condition, the later keeping the last word
-    def recolourOf(f):
-        found = [FRB.GraphCollect.Row.conditioned(N.boundResource(r.value.strip()), r.condition) for r in rows(("", f[TEX]), K.This)]
-        return FRB.GraphCollect.lastWord(found, None, f[REG])
-    bindsRecolour = lambda f: f[OBJ] in DRAWN and f[REG].startswith("ps-t")
-    recoloured = lambda obj: [line for f in FILES if f[OBJ] == obj and bindsRecolour(f) for line in recolourOf(f)]
+        # ---- facts off the .ini
+        FRB.GraphVarApply([], lambda: iniFile.downloadMode != FRB.DownloadMode.Disabled, "downloadsOn"),
+        FRB.GraphVarApply([], lambda: classifier.linkedBindsPosition(iniFile), "linkedBuffers"),   # a linked .ini binds her buffers
+        FRB.GraphVarApply([ROWS], lambda rows: bool(C.rowsOf(rows, MESH, FRB.GIMIParser.meshKeys())), "bindsMesh"),
+        # a drawn object's texture recoloured by hash is bound ON the object (the skin has no counterpart of the texture's
+        # hash to remap the override onto): per texture file of a drawn object, the lines binding what the override's
+        # `this =` lines bind, at the file's register, each under its condition, the later keeping the last word
+        FRB.GraphVarApply([ROWS], lambda rows: {(f.obj, f.reg): C.lastWord(
+            [C.Row.conditioned(N.boundResource(r.value.strip()), r.condition) for r in C.rowsOf(rows, [f.texture], [K.This])], None, f.reg)
+            for f in FILES if f.obj in DRAWN and f.reg.startswith("ps-t")}, "recolours"),
 
-    def notRecoloured(files):
-        """a texture the mod recolours by hash is left to the game, where the remapped override replaces it -- a drawn
-        object's, bound on the object, still downloaded while some state binds no recolour"""
-        recoloured = {key for key, obj in {**{obj[1]: obj for obj in TEXTURES}, "tex_face_diffuse": FACE}.items() if rows(obj, K.This)}
-        always = lambda f: bool(recolourOf(f)) and FRB.GraphCollect.covers(recolourOf(f)[:1])
-        return [f for f in files if (not always(f) if bindsRecolour(f) else f[TEX] not in recoloured)]
+        # ---- her game files, then each rule
+        named("everyFile", FRB.GraphVarApply([], lambda: list(FILES), "files")),
+        # a file binding none of her mesh (icons, a watcher of her position, a recolour by texture hash) downloads nothing
+        named("drawsMesh", FRB.GraphVarFilter("files", ["bindsMesh"], lambda f, mesh: mesh)),
+        # a texture the mod recolours by hash is left to the game, where the remapped override replaces it -- a drawn
+        # object's, bound on the object, still downloaded while some state binds no recolour
+        named("notRecoloured", FRB.GraphVarFilter("files", [ROWS, "recolours"], lambda f, rows, recolours:
+            not (recolours[(f.obj, f.reg)] and C.covers(recolours[(f.obj, f.reg)][:1])) if (f.obj, f.reg) in recolours
+            else f.texture is None or not C.rowsOf(rows, [f.texture], [K.This]))),
+        # an object the mod skips the game's draw for and has no section of: the game's ib over its vertices is shards
+        named("notUndrawn", FRB.GraphVarFilter("files", [ROWS], lambda f, rows: not (f.obj in DRAWN
+            and not C.rowsOf(rows, [f.obj])
+            and bool(C.rowsOf(rows, [POSITION]))
+            and bool(C.rowsOf(rows, [IB], [K.Handling], K.Skip))))),
+        # a file whose buffers a linked .ini binds: only its own objects
+        named("notSiblingSupplied", FRB.GraphVarFilter("files", [ROWS, "linkedBuffers"], lambda f, rows, linked: not linked
+            or bool(C.rowsOf(rows, [POSITION]))
+            or (f.obj not in (BLEND, POSITION, TEXCOORD) and bool(C.rowsOf(rows, [f.obj]))))),
+        # where the mod binds her position, an object of a section no state draws in -- with no ib of its own, no draw, and
+        # no game draw (her position bound and the game's draw not skipped) -- needs none of its files
+        named("notUnneeded", FRB.GraphVarFilter("files", [ROWS], lambda f, rows: f.obj not in DRAWN
+            or not C.rowsOf(rows, [POSITION])
+            or not C.rowsOf(rows, [f.obj])
+            or L.sometimes(L.conditionOf(C.rowsOf(rows, [f.obj], [K.Ib]), z3)
+                           | L.conditionOf(C.rowsOf(rows, [IB, f.obj], list(K.DrawCommands)), z3)
+                           | (L.conditionOf(C.rowsOf(rows, [POSITION], [K.Vb0]), z3)
+                              & ~L.conditionOf(C.rowsOf(rows, [IB, f.obj], [K.Handling], K.Skip), z3))))),
+        # ...and its game ib only where some state draws without the mod's own: !ib && (draws || (vb0 && !skip))
+        named("notUnneeded", FRB.GraphVarFilter("files", [ROWS], lambda f, rows: f.obj not in DRAWN or f.reg != K.Ib
+            or not C.rowsOf(rows, [POSITION])
+            or not C.rowsOf(rows, [f.obj])
+            or L.sometimes(~L.conditionOf(C.rowsOf(rows, [f.obj], [K.Ib]), z3)
+                           & (L.conditionOf(C.rowsOf(rows, [IB, f.obj], list(K.DrawCommands)), z3)
+                              | (L.conditionOf(C.rowsOf(rows, [POSITION], [K.Vb0]), z3)
+                                 & ~L.conditionOf(C.rowsOf(rows, [IB, f.obj], [K.Handling], K.Skip), z3)))))),
+        # the files of the objects the mod has sections of first, then the ones it has none of
+        named("filledFirst", FRB.GraphVarApply(["files", ROWS], lambda files, rows: sorted(
+            files, key = lambda f: not C.rowsOf(rows, [f.obj])), "files")),
 
-    def notUndrawn(files):
-        """an object the mod skips the game's draw for and has no section of: the game's ib over its vertices is shards"""
-        skips = rows(IB, K.Handling, K.Skip)
-        return [f for f in files if not (f[OBJ] in DRAWN and not rows(f[OBJ]) and rows(POSITION) and skips)]
+        # ---- what is fetched: every file kept of an object the mod has sections of, downloads on; and the objects given a
+        #      section carrying their identity and all their files
+        FRB.GraphVarApply(["files", ROWS, "downloadsOn"], lambda files, rows, on: {(f.obj[1], f.reg) for f in files if on
+            and C.rowsOf(rows, [f.obj])}, "fetched"),
+        FRB.GraphVarApply(["files", ROWS, "downloadsOn"], lambda files, rows, on: {f.obj for f in files if on
+            and not C.rowsOf(rows, [f.obj]) and classifier.identityOf(f.obj, SOURCE)}, "invented"),
 
-    def anyOf(rs):
-        """the condition any of 'rs' holds under: true when one has no `if`, false when there are none"""
-        result = FRB.Z3Predicate.falseValue(Z3)
-        for r in rs:
-            if r.condition is None:
-                return FRB.Z3Predicate.trueValue(Z3)
-            result = result | r.condition
-        return result
+        # ---- an invented section: the object's identity and its first file, each later texture or ib above them (the last
+        #      first), each later buffer below with the keys after it
+        *[named("invent", FRB.GraphCreate((0, *obj), z3 = z3, plainSections = lambda obj = obj: [(N.getTextureOverrideRemapFix(*obj, SOURCE),
+              [(f.reg, RESOURCE[f.name]) for f in reversed(files[1:]) if f.perSection]
+              + list(classifier.identityOf(obj, SOURCE)) + [(files[0].reg, RESOURCE[files[0].name])]
+              + [line for f in files[1:] if not f.perSection for line in [(f.reg, RESOURCE[f.name]), *f.refKeys]])
+              for files in [[f for f in FRB.EditScope.parseData().variables()["files"] if f.obj == obj]]],
+              onlyWhen = "invented", onlyWhenKey = obj)) for obj in OBJS],
 
-    def notUnneeded(files):
-        """an object's game ib only where some state of the mod draws without the mod's own, and none of its files where
-        no state draws it"""
-        if not rows(POSITION):
-            return files
-        skip = lambda obj: rows(obj, K.Handling, K.Skip)
-        drawsOf = lambda obj: [row for command in K.DrawCommands for row in rows(obj, command)]
-        vb0, sharedSkip = anyOf(rows(POSITION, K.Vb0)), anyOf(skip(IB))
-        sharedDraws = anyOf(drawsOf(IB))
-        drop = set()
-        for obj in DRAWN:
-            if not rows(obj) or not any(f[OBJ] == obj for f in files):
-                continue
-            ib = anyOf(rows(obj, K.Ib))
-            draws = sharedDraws | anyOf(drawsOf(obj))
-            gameDraws = vb0 & ~(sharedSkip | anyOf(skip(obj)))
-            if not (ib | draws | gameDraws).isSatisfiable():
-                drop |= {(obj, f[REG]) for f in files if f[OBJ] == obj}
-            elif not (~ib & (draws | gameDraws)).isSatisfiable():
-                drop.add((obj, K.Ib))
-        return [f for f in files if (f[OBJ], f[REG]) not in drop]
+        # ---- each drawn object's recolours by hash at the top of its root sections -- a download, filled after them, goes
+        #      above where some state binds none
+        *[FRB.GraphVarApply(["recolours"], lambda recolours, obj = obj: C.templateOf(lines, z3) if (lines := [
+              line for f in FILES if f.obj == obj and (f.obj, f.reg) in recolours for line in recolours[(f.obj, f.reg)]]) else None,
+              "recoloured " + obj[1]) for obj in DRAWN],
+        *[named("bindRecolours", FRB.GraphGroupEdit([{obj: [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,
+                                                                                  templateVariable = "recoloured " + obj[1])]}]))
+          for obj in DRAWN],
 
-    def notSiblingSupplied(files):
-        """a file whose buffers a linked .ini binds: only its own objects"""
-        if rows(POSITION) or not classifier.linkedBindsPosition(iniFile):
-            return files
-        return [f for f in files if f[OBJ] not in (BLEND, POSITION, TEXCOORD) and rows(f[OBJ])]
-
-    filledFirst = lambda files: sorted(files, key = lambda f: not rows(f[OBJ]))      # the order the fix declares them in
-
-    # ---- the files referenced: an invented section where the mod has none, each file where the mod leaves it out
-    def invented(obj):
-        lines = []
-        if not identity(obj):
-            return lines
-        for i, f in enumerate([f for f in var("files") if f[OBJ] == obj]):
-            ref = [(f[REG], RESOURCE(f[NAME]))]
-            lines = list(classifier.identityOf(obj, SOURCE)) + ref if i == 0 else \
-                    (ref + lines if f[PER_SECTION] else lines + ref + list(f[REF_KEYS]))
-        return lines
-
-    invent = [FRB.GraphCreate(graph(obj), z3 = Z3, sectionsOf = lambda group, obj = obj: [
-                 FRB.SectionText(Z3, N.getTextureOverrideRemapFix(*obj, SOURCE)).keys(invented(obj)).build()]
-                 if group == 0 and not rows(obj) and invented(obj) else []) for obj in OBJS]
-
-    def fill(f):
-        """at the top of each section (a texture, an ib), or on every part (a buffer)"""
-        mode = FRB.RegFillMissingMode.TopdownCover if f[PER_SECTION] else FRB.RegFillMissingMode.FillMissing
-        return FRB.RegFillMissing(f[REG], [(f[REG], RESOURCE(f[NAME]))] + ([] if f[PER_SECTION] else list(f[REF_KEYS])), mode, True,
-                                  coverOnlyUncovered = f[PER_SECTION], everyMissingPart = not f[PER_SECTION])
-    fills = onGroup0(lambda: [edits({obj: [fill(f) for f in var("files") if f[OBJ] == obj] for obj in OBJS if rows(obj)})])
-
-    downloads = iniFile.downloadMode != FRB.DownloadMode.Disabled
-    parser = FRB.GIMIParser(iniFile, modObjs = OBJS, objTargetFuncs = [classifier], disjointModObjs = False, modTypeId = modTypeId,
-        commandEdits = [
-            apply([], givenAway, "givenAway"),
-            named("giveAway", giveAway),
-            apply([], adoptions, "adoptions"),
-            apply(["adoptions"], lambda found: sorted(r for _, _, resources in found or [] for r in resources), "adoptedRefs"),
-            named("adopt", adopt),
-            named("collect", FRB.GraphCollect({graph(obj): lambda key: True for obj in OBJS}, into = FRB.IniParseRows.Objs, withConditions = True)),
-            named("everyFile", apply([], lambda: list(FILES), "files")),
-            named("drawsMesh", apply(["files"], drawsMesh, "files")),
-            named("notRecoloured", apply(["files"], notRecoloured, "files")),
-            named("notUndrawn", apply(["files"], notUndrawn, "files")),
-            named("notSiblingSupplied", apply(["files"], notSiblingSupplied, "files")),
-            named("notUnneeded", apply(["files"], notUnneeded, "files")),
-            named("filledFirst", apply(["files"], filledFirst, "files")),
-            *(named("invent", invent) if downloads else []),
-            # each drawn object's recolours by hash at the top of its root sections -- a download, filled after them, goes
-            # above where some state binds none
-            *[step for obj in DRAWN for step in (
-                apply([FRB.IniParseRows.Objs], lambda rs, obj = obj: FRB.GraphCollect.templateOf(recoloured(obj), Z3) if recoloured(obj) else None,
-                      "recoloured " + obj[1]),
-                named("bindRecolours", edits({obj: [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,
-                                                                         templateVariable = "recoloured " + obj[1])]})))],
-            *([named("fill", fills)] if downloads else [])])
-    return parser
+        # ---- each file referenced where the mod leaves it out: at the top of each section (a texture, an ib) or on every
+        #      part missing it (a buffer)
+        *[named("fill", FRB.GraphGroupEdit([{f.obj: [
+              FRB.RegFillMissing(f.reg, [(f.reg, RESOURCE[f.name])], FRB.RegFillMissingMode.TopdownCover, True, coverOnlyUncovered = True)
+              if f.perSection else
+              FRB.RegFillMissing(f.reg, [(f.reg, RESOURCE[f.name])] + list(f.refKeys), FRB.RegFillMissingMode.FillMissing, True,
+                                 everyMissingPart = True)]}], onlyWhen = "fetched", onlyWhenKey = (f.obj[1], f.reg))) for f in FILES]])
 
 
 # ============================================================================================================= fixer
@@ -286,10 +262,10 @@ def makeFixer(parser, toModName, modTypeId):
         return [FRB.ResRegCollect(
                     srcRegs = {graph(f[OBJ]): f[REG] for f in fs},
                     resEdits = {"download": FRB.FileDownloadCreate((0, FRB.IniGraphModObjKeywords.Download, name), {
-                        RESOURCE(name): FRB.FileDownloadCreate.File(
+                        RESOURCE[name]: FRB.FileDownloadCreate.File(
                             fs[0][RES_KEYS], FRB.DownloadTools.fixedFileName(PREFIX, fs[0][FILE], fs[0][EXT]),
                             FRB.DownloadTools.url("GI", FOLDER, VERSION, PREFIX, fs[0][FILE], fs[0][EXT]))})},
-                    resPredicates = {graph(f[OBJ]): lambda reg, value, d, name = name: value.strip() == RESOURCE(name) for f in fs})
+                    resPredicates = {graph(f[OBJ]): lambda reg, value, d, name = name: value.strip() == RESOURCE[name] for f in fs})
                 for name, fs in rowsByName.items()] + \
                [FRB.GraphCreate((0, FRB.IniGraphModObjKeywords.Download, name), z3 = Z3,
                                 sectionsOf = lambda group, name = name, keys = keys: [FRB.SectionText(Z3, name).keys(keys).build()])
@@ -299,7 +275,7 @@ def makeFixer(parser, toModName, modTypeId):
     # the role of each binding the PARSER placed -- a game file it filled, or a recolour by texture hash it bound on the
     # object: not a file of the mod's, and read only where the object binds none of its own (TexRegLayout.readRows)
     placedRoles = lambda: {**{r.value.strip(): FRB.TexRegLayout.roleOf(obj[1]) or "" for obj in TEXTURES for r in rows(obj, K.This)},
-                           **{RESOURCE(f[NAME]): FRB.TexRegLayout.roleOf(f[TEX]) or "" for f in var("files") or [] if f[TEX]}}
+                           **{RESOURCE[f[NAME]]: FRB.TexRegLayout.roleOf(f.texture[1]) or "" for f in var("files") or [] if f[TEX]}}
     ownCalls = lambda obj, path: any(r.value.strip().lower() == path.lower() for r in rows(obj, K.Run))
 
     def gate(step, onlyWhen, key):
@@ -311,43 +287,6 @@ def makeFixer(parser, toModName, modTypeId):
     #    where an older face has it (it then swaps with the 6.x face register)
     FACE_REG, FACE_LIGHT_MAP = FRB.GIMIFixer.faceDiffuseReg(), FRB.GIMIFixer.faceLightMapReg()
 
-    def hasBlend(binding):
-        """the blend 'binding' names is on disk beside the .ini -- or comes from another file (an adoption), whose folder is not known here"""
-        own = iniFile.resourceKVPs(binding)
-        if own is None:
-            return iniFile.resourceKVPs(binding, var("adoptedRefs") or []) is not None
-        files = [v for k, v in own if k.lower() == K.Filename]
-        return not files or os.path.isfile(os.path.join(os.path.dirname(iniFile.file or ""), files[0].strip().replace("\\", os.sep)))
-
-    def fileOf(binding):
-        """the file a binding's resource names, beside the .ini; None for none (or ``null``)"""
-        kvps = iniFile.resourceKVPs(binding, var("adoptedRefs") or []) if binding and binding.lower() != K.Null else None
-        file = next((v for k, v in kvps or [] if k.lower() == K.Filename), None)
-        return os.path.normpath(os.path.join(iniFile.folder, file.strip().replace("\\", os.sep))) if file else None
-
-    def unkept():
-        """per component, the objects it keeps no triangle of in any state of the mod -- the split read from the mod's files,
-        state by state. A state whose files are not all on disk (eg. a linked .ini's, from another folder) counts every
-        object it draws as kept"""
-        blends, positions = rows(BLEND, K.Vb1), rows(POSITION, K.Vb0)
-        kept = {c.name: set() for c in COMPONENTS}
-        specs = [specOf(c) for c in COMPONENTS]
-        for state in FRB.GraphCollect.states([blends, *[rows(obj, K.Ib) for obj in DRAWN]], Z3):
-            blend = fileOf(FRB.GraphCollect.valueUnder(blends, "", state, Z3).strip())
-            ibs = [(obj, *ibOf(obj, state)) for obj in DRAWN]
-            ibs = [ib for ib in ibs if ib[1]]
-            if not blend or not os.path.isfile(blend) or not all(os.path.isfile(file) for _, file, _ in ibs):
-                for c in COMPONENTS:
-                    kept[c.name] |= {obj for obj, _, _ in ibs}
-                continue
-            position = fileOf(FRB.GraphCollect.valueUnder(positions, "", state, Z3).strip())
-            split = FRB.VGComponentSplit.fromFiles(blend, [file for _, file, _ in ibs], specs,
-                                                   {file: width for _, file, width in ibs if width != 4},
-                                                   position if position and os.path.isfile(position) else "")
-            for c in COMPONENTS:
-                kept[c.name] |= {obj for (obj, _, _), n in zip(ibs, split.split(c.name).stats.trianglesKept) if n > 0}
-        return {c.name: set(DRAWN) - kept[c.name] for c in COMPONENTS}
-
     decisions = [FRB.GraphCollect({graph(obj): lambda key: True for obj in OBJS}, into = ROWS, withConditions = True),
                  apply([ROWS], lambda rs: FRB.GIMIFixer.faceMoves(rs or [], FACE, FACE_REG), "faceMoves"),
                  # the mod hides the game's face (`handling = skip` on its face section): a component moved only into the
@@ -355,12 +294,35 @@ def makeFixer(parser, toModName, modTypeId):
                  apply([ROWS], lambda rs: bool(FRB.GraphCollect.rowsOf(rs, FACE, K.Handling, K.Skip)), "skipsGameFace"),
                  # a file binding no blend of the mod's (eg. a side .ini naming nothing of the mod's main one: at most the
                  # game's, downloaded; or one naming a file not on disk) has none of her buffers to split, so it writes nothing
-                 apply([ROWS], lambda rs: not any(hasBlend(r.value.strip()) for r in rows(BLEND, K.Vb1)), "noBuffers"),
+                 apply([ROWS, "adoptedRefs"], lambda rs, adopted: not any(
+                     iniFile.resourceKVPs(r.value.strip(), adopted or []) is not None if iniFile.resourceKVPs(r.value.strip()) is None
+                     else (blend := iniFile.resourcePath(r.value.strip())) is None or os.path.isfile(blend)
+                     for r in rows(BLEND, K.Vb1)), "noBuffers"),
                  # an object the file draws in no state -- no section of its own here, or every ib null: nothing of it is remapped
                  apply([ROWS], lambda rs: {obj for obj in DRAWN if not rows(obj) or rows(obj, K.Ib) and
                                            all(r.value.strip().lower() == K.Null for r in rows(obj, K.Ib))} or set(), "undrawn"),
-                 # each component's objects it keeps no triangle of in any state: its graphs leave their files (step 3)
-                 apply([ROWS], lambda rs: unkept(), "unkept"),
+                 # the files each state of the mod draws with: its blend, its position and each drawn object's ib with its index
+                 # width -- resources declared here, or in a linked .ini whose sections the parser adopted
+                 apply([ROWS, "adoptedRefs"], lambda rs, adopted: [(
+                     iniFile.resourcePath(C.valueUnder(rows(BLEND, K.Vb1), "", state, Z3), adopted or []),
+                     iniFile.resourcePath(C.valueUnder(rows(POSITION, K.Vb0), "", state, Z3), adopted or []),
+                     [(obj, ib, FRB.IbFile.bytesPerIndexOf(iniFile.resourceKVPs(value, adopted or []) or []))
+                      for obj in DRAWN for value in [C.valueUnder(rows(obj, K.Ib), "", state, Z3)]
+                      for ib in [iniFile.resourcePath(value, adopted or [])] if ib])
+                     for state in C.states([rows(BLEND, K.Vb1), *[rows(obj, K.Ib) for obj in DRAWN]], Z3)], "stateFiles"),
+                 # ...each state's split, read off those files before anything is collected; none for a state whose files are
+                 # not all on disk (eg. a linked .ini's, from another folder)
+                 apply(["stateFiles"], lambda states: [(ibs, FRB.VGComponentSplit.fromFiles(
+                           blend, [ib for _, ib, _ in ibs], [specOf(c) for c in COMPONENTS], {ib: width for _, ib, width in ibs if width != 4},
+                           position if position and os.path.isfile(position) else "")
+                       if blend and os.path.isfile(blend) and all(os.path.isfile(ib) for _, ib, _ in ibs) else None)
+                       for blend, position, ibs in states or []], "stateSplits"),
+                 # ...and each component's objects it keeps no triangle of in any state (a state not split keeps every object it
+                 # draws): its graphs leave their files (step 3)
+                 apply(["stateSplits"], lambda splits: {c.name: set(DRAWN) - {
+                           obj for ibs, split in splits or [] for (obj, _, _), n in
+                           zip(ibs, split.split(c.name).stats.trianglesKept if split is not None else [1] * len(ibs)) if n > 0}
+                       for c in COMPONENTS}, "unkept"),
                  *[apply(["unkept"], lambda u, c = c: (u or {}).get(c.name, set()), "unkept " + c.name) for c in COMPONENTS],
                  # a component none of whose objects the mod draws, or keeps a triangle of, draws nothing: the skin's own
                  # draw of it is hidden
@@ -402,9 +364,8 @@ def makeFixer(parser, toModName, modTypeId):
 
     # ...and each component's slot and copies gone from the file of each object it keeps no triangle of
     unkeptGraphs = [FRB.GraphFilter([(GROUP[obj], *SLOT(c, obj))] + [(GROUP[obj], *own(c, o)) for o in BUFFERS + ([FACE] if c.face else [])],
-                                    lambda *args: False, removeEmptied = True) for c in COMPONENTS for obj in DRAWN]
-    for step, (c, obj) in zip(unkeptGraphs, [(c, obj) for c in COMPONENTS for obj in DRAWN]):
-        step.onlyWhen, step.onlyWhenKey = "unkept " + c.name, obj
+                                    lambda *args: False, removeEmptied = True, onlyWhen = "unkept " + c.name, onlyWhenKey = obj)
+                    for c in COMPONENTS for obj in DRAWN]
 
     # ...and each binding of an object whose names can be believed (`byName`) put where its name says, in the layout it
     # reads as -- in the plain one its normal map dropped (the shift up gives it the flat one)
@@ -437,7 +398,7 @@ def makeFixer(parser, toModName, modTypeId):
                                                 resSubType = "LightMap", modObj = obj[1])},
              diffuse: {"bands": FRB.ResIdentity(diffuse, resType = "diffuse")}},
             {"bands": lambda query, isBuilt: FRB.TexGuideGroupResource(obj[1] + "Bands", "diffuse", [band], isBuilt)},
-            optionalResTypes = [diffuse], inputResTypes = [diffuse], perFileResTypes = [lightMap])
+            optionalResTypes = [diffuse], inputResTypes = [diffuse], perFileResTypes = [lightMap], id = 0)
         return gate(step, "normalLayout" if normalLayout else "plainLayout", obj)
 
     texEdits = [bands(obj, normalLayout) for obj in BAND_OBJS for normalLayout in (False, True)]
@@ -471,23 +432,6 @@ def makeFixer(parser, toModName, modTypeId):
     # 5. THE BUFFERS SPLIT, one set per state of the mod's toggles: per component, the mod's blend, texcoord, position
     #    (but where the component draws every vertex) and each object's ib, written for that component alone. The split
     #    reads every object's ib of the state -- a component keeps the vertices of all its triangles
-    def ibOf(obj, local = None):
-        """the object's ib file in one state of the mod (none for ``ib = null``), and its index width -- its resource
-        declared here, or in a linked .ini whose sections the parser adopted"""
-        value = FRB.GraphCollect.valueUnder(rows(obj, K.Ib), "", local, Z3).strip()
-        kvps = iniFile.resourceKVPs(value, var("adoptedRefs") or []) if value and value.lower() != K.Null else None
-        file = next((v for k, v in kvps or [] if k.lower() == K.Filename), None)
-        if not file:
-            return None, None
-        # an index's width, as the resource declares its format (a 16-bit ib)
-        width = 2 if any(k.lower() == K.Format and v.strip().upper() == K.FormatR16UInt for k, v in kvps) else 4
-        return os.path.normpath(os.path.join(iniFile.folder, file.replace("\\", os.sep))), width
-
-    def ibsUnder(query):
-        local = None if query is None else FRB.ResGroupCollect.combineQueries(query, FRB.Z3Predicate.trueValue(Z3), Z3)
-        ibs = [ib for ib in (ibOf(obj, local) for obj in DRAWN) if ib[0]]
-        return [file for file, _ in ibs], {file: width for file, width in ibs if width != 4}
-
     def specOf(c):
         """the component's bones; for one drawing every vertex, its own bones mapped back as well (the reverse row)"""
         forward = CHAR.getVGRemap(TARGET, fromVersion, toVersion, "", c.name)
@@ -515,50 +459,36 @@ def makeFixer(parser, toModName, modTypeId):
         resEdits[rt] = {c.name: FRB.BufReplace(rt, "ib", c.name + obj[1].capitalize(), extraKVPs = [(K.Format, K.FormatR32UInt)], filePerSection = True)}
         specs = [specOf(other) for other in COMPONENTS]
         def build(query, isBuilt):
-            ibPaths, widths = ibsUnder(query)
+            # this state's ibs: each drawn object's, with its index width
+            local = None if query is None else FRB.ResGroupCollect.combineQueries(query, FRB.Z3Predicate.trueValue(Z3), Z3)
+            ibs = [(obj, ib, FRB.IbFile.bytesPerIndexOf(iniFile.resourceKVPs(value, var("adoptedRefs") or []) or []))
+                   for obj in DRAWN for value in [C.valueUnder(rows(obj, K.Ib), "", local, Z3)]
+                   for ib in [iniFile.resourcePath(value, var("adoptedRefs") or [])] if ib]
             # its position moved by its offset (not one moved only into the game's face, where the mod hides that face)
             offset = c.offset if c.offset is not None and not (c.offset.onlyWithGameFace and var("skipsGameFace")) else None
             position = None if offset is None else \
                 lambda line, o = offset: FRB.VGComponentSplit.offsetPositionLine(line, o.offset, o.fade)
-            group = FRB.VGSplitGroupResource(SOURCE + TARGET + c.name + obj[1].capitalize() + "Buffers", component = c.name, specs = specs,
-                                             ibPaths = ibPaths, isBuilt = isBuilt, texcoordLineEdit = RESIZED(c.texcoordStride),
-                                             positionLineEdit = position)
-            group.ibBytesPerIndex = widths
-            group.pushAway = c.pushAway
-            return group
-        return FRB.ResGroupCollect([c.name], srcRegs, resEdits, {c.name: build})
+            return FRB.VGSplitGroupResource(SOURCE + TARGET + c.name + obj[1].capitalize() + "Buffers", component = c.name, specs = specs,
+                                            ibPaths = [ib for _, ib, _ in ibs], isBuilt = isBuilt, texcoordLineEdit = RESIZED(c.texcoordStride),
+                                            positionLineEdit = position,
+                                            ibBytesPerIndex = {ib: width for _, ib, width in ibs if width != 4},
+                                            pushAway = c.pushAway)
+        return FRB.ResGroupCollect([c.name], srcRegs, resEdits, {c.name: build}, id = 0)
 
     # ...and how many vertices each component keeps (the largest state's), read off the groups step 5 registered
-    def kept(c):
-        counts = [split.stats.keptVertices for g in iniFile.getGroupedResources()
-                  if isinstance(g, FRB.VGSplitGroupResource) and g.component == c.name for split in [g.split()] if split is not None]
-        return max(counts) if counts else None
     counts = [step for c in COMPONENTS for step in (
-              apply([], lambda c = c: kept(c), "kept " + c.name),
+              apply([], lambda c = c: FRB.VGSplitGroupResource.keptVertices(iniFile, c.name), "kept " + c.name),
               apply(["kept " + c.name], lambda n: None if n is None else f"{n},0", "draw " + c.name))]
 
     # ...and each numbered draw of the mod's (`drawindexed = <count>, <first>, <base>`, eg. a toggled part) moved onto the
     # component's split index buffer of the state it draws in (`local`): it keeps only some of the object's triangles, and in
     # a merged master each variant's own
-    def onSplit(c, obj):
-        def remap(old, local):
-            numbered, file = FRB.IniParseData.drawRangeOf(old), ibOf(obj, local)[0]
-            for g in iniFile.getGroupedResources():
-                if numbered is None or not isinstance(g, FRB.VGSplitGroupResource) or g.component != c.name or file not in g.ibPaths:
-                    continue
-                split = g.split()
-                if split is not None:
-                    count, first = FRB.IbFile.remapDrawRange(*numbered, split.keptTriangleIds[g.ibPaths.index(file)])
-                    return ", ".join([str(count), str(first), *[field.strip() for field in old.split(",")[2:]]])
-            return old
-        def branchOf(query, part):
-            olds = [] if part.part is None else part.part.getVals(K.DrawIndexed)
-            if not olds:
-                return None
-            local = FRB.ResGroupCollect.combineQueries(query, FRB.Z3Predicate.trueValue(Z3), Z3)
-            return (f"{part.sectionName};{part.part.id}", [], [], [], [(K.DrawIndexed, [remap(old.strip(), local) for old in olds])])
-        return FRB.RegBranchAdd(branchOf)
-    drawRanges = FRB.GraphGroupEdit([{SLOT(c, obj): [onSplit(c, obj)] for c in COMPONENTS} for obj in DRAWN])
+    drawRanges = FRB.GraphGroupEdit([{SLOT(c, obj): [FRB.RegBranchAdd(lambda query, part, c = c, obj = obj:
+        None if part.part is None or not part.part.getVals(K.DrawIndexed) else
+        (f"{part.sectionName};{part.part.id}", [], [], [], [(K.DrawIndexed, [
+            FRB.VGSplitGroupResource.remapDrawRange(iniFile, c.name, iniFile.resourcePath(C.valueUnder(rows(obj, K.Ib), "", local, Z3), var("adoptedRefs") or []) or "", old.strip())
+            for local in [FRB.ResGroupCollect.combineQueries(query, FRB.Z3Predicate.trueValue(Z3), Z3)]
+            for old in part.part.getVals(K.DrawIndexed)])]))] for c in COMPONENTS} for obj in DRAWN])
 
     # 6. each slot's index the skin's, written only in the window of her object it came from
     window = FRB.GIMIObjPartFilter(CHAR.hashes, CHAR.indices, {"ib"}, fromVersion)

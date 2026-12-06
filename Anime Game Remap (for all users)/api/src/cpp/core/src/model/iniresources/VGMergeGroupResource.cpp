@@ -103,11 +103,8 @@ namespace AGRemapCore {
                 object.members = {{component, resource.srcPath}};
                 objects.push_back(std::move(object));
             }
-            for (const auto& [key, value] : resource.keys) {
-                if (ibBytesPerIndex.count(resource.srcPath) == 0 && StringTools::equalsIgnoreCase(StringTools::strip(key), IniKeywords::Format)
-                        && StringTools::equalsIgnoreCase(StringTools::strip(value), IniKeywords::FormatR16UInt)) {
-                    ibBytesPerIndex[resource.srcPath] = 2;
-                }
+            if (ibBytesPerIndex.count(resource.srcPath) == 0 && IbFile::bytesPerIndexOf(resource.keys) == 2) {
+                ibBytesPerIndex[resource.srcPath] = 2;
             }
             return;
         }

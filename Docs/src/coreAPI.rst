@@ -2549,6 +2549,17 @@ VGMergeGroupResource
 
 :raw-html:`<br />`
 
+VGSplitGroupMixin
+-----------------
+
+.. cppattributetable:: AGRemapCore::VGSplitGroupMixin
+
+.. doxygenclass:: AGRemapCore::VGSplitGroupMixin
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 VGSplitGroupResource
 --------------------
 

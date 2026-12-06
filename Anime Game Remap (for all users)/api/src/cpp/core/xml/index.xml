@@ -3231,6 +3231,7 @@
     <member refid="class_a_g_remap_core_1_1_binary_file_1a3a80217f9979453c697a4d1c4b709926" kind="function"><name>getData</name></member>
     <member refid="class_a_g_remap_core_1_1_ib_file_1ac15d40fa72b7aa4ca5907b582b032377" kind="function"><name>bytesPerIndexOf</name></member>
     <member refid="class_a_g_remap_core_1_1_ib_file_1aec4e259d08e92db91796d2feb9fa2838" kind="function"><name>remapDrawRange</name></member>
+    <member refid="class_a_g_remap_core_1_1_ib_file_1a6c065722a25cccb0277d735f924af368" kind="function"><name>bytesPerIndexOf</name></member>
     <member refid="class_a_g_remap_core_1_1_buf_file_1ac4a67dbaadac8fe6cc4f8003b11d3471" kind="function"><name>linesOf</name></member>
     <member refid="class_a_g_remap_core_1_1_binary_file_1a9639b0dc9f148291422fbceec90fdd6b" kind="function"><name>write</name></member>
     <member refid="class_a_g_remap_core_1_1_ib_file_1a07f2ebada7a81cf8adf1d2c56b969d33" kind="function"><name>defaultElements</name></member>
@@ -3800,6 +3801,7 @@
     <member refid="class_a_g_remap_core_1_1_ini_file_1af7051cc423ae977adecdab4c74adf6b9" kind="function"><name>sectionGraph</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_file_1aac19e4196f8eb56300015e19b4b3a3fc" kind="function"><name>copyGraph</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_file_1a8cdc78d1e5ea1c64d735db1b1afcb849" kind="function"><name>resourceKVPs</name></member>
+    <member refid="class_a_g_remap_core_1_1_ini_file_1a5229ad21599c653910a46a88922bbf92" kind="function"><name>resourcePath</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_file_1a375139efb9a8bcfe28ea78957acd22b2" kind="function"><name>adoptions</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_file_1a8513f7235cfd627620640026e6d51fbc" kind="function"><name>givenAway</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_file_1a5f3ed1bef8391bd81dade38d4ebc7281" kind="function"><name>addSection</name></member>
@@ -9483,6 +9485,10 @@
     <member refid="struct_a_g_remap_core_1_1_v_g_split_group_config_1a58596afadcd965271fe6b651c02f9e81" kind="variable"><name>innerOutline</name></member>
     <member refid="struct_a_g_remap_core_1_1_v_g_split_group_config_1a8963c71c11c83a19ecccaeb3c4f009f7" kind="variable"><name>innerOutlineIbs</name></member>
   </compound>
+  <compound refid="class_a_g_remap_core_1_1_v_g_split_group_mixin" kind="class"><name>AGRemapCore::VGSplitGroupMixin</name>
+    <member refid="class_a_g_remap_core_1_1_v_g_split_group_mixin_1af423fe1349acc66cfc7ff68880ab2620" kind="function"><name>~VGSplitGroupMixin</name></member>
+    <member refid="class_a_g_remap_core_1_1_v_g_split_group_mixin_1a5fd2d1e326e651b7d243fdca37ff6efe" kind="function"><name>splitConfig</name></member>
+  </compound>
   <compound refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder" kind="class"><name>AGRemapCore::VGSplitGroupResBuilder</name>
     <member refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder_1a8ad693978ec25999af3557462377c94f" kind="typedef"><name>GraphId</name></member>
     <member refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder_1a36386095bdde6b02b9c6f96de0c6e38f" kind="typedef"><name>ConfigResolver</name></member>
@@ -9509,6 +9515,7 @@
     <member refid="class_a_g_remap_core_1_1_ini_grouped_resource_1ad81a32c63df4b98a022b7760390bac43" kind="variable"><name>isBuilt</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_grouped_resource_1a67ed5fe1ecf770d7075014acfbade161" kind="variable"><name>logger</name></member>
     <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a5ef8dd91208c9e496d1d69a3b105bf3d" kind="function"><name>VGSplitGroupResource</name></member>
+    <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a83d6c17fce9bdad74de5d680888ba2c7" kind="function"><name>splitConfig</name></member>
     <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a7fa15fd87dee915c0d5e0d65044a1320" kind="function"><name>split</name></member>
     <member refid="class_a_g_remap_core_1_1_remap_ini_grouped_resource_1ad9484a31db82da19d581cae76f33ce3d" kind="function"><name>IniGroupedResource</name></member>
     <member refid="class_a_g_remap_core_1_1_remap_ini_grouped_resource_1a3ba7c1c9c108a81ded6b8a90f9693844" kind="function"><name>IniGroupedResource</name></member>
@@ -9523,6 +9530,8 @@
     <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a834d81a7a3c140d3f92f8fc9ae2eeffd" kind="function"><name>fixIsFixed</name></member>
     <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a2e2c425dd00a8928fe0b0d17ddb1153d" kind="function"><name>fixExists</name></member>
     <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a5808b71b65e90b59fe5cab5e85c7bae1" kind="function"><name>hasRequired</name></member>
+    <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a04b2508e6c4d4294bac4f48e8615f470" kind="function"><name>keptVertices</name></member>
+    <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1aab35b4ea976961382b31dcbd1406b05d" kind="function"><name>remapDrawRange</name></member>
     <member refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a379cdbb292000313b31b99161b90cbf0" kind="function"><name>_fix</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_w_w_m_i_blend" kind="class"><name>AGRemapCore::WWMIBlend</name>

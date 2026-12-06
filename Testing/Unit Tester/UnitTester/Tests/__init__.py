@@ -69,6 +69,7 @@ from .test_BaseResEdit import BaseResEditTest
 from .test_ResEdits import ResEditsTest
 from .test_HeldResEdits import HeldResEditsTest, HeldTexEditorsTest
 from .test_IbSplitGroupResource import IbSplitGroupResourceTest, ShaderOperandsTest, SkinListTableFieldsTest
+from .test_SplitReaders import SplitReadersTest
 from .test_IniNamingTools import IniNamingToolsTest
 from .test_PythonParity import PythonParityTest
 from .test_ObjectLifetime import ObjectLifetimeTest, IniFileLifetimeTest, GraphKeeperTest
@@ -231,3 +232,4 @@ __all__ += ["ChannelMapFilterTest", "GuidedScaleFilterTest", "RegionFilterTest",
 __all__ += ["ObjectLifetimeTest", "IniFileLifetimeTest", "GraphKeeperTest"]
 __all__ += ["GameDataTablesTest"]
 __all__ += ["IbSplitGroupResourceTest", "ShaderOperandsTest", "SkinListTableFieldsTest"]
+__all__ += ["SplitReadersTest"]

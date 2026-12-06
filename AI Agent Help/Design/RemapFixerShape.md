@@ -137,6 +137,84 @@ What landed, and where it differs from the proposal:
   `id = 0` too**. The compiled fix names both halves `...RemapIB0_0_0_0`; without the argument the second half got
   `IB1_...`, and only the identity mod, whose hair is split, showed it.
 
+## DONE (2026-12-05): the eight forward split lists' parsers in the shape
+
+`yelanTranquilList.py`, `bennettToAdventureList.py`, `charlotteToHurlockList.py`, `citlaliToWhisperList.py` (variant A)
+and `neuvilletteToMelusentList.py`, `lumineToHeavenList.py`, `aetherToHeavenList.py`, `yaoyaoToBambooList.py` (variant B,
+side meshes and one texture-set fill) now share one parser: a `GIMIParser` with the classifier and Keqing's list plus
+`Table::bindRecolours`' three steps, the game files as `File` rows and `RESOURCE` a table. Parsers 76 / 85 code lines;
+each list 36-43 lines shorter (Yelan 418 -> 382, Neuvillette 598 -> 555). All eight are identical to the compiled fix in
+Normal, Disabled and Always: Yelan 18, Bennett 26 + identity, Charlotte 23 + identity, Citlali 22 + identity, Neuvillette
+24 + identity, Lumine 30 + identity (5 of them fix nothing in either), Aether 15, Yaoyao 46 + identity.
+
+**The split lists had drifted from the compiled fix before this change**: their band and buffer-split `ResGroupCollect`s
+lacked `id = 0`, so they named resources `...RemapIB4_...` / `8` / `12` where the compiled fix writes `IB0_...` -- the
+same trap as the skin lists' light-map split. Every C++ `GroupCollector` passes 0; a list's collect must too.
+
+## BUILT (2026-12-06; proposed and approved 2026-12-05): the split fixer's file readers as API
+
+The eight forward split lists (`yelanTranquilList.py`, `bennettToAdventureList.py`, ... -- a classic character onto a skin
+of several components) have their PARSERS in the shape now: Keqing's list plus the three steps `Table::bindRecolours`
+adds (`recolours`, `recoloured <obj>`, `bindRecolours`), and for Lumine, Aether, Yaoyao and Neuvillette the side meshes
+and one texture-set fill (`textureSets` and an `IterGraphGroupEdit`, since which files a set holds is decided per mod, as
+the C++ `onGroup0("fill")` decides it).
+
+Their FIXERS are not, and cannot be by rewriting the Python alone: each list carries the same seven helpers -- `fileOf`,
+`ibOf`, `ibsUnder`, `hasBlend`, `unkept`, `kept`, `onSplit` / `remapRange` -- and the compiled `splitInto` carries the
+same rules as local lambdas (`ibOf`, `fileOf`, `splitsOf`, `remapRange` in `GIMIClassicFixer.cpp`). They exist because
+the split, unlike the merge, reads files: which ib file an object binds in each state of the mod, how wide its indices
+are, and afterwards what the registered split groups kept. None of that is a graph edit; each is a capability of the
+class that owns the data.
+
+| Helper (list and C++) | What it reads | Proposed API | Layer |
+| --- | --- | --- | --- |
+| `fileOf`, the path half of `ibOf` | the absolute path of the file a binding's resource names, here or in the adopted resources | `IniFile.resourcePath(binding, elsewhere = [])` -> `Optional[str]` (`None` for no resource, no `filename`, or `null`) | `IniFile`, beside `resourceKVPs` |
+| the width half of `ibOf` | 2 bytes for `format = DXGI_FORMAT_R16_UINT`, else 4 | `IbFile.bytesPerIndexOf(resourceKVPs)` -> `int` | `IbFile` |
+| `kept` (`kept <component>`) | the most vertices a component keeps over the file's registered split groups | `VGSplitGroupResource.keptVertices(iniFile, component)` -> `Optional[int]` | `VGSplitGroupResource` |
+| `onSplit` / `remapRange` | a `drawindexed = <count>, <first>, ...` moved onto the component's split ib of the state it draws in | `VGSplitGroupResource.remapDrawRange(iniFile, component, ibPath, value)` -> `str` (unchanged when no group has that ib) | `VGSplitGroupResource` |
+| `step.onlyWhen = ...` after building (`unkept`, `byName`) | -- | `GraphFilter(graphIds, predicate, removeEmptied, onlyWhen = "", onlyWhenKey = None)` | constructor arguments, as `GraphGroupRemap` has |
+
+What stays in the list, written out where it runs (no helper): `noBuffers` (a blend binding's resource here with its file
+on disk or with no file, or declared by an adoption: `resourceKVPs` + `resourcePath` + `os.path.isfile`), `unkept` (per
+state of the mod's blend and ib rows -- `GraphCollect.states` / `valueUnder` -- the split read off the files with
+`VGComponentSplit.fromFiles`; a state whose files are not all on disk counts every object it draws as kept), and the
+buffer split's ib files per query (`valueUnder` + `resourcePath` + `bytesPerIndexOf`, inline in the builder).
+
+Each piece is a pure function the C++ already runs, moved to its owning class so the compiled `splitInto` and the lists
+read ONE source; none edits a graph and none names a game. All bound, with unit tests, `core.pyi` / `core/xml` and the
+reference pages. Check: the eight split lists A/B'd against the compiled fix (Normal / Disabled / Always) and the GI
+synthetic sweep against the build before the change (the C++ call sites move).
+
+Expected effect: each split fixer loses the seven helpers (~60 lines) and its post-construction settings; Yelan's split
+list from ~380 to ~310 code lines. The remaining length is the split's own steps (bands, head alpha, normal map, draws,
+fix calls, hashes, names), the same steps as the compiled list.
+
+**What was built.** As the table says, with three details the proposal did not name:
+
+* `IbFile.bytesPerIndexOf` already existed taking ONE format string; the new overload takes the resource's KVPs and reads
+  its first `format` through it, and the format rule is now case-insensitive (`r16` anywhere in the lowered value). Both
+  overloads are bound; `IbSplitGroupResource` and `VGMergeGroupResource` dropped their own copies of the rule for it.
+* `keptVertices` / `remapDrawRange` walk the file's grouped resources and need each split group's config. A Python-built
+  `VGSplitGroupResource` is its own pybind class, not the core one, so both implement a small core interface,
+  `VGSplitGroupMixin::splitConfig()`, and the readers `dynamic_cast` to it -- the compiled and the Python groups are found
+  alike. `VGSplitGroupMixin` is on `coreAPI.rst`.
+* The settings the lists set after construction are constructor arguments now: `VGSplitGroupResource(..., ibBytesPerIndex,
+  pushAway, mirrorLineEdit, mirrorOffset, mirrorBackUV, innerOutline, innerOutlineIbs)`, `VGComponentSpec(..., splitGroups,
+  mirroredIbs, mirrorBackedReach)` and `GraphFilter(..., onlyWhen, onlyWhenKey)`.
+
+The compiled `GIMIClassicFixer::Table::splitInto` calls the same functions (`resourcePath`, `bytesPerIndexOf`,
+`keptVertices`, `remapDrawRange`); its local `ibOf` / `fileOf` / `splitsOf` / `remapRange` rules are gone.
+
+**Measured.** Code lines (no blanks or comments), before -> after: Yelan 382 -> 333, Bennett 379 -> 330, Charlotte
+407 -> 361, Citlali 439 -> 393, Neuvillette 555 -> 506, Lumine 479 -> 428, Aether 484 -> 433, Yaoyao 477 -> 426. Short of
+the ~310 expected for Yelan: `gate` and the `onEverySlot` / `perObj` / `onSlots` helpers of five lists are still there,
+for the next pass. Checks: the Unit Tester (3282 tests, OK; `test_SplitReaders.py` is new), the GI synthetic sweep over
+843 folders against the build before the change (all SAME), and every list A/B'd against the compiled fix in Normal,
+Disabled and Always (all identical: Yelan 18, Bennett 26 + identity, Charlotte 23 + identity, Citlali 22 + identity,
+Lumine 30 + identity, Aether 15, Neuvillette 24 + identity, Yaoyao 46 + identity). Neuvillette4's `DISABLEDNeuvillette.ini` is skipped on
+both sides: it names a `NeuvilletteHead.ib` its folder does not have. Not covered from Python: a test cannot register a grouped resource on an
+`IniFile`, so `keptVertices` / `remapDrawRange` with real groups are checked only through the lists and the sweep.
+
 ## Measurement
 
 Each list is A/B'd byte for byte against the compiled fix with `Tools/Misc/Diagnostics/listAB.py --processes`, downloads

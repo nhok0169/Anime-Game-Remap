@@ -710,6 +710,21 @@ namespace AGRemapCore {
                                                                                           const Resources& elsewhere = {});
 
             /**
+             * @brief
+             @rst
+             The file the resource a binding names reads (its ``filename``), as an absolute path from this file's folder
+             -- the resource found as #resourceKVPs finds it. ``std::nullopt`` for no binding, ``null``, a resource
+             neither here nor in 'elsewhere', or one with no ``filename``. Whether the file is on disk is not asked
+             @endrst
+             *
+             * @param binding The value of the binding, eg. ``ResourceBodyIB`` or ``ref ResourceBodyIB``
+             * @param elsewhere Resources declared somewhere other than this file's text. **Default**: none
+             *
+             * @return The file's absolute path
+             */
+            std::optional<std::string> resourcePath(const std::string& binding, const Resources& elsewhere = {});
+
+            /**
              * @brief Whether a file draws an object's buffers itself -- see #adoptions
              */
             using BindsBuffers = std::function<bool(IniFile&)>;

@@ -20,6 +20,7 @@
 #include <pybind11/functional.h>
 #include <pybind11/stl.h>
 
+#include "AGRemapCore/model/files/IniFile.h"
 #include "../../tools/PyRefFunction.h"
 #include "../buffers/PyVGComponentSplit.h"
 
@@ -235,10 +236,48 @@ isBuilt: :class:`bool`
     Whether the group is ready to be fixed :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``True``
+
+ibBytesPerIndex: Dict[:class:`str`, :class:`int`]
+    See :attr:`ibBytesPerIndex` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``{}``
+
+pushAway: List[:class:`VGPushAway`]
+    See :attr:`pushAway` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+mirrorLineEdit: Optional[Callable[[:class:`bytes`], :class:`bytes`]]
+    See :attr:`mirrorLineEdit` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+mirrorOffset: :class:`float`
+    See :attr:`mirrorOffset` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``0``
+
+mirrorBackUV: :class:`bool`
+    See :attr:`mirrorBackUV` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+innerOutline: Optional[:class:`InnerLayerOutline`]
+    See :attr:`innerOutline` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+innerOutlineIbs: List[:class:`int`]
+    See :attr:`innerOutlineIbs` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
     )doc")
         .def(py::init([](std::string name, const py::object &resources, std::string component, const py::object &specs,
                          const py::object &ibPaths, const py::object &texcoordLineEdit, const py::object &positionLineEdit,
-                         const PyOptionalCallable<bool(PyIniGroupedResource&)> &fixFunc, bool isBuilt) {
+                         const PyOptionalCallable<bool(PyIniGroupedResource&)> &fixFunc, bool isBuilt,
+                         std::unordered_map<std::string, std::size_t> ibBytesPerIndex, std::vector<AGRC::VGPushAway> pushAway,
+                         const py::object &mirrorLineEdit, float mirrorOffset, bool mirrorBackUV,
+                         std::optional<AGRC::InnerLayerOutline> innerOutline, std::vector<std::size_t> innerOutlineIbs) {
             py::dict resourcesDict = resources.is_none() ? py::dict() : resources.cast<py::dict>();
 
             AGRC::VGSplitGroupConfig config;
@@ -251,15 +290,27 @@ isBuilt: :class:`bool`
             }
             config.texcoordLineEdit = lineEditFromPy(texcoordLineEdit);
             config.positionLineEdit = lineEditFromPy(positionLineEdit);
+            config.ibBytesPerIndex = std::move(ibBytesPerIndex);
+            config.pushAway = std::move(pushAway);
+            config.mirrorLineEdit = lineEditFromPy(mirrorLineEdit);
+            config.mirrorOffset = mirrorOffset;
+            config.mirrorBackUV = mirrorBackUV;
+            config.innerOutline = std::move(innerOutline);
+            config.innerOutlineIbs = std::move(innerOutlineIbs);
 
             auto result = std::make_unique<PyVGSplitGroupResource>(std::move(name), std::move(resourcesDict), std::move(config),
                                                                     toPyRefFunction<bool(AGRC::IniGroupedResource&)>(fixFunc), isBuilt);
             result->texcoordLineEditObj = texcoordLineEdit;
             result->positionLineEditObj = positionLineEdit;
+            result->mirrorLineEditObj = mirrorLineEdit;
             return result;
         }), py::arg("name"), py::arg("resources") = py::none(), py::arg("component") = "", py::arg("specs") = py::none(),
             py::arg("ibPaths") = py::none(), py::arg("texcoordLineEdit") = py::none(), py::arg("positionLineEdit") = py::none(),
-            py::arg("fixFunc") = py::none(), py::arg("isBuilt") = true)
+            py::arg("fixFunc") = py::none(), py::arg("isBuilt") = true,
+            py::arg("ibBytesPerIndex") = std::unordered_map<std::string, std::size_t>{},
+            py::arg("pushAway") = std::vector<AGRC::VGPushAway>{}, py::arg("mirrorLineEdit") = py::none(),
+            py::arg("mirrorOffset") = 0.0f, py::arg("mirrorBackUV") = false, py::arg("innerOutline") = py::none(),
+            py::arg("innerOutlineIbs") = std::vector<std::size_t>{})
         .def_property("component", [](const PyVGSplitGroupResource &self) { return self.config.component; },
                       [](PyVGSplitGroupResource &self, std::string component) { self.config.component = std::move(component); },
                       py::doc(":class:`str`: The component this group's files are written for"))
@@ -304,6 +355,50 @@ isBuilt: :class:`bool`
         .def_property("mirrorBackUV", [](const PyVGSplitGroupResource &self) { return self.config.mirrorBackUV; },
                       [](PyVGSplitGroupResource &self, bool backUV) { self.config.mirrorBackUV = backUV; },
                       py::doc(":class:`bool`: Whether a mirrored twin reads the second UVs (``TEXCOORD1``), as a two-sided source shader textures a back face -- ``False`` by default"))
+        .def_static("keptVertices", &AGRC::VGSplitGroupResource::keptVertices, py::arg("iniFile"), py::arg("component"), R"doc(
+How many vertices a component keeps: the most any of the file's split groups for it keeps (:meth:`IniFile.getGroupedResources`,
+each one's :meth:`split` computed without writing it). ``None`` when the file has no such group, or none of them can be
+split yet (eg. its blend is a download not fetched yet)
+
+Parameters
+----------
+iniFile: :class:`IniFile`
+    The .ini file whose groups are read
+
+component: :class:`str`
+    The component split for
+
+Returns
+-------
+Optional[:class:`int`]
+    The number of vertices
+    )doc")
+        .def_static("remapDrawRange", &AGRC::VGSplitGroupResource::remapDrawRange, py::arg("iniFile"), py::arg("component"),
+                    py::arg("ibPath"), py::arg("value"), R"doc(
+A numbered draw of the mod's (``drawindexed = <count>, <first>, ...``, eg. a toggled part) moved onto a component's split
+index buffer: the first of the file's split groups for the component that splits the index buffer 'ibPath' gives the
+triangles it keeps (:meth:`IbFile.remapDrawRange`). Every field after the first two is kept as written. Returned
+unchanged when 'value' is no numbered draw (eg. ``auto``) or no group splits that index buffer
+
+Parameters
+----------
+iniFile: :class:`IniFile`
+    The .ini file whose groups are read
+
+component: :class:`str`
+    The component split for
+
+ibPath: :class:`str`
+    The absolute path of the index buffer the draw reads, eg. from :meth:`IniFile.resourcePath`
+
+value: :class:`str`
+    The value of the ``drawindexed``
+
+Returns
+-------
+:class:`str`
+    The draw's value on the split index buffer
+    )doc")
         .def("split", [](const PyVGSplitGroupResource &self) { return AGRC::vgSplitOf(self, self.config); }, R"doc(
 The split :meth:`fix` writes for :attr:`component`, computed without writing anything: the group's ``Blend.buf`` member
 over the index buffers it is given (:attr:`ibPaths`, else its ``ib`` members) at their widths (:attr:`ibBytesPerIndex`)

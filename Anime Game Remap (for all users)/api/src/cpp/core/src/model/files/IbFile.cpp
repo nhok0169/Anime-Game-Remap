@@ -18,7 +18,9 @@
 #include <string>
 #include <utility>
 
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/buffers/BufInt.h"
+#include "AGRemapCore/tools/StringTools.h"
 
 
 namespace AGRemapCore {
@@ -47,7 +49,7 @@ namespace AGRemapCore {
         BufFile(std::move(src), defaultElements(bytesPerIndex), "Ib") {}
 
     std::size_t IbFile::bytesPerIndexOf(const std::string& dxgiFormat) {
-        return (dxgiFormat.find("R16") != std::string::npos) ? 2 : 4;
+        return StringTools::toLower(dxgiFormat).find("r16") != std::string::npos ? 2 : 4;
     }
 
     std::size_t IbFile::getTriangleCount() const {
@@ -82,6 +84,16 @@ namespace AGRemapCore {
         const std::size_t start = static_cast<std::size_t>(begin - keptTriangleIds.begin());
         const std::size_t count = static_cast<std::size_t>(end - begin);
         return {count * VerticesPerTriangle, start * VerticesPerTriangle};
+    }
+
+
+    std::size_t IbFile::bytesPerIndexOf(const std::vector<std::pair<std::string, std::string>>& resourceKVPs) {
+        for (const auto& [key, value] : resourceKVPs) {
+            if (StringTools::equalsIgnoreCase(StringTools::strip(key), IniKeywords::Format)) {
+                return bytesPerIndexOf(std::string(StringTools::strip(value)));
+            }
+        }
+        return 4;
     }
 
 

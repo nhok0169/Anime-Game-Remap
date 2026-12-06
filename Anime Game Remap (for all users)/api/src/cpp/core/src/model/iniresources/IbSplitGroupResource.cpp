@@ -44,16 +44,6 @@ namespace AGRemapCore {
             return nullptr;
         }
 
-        // the bytes an index of 'resource' takes: 2 where its section declares a 16-bit format, else 4
-        std::size_t bytesPerIndex(const IniResource& resource) {
-            for (const auto& [key, value] : resource.keys) {
-                if (StringTools::equalsIgnoreCase(std::string(StringTools::strip(key)), IniKeywords::Format)) {
-                    return StringTools::equalsIgnoreCase(std::string(StringTools::strip(value)), IniKeywords::FormatR16UInt) ? 2 : 4;
-                }
-            }
-            return 4;
-        }
-
         bool readable(const std::string& path) {
             std::error_code error;
             return !path.empty() && std::filesystem::is_regular_file(FileService::strToPath(path), error);
@@ -82,7 +72,7 @@ namespace AGRemapCore {
             return std::nullopt;
         }
 
-        IbFile ibFile(source->srcPath, bytesPerIndex(*source));
+        IbFile ibFile(source->srcPath, IbFile::bytesPerIndexOf(source->keys));
         const VGComponentSplit::Triangles triangles = VGComponentSplit::readIb(ibFile);
 
         // each vertex's UV, and the texture's channel: none when either cannot be read, which leaves every triangle to the rest

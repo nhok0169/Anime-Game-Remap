@@ -1063,6 +1063,25 @@ namespace AGRemapCore {
     }
 
 
+    std::optional<std::string> IniFile::resourcePath(const std::string& binding, const Resources& elsewhere) {
+        const std::string value(StringTools::strip(binding));
+        if (value.empty() || StringTools::equalsIgnoreCase(value, IniKeywords::Null)) {
+            return std::nullopt;
+        }
+        const auto kvps = resourceKVPs(value, elsewhere);
+        if (!kvps.has_value()) {
+            return std::nullopt;
+        }
+        for (const auto& [key, val] : *kvps) {
+            if (StringTools::equalsIgnoreCase(key, IniKeywords::Filename)) {
+                const std::string file(StringTools::strip(val));
+                return file.empty() ? std::nullopt : std::optional<std::string>(FileService::absPathOfRelPath(file, getFolder()));
+            }
+        }
+        return std::nullopt;
+    }
+
+
     std::vector<IniFile::Adoption> IniFile::adoptions(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers) {
         return adoptionsAmong(*this, linkedInis(), identities, bindsBuffers);
     }

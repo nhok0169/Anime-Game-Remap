@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="71" column="22" bodyfile="src/model/files/IbFile.cpp" bodystart="46" bodyend="47"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="71" column="22" bodyfile="src/model/files/IbFile.cpp" bodystart="48" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a3b8a7a130cc408af68512e34a20eaa13" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -94,7 +94,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="88" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="53" bodyend="60"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="89" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="55" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1afb7190fd3ca2553cf53578f028a63d3f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -112,7 +112,7 @@ The number of vertex indices in the file -- #VerticesPerTriangle times
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="97" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="62" bodyend="64"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="98" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="64" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1ab4a6017550fa30ba1a6d4e552ae5d384" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; long long &gt;</type>
@@ -133,7 +133,7 @@ addresses, with ``first`` counted in indices rather than triangles
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="108" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="66" bodyend="74"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="109" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="68" bodyend="76"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a25cd872c33f311a9f33a309a6d430c60" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -193,7 +193,7 @@ into the result. Written at this file&apos;s own index width
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="129" column="21" bodyfile="src/model/files/IbFile.cpp" bodystart="88" bodyend="108"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="130" column="21" bodyfile="src/model/files/IbFile.cpp" bodystart="100" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a3d50a736fbdc1e8d7b3e7ed610801244" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -225,7 +225,7 @@ into the result. Written at this file&apos;s own index width
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="168" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="110" bodyend="121"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="182" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="122" bodyend="133"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1abec1ed566b1f76501edbbca6c8d4af15" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -265,7 +265,7 @@ vertex buffer&apos;s data uses
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="186" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="123" bodyend="129"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="200" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="135" bodyend="141"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a5827d7fff2e968a22ac8635162a198dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -308,7 +308,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="201" column="18" bodyfile="src/model/files/IbFile.cpp" bodystart="131" bodyend="133"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="215" column="18" bodyfile="src/model/files/IbFile.cpp" bodystart="143" bodyend="145"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a7dc30accc968ab52b7b9c5fd95889a47" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::string &amp;</type>
@@ -1227,8 +1227,9 @@ and re-reads from it, so the usual :cpp:func:`read` validation applies
         <detaileddescription>
 <para><verbatim>embed:rst 
 How many bytes one index takes in a buffer declared with this ``format`` -- 2 for
-``DXGI_FORMAT_R16_UINT``, and 4 for ``DXGI_FORMAT_R32_UINT``, an absent format, or
-anything else, which is what every mod not saying otherwise uses
+``DXGI_FORMAT_R16_UINT`` (any 16-bit format, without regard to case), and 4 for
+``DXGI_FORMAT_R32_UINT``, an absent format, or anything else, which is what every mod not
+saying otherwise uses
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -1243,7 +1244,7 @@ anything else, which is what every mod not saying otherwise uses
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="83" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="49" bodyend="51"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="84" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="51" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1aec4e259d08e92db91796d2feb9fa2838" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; std::size_t, std::size_t &gt;</type>
@@ -1312,7 +1313,41 @@ after a removed triangle moves down
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="155" column="30" bodyfile="src/model/files/IbFile.cpp" bodystart="76" bodyend="85"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="156" column="30" bodyfile="src/model/files/IbFile.cpp" bodystart="78" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a6c065722a25cccb0277d735f924af368" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::IbFile::bytesPerIndexOf</definition>
+        <argsstring>(const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;resourceKVPs)</argsstring>
+        <name>bytesPerIndexOf</name>
+        <qualifiedname>AGRemapCore::IbFile::bytesPerIndexOf</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+          <declname>resourceKVPs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+How many bytes each index of an index buffer takes, as its resource `section`_ declares it: its first
+``format``, as #bytesPerIndexOf(const std::string&amp;) reads it; 4 for a resource with no ``format``
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resourceKVPs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>KVPs</computeroutput>_ of the index buffer&apos;s resource <computeroutput>section</computeroutput>_, eg. from :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_file_1a8cdc78d1e5ea1c64d735db1b1afcb849" kindref="member">IniFile::resourceKVPs</ref></computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The width of one index, in bytes </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="170" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="90" bodyend="97"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ac4a67dbaadac8fe6cc4f8003b11d3471" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::size_t &gt;</type>
@@ -1427,7 +1462,7 @@ The folder the file goes in must already exist
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="204" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="29" bodyend="44"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="218" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="31" bodyend="46"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -1673,7 +1708,7 @@ Used for handling ``.ib`` (index buffer) files :raw-html:`&lt;br /&gt;` :raw-htm
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/files/IbFile.h" line="52" column="5" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="52" bodyend="205"/>
+    <location file="include/AGRemapCore/model/files/IbFile.h" line="52" column="5" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="52" bodyend="219"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a7c915ab0ed85cd3e85087a0efe8437f3" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>append</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1a2bd5a0dea0d3721e3924febb7e916ed9" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>BinaryFile</name></member>
@@ -1682,6 +1717,7 @@ Used for handling ``.ib`` (index buffer) files :raw-html:`&lt;br /&gt;` :raw-htm
       <member refid="class_a_g_remap_core_1_1_buf_file_1a6c826bd22020a9cbef086086b9985583" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>BufFile</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1afaa7e4eb2d165e4bf26d5f9a7962b212" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>BufFile</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1ac15d40fa72b7aa4ca5907b582b032377" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>bytesPerIndexOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_ib_file_1a6c065722a25cccb0277d735f924af368" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>bytesPerIndexOf</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1ae472031fa1c8c311b573659f0dd6f86b" prot="private" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>bytesPerLine_</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a39f716e111d0b19980c55395cca03dc6" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>column</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1a70d6840d6ff225a4fd844cc23ca595f5" prot="protected" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>data_</name></member>

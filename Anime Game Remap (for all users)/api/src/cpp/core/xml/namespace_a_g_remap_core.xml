@@ -95,6 +95,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_colour_replace" prot="public">AGRemapCore::ColourReplace</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_colour_replace_filter" prot="public">AGRemapCore::ColourReplaceFilter</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_colours" prot="public">AGRemapCore::Colours</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_cool_glow_filter" prot="public">AGRemapCore::CoolGlowFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_correct_gamma" prot="public">AGRemapCore::CorrectGamma</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_custom_shader_backups" prot="public">AGRemapCore::CustomShaderBackups</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_dark_diffuse" prot="public">AGRemapCore::DarkDiffuse</innerclass>
@@ -142,7 +143,6 @@
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_parser" prot="public">AGRemapCore::GIMIParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier" prot="public">AGRemapCore::GIMISectionClassifier</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_steps" prot="public">AGRemapCore::GIMISteps</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser" prot="public">AGRemapCore::GIMITemplateParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_ini_classifiers" prot="public">AGRemapCore::GlobalIniClassifiers</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_ini_remove_builders" prot="public">AGRemapCore::GlobalIniRemoveBuilders</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_mod_types" prot="public">AGRemapCore::GlobalModTypes</innerclass>
@@ -164,6 +164,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_graph_rename" prot="public">AGRemapCore::GraphRename</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_tools" prot="public">AGRemapCore::GraphTools</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_var_apply" prot="public">AGRemapCore::GraphVarApply</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_graph_var_filter" prot="public">AGRemapCore::GraphVarFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_var_rename" prot="public">AGRemapCore::GraphVarRename</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_var_take" prot="public">AGRemapCore::GraphVarTake</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_guided_scale_filter" prot="public">AGRemapCore::GuidedScaleFilter</innerclass>
@@ -284,6 +285,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_list_tools" prot="public">AGRemapCore::ListTools</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_list_value" prot="public">AGRemapCore::ListValue</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_logger" prot="public">AGRemapCore::Logger</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_logic_tools" prot="public">AGRemapCore::LogicTools</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lru_cache" prot="public">AGRemapCore::LruCache</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lumine_fixer" prot="public">AGRemapCore::LumineFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lumine_heaven_fixer" prot="public">AGRemapCore::LumineHeavenFixer</innerclass>
@@ -296,6 +298,8 @@
     <innerclass refid="class_a_g_remap_core_1_1_material_band_remap_filter" prot="public">AGRemapCore::MaterialBandRemapFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_material_codes" prot="public">AGRemapCore::MaterialCodes</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_material_colours" prot="public">AGRemapCore::MaterialColours</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_migoto_fixer" prot="public">AGRemapCore::MigotoFixer</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_migoto_parser" prot="public">AGRemapCore::MigotoParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_miyabi_parser" prot="public">AGRemapCore::MiyabiParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_mod_assets" prot="public">AGRemapCore::ModAssets</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_mod_data_assets" prot="public">AGRemapCore::ModDataAssets</innerclass>
@@ -455,6 +459,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_v_g_remap_blend_replace" prot="public">AGRemapCore::VGRemapBlendReplace</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_remaps" prot="public">AGRemapCore::VGRemaps</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_split_group_config" prot="public">AGRemapCore::VGSplitGroupConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_v_g_split_group_mixin" prot="public">AGRemapCore::VGSplitGroupMixin</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder" prot="public">AGRemapCore::VGSplitGroupResBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_split_group_resource" prot="public">AGRemapCore::VGSplitGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_blend" prot="public">AGRemapCore::WWMIBlend</innerclass>
@@ -3006,7 +3011,7 @@ Renders one :cpp:class:`IfTemplate` -- a whole ``.ini`` `section`_ -- as text
 **Free functions, not methods.** Neither :cpp:class:`IfTemplate` nor
 :cpp:class:`IfContentPart` has a ``toStr`` of its own, and that is deliberate: what a
 `section`_ looks like is the caller&apos;s business, which is why
-:cpp:type:`GIMIFixer::SectionToStr` is a callback rather than a virtual. These are the
+:cpp:type:`MigotoFixer::SectionToStr` is a callback rather than a virtual. These are the
 *default* answer a caller can reach for -- :cpp:func:`IniFixBuilder::defaultFactory` passes
 this one -- not an answer forced on every caller :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
@@ -3127,7 +3132,7 @@ draws one source object needs no member at all: its index buffer is already righ
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iniresources/VGMergeGroupResource.cpp" line="146" column="10" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="146" bodyend="297" declfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" declline="287" declcolumn="10"/>
+        <location file="src/model/iniresources/VGMergeGroupResource.cpp" line="143" column="10" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="143" bodyend="294" declfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" declline="287" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a27bf55b7bda9b241d64b7ce37fd368a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -3206,7 +3211,7 @@ and ``texcoord`` (at most one each) and ``buf`` (the index buffers, any number, 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="171" column="10" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="171" bodyend="410" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="247" declcolumn="10"/>
+        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="161" column="10" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="161" bodyend="400" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="251" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1addae35dda1a20da478c4ba2e27bcaa4b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_component_buffers" kindref="compound">VGComponentBuffers</ref> &gt;</type>
@@ -3256,7 +3261,7 @@ game file downloaded only when the resources are fixed). The config&apos;s line 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="131" column="19" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="131" bodyend="168" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="265" declcolumn="19"/>
+        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="134" column="19" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="134" bodyend="158" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="269" declcolumn="19"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1acfa9613659a36bc4765c5f2fca7f218f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

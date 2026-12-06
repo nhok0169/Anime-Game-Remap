@@ -98,12 +98,35 @@ overlapRings: :class:`int`
     unchanged :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``0``, no overlap
+
+splitGroups: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]
+    See :attr:`splitGroups` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``{}``
+
+mirroredIbs: List[:class:`int`]
+    See :attr:`mirroredIbs` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+mirrorBackedReach: :class:`float`
+    See :attr:`mirrorBackedReach` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``0``
     )doc")
         .def(py::init([](const std::string &name, const py::object &remap, const py::object &secondary, bool negativeIndex,
-                         double claimShare, std::size_t overlapRings) {
-            return vgComponentSpecFromPy(name, remap, secondary, negativeIndex, claimShare, overlapRings);
+                         double claimShare, std::size_t overlapRings,
+                         std::unordered_map<long long, std::vector<std::pair<long long, double>>> splitGroups,
+                         std::vector<std::size_t> mirroredIbs, float mirrorBackedReach) {
+            AGRC::VGComponentSpec spec = vgComponentSpecFromPy(name, remap, secondary, negativeIndex, claimShare, overlapRings);
+            spec.splitGroups = std::move(splitGroups);
+            spec.mirroredIbs = std::move(mirroredIbs);
+            spec.mirrorBackedReach = mirrorBackedReach;
+            return spec;
         }), py::arg("name"), py::arg("remap") = py::none(), py::arg("secondary") = py::none(), py::arg("negativeIndex") = false,
-            py::arg("claimShare") = 0.0, py::arg("overlapRings") = 0)
+            py::arg("claimShare") = 0.0, py::arg("overlapRings") = 0,
+            py::arg("splitGroups") = std::unordered_map<long long, std::vector<std::pair<long long, double>>>{},
+            py::arg("mirroredIbs") = std::vector<std::size_t>{}, py::arg("mirrorBackedReach") = 0.0f)
         .def_readwrite("splitGroups", &AGRC::VGComponentSpec::splitGroups, py::doc(R"doc(
 Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]: For a cut component, source groups whose weight is
 SHARED among several of the component's bones, ``{source group: [(bone, share), ...]}``, applied over the vertex's

@@ -11995,9 +11995,24 @@ class GraphFilter(BaseIniGraphGroupEdit):
         always sees the part as it was. ``None`` keeps everything :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    removeEmptied: :class:`bool`
+        See :attr:`removeEmptied` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    onlyWhen: :class:`str`
+        See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
+    
+    onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
-    def __init__(self, graphIds: typing.Any, predicate: typing.Any = None, removeEmptied: bool = False) -> None:
+    def __init__(self, graphIds: typing.Any, predicate: typing.Any = None, removeEmptied: bool = False, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
         ...
     def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
         """
@@ -15599,6 +15614,44 @@ class IbFile(CppBufFile):
     TriangleBufElementKey: typing.ClassVar[str] = 'Triangle'
     VerticesPerTriangle: typing.ClassVar[int] = 3
     @staticmethod
+    @typing.overload
+    def bytesPerIndexOf(dxgiFormat: str) -> int:
+        """
+        How many bytes one index takes in a buffer declared with this ``format`` -- 2 for ``DXGI_FORMAT_R16_UINT`` (any 16-bit
+        format, without regard to case), and 4 for ``DXGI_FORMAT_R32_UINT``, an absent format, or anything else
+        
+        Parameters
+        ----------
+        dxgiFormat: :class:`str`
+            The ``format`` `KVP`_'s value from the buffer's `section`_
+        
+        Returns
+        -------
+        :class:`int`
+            The width of one index, in bytes
+        """
+    @staticmethod
+    @typing.overload
+    def bytesPerIndexOf(resourceKVPs: collections.abc.Sequence[tuple[str, str]]) -> int:
+        """
+        How many bytes each index of an index buffer takes, as its resource `section`_ declares it: its first ``format``, read as
+        the overload taking a format reads it; 4 for a resource with no ``format``
+        
+        .. code-block:: python
+        
+            IbFile.bytesPerIndexOf(iniFile.resourceKVPs("ResourceBodyIB") or [])
+        
+        Parameters
+        ----------
+        resourceKVPs: List[Tuple[:class:`str`, :class:`str`]]
+            The `KVPs`_ of the index buffer's resource `section`_, eg. from :meth:`IniFile.resourceKVPs`
+        
+        Returns
+        -------
+        :class:`int`
+            The width of one index, in bytes
+        """
+    @staticmethod
     def remapDrawRange(indexCount: typing.SupportsInt | typing.SupportsIndex, firstIndex: typing.SupportsInt | typing.SupportsIndex, keptTriangleIds: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> tuple[int, int]:
         """
         A draw range of an index buffer, moved onto a copy of it that keeps only some of its triangles
@@ -18688,6 +18741,27 @@ class IniFile:
         -------
         :class:`str`
             The `section`_'s name, as declared
+        """
+    def resourcePath(self, binding: str, elsewhere: collections.abc.Sequence[tuple[str, collections.abc.Sequence[tuple[str, str]]]] = []) -> str | None:
+        """
+        The file the resource a binding names reads (its ``filename``), as an absolute path from this file's folder -- the
+        resource found as :meth:`resourceKVPs` finds it. ``None`` for no binding, ``null``, a resource neither here nor in
+        'elsewhere', or one with no ``filename``. Whether the file is on disk is not asked
+        
+        Parameters
+        ----------
+        binding: :class:`str`
+            The value of the binding, eg. ``ResourceBodyIB`` or ``ref ResourceBodyIB``
+        
+        elsewhere: List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]
+            Resources declared somewhere other than this file's text :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``[]``
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The file's absolute path
         """
     def sectionGraph(self, root: str) -> IniSectionGraph:
         """
@@ -34639,9 +34713,24 @@ class VGComponentSpec:
         unchanged :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``0``, no overlap
+    
+    splitGroups: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]
+        See :attr:`splitGroups` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``{}``
+    
+    mirroredIbs: List[:class:`int`]
+        See :attr:`mirroredIbs` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[]``
+    
+    mirrorBackedReach: :class:`float`
+        See :attr:`mirrorBackedReach` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``0``
         
     """
-    def __init__(self, name: str, remap: typing.Any = None, secondary: typing.Any = None, negativeIndex: bool = False, claimShare: typing.SupportsFloat | typing.SupportsIndex = 0.0, overlapRings: typing.SupportsInt | typing.SupportsIndex = 0) -> None:
+    def __init__(self, name: str, remap: typing.Any = None, secondary: typing.Any = None, negativeIndex: bool = False, claimShare: typing.SupportsFloat | typing.SupportsIndex = 0.0, overlapRings: typing.SupportsInt | typing.SupportsIndex = 0, splitGroups: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsFloat | typing.SupportsIndex]]] = {}, mirroredIbs: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex] = [], mirrorBackedReach: typing.SupportsFloat | typing.SupportsIndex = 0.0) -> None:
         ...
     @property
     def claimShare(self) -> float:
@@ -35982,9 +36071,91 @@ class VGSplitGroupResource(IniGroupedResource, RemapIniResourceMixin):
         Whether the group is ready to be fixed :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``True``
+    
+    ibBytesPerIndex: Dict[:class:`str`, :class:`int`]
+        See :attr:`ibBytesPerIndex` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``{}``
+    
+    pushAway: List[:class:`VGPushAway`]
+        See :attr:`pushAway` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[]``
+    
+    mirrorLineEdit: Optional[Callable[[:class:`bytes`], :class:`bytes`]]
+        See :attr:`mirrorLineEdit` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    mirrorOffset: :class:`float`
+        See :attr:`mirrorOffset` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``0``
+    
+    mirrorBackUV: :class:`bool`
+        See :attr:`mirrorBackUV` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
+    innerOutline: Optional[:class:`InnerLayerOutline`]
+        See :attr:`innerOutline` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    innerOutlineIbs: List[:class:`int`]
+        See :attr:`innerOutlineIbs` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``[]``
         
     """
-    def __init__(self, name: str, resources: typing.Any = None, component: str = '', specs: typing.Any = None, ibPaths: typing.Any = None, texcoordLineEdit: typing.Any = None, positionLineEdit: typing.Any = None, fixFunc: collections.abc.Callable[[IniGroupedResource], bool] | None = None, isBuilt: bool = True) -> None:
+    @staticmethod
+    def keptVertices(iniFile: ..., component: str) -> int | None:
+        """
+        How many vertices a component keeps: the most any of the file's split groups for it keeps (:meth:`IniFile.getGroupedResources`,
+        each one's :meth:`split` computed without writing it). ``None`` when the file has no such group, or none of them can be
+        split yet (eg. its blend is a download not fetched yet)
+        
+        Parameters
+        ----------
+        iniFile: :class:`IniFile`
+            The .ini file whose groups are read
+        
+        component: :class:`str`
+            The component split for
+        
+        Returns
+        -------
+        Optional[:class:`int`]
+            The number of vertices
+        """
+    @staticmethod
+    def remapDrawRange(iniFile: ..., component: str, ibPath: str, value: str) -> str:
+        """
+        A numbered draw of the mod's (``drawindexed = <count>, <first>, ...``, eg. a toggled part) moved onto a component's split
+        index buffer: the first of the file's split groups for the component that splits the index buffer 'ibPath' gives the
+        triangles it keeps (:meth:`IbFile.remapDrawRange`). Every field after the first two is kept as written. Returned
+        unchanged when 'value' is no numbered draw (eg. ``auto``) or no group splits that index buffer
+        
+        Parameters
+        ----------
+        iniFile: :class:`IniFile`
+            The .ini file whose groups are read
+        
+        component: :class:`str`
+            The component split for
+        
+        ibPath: :class:`str`
+            The absolute path of the index buffer the draw reads, eg. from :meth:`IniFile.resourcePath`
+        
+        value: :class:`str`
+            The value of the ``drawindexed``
+        
+        Returns
+        -------
+        :class:`str`
+            The draw's value on the split index buffer
+        """
+    def __init__(self, name: str, resources: typing.Any = None, component: str = '', specs: typing.Any = None, ibPaths: typing.Any = None, texcoordLineEdit: typing.Any = None, positionLineEdit: typing.Any = None, fixFunc: collections.abc.Callable[[IniGroupedResource], bool] | None = None, isBuilt: bool = True, ibBytesPerIndex: collections.abc.Mapping[str, typing.SupportsInt | typing.SupportsIndex] = {}, pushAway: collections.abc.Sequence[VGPushAway] = [], mirrorLineEdit: typing.Any = None, mirrorOffset: typing.SupportsFloat | typing.SupportsIndex = 0.0, mirrorBackUV: bool = False, innerOutline: FixRaidenBoss2.core.InnerLayerOutline | None = None, innerOutlineIbs: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex] = []) -> None:
         ...
     def split(self) -> FixRaidenBoss2.core.VGComponentBuffers | None:
         """

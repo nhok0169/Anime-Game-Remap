@@ -1355,6 +1355,14 @@ Returns
 -------
 List[Tuple[:class:`str`, :class:`str`]]
     ``(hash type, object kind)`` pairs, eg. ``("position_vb", "position")``
+        )doc")
+       .def_static("ibHashKey", &AGRC::GIMIParser::ibHashKey, R"doc(
+:class:`str`: The hash type of a GI mesh's index buffer, ``ib``: the key of its row in the hash data table, and the first
+of :meth:`hashObjects`
+        )doc")
+       .def_static("faceDiffuseHashKey", &AGRC::GIMIParser::faceDiffuseHashKey, R"doc(
+:class:`str`: The hash type of a GI character's face diffuse, ``tex_face_diffuse``: the key of its row in the hash data
+table. A fix swaps the face's registers by it
         )doc");
     (void)m;
 }

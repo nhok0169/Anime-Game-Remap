@@ -300,6 +300,16 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The one group the FIRST entry of ef edits applies in, instead of each entry in the group of its own index -- an
+             edit on the graphs of one ``.ini`` file alone (eg. the file one source object is split into), written without
+             an empty entry for each group before it. Ignored when ef everyGroup is set. **Default**: ``std::nullopt``
+             @endrst
+             */
+            std::optional<long long> group;
+
+            /**
+             * @brief
+             @rst
              Objects a graph of any of which, in ANY group, is what lets the edit run: nothing is edited when no group holds
              one -- eg. a parser's marker graph for something only some mods have, so a list that is the same for every mod
              edits only those. As :cpp:member:`GraphCreate::onlyWith`. Empty (the default) always runs

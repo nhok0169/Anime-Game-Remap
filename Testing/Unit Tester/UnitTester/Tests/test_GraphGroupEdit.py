@@ -195,3 +195,50 @@ class GraphGroupEditTest(BaseUnitTest):
         edit.edit(graphGroups, None)
 
         self.compareList(self._entries(graph), [("a", "1"), ("b", "2"), ("late", "1")])
+
+
+    # ================================================
+    # ===================== group =====================
+
+    def _makeThreeGroups(self):
+        graphs = [FRB.IniSectionGraph({"Root": FRB.IfTemplate([FRB.IfContentPart({"a": [(0, "1")]}, 0)], name = "Root")}, ["Root"])
+                  for _ in range(3)]
+        return [FRB.IniGraphGroup({("comp", "obj"): graph}) for graph in graphs], graphs
+
+    def test_group_defaultNone(self):
+        self.assertIsNone(FRB.GraphGroupEdit([]).group)
+        self.assertEqual(FRB.GraphGroupEdit([], group = 2).group, 2)
+
+    def test_edit_group_firstEntryInThatGroupAlone(self):
+        graphGroups, graphs = self._makeThreeGroups()
+
+        FRB.GraphGroupEdit([{("comp", "obj"): [FRB.RegAdd([("c", "3")])]}], group = 1).edit(graphGroups, None)
+
+        self.compareList(self._entries(graphs[0]), [("a", "1")])
+        self.compareList(self._entries(graphs[1]), [("a", "1"), ("c", "3")])
+        self.compareList(self._entries(graphs[2]), [("a", "1")])
+
+    def test_edit_group_laterEntriesIgnored(self):
+        graphGroups, graphs = self._makeThreeGroups()
+
+        FRB.GraphGroupEdit([{("comp", "obj"): [FRB.RegAdd([("c", "3")])]},
+                            {("comp", "obj"): [FRB.RegAdd([("d", "4")])]}], group = 0).edit(graphGroups, None)
+
+        self.compareList(self._entries(graphs[0]), [("a", "1"), ("c", "3")])
+        self.compareList(self._entries(graphs[1]), [("a", "1")])
+
+    def test_edit_group_pastTheLastGroup_editsNothing(self):
+        graphGroups, graphs = self._makeThreeGroups()
+
+        FRB.GraphGroupEdit([{("comp", "obj"): [FRB.RegAdd([("c", "3")])]}], group = 5).edit(graphGroups, None)
+
+        for graph in graphs:
+            self.compareList(self._entries(graph), [("a", "1")])
+
+    def test_edit_everyGroup_winsOverGroup(self):
+        graphGroups, graphs = self._makeThreeGroups()
+
+        FRB.GraphGroupEdit([{("comp", "obj"): [FRB.RegAdd([("c", "3")])]}], everyGroup = True, group = 1).edit(graphGroups, None)
+
+        for graph in graphs:
+            self.compareList(self._entries(graph), [("a", "1"), ("c", "3")])

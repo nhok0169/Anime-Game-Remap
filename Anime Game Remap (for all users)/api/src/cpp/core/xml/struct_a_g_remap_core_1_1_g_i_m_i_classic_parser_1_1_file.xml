@@ -231,14 +231,15 @@ the mod object is ``(component, obj)``. Empty for a classic character, whose obj
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-The texture object it stands for, ``(component, tex_&lt;slot&gt;_&lt;role&gt;)`` -- a texture of a skin of several
-components (:cpp:member:`Table::components`), whose slot may draw with another slot&apos;s textures. Empty
-otherwise
+The texture object it stands for -- the hash object a recolour of it overrides: ``(component,
+tex_&lt;slot&gt;_&lt;role&gt;)`` for a texture of a skin of several components (:cpp:member:`Table::components`), whose
+slot may draw with another slot&apos;s textures; ``(&quot;&quot;, tex_&lt;obj&gt;_&lt;role&gt;)`` for a drawn object&apos;s texture. Empty
+for a buffer or an index buffer
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="122" column="27" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="122" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="123" column="27" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="123" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a91d24924bbd8f7c2fca634fdb37c8d67" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt;&gt; &gt;</type>
@@ -257,7 +258,7 @@ role with. Empty for a file only downloaded
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="132" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="132" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="133" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="133" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -274,7 +275,7 @@ role with. Empty for a file only downloaded
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="137" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="175" bodyend="177"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="138" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="168" bodyend="170"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a88dc55b799b902213ba413e8a5086987" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -289,7 +290,7 @@ role with. Empty for a file only downloaded
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="142" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="180" bodyend="182"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="143" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="173" bodyend="175"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aad9fe9feb46355f480c58c073ecc2b27" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -304,7 +305,7 @@ role with. Empty for a file only downloaded
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="147" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="185" bodyend="187"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="148" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="178" bodyend="180"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a3b09198a2001006a1940cb42fd7f2929" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -335,7 +336,7 @@ The resource the parser references it by, and the fix declares it as: ``Resource
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="157" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="190" bodyend="192"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="158" column="29" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="183" bodyend="185"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -346,7 +347,7 @@ One of the game&apos;s own files a mod may leave out: where the parser reference
 from (``Data/Mod Downloads/GI/&lt;folder&gt;/&lt;version&gt;/&lt;prefix&gt;&lt;file&gt;&lt;ext&gt;``)
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="78" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="78" bodyend="158"/>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="78" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="78" bodyend="159"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1a91d24924bbd8f7c2fca634fdb37c8d67" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::File</scope><name>bindings</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_file_1aa21bf9fa160c4716f1c6f68a238dbd38" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::File</scope><name>component</name></member>

@@ -27,7 +27,7 @@
         <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::hiddenObjs</qualifiedname>
         <initializer>= {<ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1acddc01693fc7d5b81680d24e34e68f23" kindref="member">GIMISteps::FaceObj</ref>}</initializer>
         <briefdescription>
-<para>the objects whose own <computeroutput>sections</computeroutput>_ the fix comments out, its copy replacing them (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1a4d9123ab804410bcd9ce99afcc4580e2" kindref="member">GIMIFixer::hiddenModObjs</ref></computeroutput>) </para>
+<para>the objects whose own <computeroutput>sections</computeroutput>_ the fix comments out, its copy replacing them (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1aca8d406492a7585fbb8aadc435921264" kindref="member">MigotoFixer::hiddenModObjs</ref></computeroutput>) </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -42,7 +42,7 @@
         <name>copyPreamble</name>
         <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::copyPreamble</qualifiedname>
         <briefdescription>
-<para>what a generated copy of the <computeroutput>.ini</computeroutput> opens with (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1ab7ebcd6914b22794cef0bb9f2027d854" kindref="member">GIMIFixer::copyPreamble</ref></computeroutput>) </para>
+<para>what a generated copy of the <computeroutput>.ini</computeroutput> opens with (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1ac61185921a788bc150acaae6401bd01d" kindref="member">MigotoFixer::copyPreamble</ref></computeroutput>) </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -420,7 +420,7 @@ for eight skins. Empty for any other fix
         <argsstring></argsstring>
         <name>faceReg</name>
         <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::faceReg</qualifiedname>
-        <initializer>= <ref refid="class_a_g_remap_core_1_1_template_fixer_1ae30d3b2ae4b2f550e2f069dad3b9f825" kindref="member">TemplateFixer::faceDiffuseReg</ref>()</initializer>
+        <initializer>= <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af9c4692369a179c5710ad65010eec76f" kindref="member">GIMIFixer::faceDiffuseReg</ref>()</initializer>
         <briefdescription>
 <para>where the target reads the face diffuse </para>
         </briefdescription>

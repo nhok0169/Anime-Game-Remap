@@ -20,124 +20,57 @@
 #include <utility>
 #include <vector>
 
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h"
-#include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 
 
 namespace AGRemapCore {
     namespace {
-        using Parser = MigotoParser<>;
-        using Classifier = Parser::Classifier;
-        using ModObj = Parser::ModObj;
+        using Classifier = GIMIParser::Classifier;
+        using ModObj = GIMIParser::ModObj;
+        using Section = GIMIParser::Section;
+        using ContentPart = GIMIParser::ContentPart;
 
-        // The last index column of a Hashes row for an index buffer / a blend vertex buffer.
-        // Spelled as literals for the same reason HashToModObjData.cpp spells them that way: these
-        // are keys *of the hash data table*, not .ini register names, so IniKeywords::Ib would be
-        // the wrong constant even though it happens to hold the same characters.
-        const std::string IbHashKey = "ib";
+        // Raiden's drawn objects (one ib, three index windows), her blend and her face
+        const std::vector<ModObj> Drawn = {{"", "head"}, {"", "body"}, {"", "dress"}};
+        const ModObj Blend{"", GIMISteps::BlendObj};
+        const ModObj Face{"", GIMISteps::FaceObj};
         const std::string BlendHashKey = "blend_vb";
-
-        // The face's own diffuse, classified by a hash of its own. It draws nothing and has no
-        // index; it exists as a mod object purely so the fix can reach the TEXTURES its graph
-        // points at -- see the fixer, which collects that graph's ps-t0 and makes the blush mask
-        // in the alpha channel transparent.
-        const std::string FaceDiffuseHashKey = "tex_face_diffuse";
-
-        /**
-         * A MigotoParser that owns both the context it reads through and the classifier it
-         * classifies with. MigotoParser holds a bare Context* and stores its ObjTargetFuncs as
-         * std::functions, so something has to keep both alive for exactly as long as the parser --
-         * and a Factory hands back only the parser. Same shape (and same member-ordering reason)
-         * as IniParseBuilder.cpp's own OwnedContextMigotoParser, plus the classifier.
-         */
-        class ObjClassifiedMigotoParser: public Parser {
-            public:
-                ObjClassifiedMigotoParser(IniFile* iniFile, std::optional<int> modTypeId, std::vector<ModObj> modObjs,
-                                         std::unordered_map<std::string, ModObj> hashKeyOnlyToModObj,
-                                         std::unordered_map<std::string, Classifier::IndexModObjs> indexKeyToModObj):
-                    Parser(nullptr, std::move(modObjs)), ctx_(iniFile, modTypeId) {
-                    this->setCtx(&ctx_);
-
-                    // See OwnedContextMigotoParser's own note: a fixer takes its .ini file from
-                    // parser->getIniFile(), which MigotoParser's constructor never sets.
-                    this->setIniFile(iniFile);
-
-                    // One section may belong to several mod objects. 3dmigoto reads only the FIRST
-                    // hash/match_first_index pair in a section and applies it to every branch,
-                    // ignoring its own if/else grammar -- so a section that spells out a different
-                    // pair per branch does not actually cycle mod objects the way its author
-                    // intended. Attributing such a section to every object it names is what a
-                    // reader expects, and costs nothing in practice: nobody writes that structure,
-                    // because anyone who tries hits the same 3dmigoto bug and stops.
-                    //
-                    // Set here rather than passed positionally so the arguments this factory does
-                    // NOT care about (downloads, commandEdits, makeGlobalGraph) do not have to be
-                    // spelled out just to reach this one -- same reason objTargetFuncs is assigned
-                    // below rather than handed to the constructor.
-                    this->disjointModObjs = false;
-
-                    // The asset tables are borrowed from the ModType the .ini file was classified
-                    // as, which outlives every parser built over it.
-                    classifier_ = std::make_unique<Classifier>(
-                        std::move(hashKeyOnlyToModObj), ctx_.modTypeHashes(),
-                        std::move(indexKeyToModObj), ctx_.modTypeIndices(), ctx_.version());
-
-                    Classifier* classifier = classifier_.get();
-                    this->objTargetFuncs.emplace_back(
-                        [classifier](Parser&, const std::string& sectionName, Section* section, bool,
-                                      ContentPart*, const Colouring* kvps) {
-                            // kvps is null whenever the parser is not tracking KVPs, which is the
-                            // one case this strategy cannot answer -- there is nothing to match a
-                            // hash or a first index against.
-                            if (kvps == nullptr) {
-                                return std::vector<ModObj>();
-                            }
-
-                            return classifier->classify(sectionName, section, *kvps);
-                        });
-                }
-
-            private:
-                IniFileParseContext ctx_;
-                std::unique_ptr<Classifier> classifier_;
-        };
     }
 
+
+    /*
+     * Raiden's parser (the same as Tools/Misc/Prototypes/raidenList.py's): a GIMIParser whose classifier files a section by
+     * her ib's index windows (head, body, dress), her blend's hash and her face diffuse's hash, and no command edits. One
+     * section may name several objects (disjointModObjs is off): a mod drawing her whole ib in one section is all three
+     */
     IniParseBuilder::Factory IniParseBuilderFuncs::raiden6_1() {
-        // Built once and captured, not rebuilt per .ini file: the mapping is pure data, and every
-        // parser this factory makes wants the identical copy.
-        //
-        // Two kinds of mod object, told apart two different ways:
-        //
-        //  * head/body/dress all draw from the same 'ib', so a hash alone cannot separate them --
-        //    each is keyed by the last two index columns of its own Indices row, (component,
-        //    object), which for Raiden is exactly the mod object itself
-        //  * blend is the Blend.buf the fix remaps, and its 'blend_vb' hash names it outright --
-        //    no index needed, so it goes in the hash-only mapping instead
-        //  * face is the same shape as blend -- named outright by 'tex_face_diffuse' -- and is
-        //    tracked for its textures rather than its geometry
-        const std::vector<ModObj> ibModObjs = {{"", "head"}, {"", "body"}, {"", "dress"}};
-        const ModObj blendModObj{"", "blend"};
-        const ModObj faceModObj{"", "face"};
+        return [](IniFile* iniFile, std::optional<int> modTypeId) {
+            std::vector<ModObj> objs = Drawn;
+            objs.push_back(Blend);
+            objs.push_back(Face);
 
-        std::vector<ModObj> modObjs = ibModObjs;
-        modObjs.push_back(blendModObj);
-        modObjs.push_back(faceModObj);
+            auto parser = std::make_shared<GIMIParser>(iniFile, modTypeId, objs);
+            parser->disjointModObjs = false;
 
-        Classifier::IndexModObjs indexModObjs;
-        for (const ModObj& modObj : ibModObjs) {
-            indexModObjs.emplace(Classifier::IndexKey(modObj.first, modObj.second), modObj);
-        }
-
-        const std::unordered_map<std::string, ModObj> hashKeyOnlyToModObj = {{BlendHashKey, blendModObj},
-                                                                              {FaceDiffuseHashKey, faceModObj}};
-        const std::unordered_map<std::string, Classifier::IndexModObjs> indexKeyToModObj = {{IbHashKey, std::move(indexModObjs)}};
-
-        return [modObjs, hashKeyOnlyToModObj, indexKeyToModObj](IniFile* iniFile, std::optional<int> modTypeId) {
-            return std::make_shared<ObjClassifiedMigotoParser>(iniFile, modTypeId, modObjs, hashKeyOnlyToModObj,
-                                                              indexKeyToModObj);
+            Classifier::IndexModObjs windows;
+            for (const ModObj& obj : Drawn) {
+                windows.emplace(Classifier::IndexKey(obj.first, obj.second), obj);
+            }
+            IniParseContext<>* ctx = parser->ctx();
+            Classifier* classifier = &parser->ownClassifier(std::make_unique<Classifier>(
+                std::unordered_map<std::string, ModObj>{{BlendHashKey, Blend}, {GIMIParser::faceDiffuseHashKey(), Face}},
+                ctx->modTypeHashes(),
+                std::unordered_map<std::string, Classifier::IndexModObjs>{{GIMIParser::ibHashKey(), std::move(windows)}},
+                ctx->modTypeIndices(), ctx->version()));
+            parser->objTargetFuncs.emplace_back([classifier](MigotoParser<>&, const std::string& name, Section* section, bool,
+                                                             ContentPart*, const GIMIParser::Colouring* kvps) {
+                return kvps == nullptr ? std::vector<ModObj>() : classifier->classify(name, section, *kvps);
+            });
+            return std::shared_ptr<BaseIniParser<>>(parser);
         };
     }
 

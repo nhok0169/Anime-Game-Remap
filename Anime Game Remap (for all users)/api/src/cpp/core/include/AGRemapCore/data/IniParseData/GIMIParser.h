@@ -74,6 +74,24 @@ namespace AGRemapCore {
              * @return ``(hash type, object kind)`` pairs, eg. ``("position_vb", "position")``
              */
             static const std::vector<std::pair<std::string, std::string>>& hashObjects();
+
+            /**
+             * @brief
+             @rst
+             The hash type of a GI mesh's index buffer, ``ib``: the key of its row in the hash data table
+             (:cpp:func:`Data::getHashDataRows`), and the first of #hashObjects
+             @endrst
+             */
+            static const std::string& ibHashKey();
+
+            /**
+             * @brief
+             @rst
+             The hash type of a GI character's face diffuse, ``tex_face_diffuse``: the key of its row in the hash data
+             table (:cpp:func:`Data::getHashDataRows`). A fix swaps the face's registers by it
+             @endrst
+             */
+            static const std::string& faceDiffuseHashKey();
     };
 }
 

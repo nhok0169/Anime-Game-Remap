@@ -124,7 +124,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              The ``drawindexed`` ranges more than 'share' of whose distinct vertices land on texels 'test' accepts
-             (ef count), in the order given
+             (#count), in the order given
              @endrst
              *
              * @param ranges The ranges, each ``(index count, first index)``
@@ -138,6 +138,37 @@ namespace AGRemapCore {
             std::vector<std::pair<long long, long long>> coveredRanges(const std::vector<std::pair<long long, long long>>& ranges,
                                                                        long long width, long long height, const TexelTest& test,
                                                                        double share) const;
+
+            /**
+             * @brief
+             @rst
+             The ``drawindexed`` values of 'draws' that a mask marks: more than half of the range's distinct vertices
+             land, at their first UV, on a texel of 'mask' whose red is from 'low' to 'high' (#count). Read off the
+             mesh's files: the index list of 'ib' and the UVs of 'texcoord', each vertex laid out as 'texcoordLayout'
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             Nothing is marked when a file is not given or cannot be read, or when the elements of 'texcoordLayout' do
+             not add up to 'texcoordStride' (the mod's texcoord is not laid out as given). A value that is not a
+             ``drawindexed`` range (:cpp:func:`IniParseData::drawRangeOf`) is never marked
+             @endrst
+             *
+             * @param ib The mesh's index buffer
+             * @param ibBytesPerIndex How many bytes each of its indices takes
+             * @param texcoord The mesh's texcoord buffer
+             * @param texcoordStride How many bytes each vertex takes in 'texcoord'
+             * @param texcoordLayout Each element of a vertex in 'texcoord', in order, as ``(semantic, format)``
+             * @param mask The mask texture
+             * @param draws The ``drawindexed`` values to test
+             * @param low The lowest red a marked texel has
+             * @param high The highest red a marked texel has
+             * @param uvElement The semantic of the element holding the UV. **Default**: ``TEXCOORD``
+             *
+             * @return The marked values of 'draws', stripped, in the order given, each once
+             */
+            static std::vector<std::string> markedDraws(const std::string& ib, std::size_t ibBytesPerIndex, const std::string& texcoord,
+                                                        int texcoordStride, const std::vector<std::pair<std::string, std::string>>& texcoordLayout,
+                                                        const std::string& mask, const std::vector<std::string>& draws, int low, int high,
+                                                        const std::string& uvElement = "TEXCOORD");
 
             /**
              * @brief

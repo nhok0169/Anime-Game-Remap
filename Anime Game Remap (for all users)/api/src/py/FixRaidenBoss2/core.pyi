@@ -7061,6 +7061,56 @@ class DrawUVCoverage:
             For each triangle, the number of its piece, from 0, in the order the pieces are first met
         """
     @staticmethod
+    def markedDraws(ib: str, ibBytesPerIndex: typing.SupportsInt | typing.SupportsIndex, texcoord: str, texcoordStride: typing.SupportsInt | typing.SupportsIndex, texcoordLayout: collections.abc.Sequence[tuple[str, str]], mask: str, draws: collections.abc.Sequence[str], low: typing.SupportsInt | typing.SupportsIndex, high: typing.SupportsInt | typing.SupportsIndex, uvElement: str = 'TEXCOORD') -> list[str]:
+        """
+        The ``drawindexed`` values of 'draws' that a mask marks: more than half of the range's distinct vertices land, at their
+        first UV, on a texel of 'mask' whose red is from 'low' to 'high' (:meth:`count`). Read off the mesh's files: the index list
+        of 'ib' and the UVs of 'texcoord', each vertex laid out as 'texcoordLayout'
+        
+        Nothing is marked when a file is not given or cannot be read, or when the elements of 'texcoordLayout' do not add up to
+        'texcoordStride' (the mod's texcoord is not laid out as given). A value that is not a ``drawindexed`` range
+        (:meth:`IniParseData.drawRangeOf`) is never marked
+        
+        Parameters
+        ----------
+        ib: :class:`str`
+            The mesh's index buffer
+        
+        ibBytesPerIndex: :class:`int`
+            How many bytes each of its indices takes
+        
+        texcoord: :class:`str`
+            The mesh's texcoord buffer
+        
+        texcoordStride: :class:`int`
+            How many bytes each vertex takes in 'texcoord'
+        
+        texcoordLayout: List[Tuple[:class:`str`, :class:`str`]]
+            Each element of a vertex in 'texcoord', in order, as ``(semantic, format)``
+        
+        mask: :class:`str`
+            The mask texture
+        
+        draws: List[:class:`str`]
+            The ``drawindexed`` values to test
+        
+        low: :class:`int`
+            The lowest red a marked texel has
+        
+        high: :class:`int`
+            The highest red a marked texel has
+        
+        uvElement: :class:`str`
+            The semantic of the element holding the UV :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``"TEXCOORD"``
+        
+        Returns
+        -------
+        List[:class:`str`]
+            The marked values of 'draws', stripped, in the order given, each once
+        """
+    @staticmethod
     def ofMesh(indexFile: str, texcoordFile: str, vertices: typing.SupportsInt | typing.SupportsIndex) -> DrawUVCoverage:
         """
         The coverage of a mesh read off its files: the index list of 'indexFile' (:class:`IbFile`), and the first U and V of
@@ -8254,10 +8304,11 @@ class GIMIClassicFixer:
     class Component:
         """
         
-        One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`)
+        One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`). Every other field may
+        be given as a keyword argument
             
         """
-        def __init__(self, name: str = '', modTypeName: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0, slots: collections.abc.Sequence[GIMIClassicFixer.Slot] = [], offset: FixRaidenBoss2.core.GIMIClassicFixer.Offset | None = None) -> None:
+        def __init__(self, name: str = '', modTypeName: str = '', vertexCount: typing.SupportsInt | typing.SupportsIndex = 0, slots: collections.abc.Sequence[GIMIClassicFixer.Slot] = [], offset: FixRaidenBoss2.core.GIMIClassicFixer.Offset | None = None, **kwargs) -> None:
             ...
         @property
         def modTypeName(self) -> str:
@@ -8477,10 +8528,10 @@ class GIMIClassicFixer:
         """
         
         One slot of a component of a skin, and the target object it is drawn through -- a second slot onto one object is drawn
-        from a copy of the .ini
+        from a copy of the .ini. Every other field may be given as a keyword argument
             
         """
-        def __init__(self, name: str = '', target: str = '') -> None:
+        def __init__(self, name: str = '', target: str = '', **kwargs) -> None:
             ...
         @property
         def name(self) -> str:
@@ -8527,9 +8578,17 @@ class GIMIClassicFixer:
         
         One component of a skin a classic character is SPLIT onto (see :attr:`GIMIClassicFixer.Table.splitInto`). It draws every
         source object it keeps a triangle of, which the split decides off the mod's own files
+        
+        Every parameter sets the attribute of its name; each past ``objSlots`` is keyword-only in spirit (pass it by name)
+        
+        .. code-block:: python
+        
+            GIMIClassicFixer.SplitComponent("Main", "YaoyaoBambooMain", "Head", "0", normalMap = True, face = True, texcoordStride = 12,
+                                            registers = ["ps-t0", "ps-t1", "ps-t2"], objSlots = {"body": ("Head", "43092")},
+                                            vgComponent = "", innerOutlineObjs = ["head"])
             
         """
-        def __init__(self, name: str = '', modTypeName: str = '', slot: str = '', index: str = '', negativeIndex: bool = False, normalMap: bool = False, face: bool = False, texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0, registers: collections.abc.Sequence[str] = [], objSlots: collections.abc.Mapping[str, tuple[str, str]] = {}) -> None:
+        def __init__(self, name: str = '', modTypeName: str = '', slot: str = '', index: str = '', negativeIndex: bool = False, normalMap: bool = False, face: bool = False, texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0, registers: collections.abc.Sequence[str] = [], objSlots: collections.abc.Mapping[str, tuple[str, str]] = {}, offset: FixRaidenBoss2.core.GIMIClassicFixer.Offset | None = None, standIns: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex] = {}, overlapRings: typing.SupportsInt | typing.SupportsIndex = 0, splitGroups: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsFloat | typing.SupportsIndex]]] = {}, pushAway: collections.abc.Sequence[...] = [], vgComponent: str | None = None, mirroredObjs: collections.abc.Sequence[str] = [], mirrorOffset: typing.SupportsFloat | typing.SupportsIndex = 0.004999999888241291, mirrorBackedReach: typing.SupportsFloat | typing.SupportsIndex = 0.0, mirrorBackUV: bool = False, innerOutlineObjs: collections.abc.Sequence[str] = [], dropTexFx: bool = False, seeThrough: typing.SupportsFloat | typing.SupportsIndex = 0.0) -> None:
             ...
         @property
         def dropTexFx(self) -> bool:
@@ -8720,10 +8779,11 @@ class GIMIClassicFixer:
         
         A classic fix's data table: where the source's drawn objects go, and the registers and textures that change on the way.
         Each field is what one step of :meth:`GIMIClassicFixer.fixer`'s list reads; an empty field makes its step change nothing.
-        A list field hands back a copy: assign a whole new list to change it
+        A list field hands back a copy: assign a whole new list to change it. Every field can be given to the constructor as a
+        keyword argument, eg. ``GIMIClassicFixer.Table(splitObjs = ["head", "body"], copyPreamble = "...")``
             
         """
-        def __init__(self) -> None:
+        def __init__(self, **kwargs) -> None:
             ...
         @property
         def bandObjs(self) -> list[str]:
@@ -9388,7 +9448,7 @@ class GIMIClassicParser:
         @property
         def texture(self) -> tuple[str, str]:
             """
-            Tuple[:class:`str`, :class:`str`]: The texture object it stands for, ``(component, tex_<slot>_<role>)`` -- a texture of a skin of several components, whose slot may draw with another slot's textures. Empty otherwise
+            Tuple[:class:`str`, :class:`str`]: The texture object it stands for -- the hash object a recolour of it overrides: ``(component, tex_<slot>_<role>)`` for a texture of a skin of several components, whose slot may draw with another slot's textures; ``("", tex_<obj>_<role>)`` for a drawn object's texture. Empty for a buffer or an index buffer
             """
         @texture.setter
         def texture(self, arg0: tuple[str, str]) -> None:
@@ -9493,10 +9553,11 @@ class GIMIClassicParser:
         """
         
         A classic character's data table: where its files are published, which objects it draws, and the few ways a
-        character's files differ from the usual set
+        character's files differ from the usual set. Every other field can be given to the constructor as a keyword argument, eg.
+        ``GIMIClassicParser.Table(..., bindRecolours = True)``
             
         """
-        def __init__(self, modTypeId: typing.SupportsInt | typing.SupportsIndex = 0, folder: str = '', version: str = '', prefix: str = '', drawnObjs: collections.abc.Sequence[str] = [], texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0) -> None:
+        def __init__(self, modTypeId: typing.SupportsInt | typing.SupportsIndex = 0, folder: str = '', version: str = '', prefix: str = '', drawnObjs: collections.abc.Sequence[str] = [], texcoordStride: typing.SupportsInt | typing.SupportsIndex = 0, **kwargs) -> None:
             ...
         @property
         def bindRecolours(self) -> bool:
@@ -9976,6 +10037,12 @@ class GIMIParser(MigotoParser):
             Whether any of them binds a :meth:`meshKeys` key
         """
     @staticmethod
+    def faceDiffuseHashKey() -> str:
+        """
+        :class:`str`: The hash type of a GI character's face diffuse, ``tex_face_diffuse``: the key of its row in the hash data
+        table. A fix swaps the face's registers by it
+        """
+    @staticmethod
     def hashObjects() -> list[tuple[str, str]]:
         """
         The hash type that names each of a GI mesh's shared objects on its own, in order: ``ib`` the shared draw call
@@ -9987,6 +10054,12 @@ class GIMIParser(MigotoParser):
         -------
         List[Tuple[:class:`str`, :class:`str`]]
             ``(hash type, object kind)`` pairs, eg. ``("position_vb", "position")``
+        """
+    @staticmethod
+    def ibHashKey() -> str:
+        """
+        :class:`str`: The hash type of a GI mesh's index buffer, ``ib``: the key of its row in the hash data table, and the first
+        of :meth:`hashObjects`
         """
     @staticmethod
     def meshKeys() -> list[str]:
@@ -12147,9 +12220,24 @@ class GraphGroupEdit(BaseIniGraphGroupEdit):
         See :attr:`onlyObjsIn` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``""``
+    
+    onlyWhen: :class:`str`
+        See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
+    
+    onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    group: Optional[:class:`int`]
+        See :attr:`group` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
-    def __init__(self, edits: typing.Any, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, keyFilters: typing.Any = None, everyGroup: bool = False, onlyWith: typing.Any = None, onlyWithout: typing.Any = None, onlyObjsIn: str = '', onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
+    def __init__(self, edits: typing.Any, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, keyFilters: typing.Any = None, everyGroup: bool = False, onlyWith: typing.Any = None, onlyWithout: typing.Any = None, onlyObjsIn: str = '', onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None, group: typing.SupportsInt | typing.SupportsIndex | None = None) -> None:
         ...
     def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
         """
@@ -12217,6 +12305,22 @@ class GraphGroupEdit(BaseIniGraphGroupEdit):
         """
     @everyGroup.setter
     def everyGroup(self, arg0: bool) -> None:
+        ...
+    @property
+    def group(self) -> int | None:
+        """
+        Optional[:class:`int`]: The one group the FIRST entry of :attr:`edits` (and of :attr:`keyFilters` / :attr:`keysToTrack`)
+        applies in, instead of each entry in the group of its own index -- an edit on the graphs of one .ini file alone (eg. the
+        file one source object is split into), written without an empty entry for each group before it. Ignored when
+        :attr:`everyGroup` is set. **Default**: ``None``
+        
+        .. code-block:: python
+        
+            # the slots of the second file alone
+            GraphGroupEdit([{("Bang", "A"): [RegRemove({"ps-t2": None})]}], group = 1)
+        """
+    @group.setter
+    def group(self, arg0: typing.SupportsInt | typing.SupportsIndex | None) -> None:
         ...
     @property
     def keyFilters(self) -> list:
@@ -30828,6 +30932,16 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
         See :attr:`perFileResTypes` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    onlyWhen: :class:`str`
+        See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
+    
+    onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
         
     """
     @staticmethod
@@ -30863,7 +30977,7 @@ class ResGroupCollect(BaseIniGraphGroupEdit):
         :class:`Z3Predicate`
             ``a`` AND ``b``
         """
-    def __init__(self, resGroupTypes: typing.Any, srcRegs: typing.Any, resEdits: typing.Any, groupedResBuilders: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, resGroupTypesSameTopology: bool = False, id: typing.Any = None, optionalResTypes: typing.Any = None, inputResTypes: typing.Any = None, perFileResTypes: typing.Any = None) -> None:
+    def __init__(self, resGroupTypes: typing.Any, srcRegs: typing.Any, resEdits: typing.Any, groupedResBuilders: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, resGroupTypesSameTopology: bool = False, id: typing.Any = None, optionalResTypes: typing.Any = None, inputResTypes: typing.Any = None, perFileResTypes: typing.Any = None, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
         ...
     def clear(self) -> None:
         """

@@ -166,7 +166,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="332" column="43" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2964" bodyend="2980"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="332" column="43" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2891" bodyend="2907"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a57edcedc7c6259bc9cd554337422fe41" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -189,7 +189,7 @@ The elements of a GI texcoord buffer of &apos;stride&apos; bytes a vertex, in or
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="342" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2955" bodyend="2961"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="342" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2882" bodyend="2888"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1ace31132c5a48d67ab3f39cf0e3e2c507" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref>(<ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref> &amp;<ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kindref="member">fixer</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref> steps)&gt;</type>
@@ -210,7 +210,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="350" column="34" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2983" bodyend="2991"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="350" column="34" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2910" bodyend="2918"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a60c9780e4b96bb1386ccbdb111864eaf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref></type>
@@ -229,7 +229,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="355" column="27" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2994" bodyend="3000"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="355" column="27" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2921" bodyend="2927"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a279ce32bd5d4c8e1e08f297347cd4070" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -248,7 +248,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="360" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="3003" bodyend="3013"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="360" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2930" bodyend="2940"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -279,7 +279,7 @@ declareDownloads  each game file in the parser&apos;s :cpp:member:`GIMIClassicPa
                   (:cpp:class:`ResRegCollect` + :cpp:class:`FileDownloadCreate`), then each resource in its
                   :cpp:member:`GIMIClassicParser::AdoptedRefsVar` (:cpp:class:`GraphCreate`)
 faceRows          what the mod writes for its face, each line with the ``if`` it sits under (:cpp:class:`GraphCollect`)
-faceMoves         whether the face&apos;s diffuse sits where GI 6.x reads its light map (:cpp:func:`TemplateFixer::faceMoves`)
+faceMoves         whether the face&apos;s diffuse sits where GI 6.x reads its light map (:cpp:func:`GIMIFixer::faceMoves`)
 split             each source object&apos;s graph moved to its targets (:cpp:class:`GraphGroupRemap`) -- when some source
                   object becomes another or several targets; otherwise it moves nothing
 blendRemap        the blend buffer onto the target&apos;s vertex groups (:cpp:class:`VGRemapBlendReplace`)
@@ -287,7 +287,7 @@ positionEdit      the position buffer through #Table::positionEdit (:cpp:class:`
 texEdit           one step per #Table::texEdits entry (:cpp:class:`TexReplace`)
 firstIndex        each target object&apos;s ``match_first_index``, the target&apos;s (:cpp:class:`RegNewVals`)
 removeRegs        #Table::removeRegs (:cpp:class:`RegRemove`)
-reflectionKeys    GIMI&apos;s old reflection keys (:cpp:func:`TemplateFixer::reflectionKeys`), off each drawn object
+reflectionKeys    GIMI&apos;s old reflection keys (:cpp:func:`GIMIFixer::reflectionKeys`), off each drawn object
 srcRemoveRegs     #Table::srcRemoveRegs, keyed by the source object a target came from
 removeFixCalls    the mod&apos;s own ``ORFix`` / ``NNFix`` calls and #Table::removeFixCallPaths (:cpp:class:`RegRemove`)
 remapRegs         #Table::remapRegs (:cpp:class:`RegRemap`)

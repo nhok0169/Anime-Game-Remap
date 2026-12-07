@@ -104,3 +104,71 @@ class SplitReadersTest(unittest.TestCase):
                                 onlyWhenKey = ("", "body"))
         self.assertEqual(gated.onlyWhen, "unkept Body")
         self.assertEqual(tuple(gated.onlyWhenKey), ("", "body"))
+
+    def test_resGroupCollect_onlyWhenAsConstructorArguments(self):
+        collect = FRB.ResGroupCollect([], {}, {}, {}, onlyWhen = "plainLayout", onlyWhenKey = ("", "head"))
+        self.assertEqual(collect.onlyWhen, "plainLayout")
+        self.assertEqual(tuple(collect.onlyWhenKey), ("", "head"))
+        self.assertEqual(FRB.ResGroupCollect([], {}, {}, {}).onlyWhen, "")
+
+    def test_classicFiles_textureObject(self):
+        P = FRB.GIMIClassicParser
+        table = P.Table(0, "Char", "4_0", "Char", ["head", "body"], 12)
+        table.objRegs = [P.ObjRegs("head", "ps-t1", "ps-t2", "ps-t0")]
+        textures = {(f.obj, f.role): tuple(f.texture) for f in P.files(table)}
+        self.assertEqual(textures[("head", "normalmap")], ("", "tex_head_normalmap"))
+        self.assertEqual(textures[("head", "diffuse")], ("", "tex_head_diffuse"))
+        self.assertEqual(textures[("body", "lightmap")], ("", "tex_body_lightmap"))
+        # a buffer or an index buffer stands for no texture
+        self.assertEqual(textures[("head", "ib")], ("", ""))
+        self.assertEqual(textures[("blend", "blend")], ("", ""))
+
+    def test_tables_everyFieldAsKeywordArgument(self):
+        P, F = FRB.GIMIClassicParser, FRB.GIMIClassicFixer
+        source = P.Table(0, "Char", "4_0", "Char", ["head", "body"], 20, bindRecolours = True, positionStride = 40)
+        self.assertEqual((source.folder, source.drawnObjs, source.texcoordStride), ("Char", ["head", "body"], 20))
+        self.assertTrue(source.bindRecolours)
+        self.assertEqual(source.positionStride, 40)
+
+        edit = lambda line: line
+        table = F.Table(splitObjs = ["head", "body"], hiddenObjs = set(), copyPreamble = "; merged", splitTexcoordLine = edit)
+        self.assertEqual(table.splitObjs, ["head", "body"])
+        self.assertEqual(len(table.hiddenObjs), 0)
+        self.assertEqual(table.copyPreamble, "; merged")
+        self.assertEqual(table.splitTexcoordLine(b"ab"), b"ab")
+        # with none given, the defaults
+        self.assertEqual(F.Table().splitObjs, [])
+        self.assertEqual(set(F.Table().hiddenObjs), {"face"})
+        # a keyword naming no field
+        with self.assertRaises(AttributeError):
+            F.Table(splitObject = ["head"])
+        with self.assertRaises(AttributeError):
+            P.Table(0, "Char", "4_0", "Char", [], 12, bindRecolour = True)
+
+    def test_splitComponent_everyFieldAsConstructorArgument(self):
+        F = FRB.GIMIClassicFixer
+        push = FRB.VGPushAway([0], [-1.0, 0.0, 0.0], 0.5)
+        component = F.SplitComponent("Main", "SkinMain", "Head", "0", normalMap = True, face = True, texcoordStride = 12,
+                                     registers = ["ps-t0"], objSlots = {"body": ("Head", "43092")}, standIns = {91: 0},
+                                     overlapRings = 2, splitGroups = {3: [(1, 0.6), (2, 0.4)]}, pushAway = [push], vgComponent = "",
+                                     mirroredObjs = ["dress"], mirrorOffset = 0.01, mirrorBackedReach = 0.02, mirrorBackUV = True,
+                                     innerOutlineObjs = ["head"], dropTexFx = True, seeThrough = 0.5)
+        self.assertEqual((component.name, component.slot, component.objSlots), ("Main", "Head", {"body": ("Head", "43092")}))
+        self.assertEqual(component.standIns, {91: 0})
+        self.assertEqual(component.overlapRings, 2)
+        self.assertEqual(component.splitGroups, {3: [(1, 0.6), (2, 0.4)]})
+        self.assertEqual(len(component.pushAway), 1)
+        self.assertEqual(component.vgComponent, "")
+        self.assertEqual(component.mirroredObjs, ["dress"])
+        self.assertAlmostEqual(component.mirrorOffset, 0.01)
+        self.assertAlmostEqual(component.mirrorBackedReach, 0.02)
+        self.assertTrue(component.mirrorBackUV and component.dropTexFx)
+        self.assertEqual(component.innerOutlineObjs, ["head"])
+        self.assertAlmostEqual(component.seeThrough, 0.5)
+
+        # the defaults are the struct's
+        plain = F.SplitComponent("Eye")
+        self.assertIsNone(plain.vgComponent)
+        self.assertIsNone(plain.offset)
+        self.assertAlmostEqual(plain.mirrorOffset, 0.005)
+        self.assertEqual((plain.standIns, plain.innerOutlineObjs, plain.seeThrough), ({}, [], 0.0))

@@ -11,9 +11,12 @@
 #   py -3 Tools/Misc/Diagnostics/listAB.py Tools/Misc/Prototypes/yelanList.py <mod folder> ... --processes
 #                                            compares it with the compiled fix (GIMIClassicFixer's componentList)
 #
-# Each skin list carries only the steps its pair's MODELS need. Yelan reads the plain layout (diffuse / light map at
-# ps-t0 / ps-t1, NNFix), and every one of her objects gets a slot, so this list has none of the normal-map target steps
-# (charlotteHurlockList.py) and no TexFx guard (neuvilletteMelusentList.py).
+# Every skin list carries the steps the compiled componentList gates on the MOD or the run: the TexFx guards (a mod
+# calling TexFx, on each object no slot lands on) and, where the pair carries a face, the face kept (`faceStays`). What
+# the pair's tables settle once -- whether the target reads a normal map (SOURCE_TABLE.targetNormalMap), whether a face
+# is carried (TABLE.faceReg) -- the list writes for its pair, and it refuses a target layout it was not written for.
+# Yelan reads the plain layout (diffuse / light map at ps-t0 / ps-t1, NNFix) and every one of her objects
+# gets a slot; her own steps are her light map bands.
 #
 
 import sys
@@ -21,7 +24,8 @@ import sys
 import FixRaidenBoss2 as FRB
 
 
-K, N, C, P = FRB.IniKeywords, FRB.IniNamingTools, FRB.GraphCollect, FRB.GIMIClassicParser
+K, N, C = FRB.IniKeywords, FRB.IniNamingTools, FRB.GraphCollect
+P, F = FRB.GIMIClassicParser, FRB.GIMIClassicFixer
 named = FRB.BaseIniGraphGroupEdit.named      # a step's name, the compiled list's (a decision is named after its variable)
 ROWS, FIX_ROWS = FRB.IniParseRows.Objs, "fixRows"
 # the objects every GI character shares: her buffers, her VertexLimitRaise section
@@ -38,32 +42,42 @@ SKIN, TARGET_TYPE = [next(t for t in FRB.CppGlobalModTypes.all() if t.name == na
 # her 5.7 frame analysis: a Body of three slots, and a Bang and an Eye the game draws with Body A's textures. A slot is
 # one draw of its component's ib, told apart by its match_first_index; normalMap: its shader reads one; a donor: the slot
 # whose textures it draws with. Her game files are published in GI/YelanTranquil/5_7
-TABLE = P.Table(SKIN.modTypeId, SOURCE, "5_7", SOURCE)
-TABLE.components = COMPONENTS = [
+SOURCE_TABLE = P.Table(SKIN.modTypeId, SOURCE, "5_7", SOURCE, components = [
     P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", True), P.Slot("B", "53631", True), P.Slot("C", "67374", False)]),
     P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", True, ("Body", "A"))]),
-    P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", False, ("Body", "A"))])]
+    P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", False, ("Body", "A"))])])
 
-# the target object each slot is drawn through, in her draw order (from the two frame analyses)
-SLOT_TARGETS = {("Body", "A"): "body", ("Body", "B"): "extra", ("Body", "C"): "dress", ("Bang", "A"): "head", ("Eye", "A"): "head"}
-TARGET_OBJS = ["head", "body", "dress", "extra"]
+# the pair's fix row: each slot onto the target object it is drawn through (from the two frame analyses)
+TABLE = F.Table(
+    components = [F.Component("Body", "YelanTranquilBody", 25954, [F.Slot("A", "body"), F.Slot("B", "extra"), F.Slot("C", "dress")]),
+                  F.Component("Bang", "YelanTranquilBang", 2256, [F.Slot("A", "head")]),
+                  F.Component("Eye", "YelanTranquilEye", 120, [F.Slot("A", "head")])],
+    # her light map bands onto Yelan's, each from the ORIGINAL alpha: skin 255 -> 121, white fur 0 -> 255 (where the
+    # diffuse is white fur), hair 115-128 -> 0 (where the diffuse is not skin); no guide (no download): the band stays
+    bands = [FRB.CppMaterialBandRemapFilter.Band(255, 121, FRB.CppMaterialBandRemapFilter.skinColoured),
+             FRB.CppMaterialBandRemapFilter.Band(0, 255, FRB.CppMaterialBandRemapFilter.whiteFurColoured),
+             FRB.CppMaterialBandRemapFilter.Band(115, 128, 0, FRB.CppMaterialBandRemapFilter.skinColoured, True)],
+    hiddenObjs = [],
+    copyPreamble = FRB.IniComments.GIMIObjMergerPreamble)
+COMPONENTS = SOURCE_TABLE.components
 
-# her light map bands onto Yelan's, each from the ORIGINAL alpha: skin 255 -> 121, white fur 0 -> 255 (where the diffuse
-# is white fur), hair 115-128 -> 0 (where the diffuse is not skin); no guide (no download): the band stays
-B = FRB.CppMaterialBandRemapFilter
-BANDS = B([B.Band(255, 121, B.skinColoured), B.Band(0, 255, B.whiteFurColoured), B.Band(115, 128, 0, B.skinColoured, True)],
-          passUnguided = False)
+# ======================================================================================= the names the rules talk about
+
+# the target object each slot is drawn through, and the target's objects in the order the slots reach them
+SLOT_TARGETS = {(c.name, s.name): s.target for c in TABLE.components for s in c.slots}
+TARGET_OBJS = list(dict.fromkeys(SLOT_TARGETS.values()))
+# her light map bands, as the filter that moves them
+BANDS = FRB.CppMaterialBandRemapFilter(TABLE.bands, passUnguided = False)
 
 # Yelan reads the plain layout: where her fix library reads each role, and how a slot in the normal-map layout is moved
 # onto it by position; a normal map in the plain layout sits at the register it leaves free
-TARGET_NORMAL = False
+TARGET_NORMAL = SOURCE_TABLE.targetNormalMap
+assert not TARGET_NORMAL, ("written for a target reading the plain layout: none of the normal-map target's steps "
+                           "(the plainFree shift, keepsOwnFixAt / addsFixAt) is in it")
 TEX_REGS = FRB.TexRegLayout.registers()
 TARGET_ROLES = FRB.TexRegLayout.fixLibraryRoles(TARGET_NORMAL)
 SHIFT = FRB.TexRegLayout.shift(FRB.TexRegLayout.fixLibraryRoles(True), TARGET_ROLES)
 PLAIN_FREE = FRB.TexRegLayout.plainFree()
-
-
-# ======================================================================================= the names the rules talk about
 
 FIRST = COMPONENTS[0]
 MOD_TYPE_OF = {c.name: c.modTypeName for c in COMPONENTS}
@@ -74,7 +88,7 @@ GAME_DRAW = [(FIRST.name, IB_OBJ), (FIRST.name, OTHER_OBJ)]   # her game's draw:
 
 # her game files (per slot its -- or its donor's -- textures and its ib, per component its buffers), and the texture
 # objects they stand for
-FILES = P.files(TABLE)
+FILES = P.files(SOURCE_TABLE)
 BUFFERS = [f for f in FILES if f.role in (BLEND_OBJ, POSITION_OBJ, TEXCOORD_OBJ)]
 TEXTURES = list(dict.fromkeys(f.texture for f in FILES if any(f.texture)))
 
@@ -98,7 +112,7 @@ def makeParser(iniFile, modTypeId):
     classifier = FRB.GIMISectionClassifier({}, SKIN.hashes, version = version,
         modTypeHashKeyToModObj = {c.modTypeName: {**{key: (c.name, kind) for key, kind in FRB.GIMIParser.hashObjects()},
                                                   **{t[1]: t for t in TEXTURES if t[0] == c.name},
-                                                  **({"tex_face_diffuse": FACE} if c.name == FIRST.name else {})} for c in COMPONENTS},
+                                                  **({FRB.GIMIParser.faceDiffuseHashKey(): FACE} if c.name == FIRST.name else {})} for c in COMPONENTS},
         literalIndexToModObj = {(c.name, IB_OBJ): {s.index: (c.name, s.name) for s in c.slots} for c in COMPONENTS})
 
     # A file's row is keyed (<component><object>, <role>) -- eg. ("BangA", "diffuse") -- by the steps that decide per file
@@ -200,14 +214,14 @@ def makeParser(iniFile, modTypeId):
         #   bound <row>: a texture row's lines -- her game file where fetched, then the mod's bindings, each under its `if`
         #   gameDraw: her game's draw (the first component's ib and vertex limit) where the mod draws her and writes none
         #   invented: the objects given a section carrying their identity: gameDraw, and (downloads on) those with files and no section
-        FRB.GraphVarApply(["files", "downloadsOn", "modBindings"], lambda files, on, bindings: {(f.component + f.obj, f.role)
+        FRB.GraphVarApply(["files", "downloadsOn", "modBindings"], lambda files, on, bindings: {P.fileKey(f)
                           for f in files if on and not any(C.covers([b]) for b in bindings.get((f.component + f.obj, f.role), ()))},
                           "fetched"),
         *[FRB.GraphVarApply(["files", "fetched", "regs", "modBindings"], lambda files, fetched, regs, bindings, file = file,
               key = (file.component + file.obj, file.role): next((C.templateOf(
-              ([C.Row.conditioned(file.reference(SOURCE), None, regs[key])] if key in fetched else []) + list(bindings.get(key, ())), z3)
-              for f in files if (f.component + f.obj, f.role) == key and (key in fetched or bindings.get(key))), None),
-              f"bound {file.component}{file.obj}/{file.role}")
+              ([C.Row.conditioned(file.reference(SOURCE), None, regs[key])] if P.fileKey(file) in fetched else []) + list(bindings.get(key, ())), z3)
+              for f in files if (f.component + f.obj, f.role) == key and (P.fileKey(file) in fetched or bindings.get(key))), None),
+              f"bound {P.fileKey(file)[0]}/{P.fileKey(file)[1]}")
           for file in FILES if any(file.texture)],
         FRB.GraphVarApply(["files", ROWS], lambda files, rows: {obj for obj in GAME_DRAW if files
                           and not C.rowsOf(rows, [obj])}, "gameDraw"),
@@ -227,10 +241,10 @@ def makeParser(iniFile, modTypeId):
               if f.perSection else
               FRB.RegFillMissing(f.reg, [(f.reg, f.reference(SOURCE))] + list(f.refKVPs), FRB.RegFillMissingMode.FillMissing,
                                  dependOnDownload = True, everyMissingPart = True)]}],
-              onlyWhen = "fetched", onlyWhenKey = (f.component + f.obj, f.role)))
+              onlyWhen = "fetched", onlyWhenKey = P.fileKey(f)))
           for f in FILES if not any(f.texture)],
         *[named("bind", FRB.GraphGroupEdit([{(f.component, f.obj): [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,
-                                                                    templateVariable = f"bound {f.component}{f.obj}/{f.role}")]}]))
+                                                                    templateVariable = f"bound {P.fileKey(f)[0]}/{P.fileKey(f)[1]}")]}]))
           for f in FILES if any(f.texture)]])
     return parser
 
@@ -241,9 +255,11 @@ def makeFixer(parser, toModName, modTypeId):
     iniFile = parser.iniFile
     z3, fromVersion, toVersion = iniFile.z3Ctx, iniFile.fromVersion, iniFile.toVersion
 
-    return FRB.GIMIFixer(parser, modsToFix = [toModName], copyPreamble = FRB.IniComments.GIMIObjMergerPreamble, graphGroupEdits = [
+    return FRB.GIMIFixer(parser, modsToFix = [toModName], copyPreamble = TABLE.copyPreamble,
+      hiddenModObjs = {("", obj) for obj in TABLE.hiddenObjs}, graphGroupEdits = [
         # ---- decisions
-        #   shifts: of the slots read in the normal-map layout, the ones moved by position (their names cannot be believed)
+        #   otherLayout: the slots read in the layout other than Yelan's (the normal-map one); shifts: of those, the
+        #     ones moved by position (their names cannot be believed)
         #   carriesNothing: no slot of hers is drawn here, and neither her face nor her position (a watcher) is matched
         #   downloads: the game files the parser fetched
         #   noBuffers: downloads off and no linked .ini binding them: the slots whose component binds no buffers here (all of
@@ -252,37 +268,48 @@ def makeFixer(parser, toModName, modTypeId):
         #   faceMoves: her face's diffuse sits on the light map's register (an older face), so the two swap
         #   watchers: the `$var = ...` lines of her later components' position sections, which go -- written into the
         #     first component's, which goes into every file
-        C({(0, *obj): lambda key: True for obj in OBJS}, into = FIX_ROWS, withConditions = True),
-        FRB.GraphVarApply(["normalLayout", "byName"], lambda normal, byName: normal - byName, "shifts"),
+        #   faceStays: her face is not carried (TABLE.faceReg empty), or its hash is the target's and its diffuse does not
+        #     move: the mod's own face section already does what a copy would, and a copy would be a second override of one hash
+        #   texFxGuards: the mod calls TexFx and carries anything: each target object no slot lands on would serve the TexFx
+        #     request the mod's last draw left pending with its own outline draw, over the merged buffers
+        named(FIX_ROWS, C({(0, *obj): lambda key: True for obj in OBJS}, into = FIX_ROWS, withConditions = True)),
+        FRB.GraphVarApply(["normalLayout"], lambda normal: {s for s in SLOT_OBJS if (s in set(normal or ())) != TARGET_NORMAL}, "otherLayout"),
+        FRB.GraphVarApply(["otherLayout", "byName"], lambda other, byName: set(other or ()) - set(byName or ()), "shifts"),
         FRB.GraphVarApply([FIX_ROWS], lambda rows: not C.rowsOf(rows, CARRIED, [K.Hash]), "carriesNothing"),
-        FRB.GraphVarApply(["files", "fetched"], lambda files, fetched: {("download", f.name) for f in files or []
-                          if (f.component + f.obj, f.role) in (fetched or set())}, "downloads"),
+        FRB.GraphVarApply(["fetched"], lambda fetched: {(FRB.IniGraphModObjKeywords.Download, fileName) for _, fileName in fetched or ()},
+                          "downloads"),
         FRB.GraphVarApply([ROWS, "downloadsOn", "linkedBuffers"], lambda rows, on, linked: set() if on or linked else
             {slot for slot in SLOT_OBJS if not C.rowsOf(rows or [], [(slot[0], POSITION_OBJ)])
-             or not C.rowsOf(rows or [], [(FIRST.name, POSITION_OBJ)])}, "noBuffers"),
+             or not C.rowsOf(rows or [], [(TABLE.components[0].name, POSITION_OBJ)])}, "noBuffers"),
         FRB.GraphVarApply(["noBuffers"], lambda none: set(SLOT_OBJS) <= set(none or ()), "drawsNothing"),
-        FRB.GraphVarApply([FIX_ROWS], lambda rows: FRB.GIMIFixer.faceMoves(rows or [], FACE, FRB.GIMIFixer.faceDiffuseReg()), "faceMoves"),
-        FRB.GraphVarApply([FIX_ROWS], lambda rows: C.distinctRows(
-            [r for r in C.rowsOf(rows or [], [(c.name, POSITION_OBJ) for c in COMPONENTS[1:]]) if r.key.strip().startswith("$")],
-            [r for r in C.rowsOf(rows or [], [(FIRST.name, POSITION_OBJ)]) if r.key.strip().startswith("$")]), "watcherRows"),
-        FRB.GraphVarApply(["watcherRows"], lambda rows: C.templateOf(rows, z3) if rows else None, "watchers"),
+        FRB.GraphVarApply([FIX_ROWS], lambda rows: FRB.GIMIFixer.faceMoves(rows or [], FACE, TABLE.faceReg), "faceMoves"),
+        FRB.GraphVarApply([FIX_ROWS], lambda rows: C.templateOf(found, z3) if (found := C.distinctRows(
+            [r for r in C.rowsOf(rows or [], [(c.name, POSITION_OBJ) for c in TABLE.components[1:]]) if r.key.strip().startswith("$")],
+            [r for r in C.rowsOf(rows or [], [(TABLE.components[0].name, POSITION_OBJ)]) if r.key.strip().startswith("$")])) else None, "watchers"),
+        FRB.GraphVarApply(["faceMoves"], lambda moves: not TABLE.faceReg or (not moves
+                          and SKIN.hashes.get([TABLE.components[0].modTypeName, FRB.GIMIParser.faceDiffuseHashKey()], fromVersion, False) is not None
+                          and SKIN.hashes.get([TABLE.components[0].modTypeName, FRB.GIMIParser.faceDiffuseHashKey()], fromVersion, False)
+                              == SKIN.hashes.get([toModName, FRB.GIMIParser.faceDiffuseHashKey()], toVersion, False)), "faceStays"),
+        FRB.GraphVarApply(["carriesNothing"], lambda nothing: FRB.TexFxLayout.calledIn(iniFile) and not nothing, "texFxGuards"),
 
         # 1. each game file the parser fetched, declared once over every object naming it, in the order of the parser's
         #    decided `files` (none with downloads off); then each resource an adopted section binds; then a file carrying
         #    nothing of hers writes nothing
         *[named("declare", FRB.ResRegCollect(
-              srcRegs = {(0, f.component, f.obj): [g.reg for g in rows if (g.component, g.obj) == (f.component, f.obj)] if f.reg else TEX_REGS
+              srcRegs = {(0, f.component, f.obj): list(dict.fromkeys(g.reg or parser.parseData.variables()["regs"][(g.component + g.obj, g.role)]
+                                                                for g in rows if (g.component, g.obj) == (f.component, f.obj)))
                          for f in rows},
               resEdits = {"download": FRB.FileDownloadCreate((0, FRB.IniGraphModObjKeywords.Download, name), {
                   rows[0].reference(SOURCE): FRB.FileDownloadCreate.File(rows[0].resourceKVPs, rows[0].fixedName(), rows[0].url())})},
               resPredicates = {(0, f.component, f.obj): lambda reg, value, d, resource = rows[0].reference(SOURCE): value.strip() == resource
                                for f in rows},
-              onlyWhen = "downloads", onlyWhenKey = ("download", name)))
+              onlyWhen = "downloads", onlyWhenKey = (FRB.IniGraphModObjKeywords.Download, name)))
           for name, rows in {f.name: [g for g in parser.parseData.variables()["files"] if g.name == f.name]
                              for f in (parser.parseData.variables()["files"] if iniFile.downloadMode != FRB.DownloadMode.Disabled
                                        and "files" in parser.parseData.variables() else [])}.items()],
         named("declareRefs", FRB.GraphCreate((0, FRB.IniGraphModObjKeywords.Download, "adoptedRefs"), z3 = z3,
-                                             plainSections = lambda: FRB.EditScope.parseData().variables()["adoptedRefs"] or [])),
+                                             plainSections = lambda: parser.parseData.variables()["adoptedRefs"]
+                                             if "adoptedRefs" in parser.parseData.variables() else [])),
         named("writeNothing", FRB.GraphGroupRemove(onlyWhen = "carriesNothing")),
 
         # 2. every slot onto Yelan's plain layout: by NAME where its names can be believed (the normal map dropped), else a
@@ -293,7 +320,7 @@ def makeFixer(parser, toModName, modTypeId):
         named("shift", FRB.GraphGroupEdit([{s: [*[FRB.RegRemove({reg: None}) for reg in SHIFT.removed],
                                                 FRB.RegRemap({a: [b] for a, b in SHIFT.moves})] for s in SLOT_OBJS}],
                                           onlyObjsIn = "shifts")),
-        named("texFxLayout", FRB.GraphGroupEdit([{s: FRB.TexFxLayout.switches(False) for s in SLOT_OBJS}], onlyObjsIn = "normalLayout")),
+        named("texFxLayout", FRB.GraphGroupEdit([{s: FRB.TexFxLayout.switches(False) for s in SLOT_OBJS}], onlyObjsIn = "otherLayout")),
 
         # 3. her light map bands onto Yelan's, gated by the diffuse beside it, per state (TexGuideGroupResource): the diffuse
         #    read only, ONE edited file per source light map
@@ -313,31 +340,33 @@ def makeFixer(parser, toModName, modTypeId):
         #    read off the groups step 4 registered (none when nothing merged)
         named("bufferMerge", FRB.ResGroupCollect(["merge"],
             {**{(0, f.component, f.obj + "Merged"): {(0, f.component, f.obj): f.reg} for f in BUFFERS},
-             **{(0, slot[1], slot[2] + "IbMerged"): {slot: K.Ib} for slot in SLOT_REMAP if slot[1] != FIRST.name}},
-            {**{(0, f.component, f.obj + "Merged"): {"merge": FRB.BufReplace((0, f.component, f.obj + "Merged"), f.obj)
-                                                      if f.component == FIRST.name else
+             **{(0, slot[1], slot[2] + "IbMerged"): {slot: K.Ib} for slot in SLOT_REMAP if slot[1] != TABLE.components[0].name}},
+            {**{(0, f.component, f.obj + "Merged"): {"merge": FRB.BufReplace((0, f.component, f.obj + "Merged"), f.obj,
+                                                      extraKVPs = [(K.Stride, str(TABLE.texcoordStride))] if f.obj == TEXCOORD_OBJ and TABLE.texcoordStride else [])
+                                                      if f.component == TABLE.components[0].name else
                                                       FRB.ResIdentity((0, f.component, f.obj + "Merged"), resType = f.obj)} for f in BUFFERS},
              **{(0, slot[1], slot[2] + "IbMerged"): {"merge": FRB.BufReplace((0, slot[1], slot[2] + "IbMerged"), "ib", targets[0][2],
                     extraKVPs = [(K.Format, K.FormatR32UInt)], filePerSection = True)}
-                for slot, targets in SLOT_REMAP.items() if slot[1] != FIRST.name}},
+                for slot, targets in SLOT_REMAP.items() if slot[1] != TABLE.components[0].name}},
             {"merge": lambda query, isBuilt: FRB.VGMergeGroupResource(SOURCE + toModName + "Buffers", isBuilt = isBuilt, components = [
                 FRB.VGMergeComponentFiles(FRB.VGMergeComponentSpec(c.name, SKIN.vgRemaps.get([SOURCE, c.name, toModName, ""], [fromVersion, toVersion])),
-                                          vertexCount = c.vertexCount) for c in COMPONENTS])},
-            optionalResTypes = [(0, f.component, f.obj + "Merged") for f in BUFFERS if f.component != FIRST.name]
-                               + [(0, slot[1], slot[2] + "IbMerged") for slot in SLOT_REMAP if slot[1] != FIRST.name],
-            inputResTypes = [(0, f.component, f.obj + "Merged") for f in BUFFERS if f.component != FIRST.name], id = 0)),
+                                          vertexCount = c.vertexCount) for c in TABLE.components],
+                texcoordStride = TABLE.texcoordStride, texcoordPadFrom = TABLE.texcoordPadFrom)},
+            optionalResTypes = [(0, f.component, f.obj + "Merged") for f in BUFFERS if f.component != TABLE.components[0].name]
+                               + [(0, slot[1], slot[2] + "IbMerged") for slot in SLOT_REMAP if slot[1] != TABLE.components[0].name],
+            inputResTypes = [(0, f.component, f.obj + "Merged") for f in BUFFERS if f.component != TABLE.components[0].name], id = 0)),
         FRB.GraphVarApply([], lambda: max([g.vertexCount() for g in iniFile.getGroupedResources()
                                            if isinstance(g, FRB.VGMergeGroupResource)] or [None]), "mergedVertexCount"),
         FRB.GraphVarApply(["mergedVertexCount"], lambda count: None if count is None else f"{count},0", "mergedDraw"),
 
         # 6. every hash Yelan's (each component's under its own mod type name), each slot's index Yelan's
         named("remapHashes", FRB.GraphGroupEdit([{
-            **{slot: [FRB.RegAssetRemap({K.Hash: (SKIN.hashes, K.HashNotFound)}, toModName, MOD_TYPE_OF[slot[0]], fromVersion, toVersion),
-                      FRB.RegNewVals({K.MatchFirstIndex: TARGET_TYPE.indices.get([toModName, "", obj], toVersion)})]
-               for slot, obj in SLOT_TARGETS.items()},
+            **{(c.name, s.name): [FRB.RegAssetRemap({K.Hash: (SKIN.hashes, K.HashNotFound)}, toModName, c.modTypeName, fromVersion, toVersion),
+                                  FRB.RegNewVals({K.MatchFirstIndex: TARGET_TYPE.indices.get([toModName, "", s.target], toVersion)})]
+               for c in TABLE.components for s in c.slots},
             **{(c.name, kind): [FRB.RegAssetRemap({K.Hash: (SKIN.hashes, K.HashNotFound)}, toModName, c.modTypeName, fromVersion, toVersion)]
-               for c in COMPONENTS for _, kind in FRB.GIMIParser.hashObjects()},
-            FACE: [FRB.RegAssetRemap({K.Hash: (SKIN.hashes, None)}, toModName, FIRST.modTypeName, fromVersion, toVersion)]}])),
+               for c in TABLE.components for _, kind in FRB.GIMIParser.hashObjects()},
+            FACE: [FRB.RegAssetRemap({K.Hash: (SKIN.hashes, None)}, toModName, TABLE.components[0].modTypeName, fromVersion, toVersion)]}])),
 
         # 7. THE REMAP: the slots `noBuffers` picked dropped (and her game draw where nothing draws); each slot onto its target
         #    object (SLOT_REMAP: a second slot of one object in a copy .ini); the first component's buffers onto Yelan's and
@@ -345,14 +374,15 @@ def makeFixer(parser, toModName, modTypeId):
         #    overrides gone
         *[named("dropSlots", FRB.GraphGroupRemap({(0, *slot): []}, onlyWhen = "noBuffers", onlyWhenKey = slot)) for slot in SLOT_TARGETS],
         named("dropGameDraw", FRB.GraphGroupRemap({(0, *obj): [] for obj in GAME_DRAW}, onlyWhen = "drawsNothing")),
-        named("watch", FRB.GraphGroupEdit([{(FIRST.name, POSITION_OBJ): [FRB.RegIfTemplateAdd(templateVariable = "watchers")]}])),
+        named("watch", FRB.GraphGroupEdit([{(TABLE.components[0].name, POSITION_OBJ): [FRB.RegIfTemplateAdd(templateVariable = "watchers")]}])),
         named("split", FRB.GraphGroupRemap({
-            **{(0, c.name, kind): [(0, "", kind, lambda name: name)] if c.name == FIRST.name else []
-               for c in COMPONENTS for _, kind in FRB.GIMIParser.hashObjects()},
-            (0, FIRST.name, POSITION_OBJ): [(group, "", POSITION_OBJ, lambda name: name) for group in sorted({g for g, _ in DRAWN_AT})],
+            **{(0, c.name, kind): [(0, "", kind, lambda name: name)] if c.name == TABLE.components[0].name else []
+               for c in TABLE.components for _, kind in FRB.GIMIParser.hashObjects()},
+            (0, TABLE.components[0].name, POSITION_OBJ): [(group, "", POSITION_OBJ, lambda name: name) for group in sorted({g for g, _ in DRAWN_AT})],
             **SLOT_REMAP,
             (0, *FACE): [(0, *FACE, lambda name: name)],
             **{(0, *obj): [] for obj in TEXTURES}})),
+        named("dropFace", FRB.GraphGroupRemap({(0, *FACE): []}, onlyWhen = "faceStays")),
 
         # 8. every copied section its remap name
         named("renames", FRB.GraphGroupEdit([{
@@ -377,20 +407,26 @@ def makeFixer(parser, toModName, modTypeId):
         #    ...then the draw a GIMI export writes in a component's ib section (`handling = skip`, `drawindexed = auto`), which
         #    the ib section lost above: each target object drawn whole in the states the ib sections of the components drawn
         #    onto it drew in and it draws nothing itself -- per state, so a merged master's variant drawn that way still draws
-        C({(group, "", obj): lambda key: FRB.IniSectionGraph.drawUse(key, "") == FRB.LineUse.Here for group, obj in DRAWN_AT},
-          into = "targetDraws", withConditions = True),
-        *[FRB.GraphVarApply([FIX_ROWS, "targetDraws"], lambda rows, drawn, group = group, obj = obj: C.whereUnless(
+        named("targetDraws", C({(group, "", obj): lambda key: FRB.IniSectionGraph.drawUse(key, "") == FRB.LineUse.Here
+                                for group, obj in DRAWN_AT}, into = "targetDraws", withConditions = True)),
+        *[FRB.GraphVarApply([FIX_ROWS, "targetDraws"], lambda rows, drawn, group = group, obj = obj: C.templateOf(draw, z3) if (draw := C.whereUnless(
               C.rowsOf(rows or [], [(slot[1], IB_OBJ) for slot, targets in SLOT_REMAP.items() if targets == [(group, "", obj)]], [K.DrawIndexed]),
-              [r for r in drawn or [] if tuple(r.graphId) == (group, "", obj)], "auto", K.DrawIndexed, z3), f"ibDrawRows {group}/{obj}")
-          for group, obj in DRAWN_AT],
-        *[FRB.GraphVarApply([f"ibDrawRows {group}/{obj}"], lambda rows: C.templateOf(rows, z3) if rows else None, f"ibDraws {group}/{obj}")
-          for group, obj in DRAWN_AT],
+              [r for r in drawn or [] if tuple(r.graphId) == (group, "", obj)], "auto", K.DrawIndexed, z3)) else None,
+              f"ibDraws {group}/{obj}") for group, obj in DRAWN_AT],
         *[named("ibDrawn", FRB.GraphGroupEdit([{}] * group + [{("", obj): [FRB.RegIfTemplateAdd(
               position = FRB.RegIfTemplateAdd.Position.Bottom, templateVariable = f"ibDraws {group}/{obj}")]}]))
           for group, obj in DRAWN_AT],
         #    ...and her game's draw skipped where the parser invented it
         named("skipGameDraw", FRB.GraphGroupEdit([{("", IB_OBJ): [FRB.RegFillMissing(K.Handling, K.Skip, fillMode = FRB.RegFillMissingMode.BottomCover)]}],
-                                                 everyGroup = True, onlyWhen = "gameDraw", onlyWhenKey = (FIRST.name, IB_OBJ))),
+                                                 everyGroup = True, onlyWhen = "gameDraw", onlyWhenKey = (TABLE.components[0].name, IB_OBJ))),
+        #    ...and where `texFxGuards`, on each target object no slot lands on (one with an index row of the target's), a
+        #    section withdrawing the pending TexFx request: TexFx leaves that draw to the game's own shader
+        *[named("guards", FRB.GraphCreate((0, "", obj + "TexFxGuard"), z3 = z3, plainSections = [
+              (N.getTextureOverrideRemapFix("", obj + "TexFxGuard", toModName), FRB.GIMIFixer.texFxGuardKeys(
+                  TARGET_TYPE.hashes.get([toModName, FRB.GIMIParser.ibHashKey()], toVersion), TARGET_TYPE.indices.get([toModName, "", obj], toVersion)))],
+              onlyWhen = "texFxGuards"))
+          for _, obj in FRB.GIMISectionClassifier.defaultIndexKeyToModObj()[FRB.GIMIParser.ibHashKey()].values()
+          if obj not in SLOT_TARGETS.values() and TARGET_TYPE.indices.get([toModName, "", obj], toVersion, False) is not None],
 
         # 10. NNFix: the mod's own ORFix / NNFix calls go, and NNFix is called once on each path before its draw; GIMI's old
         #     reflection keys go too
@@ -406,8 +442,8 @@ def makeFixer(parser, toModName, modTypeId):
         #     the light map's
         named("faceNoFix", FRB.GraphGroupEdit([{FACE: [FRB.RegRemove({K.Run: lambda _i, val: FRB.GIMIFixer.isFixLibraryCall(val)})]}],
                                               everyGroup = True)),
-        named("faceSwap", FRB.GraphGroupEdit([{FACE: [FRB.RegRemap({FRB.GIMIFixer.faceLightMapReg(): [FRB.GIMIFixer.faceDiffuseReg()],
-                                                                    FRB.GIMIFixer.faceDiffuseReg(): [FRB.GIMIFixer.faceLightMapReg()]})]}],
+        named("faceSwap", FRB.GraphGroupEdit([{FACE: [FRB.RegRemap({FRB.GIMIFixer.faceLightMapReg(): [TABLE.faceReg],
+                                                                    TABLE.faceReg: [FRB.GIMIFixer.faceLightMapReg()]})]}],
                                              everyGroup = True, onlyWhen = "faceMoves"))])
 
 

@@ -215,7 +215,446 @@ Lumine 30 + identity, Aether 15, Neuvillette 24 + identity, Yaoyao 46 + identity
 both sides: it names a `NeuvilletteHead.ib` its folder does not have. Not covered from Python: a test cannot register a grouped resource on an
 `IniFile`, so `keptVertices` / `remapDrawRange` with real groups are checked only through the lists and the sweep.
 
+## BUILT (2026-12-06; proposed and approved the same day): the split lists' data as the compiled tables, and three small API changes
+
+After the file readers went into the API, a split list (Yaoyao -> YaoyaoBamboo: 642 lines, 426 of code) is still about
+twice its merge list (YaoyaoBamboo -> Yaoyao: 431, 274). Most of that difference is the split's own work, which the
+compiled `splitInto` does too, and stays. What does NOT need to stay:
+
+1. **Hand-built data where the compiled pair has a table.** Each split list keeps its own `Component` namedtuple (21
+   fields, with ~20 lines describing them) and ~10 loose constants (`BANDS`, `DIFFUSE_EDITS`, `DRAW_ONLY_WHEN_UNDRAWN`,
+   `FLAT_NORMAL`, `HIDDEN`, `GUARDED`, `SIDES`, `TEXCOORD_LINE`, ...). The compiled pair is exactly two tables: the
+   source's `GIMIClassicParser::Table` (her game files) and a `GIMIClassicFixer::Table` with `splitInto =
+   [SplitComponent, ...]` (the skin's components and the rest). Both are bound. The list writes those two tables, as the
+   merge lists write `GIMIClassicParser.Table`, and reads its game files with `GIMIClassicParser.files(table)` in place of
+   the hand-built `FILES` / `RESOURCE` / `FOLDER` / `VERSION` / `PREFIX` (`File.reference`, `File.url`,
+   `File.fixedName`). Measured on Yaoyao: the same nine files in the same order, with the same resource names and URLs.
+2. **`gate(step, onlyWhen, key)`**, a helper setting two fields after construction (7-9 uses a list). `GraphGroupEdit`,
+   `ResRegCollect` and `GraphFilter` take `onlyWhen` / `onlyWhenKey` as constructor arguments; `ResGroupCollect` does
+   not, which is the one gate left. **API: `ResGroupCollect(..., onlyWhen = "", onlyWhenKey = None)`.**
+3. **`perObj` / `onEverySlot` / `onSlots`**, which build a `GraphGroupEdit` whose edits sit in ONE group (one source
+   object's `.ini`): a list of per-group dicts, empty but for that group. The compiled `splitInto` has the same helper
+   (`onObj`). **API: `GraphGroupEdit(edits, ..., group = None)`**: with `group`, `edits` is the one dict of that group's
+   graphs, as with `everyGroup = True` (C++: an optional group on the step, so `onObj` goes too).
+4. **`texture` of a classic table's files.** `GIMIClassicParser.files` names each texture's hash object
+   (`tex_<slot>_<role>`) for a skin's table but leaves it empty for a classic one, and the split list needs it to find a
+   recolour by texture hash. **API: a classic table's texture files carry `("", "tex_<obj>_<role>")` too.** Nothing of the
+   classic parser reads the field (checked: only the skin parser does), so no compiled output can move.
+
+The C++ `splitInto` uses 2 and 3 as well (one source; the list mirrors it). Expected: ~60-80 lines off each of the six
+lists with layout steps (Yaoyao, Lumine, Aether, Charlotte, Citlali, Neuvillette), ~30 off Yelan and Bennett (point 1
+only). Check: all eight lists A/B'd against the compiled fix in Normal / Disabled / Always, the GI synthetic sweep against
+the build before, the Unit Tester, and `core.pyi` / `core/xml` / reference pages for the three bindings.
+
+**What was built.** All four, as proposed:
+
+* Each split list writes `SOURCE_TABLE` (a `GIMIClassicParser.Table`) and `TABLE` (a `GIMIClassicFixer.Table` with
+  `splitInto = COMPONENTS = [GIMIClassicFixer.SplitComponent(...), ...]`), and reads `FILES = GIMIClassicParser.files(SOURCE_TABLE)`.
+  The namedtuple `Component`, `File` / `RESOURCE` / `FOLDER` / `VERSION` / `PREFIX`, and the loose constants are gone.
+  `SplitComponent` takes every field as a constructor argument (`offset`, `standIns`, `overlapRings`, `splitGroups`,
+  `pushAway`, `vgComponent`, `mirroredObjs`, `mirrorOffset`, `mirrorBackedReach`, `mirrorBackUV`, `innerOutlineObjs`,
+  `dropTexFx`, `seeThrough`), and a table field set to a Python callable (`diffuseEdits`, `splitTexcoordLine`) comes back
+  as that callable.
+* `ResGroupCollect(..., onlyWhen, onlyWhenKey)`, so the lists have no `gate`. The C++ `splitInto` keeps its own `gate`: it
+  sets fields, which is C++'s convention.
+* `GraphGroupEdit(..., group = None)` (C++: `std::optional<long long> group`): `edits` is the one dict of that group's
+  graphs. `perObj` / `onEverySlot` / `onSlots` are gone from the lists, and so is the C++ `onObj` helper's per-group padding.
+* A classic table's texture files carry `("", "tex_<obj>_<role>")`.
+
+**Measured.** Lines, then code lines (no blanks or comments), before -> after: Yaoyao 642 / 426 -> 605 / 407, Lumine
+652 / 428 -> 616 / 409, Aether 656 / 433 -> 623 / 416, Charlotte 540 / 361 -> 532 / 353, Citlali 593 / 393 -> 572 / 379,
+Neuvillette 737 / 506 -> 710 / 490, Bennett 490 / 330 -> 473 / 318, Yelan 492 / 333 -> 471 / 318. **Far short of the 60-80
+predicted:** a gated step is now spelled out where it is used (`GraphGroupEdit([...], group = GROUP[obj], onlyWhen = ...,
+onlyWhenKey = obj)`) where a helper used to say it in one word, and the data is about as long as the constants it
+replaced. What the change bought is that the list's data IS the compiled row: the same field names, read by the same
+steps, with nothing to keep in step by hand. Each list also lost the generic steps its pair does not use (the list keeps
+only what its table sets).
+
+Checks: every list A/B'd against the compiled fix in Normal, Disabled and Always (RESULTS); the GI synthetic sweep over
+843 folders against the build before the change (all SAME); the Unit Tester (3290 tests, OK: `test_GraphGroupEdit.py`
+covers `group`, `test_SplitReaders.py` the constructor and the texture objects); `core.pyi` spliced for the four bound
+classes, `core/xml` for `GraphGroupEdit` and `GIMIClassicParser::File` with their headers, and a Sphinx build with no
+warning naming any of them.
+
+**Found on the way, a compiled bug not fixed here:** `GIMIClassicParser` looks the source's vertex count up for an invented
+blend section at `VertexCountVersion = "4.0"` (`GIMIClassicParser.cpp`), through `DownloadTools::vertexCountOf`, which needs
+an exact version. Citlali, CherryHuTao and XianglingCheer have only 5.3 rows in `VertexCountData.cpp`, so such a section is
+written `draw = 0,0` (the old Citlali list wrote 27102). No corpus mod reaches it; the list now mirrors the compiled fix.
+And the face's file has no texture object (`("", "")`) where the old lists named `("", "face")`: the lists follow the
+compiled parser.
+
+## BUILT (2026-12-06; proposed and approved the same day): review epoch 1 -- what the lists can fix alone, and three small API additions they need
+
+What was built, beyond the proposal below:
+
+* **`GIMIClassicFixer.Slot` / `Component` take keyword arguments too**, so a merge list writes its components as one
+  expression, as the two tables are now written.
+* **In the SPLIT lists, an adopted resource is declared in a graph of its own** (one `(0, Download, <ref>)` graph per
+  ref), as the compiled split's `declareDownloads` does. One graph holding every adopted ref leaked all of them into each
+  copy `.ini`, which only a linked mod (Yaoyao's) showed. **The MERGE lists keep the one `(0, Download, "adoptedRefs")`
+  graph**, because the compiled merge fixer writes them that way, into every copy `.ini`. Changing them to match the
+  split made the linked Lumine, Aether and Citlali merges differ from the compiled fix, so that change was reverted.
+  Neither layout is "the" rule: each list follows the compiled fix it is A/B'd against.
+* **`TARGET_OBJS` is derived** from the table's slots (in slot order, which is the compiled `targetObjs`); the dead
+  `head` / `dress` entries are gone with it.
+* **The classic lists are generated from ONE text** (`keqingList.py`'s shape) with a flag per feature (split, merge,
+  texture edits, register removals and remaps, `moveDrawIndexed`, texture adds), so Keqing, KeqingOpulent, Amber, Mona
+  and Ayaka read the same, step for step, and differ only in their data and in the steps a pair leaves out (the steps
+  are numbered without gaps).
+
+The proposal as approved:
+
+Epoch 1 (five read-only reviewers over 21 lists: the eight forward splits, the eight merges, Keqing, KeqingOpulent, Amber,
+Mona, Ayaka and the three table tests) found the lists short of the approved shape in ways no A/B shows:
+
+* **Old-shape classic lists.** `amberList.py`, `monaList.py`, `ayakaList.py` and `keqingOpulentList.py` are still the shape
+  from before 2026-12-04: rule helpers (`drawsMesh`, `notRecoloured`, `anyOf`, ...), local aliases, `hiddenModObjs` /
+  `copyPreamble` set after construction, steps built ahead and listed at the end, hand-built `FILES` and `HASH_OBJECTS`.
+  `keqingList.py` is the one classic list in the shape. Fix: rewrite the four as `keqingList.py` is written, their files
+  from `GIMIClassicParser.files(table)` (possible since the classic files carry their texture objects).
+* **Split fixers.** All eight keep `var` / `rows` aliases, nested `def`s (`declareDownloads`, `specOf`, `splitOf`,
+  `hideSections`), rule lambdas (`placedRoles`, `ownCalls`, `removeCall`, `addCall`, `remap`, `rename`, `keepName`), and set
+  `copyPreamble` after construction; `TABLE.hiddenObjs` is left at its default where every compiled row sets `{}`; the
+  position stride is a literal `"40"`; `bandObjs` is read the wrong way round (empty means EVERY object). **Yelan and
+  Bennett skip the per-object layout decisions** the compiled split always makes: a mod whose section is already on the
+  normal-map layout would be shifted twice by the list and once by the compiled fix -- a real difference no corpus mod
+  reaches. Fix: write the split fixer in the merge lists' idiom (decisions take their inputs as `GraphVarApply`
+  parameters, callables read `EditScope.parseData()`), with every pair on the compiled decisions.
+* **Merge lists.** `TARGET_OBJS` is hand-copied (with dead `head` / `dress` entries in Charlotte, Citlali, Neuvillette and
+  Lumine); `TARGET_NORMAL` / `SIDES` / `BANDS` / `OFFSETS` / `NOT_OUTLINED` sit beside the table instead of in it; a
+  decision is named `plainLayout` where the compiled one is `otherLayout`; `watcherRows` / `ibDrawRows` are extra steps;
+  some decisions run out of the compiled order; `draws` reads the stride off the parser's table. Fix: in the lists.
+* Comments: stale headers, wrong step descriptions, pronoun slips.
+
+What the lists cannot fix alone:
+
+1. **The see-through draws.** Neuvillette's split decides which draws its TexFx mask marks see-through with ~45 lines of
+   procedural Python (`seeThroughDraws`: read the texcoord and ib, rasterise each draw's UVs over the mask, count), the
+   compiled fix with the same in a C++ lambda. Neither is a rule a list can write inline. **API: `DrawUVCoverage.markedDraws(ib,
+   ibBytesPerIndex, texcoord, texcoordLayout, mask, draws, low, high)`**: the `drawindexed` values (of `draws`) most of whose
+   vertices sit on a mask texel with red in `[low, high]`; none when a file cannot be read. Generic (a mask, a mesh, its
+   draw ranges); the compiled decision calls it too, so the two stay one rule.
+2. **Keyword constructors for the two tables.** `GIMIClassicParser.Table` and `GIMIClassicFixer.Table` are built empty and
+   filled field by field (`SOURCE_TABLE.bindRecolours = True`, `TABLE.splitObjs = ...`), which is the setting-after-construction
+   the shape forbids and the C++ rows' own spelling. **API: both take every field as a keyword argument**, as
+   `SplitComponent` does since 2026-12-06, so a list writes each table as one expression.
+3. **The two hash keys.** A list writes `"ib"` and `"tex_face_diffuse"` where the compiled fixer uses its file-local
+   `IbHashKey` / `FaceDiffuseHashKey`. **API: `GIMIParser.ibHashKey()` / `faceDiffuseHashKey()`** (GI statics, beside
+   `meshKeys`), used by both.
+
+None changes a compiled output (1 moves a lambda's body into a bound function; 2 and 3 are bindings). Order: the list-only
+fixes first (A/B'd), then the three additions in one build with a sweep.
+
+Results: see "Measurement" below.
+
+## BUILT (2026-12-06): review epoch 2 -- list fixes only, no API
+
+A read-only review of all 21 lists and the three table tests against this file. What was fixed:
+
+* **The classic `blendRemap` read every `vb1` of the blend object** (`keqingList.py`, `keqingOpulentList.py`,
+  `amberList.py`, `monaList.py`, `ayakaList.py`). The compiled step reads only the lines inside the source's `blend_vb`
+  window (`partPredicates` from `GIMIObjPartFilter.hashTypeParts`, the `hash` key tracked). The lists now do the same.
+  **This can change output** where a blend section carries several hashes (merged masters, `DISABLED` variants).
+* **Lumine's merge computed its unlanded objects at import time, at no version.** It now computes them in the `guards`
+  step at the run's target version, as Charlotte, Neuvillette and Citlali do.
+* **The classic face collect is a named step, `faceRows`, after `declareDownloads`**, as in the compiled list. A
+  `withList` tweak by step name now matches both.
+* **The classic texture edits live in `TABLE`** (`F.TexEdit`), beside its `fixCalls`, `removeRegs` and `remapRegs`,
+  rather than as a module global. Ayaka's set-alpha-at-gamma edits stay functions, as they are in `AyakaFixer.cpp`: the
+  API has no filter that sets an alpha. **Ayaka's texture ADDS stay a module global (`TEX_ADDS`)**: a `TexAdd`'s
+  `creator` read back from `TABLE.texAdds` is a C++-owned (non-owning) pointer, and `TexCreate` needs a shared one, so
+  every Ayaka `.ini` was skipped with `Non-owning holder (load_as_shared_ptr)` until it was moved back. **API gap:**
+  `GIMIClassicFixer.TexAdd.creator` should hold its creator shared (as `TexCreate` does), so a list can read it back.
+* `"ib"` / `"tex_face_diffuse"` are written as `GIMIParser.ibHashKey()` / `faceDiffuseHashKey()`.
+* Every `faceSwap` reads `TABLE.faceReg` (each merge's default equals `faceDiffuseReg()`).
+* Every buffer merge reads `TABLE.components` (vertex counts checked equal to the parser's).
+* Housekeeping:
+  * dead `import re` removed from seven split lists;
+  * the split fixers' decisions unnumbered;
+  * a stale Yelan comment fixed;
+  * "her" in the comments of the four male characters' lists corrected.
+
+What was NOT taken, and why:
+
+* **`texFxGuards` as a set of objects** (the compiled decision's type). The lists' boolean gate writes the same sections:
+  the compiled set is either every unlanded object or none. If one form should go, simplify the C++ to the boolean, then
+  mirror it -- not the reverse.
+* **Every split list carrying every step, each inert when its table field is empty.** The lists leave out the steps a
+  pair does not use, as the classic lists do since epoch 1. A list shows what the pair does.
+* **One `VGComponentSpec` list shared by `unkept` and `bufferSplit`.** They are not the same: `bufferSplit`'s specs carry
+  the state's `mirroredIbs` / `mirrorBackedReach`. Sharing one would need a copy-with helper, which the shape forbids.
+* **`import re` in Neuvillette's split.** The reviewer called it dead in all eight split lists, but Neuvillette's
+  see-through shader names use it.
+
+## BUILT (2026-12-07): review epoch 3 -- list fixes only, no API
+
+Five read-only reviewers, one per family (the classic template, the split template, the merge lists in two halves, the
+table tests), each told to read the compiled step beside the list step. Every behaviour difference they claimed was
+confirmed in the C++ before it was fixed. None changes output on the current corpus: each is a mod, a version or a
+download state the corpus does not reach. What was fixed:
+
+* **The merge lists left out steps the compiled list gates on the MOD or the run, not on the pair.** This is not the
+  epoch-2 question (a step whose table field is empty): `faceStays` depends on the face hashes at the run's versions,
+  `texFxGuards` on whether the mod calls TexFx, the unlanded objects on the target version's index rows. A list without
+  them is only right for the mods it was measured on. All eight now carry (Lumine and Aether: see epoch 4) `faceMoves`, `faceStays` /
+  `dropFace` (the face kept in the remap, then dropped where it stays, as the compiled step order has it), `texFxGuards`
+  and `guards`. Charlotte's and Yaoyao's `faceStays` were rewritten to the compiled rule
+  (`!carried || (sameFace && !faceMoves)`).
+* **The merge lists hard-coded their table's layout values.** `TexFxLayout.switches`, the `addsFix` library, the
+  `byName` normal-map removal and `otherLayout` read `SOURCE_TABLE.targetNormalMap` (all but `otherLayout` undone in
+  epoch 4); every `VGMergeGroupResource` reads
+  `TABLE.texcoordStride` / `texcoordPadFrom`, and the texcoord `Stride` key is written only when the stride is set.
+* **The merge parser keyed `fetched` by object and role, the compiled one by file** (`GIMIClassicParser.fileKey`); the
+  `bound` step names and the fetch gates follow it, and `downloads` reads `fetched` alone.
+* **The merge `declare` collected at one register per file row.** The compiled step collects at each file's DECIDED
+  register (the parser's `regs`), deduplicated in order.
+* **`remapHashes` reads each slot's mod type off `TABLE.components`**, not a list-local `MOD_TYPE_OF`, and the fixer
+  writes `TABLE.components[0]` where it had a `FIRST` alias.
+* **The split template** (all eight split lists regenerated):
+  * `normalLayout` takes the FIRST role a resource is placed with, files then recolours (the compiled `emplace`); the list
+    let a recolour overwrite a file's role.
+  * The secondary bone map reads the reverse vertex-group row first and adds stand-ins only where it has no entry, and a
+    missing reverse row is skipped (the compiled `has_value` guard).
+  * The texcoord line edit and Neuvillette's see-through stride follow the compiled guards (the identity in place of a
+    missing `splitTexcoordLine`; a stride that does not parse is 0).
+  * A pair with no texture edit has no texture-edit comment (a new generator flag, `textureEdits`).
+* **The classic `declareDownloads` collected over `FILES`** (every game file of the source), where the compiled step
+  collects over the parser's DECIDED `files`.
+* Housekeeping:
+  * the merge headers say what is true now: every merge list runs the same steps, gated, plus its pair's own;
+  * `yelanTable.py` names its component mod types through `ModTypeId` and drops `faceReg = "ps-t1"`, the `Table` default;
+  * `yaoyaoBambooList.py` writes the face key as `faceDiffuseHashKey()`;
+  * three split headers corrected (Charlotte's "split", Yaoyao's "object of hers", Bennett's `Band(0, 177, ...)`).
+
+What was NOT taken, and why:
+
+* **Yaoyao's face comment**: it is right (`IniParseData/Yaoyao`, line 49).
+* **Lumine's and Aether's "plain layout" headers**: they describe the SOURCE's own layout, which the list hands to
+  `readRows`.
+* **The parser's per-object steps against the compiled single step** (give-away / adopt / fill / notUnneeded, the
+  recolour interleave, `declareDownloads` as several steps): a list step is one edit; epoch 1's `regs` / `modBindings`
+  split is the same choice.
+* **The classic template ignoring table fields no current row sets** (`srcObj`, `toReg`, `check`, `compress`,
+  `RegRef.check`, `keepIfNoneMatch`, `removeFixCallPaths`, the TexFx `fixCalls` form, `coverRegs`, `bindRecolours`,
+  `sideMeshes`): epoch 2's rule, a list shows what its pair does.
+* **`TARGETS` from `GIMIClassicFixer.targetsOf`**: the same targets in the same order, as bare names where the list needs
+  `(component, object)` keys; the list reads them off its remap.
+* **The Ayaka header's spelling**: `AyakaSpringbloom` is the `ModTypeId`'s.
+* **Literal parser variable names** (`"fetched"`, ...) where `GIMIClassicParser.FetchedVar` and its siblings exist: each
+  equals its string, so this is style; worth doing in one pass over all 24 lists, not piecemeal.
+* **Charlotte's and Citlali's hand-built shift `Roles`** and the Aether / Yaoyao mirror expressions: inert on their pairs.
+
+**API proposals from it (not built; for the maintainer):**
+
+* bind `GIMIClassicFixer.without`, so a table test can drop a step by name as the C++ `withList` does;
+* hold `GIMIClassicFixer.TexAdd.creator` shared (epoch 2);
+* a function for a see-through shader's name: Neuvillette's split re-derives the compiled `seeThroughShader` with a regex;
+* `targetNormalMap` as a parser decision, rather than read off the fix table by both lists.
+
+## BUILT (2026-12-07): review epoch 4 -- list fixes only, no API
+
+Scoped to what epoch 3 changed, with the "NOT taken" lists above handed to the two read-only reviewers (the merge lists;
+the split template, the classic `declareDownloads` and `yelanTable.py`). Each finding was checked in the C++ first. What
+was fixed:
+
+* **Epoch 3 left HALF-BRANCHES in the merge lists.** It made four steps read `targetNormalMap` (`TexFxLayout.switches`,
+  the `addsFix` library, the `byName` normal-map removal, `otherLayout`). A normal-map target's other steps (the
+  `plainFree` shift, `keepsOwnFixAt` / `addsFixAt`) are in only the three lists whose pairs have one. So a plain list
+  read as if it handled both targets, and with the table flipped would have written half of the other target's fix.
+  The rule that separates the two kinds of step:
+  * what the MOD or the RUN decides (the TexFx guards, the face kept where the face hashes match) is a step in every
+    list, gated as the compiled list gates it -- epoch 3 stands for these;
+  * what the PAIR's tables settle once (whether the target reads a normal map, whether a face is carried) the list writes
+    as its pair's value, and it refuses a table that says otherwise: `assert TARGET_NORMAL` (Charlotte, Citlali,
+    Neuvillette) or `assert not TARGET_NORMAL` (the other five), each naming the steps the list does not carry.
+  
+  `otherLayout`, `readByTarget` and `TARGET_ROLES` keep reading `TARGET_NORMAL`: each is one expression right for
+  either target, the same in all eight and in the compiled list (wording corrected in epoch 5).
+* **Lumine and Aether kept the face in `split` and then always dropped it.** Their fix tables (written in the lists)
+  carry no face (`faceReg = ""`), so `faceStays` was always true, and the compiled face edits (`remapHashes` / `renames`
+  on the face, `faceNoFix`, `faceSwap`) are not in those lists. The face goes in `split` again (`(0, *FACE): []`), and
+  `faceMoves` / `faceStays` / `dropFace` are gone from these two lists.
+* **The classic `declareDownloads` had a gate the compiled step does not** (`downloads`, from `fetched`). The compiled
+  step collects every decided file where a section binds its game reference, so with downloads off nothing is
+  collected. The decision and the gate are gone. It also took the LAST file of a shared name and the LAST register of an
+  object; the compiled one takes the FIRST of each (`sharing.front()`, `srcRegs.emplace`), and so does the list now.
+* **The split template's step-4 comment** promised light map bands AND diffuse edits to every pair with either.
+  Bennett and Citlali have bands only, Lumine diffuse edits only. The comment now has three forms, one per case.
+* **The merge headers named `TABLE.targetNormalMap`**, a field of the parse table (`SOURCE_TABLE`). They are rewritten
+  for the rule above.
+
+What was NOT taken, and why:
+
+* **The guards' lookups through the target's tables** (`TARGET_TYPE.hashes` / `indices`), where the C++ asks the run's
+  (source) mod type. Each `ModType` holds the full default tables, so the answers agree, and the target's own tables say
+  what is meant.
+* **The split secondary map skipping groups the forward remap already maps.** The split never reads the secondary map
+  for those (`VGComponentSplit::membership`), so the result is the same.
+* **Ties in a reverse vertex-group row** (two target bones on one source group). Both sides take the first in an
+  `unordered_map`'s order; neither sorts, so there is nothing to mirror.
+* **Neuvillette's stride on an overflowing or non-ASCII number** (`stoi` throws where Python's `int` does not). No
+  `.ini` writes one.
+* **The classic `declareDownloads` skipping files the parser bound itself** (`File::bindings`, filled only on the
+  skin parser's path): inert for the classic parser.
+
+## BUILT (2026-12-07): review epoch 5 -- list fixes only, no API
+
+Scoped to what epoch 4 changed (the merge lists' assertions and headers, Lumine's and Aether's face, the classic
+`declareDownloads`, the split step-4 comment), each read against the C++. What was found:
+
+* **The split lists' `declareDownloads` kept the LAST register of an object** where the compiled step (the same
+  `GIMIClassicFixer` step the classic lists mirror) keeps the first (`srcRegs.emplace`). Epoch 4 fixed this in the
+  classic lists only. The split template now reads `files` in reverse for `srcRegs`, and its comment says first-wins;
+  all eight split lists are regenerated (five lines each, nothing else moved).
+* The epoch-4 note said only `otherLayout` keeps reading `TARGET_NORMAL`; `readByTarget` and `TARGET_ROLES` do too, and
+  rightly (corrected above).
+
+Checked and found right: every merge list's assertion matches its pair, and the plain lists' `byName` removal and
+`switches(False)` / `NNFix` and the normal-map lists' `switches(True)` / `ORFix` are the compiled values for their
+target; Lumine and Aether have no face step left and drop the face in `split`; the classic `declareDownloads` matches
+the compiled grouping, order, download and register choice; the split step-4 comment's three forms each render where
+their flags say.
+
+What was NOT taken, and why:
+
+* **The classic and split lists group files by NAME, the compiled step by REFERENCE** (`getRemapDLResourceName(
+  capitalize(source) + capitalize(name))`). They differ only for two names equal after capitalising their first
+  letter, which no parser table holds.
+* **The merge lists' download step collects EVERY register of an object** (a list), not the first: it mirrors the
+  compiled merge's own step, which takes the first as `srcRegs` and the others as `extraSrcRegs`. The one difference:
+  the compiled step can list an extra register twice where the list's `dict.fromkeys` keeps one, and collecting a
+  register twice collects the same file.
+
+## REVIEWED (2026-12-07): review epoch 6 -- CLEAN
+
+Scoped to what epoch 5 changed: the split lists' `declareDownloads` (first-wins `srcRegs`). Its text is identical in
+all eight split lists, and it matches the compiled step (`GIMIClassicFixer.cpp` `declareDownloads`) on grouping, order,
+the download (the first file of a name), the register (an object's first) and the predicate. Every other dictionary a
+list builds for `srcRegs` was searched for the same last-wins slip: the classic lists read `files` reversed, the merge
+lists keep every register as the compiled merge does, and the split `texEdits` key each slot once. Nothing found, so
+nothing changed and nothing was retested. The review epochs end here, at epoch 6 of the budget of 10 (estimated: 5).
+
+## BUILT (2026-12-07; proposed and approved the same day): Raiden -> RaidenBoss in the approved shape -- no API change
+
+After the review epochs, the maintainer chose to finish GI with Raiden (every other GI fix row already runs on
+`GIMIClassicParser` / `GIMIClassicFixer`) plus a sweep. Raiden is the last hand-written GI fix: `RaidenFixer.cpp` (437
+lines, a `MigotoFixer` with two hand-built group edits and an `applyGraphGroupEdits` override) and `RaidenParser.cpp`
+(148 lines, a `MigotoParser` owning its classifier).
+
+**Measured, not argued: Raiden is NOT a classic table row.** A scratch prototype handed
+a `GIMIClassicParser.Table` / `GIMIClassicFixer.Table` row (`oneToOne(head, body, dress)`, `hiddenObjs` with the face)
+to the convenience classes and A/B'd it against the compiled fix on Raiden's five folders: all differ. The classic list
+is built for a remap onto ANOTHER model -- it invents a section and downloads a game file for every object the mod lacks,
+and moves every hash to the target's, which for RaidenBoss (a `blend_vb` row only) writes `hash = HashNotFound` on every
+drawn object. Raiden is a fix IN PLACE: the boss draws her own model, so only the blend and the face change. Making the
+table say so would take new switches in it (keep the source's hashes, invent nothing) -- the hidden-config shape the
+maintainer rejected.
+
+**So Raiden is the approved shape written out:** `Tools/Misc/Prototypes/raidenList.py`, a `GIMIParser` with a classifier (her `ib` windows -> head / body / dress, `blend_vb` -> blend,
+`tex_face_diffuse` -> face) and an empty list, and a `GIMIFixer` whose ONE list is seven named steps, all existing
+edits: `blendRemap` (`ResRegCollect` + `VGRemapBlendReplace` on the parts naming her Blend.buf), `renames`,
+`removeFixCalls`, `fixCalls` (NNFix before each draw, `RegDelimitedAdd`'s default mode), `remapHashes` (the blend's
+only), `faceSwap` (`ps-t0` <-> `ps-t1` on every face part), with `hiddenModObjs` the drawn objects and the face.
+A/B'd against today's compiled fix, downloads Normal: Ei2 (an Acheron port, merged with four `DISABLED` variants) 5 of 5
+`.ini`, Ei3 (a multi-toggle mod) 1, the Integration Tester's Raiden fixtures 4 + 1 and its mixed `Ei` folder 4 -- all
+five folders IDENTICAL. There is no identity mod and no synthetic Raiden in the GI corpus; Raiden registers no downloads,
+so the download mode cannot matter.
+
+**What the A/B found in the compiled fix: its object windows never applied.** `RaidenFixer` gives each drawn object one
+`GraphGroupEdit` of [rename (graph edit), remove fix calls (register edit), add NNFix (graph edit)] with key filters
+[none, window, window]. `GraphGroupEdit` restarts `keyFilters` at index 0 for each run of same-kind edits (the note in
+`GraphGroupEdit.tpp`, a pure-Python behaviour kept on purpose), so both the removal and the addition took filter 0 --
+none -- and ran over each object's whole sections. Written with the windows, the list wrote NO NNFix on Ei3 (46 in the
+compiled fix); written without them, it is identical. The list writes what the compiled fix DOES; the dead windows go.
+No other C++ site is affected: every other `keyFilters` entry is one filter for one edit.
+
+**The proposal:**
+
+1. `raidenList.py` into `Tools/Misc/Prototypes` as Raiden's acceptance list.
+2. `RaidenParser.cpp` / `RaidenFixer.cpp` rewritten to the same list in C++ (a `GIMIParser` with the classifier; a
+   `GIMIFixer` with the seven named steps and `hiddenModObjs`), the `applyGraphGroupEdits` override and the dead windows
+   gone. Output unchanged: A/B'd against a copy of today's package on the five folders, and the list against the rebuild.
+3. The check the maintainer asked for: the GI sweep (`regressBuilds.py`, synthetic 843 + real 132, downloads on) of the
+   rebuilt package, every difference read and explained, and the Unit Tester. Which build it is compared against is
+   the maintainer's call: a mid-refactor package already on disk (`C:\agib1127\pkgA`, 2026-11-27) costs only the sweep
+   and shows what moved since then; a build from BEFORE the refactor (`master`, built in a worktree) shows the whole
+   refactor's effect, at the cost of a cold build and many expected differences to read.
+
+**Built as proposed (2026-12-07).** `RaidenParser.cpp` is a `GIMIParser` with the classifier above and no command edits
+(148 -> 81 lines); `RaidenFixer.cpp` a `GIMIFixer` whose list is the six named steps of `raidenList.py` (`blendRemap`,
+`renames`, `removeFixCalls`, `fixCalls`, `remapHashes`, `faceSwap`), with `hiddenModObjs` (437 -> 191 lines). The
+`MigotoFixer` subclass, its `applyGraphGroupEdits` override and the dead windows are gone; `raiden6_1`'s docs in
+`IniFixBuilderData.h` / `IniParseBuilderData.h` describe the list, and `core/xml` is spliced for the eight compounds.
+
+**Checked:**
+
+* `raidenList.py` against the compiled fix before the rebuild and against the rebuild, downloads Normal: Ei2 5, Ei3 1,
+  EiMixed 4, RaidenShogunFixture 4, RaidenSelect 1 `.ini` -- IDENTICAL both times.
+* The GI sweep against the mid-refactor package `C:\agib1127\pkgA` (2026-11-27), downloads normal: synthetic 843 --
+  672 SAME, 171 DIFF; real 117 (one folder per GI character on this machine, plus every Raiden mod: Ei, Ei2, Ei3 and the
+  three EiBlossomPrincess folders; the 132-folder list of earlier sweeps no longer exists) -- 77 SAME, 40 DIFF. Every
+  Raiden folder and every classic character is SAME. Every DIFF is one of the 16 multi-component characters, each the
+  deliberate change of a round since that package, each measured in its own round: the eight forward splits moved onto
+  `GIMIClassicFixer::Table::splitInto` (15 synthetic folders each), LumineHeaven / AetherHeaven's hair split writing
+  every triangle in place (15 each; the ib files grow, e.g. 78048 -> 125628 bytes), CitlaliWhisperofStars' outline gate
+  (14), the plain slot's normal map on a normal-map target (CharlotteHurlockPlain, NeuvilletteMelusentPlain), and five
+  `SplitLinked` folders where only a resource's NAME moved (`...RemapIBRemapRef0_0_10_0` -> `...RemapIB0_0_10_0`), used
+  consistently in both files and naming the same `.ib`. The real DIFFs are the same 16 characters' mods.
+* The Unit Tester: 3293 tests, OK.
+
 ## Measurement
 
 Each list is A/B'd byte for byte against the compiled fix with `Tools/Misc/Diagnostics/listAB.py --processes`, downloads
 Normal, Disabled and Always.
+
+**After review epoch 1 (2026-12-06):**
+
+* The eight split lists, all three modes: identical in every run (Yelan 18, Bennett 26, Charlotte 23, Citlali 22,
+  Neuvillette 24, Lumine 30, Aether 15, Yaoyao 46 folders, plus the identity mods). Lumine's "fixed nothing: 5" is extra
+  `.ini` files in folders that were otherwise fixed, the same on both sides.
+* The five merge lists the epoch changed, all three modes: 15 of 15 runs identical.
+* A synthetic corpus that also holds a real `<Name>Identity` folder makes `listAB` fail on the duplicate name; the real
+  identity mods are a corpus file of their own.
+
+**After review epoch 2 (2026-12-06), one retest sized to what the epoch could change:**
+
+* The five classic lists (the `blend_vb` window) and Lumine's merge (the per-run unlanded guards), downloads Normal only
+  (neither change depends on downloads): Keqing 22, KeqingOpulent 15 + 1, Amber 15 + 1, Mona 15, Ayaka 15 + 10,
+  Lumine 31 -- all identical. Ayaka first failed every `.ini` on the `TexAdd` read-back above; identical after the move.
+* The other epoch-2 changes cannot change output and were checked directly: `TABLE.faceReg == faceDiffuseReg()`, the
+  table's and the parser's component vertex counts equal, `ibHashKey()` / `faceDiffuseHashKey()` equal the literals, and
+  all 24 lists import.
+* The GI synthetic sweep (`regressBuilds.py`, 843 folders, downloads on), the build before epoch 1's API additions
+  against the current one: SAME 843.
+* The Unit Tester: 3293 tests, OK.
+
+**After review epoch 3 (2026-12-07), one retest sized to what the epoch could change:** every list it touched, downloads
+Normal only (the `declare` / `fetched` changes act only with downloads on; the rest do not depend on downloads). No C++
+changed, so no sweep and no Unit Tester.
+
+* The eight merge lists and `yelanTable.py`: Yelan 20 (and the table 20), Bennett 16, Charlotte 18, Citlali 19,
+  Lumine 31, Aether 15, Yaoyao 16, Neuvillette 20 -- all identical.
+* The eight split lists: Yelan 18, Bennett 26, Charlotte 23, Citlali 22, Lumine 30, Aether 15, Yaoyao 46, Neuvillette 24,
+  plus each identity mod (Aether has none) -- all identical.
+* The five classic lists: Keqing 22, KeqingOpulent 15 + 1, Amber 15 + 1, Mona 15, Ayaka 15 + 10 -- all identical.
+* The skips are the mods' own and the same on both sides: Lumine `.ini` files naming a `ResourceColumbinaPosition` they
+  do not declare, and a `DISABLED` Neuvillette4 variant whose `.ib` is not in the folder.
+
+**After review epoch 4 (2026-12-07), one retest sized to what the epoch could change:** no C++ changed, so no sweep and
+no Unit Tester.
+
+* The five classic lists (`declareDownloads` lost its gate and takes the first file and register), downloads Normal AND
+  Disabled, since the gate was a downloads question: Keqing 22, KeqingOpulent 15 + 1, Amber 15 + 1, Mona 15,
+  Ayaka 15 + 10 -- all identical in both modes. Ayaka's reverse corpus has one "fixed nothing" (`Ayaka7`, a folder with
+  no `.ini`), the same on both sides.
+* Lumine's and Aether's merges (the face dropped in `split`, the never-firing face steps gone), downloads Normal:
+  Lumine 31, Aether 15 -- identical; Lumine's ten skips are its own `ResourceColumbinaPosition`, as before.
+* The other epoch-4 changes are comments and assertions: all 24 lists import, so every list's assertion on
+  `SOURCE_TABLE.targetNormalMap` holds for its pair.
+
+**After review epoch 5 (2026-12-07): no A/B, a probe instead.** The one change (the split lists' first-wins register)
+moves output only where an object holds two files of one name at different registers. A probe wrapped each split
+list's `makeFixer`, fixed temporary copies of every split corpus (synthetic, real and identity, downloads Normal) and
+counted such objects in the parser's `files`: Yelan 18 folders, Bennett 27, Charlotte 24, Citlali 23, Lumine 31,
+Aether 15, Yaoyao 47, Neuvillette 25 -- 373 parses, 0 such objects. So the epoch cannot change output on any corpus,
+and all eight regenerated lists import and run. No C++ changed: no sweep, no Unit Tester.

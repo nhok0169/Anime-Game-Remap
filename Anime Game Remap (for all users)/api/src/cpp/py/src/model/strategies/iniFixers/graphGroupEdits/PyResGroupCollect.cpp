@@ -13,7 +13,11 @@
 
 #include "PyResGroupCollect.h"
 
+#include <optional>
+#include <string>
 #include <utility>
+
+#include <pybind11/stl.h>
 
 #include "../../../iniresources/PyIniGroupedResource.h"  // the *registered* grouped-resource type
 #include "../regEdits/PyBaseRegEdit.h"  // reuses PyPartRanges (the "a bound Ranges, or a raw list
@@ -496,12 +500,23 @@ perFileResTypes: Optional[Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
     See :attr:`perFileResTypes` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+onlyWhen: :class:`str`
+    See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
     cls.def(py::init([](py::object resGroupTypes, py::object srcRegs, py::object resEdits, py::object groupedResBuilders,
                         py::object partPredicates, py::object resPredicates, py::object remaps, py::object trackKeys,
                         py::object keysToTrack, bool resGroupTypesSameTopology, const py::object &id,
-                        const py::object &optionalResTypes, const py::object &inputResTypes, const py::object &perFileResTypes) {
+                        const py::object &optionalResTypes, const py::object &inputResTypes, const py::object &perFileResTypes,
+                        std::string onlyWhen, std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
         auto edit = std::make_unique<PyResGroupCollect>(std::move(resGroupTypes), std::move(srcRegs), std::move(resEdits),
                                                          std::move(groupedResBuilders), std::move(partPredicates),
                                                          std::move(resPredicates), std::move(remaps), std::move(trackKeys),
@@ -516,12 +531,14 @@ perFileResTypes: Optional[Set[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
                 edit->perFileResTypes.insert(parseGraphId(py::reinterpret_borrow<py::object>(item)));
             }
         }
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
         return edit;
     }), py::arg("resGroupTypes"), py::arg("srcRegs"), py::arg("resEdits"), py::arg("groupedResBuilders"),
         py::arg("partPredicates") = py::none(), py::arg("resPredicates") = py::none(), py::arg("remaps") = py::none(),
         py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(), py::arg("resGroupTypesSameTopology") = false,
         py::arg("id") = py::none(), py::arg("optionalResTypes") = py::none(), py::arg("inputResTypes") = py::none(),
-        py::arg("perFileResTypes") = py::none());
+        py::arg("perFileResTypes") = py::none(), py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none());
 
     cls.def_property("perFileResTypes", [](const PyResGroupCollect &self) {
         py::set result;

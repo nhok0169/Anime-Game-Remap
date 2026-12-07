@@ -197,11 +197,15 @@ namespace AGRemapCore {
             }
         }
 
-        // everyGroup: the first entry in each group there is
-        const std::size_t minIniFileLen = edits.empty() ? 0 : everyGroup ? graphGroups.size() : std::min(graphGroups.size(), edits.size());
+        // everyGroup: the first entry in each group there is; group: the first entry in that group alone
+        const bool firstOnly = everyGroup || group.has_value();
+        const std::size_t minIniFileLen = edits.empty() ? 0 : firstOnly ? graphGroups.size() : std::min(graphGroups.size(), edits.size());
 
         for (std::size_t i = 0; i < minIniFileLen; ++i) {
-            const IniEdits& iniEdits = edits[everyGroup ? 0 : i];
+            if (!everyGroup && group.has_value() && static_cast<long long>(i) != *group) {
+                continue;
+            }
+            const IniEdits& iniEdits = edits[firstOnly ? 0 : i];
 
             // Iterates the *graphs*, skipping any without edits -- matching the pure-Python
             // original's "for modObj in iniGraphs: if (modObj not in iniEdits): continue", rather

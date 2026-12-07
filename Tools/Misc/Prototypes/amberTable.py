@@ -23,19 +23,15 @@ FRB.CppGlobalModTypes.registerAll()
 
 # her game files, published under GI/Amber/4_0 as Amber<Name>: the drawn objects' textures and index buffers, the face's
 # diffuse, and the blend / position / texcoord buffers (texcoord 12 bytes a vertex)
-parse = FRB.GIMIClassicParser.Table()
-parse.modTypeId = FRB.ModTypeId.Amber
-parse.folder, parse.version, parse.prefix = "Amber", "4_0", "Amber"
-parse.drawnObjs = ["head", "body"]
-parse.texcoordStride = 12
+parse = FRB.GIMIClassicParser.Table(modTypeId = FRB.ModTypeId.Amber, folder = "Amber", version = "4_0", prefix = "Amber",
+                                    drawnObjs = ["head", "body"], texcoordStride = 12)
 
 
 # ========================================================================================================= fixer
 
 # each object stays itself (head -> head, body -> body); every other field is left empty, so its step changes nothing --
 # the list still moves the shared drawindexed, re-issues NNFix on each drawn object and swaps the face's registers
-fix_ = FRB.GIMIClassicFixer.Table()
-fix_.splits = FRB.GIMIClassicFixer.oneToOne(["head", "body"])
+fix_ = FRB.GIMIClassicFixer.Table(splits = FRB.GIMIClassicFixer.oneToOne(["head", "body"]))
 
 
 def fix(folder, downloadMode = FRB.DownloadMode.Normal):

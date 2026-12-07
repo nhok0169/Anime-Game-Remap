@@ -835,24 +835,22 @@ namespace AGRemapCore {
              @rst
              The 6.1 fix remapping **Raiden onto RaidenBoss** :raw-html:`<br />` :raw-html:`<br />`
 
-             Builds a :cpp:class:`MigotoFixer` over the four mod objects
-             :cpp:func:`IniParseBuilderFuncs::raiden6_1` classifies, doing three things:
+             A :cpp:class:`GIMIFixer` over the five mod objects :cpp:func:`IniParseBuilderFuncs::raiden6_1`
+             classifies, with one list of named steps (written out in ``data/IniFixData/Raiden/RaidenFixer.cpp``,
+             and in Python as ``Tools/Misc/Prototypes/raidenList.py``). The boss draws Raiden's own geometry, so the
+             mod's sections are renamed in place and the originals hidden:
 
-             #. **Remaps the** ``Blend.buf``. A :cpp:class:`ResRegCollect` over the
-                ``("", "blend")`` graph collects every ``vb1`` reference and hands it to a
-                :cpp:class:`RemapBlendReplace`. Its ``partPredicates`` entry windows collection to
-                the order indices governed by a ``hash`` naming Raiden's own ``blend_vb``, so a
-                `section`_ carrying several hashes contributes only the references belonging to
-                this one
-             #. **Reissues the texture fixes on head/body/dress.** A :cpp:class:`GraphGroupEdit`
-                first drops every ``run =`` into the external ``ORFix`` library
-                (:cpp:member:`IniKeywords::ORFixPath` and :cpp:member:`IniKeywords::NNFixPath`
-                both), then uses :cpp:class:`RegDelimitedAdd` to reissue ``NNFix`` immediately
-                before every ``drawindexed`` and once at the end of any path that draws nothing
-             #. **Hides the originals.** ``head``/``body``/``dress`` go into
-                :cpp:member:`MigotoFixer::hiddenModObjs`, since this fix rewrites them in place
-                rather than adding beside them. ``blend`` deliberately does not -- its `section`_
-                is what the remapped ``Blend.buf`` is referenced from
+             #. ``blendRemap``: a :cpp:class:`ResRegCollect` over the ``("", "blend")`` graph hands each ``vb1``
+                reference to a :cpp:class:`VGRemapBlendReplace`, windowed to the order indices under a ``hash``
+                naming Raiden's own ``blend_vb``
+             #. ``renames``: each object's sections renamed as the fix's (:cpp:class:`GraphRename`)
+             #. ``removeFixCalls``: the mod's own ``run =`` calls of ``ORFix`` / ``NNFix`` on head / body / dress
+             #. ``fixCalls``: ``NNFix`` before each ``drawindexed`` of head / body / dress (:cpp:class:`RegDelimitedAdd`)
+             #. ``remapHashes``: the blend's hash, the boss's (:cpp:class:`RegAssetRemap`) -- every other hash is kept
+             #. ``faceSwap``: the face's diffuse and light map registers swapped, into GI 6.x's order
+
+             ``head`` / ``body`` / ``dress`` / ``face`` go into :cpp:member:`MigotoFixer::hiddenModObjs`; ``blend``
+             does not, its `section`_ being what the remapped ``Blend.buf`` is referenced from
              @endrst
              */
             static IniFixBuilder::Factory raiden6_1();

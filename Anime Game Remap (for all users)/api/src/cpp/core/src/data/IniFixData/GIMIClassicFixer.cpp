@@ -26,6 +26,7 @@
 #include "AGRemapCore/constants/LineUse.h"
 #include "AGRemapCore/constants/RegDelimitedAddMode.h"
 #include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIParser.h"
 #include "AGRemapCore/model/IniNamingTools.h"
 #include "AGRemapCore/model/buffers/BufElementType.h"
 #include "AGRemapCore/model/buffers/DrawUVCoverage.h"
@@ -102,7 +103,6 @@ namespace AGRemapCore {
         using EachGroup = IterGraphGroupEdit<>;
         using ObjGroupRemap = GraphGroupRemap<>;
 
-        const std::string IbHashKey = "ib";
         const std::string BlendHashKey = "blend_vb";
 
         // The objects every classic character shares, named by a hash of their own rather than drawn
@@ -358,7 +358,7 @@ namespace AGRemapCore {
             const std::vector<std::string> targets = F::targetsOf(splits);
             const bool split = moves(splits);
             auto* objFilter = run.keep(std::make_unique<ObjFilter>(run.ctx.modTypeHashes(), run.ctx.modTypeIndices(),
-                                                                   ObjFilter::KeySet{IbHashKey}, run.ctx.version()));
+                                                                   ObjFilter::KeySet{GIMIParser::ibHashKey()}, run.ctx.version()));
             F::Steps steps;
 
             // declareDownloads: each game file the parser referenced, declared and fetched, then each linked .ini resource
@@ -1020,7 +1020,7 @@ namespace AGRemapCore {
             {
                 // her game's hash table, which holds the target's rows too (the hash remap reads both off it)
                 Hashes* hashes = run.ctx.modTypeHashes();
-                const std::string faceKey = "tex_face_diffuse";
+                const std::string& faceKey = GIMIParser::faceDiffuseHashKey();
                 const std::optional<std::string> skinFace = hashes == nullptr ? std::nullopt
                     : hashes->get({first.modTypeName, faceKey}, fromVersion, false);
                 const bool sameFace = skinFace.has_value() && skinFace == hashes->get({toModName, faceKey}, toVersion, false);
@@ -1043,7 +1043,7 @@ namespace AGRemapCore {
             //     draw left pending, by drawing its whole ib over the merged buffers
             std::vector<std::string> unlanded;
             if (Indices* indices = run.ctx.modTypeIndices(); indices != nullptr) {
-                for (const auto& [key, obj] : Data::getIndexKeyToModObj().at(IbHashKey)) {
+                for (const auto& [key, obj] : Data::getIndexKeyToModObj().at(GIMIParser::ibHashKey())) {
                     if (std::find(targetObjs.begin(), targetObjs.end(), obj.second) == targetObjs.end()
                             && indices->get({toModName, "", obj.second}, toVersion, false).has_value()) {
                         unlanded.push_back(obj.second);
@@ -1586,7 +1586,7 @@ namespace AGRemapCore {
             for (const std::string& obj : unlanded) {
                 Hashes* hashes = run.ctx.modTypeHashes();
                 Indices* indices = run.ctx.modTypeIndices();
-                const std::string ib = need(hashes == nullptr ? std::nullopt : hashes->get({toModName, IbHashKey}, toVersion, false),
+                const std::string ib = need(hashes == nullptr ? std::nullopt : hashes->get({toModName, GIMIParser::ibHashKey()}, toVersion, false),
                                             toModName + " ib");
                 const std::string index = need(indices == nullptr ? std::nullopt : indices->get({toModName, "", obj}, toVersion, false),
                                                toModName + " " + obj + " index");
@@ -1740,14 +1740,16 @@ namespace AGRemapCore {
                 return everyGroupStep(run, name, std::move(ini));
             };
             //    a step over the .ini of one source object alone
-            const auto onObj = [&run, &groupOf, &drawn](const std::string& name, const std::string& obj, std::map<ModObj, std::vector<PartEdit*>> perSlot) {
-                std::vector<ObjGroupEdit::IniEdits> perGroup(drawn.size());
-                ObjGroupEdit::IniEdits& edits = perGroup[static_cast<std::size_t>(groupOf.at(obj))];
+            const auto onObj = [&run, &groupOf](const std::string& name, const std::string& obj, std::map<ModObj, std::vector<PartEdit*>> perSlot) {
+                ObjGroupEdit::IniEdits edits;
                 for (auto& [slot, list] : perSlot) {
                     edits.edits[slot] = std::move(list);
                     edits.trackKeys[slot] = false;
                 }
-                return perGroupStep(run, name, std::move(perGroup));
+                auto step = std::make_unique<ObjGroupEdit>(std::vector<ObjGroupEdit::IniEdits>{std::move(edits)}, false);
+                step->group = groupOf.at(obj);
+                step->name = name;
+                return run.keep(std::move(step));
             };
 
             // the rows the decisions read, each line with the `if` it sits under
@@ -2099,8 +2101,7 @@ namespace AGRemapCore {
                             }
                         }
                     }
-                    const std::vector<std::pair<std::string, std::string>> layout = F::texcoordLayout(stride);
-                    if (texcoord.empty() || stride != (layout.size() > 2 ? 20 : 12)) {
+                    if (texcoord.empty()) {
                         return Value::of(std::move(found));
                     }
                     for (const std::string& obj : drawn) {
@@ -2115,34 +2116,15 @@ namespace AGRemapCore {
                         if (!ibValue.has_value() || StringTools::equalsIgnoreCase(*ibValue, IniKeywords::Null) || mask.empty()) {
                             continue;
                         }
+                        std::vector<std::string> draws;
+                        for (const CollectedRow* r : rowsOf(objOf(obj), IniKeywords::DrawIndexed)) {
+                            draws.push_back(r->value);
+                        }
                         try {
                             const auto [ib, width] = ibOf(obj, std::nullopt);
-                            TextureFile maskFile(mask);
-                            maskFile.open();
-                            const long long w = maskFile.getWidth(), h = maskFile.getHeight();
-                            std::vector<std::unique_ptr<BufElementType>> elements;
-                            for (const auto& [semantic, format] : layout) {
-                                elements.push_back(std::make_unique<BufElementType>(semantic, format, VbFile::parseFormatName(format)));
-                            }
-                            TexcoordFile uvs(texcoord, std::move(elements), "TEXCOORD");
-                            std::vector<double> us = uvs.column("TEXCOORD", 0), vs = uvs.column("TEXCOORD", 1);
-                            const std::size_t vertices = us.size();
-                            const DrawUVCoverage coverage(IbFile(ib, width).getIndices(), std::move(us), std::move(vs), vertices);
-                            if (ib.empty() || w <= 0 || h <= 0) {
-                                continue;
-                            }
-                            for (const CollectedRow* r : rowsOf(objOf(obj), IniKeywords::DrawIndexed)) {
-                                const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(r->value);
-                                if (!range.has_value()) {
-                                    continue;
-                                }
-                                const DrawUVCoverage::Count count = coverage.count(range->second, range->first, w, h, [&maskFile](long long x, long long y) {
-                                    const int red = maskFile.getPixel(static_cast<int>(x), static_cast<int>(y)).red;
-                                    return red >= 1 && red <= 254;
-                                });
-                                if (count.vertices > 0 && count.matched * 2 > count.vertices) {
-                                    found[obj].insert(std::string(StringTools::strip(r->value)));
-                                }
+                            for (std::string& marked : DrawUVCoverage::markedDraws(ib, width, texcoord, stride, F::texcoordLayout(stride),
+                                                                                   mask, draws, 1, 254)) {
+                                found[obj].insert(std::move(marked));
                             }
                         } catch (const std::exception&) {
                             continue;
@@ -2687,7 +2669,7 @@ namespace AGRemapCore {
             // 6. each slot's index the skin's, written only in the window of her object it came from
             {
                 auto* window = run.keep(std::make_unique<ObjFilter>(run.ctx.modTypeHashes(), run.ctx.modTypeIndices(),
-                                                                    ObjFilter::KeySet{IbHashKey}, fromVersion));
+                                                                    ObjFilter::KeySet{GIMIParser::ibHashKey()}, fromVersion));
                 std::vector<ObjGroupEdit::IniEdits> perGroup(drawn.size());
                 for (const std::string& obj : drawn) {
                     ObjGroupEdit::IniEdits& edits = perGroup[static_cast<std::size_t>(groupOf.at(obj))];
@@ -2854,7 +2836,7 @@ namespace AGRemapCore {
                     const Value* hidden = var("hidden");
                     const auto* names = hidden == nullptr ? nullptr : hidden->as<std::set<std::string>>();
                     const auto ibOf = [hashes, toVersion](const std::string& modTypeName) {
-                        return hashes == nullptr ? std::nullopt : hashes->get({modTypeName, IbHashKey}, toVersion, false);
+                        return hashes == nullptr ? std::nullopt : hashes->get({modTypeName, GIMIParser::ibHashKey()}, toVersion, false);
                     };
                     std::vector<std::string> hide;
                     for (const F::SplitComponent& c : components) {

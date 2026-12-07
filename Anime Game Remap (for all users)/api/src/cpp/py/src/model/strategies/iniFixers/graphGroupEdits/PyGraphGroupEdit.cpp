@@ -471,11 +471,26 @@ onlyObjsIn: :class:`str`
     See :attr:`onlyObjsIn` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``""``
+
+onlyWhen: :class:`str`
+    See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+group: Optional[:class:`int`]
+    See :attr:`group` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
     cls.def(py::init([](py::object edits, py::object trackKeys, py::object keysToTrack, py::object keyFilters, bool everyGroup,
                         py::object onlyWith, py::object onlyWithout, std::string onlyObjsIn, std::string onlyWhen,
-                        std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey, std::optional<long long> group) {
         auto edit = std::make_unique<PyGraphGroupEdit>();
         setEdits(*edit, edits);
         setTrackKeys(*edit, trackKeys);
@@ -487,11 +502,24 @@ onlyObjsIn: :class:`str`
         edit->onlyObjsIn = std::move(onlyObjsIn);
         edit->onlyWhen = std::move(onlyWhen);
         edit->onlyWhenKey = std::move(onlyWhenKey);
+        edit->group = group;
         return edit;
     }), py::arg("edits"), py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(),
         py::arg("keyFilters") = py::none(), py::arg("everyGroup") = false, py::arg("onlyWith") = py::none(),
         py::arg("onlyWithout") = py::none(), py::arg("onlyObjsIn") = std::string(), py::arg("onlyWhen") = std::string(),
-        py::arg("onlyWhenKey") = py::none());
+        py::arg("onlyWhenKey") = py::none(), py::arg("group") = py::none());
+
+    cls.def_readwrite("group", &PyGraphGroupEdit::group, R"doc(
+Optional[:class:`int`]: The one group the FIRST entry of :attr:`edits` (and of :attr:`keyFilters` / :attr:`keysToTrack`)
+applies in, instead of each entry in the group of its own index -- an edit on the graphs of one .ini file alone (eg. the
+file one source object is split into), written without an empty entry for each group before it. Ignored when
+:attr:`everyGroup` is set. **Default**: ``None``
+
+.. code-block:: python
+
+    # the slots of the second file alone
+    GraphGroupEdit([{("Bang", "A"): [RegRemove({"ps-t2": None})]}], group = 1)
+    )doc");
 
     cls.def_readwrite("onlyObjsIn", &PyGraphGroupEdit::onlyObjsIn, py::doc(R"doc(
 :class:`str`: The name of a variable holding the objects the edit acts on -- a set of ``(component, object)`` -- read from

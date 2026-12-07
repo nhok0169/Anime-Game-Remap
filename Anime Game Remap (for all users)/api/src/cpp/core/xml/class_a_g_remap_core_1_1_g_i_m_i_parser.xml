@@ -69,7 +69,7 @@ the character&apos;s mesh -- a buffer, an ``ib``, a draw or a texture of a slot
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIParser.h" line="63" column="25" bodyfile="src/data/IniParseData/GIMIParser.cpp" bodystart="45" bodyend="52"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIParser.h" line="63" column="25" bodyfile="src/data/IniParseData/GIMIParser.cpp" bodystart="55" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac7e314f21cdc1efbb3dcc5ca0dfd24f0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
@@ -93,6 +93,42 @@ data table (:cpp:func:`Data::getHashDataRows`) and the object kind each one is f
         <inbodydescription>
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniParseData/GIMIParser.h" line="76" column="38" bodyfile="src/data/IniParseData/GIMIParser.cpp" bodystart="37" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1ada452dff44b183ad85795dc57421ed0a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; AGRemapCore::GIMIParser::ibHashKey</definition>
+        <argsstring>()</argsstring>
+        <name>ibHashKey</name>
+        <qualifiedname>AGRemapCore::GIMIParser::ibHashKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The hash type of a GI mesh&apos;s index buffer, ``ib``: the key of its row in the hash data table
+(:cpp:func:`Data::getHashDataRows`), and the first of #hashObjects
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIParser.h" line="85" column="38" bodyfile="src/data/IniParseData/GIMIParser.cpp" bodystart="45" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa8ae107319741cc8b0712ad51c6c0dc7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; AGRemapCore::GIMIParser::faceDiffuseHashKey</definition>
+        <argsstring>()</argsstring>
+        <name>faceDiffuseHashKey</name>
+        <qualifiedname>AGRemapCore::GIMIParser::faceDiffuseHashKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The hash type of a GI character&apos;s face diffuse, ``tex_face_diffuse``: the key of its row in the hash data
+table (:cpp:func:`Data::getHashDataRows`). A fix swaps the face&apos;s registers by it
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIParser.h" line="94" column="38" bodyfile="src/data/IniParseData/GIMIParser.cpp" bodystart="50" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1a54b8e0add1e1cd5fc59f1cbed7fbde85" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, <ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt;&gt; &gt; &gt;</type>
@@ -2219,7 +2255,7 @@ what only a GI mod has to answer: whether a ``.ini`` binds some of a character&a
         <label>BaseIniParser&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniParseData/GIMIParser.h" line="36" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMIParser.h" bodystart="36" bodyend="77"/>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIParser.h" line="36" column="5" bodyfile="include/AGRemapCore/data/IniParseData/GIMIParser.h" bodystart="36" bodyend="95"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>addCommandEdit</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a16f5dd94c712e888e32d38d8bbfc0b29" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>addDownloads</name></member>
@@ -2259,6 +2295,7 @@ what only a GI mod has to answer: whether a ``.ini`` binds some of a character&a
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a59974eebda36b4c3fd4e32d8ef69d89d" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>downloadsAdded_</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1aae29ed7eef023cfd885eefc78e536f01" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>drawsBeforeBound</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a37a12aa67eb86dfe4c23fda2d54cf7d5" prot="public" virt="virtual"><scope>AGRemapCore::GIMIParser</scope><name>editCommands</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa8ae107319741cc8b0712ad51c6c0dc7" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>faceDiffuseHashKey</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a072e84fdafc0d77be9b0925677c16b37" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>fileResult</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a183842e128268e3d8780eea6d28e802d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>getCommandGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a1f505f13a2c6af0140a2ded3f4ba1bf8" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>getDownloads</name></member>
@@ -2272,6 +2309,7 @@ what only a GI mod has to answer: whether a ``.ini`` binds some of a character&a
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a29801f545f2f8a9ae2e5f092314a11b4" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>GraphMapEntry</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>GroupEdit</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac7e314f21cdc1efbb3dcc5ca0dfd24f0" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>hashObjects</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ada452dff44b183ad85795dc57421ed0a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>ibHashKey</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1ababbc2c26e0f1b93c50aa35a0ace9218" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>keepAlive</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1add36ce816a46357011677f029752ed53" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>kept_</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1afc9bb7edc6e6c001a489793bb6007230" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>keysToTrack</name></member>

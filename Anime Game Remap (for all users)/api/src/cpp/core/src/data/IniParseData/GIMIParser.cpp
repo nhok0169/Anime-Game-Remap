@@ -37,9 +37,19 @@ namespace AGRemapCore {
     const std::vector<std::pair<std::string, std::string>>& GIMIParser::hashObjects() {
         // hash-data keys, not .ini register names
         static const std::vector<std::pair<std::string, std::string>> objs = {
-            {"ib", GIMISteps::IbObj}, {"blend_vb", GIMISteps::BlendObj}, {"position_vb", GIMISteps::PositionObj},
+            {ibHashKey(), GIMISteps::IbObj}, {"blend_vb", GIMISteps::BlendObj}, {"position_vb", GIMISteps::PositionObj},
             {"texcoord_vb", GIMISteps::TexcoordObj}, {"draw_vb", GIMISteps::OtherObj}};
         return objs;
+    }
+
+    const std::string& GIMIParser::ibHashKey() {
+        static const std::string key = "ib";
+        return key;
+    }
+
+    const std::string& GIMIParser::faceDiffuseHashKey() {
+        static const std::string key = "tex_face_diffuse";
+        return key;
     }
 
     bool GIMIParser::bindsMesh(const std::vector<GraphCollectRow<>>& rows, const std::vector<ModObj>& objs) {

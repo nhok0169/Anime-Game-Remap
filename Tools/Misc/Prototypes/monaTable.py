@@ -23,19 +23,15 @@ FRB.CppGlobalModTypes.registerAll()
 
 # her game files, published under GI/Mona/4_0 as Mona<Name>: the drawn objects' textures and index buffers, the face's
 # diffuse, and the blend / position / texcoord buffers (texcoord 12 bytes a vertex)
-parse = FRB.GIMIClassicParser.Table()
-parse.modTypeId = FRB.ModTypeId.Mona
-parse.folder, parse.version, parse.prefix = "Mona", "4_0", "Mona"
-parse.drawnObjs = ["head", "body"]
-parse.texcoordStride = 12
+parse = FRB.GIMIClassicParser.Table(modTypeId = FRB.ModTypeId.Mona, folder = "Mona", version = "4_0", prefix = "Mona",
+                                    drawnObjs = ["head", "body"], texcoordStride = 12)
 
 
 # ========================================================================================================= fixer
 
 # each object stays itself (head -> head, body -> body); every other field is left empty, so its step changes nothing --
 # the list still re-issues NNFix on each drawn object and swaps the face's registers
-fix_ = FRB.GIMIClassicFixer.Table()
-fix_.splits = FRB.GIMIClassicFixer.oneToOne(["head", "body"])
+fix_ = FRB.GIMIClassicFixer.Table(splits = FRB.GIMIClassicFixer.oneToOne(["head", "body"]))
 
 # and, unlike Amber, Mona's mods keep their shared drawindexed on the ib section: that step leaves the list
 fixer = FRB.GIMIClassicFixer.fixer(fix_).withList(lambda steps: [step for step in steps if step.name != "moveDrawIndexed"])

@@ -26,28 +26,25 @@ P, F = FRB.GIMIClassicParser, FRB.GIMIClassicFixer
 # Her 5.7 frame analysis, as YelanTranquilParser.cpp has it: a Body of three slots (A and B read a normal map, C does not),
 # and a Bang and an Eye with no textures of their own -- the game draws both with the Body's slot A set.
 # (slot, match_first_index, whether its shader reads a normal map, texture donor)
-parse = P.Table()
-parse.modTypeId = int(FRB.ModTypeId.YelanTranquil)
-parse.folder, parse.version, parse.prefix = "YelanTranquil", "5_7", "YelanTranquil"
-parse.components = [
-    P.Component("Body", "YelanTranquilBody", 20, 25954, [P.Slot("A", "0", True), P.Slot("B", "53631", True),
+parse = P.Table(modTypeId = FRB.ModTypeId.YelanTranquil, folder = "YelanTranquil", version = "5_7", prefix = "YelanTranquil", components = [
+    P.Component("Body", FRB.ModTypeId.YelanTranquilBody.name, 20, 25954, [P.Slot("A", "0", True), P.Slot("B", "53631", True),
                                                          P.Slot("C", "67374", False)]),
-    P.Component("Bang", "YelanTranquilBang", 20, 2256, [P.Slot("A", "0", True, ("Body", "A"))]),
-    P.Component("Eye", "YelanTranquilEye", 12, 120, [P.Slot("A", "0", False, ("Body", "A"))])]
+    P.Component("Bang", FRB.ModTypeId.YelanTranquilBang.name, 20, 2256, [P.Slot("A", "0", True, ("Body", "A"))]),
+    P.Component("Eye", FRB.ModTypeId.YelanTranquilEye.name, 12, 120, [P.Slot("A", "0", False, ("Body", "A"))])])
 
 # Which of Yelan's objects each slot is drawn through: Body A her body, B her jewellery (extra), C her dress, and the Bang
 # and the Eye both her head -- the Eye, a second slot on the head, from a copy of the .ini
-B = FRB.CppMaterialBandRemapFilter
-fix_ = F.Table()
-fix_.components = [F.Component("Body", "YelanTranquilBody", 25954, [F.Slot("A", "body"), F.Slot("B", "extra"), F.Slot("C", "dress")]),
-                   F.Component("Bang", "YelanTranquilBang", 2256, [F.Slot("A", "head")]),
-                   F.Component("Eye", "YelanTranquilEye", 120, [F.Slot("A", "head")])]
-# her light map bands onto Yelan's: her skin (255) onto 121, her white fur (0) onto Yelan's fur (255) where the diffuse is
-# white fur, her hair (115-128) onto Yelan's hair band (0) where the diffuse is not skin
-fix_.bands = [B.Band(255, 121, B.skinColoured), B.Band(0, 255, B.whiteFurColoured), B.Band(115, 128, 0, B.skinColoured, True)]
-fix_.faceReg = "ps-t1"
-fix_.hiddenObjs = []
-fix_.copyPreamble = FRB.IniComments.GIMIObjMergerPreamble
+fix_ = F.Table(
+    components = [F.Component("Body", FRB.ModTypeId.YelanTranquilBody.name, 25954, [F.Slot("A", "body"), F.Slot("B", "extra"), F.Slot("C", "dress")]),
+                  F.Component("Bang", FRB.ModTypeId.YelanTranquilBang.name, 2256, [F.Slot("A", "head")]),
+                  F.Component("Eye", FRB.ModTypeId.YelanTranquilEye.name, 120, [F.Slot("A", "head")])],
+    # her light map bands onto Yelan's: her skin (255) onto 121, her white fur (0) onto Yelan's fur (255) where the diffuse
+    # is white fur, her hair (115-128) onto Yelan's hair band (0) where the diffuse is not skin
+    bands = [FRB.CppMaterialBandRemapFilter.Band(255, 121, FRB.CppMaterialBandRemapFilter.skinColoured),
+             FRB.CppMaterialBandRemapFilter.Band(0, 255, FRB.CppMaterialBandRemapFilter.whiteFurColoured),
+             FRB.CppMaterialBandRemapFilter.Band(115, 128, 0, FRB.CppMaterialBandRemapFilter.skinColoured, True)],
+    hiddenObjs = [],
+    copyPreamble = FRB.IniComments.GIMIObjMergerPreamble)
 
 
 def fix(folder, downloadMode = FRB.DownloadMode.Normal):

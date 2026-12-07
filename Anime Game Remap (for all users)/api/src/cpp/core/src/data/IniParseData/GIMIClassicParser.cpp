@@ -86,7 +86,6 @@ namespace AGRemapCore {
 
         // The face's own diffuse. It gets a mod object of its own because the fix reaches into this graph to swap the
         // diffuse and lightmap registers, which GI 6.x swapped under everyone's feet. See GIMISteps.
-        const std::string FaceDiffuseHashKey = "tex_face_diffuse";
         const std::string TexKeyPrefix = "tex_";
         const ModObj FaceObj("", GIMISteps::FaceObj);
 
@@ -96,7 +95,7 @@ namespace AGRemapCore {
             for (const auto& [hashType, kind] : GIMIParser::hashObjects()) {
                 objs.emplace_back(hashType, ModObj("", kind));
             }
-            objs.emplace_back(FaceDiffuseHashKey, FaceObj);
+            objs.emplace_back(GIMIParser::faceDiffuseHashKey(), FaceObj);
             return objs;
         }();
 
@@ -276,13 +275,15 @@ namespace AGRemapCore {
 
             // referenced ONCE from the top of each root section the register does not fully cover: per part, a body
             // of two sequential if-blocks (GanyuTwilight) got stray ib lines, which became stray draws
+            // each texture the hash object a recolour of it overrides (tex_<obj>_<role>), as a skin's
+            const auto texture = [&obj](File* entry) { entry->texture = {"", "tex_" + StringTools::toLower(obj) + "_" + entry->role}; };
             if (!regs.normalMapReg.empty()) {
-                add(obj, regs.normalMapReg, TexRegLayout::NormalMap, file + "NormalMap", file + "NormalMap", ".dds", {}, {}, true);
+                texture(add(obj, regs.normalMapReg, TexRegLayout::NormalMap, file + "NormalMap", file + "NormalMap", ".dds", {}, {}, true));
             }
-            add(obj, regs.diffuseReg, TexRegLayout::Diffuse, file + "Diffuse", file + "Diffuse", ".dds", {}, {}, true);
+            texture(add(obj, regs.diffuseReg, TexRegLayout::Diffuse, file + "Diffuse", file + "Diffuse", ".dds", {}, {}, true));
             if (std::find(table.objsWithoutLightMap.begin(), table.objsWithoutLightMap.end(), obj)
                     == table.objsWithoutLightMap.end()) {
-                add(obj, regs.lightMapReg, TexRegLayout::LightMap, file + "LightMap", file + "LightMap", ".dds", {}, {}, true);
+                texture(add(obj, regs.lightMapReg, TexRegLayout::LightMap, file + "LightMap", file + "LightMap", ".dds", {}, {}, true));
             }
             add(obj, IniKeywords::Ib, "ib", file + "Ib", file, ".ib", DownloadTools::ibResourceKVPs(), {}, true);
 
@@ -524,7 +525,7 @@ namespace AGRemapCore {
                     return !lines.empty() && GraphCollect<>::covers({lines.front()});
                 }), files.end());
                 if (!rows(FaceObj, IniKeywords::This).empty()) {
-                    recoloured.insert(FaceDiffuseHashKey);
+                    recoloured.insert(GIMIParser::faceDiffuseHashKey());
                 }
                 files.erase(std::remove_if(files.begin(), files.end(), [&recoloured](const File& file) {
                     return recoloured.count(TexKeyPrefix + file.obj + "_" + file.role) != 0;
@@ -1000,7 +1001,7 @@ namespace AGRemapCore {
                         }
                     }
                     if (component.name == first) {
-                        hashOnly[FaceDiffuseHashKey] = FaceObj;
+                        hashOnly[GIMIParser::faceDiffuseHashKey()] = FaceObj;
                     }
                     perModType.emplace_back(component.modTypeName, std::move(hashOnly));
                     for (const Slot& slot : component.slots) {

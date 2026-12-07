@@ -859,6 +859,56 @@ Returns
 List[Tuple[:class:`int`, :class:`int`]]
     The ranges)doc");
 
+    coverage.def_static("markedDraws", &AGRC::DrawUVCoverage::markedDraws, py::arg("ib"), py::arg("ibBytesPerIndex"), py::arg("texcoord"),
+                        py::arg("texcoordStride"), py::arg("texcoordLayout"), py::arg("mask"), py::arg("draws"), py::arg("low"),
+                        py::arg("high"), py::arg("uvElement") = std::string("TEXCOORD"), R"doc(
+The ``drawindexed`` values of 'draws' that a mask marks: more than half of the range's distinct vertices land, at their
+first UV, on a texel of 'mask' whose red is from 'low' to 'high' (:meth:`count`). Read off the mesh's files: the index list
+of 'ib' and the UVs of 'texcoord', each vertex laid out as 'texcoordLayout'
+
+Nothing is marked when a file is not given or cannot be read, or when the elements of 'texcoordLayout' do not add up to
+'texcoordStride' (the mod's texcoord is not laid out as given). A value that is not a ``drawindexed`` range
+(:meth:`IniParseData.drawRangeOf`) is never marked
+
+Parameters
+----------
+ib: :class:`str`
+    The mesh's index buffer
+
+ibBytesPerIndex: :class:`int`
+    How many bytes each of its indices takes
+
+texcoord: :class:`str`
+    The mesh's texcoord buffer
+
+texcoordStride: :class:`int`
+    How many bytes each vertex takes in 'texcoord'
+
+texcoordLayout: List[Tuple[:class:`str`, :class:`str`]]
+    Each element of a vertex in 'texcoord', in order, as ``(semantic, format)``
+
+mask: :class:`str`
+    The mask texture
+
+draws: List[:class:`str`]
+    The ``drawindexed`` values to test
+
+low: :class:`int`
+    The lowest red a marked texel has
+
+high: :class:`int`
+    The highest red a marked texel has
+
+uvElement: :class:`str`
+    The semantic of the element holding the UV :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``"TEXCOORD"``
+
+Returns
+-------
+List[:class:`str`]
+    The marked values of 'draws', stripped, in the order given, each once)doc");
+
     coverage.def_static("texelOf", &AGRC::DrawUVCoverage::texelOf, py::arg("u"), py::arg("v"), py::arg("width"), py::arg("height"), R"doc(
 The texel a UV lands on in a texture of ``width`` x ``height``, wrapped into the texture
 

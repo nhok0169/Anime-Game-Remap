@@ -1566,6 +1566,7 @@
     <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a487139c8fea8328b5eceb157cb872923" kind="function"><name>region</name></member>
     <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a9f49bde4905e9f202b6419117aa07177" kind="function"><name>ofMesh</name></member>
     <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a2331c579c77f2ad0ffcf3d19a19d3e43" kind="function"><name>texelOf</name></member>
+    <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a190739086ddcb4d8c36242acf3cdacac" kind="function"><name>markedDraws</name></member>
     <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a04111f7ab16427cf477ba1d15e471ab4" kind="function"><name>islands</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_ini_fix_resource_model_1_1_entry" kind="struct"><name>AGRemapCore::IniFixResourceModel::Entry</name>
@@ -2227,6 +2228,8 @@
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ace308c1d0c0ffca249b95933dcdd0a4d" kind="function"><name>meshKeys</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a9f11c0a078ba69ab8a45288d16261d79" kind="function"><name>bindsMesh</name></member>
     <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ac7e314f21cdc1efbb3dcc5ca0dfd24f0" kind="function"><name>hashObjects</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ada452dff44b183ad85795dc57421ed0a" kind="function"><name>ibHashKey</name></member>
+    <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1aa8ae107319741cc8b0712ad51c6c0dc7" kind="function"><name>faceDiffuseHashKey</name></member>
     <member refid="class_a_g_remap_core_1_1_template_parser_1a54b8e0add1e1cd5fc59f1cbed7fbde85" kind="function"><name>textureOverrides</name></member>
     <member refid="class_a_g_remap_core_1_1_migoto_parser_1a27b499125dc360b4bdabb9603b384466" kind="function"><name>defaultConfig</name></member>
     <member refid="class_a_g_remap_core_1_1_migoto_parser_1acad371ba2eb27b5588da2ac4109b6618" kind="function"><name>classifyByTextureOverrideName</name></member>
@@ -2782,6 +2785,7 @@
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1a40d3447c88466aa3f46f9098cbd66b67" kind="variable"><name>trackKeysIsGlobal</name></member>
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1a8b94404fa8ef1a605155908b974d9ec4" kind="variable"><name>trackKeysGlobal</name></member>
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1acf5858b1ce8a81b72e8c1cc1cb9e3584" kind="variable"><name>everyGroup</name></member>
+    <member refid="class_a_g_remap_core_1_1_graph_group_edit_1a055242fc7b8357d1c4580b8766d26bd0" kind="variable"><name>group</name></member>
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1a8977733f59514f5a418f7f777b540c10" kind="variable"><name>onlyWith</name></member>
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1a581ab3e23e71827ea072098221f06164" kind="variable"><name>onlyWithout</name></member>
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1aec692ff9c675cfbbcf3cba1f195a7fd6" kind="variable"><name>onlyObjsIn</name></member>
@@ -2800,6 +2804,7 @@
     <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa5499f268d94ce57b6f04be6e74a868f" kind="function"><name>heldAnywhere</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a403b21e06ef6988af927f931e5d4e855" kind="function"><name>gatesPass</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" kind="function"><name>addGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1ab10d436ed1d28a7ac0e2ae01552c71d4" kind="function"><name>named</name></member>
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1a1aac9b61224bda5e87b0a453c1f218d0" kind="function"><name>filterGroupEdit</name></member>
     <member refid="class_a_g_remap_core_1_1_graph_group_edit_1ac848696710fa22a6a40510167ff3450f" kind="function"><name>editImpl</name></member>
   </compound>
@@ -4128,15 +4133,9 @@
     <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a250f1fbad96229b61920381cb7d340c2" kind="function"><name>citlaliWhisperofStars6_7</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1adb272e140638b9df88f7aeb90f15e630" kind="function"><name>charlotteHurlock6_7</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a012272e6d31b4feccb49560aca5972fa" kind="function"><name>neuvilletteMelusent6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a3513e54244248e53b33139d8dc890737" kind="function"><name>yaoyaoBambooMain6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab0617580779efe3c30b4872976b8008b" kind="function"><name>yaoyaoBambooBang6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a9e85cfcd5a11837b50c3828d61b03149" kind="function"><name>yaoyaoBambooEye6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1afa122f306c94e6e0707666830bb360aa" kind="function"><name>lumineHeavenMain6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1aacb62b819d70d29e48b8c58a4eca7b99" kind="function"><name>lumineHeavenBang6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1af86d6ac0370b4b7111b583be3cc0ad3f" kind="function"><name>lumineHeavenEye6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a5376ce5247f4b07e84e3378cf576f478" kind="function"><name>aetherHeavenMain6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a642c03afc0a063d495a2b99ea9054754" kind="function"><name>aetherHeavenBang6_3</name></member>
-    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab0c392474859dade1ec0f339c96dbf77" kind="function"><name>aetherHeavenEye6_3</name></member>
+    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab72939d9e95641c7c40f225c61dd3e9f" kind="function"><name>yaoyaoBamboo6_3</name></member>
+    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a095ebd165340f9eee964155320858788" kind="function"><name>lumineHeaven6_3</name></member>
+    <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a6f475faee5a64a04b774f4535cac8f5d" kind="function"><name>aetherHeaven6_3</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a039cce506495e845eb593cc3ab2a12a0" kind="function"><name>yelanTranquil6_1</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a02974b8d07fc3de5d09e72a10ba4c8c5" kind="function"><name>yelanTranquilToYelan6_1</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a0148594d01298b546410e21c4abf87a7" kind="function"><name>citlaliWhisperofStarsToCitlali6_7</name></member>

@@ -19,6 +19,7 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -49,6 +50,19 @@ namespace py = pybind11;
 namespace AGRC = AGRemapCore;
 
 namespace {
+    // A table with each keyword argument set as its field, through the field's own binding (so a field reads the same
+    // values from a constructor as from an assignment); a keyword that names no field raises AttributeError
+    template <typename T>
+    T withFields(T table, const py::kwargs& fields) {
+        if (fields.empty()) {
+            return table;
+        }
+        py::object self = py::cast(std::move(table));
+        for (const auto& [name, value] : fields) {
+            py::setattr(self, name, value);
+        }
+        return self.cast<T>();
+    }
     // A register value check (GIMIClassicFixer::RegValCheck) as Python hands it, or None: through toPyRefFunction, so
     // the Python callable itself reads back
     using PyCheck = PyOptionalCallable<bool(const std::string&)>;
@@ -214,8 +228,10 @@ One of the game's own files a mod may leave out: where the parser references it,
         .def_readwrite("covers", &AGRC::GIMIClassicParser::File::covers, py::doc(
             "List[:class:`str`]: Other registers any of which, bound in the object's section, mean the mod brings this file's set itself"))
         .def_readwrite("texture", &AGRC::GIMIClassicParser::File::texture, py::doc(
-            "Tuple[:class:`str`, :class:`str`]: The texture object it stands for, ``(component, tex_<slot>_<role>)`` -- a "
-            "texture of a skin of several components, whose slot may draw with another slot's textures. Empty otherwise"))
+            "Tuple[:class:`str`, :class:`str`]: The texture object it stands for -- the hash object a recolour of it "
+            "overrides: ``(component, tex_<slot>_<role>)`` for a texture of a skin of several components, whose slot may "
+            "draw with another slot's textures; ``(\"\", tex_<obj>_<role>)`` for a drawn object's texture. Empty for a "
+            "buffer or an index buffer"))
         .def("urlPath", &AGRC::GIMIClassicParser::File::urlPath, ":class:`str`: Its path under the download folder")
         .def("url", &AGRC::GIMIClassicParser::File::url, ":class:`str`: Where it is fetched from: the download folder, then :meth:`urlPath`")
         .def("fixedName", &AGRC::GIMIClassicParser::File::fixedName, ":class:`str`: The name it is saved under in the mod's folder")
@@ -281,10 +297,11 @@ its own hashes and vertex groups, drawn as one or more slots
 
     py::class_<AGRC::GIMIClassicParser::Table>(classic, "Table", R"doc(
 A classic character's data table: where its files are published, which objects it draws, and the few ways a
-character's files differ from the usual set
+character's files differ from the usual set. Every other field can be given to the constructor as a keyword argument, eg.
+``GIMIClassicParser.Table(..., bindRecolours = True)``
     )doc")
         .def(py::init([](int modTypeId, std::string folder, std::string version, std::string prefix,
-                         std::vector<std::string> drawnObjs, int texcoordStride) {
+                         std::vector<std::string> drawnObjs, int texcoordStride, const py::kwargs& fields) {
             AGRC::GIMIClassicParser::Table table{};
             table.modTypeId = static_cast<AGRC::ModTypeId>(modTypeId);
             table.folder = std::move(folder);
@@ -292,7 +309,7 @@ character's files differ from the usual set
             table.prefix = std::move(prefix);
             table.drawnObjs = std::move(drawnObjs);
             table.texcoordStride = texcoordStride;
-            return table;
+            return withFields(std::move(table), fields);
         }), py::arg("modTypeId") = 0, py::arg("folder") = "", py::arg("version") = "", py::arg("prefix") = "",
             py::arg("drawnObjs") = std::vector<std::string>{}, py::arg("texcoordStride") = 0)
         .def_property("modTypeId",
@@ -823,10 +840,10 @@ creator: :class:`CppTexCreator`
 
     py::class_<AGRC::GIMIClassicFixer::Slot>(classicFixer, "Slot", R"doc(
 One slot of a component of a skin, and the target object it is drawn through -- a second slot onto one object is drawn
-from a copy of the .ini
+from a copy of the .ini. Every other field may be given as a keyword argument
     )doc")
-        .def(py::init([](std::string name, std::string target) {
-            return AGRC::GIMIClassicFixer::Slot{std::move(name), std::move(target)};
+        .def(py::init([](std::string name, std::string target, const py::kwargs& fields) {
+            return withFields(AGRC::GIMIClassicFixer::Slot{std::move(name), std::move(target)}, fields);
         }), py::arg("name") = "", py::arg("target") = "")
         .def_readwrite("name", &AGRC::GIMIClassicFixer::Slot::name, py::doc(":class:`str`: The slot, eg. ``A``"))
         .def_readwrite("target", &AGRC::GIMIClassicFixer::Slot::target, py::doc(":class:`str`: The target's object, eg. ``body``"))
@@ -851,11 +868,14 @@ Where a component of a skin is moved to the target's height, as its position is 
             ":class:`bool`: Only where the mod draws the game's face: a mod hiding it brings its own, and its eyes sit where that face has them"));
 
     py::class_<AGRC::GIMIClassicFixer::Component>(classicFixer, "Component", R"doc(
-One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`)
+One component of a skin of several components (see :attr:`GIMIClassicFixer.Table.components`). Every other field may
+be given as a keyword argument
     )doc")
         .def(py::init([](std::string name, std::string modTypeName, long long vertexCount,
-                         std::vector<AGRC::GIMIClassicFixer::Slot> slots, std::optional<AGRC::GIMIClassicFixer::Offset> offset) {
-            return AGRC::GIMIClassicFixer::Component{std::move(name), std::move(modTypeName), vertexCount, std::move(slots), std::move(offset)};
+                         std::vector<AGRC::GIMIClassicFixer::Slot> slots, std::optional<AGRC::GIMIClassicFixer::Offset> offset,
+                         const py::kwargs& fields) {
+            return withFields(AGRC::GIMIClassicFixer::Component{std::move(name), std::move(modTypeName), vertexCount, std::move(slots),
+                                                                std::move(offset)}, fields);
         }), py::arg("name") = "", py::arg("modTypeName") = "", py::arg("vertexCount") = 0,
             py::arg("slots") = std::vector<AGRC::GIMIClassicFixer::Slot>{}, py::arg("offset") = py::none())
         .def_readwrite("name", &AGRC::GIMIClassicFixer::Component::name, py::doc(":class:`str`: The component, eg. ``Body``"))
@@ -876,17 +896,51 @@ One component of a skin of several components (see :attr:`GIMIClassicFixer.Table
     py::class_<SplitComponent>(classicFixer, "SplitComponent", R"doc(
 One component of a skin a classic character is SPLIT onto (see :attr:`GIMIClassicFixer.Table.splitInto`). It draws every
 source object it keeps a triangle of, which the split decides off the mod's own files
+
+Every parameter sets the attribute of its name; each past ``objSlots`` is keyword-only in spirit (pass it by name)
+
+.. code-block:: python
+
+    GIMIClassicFixer.SplitComponent("Main", "YaoyaoBambooMain", "Head", "0", normalMap = True, face = True, texcoordStride = 12,
+                                    registers = ["ps-t0", "ps-t1", "ps-t2"], objSlots = {"body": ("Head", "43092")},
+                                    vgComponent = "", innerOutlineObjs = ["head"])
     )doc")
         .def(py::init([](std::string name, std::string modTypeName, std::string slot, std::string index,
                          bool negativeIndex, bool normalMap, bool face, int texcoordStride,
-                         std::vector<std::string> registers, std::map<std::string, std::pair<std::string, std::string>> objSlots) {
-            return SplitComponent{std::move(name), std::move(modTypeName), std::move(slot), std::move(index),
-                                  negativeIndex, normalMap, face, texcoordStride, std::move(registers),
-                                  std::move(objSlots)};
+                         std::vector<std::string> registers, std::map<std::string, std::pair<std::string, std::string>> objSlots,
+                         std::optional<AGRC::GIMIClassicFixer::Offset> offset, std::unordered_map<long long, long long> standIns,
+                         std::size_t overlapRings, std::unordered_map<long long, std::vector<std::pair<long long, double>>> splitGroups,
+                         std::vector<AGRC::VGPushAway> pushAway, std::optional<std::string> vgComponent,
+                         std::vector<std::string> mirroredObjs, float mirrorOffset, float mirrorBackedReach, bool mirrorBackUV,
+                         std::vector<std::string> innerOutlineObjs, bool dropTexFx, float seeThrough) {
+            SplitComponent component{std::move(name), std::move(modTypeName), std::move(slot), std::move(index),
+                                     negativeIndex, normalMap, face, texcoordStride, std::move(registers),
+                                     std::move(objSlots)};
+            component.offset = std::move(offset);
+            component.standIns = std::move(standIns);
+            component.overlapRings = overlapRings;
+            component.splitGroups = std::move(splitGroups);
+            component.pushAway = std::move(pushAway);
+            component.vgComponent = std::move(vgComponent);
+            component.mirroredObjs = std::move(mirroredObjs);
+            component.mirrorOffset = mirrorOffset;
+            component.mirrorBackedReach = mirrorBackedReach;
+            component.mirrorBackUV = mirrorBackUV;
+            component.innerOutlineObjs = std::move(innerOutlineObjs);
+            component.dropTexFx = dropTexFx;
+            component.seeThrough = seeThrough;
+            return component;
         }), py::arg("name") = "", py::arg("modTypeName") = "", py::arg("slot") = "", py::arg("index") = "",
             py::arg("negativeIndex") = false, py::arg("normalMap") = false,
             py::arg("face") = false, py::arg("texcoordStride") = 0, py::arg("registers") = std::vector<std::string>{},
-            py::arg("objSlots") = std::map<std::string, std::pair<std::string, std::string>>{})
+            py::arg("objSlots") = std::map<std::string, std::pair<std::string, std::string>>{},
+            py::arg("offset") = py::none(), py::arg("standIns") = std::unordered_map<long long, long long>{},
+            py::arg("overlapRings") = 0,
+            py::arg("splitGroups") = std::unordered_map<long long, std::vector<std::pair<long long, double>>>{},
+            py::arg("pushAway") = std::vector<AGRC::VGPushAway>{}, py::arg("vgComponent") = py::none(),
+            py::arg("mirroredObjs") = std::vector<std::string>{}, py::arg("mirrorOffset") = 0.005f,
+            py::arg("mirrorBackedReach") = 0.0f, py::arg("mirrorBackUV") = false,
+            py::arg("innerOutlineObjs") = std::vector<std::string>{}, py::arg("dropTexFx") = false, py::arg("seeThrough") = 0.0f)
         .def_readwrite("name", &SplitComponent::name, py::doc(":class:`str`: The component, eg. ``Body``"))
         .def_readwrite("modTypeName", &SplitComponent::modTypeName, py::doc(
             ":class:`str`: The mod type name its hashes and vertex groups are filed under, eg. ``YelanTranquilBody``"))
@@ -946,9 +1000,10 @@ source object it keeps a triangle of, which the split decides off the mod's own 
     py::class_<Table>(classicFixer, "Table", R"doc(
 A classic fix's data table: where the source's drawn objects go, and the registers and textures that change on the way.
 Each field is what one step of :meth:`GIMIClassicFixer.fixer`'s list reads; an empty field makes its step change nothing.
-A list field hands back a copy: assign a whole new list to change it
+A list field hands back a copy: assign a whole new list to change it. Every field can be given to the constructor as a
+keyword argument, eg. ``GIMIClassicFixer.Table(splitObjs = ["head", "body"], copyPreamble = "...")``
     )doc")
-        .def(py::init<>())
+        .def(py::init([](const py::kwargs& fields) { return withFields(Table{}, fields); }))
         .def_readwrite("splits", &Table::splits, py::doc(R"doc(
 List[Tuple[:class:`str`, List[:class:`str`]]]: Which of the target's objects each of the source's drawn objects becomes,
 in order (:meth:`GIMIClassicFixer.oneToOne` when each stays itself). An object claimed by several sources is written once

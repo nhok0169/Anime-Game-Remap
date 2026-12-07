@@ -114,9 +114,10 @@ namespace AGRemapCore {
                 /**
                  * @brief
                  @rst
-                 The texture object it stands for, ``(component, tex_<slot>_<role>)`` -- a texture of a skin of several
-                 components (:cpp:member:`Table::components`), whose slot may draw with another slot's textures. Empty
-                 otherwise
+                 The texture object it stands for -- the hash object a recolour of it overrides: ``(component,
+                 tex_<slot>_<role>)`` for a texture of a skin of several components (:cpp:member:`Table::components`), whose
+                 slot may draw with another slot's textures; ``("", tex_<obj>_<role>)`` for a drawn object's texture. Empty
+                 for a buffer or an index buffer
                  @endrst
                  */
                 std::pair<std::string, std::string> texture;

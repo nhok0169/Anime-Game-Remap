@@ -19,6 +19,11 @@ class GIMIClassicParserTest(BaseUnitTest):
         self.compareList(FRB.GIMIParser.hashObjects(), [("ib", "ib"), ("blend_vb", "blend"), ("position_vb", "position"),
                                                         ("texcoord_vb", "texcoord"), ("draw_vb", "other")])
 
+    def test_hashKeys_theIbAndTheFaceDiffuse(self):
+        self.assertEqual(FRB.GIMIParser.ibHashKey(), "ib")
+        self.assertEqual(FRB.GIMIParser.hashObjects()[0][0], FRB.GIMIParser.ibHashKey())
+        self.assertEqual(FRB.GIMIParser.faceDiffuseHashKey(), "tex_face_diffuse")
+
     def test_bindsMesh_anObjectsRowAtAMeshKey(self):
         row = FRB.GraphCollect.Row.conditioned
         rows = [row("ResourcePosition", None, "vb0"), row("1", None, "$active")]

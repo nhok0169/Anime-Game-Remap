@@ -1694,29 +1694,27 @@ The 5.7 fix remapping **ShenheFrostFlower onto Shenhe**
 <para><verbatim>embed:rst 
 The 6.1 fix remapping **Raiden onto RaidenBoss** :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-Builds a :cpp:class:`GIMIFixer` over the four mod objects
-:cpp:func:`IniParseBuilderFuncs::raiden6_1` classifies, doing three things:
+A :cpp:class:`GIMIFixer` over the five mod objects :cpp:func:`IniParseBuilderFuncs::raiden6_1`
+classifies, with one list of named steps (written out in ``data/IniFixData/Raiden/RaidenFixer.cpp``,
+and in Python as ``Tools/Misc/Prototypes/raidenList.py``). The boss draws Raiden&apos;s own geometry, so the
+mod&apos;s sections are renamed in place and the originals hidden:
 
-#. **Remaps the** ``Blend.buf``. A :cpp:class:`ResRegCollect` over the
-   ``(&quot;&quot;, &quot;blend&quot;)`` graph collects every ``vb1`` reference and hands it to a
-   :cpp:class:`RemapBlendReplace`. Its ``partPredicates`` entry windows collection to
-   the order indices governed by a ``hash`` naming Raiden&apos;s own ``blend_vb``, so a
-   `section`_ carrying several hashes contributes only the references belonging to
-   this one
-#. **Reissues the texture fixes on head/body/dress.** A :cpp:class:`GraphGroupEdit`
-   first drops every ``run =`` into the external ``ORFix`` library
-   (:cpp:member:`IniKeywords::ORFixPath` and :cpp:member:`IniKeywords::NNFixPath`
-   both), then uses :cpp:class:`RegDelimitedAdd` to reissue ``NNFix`` immediately
-   before every ``drawindexed`` and once at the end of any path that draws nothing
-#. **Hides the originals.** ``head``/``body``/``dress`` go into
-   :cpp:member:`GIMIFixer::hiddenModObjs`, since this fix rewrites them in place
-   rather than adding beside them. ``blend`` deliberately does not -- its `section`_
-   is what the remapped ``Blend.buf`` is referenced from
+#. ``blendRemap``: a :cpp:class:`ResRegCollect` over the ``(&quot;&quot;, &quot;blend&quot;)`` graph hands each ``vb1``
+   reference to a :cpp:class:`VGRemapBlendReplace`, windowed to the order indices under a ``hash``
+   naming Raiden&apos;s own ``blend_vb``
+#. ``renames``: each object&apos;s sections renamed as the fix&apos;s (:cpp:class:`GraphRename`)
+#. ``removeFixCalls``: the mod&apos;s own ``run =`` calls of ``ORFix`` / ``NNFix`` on head / body / dress
+#. ``fixCalls``: ``NNFix`` before each ``drawindexed`` of head / body / dress (:cpp:class:`RegDelimitedAdd`)
+#. ``remapHashes``: the blend&apos;s hash, the boss&apos;s (:cpp:class:`RegAssetRemap`) -- every other hash is kept
+#. ``faceSwap``: the face&apos;s diffuse and light map registers swapped, into GI 6.x&apos;s order
+
+``head`` / ``body`` / ``dress`` / ``face`` go into :cpp:member:`MigotoFixer::hiddenModObjs`; ``blend``
+does not, its `section`_ being what the remapped ``Blend.buf`` is referenced from
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="858" column="43" bodyfile="src/data/IniFixData/Raiden/RaidenFixer.cpp" bodystart="427" bodyend="431"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="856" column="43" bodyfile="src/data/IniFixData/Raiden/RaidenFixer.cpp" bodystart="75" bodyend="185"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a9427e3264381a4f320b7274f36432cb2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1745,7 +1743,7 @@ differs from remapping onto a boss that shares the source&apos;s geometry:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="878" column="43" bodyfile="src/data/IniFixData/Amber/AmberFixer.cpp" bodystart="94" bodyend="101"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="876" column="43" bodyfile="src/data/IniFixData/Amber/AmberFixer.cpp" bodystart="94" bodyend="101"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a661dfacbd96e0b869af40b4a0088679d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1767,7 +1765,7 @@ AmberCN remapped onto Amber. The standard GIMI character shape -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="891" column="43" bodyfile="src/data/IniFixData/AmberCN/AmberCNFixer.cpp" bodystart="93" bodyend="103"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="889" column="43" bodyfile="src/data/IniFixData/AmberCN/AmberCNFixer.cpp" bodystart="93" bodyend="103"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a602df28d19c544748750d6dd58710597" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1789,7 +1787,7 @@ Mona remapped onto MonaCN. The standard GIMI character shape -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="904" column="43" bodyfile="src/data/IniFixData/Mona/MonaFixer.cpp" bodystart="60" bodyend="71"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="902" column="43" bodyfile="src/data/IniFixData/Mona/MonaFixer.cpp" bodystart="60" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ac35a533ecb2f66985f79e9b93bc330c1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1814,7 +1812,7 @@ targets are different shapes -- see :cpp:class:`JeanFixer`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="920" column="43" bodyfile="src/data/IniFixData/Jean/JeanFixer.cpp" bodystart="121" bodyend="131"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="918" column="43" bodyfile="src/data/IniFixData/Jean/JeanFixer.cpp" bodystart="121" bodyend="131"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1af5565464258b27878c912f72b6c8acf8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1836,7 +1834,7 @@ Jean&apos;s ``body`` graph is emitted once as each. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="933" column="43" bodyfile="src/data/IniFixData/Jean/JeanFixer.cpp" bodystart="134" bodyend="160"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="931" column="43" bodyfile="src/data/IniFixData/Jean/JeanFixer.cpp" bodystart="134" bodyend="160"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a6742f7ff459bf36bba3774085ae3aee6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1854,7 +1852,7 @@ The 6.1 fix that remaps a Barbara mod onto BarbaraSummertime -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="942" column="43" bodyfile="src/data/IniFixData/Barbara/BarbaraFixer.cpp" bodystart="95" bodyend="114"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="940" column="43" bodyfile="src/data/IniFixData/Barbara/BarbaraFixer.cpp" bodystart="95" bodyend="114"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a093b95e7f6369b543728d319bdd85ded" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1872,7 +1870,7 @@ The 6.1 fix that remaps a Diluc mod onto DilucFlamme -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="951" column="43" bodyfile="src/data/IniFixData/Diluc/DilucFixer.cpp" bodystart="103" bodyend="116"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="949" column="43" bodyfile="src/data/IniFixData/Diluc/DilucFixer.cpp" bodystart="103" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a96c1b9e323a32ada1dd3fa21e215e0c7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1890,7 +1888,7 @@ The 6.1 fix that remaps a DilucFlamme mod onto Diluc -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="960" column="43" bodyfile="src/data/IniFixData/DilucFlamme/DilucFlammeFixer.cpp" bodystart="128" bodyend="150"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="958" column="43" bodyfile="src/data/IniFixData/DilucFlamme/DilucFlammeFixer.cpp" bodystart="128" bodyend="150"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a9d34d76f2ad402aad16bf9a689a8fbca" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1908,7 +1906,7 @@ The 6.1 fix that remaps a Fischl mod onto FischlHighness -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="969" column="43" bodyfile="src/data/IniFixData/Fischl/FischlFixer.cpp" bodystart="98" bodyend="109"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="967" column="43" bodyfile="src/data/IniFixData/Fischl/FischlFixer.cpp" bodystart="98" bodyend="109"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a4d30c6355e5f62720ad0c0282f03f914" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1926,7 +1924,7 @@ The 6.1 fix that remaps a FischlHighness mod onto Fischl -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="978" column="43" bodyfile="src/data/IniFixData/FischlHighness/FischlHighnessFixer.cpp" bodystart="93" bodyend="108"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="976" column="43" bodyfile="src/data/IniFixData/FischlHighness/FischlHighnessFixer.cpp" bodystart="93" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a33b7f195763e39051e2ab540cf8563c5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1944,7 +1942,7 @@ The 6.1 fix that remaps a Kaeya mod onto KaeyaSailwind -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="987" column="43" bodyfile="src/data/IniFixData/Kaeya/KaeyaFixer.cpp" bodystart="79" bodyend="110"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="985" column="43" bodyfile="src/data/IniFixData/Kaeya/KaeyaFixer.cpp" bodystart="79" bodyend="110"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a6ccac9632b8b20ff0dc3aa9359225736" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1962,7 +1960,7 @@ The 6.1 fix that remaps a KaeyaSailwind mod onto Kaeya -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="996" column="43" bodyfile="src/data/IniFixData/KaeyaSailwind/KaeyaSailwindFixer.cpp" bodystart="68" bodyend="90"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="994" column="43" bodyfile="src/data/IniFixData/KaeyaSailwind/KaeyaSailwindFixer.cpp" bodystart="68" bodyend="90"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a23e17262d0e5fe14b0afa1140006dece" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1980,7 +1978,7 @@ The 6.1 fix that remaps a BarbaraSummertime mod onto Barbara -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1005" column="43" bodyfile="src/data/IniFixData/BarbaraSummertime/BarbaraSummertimeFixer.cpp" bodystart="95" bodyend="107"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1003" column="43" bodyfile="src/data/IniFixData/BarbaraSummertime/BarbaraSummertimeFixer.cpp" bodystart="95" bodyend="107"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a8a4d361d6f2dc2db3921fedbf8207cc8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -1998,7 +1996,7 @@ The 6.1 fix that remaps a Klee mod onto KleeBlossomingStarlight -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1014" column="43" bodyfile="src/data/IniFixData/Klee/KleeFixer.cpp" bodystart="79" bodyend="115"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1012" column="43" bodyfile="src/data/IniFixData/Klee/KleeFixer.cpp" bodystart="79" bodyend="115"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a72531afa10544b4e49b921daded42617" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2016,7 +2014,7 @@ The 6.1 fix that remaps a KleeBlossomingStarlight mod onto Klee -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1023" column="43" bodyfile="src/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.cpp" bodystart="71" bodyend="94"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1021" column="43" bodyfile="src/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.cpp" bodystart="71" bodyend="94"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a57983389fe21b5b85ddb0ad5350ab0fd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2034,7 +2032,7 @@ The 6.1 fix that remaps a Lisa mod onto LisaStudent -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1032" column="43" bodyfile="src/data/IniFixData/Lisa/LisaFixer.cpp" bodystart="132" bodyend="196"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1030" column="43" bodyfile="src/data/IniFixData/Lisa/LisaFixer.cpp" bodystart="132" bodyend="196"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a320e66aafe2167f913b92c3fd9fe6e45" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2052,7 +2050,7 @@ The 6.1 fix that remaps a LisaStudent mod onto Lisa -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1041" column="43" bodyfile="src/data/IniFixData/LisaStudent/LisaStudentFixer.cpp" bodystart="45" bodyend="95"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1039" column="43" bodyfile="src/data/IniFixData/LisaStudent/LisaStudentFixer.cpp" bodystart="45" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a76545c0b834fe6d7891f4ba88205b731" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2070,7 +2068,7 @@ The 6.1 fix remapping **JeanCN onto Jean** -- **not** a stub. The mirror of
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1050" column="43" bodyfile="src/data/IniFixData/JeanCN/JeanCNFixer.cpp" bodystart="119" bodyend="129"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1048" column="43" bodyfile="src/data/IniFixData/JeanCN/JeanCNFixer.cpp" bodystart="119" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ad17176dacf2bef265c6121b4c931d66d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2088,7 +2086,7 @@ The 6.1 fix remapping **JeanCN onto JeanSea** -- **not** a stub. The same split 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1059" column="43" bodyfile="src/data/IniFixData/JeanCN/JeanCNFixer.cpp" bodystart="132" bodyend="158"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1057" column="43" bodyfile="src/data/IniFixData/JeanCN/JeanCNFixer.cpp" bodystart="132" bodyend="158"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a11237d9c643796eae3317ba6f9b2f1a2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2110,7 +2108,7 @@ a second generated ``.ini`` file. See :cpp:class:`JeanSeaFixer` and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1072" column="43" bodyfile="src/data/IniFixData/JeanSea/JeanSeaFixer.cpp" bodystart="91" bodyend="93"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1070" column="43" bodyfile="src/data/IniFixData/JeanSea/JeanSeaFixer.cpp" bodystart="91" bodyend="93"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1aaef6ad6485abd2e10d0ef71995cc1b61" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2128,7 +2126,7 @@ The 6.1 fix remapping **JeanSea onto JeanCN** -- **not** a stub. The same merge 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1081" column="43" bodyfile="src/data/IniFixData/JeanSea/JeanSeaFixer.cpp" bodystart="96" bodyend="98"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1079" column="43" bodyfile="src/data/IniFixData/JeanSea/JeanSeaFixer.cpp" bodystart="96" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ad079e157a42e14e740a12c895956e517" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2150,7 +2148,7 @@ own choices are in ``data/IniFixData/Ningguang/NingguangFixer.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1094" column="43" bodyfile="src/data/IniFixData/Ningguang/NingguangFixer.cpp" bodystart="59" bodyend="78"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1092" column="43" bodyfile="src/data/IniFixData/Ningguang/NingguangFixer.cpp" bodystart="59" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a87fe735eaa66a6c3bd0809a6176286e3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2169,7 +2167,7 @@ for why the asymmetry is real
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1104" column="43" bodyfile="src/data/IniFixData/NingguangOrchid/NingguangOrchidFixer.cpp" bodystart="63" bodyend="78"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1102" column="43" bodyfile="src/data/IniFixData/NingguangOrchid/NingguangOrchidFixer.cpp" bodystart="63" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a117dd88dbf2c1bed4302a42bd5535bb1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2193,7 +2191,7 @@ texture that fills the hole. See ``data/IniFixData/Ganyu/GanyuFixer.cpp`` and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1119" column="43" bodyfile="src/data/IniFixData/Ganyu/GanyuFixer.cpp" bodystart="93" bodyend="134"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1117" column="43" bodyfile="src/data/IniFixData/Ganyu/GanyuFixer.cpp" bodystart="93" bodyend="134"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a8ce4d8df4df9c57849e9061b4484016f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2214,7 +2212,7 @@ normal map. See ``data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1131" column="43" bodyfile="src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp" bodystart="54" bodyend="121"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1129" column="43" bodyfile="src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp" bodystart="54" bodyend="121"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a66dfebe8b94d048ce3a096f743f92c04" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2235,7 +2233,7 @@ call. See ``data/IniFixData/HuTao/HuTaoFixer.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1143" column="43" bodyfile="src/data/IniFixData/HuTao/HuTaoFixer.cpp" bodystart="109" bodyend="181"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1141" column="43" bodyfile="src/data/IniFixData/HuTao/HuTaoFixer.cpp" bodystart="109" bodyend="181"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ac1431b8ec88a3bfc072d627ae7f5774e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2258,7 +2256,7 @@ see ``srcRemapRegs`` (:cpp:class:`GIMIClassicFixer`) and
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1157" column="43" bodyfile="src/data/IniFixData/CherryHuTao/CherryHuTaoFixer.cpp" bodystart="112" bodyend="162"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1155" column="43" bodyfile="src/data/IniFixData/CherryHuTao/CherryHuTaoFixer.cpp" bodystart="112" bodyend="162"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a460f8688ed8fdae3fc3c01462769ee12" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2279,7 +2277,7 @@ A **split** of the head alone, across the skin&apos;s ``head`` and ``dress``. Se
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1169" column="43" bodyfile="src/data/IniFixData/Xingqiu/XingqiuFixer.cpp" bodystart="57" bodyend="80"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1167" column="43" bodyfile="src/data/IniFixData/Xingqiu/XingqiuFixer.cpp" bodystart="57" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1af6f586c9f2714a8cda742b17ab22a9a6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2300,7 +2298,7 @@ See ``data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1181" column="43" bodyfile="src/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.cpp" bodystart="50" bodyend="77"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1179" column="43" bodyfile="src/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.cpp" bodystart="50" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ae921150e751a2da9ddf5dd886d02a080" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2323,7 +2321,7 @@ target&apos;s head and the fix writes a second ``.ini`` file for the loser. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1194" column="43" bodyfile="src/data/IniFixData/Keqing/KeqingFixer.cpp" bodystart="86" bodyend="122"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1192" column="43" bodyfile="src/data/IniFixData/Keqing/KeqingFixer.cpp" bodystart="86" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1adc42fafd0ec85f87004a4e2819daad49" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2345,7 +2343,7 @@ Keqing&apos;s body and dress indices. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1207" column="43" bodyfile="src/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.cpp" bodystart="96" bodyend="122"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1205" column="43" bodyfile="src/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.cpp" bodystart="96" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a97ad3d2acf77e47e43ea622ab1784e93" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2366,7 +2364,7 @@ dress&apos;s ``ps-t2`` / ``ps-t3`` shift. See ``data/IniFixData/Shenhe/ShenheFix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1219" column="43" bodyfile="src/data/IniFixData/Shenhe/ShenheFixer.cpp" bodystart="57" bodyend="91"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1217" column="43" bodyfile="src/data/IniFixData/Shenhe/ShenheFixer.cpp" bodystart="57" bodyend="91"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a03a66c29497cbde2ffb563ef829a9cec" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2388,7 +2386,7 @@ body draw call, so the fix writes THREE ``.ini`` files. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1232" column="43" bodyfile="src/data/IniFixData/ShenheFrostFlower/ShenheFrostFlowerFixer.cpp" bodystart="74" bodyend="121"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1230" column="43" bodyfile="src/data/IniFixData/ShenheFrostFlower/ShenheFrostFlowerFixer.cpp" bodystart="74" bodyend="121"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a28595767d856f1adb7ef7b92962a53b1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2411,7 +2409,7 @@ on ``ps-t0``, Ganyu predates it, so the head&apos;s registers shift down a slot.
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1246" column="43" bodyfile="src/data/IniFixData/GanyuTwilight/GanyuTwilightFixer.cpp" bodystart="69" bodyend="95"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1244" column="43" bodyfile="src/data/IniFixData/GanyuTwilight/GanyuTwilightFixer.cpp" bodystart="69" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a7efbb5fcdca598296116646ea2e8cfb0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2433,7 +2431,7 @@ MonaCN remapped onto Mona. The standard GIMI character shape -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1259" column="43" bodyfile="src/data/IniFixData/MonaCN/MonaCNFixer.cpp" bodystart="60" bodyend="71"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1257" column="43" bodyfile="src/data/IniFixData/MonaCN/MonaCNFixer.cpp" bodystart="60" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ae03d94ddd49d371eac3dd2be878a2512" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2455,7 +2453,7 @@ Rosaria remapped onto RosariaCN. The standard GIMI character shape -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1272" column="43" bodyfile="src/data/IniFixData/Rosaria/RosariaFixer.cpp" bodystart="62" bodyend="73"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1270" column="43" bodyfile="src/data/IniFixData/Rosaria/RosariaFixer.cpp" bodystart="62" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1aa659acec18dfa20826ff1baef35a7c10" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2477,7 +2475,7 @@ RosariaCN remapped onto Rosaria. The standard GIMI character shape -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1285" column="43" bodyfile="src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp" bodystart="62" bodyend="73"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1283" column="43" bodyfile="src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp" bodystart="62" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a1495c822e3dbcfd1bd1e206259442bd1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2498,7 +2496,7 @@ whole skin, :cpp:func:`GIMIClassicFixer::fixer` over a table with
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1297" column="43" bodyfile="src/data/IniFixData/Bennett/BennettFixer.cpp" bodystart="118" bodyend="120"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1295" column="43" bodyfile="src/data/IniFixData/Bennett/BennettFixer.cpp" bodystart="118" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a66f87ab2a1f3a6f2cc9e3bcf093d7ee3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2521,7 +2519,7 @@ head takes her Bang and her Eye. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1311" column="43" bodyfile="src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp" bodystart="25" bodyend="39"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1309" column="43" bodyfile="src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp" bodystart="25" bodyend="39"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a250f1fbad96229b61920381cb7d340c2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2543,7 +2541,7 @@ The third remap onto a skin of several components (``Body``, ``Bangs``, ``Eyes``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1324" column="43" bodyfile="src/data/IniFixData/Citlali/CitlaliFixer.cpp" bodystart="365" bodyend="367"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1322" column="43" bodyfile="src/data/IniFixData/Citlali/CitlaliFixer.cpp" bodystart="364" bodyend="366"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1adb272e140638b9df88f7aeb90f15e630" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2564,7 +2562,7 @@ draw her; its ``Bangs`` and ``Camera`` are hidden), :cpp:func:`GIMIClassicFixer:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1336" column="43" bodyfile="src/data/IniFixData/Charlotte/CharlotteFixer.cpp" bodystart="95" bodyend="97"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1334" column="43" bodyfile="src/data/IniFixData/Charlotte/CharlotteFixer.cpp" bodystart="93" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a012272e6d31b4feccb49560aca5972fa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2586,163 +2584,70 @@ See ``data/IniFixData/Neuvillette/NeuvilletteFixer.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1349" column="43" bodyfile="src/data/IniFixData/Neuvillette/NeuvilletteFixer.cpp" bodystart="151" bodyend="153"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1347" column="43" bodyfile="src/data/IniFixData/Neuvillette/NeuvilletteFixer.cpp" bodystart="150" bodyend="152"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a3513e54244248e53b33139d8dc890737" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab72939d9e95641c7c40f225c61dd3e9f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::yaoyaoBambooMain6_3</definition>
+        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::yaoyaoBamboo6_3</definition>
         <argsstring>()</argsstring>
-        <name>yaoyaoBambooMain6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::yaoyaoBambooMain6_3</qualifiedname>
+        <name>yaoyaoBamboo6_3</name>
+        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::yaoyaoBamboo6_3</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-The 6.3 fix remapping **Yaoyao onto YaoyaoBamboo&apos;s main mesh** :raw-html:`&lt;br /&gt;`
-:raw-html:`&lt;br /&gt;`
+The 6.3 fix remapping **Yaoyao onto YaoyaoBamboo** :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-A skin of THREE components whose main mesh is unnamed. One fixer per target component, all
-three built from one :cpp:class:`GIMIComponentFixerConfig`. See
-``data/IniFixData/Yaoyao/YaoyaoFixer.cpp``
+A skin of three components whose main mesh is unnamed (``&quot;&quot;``, a ``Bang``, an ``Eye``): ONE fixer,
+:cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`.
+See ``data/IniFixData/Yaoyao/YaoyaoFixer.cpp``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1362" column="43" bodyfile="src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp" bodystart="161" bodyend="163"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1359" column="43" bodyfile="src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp" bodystart="147" bodyend="149"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab0617580779efe3c30b4872976b8008b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a095ebd165340f9eee964155320858788" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::yaoyaoBambooBang6_3</definition>
+        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::lumineHeaven6_3</definition>
         <argsstring>()</argsstring>
-        <name>yaoyaoBambooBang6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::yaoyaoBambooBang6_3</qualifiedname>
-        <briefdescription>
-<para>The 6.3 fix remapping <bold>Yaoyao onto YaoyaoBamboo&apos;s Bang</bold> <ndash/> see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a3513e54244248e53b33139d8dc890737" kindref="member">yaoyaoBambooMain6_3</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1367" column="43" bodyfile="src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp" bodystart="166" bodyend="168"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a9e85cfcd5a11837b50c3828d61b03149" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::yaoyaoBambooEye6_3</definition>
-        <argsstring>()</argsstring>
-        <name>yaoyaoBambooEye6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::yaoyaoBambooEye6_3</qualifiedname>
-        <briefdescription>
-<para>The 6.3 fix remapping <bold>Yaoyao onto YaoyaoBamboo&apos;s Eye</bold> <ndash/> see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a3513e54244248e53b33139d8dc890737" kindref="member">yaoyaoBambooMain6_3</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1372" column="43" bodyfile="src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp" bodystart="171" bodyend="173"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1afa122f306c94e6e0707666830bb360aa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::lumineHeavenMain6_3</definition>
-        <argsstring>()</argsstring>
-        <name>lumineHeavenMain6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::lumineHeavenMain6_3</qualifiedname>
+        <name>lumineHeaven6_3</name>
+        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::lumineHeaven6_3</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-The 6.3 fix remapping **Lumine onto LumineHeaven&apos;s main mesh** :raw-html:`&lt;br /&gt;`
-:raw-html:`&lt;br /&gt;`
+The 6.3 fix remapping **Lumine onto LumineHeaven** :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-A skin of THREE components whose main mesh is unnamed. One fixer per target component, all
-three built from one :cpp:class:`GIMIComponentFixerConfig`. See
-``data/IniFixData/Lumine/LumineFixer.cpp``
+A skin of three components whose main mesh is unnamed (``&quot;&quot;``, a ``Bang``, an ``Eye``): ONE fixer,
+:cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`.
+See ``data/IniFixData/Lumine/LumineFixer.cpp``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1385" column="43" bodyfile="src/data/IniFixData/Lumine/LumineFixer.cpp" bodystart="218" bodyend="220"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1371" column="43" bodyfile="src/data/IniFixData/Lumine/LumineFixer.cpp" bodystart="178" bodyend="180"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1aacb62b819d70d29e48b8c58a4eca7b99" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a6f475faee5a64a04b774f4535cac8f5d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::lumineHeavenBang6_3</definition>
+        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::aetherHeaven6_3</definition>
         <argsstring>()</argsstring>
-        <name>lumineHeavenBang6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::lumineHeavenBang6_3</qualifiedname>
-        <briefdescription>
-<para>The 6.3 fix remapping <bold>Lumine onto LumineHeaven&apos;s Bang</bold> <ndash/> see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1afa122f306c94e6e0707666830bb360aa" kindref="member">lumineHeavenMain6_3</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1390" column="43" bodyfile="src/data/IniFixData/Lumine/LumineFixer.cpp" bodystart="223" bodyend="225"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1af86d6ac0370b4b7111b583be3cc0ad3f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::lumineHeavenEye6_3</definition>
-        <argsstring>()</argsstring>
-        <name>lumineHeavenEye6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::lumineHeavenEye6_3</qualifiedname>
-        <briefdescription>
-<para>The 6.3 fix remapping <bold>Lumine onto LumineHeaven&apos;s Eye</bold> <ndash/> see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1afa122f306c94e6e0707666830bb360aa" kindref="member">lumineHeavenMain6_3</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1395" column="43" bodyfile="src/data/IniFixData/Lumine/LumineFixer.cpp" bodystart="228" bodyend="230"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a5376ce5247f4b07e84e3378cf576f478" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::aetherHeavenMain6_3</definition>
-        <argsstring>()</argsstring>
-        <name>aetherHeavenMain6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::aetherHeavenMain6_3</qualifiedname>
+        <name>aetherHeaven6_3</name>
+        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::aetherHeaven6_3</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-The 6.3 fix remapping **Aether onto AetherHeaven&apos;s main mesh** :raw-html:`&lt;br /&gt;`
-:raw-html:`&lt;br /&gt;`
+The 6.3 fix remapping **Aether onto AetherHeaven** :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-A skin of THREE components whose main mesh is unnamed. One fixer per target component, all
-three built from one :cpp:class:`GIMIComponentFixerConfig`. See
-``data/IniFixData/Aether/AetherFixer.cpp``
+A skin of three components whose main mesh is unnamed (``&quot;&quot;``, a ``Bang``, an ``Eye``): ONE fixer,
+:cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto`.
+See ``data/IniFixData/Aether/AetherFixer.cpp``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1408" column="43" bodyfile="src/data/IniFixData/Aether/AetherFixer.cpp" bodystart="266" bodyend="268"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a642c03afc0a063d495a2b99ea9054754" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::aetherHeavenBang6_3</definition>
-        <argsstring>()</argsstring>
-        <name>aetherHeavenBang6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::aetherHeavenBang6_3</qualifiedname>
-        <briefdescription>
-<para>The 6.3 fix remapping <bold>Aether onto AetherHeaven&apos;s Bang</bold> <ndash/> see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a5376ce5247f4b07e84e3378cf576f478" kindref="member">aetherHeavenMain6_3</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1413" column="43" bodyfile="src/data/IniFixData/Aether/AetherFixer.cpp" bodystart="271" bodyend="273"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab0c392474859dade1ec0f339c96dbf77" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::IniFixBuilderFuncs::aetherHeavenEye6_3</definition>
-        <argsstring>()</argsstring>
-        <name>aetherHeavenEye6_3</name>
-        <qualifiedname>AGRemapCore::IniFixBuilderFuncs::aetherHeavenEye6_3</qualifiedname>
-        <briefdescription>
-<para>The 6.3 fix remapping <bold>Aether onto AetherHeaven&apos;s Eye</bold> <ndash/> see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a5376ce5247f4b07e84e3378cf576f478" kindref="member">aetherHeavenMain6_3</ref></computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1418" column="43" bodyfile="src/data/IniFixData/Aether/AetherFixer.cpp" bodystart="276" bodyend="278"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1383" column="43" bodyfile="src/data/IniFixData/Aether/AetherFixer.cpp" bodystart="224" bodyend="226"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a039cce506495e845eb593cc3ab2a12a0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2763,7 +2668,7 @@ for the whole skin, :cpp:func:`GIMIClassicFixer::fixer` over a table with
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1430" column="43" bodyfile="src/data/IniFixData/Yelan/YelanFixer.cpp" bodystart="120" bodyend="122"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1395" column="43" bodyfile="src/data/IniFixData/Yelan/YelanFixer.cpp" bodystart="120" bodyend="122"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a02974b8d07fc3de5d09e72a10ba4c8c5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2786,7 +2691,7 @@ components are merged into one ``.ini`` file over one set of buffers. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1444" column="43" bodyfile="src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp" bodystart="80" bodyend="92"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1409" column="43" bodyfile="src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp" bodystart="80" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a0148594d01298b546410e21c4abf87a7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2804,7 +2709,7 @@ onto a target of one, and the inverse of :cpp:class:`CitlaliFixer`&apos;s direct
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1453" column="43" bodyfile="src/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.cpp" bodystart="47" bodyend="87"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1418" column="43" bodyfile="src/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.cpp" bodystart="47" bodyend="87"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a63c07d7a88a6adefbd17206d942dfcc2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2826,7 +2731,7 @@ See ``data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1466" column="43" bodyfile="src/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp" bodystart="26" bodyend="39"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1431" column="43" bodyfile="src/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp" bodystart="26" bodyend="39"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a15e01f23d185722e1923fc82d05a785d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2848,7 +2753,7 @@ The FIFTH merge of a skin of several components onto a target of one, and the in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1479" column="43" bodyfile="src/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp" bodystart="26" bodyend="62"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1444" column="43" bodyfile="src/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp" bodystart="26" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a36cbe56a14f88d017d25f021a02ed763" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2864,13 +2769,13 @@ The 6.3 fix remapping **YaoyaoBamboo onto Yaoyao** :raw-html:`&lt;br /&gt;`
 :raw-html:`&lt;br /&gt;`
 
 The SIXTH merge of a skin of several components onto a target of one, and the inverse of
-:cpp:func:`yaoyaoBambooMain6_3` and its siblings. See
+:cpp:func:`yaoyaoBamboo6_3`. See
 ``data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1492" column="43" bodyfile="src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp" bodystart="27" bodyend="44"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1457" column="43" bodyfile="src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp" bodystart="27" bodyend="44"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ae98592403e94efb74d4420feef63219d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2886,13 +2791,13 @@ The 6.3 fix remapping **LumineHeaven onto Lumine** :raw-html:`&lt;br /&gt;`
 :raw-html:`&lt;br /&gt;`
 
 The SEVENTH merge of a skin of several components onto a target of one, and the inverse of
-:cpp:func:`lumineHeavenMain6_3` and its siblings. See
+:cpp:func:`lumineHeaven6_3`. See
 ``data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1505" column="43" bodyfile="src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp" bodystart="27" bodyend="69"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1470" column="43" bodyfile="src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp" bodystart="27" bodyend="69"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a5281e18a3ea60ced4a48eb71d8e45276" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2908,13 +2813,13 @@ The 6.3 fix remapping **AetherHeaven onto Aether** :raw-html:`&lt;br /&gt;`
 :raw-html:`&lt;br /&gt;`
 
 A merge of a skin of several components onto a target of one, and the inverse of
-:cpp:func:`aetherHeavenMain6_3` and its siblings. See
+:cpp:func:`aetherHeaven6_3`. See
 ``data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1518" column="43" bodyfile="src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp" bodystart="28" bodyend="100"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="1483" column="43" bodyfile="src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp" bodystart="28" bodyend="100"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2928,17 +2833,15 @@ One static method per (mod, version-it-changed-at) pair, each returning the :cpp
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 .. note::
-   :cpp:func:`IniFixBuilder::defaultFactory` builds a real ``GIMIFixer`` with no object
+   :cpp:func:`IniFixBuilder::defaultFactory` builds a real ``MigotoFixer`` with no object
    awareness. A method that returns it is either a genuine fallback
    (:cpp:func:`IniFixBuilderFuncs::giDefault`) or a stub for a pair with no dedicated fix
    yet (:cpp:func:`IniFixBuilderFuncs::wwmiStub`). Read the method before assuming which
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="40" column="5" bodyfile="include/AGRemapCore/data/IniFixBuilderData.h" bodystart="40" bodyend="1520"/>
+    <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="40" column="5" bodyfile="include/AGRemapCore/data/IniFixBuilderData.h" bodystart="40" bodyend="1485"/>
     <listofallmembers>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a642c03afc0a063d495a2b99ea9054754" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>aetherHeavenBang6_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab0c392474859dade1ec0f339c96dbf77" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>aetherHeavenEye6_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a5376ce5247f4b07e84e3378cf576f478" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>aetherHeavenMain6_3</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a6f475faee5a64a04b774f4535cac8f5d" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>aetherHeaven6_3</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a5281e18a3ea60ced4a48eb71d8e45276" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>aetherHeavenToAether6_3</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a0974b6741bb33f11bd90e970ec6139e9" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>amber4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab194bb3d4062215bfb52bd57a6fff1df" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>amber5_7</name></member>
@@ -3039,9 +2942,7 @@ One static method per (mod, version-it-changed-at) pair, each returning the :cpp
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a57983389fe21b5b85ddb0ad5350ab0fd" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lisa6_1ToLisaStudent</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a625bf7c8aa3ea395a97222386e0a6b45" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lisaStudent4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a320e66aafe2167f913b92c3fd9fe6e45" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lisaStudent6_1ToLisa</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1aacb62b819d70d29e48b8c58a4eca7b99" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lumineHeavenBang6_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1af86d6ac0370b4b7111b583be3cc0ad3f" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lumineHeavenEye6_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1afa122f306c94e6e0707666830bb360aa" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lumineHeavenMain6_3</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a095ebd165340f9eee964155320858788" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lumineHeaven6_3</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ae98592403e94efb74d4420feef63219d" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lumineHeavenToLumine6_3</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a80e49ce4240005be9347d8b7de03eb70" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lynae3_7</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a8ec611eed564054a2c9f03064793325e" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>lynaePeppermint3_7</name></member>
@@ -3085,9 +2986,7 @@ One static method per (mod, version-it-changed-at) pair, each returning the :cpp
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a460f8688ed8fdae3fc3c01462769ee12" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>xingqiu6_1</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a31523fd6e953baa4f48a77e978c6b680" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>xingqiuBamboo4_4</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1af6f586c9f2714a8cda742b17ab22a9a6" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>xingqiuBamboo6_1</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab0617580779efe3c30b4872976b8008b" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>yaoyaoBambooBang6_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a9e85cfcd5a11837b50c3828d61b03149" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>yaoyaoBambooEye6_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a3513e54244248e53b33139d8dc890737" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>yaoyaoBambooMain6_3</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab72939d9e95641c7c40f225c61dd3e9f" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>yaoyaoBamboo6_3</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a36cbe56a14f88d017d25f021a02ed763" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>yaoyaoBambooToYaoyao6_3</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a039cce506495e845eb593cc3ab2a12a0" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>yelanTranquil6_1</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a02974b8d07fc3de5d09e72a10ba4c8c5" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFixBuilderFuncs</scope><name>yelanTranquilToYelan6_1</name></member>

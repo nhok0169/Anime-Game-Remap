@@ -27,7 +27,7 @@ namespace AGRemapCore {
 
      Split out of :cpp:class:`IniParseBuilderData`'s own translation unit because a real generator
      is an order of magnitude larger than the stub it replaces -- a stub is one line, and
-     \ref v6_1 is a parser subclass, a classifier configuration and the mapping tables behind it.
+     \ref v6_1 is a parser, a classifier configuration and the mapping tables behind it.
      :cpp:class:`IniParseBuilderFuncs` still declares the entry point (the table refers to it by
      that name); only the *definition* lives here
      @endrst

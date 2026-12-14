@@ -434,7 +434,7 @@ def makeFixer(parser, toModName, modTypeId):
         named("split", FRB.GraphGroupRemap({
             **{(0, c.name, kind): [(0, "", kind, lambda name: name)] if c.name == TABLE.components[0].name else []
                for c in TABLE.components for _, kind in FRB.GIMIParser.hashObjects()},
-            (0, TABLE.components[0].name, POSITION_OBJ): [(group, "", POSITION_OBJ, lambda name: name) for group in sorted({g for g, _ in DRAWN_AT})],
+            (0, TABLE.components[0].name, POSITION_OBJ): [(0, "", POSITION_OBJ, lambda name: name, True)],      # a copy in every file
             **SLOT_REMAP,
             (0, *FACE): [(0, *FACE, lambda name: name)],
             **{(0, *obj): [] for obj in TEXTURES}})),

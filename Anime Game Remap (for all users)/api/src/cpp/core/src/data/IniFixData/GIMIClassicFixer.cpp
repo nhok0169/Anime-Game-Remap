@@ -394,10 +394,12 @@ namespace AGRemapCore {
                         remap.emplace_back(GraphId(0, "", src), std::move(to));
                     }
                     if (groups > 1) {
+                        // a copy in every group the split makes
                         const ObjGroupRemap::RenameFunc keepName = [](const std::string& name) { return name; };
                         for (const std::string& obj : SharedObjs) {
-                            remap.emplace_back(GraphId(0, "", obj), std::vector<ObjGroupRemap::RemapTarget>(groups,
-                                ObjGroupRemap::RemapTarget(GraphId(0, "", obj), keepName)));
+                            ObjGroupRemap::RemapTarget everyGroup(GraphId(0, "", obj), keepName);
+                            everyGroup.everyGroup = true;
+                            remap.emplace_back(GraphId(0, "", obj), std::vector<ObjGroupRemap::RemapTarget>{everyGroup});
                         }
                     }
                 }
@@ -408,24 +410,24 @@ namespace AGRemapCore {
                 }
             }
 
-            // blendRemap: the blend buffer (vb1 of the section carrying a blend_vb hash) onto the target's vertex groups
-            steps.push_back(named(run, "blendRemap", std::make_unique<EachGroup>(
-                [&run, objFilter](std::size_t group, EachGroup::GraphGroups&) {
-                    const GraphId blend(group, "", GIMISteps::BlendObj);
-                    auto* replace = run.keep(std::make_unique<VGRemapBlendReplace<>>(
-                        GraphId(group, "", "blendRemapBlend"), TemplateFixer::resEditConfig(), run.ctx.modType(),
-                        run.ctx.version(), run.toVersion()));
-                    auto collect = std::make_unique<Collector>();
-                    collect->srcRegs = {{blend, IniKeywords::Vb1}};
-                    collect->resEdits = {{IniKeywords::Blend, replace}};
-                    collect->partPredicates = {{blend, objFilter->hashTypeParts(BlendHashKey)}};
-                    collect->trackKeysIsGlobal = false;
-                    collect->trackKeys = {{blend, true}};
-                    collect->keysToTrack = {{blend, std::unordered_set<std::string>{IniKeywords::Hash}}};
-                    EachGroup::GroupEdits edits;
-                    edits.borrowed.push_back(run.keep(std::move(collect)));
-                    return edits;
-                })));
+            // blendRemap: the blend buffer (vb1 of the section carrying a blend_vb hash) onto the target's vertex groups --
+            // in each file, each file building its own
+            {
+                const GraphId blend(0, "", GIMISteps::BlendObj);
+                auto* replace = run.keep(std::make_unique<VGRemapBlendReplace<>>(
+                    GraphId(0, "", "blendRemapBlend"), TemplateFixer::resEditConfig(), run.ctx.modType(),
+                    run.ctx.version(), run.toVersion()));
+                auto collect = std::make_unique<Collector>();
+                collect->srcRegs = {{blend, IniKeywords::Vb1}};
+                collect->resEdits = {{IniKeywords::Blend, replace}};
+                collect->partPredicates = {{blend, objFilter->hashTypeParts(BlendHashKey)}};
+                collect->trackKeysIsGlobal = false;
+                collect->trackKeys = {{blend, true}};
+                collect->keysToTrack = {{blend, std::unordered_set<std::string>{IniKeywords::Hash}}};
+                collect->everyGroup = true;
+                collect->resourcesPerGroup = true;
+                steps.push_back(named(run, "blendRemap", std::move(collect)));
+            }
 
             // positionEdit: the position buffer (vb0 of position), each line edited
             steps.push_back(named(run, "positionEdit", std::make_unique<EachGroup>(
@@ -794,7 +796,6 @@ namespace AGRemapCore {
             std::map<ModObj, long long> groupOf;
             std::vector<std::pair<ModObj, ModObj>> claims;     // each slot onto its target object, in order (Remap::copies)
             std::vector<std::string> targetObjs;
-            std::set<long long> filesOut;
             std::vector<ModObj> allSlots;                 // every slot, the split ones (Slot::splitFrom) too
             std::map<ModObj, ModObj> sourceOf;            // the slot a slot's sections come from: a split slot's, its splitFrom
             for (const F::Component& c : table.components) {
@@ -814,7 +815,6 @@ namespace AGRemapCore {
             }
             for (const auto& [from, targets] : Remap::copies(claims)) {
                 groupOf[from.modObj] = static_cast<long long>(targets.front().id.iniIndex);
-                filesOut.insert(groupOf[from.modObj]);
             }
             std::vector<ModObj> objs;
             if (const auto* gimi = dynamic_cast<const MigotoParser<>*>(parser)) {
@@ -1488,9 +1488,9 @@ namespace AGRemapCore {
                     for (const std::string& kind : Kinds) {
                         std::vector<Remap::RemapTarget> to;
                         if (c.name == first.name && kind == GIMISteps::PositionObj) {
-                            for (long long group : filesOut) {
-                                to.emplace_back(GraphId(group, "", kind), keepName);
-                            }
+                            // the watcher: a copy in every file the remap writes
+                            to.emplace_back(GraphId(0, "", kind), keepName);
+                            to.back().everyGroup = true;
                         } else if (c.name == first.name) {
                             to.emplace_back(GraphId(0, "", kind), keepName);
                         }

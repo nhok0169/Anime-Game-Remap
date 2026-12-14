@@ -182,10 +182,10 @@ def makeFixer(parser, toModName, modTypeId):
         named("faceMoves", FRB.GraphVarApply([FACE_ROWS], lambda rows: FRB.GIMIFixer.faceMoves(rows or [], FACE, TABLE.faceReg), "faceMoves")),
 
         # 1. the blend, onto the target's vertex groups -- in each file
-        *[named("blendRemap", FRB.ResRegCollect(srcRegs = {(group, *BLEND): K.Vb1}, resEdits = {
-              K.Blend: FRB.VGRemapBlendReplace((group, "", "blendRemapBlend"), CHAR, fromVersion, toVersion)},
-              partPredicates = {(group, *BLEND): window.hashTypeParts({obj: key for key, obj in FRB.GIMIParser.hashObjects()}[FRB.GIMISteps.BlendObj])},
-              trackKeys = {(group, *BLEND): True}, keysToTrack = {(group, *BLEND): {K.Hash}})) for group in GROUPS],
+        named("blendRemap", FRB.ResRegCollect(srcRegs = {(0, *BLEND): K.Vb1}, resEdits = {
+              K.Blend: FRB.VGRemapBlendReplace((0, "", "blendRemapBlend"), CHAR, fromVersion, toVersion)},
+              partPredicates = {(0, *BLEND): window.hashTypeParts({obj: key for key, obj in FRB.GIMIParser.hashObjects()}[FRB.GIMISteps.BlendObj])},
+              trackKeys = {(0, *BLEND): True}, keysToTrack = {(0, *BLEND): {K.Hash}}, everyGroup = True, resourcesPerGroup = True)),
 
         # 2. each target's index, written only in the window of the source object it came from
         named("firstIndex", FRB.GraphGroupEdit(

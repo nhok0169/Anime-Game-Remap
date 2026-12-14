@@ -31675,6 +31675,22 @@ class ResRegCollect(BaseIniGraphGroupEdit):
         :attr:`extraResources` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``None``
+    
+    onlyWhen: :class:`str`
+        See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
+    
+    onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+        See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+    
+    resourcesPerGroup: :class:`bool`
+        With ``everyGroup``, whether each group builds the resources its own sections name, into itself --
+        see :attr:`resourcesPerGroup` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
         
     """
     @staticmethod
@@ -31696,7 +31712,7 @@ class ResRegCollect(BaseIniGraphGroupEdit):
         Callable[[:class:`str`, :class:`str`, :class:`SectionIterData`], :class:`bool`]
             The predicate
         """
-    def __init__(self, srcRegs: typing.Any, resEdits: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, everyGroup: bool = False, extraResources: collections.abc.Sequence[str] | None = None, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None) -> None:
+    def __init__(self, srcRegs: typing.Any, resEdits: typing.Any, partPredicates: typing.Any = None, resPredicates: typing.Any = None, remaps: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, everyGroup: bool = False, extraResources: collections.abc.Sequence[str] | None = None, onlyWhen: str = '', onlyWhenKey: tuple[str, str] | None = None, resourcesPerGroup: bool = False) -> None:
         ...
     def clear(self) -> None:
         """
@@ -31766,7 +31782,7 @@ class ResRegCollect(BaseIniGraphGroupEdit):
         group is a remap within each group. Each resource is still built once, for all the groups together
         
         What it is for: a collect configured before the number of groups is known -- eg. in a fixer whose
-        edits make copies of the .ini file
+        edits make copies of the .ini file. :attr:`resourcesPerGroup` builds one set per group instead
         """
     @everyGroup.setter
     def everyGroup(self, arg1: bool) -> None:
@@ -31843,6 +31859,23 @@ class ResRegCollect(BaseIniGraphGroupEdit):
         """
     @resPredicates.setter
     def resPredicates(self, arg1: typing.Any) -> None:
+        ...
+    @property
+    def resourcesPerGroup(self) -> bool:
+        """
+        :class:`bool`: With :attr:`everyGroup`, whether each group builds the resources ITS OWN sections name, into itself,
+        rather than one build of every group's resources together
+        
+        The edit then runs once per group, on the settings :attr:`everyGroup` copies into that group alone, and each resource
+        edit's target graph (:attr:`BaseResEdit.resModObj`) keeps its distance from the configured group -- the lowest group
+        :attr:`srcRegs` names -- as a target in :attr:`remaps` does. A target that would land before the first group is not built
+        
+        What it is for: copies of an .ini file that must each declare the resources they bind (3DMigoto reads a resource only
+        from the file that declares it), without declaring the other copies' too. Without :attr:`everyGroup` it does nothing.
+        **Default**: ``False``
+        """
+    @resourcesPerGroup.setter
+    def resourcesPerGroup(self, arg1: bool) -> None:
         ...
     @property
     def srcRegs(self) -> typing.Any:

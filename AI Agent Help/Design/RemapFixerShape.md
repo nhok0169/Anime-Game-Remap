@@ -53,8 +53,8 @@ capability, using only generic, graph-theory or math based edits with no GI-only
 
 ## Still open (smaller)
 
-- `GraphGroupRemap` deriving the shared objects and index windows from the map.
-- `ResRegCollect` with `everyGroup` (the lists write one per group).
+- (BUILT 2026-12-14, see below) the shared objects use `GraphGroupRemap`'s every-group flag; the index windows are
+  per-group data and stay. The lists' per-group collects are one `ResRegCollect(everyGroup, resourcesPerGroup)` each.
 - The WWMI fixer (`WWMIFixer` / `WWMIFixerConfig`) is still a template with a config; its lists (`lynaeList.py`,
   `changliList.py`, `sanhuaList.py`) are the starting point for the same shape there.
 
@@ -602,7 +602,7 @@ No other C++ site is affected: every other `keyFilters` entry is one filter for 
   consistently in both files and naming the same `.ib`. The real DIFFs are the same 16 characters' mods.
 * The Unit Tester: 3293 tests, OK.
 
-## BUILT, NOT SHIPPED (2026-12-12; amendment built 2026-12-13): a merged master whose branch has no copy of a component -- `RegFillMissingMode::FillMissingElse`
+## BUILT (2026-12-12; amendments built 2026-12-13, committed 41611007): a merged master whose branch has no copy of a component -- `RegFillMissingMode::FillMissingElse`
 
 **The regression (in-game epoch, NeuvilletteMelusent -> Neuvillette).** `NeuvilletteMelusentSynthMerged` is a merged
 master whose variant 1 (`$swapvar == 1`) ships no Coat: every Coat command list is `if $swapvar == 0 ... endif`, with no
@@ -788,6 +788,86 @@ their three resource sections. Read in execution order, both variants' `ORFix` n
 rebinds the mod's own `.0` textures inside its `if`). In game (shop preview, both cards, both variants) variant 1's coat
 renders in the skin's own white and blue where it was yellow, and variant 0 is unchanged; the reload logged the same 60
 warnings as before (58 duplicate overrides, 2 `VertexLimitRaise`).
+
+## BUILT (2026-12-14, proposed the same day): the two "still open (smaller)" items -- one list-only change, one small API option
+
+Both items are about the per-group loops (`for group in GROUPS`) the lists write where a merge makes copy `.ini`s. Before
+proposing anything, each was tried on the lists with what the API ALREADY has, A/B'd against the compiled fix (downloads
+Normal; variants built from `keqingList.py` / `yelanList.py` in the scratchpad, not committed).
+
+### 1. The shared objects in every copy: the API already has it -- a list change, no API
+
+`GraphGroupRemap` already takes a fifth value on a target, `True`: "a copy in EVERY group there is, once every other target
+has made the groups it makes" (added for WWMI; `changliList.py` and `editList.py` use it). The GI lists instead spell the
+groups out:
+
+    **{(0, *obj): [(group, *obj, lambda name: name) for group in GROUPS] for obj in SHARED}        # keqingList.py
+    (0, BODY, POSITION_OBJ): [(group, "", POSITION_OBJ, lambda name: name) for group in sorted({g for g, _ in DRAWN_AT})]   # yelanList.py
+
+and with the flag:
+
+    **{(0, *obj): [(0, *obj, lambda name: name, True)] for obj in SHARED}
+    (0, BODY, POSITION_OBJ): [(0, "", POSITION_OBJ, lambda name: name, True)]
+
+**Measured.** Keqing: 22 of 22 folders identical to the compiled fix. Yelan: the same sections in every file, but the
+skin's position watcher (`[TextureOverride...BodyPositionYelanRemapFix]`) moves later in each file (the flagged copy is
+made after the other targets), so all 20 folders differ -- 40 `.ini` files, every one by ORDER only (sorted lines identical).
+
+**Proposal.** Use the flag in the nine lists that spell the groups out (keqingList and the eight skin lists), and in the
+compiled `GIMIClassicFixer`'s matching `split` step, so lists and compiled stay equal. Output change: section order only, in
+the skin directions' fixed files. Saves one comprehension a list. The other half of the old note, "deriving the index
+windows from the map", is NOT proposed: `firstIndex`'s per-group dicts are per-group DATA (each copy holds different
+claims), one visible line off `CLAIMS`, and moving them into `GraphGroupRemap` would hide a `RegNewVals` inside a remap.
+
+### 2. `ResRegCollect` once over every copy: needs one option
+
+`ResRegCollect.everyGroup` exists, but it was built for WWMI's texture edits, which want each edited texture "built and
+named once for the mod's file and its copies together" (`WWMIFixer::addTexEditCollects`): it collects in every group and
+builds each resource ONCE, into the configured group's resource graph. The GI lists need the other thing -- each copy
+declares the resources its own sections name, because 3DMigoto namespaces resources per file -- so they loop:
+
+    *[named("blendRemap", FRB.ResRegCollect(srcRegs = {(group, *BLEND): K.Vb1}, resEdits = {
+          K.Blend: FRB.VGRemapBlendReplace((group, "", "blendRemapBlend"), ...)}, ...)) for group in GROUPS]
+
+**Measured** (Keqing, both loops -- blend and texture edits -- replaced by one `everyGroup = True` collect each): 4 of 22
+folders differ, every merge with a texture edit (`KeqingSplit`, `SplitKept`, `SplitLinked`, `TexFx`). Every file then
+declares EVERY copy's edited textures -- `Keqing.ini` also declares the head's `...RemapTex`, which only
+`KeqingRemapFix1.ini` binds -- and 3DMigoto loads a declared texture whether or not anything binds it. Same files written.
+
+**Proposal.** One opt-in setting, `ResRegCollect.resourcesPerGroup` (constructor argument, default `False`, bound): with
+`everyGroup`, the collected sections are split by the group of the section that named them, and each part is built into
+its own group -- the resource's target (`resModObj` of each `resEdits` entry) keeps its distance from the configured group,
+the rule `remaps` already follows under `everyGroup`. Without `everyGroup` it does nothing. WWMI keeps the default, so no
+WuWa output moves (this machine has one WuWa mod, so a change to `everyGroup` itself could not be swept here).
+
+**What it would do.** The GI lists' per-group collects become one each: `blendRemap` (keqing, keqingOpulent, amber, mona,
+ayaka), `texEdit` (keqing, keqingOpulent, ayaka) and ayaka's `texAdd`. Expected output: identical, since each part is what
+one iteration of the loop collects today (to be measured; the resource ORDER inside a file is the one thing that could
+move). The compiled fixer's equivalents would use it too. Core (`ResRegCollect.h/.tpp`), binding, `core.pyi` / `core/xml`,
+one unit test (two groups, a resource named only in group 1 is declared only there), Sphinx.
+
+**Checks it would need** (one batch): the Unit Tester; the classic lists and the skin lists against the compiled fix
+(downloads Normal); the GI synthetic sweep against the build before (only order may move, and only in merge folders);
+no WWMI sweep needed, since nothing WWMI sets the new option.
+
+### What landed
+
+* **The flag**: the nine lists use it, and so does the compiled `GIMIClassicFixer` -- the classic split's shared objects
+  and the skin merge's position watcher are one `RemapTarget` with `everyGroup = true` each.
+* **`ResRegCollect::resourcesPerGroup`** (core, binding, `core.pyi`): with `everyGroup`, the edit runs once per group on the
+  settings `everyGroup` copies into that group alone, each resource edit's `resModObj` shifted by the group's distance from
+  the configured one (the lowest group `srcRegs` / `extraSrcRegs` / `srcRegMatches` name), then the settings and targets put
+  back. Four tests in `test_ResRegCollect.py` (each group declares what it binds; a source only in group 1 builds there;
+  without `everyGroup` nothing changes; the targets are left as configured) -- the first two FAIL with the option forced off.
+* The lists' `blendRemap` (keqing, keqingOpulent, amber, mona, ayaka), `texEdit` (keqing, keqingOpulent, ayaka) and ayaka's
+  `texAdd` are one collect each. The compiled `blendRemap` is one collect too; the compiled `texEdit` stays an `EachGroup`
+  (its per-group step gates on the edit's `srcObj`).
+* **Checked** (one batch, downloads Normal): the Unit Tester OK; every list identical to the compiled fix on 243 folders
+  (the eight skins, Keqing, KeqingOpulent, Amber, Mona, Ayaka); and each list at HEAD against the list now, on the new
+  build: 104 folders byte-identical (every classic one -- so `resourcesPerGroup` writes exactly what the per-group loop
+  did, resource order included) and 139 differing by line ORDER only (every skin folder: the position watcher moves later).
+  No folder differs in content. Not run: the GI synthetic sweep against the build before (no pre-change `.pyd` was kept;
+  compiled == lists on the new build plus lists-before == lists-now covers the compiled change). `core/xml` is not refreshed.
 
 ## Measurement
 

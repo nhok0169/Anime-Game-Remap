@@ -299,12 +299,28 @@ extraResources: Optional[List[:class:`str`]]
     :attr:`extraResources` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+onlyWhen: :class:`str`
+    See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+resourcesPerGroup: :class:`bool`
+    With ``everyGroup``, whether each group builds the resources its own sections name, into itself --
+    see :attr:`resourcesPerGroup` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
     )doc");
 
     cls.def(py::init([](py::object srcRegs, py::object resEdits, py::object partPredicates, py::object resPredicates,
                         py::object remaps, py::object trackKeys, py::object keysToTrack, bool everyGroup,
                         std::optional<std::vector<std::string>> extraResources, std::string onlyWhen,
-                        std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey, bool resourcesPerGroup) {
         auto result = std::make_unique<PyResRegCollect>(std::move(srcRegs), std::move(resEdits), std::move(partPredicates),
                                                          std::move(resPredicates), std::move(remaps), std::move(trackKeys),
                                                          std::move(keysToTrack));
@@ -312,11 +328,12 @@ extraResources: Optional[List[:class:`str`]]
         result->extraResources = extraResources.value_or(std::vector<std::string>{});
         result->onlyWhen = std::move(onlyWhen);
         result->onlyWhenKey = std::move(onlyWhenKey);
+        result->resourcesPerGroup = resourcesPerGroup;
         return result;
     }), py::arg("srcRegs"), py::arg("resEdits"), py::arg("partPredicates") = py::none(),
         py::arg("resPredicates") = py::none(), py::arg("remaps") = py::none(), py::arg("trackKeys") = false,
         py::arg("keysToTrack") = py::none(), py::arg("everyGroup") = false, py::arg("extraResources") = py::none(),
-        py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none());
+        py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none(), py::arg("resourcesPerGroup") = false);
 
     cls.def_readwrite("extraResources", &PyResRegCollect::extraResources, py::doc(R"doc(
 List[:class:`str`]: Resources handed to every edit in :attr:`resEdits` as if a register had named them, besides the
@@ -340,7 +357,22 @@ target in :attr:`remaps` keeps its distance from its source's group, so a remap 
 group is a remap within each group. Each resource is still built once, for all the groups together
 
 What it is for: a collect configured before the number of groups is known -- eg. in a fixer whose
-edits make copies of the .ini file
+edits make copies of the .ini file. :attr:`resourcesPerGroup` builds one set per group instead
+    )doc"));
+
+    cls.def_property("resourcesPerGroup", [](const PyResRegCollect &self) { return self.resourcesPerGroup; },
+                     [](PyResRegCollect &self, bool value) { self.resourcesPerGroup = value; },
+                     py::doc(R"doc(
+:class:`bool`: With :attr:`everyGroup`, whether each group builds the resources ITS OWN sections name, into itself,
+rather than one build of every group's resources together
+
+The edit then runs once per group, on the settings :attr:`everyGroup` copies into that group alone, and each resource
+edit's target graph (:attr:`BaseResEdit.resModObj`) keeps its distance from the configured group -- the lowest group
+:attr:`srcRegs` names -- as a target in :attr:`remaps` does. A target that would land before the first group is not built
+
+What it is for: copies of an .ini file that must each declare the resources they bind (3DMigoto reads a resource only
+from the file that declares it), without declaring the other copies' too. Without :attr:`everyGroup` it does nothing.
+**Default**: ``False``
     )doc"));
 
     cls.def_property("srcRegs", [](const PyResRegCollect &self) { return self.srcRegsObj; },

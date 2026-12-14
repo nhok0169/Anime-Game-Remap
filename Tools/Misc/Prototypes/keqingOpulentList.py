@@ -191,16 +191,16 @@ def makeFixer(parser, toModName, modTypeId):
         named("split", FRB.GraphGroupRemap(SPLIT)),
 
         # 2. the blend, onto the target's vertex groups -- in each file
-        *[named("blendRemap", FRB.ResRegCollect(srcRegs = {(group, *BLEND): K.Vb1}, resEdits = {
-              K.Blend: FRB.VGRemapBlendReplace((group, "", "blendRemapBlend"), CHAR, fromVersion, toVersion)},
-              partPredicates = {(group, *BLEND): window.hashTypeParts({obj: key for key, obj in FRB.GIMIParser.hashObjects()}[FRB.GIMISteps.BlendObj])},
-              trackKeys = {(group, *BLEND): True}, keysToTrack = {(group, *BLEND): {K.Hash}})) for group in GROUPS],
+        named("blendRemap", FRB.ResRegCollect(srcRegs = {(0, *BLEND): K.Vb1}, resEdits = {
+              K.Blend: FRB.VGRemapBlendReplace((0, "", "blendRemapBlend"), CHAR, fromVersion, toVersion)},
+              partPredicates = {(0, *BLEND): window.hashTypeParts({obj: key for key, obj in FRB.GIMIParser.hashObjects()}[FRB.GIMISteps.BlendObj])},
+              trackKeys = {(0, *BLEND): True}, keysToTrack = {(0, *BLEND): {K.Hash}}, everyGroup = True, resourcesPerGroup = True)),
 
         # 3. the texture edits, on the registers they sit at before any register edit -- in each file
-        *[named("texEdit", FRB.ResRegCollect(srcRegs = {(group, "", obj): reg}, resEdits = {
-              obj: FRB.TexReplace((group, "", obj + "RemapTex" + name), FRB.TexEditor(filters = [edit]),
-                                  "resourceRemapTexEdit", resSubType = name, modObj = obj)}))
-          for obj, reg, name, edit in ((e.obj, e.reg, e.name, e.filter) for e in TABLE.texEdits) for group in GROUPS],
+        *[named("texEdit", FRB.ResRegCollect(srcRegs = {(0, "", obj): reg}, resEdits = {
+              obj: FRB.TexReplace((0, "", obj + "RemapTex" + name), FRB.TexEditor(filters = [edit]),
+                                  "resourceRemapTexEdit", resSubType = name, modObj = obj)}, everyGroup = True, resourcesPerGroup = True))
+          for obj, reg, name, edit in ((e.obj, e.reg, e.name, e.filter) for e in TABLE.texEdits)],
 
         # 4. each target's index, written only in the window of the source object it came from
         named("firstIndex", FRB.GraphGroupEdit(

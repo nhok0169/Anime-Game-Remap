@@ -282,18 +282,88 @@ namespace AGRemapCore {
             return collectAndBuild(graphGroups, ctx, modName);
         }
 
-        // run on the per-group copies, and put the configured settings back however the run ends
+        // run on the per-group copies, and put the configured settings (and resource targets) back however the run ends
         GraphSettings configured = takeGraphSettings();
-        putGraphSettings(inEveryGroup(configured, graphGroups));
-        try {
-            collectAndBuild(graphGroups, ctx, modName);
-        } catch (...) {
+        std::vector<std::pair<ResEdit*, GraphId>> targets;
+        for (const auto& [subType, resEdit] : resEdits) {
+            if (resEdit != nullptr) {
+                targets.emplace_back(resEdit, resEdit->resModObj);
+            }
+        }
+        const auto restore = [&]() {
             putGraphSettings(std::move(configured));
+            for (auto& [resEdit, target] : targets) {
+                resEdit->resModObj = target;
+            }
+        };
+
+        try {
+            if (!resourcesPerGroup) {
+                putGraphSettings(inEveryGroup(configured, graphGroups));
+                collectAndBuild(graphGroups, ctx, modName);
+            } else if (const std::optional<std::size_t> from = configuredGroup(configured); from.has_value()) {
+                // group by group: that group's settings alone, each resource built into that group
+                const GraphSettings everyGroupSettings = inEveryGroup(configured, graphGroups);
+                for (std::size_t g = 0; g < graphGroups.size(); ++g) {
+                    GraphSettings here = inGroup(everyGroupSettings, g);
+                    if (here.srcRegs.empty() && here.extraSrcRegs.empty() && here.srcRegMatches.empty()) {
+                        continue;
+                    }
+
+                    for (auto& [resEdit, target] : targets) {
+                        const long long index = static_cast<long long>(g) + static_cast<long long>(target.iniIndex)
+                                                - static_cast<long long>(*from);
+                        resEdit->resModObj = target;
+                        resEdit->resModObj.iniIndex = index < 0 ? graphGroups.size() : static_cast<std::size_t>(index);
+                    }
+                    putGraphSettings(std::move(here));
+                    collectAndBuild(graphGroups, ctx, modName);
+                }
+            }
+        } catch (...) {
+            restore();
             throw;
         }
 
-        putGraphSettings(std::move(configured));
+        restore();
         return graphGroups;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    typename ResRegCollect<K, V, KeyHash, KeyEqual>::GraphSettings ResRegCollect<K, V, KeyHash, KeyEqual>::inGroup(
+            GraphSettings settings, std::size_t group) {
+        const auto keepGroup = [group](auto& map) {
+            for (auto it = map.begin(); it != map.end();) {
+                it = it->first.iniIndex == group ? std::next(it) : map.erase(it);
+            }
+        };
+        keepGroup(settings.srcRegs);
+        keepGroup(settings.extraSrcRegs);
+        keepGroup(settings.srcRegMatches);
+        keepGroup(settings.partPredicates);
+        keepGroup(settings.resPredicates);
+        keepGroup(settings.remaps);
+        keepGroup(settings.trackKeys);
+        keepGroup(settings.keysToTrack);
+        return settings;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::optional<std::size_t> ResRegCollect<K, V, KeyHash, KeyEqual>::configuredGroup(const GraphSettings& configured) {
+        std::optional<std::size_t> lowest;
+        const auto see = [&lowest](const auto& map) {
+            for (const auto& entry : map) {
+                if (!lowest.has_value() || entry.first.iniIndex < *lowest) {
+                    lowest = entry.first.iniIndex;
+                }
+            }
+        };
+        see(configured.srcRegs);
+        see(configured.extraSrcRegs);
+        see(configured.srcRegMatches);
+        return lowest;
     }
 
 

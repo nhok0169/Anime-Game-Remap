@@ -93,6 +93,80 @@ class PythonParityTest(unittest.TestCase):
         # the file's own sections are untouched
         self.assertIn("run = CommandListX", templates["Present"].toStr())
 
+    def _sat(self, ini, bounds, text):
+        cond = FRB.IfPredPart("if " + text, FRB.IfPredPartType.If, ini.z3Ctx).query
+        return (bounds & cond).isSatisfiable()
+
+    def test_valuesOf_runsOfThreeOrMoreAreRanges_shorterRunsAreEqualities(self):
+        z3 = FRB.Z3Context()
+        values = lambda vs: FRB.Z3Predicate.valuesOf(z3, "$x", FRB.Ranges(vs))
+        x = lambda text: FRB.IfPredPart("if " + text, FRB.IfPredPartType.If, z3).query
+
+        # one range, and an integer: a value between two of the chain's equalities is not one of them
+        oneRange = values([0, 1, 2, 3])
+        self.assertIn("to_int", oneRange.toString())
+        self.assertFalse((oneRange & x("$x == 4")).isSatisfiable())
+        self.assertFalse((oneRange & x("$x > 0 && $x < 1")).isSatisfiable())
+        self.assertTrue((oneRange & x("$x == 3")).isSatisfiable())
+
+        # two ranges
+        twoRanges = values([0, 1, 2, 5, 6, 7])
+        self.assertFalse((twoRanges & x("$x == 3 || $x == 4")).isSatisfiable())
+        self.assertTrue((twoRanges & x("$x == 6")).isSatisfiable())
+
+        # no run longer than one value: equalities only, no range and no integer term
+        equalities = values([0, 2, 4, 6, 8])
+        self.assertNotIn("to_int", equalities.toString())
+        self.assertNotIn(">=", equalities.toString())
+        self.assertFalse((equalities & x("$x == 1")).isSatisfiable())
+        self.assertTrue((equalities & x("$x == 8")).isSatisfiable())
+
+        # a run of two is two equalities
+        self.assertNotIn("to_int", values([3, 4]).toString())
+        self.assertFalse((values([]) & x("$x == 0")).isSatisfiable())
+
+    def test_variableBounds_keyCycleAndConstants_elseOfAFullChainUnreachable(self):
+        ini, _ = self._section(
+            "[Constants]\nglobal persist $swapvar = 0\n"
+            "\n[KeySwap]\nkey = VK_F1\ntype = cycle\n$swapvar = 0,1,2,3,4,5,6,7,8,9,10,11\n"
+            "\n[TextureOverrideBody]\nhash = abcdef01\nif $swapvar == 0\n\tx = 1\nendif\n")
+        bounds = ini.variableBounds()
+        chain = " && ".join(f"!($swapvar == {i})" for i in range(12))
+        self.assertFalse(self._sat(ini, bounds, chain))
+        self.assertTrue(self._sat(ini, bounds, "$swapvar == 11"))
+
+    def test_variableBounds_literalsAnywhere_undeclaredStartsAtZero_spellingsAndTwoVariablesAnded(self):
+        ini, _ = self._section(
+            "[Constants]\nglobal $a = 5\nglobal $b\n"
+            "\n[KeyA]\nkey = VK_F1\n$a = 5,6\n"
+            "\n[CommandListX]\nif $B == 1\n\t$c = 7\nendif\n$b = 1\n")
+        bounds = ini.variableBounds()
+        self.assertFalse(self._sat(ini, bounds, "$a == 0"))        # declared with a value: no 0
+        self.assertTrue(self._sat(ini, bounds, "$a == 6"))
+        self.assertTrue(self._sat(ini, bounds, "$b == 0"))         # declared without one: 0
+        self.assertFalse(self._sat(ini, bounds, "$B == 2"))        # another spelling of $b
+        self.assertTrue(self._sat(ini, bounds, "$c == 0"))         # undeclared: 0
+        self.assertFalse(self._sat(ini, bounds, "$c == 1"))
+        self.assertFalse(self._sat(ini, bounds, "$a == 6 && $c == 1"))
+
+    def test_variableBounds_nonLiteralOrNamespaced_unconstrained_noneWhenNothingIs(self):
+        ini, _ = self._section(
+            "[Constants]\nglobal $a = 0\nglobal $f = 0\n"
+            "\n[KeyA]\nkey = VK_F1\n$a = 0,1\n$f = 0.5\n"
+            "\n[Present]\n$a = $a + 1\n$\\other\\swapvar = 3\n")
+        self.assertIsNone(ini.variableBounds())
+
+        ini, _ = self._section("[Present]\nif $\\other\\swapvar == 1\n\tx = 1\nendif\n")
+        self.assertIsNone(ini.variableBounds())
+
+    def test_variableBounds_rebuiltAfterClear(self):
+        ini, _ = self._section("[KeyA]\nkey = VK_F1\n$a = 0,1\n")
+        self.assertFalse(self._sat(ini, ini.variableBounds(), "$a == 2"))
+        ini.clear()
+        bounds = ini.variableBounds()
+        self.assertIsNotNone(bounds)
+        self.assertFalse(self._sat(ini, bounds, "$a == 2"))
+
     def test_removeEmptyBlocks_anIfLeftWithNoLineGoes_andAnEnclosingOneWithIt(self):
         ini, templates = self._section("[Present]\nif $a == 1\n\tif $b == 1\n\t\tx = 1\n\tendif\nendif\nif $c == 1\n\ty = 2\nendif\nz = 3\n")
         present = templates["Present"].deepcopy()

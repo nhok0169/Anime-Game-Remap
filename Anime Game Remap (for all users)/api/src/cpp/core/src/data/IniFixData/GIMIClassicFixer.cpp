@@ -1015,17 +1015,27 @@ namespace AGRemapCore {
             }));
             //   faceStays: the mod's own face section already does on the target what a copy would -- her face hash is the
             //     target's (one face mesh, one texture, on both) and its diffuse does not move (`faceMoves`): a copy would be a
-            //     second override of one hash, which 3DMigoto reports as a mod conflict. And a face not carried (faceReg empty)
-            //     stays as the mod wrote it
+            //     second override of one hash, which 3DMigoto reports as a mod conflict. So does a file with a section of its own
+            //     on the target's face hash already (a mod watching both characters' faces). And a face not carried (faceReg
+            //     empty) stays as the mod wrote it
             {
                 // her game's hash table, which holds the target's rows too (the hash remap reads both off it)
                 Hashes* hashes = run.ctx.modTypeHashes();
                 const std::string& faceKey = GIMIParser::faceDiffuseHashKey();
                 const std::optional<std::string> skinFace = hashes == nullptr ? std::nullopt
                     : hashes->get({first.modTypeName, faceKey}, fromVersion, false);
-                const bool sameFace = skinFace.has_value() && skinFace == hashes->get({toModName, faceKey}, toVersion, false);
-                steps.push_back(decide("faceStays", {"faceMoves"}, [sameFace, carried = !faceReg.empty()](const auto& in) {
-                    return Value::of(!carried || (sameFace && !ref<bool>(in, 0)));
+                const std::optional<std::string> targetFace = hashes == nullptr ? std::nullopt
+                    : hashes->get({toModName, faceKey}, toVersion, false);
+                const bool sameFace = skinFace.has_value() && skinFace == targetFace;
+                bool overridden = false;
+                if (targetFace.has_value() && iniFile != nullptr) {
+                    for (const auto& [name, section] : iniFile->getIfTemplates()) {
+                        const std::optional<std::string> hash = section->firstVal(IniKeywords::Hash);
+                        overridden = overridden || (hash.has_value() && StringTools::equalsIgnoreCase(StringTools::strip(*hash), *targetFace));
+                    }
+                }
+                steps.push_back(decide("faceStays", {"faceMoves"}, [sameFace, overridden, carried = !faceReg.empty()](const auto& in) {
+                    return Value::of(!carried || overridden || (sameFace && !ref<bool>(in, 0)));
                 }));
             }
             std::vector<ModObj> drawObjs;
@@ -1211,6 +1221,55 @@ namespace AGRemapCore {
                 }
             }
 
+            //   ownTextures: the slots that bring a texture of their own -- every slot but one drawing with its donor's
+            //     (Slot::donor) through the donor's own target object that binds nothing at a texture register but a game
+            //     file the parser placed or what the donor binds: such a borrower is drawn as part of its donor's object and
+            //     keeps the donor's files as they are, its own edits (`lightMaps`) left out. A borrower drawn through another
+            //     object (Yelan's Bang and Eye, on her head) takes that object's edit
+            std::map<ModObj, ModObj> donorOf;
+            for (const F::Component& c : table.components) {
+                for (const F::Slot& slot : c.slots) {
+                    if (!slot.donor.second.empty()) {
+                        donorOf.emplace(ModObj(c.name, slot.name), ModObj(slot.donor.first, slot.donor.second));
+                    }
+                }
+            }
+            std::set<std::string> placedRefs;
+            if (files != nullptr) {
+                for (const P::File& f : *files) {
+                    placedRefs.insert(f.reference(source));
+                }
+            }
+            steps.push_back(decide("ownTextures", {FixRows}, [allSlots, donorOf, placedRefs, slotTargets](const auto& in) {
+                const auto& rows = ref<std::vector<CollectedRow>>(in, 0);
+                const auto valuesOf = [&rows](const ModObj& obj) {
+                    std::vector<std::string> values;
+                    for (const std::string& reg : TexRegLayout::registers()) {
+                        for (const CollectedRow* r : GraphCollect<>::rowsOf(rows, obj, reg)) {
+                            values.emplace_back(StringTools::strip(r->value));
+                        }
+                    }
+                    return values;
+                };
+                ObjSet own;
+                for (const ModObj& slot : allSlots) {
+                    const auto donor = donorOf.find(slot);
+                    const auto donorTarget = donor == donorOf.end() ? slotTargets.end() : slotTargets.find(donor->second);
+                    if (donorTarget == slotTargets.end() || donorTarget->second != slotTargets.at(slot)) {
+                        own.insert(slot);
+                        continue;
+                    }
+                    const std::vector<std::string> donors = valuesOf(donor->second);
+                    for (const std::string& value : valuesOf(slot)) {
+                        if (placedRefs.count(value) == 0 && std::find(donors.begin(), donors.end(), value) == donors.end()) {
+                            own.insert(slot);
+                            break;
+                        }
+                    }
+                }
+                return Value::of(std::move(own));
+            }));
+
             // 3. her light map bands onto the target's, each slot's gated by the diffuse beside it: the two collected together,
             //    per state of the mod, the diffuse read only and handed to that slot's band filter as its guide
             //    (TexGuideGroupResource), and ONE edited file per source light map in each slot's collect, whichever states
@@ -1244,7 +1303,7 @@ namespace AGRemapCore {
                     collect->optionalResTypes.insert(diffuse);
                     collect->inputResTypes.insert(diffuse);
                     collect->perFileResTypes.insert(lightMap);
-                    steps.push_back(named(run, "lightMaps", std::move(collect)));
+                    steps.push_back(gate(named(run, "lightMaps", std::move(collect)), "ownTextures", slot));
                 }
             }
             //    ...and her diffuse edited on the slots drawn through a target object with an edit (Table::diffuseEdits): one
@@ -1963,7 +2022,9 @@ namespace AGRemapCore {
             //   normalLayout: the objects whose section is on the normal-map layout already, as TexRegLayout::readRows reads
             //     it -- the mod's own bindings, else what the parser placed on it by its role (a game file it filled in, or a
             //     recolour by texture hash: a placed diffuse at ps-t1 is the normal-map layout, at ps-t0 the plain one), and
-            //     a section calling NNFix itself and no ORFix plain; plainLayout: every other object the mod has;
+            //     a section calling NNFix itself and no ORFix plain (a binding named as a metal map or a shadow ramp at ps-t2 says
+            //     nothing only for a source whose older exports bind them there: Table::splitUnreadSaysNothing); plainLayout: every
+            //     other object the mod has;
             //     callsLibrary: the objects whose slot gets the fix library -- all but one on the normal-map layout calling
             //     ORFix itself
             std::vector<ModObj> recolourObjs;
@@ -1983,7 +2044,8 @@ namespace AGRemapCore {
                 };
                 return calls(IniKeywords::NNFixPath) && !calls(IniKeywords::ORFixPath);
             };
-            steps.push_back(decide("normalLayout", {FixRows}, [rowsOf, drawn, parsed, source, recolourObjs](const auto& in) {
+            const bool unreadSaysNothing = table.splitUnreadSaysNothing;
+            steps.push_back(decide("normalLayout", {FixRows}, [rowsOf, drawn, parsed, source, recolourObjs, unreadSaysNothing](const auto& in) {
                 const auto& rows = ref<std::vector<CollectedRow>>(in, 0);
                 const auto* files = parsed == nullptr ? nullptr : parsed->find<GIMIClassicParser::Files>(GIMIClassicParser::FilesVar);
                 // each placed binding's role: a game file's own, a recolour's from its hash type's name (tex_head_diffuse)
@@ -2001,7 +2063,8 @@ namespace AGRemapCore {
                 }
                 ObjSet normal;
                 for (const std::string& obj : drawn) {
-                    if (TexRegLayout::readRows(rows, objOf(obj), TexRegLayout::registers(), false, placedRoles).normalMap) {
+                    if (TexRegLayout::readRows(rows, objOf(obj), TexRegLayout::registers(), false, placedRoles, std::nullopt, std::nullopt,
+                                               unreadSaysNothing).normalMap) {
                         normal.insert(objOf(obj));
                     }
                 }

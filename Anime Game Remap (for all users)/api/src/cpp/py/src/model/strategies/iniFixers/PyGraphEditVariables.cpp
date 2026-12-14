@@ -30,6 +30,7 @@
 #include "AGRemapCore/model/strategies/iniParsers/IParseResult.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
+#include "AGRemapCore/tools/z3/Z3Predicate.h"
 
 #include "graphGroupEdits/PyBaseIniGraphGroupEdit.h"
 #include "graphGroupEdits/PyIniGraphGroups.h"
@@ -119,6 +120,9 @@ List[:class:`IniGraphGroup`]
         }
         if (auto* text = value.as<std::string>()) {
             return py::str(*text);
+        }
+        if (auto* predicate = value.as<AGRC::Z3Predicate>()) {
+            return py::cast(*predicate);
         }
         if (auto* objs = value.as<ObjSet>()) {
             py::set result;
@@ -222,6 +226,10 @@ List[:class:`IniGraphGroup`]
         if (py::isinstance<AGRC::GraphEditVariables::Section>(object)) {
             // a section (eg. the template a RegIfTemplateAdd adds), held as a copy C++ reads
             return Value::of<AGRC::GraphEditVariables::Section>(std::move(*object.cast<const AGRC::GraphEditVariables::Section&>().deepcopy()));
+        }
+        if (py::isinstance<AGRC::Z3Predicate>(object)) {
+            // a condition (eg. the states a mod draws in, for RegFillMissing.elseWhereVariable), held as a copy C++ reads
+            return Value::of<AGRC::Z3Predicate>(object.cast<AGRC::Z3Predicate>());
         }
         if (py::isinstance<AGRC::IniParseData::ResourceData>(object)) {
             return Value::of<AGRC::IniParseData::ResourceData>(object.cast<AGRC::IniParseData::ResourceData>());

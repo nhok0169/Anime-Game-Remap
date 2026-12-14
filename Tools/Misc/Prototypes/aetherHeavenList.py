@@ -21,6 +21,7 @@
 # meshes, the hair SPLIT off the main Head, the drape's push and shared groups.
 #
 
+import functools
 import sys
 
 import FixRaidenBoss2 as FRB
@@ -177,6 +178,12 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([], lambda: {s: parser.commandGraphs[s].usedWhere(FRB.IniSectionGraph.drawUse, endIfUnused = True)
                                        if parser.commandGraphs.get(s) and not parser.commandGraphs[s].isEmpty() else None
                                        for s in SLOT_OBJS}, "drawnWhere"),
+        # the states the mod draws any slot in -- where a fill's `else` may run (`fetch`)
+        FRB.GraphVarApply(["drawnWhere"], lambda drawn: functools.reduce(lambda a, b: a | b,
+                          [w for w in (drawn or {}).values() if w is not None], FRB.Z3Predicate.falseValue(z3)), "modDraws"),
+        # ... among the values its variables can take (the .ini's [Constants], key cycles and literal assignments)
+        FRB.GraphVarApply(["modDraws"], lambda draws: draws if (bounds := iniFile.variableBounds()) is None
+                          or not draws.sameContext(bounds) else draws & bounds, "modDraws"),
 
         # ---- his game files, then each rule
         named("everyFile", FRB.GraphVarApply([], lambda: list(FILES), "files")),
@@ -192,8 +199,13 @@ def makeParser(iniFile, modTypeId):
             for f in files if any(f.texture)}, "regs")),
         # a texture its slot binds itself before every draw, in every state it draws in: its own binding stays, and his
         # game file is not needed
-        named("notSelfBound", FRB.GraphVarFilter("files", ["readings"], lambda f, readings: not (any(f.texture)
+        #   -- in every state it draws in AFTER the fix: also, downloads on, where `fetch`'s `else` adds the game ib (the mod
+        #   draws something, `modDraws`, and the slot's sections bind no ib, `ib = null` included), a draw binding no texture
+        named("notSelfBound", FRB.GraphVarFilter("files", ["readings", "modDraws", "downloadsOn"], lambda f, readings, draws, on: not (any(f.texture)
             and parser.commandGraphs.get((f.component, f.obj)) and not parser.commandGraphs[(f.component, f.obj)].isEmpty()
+            and not (on and draws is not None and draws.sameContext(bindsIb := parser.commandGraphs[(f.component, f.obj)].usedWhere(
+                lambda key, value: FRB.LineUse.AtEnd if key == FRB.IniKeywords.Ib else FRB.LineUse.Unused))
+                and (draws & ~bindsIb).isSatisfiable())
             and not parser.commandGraphs[(f.component, f.obj)].uncoveredWhere(FRB.IniSectionGraph.drawUse, lambda key, value:
                 True if readings[(f.component, f.obj)].bindsRole(f.role, key, value) else None, endIfUnused = True).isSatisfiable()))),
         # what binds each texture's role otherwise, each under its own `if`: a recolour's `this =` (his draws never bind his
@@ -201,13 +213,14 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([ROWS, "sameTexture"], lambda rows, same: {(f.component + f.obj, f.role): [
             C.Row.conditioned(N.boundResource(r.value.strip()), r.condition) for r in C.rowsOf(rows, same[f.texture], [K.This])]
             for f in FILES if any(f.texture)}, "recolourBindings"),
-        # ... and what a DONOR binds the role with, where the mod binds the slot's buffers (else his UVs are the game's,
-        # on the game's atlas)
-        FRB.GraphVarApply([ROWS, "readings", "linkedBuffers"], lambda rows, readings, linked: {(f.component + f.obj, f.role): [
+        # ... and, with downloads off, what a DONOR binds the role with, where the mod binds the slot's buffers (else
+        # his UVs are the game's, on the game's atlas); with downloads on, his game file: on his own model the
+        # game binds its own textures for the slot's draw
+        FRB.GraphVarApply([ROWS, "readings", "linkedBuffers", "downloadsOn"], lambda rows, readings, linked, on: {(f.component + f.obj, f.role): [
             C.Row.conditioned(N.boundResource(r.value.strip()), r.condition) for r in C.rowsOf(rows, [DONOR[(f.component, f.obj)]])
             if readings[DONOR[(f.component, f.obj)]].bindsRole(f.role, r.key, r.value)]
             for f in FILES if any(f.texture) and (f.component, f.obj) in DONOR
-            and (linked or bool(C.rowsOf(rows, [(f.component, POSITION_OBJ)])))}, "donorBindings"),
+            and not on and (linked or bool(C.rowsOf(rows, [(f.component, POSITION_OBJ)])))}, "donorBindings"),
         # the later binding keeping the last word where the slot draws; a recolour adopted from a linked .ini: its first
         # `this` alone, everywhere
         named("boundByMod", FRB.GraphVarApply(["files", "regs", "recolourBindings", "donorBindings", "adopted", "sameTexture", "drawnWhere"],
@@ -256,12 +269,15 @@ def makeParser(iniFile, modTypeId):
         *[named("invent", FRB.GraphCreate((0, *obj), z3 = z3, plainSections = [(N.getTextureOverrideRemapFix(*obj, SOURCE),
                                                                                   classifier.identityOf(obj))],
                                           onlyWhen = "invented", onlyWhenKey = obj)) for obj in OBJS],
-        *[named("fetch", FRB.GraphGroupEdit([{(f.component, f.obj): [
+        #      -- and both in an `else` of their own where the mod binds them in some branches of a chain only (a merged
+        #      master's variant with no copy of the component draws the game's), only where the mod draws (`modDraws`): not
+        #      after a chain over every state, nor after a namespace-merged member's own variant
+        *[named("fetch", FRB.GraphGroupEdit([{(f.component, f.obj): ([
               FRB.RegFillMissing(f.reg, [(f.reg, f.reference(SOURCE))], FRB.RegFillMissingMode.TopdownCover, dependOnDownload = True,
-                                 coverOnlyUncovered = True, bindBefore = K.DrawIndexed)
-              if f.perSection else
-              FRB.RegFillMissing(f.reg, [(f.reg, f.reference(SOURCE))] + list(f.refKVPs), FRB.RegFillMissingMode.FillMissing,
-                                 dependOnDownload = True, everyMissingPart = True)]}],
+                                 coverOnlyUncovered = True, bindBefore = K.DrawIndexed)] if f.perSection else []) + [
+              FRB.RegFillMissing(f.reg, [(f.reg, f.reference(SOURCE))] + ([] if f.perSection else list(f.refKVPs)),
+                                 FRB.RegFillMissingMode.FillMissingElse, dependOnDownload = True, everyMissingPart = not f.perSection,
+                                 elseWhereVariable = "modDraws")]}],
               onlyWhen = "fetched", onlyWhenKey = P.fileKey(f)))
           for f in FILES if not any(f.texture)],
         *[named("bind", FRB.GraphGroupEdit([{(f.component, f.obj): [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,

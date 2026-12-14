@@ -740,16 +740,19 @@ The texture role a resource's NAME says -- ``normalmap``, ``lightmap`` or ``diff
 :param resource: :class:`str`: The resource's name
 :returns: Optional[:class:`str`]
             )doc")
-        .def_static("read", &AGRC::TexRegLayout::read, py::arg("bindings"), py::arg("normalMapByDefault"), R"doc(
+        .def_static("read", &AGRC::TexRegLayout::read, py::arg("bindings"), py::arg("normalMapByDefault"),
+                    py::arg("unreadSaysNothing") = true, R"doc(
 How a draw's textures are bound, read off its first binding at each register. The normal-map layout where it binds a
 register only that layout has (``ps-t2``) or names a role where only that layout puts it (a diffuse at ``ps-t1``); the
-plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. A binding whose name says
-a texture neither layout reads -- a metal map or a shadow ramp, which an older GIMI export binds at ``ps-t2`` / ``ps-t3``
--- says nothing of the layout. The names can be believed where every binding names one role and no two the same. A register is read stripped and without regard to case, as
+plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. With 'unreadSaysNothing',
+a binding whose name says a texture neither layout reads -- a metal map or a shadow ramp, which an older GIMI export binds
+at ``ps-t2`` / ``ps-t3`` -- says nothing of the layout; without it, every binding at a register only the normal-map layout
+has says that layout, whatever it is named (a mod may name its textures one role off). The names can be believed where every binding names one role and no two the same. A register is read stripped and without regard to case, as
 3DMigoto reads it, and :attr:`Reading.regs` holds it so
 
 :param bindings: List[Tuple[:class:`str`, :class:`str`]]: Each register the draw binds and the resource its first binding there names
 :param normalMapByDefault: :class:`bool`: The layout where the bindings do not say
+:param unreadSaysNothing: :class:`bool`: Whether a binding named as a metal map or a shadow ramp says nothing of the layout. **Default**: ``True``
 :returns: :class:`TexRegLayout.Reading`
             )doc")
         .def_static("byName", [](const AGRC::TexRegLayout::Roles& roles, const std::vector<std::string>& fromRegs) {
@@ -853,7 +856,11 @@ from a copy of the .ini. Every other field may be given as a keyword argument
         .def_readwrite("splitRole", &AGRC::GIMIClassicFixer::Slot::splitRole, py::doc(
             ":class:`str`: ``splits``: the role of the texture tested, ``\"diffuse\"`` or ``\"lightmap\"``"))
         .def_readwrite("splitRanges", &AGRC::GIMIClassicFixer::Slot::splitRanges, py::doc(
-            "List[Tuple[:class:`int`, :class:`int`]]: ``splits``: the alpha ranges, inclusive, that take a triangle"));
+            "List[Tuple[:class:`int`, :class:`int`]]: ``splits``: the alpha ranges, inclusive, that take a triangle"))
+        .def_readwrite("donor", &AGRC::GIMIClassicFixer::Slot::donor, py::doc(
+            "Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with when it has none of its own "
+            "(the parser's slot's): where it binds nothing but those and is drawn through its donor's target object, it keeps "
+            "them unedited (``ownTextures``); empty, none"));
 
     py::class_<AGRC::GIMIClassicFixer::Offset>(classicFixer, "Offset", R"doc(
 Where a component of a skin is moved to the target's height, as its position is merged (:meth:`VGComponentSplit.offsetPositionLine`)
@@ -1150,7 +1157,8 @@ parser referenced for the fix to declare -- a :class:`GIMISteps.Download` (``fil
     texRegLayout
         .def_static("readRows", &AGRC::TexRegLayout::readRows, py::arg("rows"), py::arg("obj"), py::arg("regs"),
                     py::arg("normalMapByDefault"), py::arg("placedRoles") = std::unordered_map<std::string, std::string>{},
-                    py::arg("donor") = py::none(), py::arg("donorNormalMapByDefault") = py::none(), R"doc(
+                    py::arg("donor") = py::none(), py::arg("donorNormalMapByDefault") = py::none(),
+                    py::arg("unreadSaysNothing") = true, R"doc(
 How mod object 'obj' binds its textures, read off collected rows (:meth:`GraphCollect.rowsOf`): its first binding at each
 of 'regs', the resource it names, handed to :meth:`read`. An object that binds none of 'regs' (an empty
 :attr:`Reading.regs`) is read as :meth:`read` reads no bindings -- 'normalMapByDefault', no names to believe; a caller
@@ -1175,6 +1183,8 @@ the donor is, with the donor's own default layout
     none of its own, or ``None`` for none. **Default**: ``None``
 :param donorNormalMapByDefault: Optional[:class:`bool`]: The layout where the donor's bindings do not say, or ``None``
     for 'normalMapByDefault'. **Default**: ``None``
+:param unreadSaysNothing: :class:`bool`: Whether a binding named as a metal map or a shadow ramp says nothing of the
+    layout (see :meth:`read`). **Default**: ``True``
 :returns: :class:`TexRegLayout.Reading`
             )doc");
 
@@ -1234,6 +1244,10 @@ the donor is, with the donor's own default layout
             "NO path (:attr:`RegFillMissing.onlyWhenAbsent`) -- off, wherever some path lacks a draw, which draws every variant "
             "of an ``if`` / ``else if`` chain with no ``else`` at once, and a section drawing through a called ``CustomShader`` "
             "twice. **Default**: ``False``"))
+        .def_readwrite("splitUnreadSaysNothing", &Table::splitUnreadSaysNothing, py::doc(
+            ":class:`bool`: :attr:`splitInto`: a mod's binding named as a metal map or a shadow ramp says nothing of its section's "
+            "layout (:meth:`TexRegLayout.readRows`' 'unreadSaysNothing') -- a source whose older exports bind them at ``ps-t2`` / "
+            "``ps-t3``; off, anything at ``ps-t2`` says the normal-map layout, whatever it is named"))
         .def_readwrite("bandObjs", &Table::bandObjs, py::doc(
             "List[:class:`str`]: :attr:`splitInto`: the source objects whose light map takes :attr:`bands`; empty, every one"))
         .def_readwrite("splitHidden", &Table::splitHidden, py::doc(

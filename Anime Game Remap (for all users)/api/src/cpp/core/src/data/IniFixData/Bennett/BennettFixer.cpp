@@ -71,6 +71,9 @@ namespace AGRemapCore {
             // widened to her 20; her Eye reads 12. Read off BennettAdventureIdentity: her Body slot
             // binds three texture registers, her Eye two.
             //
+            // Master read every section of this source as the PLAIN layout (GIMIComponentFixerConfig::SourceLayout::Plain):
+            // an older export binds a metal map or a shadow ramp at ps-t2 / ps-t3, which says nothing of the layout
+            table.splitUnreadSaysNothing = true;
             // THERE IS NO BANG COMPONENT HERE, AND THAT IS THE DIFFERENCE FROM YELAN. Bennett has no
             // hair bone -- his hair and his face are both on his head bone -- so his forward Bang
             // vertex-group row is EMPTY, and there is no partition that gives her Bang his hair without

@@ -164,6 +164,9 @@ namespace AGRemapCore {
             table.splitDrawOnlyWhenUndrawn = true;
             table.diffuseEdits = {{"head", {&alphaOne}}, {"body", {CoolGlowFilter{}}}, {"dress", {CoolGlowFilter{}}}};
 
+            // Master read every section of this source as the PLAIN layout (GIMIComponentFixerConfig::SourceLayout::Plain):
+            // an older export binds a metal map or a shadow ramp at ps-t2 / ps-t3, which says nothing of the layout
+            table.splitUnreadSaysNothing = true;
             table.splitInto = {main, bang, eye};
             table.splitTexcoordLine = [](const ByteVec& line) {
                 return VGComponentSplit::fitTexcoordLine(line, 0, true, true);

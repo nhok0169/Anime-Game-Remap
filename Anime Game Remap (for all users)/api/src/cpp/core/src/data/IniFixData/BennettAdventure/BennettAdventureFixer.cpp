@@ -28,8 +28,8 @@ namespace AGRemapCore {
         // components). Tools/Misc/Prototypes/bennettAdventureList.py is this list in Python
         GIMIClassicFixer::Table t{};
         t.components = {{"Body", ModTypeIdTools::getName(ModTypeId::BennettAdventureBody), 26057, {{"A", "body"}, {"B", "body"}}}, 
-                        {"Bang", ModTypeIdTools::getName(ModTypeId::BennettAdventureBang), 2492, {{"A", "head"}}}, 
-                        {"Eye", ModTypeIdTools::getName(ModTypeId::BennettAdventureEye), 202, {{"A", "head"}}}};
+                        {"Bang", ModTypeIdTools::getName(ModTypeId::BennettAdventureBang), 2492, {{.name = "A", .target = "head", .donor = {"Body", "A"}}}}, 
+                        {"Eye", ModTypeIdTools::getName(ModTypeId::BennettAdventureEye), 202, {{.name = "A", .target = "head", .donor = {"Body", "A"}}}}};
         // NO band moves: her pale ramp sits at 176-178 and his hair band at 0, but band 0 is the default a lazy or ported mod
         // leaves everything on and his own band 0 is his hair-and-dark-cloth band, so a move onto it needs a diffuse gate
         // nobody has measured for this pair. A wrong move is not a no-op

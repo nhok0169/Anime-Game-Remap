@@ -129,6 +129,50 @@ namespace AGRemapCore {
         return Z3Predicate(std::make_unique<Impl>(ctxImpl.ctx->bool_val(false), ctxImpl.ctx));
     }
 
+    Z3Predicate Z3Predicate::valuesOf(Z3Context& ctx, const std::string& variable, const Ranges<long long>& values) {
+        Z3Context::Impl& ctxImpl = ctx.impl();
+        z3::context& c = *ctxImpl.ctx;
+        if (values.isFull()) {
+            return Z3Predicate(std::make_unique<Impl>(c.bool_val(true), ctxImpl.ctx));
+        }
+
+        const z3::expr x = c.real_const(variable.c_str());
+        const auto value = [&c](long long v) {
+            return c.real_val(static_cast<int64_t>(v));
+        };
+
+        // a run of Ranges is [start, end): its last value is end - 1
+        z3::expr result = c.bool_val(false);
+        bool anyRange = false;
+        for (const auto& [start, end] : values.ranges) {
+            z3::expr run = c.bool_val(true);
+            if (!start.has_value() && !end.has_value()) {
+                continue;
+            } else if (!start.has_value()) {
+                run = x <= value(*end - 1);
+                anyRange = true;
+            } else if (!end.has_value()) {
+                run = x >= value(*start);
+                anyRange = true;
+            } else if (*end - *start >= 3) {
+                run = x >= value(*start) && x <= value(*end - 1);
+                anyRange = true;
+            } else {
+                run = x == value(*start);
+                for (long long v = *start + 1; v < *end; ++v) {
+                    run = run || x == value(v);
+                }
+            }
+            result = result || run;
+        }
+
+        // the equalities already name integers; a range needs saying so
+        if (anyRange) {
+            result = z3::is_int(x) && result;
+        }
+        return Z3Predicate(std::make_unique<Impl>(result.simplify(), ctxImpl.ctx));
+    }
+
     Z3Predicate::Impl& Z3Predicate::impl() {
         return *impl_;
     }

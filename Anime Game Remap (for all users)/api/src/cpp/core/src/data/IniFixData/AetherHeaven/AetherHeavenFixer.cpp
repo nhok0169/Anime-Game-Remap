@@ -80,7 +80,7 @@ namespace AGRemapCore {
             main.splitGroups[group] = {{chains.first, 0.5}, {chains.second, 0.5}};
         }
 
-        F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::AetherHeavenBang), 3193, {{"A", "head"}}};
+        F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::AetherHeavenBang), 3193, {{.name = "A", .target = "head", .donor = {"", "Head"}}}};
         // The Eye with its OWN textures (the skin's iris atlas), onto his head.
         F::Component eye{"Eye", ModTypeIdTools::getName(ModTypeId::AetherHeavenEye), 400, {{"A", "head"}}};
         t.components = {std::move(main), std::move(bang), std::move(eye)};

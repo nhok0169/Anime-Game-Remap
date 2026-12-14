@@ -83,8 +83,8 @@ namespace AGRemapCore {
         // components). Tools/Misc/Prototypes/yelanList.py is this list in Python
         GIMIClassicFixer::Table t{};
         t.components = {{"Body", ModTypeIdTools::getName(ModTypeId::YelanTranquilBody), 25954, {{"A", "body"}, {"B", "extra"}, {"C", "dress"}}}, 
-                        {"Bang", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang), 2256, {{"A", "head"}}}, 
-                        {"Eye", ModTypeIdTools::getName(ModTypeId::YelanTranquilEye), 120, {{"A", "head"}}}};
+                        {"Bang", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang), 2256, {{.name = "A", .target = "head", .donor = {"Body", "A"}}}}, 
+                        {"Eye", ModTypeIdTools::getName(ModTypeId::YelanTranquilEye), 120, {{.name = "A", .target = "head", .donor = {"Body", "A"}}}}};
         t.bands = Bands;
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;

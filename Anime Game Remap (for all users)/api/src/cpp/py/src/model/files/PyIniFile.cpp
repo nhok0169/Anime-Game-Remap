@@ -856,6 +856,31 @@ Returns
 List[:class:`IniFile`]
     The files
         )doc"))
+        .def("variableBounds", [](AGRC::IniFile& self) { return self.variableBounds(); }, py::doc(R"doc(
+The values this file's variables can take, as one condition in :attr:`z3Ctx` -- what tells a check that an ``if`` chain
+covering every value a key cycles through leaves no state for an ``else``. Built from the file's own lines on the first
+ask; :meth:`clear` drops it
+
+Every value written to a variable of this file counts, whatever ``if`` it sits under (a superset of the values it takes,
+which is still sound):
+
+* a ``[Constants]`` declaration, ``global [persist] $x = v`` (a declaration with no value, and a variable no
+  ``[Constants]`` declares, start at ``0``, 3DMigoto's default);
+* a ``[Key...]`` cycle, ``$x = a, b, c``;
+* any other assignment of a literal integer.
+
+Each variable is :meth:`Z3Predicate.valuesOf` its values (runs of three or more as a range, the rest as equalities), for
+every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto's are not), and the result is the AND
+over them. A variable gets NO constraint when any line assigns it something other than a literal integer
+(``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another namespace (``$\\ns\\x``) is never one of this file's.
+Not a background assumption of :attr:`z3Ctx`: a check that wants it ANDs it in
+
+Returns
+-------
+Optional[:class:`Z3Predicate`]
+    The condition, or ``None`` when no variable is constrained
+        )doc"))
+
         .def("varState", &AGRC::IniFile::varState, py::arg("vars"), py::doc(R"doc(
 The state this file keeps for 'vars': where they are declared and every section that assigns them -- ``[Present]``,
 a key, a trigger on a hash -- with the variables those lines read in turn. A file with no ``namespace =`` names its

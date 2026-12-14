@@ -22,6 +22,7 @@
 # and the dress drawn outside her outline pass (notOutlined).
 #
 
+import functools
 import sys
 
 import FixRaidenBoss2 as FRB
@@ -171,6 +172,12 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([], lambda: {s: parser.commandGraphs[s].usedWhere(FRB.IniSectionGraph.drawUse, endIfUnused = True)
                                        if parser.commandGraphs.get(s) and not parser.commandGraphs[s].isEmpty() else None
                                        for s in SLOT_OBJS}, "drawnWhere"),
+        # the states the mod draws any slot in -- where a fill's `else` may run (`fetch`)
+        FRB.GraphVarApply(["drawnWhere"], lambda drawn: functools.reduce(lambda a, b: a | b,
+                          [w for w in (drawn or {}).values() if w is not None], FRB.Z3Predicate.falseValue(z3)), "modDraws"),
+        # ... among the values its variables can take (the .ini's [Constants], key cycles and literal assignments)
+        FRB.GraphVarApply(["modDraws"], lambda draws: draws if (bounds := iniFile.variableBounds()) is None
+                          or not draws.sameContext(bounds) else draws & bounds, "modDraws"),
 
         # ---- her game files, then each rule
         named("everyFile", FRB.GraphVarApply([], lambda: list(FILES), "files")),
@@ -186,8 +193,13 @@ def makeParser(iniFile, modTypeId):
             for f in files if any(f.texture)}, "regs")),
         # a texture its slot binds itself before every draw, in every state it draws in: its own binding stays, and her
         # game file is not needed
-        named("notSelfBound", FRB.GraphVarFilter("files", ["readings"], lambda f, readings: not (any(f.texture)
+        #   -- in every state it draws in AFTER the fix: also, downloads on, where `fetch`'s `else` adds the game ib (the mod
+        #   draws something, `modDraws`, and the slot's sections bind no ib, `ib = null` included), a draw binding no texture
+        named("notSelfBound", FRB.GraphVarFilter("files", ["readings", "modDraws", "downloadsOn"], lambda f, readings, draws, on: not (any(f.texture)
             and parser.commandGraphs.get((f.component, f.obj)) and not parser.commandGraphs[(f.component, f.obj)].isEmpty()
+            and not (on and draws is not None and draws.sameContext(bindsIb := parser.commandGraphs[(f.component, f.obj)].usedWhere(
+                lambda key, value: FRB.LineUse.AtEnd if key == FRB.IniKeywords.Ib else FRB.LineUse.Unused))
+                and (draws & ~bindsIb).isSatisfiable())
             and not parser.commandGraphs[(f.component, f.obj)].uncoveredWhere(FRB.IniSectionGraph.drawUse, lambda key, value:
                 True if readings[(f.component, f.obj)].bindsRole(f.role, key, value) else None, endIfUnused = True).isSatisfiable()))),
         # what binds each texture's role otherwise, each under its own `if`: a recolour's `this =` (her draws never bind her
@@ -195,13 +207,14 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([ROWS, "sameTexture"], lambda rows, same: {(f.component + f.obj, f.role): [
             C.Row.conditioned(N.boundResource(r.value.strip()), r.condition) for r in C.rowsOf(rows, same[f.texture], [K.This])]
             for f in FILES if any(f.texture)}, "recolourBindings"),
-        # ... and what a DONOR binds the role with, where the mod binds the slot's buffers (else her UVs are the game's,
-        # on the game's atlas)
-        FRB.GraphVarApply([ROWS, "readings", "linkedBuffers"], lambda rows, readings, linked: {(f.component + f.obj, f.role): [
+        # ... and, with downloads off, what a DONOR binds the role with, where the mod binds the slot's buffers (else
+        # her UVs are the game's, on the game's atlas); with downloads on, her game file: on her own model the
+        # game binds its own textures for the slot's draw
+        FRB.GraphVarApply([ROWS, "readings", "linkedBuffers", "downloadsOn"], lambda rows, readings, linked, on: {(f.component + f.obj, f.role): [
             C.Row.conditioned(N.boundResource(r.value.strip()), r.condition) for r in C.rowsOf(rows, [DONOR[(f.component, f.obj)]])
             if readings[DONOR[(f.component, f.obj)]].bindsRole(f.role, r.key, r.value)]
             for f in FILES if any(f.texture) and (f.component, f.obj) in DONOR
-            and (linked or bool(C.rowsOf(rows, [(f.component, POSITION_OBJ)])))}, "donorBindings"),
+            and not on and (linked or bool(C.rowsOf(rows, [(f.component, POSITION_OBJ)])))}, "donorBindings"),
         # the later binding keeping the last word where the slot draws; a recolour adopted from a linked .ini: its first
         # `this` alone, everywhere
         named("boundByMod", FRB.GraphVarApply(["files", "regs", "recolourBindings", "donorBindings", "adopted", "sameTexture", "drawnWhere"],
@@ -250,12 +263,15 @@ def makeParser(iniFile, modTypeId):
         *[named("invent", FRB.GraphCreate((0, *obj), z3 = z3, plainSections = [(N.getTextureOverrideRemapFix(*obj, SOURCE),
                                                                                   classifier.identityOf(obj))],
                                           onlyWhen = "invented", onlyWhenKey = obj)) for obj in OBJS],
-        *[named("fetch", FRB.GraphGroupEdit([{(f.component, f.obj): [
+        #      -- and both in an `else` of their own where the mod binds them in some branches of a chain only (a merged
+        #      master's variant with no copy of the component draws the game's), only where the mod draws (`modDraws`): not
+        #      after a chain over every state, nor after a namespace-merged member's own variant
+        *[named("fetch", FRB.GraphGroupEdit([{(f.component, f.obj): ([
               FRB.RegFillMissing(f.reg, [(f.reg, f.reference(SOURCE))], FRB.RegFillMissingMode.TopdownCover, dependOnDownload = True,
-                                 coverOnlyUncovered = True, bindBefore = K.DrawIndexed)
-              if f.perSection else
-              FRB.RegFillMissing(f.reg, [(f.reg, f.reference(SOURCE))] + list(f.refKVPs), FRB.RegFillMissingMode.FillMissing,
-                                 dependOnDownload = True, everyMissingPart = True)]}],
+                                 coverOnlyUncovered = True, bindBefore = K.DrawIndexed)] if f.perSection else []) + [
+              FRB.RegFillMissing(f.reg, [(f.reg, f.reference(SOURCE))] + ([] if f.perSection else list(f.refKVPs)),
+                                 FRB.RegFillMissingMode.FillMissingElse, dependOnDownload = True, everyMissingPart = not f.perSection,
+                                 elseWhereVariable = "modDraws")]}],
               onlyWhen = "fetched", onlyWhenKey = P.fileKey(f)))
           for f in FILES if not any(f.texture)],
         *[named("bind", FRB.GraphGroupEdit([{(f.component, f.obj): [FRB.RegIfTemplateAdd(position = FRB.RegIfTemplateAdd.Position.Top,
@@ -288,7 +304,8 @@ def makeFixer(parser, toModName, modTypeId):
         #   skipsGameFace: the mod hides the game's face (`handling = skip` on its face section): the eyes stay where they are
         #   texFxGuards: the mod calls TexFx and carries anything: each target object no slot lands on would serve the TexFx
         #     request the mod's last draw left pending with its own outline draw, over the merged buffers
-        #   faceStays: her face is not carried (TABLE.faceReg empty), or its hash is the target's and its diffuse does not
+        #   faceStays: her face is not carried (TABLE.faceReg empty), or the file has a section on the target's face hash
+        #     already (a copy would be a second override of it), or its hash is the target's and its diffuse does not
         #     move: the mod's own face section already does what a copy would, and a copy would be a second override of one hash
         named(FIX_ROWS, C({(0, *obj): lambda key: True for obj in OBJS}, into = FIX_ROWS, withConditions = True)),
         FRB.GraphVarApply(["normalLayout"], lambda normal: {s for s in SLOT_OBJS if (s in set(normal or ())) != TARGET_NORMAL}, "otherLayout"),
@@ -307,7 +324,11 @@ def makeFixer(parser, toModName, modTypeId):
         FRB.GraphVarApply([FIX_ROWS], lambda rows: C.templateOf(found, z3) if (found := C.distinctRows(
             [r for r in C.rowsOf(rows or [], [(c.name, POSITION_OBJ) for c in TABLE.components[1:]]) if r.key.strip().startswith("$")],
             [r for r in C.rowsOf(rows or [], [(TABLE.components[0].name, POSITION_OBJ)]) if r.key.strip().startswith("$")])) else None, "watchers"),
-        FRB.GraphVarApply(["faceMoves"], lambda moves: not TABLE.faceReg or (not moves
+        FRB.GraphVarApply(["faceMoves"], lambda moves: not TABLE.faceReg or any(
+                          SKIN.hashes.get([toModName, FRB.GIMIParser.faceDiffuseHashKey()], toVersion, False) is not None
+                          and (section.firstVal(K.Hash) or "").strip().lower()
+                              == SKIN.hashes.get([toModName, FRB.GIMIParser.faceDiffuseHashKey()], toVersion, False).lower()
+                          for section in iniFile.getIfTemplates().values()) or (not moves
                           and SKIN.hashes.get([TABLE.components[0].modTypeName, FRB.GIMIParser.faceDiffuseHashKey()], fromVersion, False) is not None
                           and SKIN.hashes.get([TABLE.components[0].modTypeName, FRB.GIMIParser.faceDiffuseHashKey()], fromVersion, False)
                               == SKIN.hashes.get([toModName, FRB.GIMIParser.faceDiffuseHashKey()], toVersion, False)), "faceStays"),
@@ -343,6 +364,15 @@ def makeFixer(parser, toModName, modTypeId):
                                           onlyObjsIn = "shifts")),
         named("texFxLayout", FRB.GraphGroupEdit([{s: FRB.TexFxLayout.switches(True) for s in SLOT_OBJS}], onlyObjsIn = "otherLayout")),
 
+        # ownTextures: every slot but one drawing with its donor's through the donor's own target object that binds nothing at a
+        # texture register but a game file the parser placed or what the donor binds -- such a borrower is part of its donor's
+        # object and keeps the donor's files as they are, its band edit left out
+        named("ownTextures", FRB.GraphVarApply([FIX_ROWS], lambda rows: {slot for slot in SLOT_TARGETS if slot not in DONOR
+            or SLOT_TARGETS.get(tuple(DONOR[slot])) != SLOT_TARGETS[slot] or any(
+            r.value.strip() not in {f.reference(SOURCE) for f in parser.parseData.variables()["files"]}
+            and r.value.strip() not in {d.value.strip() for d in C.rowsOf(rows or [], [DONOR[slot]], TEX_REGS)}
+            for r in C.rowsOf(rows or [], [slot], TEX_REGS))}, "ownTextures")),
+
         # 3. her light map bands onto Citlali's, gated by the diffuse beside it, per state (TexGuideGroupResource): the diffuse
         #    read only, ONE edited file per source light map; after step 2, so at the target's registers
         *[named("lightMaps", FRB.ResGroupCollect(["bands"],
@@ -353,7 +383,8 @@ def makeFixer(parser, toModName, modTypeId):
                    FRB.TexEditor(filters = [BANDS], compress = False, mipmaps = True), "resourceRemapTexEdit", resSubType = "LightMap")}},
               {"bands": lambda query, isBuilt, slot = slot: FRB.TexGuideGroupResource(slot[0] + slot[1] + "Bands", "diffuse", [BANDS], isBuilt)},
               optionalResTypes = [(0, slot[0], slot[1] + "DiffuseGuide")], inputResTypes = [(0, slot[0], slot[1] + "DiffuseGuide")],
-              perFileResTypes = [(0, slot[0], slot[1] + "LightMapBands")], id = 0)) for slot in SLOT_TARGETS],
+              perFileResTypes = [(0, slot[0], slot[1] + "LightMapBands")], id = 0,
+              onlyWhen = "ownTextures", onlyWhenKey = slot)) for slot in SLOT_TARGETS],
 
         # 4. THE BUFFERS MERGED, one set per state of the mod's toggles: each component's blend, position and texcoord (the
         #    first component's take the merged ones -- each component moved by its offset; the others' are read only, and may be

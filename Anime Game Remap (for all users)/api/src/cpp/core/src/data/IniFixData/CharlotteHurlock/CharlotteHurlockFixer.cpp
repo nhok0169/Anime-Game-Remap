@@ -30,9 +30,9 @@ namespace AGRemapCore {
         // which the fix reads. No light map bands. Tools/Misc/Prototypes/charlotteHurlockList.py is this list in Python
         GIMIClassicFixer::Table t{};
         t.components = {{"Body", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBody), 30214,
-                         {{"A", "body"}, {"B", "body"}, {"C", "body"}, {"D", "body"}}},
-                        {"Bangs", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBangs), 1840, {{"A", "body"}}},
-                        {"Eyes", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockEyes), 120, {{"A", "body"}}}};
+                         {{"A", "body"}, {"B", "body"}, {.name = "C", .target = "body", .donor = {"Body", "B"}}, {"D", "body"}}},
+                        {"Bangs", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockBangs), 1840, {{.name = "A", .target = "body", .donor = {"Body", "A"}}}},
+                        {"Eyes", ModTypeIdTools::getName(ModTypeId::CharlotteHurlockEyes), 120, {{.name = "A", .target = "body", .donor = {"Body", "B"}}}}};
         t.hiddenObjs = {};
         t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         return GIMIClassicFixer::fixer(std::move(t));

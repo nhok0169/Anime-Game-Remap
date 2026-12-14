@@ -24,6 +24,7 @@
 
 #include "AGRemapCore/constants/RegFillMissingMode.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/BaseIniGraphEdit.h"
+#include "AGRemapCore/tools/z3/Z3Predicate.h"
 
 
 namespace AGRemapCore {
@@ -203,6 +204,18 @@ namespace AGRemapCore {
              @endrst
              */
             std::string valueVariable;
+
+            /**
+             * @brief
+             @rst
+             Under :cpp:enumerator:`RegFillMissingMode::FillMissingElse`, the name of a variable holding a
+             :cpp:class:`Z3Predicate` -- the states the mod draws in -- read from the list the edit runs in
+             (:cpp:member:`BaseIniPartEdit::runVariables`): an ``else`` is added only where it can run in one of them (the
+             'where' of \ref addMissingElses). Empty (the default), or a variable that does not exist, adds an ``else`` to
+             every chain that needs one
+             @endrst
+             */
+            std::string elseWhereVariable;
 
             /**
              * @brief
@@ -591,6 +604,40 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Gives an empty ``else`` to every ``if`` chain, in every `section`_ of 'graph', that has no ``else`` and sets
+             'reg' in one of its branches (in the branch's own lines, or in a nested chain that sets it) -- the step
+             :cpp:enumerator:`RegFillMissingMode::FillMissingElse` takes before filling :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             A chain that never sets 'reg' gets nothing, and neither does a chain whose `section`_ only sets 'reg' in a
+             ``run =`` callee: what a callee binds is the callee's to default :raw-html:`<br />` :raw-html:`<br />`
+
+             With 'where', a chain gets its ``else`` only if the ``else`` can run in a state 'where' holds in: the ``else``'s
+             own condition (no branch of its chain taken, inside the branches around the chain in the same `section`_) and
+             'where' must be satisfiable together. A chain covering every state 'where' allows (``$swapvar`` 0 to 11 on a
+             mod whose key cycles 0 to 11) or keyed on states 'where' rules out (a namespace-merged member's
+             ``if $\Master\swapvar == 0``, the rest being other members') gets none. The conditions of a caller's ``run =``
+             are not in the ``else``'s condition, so a chain called under a condition is judged by its own lines
+             @endrst
+             *
+             * @param graph The graph whose `sections`_ are edited in place
+             * @param reg The register a branch must set
+             * @param where
+             @rst
+             The states an ``else`` must be able to run in, or ``std::nullopt`` for any. Any :cpp:class:`Z3Context`: it is
+             rebuilt in the graph's (:cpp:func:`IfPredPart::reparent`) where the two differ :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             **Default**: ``std::nullopt``
+             @endrst
+             *
+             * @return Whether any ``else`` was added
+             */
+            static bool addMissingElses(Graph& graph, const K& reg, const std::optional<Z3Predicate>& where = std::nullopt);
+
+            /**
+             * @brief
+             @rst
              Fills a fresh top :cpp:class:`IfContentPart` at each of 'graph''s roots, if 'reg' is
              missing in some :cpp:class:`IfContentPart` of 'graph' :raw-html:`<br />`
              :raw-html:`<br />`
@@ -709,7 +756,8 @@ namespace AGRemapCore {
              Fills the parts of 'graph' missing \ref reg, by whichever strategy \ref fillMode names
              -- \ref fillMissingGraph for :cpp:enumerator:`RegFillMissingMode::FillMissing`,
              \ref addCover for :cpp:enumerator:`RegFillMissingMode::TopdownCover`,
-             \ref addBottomCover for :cpp:enumerator:`RegFillMissingMode::BottomCover` :raw-html:`<br />`
+             \ref addBottomCover for :cpp:enumerator:`RegFillMissingMode::BottomCover`, \ref addMissingElses then
+             \ref fillMissingGraph for :cpp:enumerator:`RegFillMissingMode::FillMissingElse` :raw-html:`<br />`
              :raw-html:`<br />`
 
              'partFilter' restricts *which* parts (or, under either cover mode, which roots) are

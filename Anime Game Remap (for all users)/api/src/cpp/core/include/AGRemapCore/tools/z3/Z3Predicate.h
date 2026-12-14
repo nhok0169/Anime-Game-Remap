@@ -17,6 +17,7 @@
 #include <memory>
 #include <string>
 
+#include "AGRemapCore/tools/Ranges.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
 
 
@@ -188,6 +189,33 @@ namespace AGRemapCore {
              * @return The literal ``false`` predicate
              */
             static Z3Predicate falseValue(Z3Context& ctx);
+
+            /**
+             * @brief
+             @rst
+             That 'variable' holds one of 'values', with the fewest comparisons :raw-html:`<br />` :raw-html:`<br />`
+
+             'values' is read as its runs of consecutive integers. A run of three or more values is a range,
+             ``variable >= a && variable <= b``; a run of one or two is its equalities (``variable == a``, two
+             comparisons either way); the runs are ORed. A `Z3`_ variable of an ``.ini`` condition is a real number,
+             so a predicate with any range also says the variable is an integer -- without that, ``0 <= $x <= 11``
+             would let ``$x`` be ``0.5``, a value none of the equalities of an ``if`` chain covers. A run unbounded on
+             one side is ``variable >= a`` (or ``<= b``).
+
+             ``{0, 1, 2, 3}`` is ``0 <= $x <= 3``; ``{0, 1, 2, 5, 6, 7}`` is ``(0 <= $x <= 2) || (5 <= $x <= 7)``;
+             ``{0, 2, 4, 6, 8}`` is five equalities. No values is ``false``; every value is ``true``
+             @endrst
+             *
+             * @param ctx The context the returned predicate will belong to
+             *
+             * @param variable The variable, spelled as a condition spells it (``$swapvar``: `Z3`_ names are
+             *      case-sensitive, so ``$SwapVar`` is another variable)
+             *
+             * @param values The values
+             *
+             * @return The predicate
+             */
+            static Z3Predicate valuesOf(Z3Context& ctx, const std::string& variable, const Ranges<long long>& values);
 
             /**
              * @brief The real, hidden implementation for this class (holds the actual, boolean-sorted

@@ -63,7 +63,8 @@ namespace AGRemapCore {
     }
 
 
-    TexRegLayout::Reading TexRegLayout::read(const std::vector<std::pair<std::string, std::string>>& given, bool normalMapByDefault) {
+    TexRegLayout::Reading TexRegLayout::read(const std::vector<std::pair<std::string, std::string>>& given, bool normalMapByDefault,
+                                             bool unreadSaysNothing) {
         // each register as 3DMigoto reads it: stripped and without regard to case
         std::vector<std::pair<std::string, std::string>> bindings;
         for (const auto& [reg, resource] : given) {
@@ -77,13 +78,13 @@ namespace AGRemapCore {
                 return role.has_value() && here.of(*role) == binding.first && there.of(*role) != binding.first;
             });
         };
-        // and so does a register only the normal-map layout has -- unless what it binds is named as a texture neither
-        // layout reads (an older GIMI export's metal map or shadow ramp)
+        // and so does a register only the normal-map layout has -- unless, with 'unreadSaysNothing', what it binds is named
+        // as a texture neither layout reads (an older GIMI export's metal map or shadow ramp)
         const auto onlyNormal = std::any_of(bindings.begin(), bindings.end(), [&](const auto& binding) {
             const std::string& reg = binding.first;
             return (reg == normal.normalMap || reg == normal.diffuse || reg == normal.lightMap)
                 && reg != plain.diffuse && reg != plain.lightMap
-                && !RegValChecks::isMetalMap(binding.second) && !RegValChecks::isShadow(binding.second);
+                && (!unreadSaysNothing || (!RegValChecks::isMetalMap(binding.second) && !RegValChecks::isShadow(binding.second)));
         });
 
         Reading reading;
@@ -213,7 +214,7 @@ namespace AGRemapCore {
                                                  const std::vector<std::string>& regs, bool normalMapByDefault,
                                                  const std::unordered_map<std::string, std::string>& placedRoles,
                                                  const std::optional<std::pair<std::string, std::string>>& donor,
-                                                 std::optional<bool> donorNormalMapByDefault) {
+                                                 std::optional<bool> donorNormalMapByDefault, bool unreadSaysNothing) {
         // the first binding at each register of the object's own, and of what was placed on it (as its role)
         std::vector<std::pair<std::string, std::string>> own, placed;
         for (const std::string& reg : regs) {
@@ -231,7 +232,7 @@ namespace AGRemapCore {
             }
         }
 
-        Reading reading = read(own.empty() ? placed : own, normalMapByDefault);
+        Reading reading = read(own.empty() ? placed : own, normalMapByDefault, unreadSaysNothing);
         if (own.empty() && !placed.empty()) {
             // a placed binding is the fix's: it says the layout, and nothing of names to believe
             reading.named = false;
@@ -250,7 +251,8 @@ namespace AGRemapCore {
 
         // binding none, it draws with its donor's set
         if (reading.regs.empty() && donor.has_value()) {
-            return readRows(rows, *donor, regs, donorNormalMapByDefault.value_or(normalMapByDefault), placedRoles);
+            return readRows(rows, *donor, regs, donorNormalMapByDefault.value_or(normalMapByDefault), placedRoles, std::nullopt,
+                            std::nullopt, unreadSaysNothing);
         }
         return reading;
     }

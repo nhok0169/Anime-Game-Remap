@@ -32,10 +32,10 @@ namespace AGRemapCore {
         using F = GIMIClassicFixer;
         F::Table t{};
         F::Component main{"", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentMain), 22503,
-                          {{"Head", "head"}, {"Body", "body"}, {"Dress", "head"}}};
-        F::Component coat{"Coat", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentCoat), 8670, {{"A", "body"}}};
-        F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentBang), 2644, {{"A", "head"}}};
-        F::Component eye{"Eye", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentEye), 168, {{"A", "head"}}};
+                          {{"Head", "head"}, {"Body", "body"}, {.name = "Dress", .target = "head", .donor = {"", "Head"}}}};
+        F::Component coat{"Coat", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentCoat), 8670, {{.name = "A", .target = "body", .donor = {"", "Body"}}}};
+        F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentBang), 2644, {{.name = "A", .target = "head", .donor = {"", "Head"}}}};
+        F::Component eye{"Eye", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentEye), 168, {{.name = "A", .target = "head", .donor = {"", "Head"}}}};
 
         // The skin's eyes are HIS 168 eye vertices 1.24 cm lower (the forward rows move his eyes down by
         // (0, -0.01237, -0.00021)), so merged as they are they sat low in his face and looked down -- NeuvilletteMelusent1,

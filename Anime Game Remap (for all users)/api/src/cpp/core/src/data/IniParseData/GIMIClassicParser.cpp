@@ -1182,6 +1182,27 @@ namespace AGRemapCore {
                 return graph == nullptr ? std::nullopt : std::optional<Z3Predicate>(graph->usedWhere(IniSectionGraph<std::string, std::string>::drawUse, true));
             };
             auto slotOf = [](const File& f) { return ModObj(f.component, f.obj); };
+            //   modDraws: the states the mod draws any slot in, among the values its variables can take
+            //   (IniFile::variableBounds) -- where a fill's `else` may run (`fetch`)
+            steps.push_back(decide("modDraws", {}, [slotObjs, drawnOf, z3, iniFile](const auto&) {
+                std::optional<Z3Predicate> found;
+                for (const ModObj& slot : slotObjs) {
+                    std::optional<Z3Predicate> drawn = drawnOf(slot);
+                    if (drawn.has_value()) {
+                        found = found.has_value() ? std::optional<Z3Predicate>(*found | *drawn) : drawn;
+                    }
+                }
+                if (found.has_value() && iniFile != nullptr) {
+                    const std::optional<Z3Predicate>& bounds = iniFile->variableBounds();
+                    if (bounds.has_value() && bounds->sameContext(*found)) {
+                        found = *found & *bounds;
+                    }
+                }
+                if (!found.has_value() && z3 == nullptr) {
+                    return Value();
+                }
+                return Value::of(found.has_value() ? std::move(*found) : Z3Predicate::falseValue(*z3));
+            }));
 
             // the resources 'rows' bind, each under its condition
             auto resources = [](const std::vector<const CollectedRow*>& rows) {
@@ -1224,10 +1245,15 @@ namespace AGRemapCore {
                 return Value::of(std::move(files));
             }));
 
-            //   notSelfBound: a texture its slot binds itself before each of its draws, in every state it draws in
-            //   (IniSectionGraph::uncoveredWhere): its own binding stays, and her game file is not needed
-            steps.push_back(filter("notSelfBound", {FilesVar, ROWS}, [graphOf, slots, slotOf](const auto& in) {
+            //   notSelfBound: a texture its slot binds itself before each of its draws, in every state it draws in after the
+            //   fix (IniSectionGraph::uncoveredWhere): its own binding stays, and her game file is not needed. The states it
+            //   draws in after the fix are the mod's, and -- downloads on -- those the `fetch` step's `else` adds her game ib
+            //   in: where the mod draws anything (`modDraws`) and the slot's sections bind no ib. That added draw binds no
+            //   texture of its own, so every role of the slot is unbound there
+            steps.push_back(filter("notSelfBound", {FilesVar, ROWS, "modDraws", DownloadsOnVar}, [graphOf, slots, slotOf](const auto& in) {
                 const auto& rows = ref<std::vector<CollectedRow>>(in, 1);
+                const Z3Predicate* modDraws = (in.size() > 2 && in[2] != nullptr) ? in[2]->template as<Z3Predicate>() : nullptr;
+                const bool downloadsOn = ref<bool>(in, 3);
                 Files files;
                 for (const File& f : ref<Files>(in, 0)) {
                     Graph* graph = f.texture.second.empty() ? nullptr : graphOf(slotOf(f));
@@ -1235,7 +1261,14 @@ namespace AGRemapCore {
                         const TexRegLayout::Reading reading = readingOf(slots, rows, slotOf(f));
                         const auto covering = [&reading, &f](const std::string& key, const std::string& value) {
                             return reading.bindsRole(f.role, key, value) ? std::optional<bool>(true) : std::nullopt; };
-                        if (!graph->uncoveredWhere(IniSectionGraph<std::string, std::string>::drawUse, covering, true).isSatisfiable()) {
+                        bool added = false;
+                        if (downloadsOn && modDraws != nullptr) {
+                            // any `ib =` of the mod's, `ib = null` (it hides the slot) included: the `else` fills neither
+                            const Z3Predicate bindsIb = graph->usedWhere([](const std::string& key, const std::string&) {
+                                return key == IniKeywords::Ib ? LineUse::AtEnd : LineUse::Unused; });
+                            added = modDraws->sameContext(bindsIb) && (*modDraws & !bindsIb).isSatisfiable();
+                        }
+                        if (!added && !graph->uncoveredWhere(IniSectionGraph<std::string, std::string>::drawUse, covering, true).isSatisfiable()) {
                             continue;
                         }
                     }
@@ -1250,9 +1283,10 @@ namespace AGRemapCore {
             //   - a recolour by hash of her texture: each `this =` of the override -- her draws never bind her own textures on
             //     the target, so it would never fire (adopted from a linked .ini, its first `this =` alone, always: its `if`s
             //     read that file's variables);
-            //   - then, on a slot drawing with a donor's textures, what the donor binds the role with -- none where the slot's
-            //     component is her game's (the mod binds none of its buffers): its UVs are then the game's. It stays bound
-            //     into the slot's draw, and an override by hash never fires on a mod's own resource
+            //   - then, with downloads off, on a slot drawing with a donor's textures, what the donor binds the role with --
+            //     none where the slot's component is her game's (the mod binds none of its buffers): its UVs are then the
+            //     game's. With downloads on it is none: on her own model the game binds its own textures for the slot's draw,
+            //     so her game file is what the slot draws with (a mod's donor atlas may hold anything at the slot's UVs)
             // A texture hash two of her textures share (one atlas on two slots) is classified as one of them: `shared` gives
             // each texture every texture of its hash, so a recolour of it reaches both
             auto* hashes = ctx->modTypeHashes();
@@ -1272,11 +1306,12 @@ namespace AGRemapCore {
                     }
                 }
             }
-            steps.push_back(filter("boundByMod", {FilesVar, ROWS, "adopted", LinkedBuffersVar},
+            steps.push_back(filter("boundByMod", {FilesVar, ROWS, "adopted", LinkedBuffersVar, DownloadsOnVar},
                                    [slots, shared, drawnOf, resources, slotOf](const auto& in) {
                 const auto& rows = ref<std::vector<CollectedRow>>(in, 1);
                 const auto& adopted = ref<ObjSet>(in, 2);
                 const bool linked = ref<bool>(in, 3);
+                const bool downloadsOn = ref<bool>(in, 4);
                 Files files = ref<Files>(in, 0);
                 for (File& f : files) {
                     if (f.texture.second.empty()) {
@@ -1287,7 +1322,7 @@ namespace AGRemapCore {
                     const std::pair<std::string, std::string>& donor = slots.at(slot).donor;
                     const bool ownMesh = linked || !GraphCollect<>::rowsOf(rows, ModObj(slot.first, GIMISteps::PositionObj)).empty();
                     std::vector<const CollectedRow*> donorRows;
-                    if (!donor.second.empty() && ownMesh) {
+                    if (!donor.second.empty() && ownMesh && !downloadsOn) {
                         const TexRegLayout::Reading reading = readingOf(slots, rows, donor);
                         for (const CollectedRow* row : GraphCollect<>::rowsOf(rows, donor)) {
                             if (reading.bindsRole(f.role, row->key, row->value)) {
@@ -1446,7 +1481,10 @@ namespace AGRemapCore {
                 steps.push_back(gate(own(std::move(create), "invent"), "invented", obj));
             }
             // a buffer or ib row's game file where the mod binds none: an ib once per section that binds none, at its top and
-            // before its draw; a buffer on every part missing it, with the keys its reference carries
+            // before its draw; a buffer on every part missing it, with the keys its reference carries -- and both in an `else`
+            // of their own where the mod binds them in some branches of a chain only (a merged master's variant with no copy
+            // of the component draws her game's, as the textures' `bound <row>` already does) -- only where the mod draws
+            // (`modDraws`): not after a chain over every state, nor after a namespace-merged member's own variant
             for (const File& f : tableFiles) {
                 if (!f.texture.second.empty()) {
                     continue;
@@ -1455,12 +1493,18 @@ namespace AGRemapCore {
                 if (!f.perSection) {
                     kvps.insert(kvps.end(), f.refKVPs.begin(), f.refKVPs.end());
                 }
-                Fill* fill = keep(std::make_unique<Fill>(f.reg, Fill::makeFillMissing(std::move(kvps), f.perSection),
-                    f.perSection ? RegFillMissingMode::TopdownCover : RegFillMissingMode::FillMissing, true, false, std::nullopt,
-                    f.perSection, !f.perSection, std::nullopt,
-                    f.perSection ? std::optional<std::string>(IniKeywords::DrawIndexed) : std::nullopt));
+                std::vector<GraphGroupEdit<>::PartEdit*> fills;
+                if (f.perSection) {
+                    fills.push_back(keep(std::make_unique<GraphPartEdit<>>(keep(std::make_unique<Fill>(f.reg,
+                        Fill::makeFillMissing(kvps, true), RegFillMissingMode::TopdownCover, true, false, std::nullopt,
+                        true, false, std::nullopt, std::optional<std::string>(IniKeywords::DrawIndexed))))));
+                }
+                auto elseFill = std::make_unique<Fill>(f.reg, Fill::makeFillMissing(std::move(kvps), false),
+                    RegFillMissingMode::FillMissingElse, true, false, std::nullopt, false, !f.perSection);
+                elseFill->elseWhereVariable = "modDraws";
+                fills.push_back(keep(std::make_unique<GraphPartEdit<>>(keep(std::move(elseFill)))));
                 PartEdits edits;
-                edits.edits[ModObj(f.component, f.obj)] = {keep(std::make_unique<GraphPartEdit<>>(fill))};
+                edits.edits[ModObj(f.component, f.obj)] = fills;
                 steps.push_back(gate(own(std::make_unique<GraphGroupEdit<>>(std::vector<PartEdits>{std::move(edits)}), "fetch"),
                                      FetchedVar, fileKey(f)));
             }

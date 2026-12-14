@@ -32,8 +32,8 @@ namespace AGRemapCore {
         // and is copied only where its diffuse has to move. Tools/Misc/Prototypes/yaoyaoBambooList.py is this list in Python
         GIMIClassicFixer::Table t{};
         t.components = {{"", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooMain), 27836, {{"Head", "head"}, {"Body", "body"}}},
-                        {"Bang", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooBang), 2829, {{"A", "head"}}},
-                        {"Eye", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooEye), 238, {{"A", "head"}}}};
+                        {"Bang", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooBang), 2829, {{.name = "A", .target = "head", .donor = {"", "Head"}}}},
+                        {"Eye", ModTypeIdTools::getName(ModTypeId::YaoyaoBambooEye), 238, {{.name = "A", .target = "head", .donor = {"", "Head"}}}}};
         // Her BODY shader reads the diffuse alpha as a glow: hers ~0, the skin's 255 all over, which lit the skin's body up
         // white from the collar down on her (2026-09-27). Her head's alpha changed nothing measurable, so it is left; and no
         // band move: the skin's hair on 126-128 renders as hair on her head shader

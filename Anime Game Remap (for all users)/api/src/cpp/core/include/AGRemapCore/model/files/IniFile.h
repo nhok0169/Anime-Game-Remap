@@ -36,6 +36,7 @@
 #include "AGRemapCore/model/strategies/iniClassifiers/BaseIniClassifier.h"
 #include "AGRemapCore/tools/ObjectLifetime.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
+#include "AGRemapCore/tools/z3/Z3Predicate.h"
 #include "AGRemapCore/view/BaseLogger.h"
 
 
@@ -1015,6 +1016,33 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The values this file's variables can take, as one condition in #getZ3Ctx -- what tells a check that an
+             ``if`` chain covering every value a key cycles through leaves no state for an ``else``. Built from the
+             file's own lines on the first ask; #clear and #clearParse drop it :raw-html:`<br />` :raw-html:`<br />`
+
+             Every value written to a variable of this file counts, whatever ``if`` it sits under (a superset of the
+             values it takes, which is still sound):
+
+             * a ``[Constants]`` declaration, ``global [persist] $x = v`` (a declaration with no value, and a variable
+               no ``[Constants]`` declares, start at ``0``, 3DMigoto's default);
+             * a ``[Key...]`` cycle, ``$x = a, b, c``;
+             * any other assignment of a literal integer.
+
+             Each variable is :cpp:func:`Z3Predicate::valuesOf` its values (runs of three or more as a range, the rest as
+             equalities), for every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto's are
+             not), and the result is the AND over them. A variable gets NO constraint when any line assigns it
+             something other than a literal integer (``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another
+             namespace (``$\\ns\\x``) is never one of this file's. Not a background assumption of #getZ3Ctx: a
+             check that wants it ANDs it in
+             @endrst
+             *
+             * @return The condition, or ``std::nullopt`` when no variable is constrained
+             */
+            const std::optional<Z3Predicate>& variableBounds();
+
+            /**
+             * @brief
+             @rst
              The parse data of the parser this file built for 'modType' (filed under its :cpp:member:`ModType::modTypeId`),
              or ``nullptr`` when it built none -- what a step of a fixer's list reads the mod's values from, through
              :cpp:func:`IniParseData::variables`. Nothing is built here
@@ -1579,6 +1607,9 @@ namespace AGRemapCore {
             // Shared by every IfTemplate #readIfTemplates produces -- see #getIfTemplates' own doc
             // comment for why this needs to be shared rather than one-fresh-context-per-section.
             Z3Context z3Ctx_;
+
+            // #variableBounds, built on the first ask (the outer optional: whether it was built)
+            std::optional<std::optional<Z3Predicate>> variableBounds_;
 
             // Reads the raw bytes at 'path' as text, normalizing "\r\n"/"\r" line endings down to
             // "\n" (matching Python text-mode's universal newline translation), and stores the

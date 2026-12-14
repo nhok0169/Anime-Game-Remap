@@ -54,6 +54,9 @@ AGRC::RegFillMissingMode toRegFillMissingMode(const py::object &mode) {
     if (name == "bottomCover") {
         return AGRC::RegFillMissingMode::BottomCover;
     }
+    if (name == "fillMissingElse") {
+        return AGRC::RegFillMissingMode::FillMissingElse;
+    }
     return AGRC::RegFillMissingMode::FillMissing;
 }
 
@@ -156,7 +159,9 @@ Different modes for handling :class:`IfContentPart`\s with missing registers
         .value("TopdownCover", AGRC::RegFillMissingMode::TopdownCover,
                R"doc(If any part of the graph misses the register, adds it at the top of each root of the graph)doc")
         .value("BottomCover", AGRC::RegFillMissingMode::BottomCover,
-               R"doc(Like TopdownCover, but adds the register at the bottom of each root, after everything the root sets up)doc");
+               R"doc(Like TopdownCover, but adds the register at the bottom of each root, after everything the root sets up)doc")
+        .value("FillMissingElse", AGRC::RegFillMissingMode::FillMissingElse,
+               R"doc(Like FillMissing, after giving an else to every if chain that has none and sets the register in a branch)doc");
 
     py::enum_<AGRC::IniGraphReplaceMode>(m, "IniGraphReplaceMode", R"doc(
 Different replacement modes if the :class:`IniSectionGraph` already exists when :class:`BaseResEdit`

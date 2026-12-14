@@ -14,6 +14,7 @@
 #include "PyRegFillMissing.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -274,6 +275,11 @@ valueVariable: :class:`str`
     See :attr:`valueVariable` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``""``
+
+elseWhereVariable: :class:`str`
+    See :attr:`elseWhereVariable` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
     )doc");
 
     // py::init(factory) rather than py::init<...>(): the core class owns std::function members
@@ -282,9 +288,10 @@ valueVariable: :class:`str`
     cls.def(py::init([](std::string reg, py::object fillMissing, py::object fillMode, bool dependOnDownload,
                         bool trackKeys, py::object keysToTrack, bool coverOnlyUncovered, bool everyMissingPart,
                         py::object skipWhen, py::object bindBefore, py::object coverRegs, bool onlyWhenAbsent,
-                        bool countMissingElse, std::string valueVariable) {
+                        bool countMissingElse, std::string valueVariable, std::string elseWhereVariable) {
         auto edit = std::make_unique<PyRegFillMissing>(std::move(reg));
         edit->valueVariable = std::move(valueVariable);
+        edit->elseWhereVariable = std::move(elseWhereVariable);
         edit->coverOnlyUncovered = coverOnlyUncovered;
         edit->everyMissingPart = everyMissingPart;
         edit->onlyWhenAbsent = onlyWhenAbsent;
@@ -313,7 +320,14 @@ valueVariable: :class:`str`
         py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(), py::arg("coverOnlyUncovered") = false,
         py::arg("everyMissingPart") = false, py::arg("skipWhen") = py::none(), py::arg("bindBefore") = py::none(),
         py::arg("coverRegs") = py::none(), py::arg("onlyWhenAbsent") = false, py::arg("countMissingElse") = false,
-        py::arg("valueVariable") = std::string());
+        py::arg("valueVariable") = std::string(), py::arg("elseWhereVariable") = std::string());
+
+    cls.def_readwrite("elseWhereVariable", &PyRegFillMissing::elseWhereVariable, py::doc(R"doc(
+:class:`str`: Under ``RegFillMissingMode.FillMissingElse``, the name of a variable holding a :class:`Z3Predicate` -- the
+states the mod draws in -- read from the list the edit runs in: an ``else`` is added only where it can run in one of them
+(the 'where' of :meth:`addMissingElses`). Empty, or a variable that does not exist, adds an ``else`` to every chain that
+needs one
+    )doc"));
 
     cls.def_readwrite("valueVariable", &PyRegFillMissing::valueVariable, py::doc(R"doc(
 :class:`str`: The name of a variable whose value, as text (:meth:`GraphEditVariables.text`), is what the edit fills --
@@ -525,6 +539,45 @@ Returns
     The same graph that was passed in, with its roots covered
     )doc"));
 
+    cls.def_static("addMissingElses", [](py::object graph, const std::string &reg, std::optional<AGRC::Z3Predicate> where) {
+        PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
+        const bool added = PyRegFillMissing::addMissingElses(parsedGraph, reg, where);
+
+        // the new `else` parts are fresh IfContentParts -- see addCover below
+        parsedGraph.refreshKeepAlive();
+        return added;
+    }, py::arg("graph"), py::arg("reg"), py::arg("where") = py::none(), py::doc(R"doc(
+Gives an empty ``else`` to every ``if`` chain, in every section of 'graph', that has no ``else`` and sets 'reg' in one
+of its branches (in the branch's own lines, or in a nested chain that sets it) -- the step
+``RegFillMissingMode.FillMissingElse`` takes before filling
+
+A chain that never sets 'reg' gets nothing, and neither does a chain whose section only sets 'reg' in a ``run =``
+callee: what a callee binds is the callee's to default
+
+With 'where', a chain gets its ``else`` only if the ``else`` can run in a state 'where' holds in: the ``else``'s own
+condition (no branch of its chain taken, inside the branches around the chain in the same section) and 'where' must be
+satisfiable together -- so a chain covering every state the mod draws in, or keyed on states it never draws in (a
+namespace-merged member's ``if $\Master\swapvar == 0``), gets none. A caller's ``run =`` conditions are not counted
+
+Parameters
+----------
+graph: :class:`IniSectionGraph`
+    The graph whose sections are edited in place
+
+reg: :class:`str`
+    The register a branch must set
+
+where: Optional[:class:`Z3Predicate`]
+    The states an ``else`` must be able to run in, or ``None`` for any :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+Returns
+-------
+:class:`bool`
+    Whether any ``else`` was added
+    )doc"));
+
     cls.def_static("addCover", [](py::object graph, const std::string &reg, const py::object &fillMissing) {
         PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
         PyRegFillMissing::addCover(parsedGraph, reg, parseFillMissing(fillMissing, reg, true));
@@ -583,7 +636,8 @@ Returns
        py::doc(R"doc(
 Fills the parts of 'graph' that are missing :attr:`reg`, by whichever strategy :attr:`fillMode`
 names -- :meth:`fillMissingGraph` for ``RegFillMissingMode.FillMissing``, :meth:`addCover` for
-``RegFillMissingMode.TopdownCover``, :meth:`addBottomCover` for ``RegFillMissingMode.BottomCover``
+``RegFillMissingMode.TopdownCover``, :meth:`addBottomCover` for ``RegFillMissingMode.BottomCover``, :meth:`addMissingElses`
+then :meth:`fillMissingGraph` for ``RegFillMissingMode.FillMissingElse``
 
 'partFilter' restricts *which* parts get filled: it is asked once per candidate part, and an empty
 :class:`Ranges` result skips that one. Under ``RegFillMissingMode.TopdownCover`` it is asked once

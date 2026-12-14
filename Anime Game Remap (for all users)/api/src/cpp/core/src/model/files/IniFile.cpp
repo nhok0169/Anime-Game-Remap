@@ -27,6 +27,7 @@
 #include <sstream>
 #include <unordered_map>
 #include <unordered_set>
+#include <regex>
 #include <stdexcept>
 #include <utility>
 #include <variant>
@@ -189,6 +190,104 @@ namespace AGRemapCore {
                 }
             }
         }
+    }
+
+    const std::optional<Z3Predicate>& IniFile::variableBounds() {
+        if (variableBounds_.has_value()) {
+            return *variableBounds_;
+        }
+
+        const auto& templates = getIfTemplates();
+        const std::string constants = StringTools::toLower(IniKeywords::Constants);
+
+        // every value written to each variable of this file (lowercased names), and those written something else
+        std::map<std::string, std::set<long long>> values;
+        std::set<std::string> declared;
+        std::set<std::string> unconstrained;
+        const auto literal = [](std::string text, long long& out) {
+            text = std::string(StringTools::strip(text));
+            if (text.empty()) {
+                return false;
+            }
+            std::size_t used = 0;
+            try {
+                out = std::stoll(text, &used);
+            } catch (const std::exception&) {
+                return false;
+            }
+            return used == text.size();
+        };
+
+        // every spelling of each variable, as a condition writes it: `$name`, but not `$\ns\name`
+        static const std::regex varPattern(R"(\$([A-Za-z_][A-Za-z0-9_]*))");
+        std::map<std::string, std::set<std::string>> spellings;
+        const auto spell = [&spellings](const std::string& text) {
+            for (auto it = std::sregex_iterator(text.begin(), text.end(), varPattern); it != std::sregex_iterator(); ++it) {
+                spellings[StringTools::toLower((*it)[1].str())].insert("$" + (*it)[1].str());
+            }
+        };
+
+        for (const auto& [name, section] : templates) {
+            if (section == nullptr) {
+                continue;
+            }
+            const bool isConstants = StringTools::toLower(name) == constants;
+            for (const auto& part : section->parts()) {
+                if (const auto* pred = dynamic_cast<const IfPredPart*>(part.get())) {
+                    spell(pred->src);
+                }
+            }
+            forEachLine(*section, [&](const std::string& key, const std::string& value, const std::string&) {
+                spell(key);
+                spell(value);
+                const std::vector<std::string> vars = assignedVars(key);
+                if (vars.empty()) {
+                    return;
+                }
+                const std::string& var = vars.front();
+                if (isConstants) {
+                    declared.insert(var);
+                    if (StringTools::strip(value).empty()) {
+                        values[var].insert(0);
+                        return;
+                    }
+                }
+
+                std::set<long long>& written = values[var];
+                std::size_t start = 0;
+                while (true) {
+                    const std::size_t comma = value.find(',', start);
+                    long long v = 0;
+                    if (!literal(value.substr(start, comma == std::string::npos ? std::string::npos : comma - start), v)) {
+                        unconstrained.insert(var);
+                        return;
+                    }
+                    written.insert(v);
+                    if (comma == std::string::npos) {
+                        break;
+                    }
+                    start = comma + 1;
+                }
+            });
+        }
+
+        std::optional<Z3Predicate> result;
+        for (auto& [var, written] : values) {
+            if (unconstrained.count(var) > 0) {
+                continue;
+            }
+            if (declared.count(var) == 0) {
+                written.insert(0);
+            }
+            const Ranges<long long> runs(written);
+            for (const std::string& spelling : spellings[var]) {
+                Z3Predicate bound = Z3Predicate::valuesOf(z3Ctx_, spelling, runs);
+                result = result.has_value() ? (*result & bound) : std::move(bound);
+            }
+        }
+
+        variableBounds_ = std::move(result);
+        return *variableBounds_;
     }
 
     IniParseData* IniFile::parseDataOf(const ModType& modType) {
@@ -394,6 +493,7 @@ namespace AGRemapCore {
 
     void IniFile::clearParse() {
         ifTemplatesRead_ = false;
+        variableBounds_.reset();
 
         // Matches the pure-Python original's own "self._iniParser = None" / "self._iniFixer = None"
         // in clear(). Both are bound to this file's now-discarded state, so neither can be reused --

@@ -110,6 +110,25 @@ class GIMIClassicFixerTest(BaseUnitTest):
                 self.assertTrue(L.read([("ps-t2", other)], True).normalMap)     # where nothing else says: the default
         self.assertTrue(L.read([("ps-t2", "ResourceBodyTex")], False).normalMap)  # an unnamed ps-t2 still says it
 
+    def test_TexRegLayout_read_withoutUnreadSaysNothing_anyPsT2SaysTheNormalMapLayout(self):
+        # a mod naming its textures one role off (Citlali5: a normal map called a diffuse, a light map called a shadow)
+        L = FRB.TexRegLayout
+        bindings = [("ps-t0", "ResourceBodyDiffuse"), ("ps-t1", "ResourceBodyLightMap"), ("ps-t2", "ResourceBodyShadow")]
+        self.assertFalse(L.read(bindings, False).normalMap)
+        self.assertFalse(L.read(bindings, False, unreadSaysNothing = True).normalMap)
+        self.assertTrue(L.read(bindings, False, unreadSaysNothing = False).normalMap)
+
+    def test_Table_splitUnreadSaysNothing_offByDefault(self):
+        table = FRB.GIMIClassicFixer.Table()
+        self.assertFalse(table.splitUnreadSaysNothing)
+        table.splitUnreadSaysNothing = True
+        self.assertTrue(table.splitUnreadSaysNothing)
+
+    def test_Slot_donor(self):
+        S = FRB.GIMIClassicFixer
+        self.assertEqual(tuple(S.Slot("A", "head").donor), ("", ""))
+        self.assertEqual(tuple(S.Slot("A", "head", donor = ("Body", "A")).donor), ("Body", "A"))
+
     def test_IniKeywords_Vb2(self):
         self.assertEqual(FRB.IniKeywords.Vb2, "vb2")
 

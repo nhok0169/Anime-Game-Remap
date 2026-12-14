@@ -18960,6 +18960,31 @@ class IniFile:
         :class:`IniFile.VarState`
             The state
         """
+    def variableBounds(self) -> Z3Predicate | None:
+        """
+        The values this file's variables can take, as one condition in :attr:`z3Ctx` -- what tells a check that an ``if`` chain
+        covering every value a key cycles through leaves no state for an ``else``. Built from the file's own lines on the first
+        ask; :meth:`clear` drops it
+        
+        Every value written to a variable of this file counts, whatever ``if`` it sits under (a superset of the values it takes,
+        which is still sound):
+        
+        * a ``[Constants]`` declaration, ``global [persist] $x = v`` (a declaration with no value, and a variable no
+          ``[Constants]`` declares, start at ``0``, 3DMigoto's default);
+        * a ``[Key...]`` cycle, ``$x = a, b, c``;
+        * any other assignment of a literal integer.
+        
+        Each variable is :meth:`Z3Predicate.valuesOf` its values (runs of three or more as a range, the rest as equalities), for
+        every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto's are not), and the result is the AND
+        over them. A variable gets NO constraint when any line assigns it something other than a literal integer
+        (``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another namespace (``$\\ns\\x``) is never one of this file's.
+        Not a background assumption of :attr:`z3Ctx`: a check that wants it ANDs it in
+        
+        Returns
+        -------
+        Optional[:class:`Z3Predicate`]
+            The condition, or ``None`` when no variable is constrained
+        """
     def write(self, txt: str | None = None) -> str:
         """
         Writes text back out to the .ini file
@@ -27711,6 +27736,11 @@ class RegFillMissing(BaseIniGraphEdit):
         See :attr:`valueVariable` :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``""``
+    
+    elseWhereVariable: :class:`str`
+        See :attr:`elseWhereVariable` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``""``
         
     """
     @staticmethod
@@ -27765,6 +27795,39 @@ class RegFillMissing(BaseIniGraphEdit):
             The same graph that was passed in, with its roots covered
         """
     @staticmethod
+    def addMissingElses(graph: typing.Any, reg: str, where: Z3Predicate | None = None) -> bool:
+        """
+        Gives an empty ``else`` to every ``if`` chain, in every section of 'graph', that has no ``else`` and sets 'reg' in one
+        of its branches (in the branch's own lines, or in a nested chain that sets it) -- the step
+        ``RegFillMissingMode.FillMissingElse`` takes before filling
+        
+        A chain that never sets 'reg' gets nothing, and neither does a chain whose section only sets 'reg' in a ``run =``
+        callee: what a callee binds is the callee's to default
+        
+        With 'where', a chain gets its ``else`` only if the ``else`` can run in a state 'where' holds in: the ``else``'s own
+        condition (no branch of its chain taken, inside the branches around the chain in the same section) and 'where' must be
+        satisfiable together -- so a chain covering every state the mod draws in, or keyed on states it never draws in (a
+        namespace-merged member's ``if $\\Master\\swapvar == 0``), gets none. A caller's ``run =`` conditions are not counted
+        
+        Parameters
+        ----------
+        graph: :class:`IniSectionGraph`
+            The graph whose sections are edited in place
+        
+        reg: :class:`str`
+            The register a branch must set
+        
+        where: Optional[:class:`Z3Predicate`]
+            The states an ``else`` must be able to run in, or ``None`` for any :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether any ``else`` was added
+        """
+    @staticmethod
     def fillMissingGraph(graph: typing.Any, reg: str, fillMissing: typing.Any) -> typing.Any:
         """
         Fills the :class:`IfContentPart`\\s from 'graph' that are missing 'reg'
@@ -27788,13 +27851,14 @@ class RegFillMissing(BaseIniGraphEdit):
         :class:`IniSectionGraph`
             The same graph that was passed in, with its missing parts filled
         """
-    def __init__(self, reg: str, fillMissing: typing.Any, fillMode: typing.Any = None, dependOnDownload: bool = False, trackKeys: bool = False, keysToTrack: typing.Any = None, coverOnlyUncovered: bool = False, everyMissingPart: bool = False, skipWhen: typing.Any = None, bindBefore: typing.Any = None, coverRegs: typing.Any = None, onlyWhenAbsent: bool = False, countMissingElse: bool = False, valueVariable: str = '') -> None:
+    def __init__(self, reg: str, fillMissing: typing.Any, fillMode: typing.Any = None, dependOnDownload: bool = False, trackKeys: bool = False, keysToTrack: typing.Any = None, coverOnlyUncovered: bool = False, everyMissingPart: bool = False, skipWhen: typing.Any = None, bindBefore: typing.Any = None, coverRegs: typing.Any = None, onlyWhenAbsent: bool = False, countMissingElse: bool = False, valueVariable: str = '', elseWhereVariable: str = '') -> None:
         ...
     def edit(self, graph: typing.Any, modType: typing.Any, modName: str = '', partFilter: typing.Any = None, trackKeys: bool = False, keysToTrack: typing.Any = None) -> typing.Any:
         """
         Fills the parts of 'graph' that are missing :attr:`reg`, by whichever strategy :attr:`fillMode`
         names -- :meth:`fillMissingGraph` for ``RegFillMissingMode.FillMissing``, :meth:`addCover` for
-        ``RegFillMissingMode.TopdownCover``, :meth:`addBottomCover` for ``RegFillMissingMode.BottomCover``
+        ``RegFillMissingMode.TopdownCover``, :meth:`addBottomCover` for ``RegFillMissingMode.BottomCover``, :meth:`addMissingElses`
+        then :meth:`fillMissingGraph` for ``RegFillMissingMode.FillMissingElse``
         
         'partFilter' restricts *which* parts get filled: it is asked once per candidate part, and an empty
         :class:`Ranges` result skips that one. Under ``RegFillMissingMode.TopdownCover`` it is asked once
@@ -27941,6 +28005,17 @@ class RegFillMissing(BaseIniGraphEdit):
     def dependOnDownload(self, arg1: bool) -> None:
         ...
     @property
+    def elseWhereVariable(self) -> str:
+        """
+        :class:`str`: Under ``RegFillMissingMode.FillMissingElse``, the name of a variable holding a :class:`Z3Predicate` -- the
+        states the mod draws in -- read from the list the edit runs in: an ``else`` is added only where it can run in one of them
+        (the 'where' of :meth:`addMissingElses`). Empty, or a variable that does not exist, adds an ``else`` to every chain that
+        needs one
+        """
+    @elseWhereVariable.setter
+    def elseWhereVariable(self, arg0: str) -> None:
+        ...
+    @property
     def everyMissingPart(self) -> bool:
         """
         :class:`bool`: Whether ``FillMissing`` fills EVERY part that lacks the register itself, each in place, rather than only
@@ -28043,11 +28118,14 @@ class RegFillMissingMode:
       TopdownCover : If any part of the graph misses the register, adds it at the top of each root of the graph
     
       BottomCover : Like TopdownCover, but adds the register at the bottom of each root, after everything the root sets up
+    
+      FillMissingElse : Like FillMissing, after giving an else to every if chain that has none and sets the register in a branch
     """
     BottomCover: typing.ClassVar[RegFillMissingMode]  # value = <RegFillMissingMode.BottomCover: 2>
     FillMissing: typing.ClassVar[RegFillMissingMode]  # value = <RegFillMissingMode.FillMissing: 0>
+    FillMissingElse: typing.ClassVar[RegFillMissingMode]  # value = <RegFillMissingMode.FillMissingElse: 3>
     TopdownCover: typing.ClassVar[RegFillMissingMode]  # value = <RegFillMissingMode.TopdownCover: 1>
-    __members__: typing.ClassVar[dict[str, RegFillMissingMode]]  # value = {'FillMissing': <RegFillMissingMode.FillMissing: 0>, 'TopdownCover': <RegFillMissingMode.TopdownCover: 1>, 'BottomCover': <RegFillMissingMode.BottomCover: 2>}
+    __members__: typing.ClassVar[dict[str, RegFillMissingMode]]  # value = {'FillMissing': <RegFillMissingMode.FillMissing: 0>, 'TopdownCover': <RegFillMissingMode.TopdownCover: 1>, 'BottomCover': <RegFillMissingMode.BottomCover: 2>, 'FillMissingElse': <RegFillMissingMode.FillMissingElse: 3>}
     def __eq__(self, other: typing.Any) -> bool:
         ...
     def __getstate__(self) -> int:
@@ -41063,6 +41141,37 @@ class Z3Predicate:
         -------
         :class:`Z3Predicate`
             The literal ``True`` predicate
+        """
+    @staticmethod
+    def valuesOf(ctx: Z3Context, variable: str, values: Ranges) -> Z3Predicate:
+        """
+        That 'variable' holds one of 'values', with the fewest comparisons
+        
+        'values' is read as its runs of consecutive integers. A run of three or more values is a range,
+        ``variable >= a && variable <= b``; a run of one or two is its equalities (``variable == a``, two comparisons either
+        way); the runs are ORed. A `Z3`_ variable of an ``.ini`` condition is a real number, so a predicate with any range also
+        says the variable is an integer -- without that, ``0 <= $x <= 11`` would let ``$x`` be ``0.5``, a value none of the
+        equalities of an ``if`` chain covers. A run unbounded on one side is ``variable >= a`` (or ``<= b``).
+        
+        ``{0, 1, 2, 3}`` is ``0 <= $x <= 3``; ``{0, 1, 2, 5, 6, 7}`` is ``(0 <= $x <= 2) || (5 <= $x <= 7)``; ``{0, 2, 4, 6, 8}``
+        is five equalities. No values is ``False``; every value is ``True``
+        
+        Parameters
+        ----------
+        ctx: :class:`Z3Context`
+            The context the returned predicate will belong to
+        
+        variable: :class:`str`
+            The variable, spelled as a condition spells it (``$swapvar``: `Z3`_ names are case-sensitive, so ``$SwapVar`` is
+            another variable)
+        
+        values: :class:`Ranges`
+            The values
+        
+        Returns
+        -------
+        :class:`Z3Predicate`
+            The predicate
         """
     def __and__(self, other: Z3Predicate) -> Z3Predicate:
         """

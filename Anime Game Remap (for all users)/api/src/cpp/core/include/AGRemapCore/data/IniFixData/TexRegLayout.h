@@ -184,16 +184,21 @@ namespace AGRemapCore {
 
              The normal-map layout where it binds a register only that layout has (``ps-t2``) or names a role where only that
              layout puts it (a diffuse at ``ps-t1``); the plain one where it names a role where only the plain layout puts it;
-             else 'normalMapByDefault'. A binding whose name says a texture neither layout reads -- a metal map or a shadow
-             ramp, which an older GIMI export binds at ``ps-t2`` / ``ps-t3`` -- says nothing of the layout. The names can be believed (:cpp:member:`Reading::named`) where every binding names
+             else 'normalMapByDefault'. With 'unreadSaysNothing', a binding whose name says a texture neither layout reads
+             -- a metal map or a shadow ramp, which an older GIMI export binds at ``ps-t2`` / ``ps-t3`` -- says nothing of
+             the layout; without it, every binding at a register only the normal-map layout has says that layout, whatever
+             it is named (a mod may name its textures one role off: a normal map called a diffuse, a light map called a
+             shadow). The names can be believed (:cpp:member:`Reading::named`) where every binding names
              one role and no two the same. A register is read stripped and without regard to case, as 3DMigoto reads it,
              and :cpp:member:`Reading::regs` holds it so
              @endrst
              *
              * @param bindings Each register the draw binds and the resource its first binding there names, eg. ``("ps-t0", "ResourceBodyDiffuse")``
              * @param normalMapByDefault The layout where the bindings do not say
+             * @param unreadSaysNothing Whether a binding named as a metal map or a shadow ramp says nothing of the layout. **Default**: ``true``
              */
-            static Reading read(const std::vector<std::pair<std::string, std::string>>& bindings, bool normalMapByDefault);
+            static Reading read(const std::vector<std::pair<std::string, std::string>>& bindings, bool normalMapByDefault,
+                                bool unreadSaysNothing = true);
 
             /**
              * @brief
@@ -224,12 +229,14 @@ namespace AGRemapCore {
              *     ``std::nullopt`` for none. **Default**: ``std::nullopt``
              * @param donorNormalMapByDefault The layout where the donor's bindings do not say, or ``std::nullopt`` for
              *     'normalMapByDefault'. **Default**: ``std::nullopt``
+             * @param unreadSaysNothing Whether a binding named as a metal map or a shadow ramp says nothing of the layout
+             *     (see #read). **Default**: ``true``
              */
             static Reading readRows(const std::vector<GraphCollectRow<>>& rows, const std::pair<std::string, std::string>& obj,
                                     const std::vector<std::string>& regs, bool normalMapByDefault,
                                     const std::unordered_map<std::string, std::string>& placedRoles = {},
                                     const std::optional<std::pair<std::string, std::string>>& donor = std::nullopt,
-                                    std::optional<bool> donorNormalMapByDefault = std::nullopt);
+                                    std::optional<bool> donorNormalMapByDefault = std::nullopt, bool unreadSaysNothing = true);
 
             /**
              * @brief

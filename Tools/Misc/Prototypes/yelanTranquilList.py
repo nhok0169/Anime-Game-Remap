@@ -269,7 +269,8 @@ def makeFixer(parser, toModName, modTypeId):
             rows or [], obj, FRB.TexRegLayout.registers(), False,
             dict(reversed([*[(f.reference(SOURCE), f.role) for f in files or []],
                            *[(r.value.strip(), FRB.TexRegLayout.roleOf(texture[1]) or "") for texture in TEXTURES
-                             for r in C.rowsOf(rows or [], [texture], [K.This])]]))).normalMap},
+                             for r in C.rowsOf(rows or [], [texture], [K.This])]])),
+            unreadSaysNothing = True).normalMap},
             "normalLayout")),
         named("plainLayout", FRB.GraphVarApply([FIX_ROWS, "normalLayout"], lambda rows, normal: {obj for obj in DRAWN
             if C.rowsOf(rows or [], [obj]) and obj not in normal}, "plainLayout")),

@@ -28,6 +28,7 @@
 #include "AGRemapCore/constants/DownloadMode.h"
 #include "AGRemapCore/constants/IfPredPartType.h"
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
+#include "AGRemapCore/tools/z3/Z3Context.h"
 #include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/model/files/IniFile.h"
 
@@ -263,6 +264,153 @@ namespace AGRemapCore {
         parts.insert(parts.begin() + static_cast<std::ptrdiff_t>(*guardEnd), std::move(owned));
         section.rebuild();
         return result;
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    bool RegFillMissing<K, V, KeyHash, KeyEqual>::addMissingElses(Graph& graph, const K& reg, const std::optional<Z3Predicate>& where) {
+        // the conditions are combined in the graph's context where it has one; a part's query or 'where' from another
+        // context is rebuilt there. With no context, a query 'where' cannot be combined with leaves its chain undecided,
+        // and an undecided chain gets its `else` (FillMissingElse's unconditioned rule)
+        Z3Context* ctx = graph.z3Ctx();
+        std::optional<Z3Predicate> within = where;
+        if (within.has_value() && ctx != nullptr && !within->belongsTo(*ctx)) {
+            within = IfPredPart::reparent(*within, *ctx);
+        }
+        auto usable = [&](const std::optional<Z3Predicate>& query) -> std::optional<Z3Predicate> {
+            if (!query.has_value()) {
+                return std::nullopt;
+            }
+            if (ctx != nullptr && !query->belongsTo(*ctx)) {
+                return IfPredPart::reparent(*query, *ctx);
+            }
+            if (within.has_value() && !query->sameContext(*within)) {
+                return std::nullopt;
+            }
+            return query;
+        };
+        // a condition held in no state of nullopt's "every state"
+        auto both = [](const std::optional<Z3Predicate>& a, const std::optional<Z3Predicate>& b) -> std::optional<Z3Predicate> {
+            if (!a.has_value()) {
+                return b;
+            }
+            return b.has_value() ? std::optional<Z3Predicate>(*a & *b) : a;
+        };
+
+        // One entry per open `if`: whether the chain has an `else`, whether any of its branches sets 'reg', the `if` part,
+        // the condition the chain starts under, the branches so far (OR'd), and whether a query could not be read
+        struct OpenChain {
+            bool hasElse = false;
+            bool setsReg = false;
+            const IfPredPart* ifPart = nullptr;
+            std::optional<Z3Predicate> outer;
+            std::optional<Z3Predicate> taken;
+            bool undecided = false;
+        };
+
+        bool added = false;
+        for (const auto& entry : graph.sections()) {
+            Section* section = entry.second;
+            if (section == nullptr) {
+                continue;
+            }
+
+            auto& parts = section->parts();
+            std::vector<OpenChain> open;
+            std::optional<Z3Predicate> path;
+            bool changed = false;
+
+            for (std::size_t i = 0; i < parts.size(); ++i) {
+                if (const auto* content = dynamic_cast<const ContentPart*>(parts[i].get())) {
+                    if (!open.empty() && content->containsKey(reg)) {
+                        open.back().setsReg = true;
+                    }
+                    continue;
+                }
+
+                const auto* pred = dynamic_cast<const IfPredPart*>(parts[i].get());
+                if (pred == nullptr) {
+                    continue;
+                }
+
+                if (pred->type == IfPredPartType::If) {
+                    OpenChain chain;
+                    chain.ifPart = pred;
+                    chain.outer = path;
+                    chain.taken = usable(pred->query);
+                    chain.undecided = !chain.taken.has_value();
+                    path = both(chain.outer, chain.taken);
+                    open.push_back(std::move(chain));
+                } else if (pred->type == IfPredPartType::Elif && !open.empty()) {
+                    OpenChain& chain = open.back();
+                    std::optional<Z3Predicate> query = usable(pred->query);
+                    chain.undecided = chain.undecided || !query.has_value();
+                    path = both(chain.outer, chain.taken.has_value() ? std::optional<Z3Predicate>(!*chain.taken) : std::nullopt);
+                    path = both(path, query);
+                    if (query.has_value()) {
+                        chain.taken = chain.taken.has_value() ? std::optional<Z3Predicate>(*chain.taken | *query) : query;
+                    }
+                } else if (pred->type == IfPredPartType::Else && !open.empty()) {
+                    OpenChain& chain = open.back();
+                    chain.hasElse = true;
+                    path = both(chain.outer, chain.taken.has_value() ? std::optional<Z3Predicate>(!*chain.taken) : std::nullopt);
+                } else if (pred->type == IfPredPartType::EndIf && !open.empty()) {
+                    const OpenChain chain = open.back();
+                    const int depth = static_cast<int>(open.size());
+                    open.pop_back();
+                    path = chain.outer;
+
+                    // a nested chain that sets the register sets it in the branch around it, on some paths
+                    if (chain.setsReg && !open.empty()) {
+                        open.back().setsReg = true;
+                    }
+                    if (chain.hasElse || !chain.setsReg) {
+                        continue;
+                    }
+
+                    // the `else` runs where the chain's branches do not, inside the branches around it: skipped where that
+                    // cannot be a state the mod draws in
+                    if (within.has_value() && !chain.undecided) {
+                        std::optional<Z3Predicate> elsePath = both(chain.outer,
+                            chain.taken.has_value() ? std::optional<Z3Predicate>(!*chain.taken) : std::nullopt);
+                        if (!both(elsePath, within)->isSatisfiable()) {
+                            continue;
+                        }
+                    }
+
+                    // the `else` written as the `endif` is: its indentation and line ending kept
+                    std::string src = pred->src;
+                    const std::size_t keyword = StringTools::toLower(src).find("endif");
+                    src = (keyword == std::string::npos) ? "else" : src.substr(0, keyword) + "else" + src.substr(keyword + 5);
+
+                    // An `else`'s own query is the literal 'true' (the walk negates the branches before it), built in the
+                    // graph's context; with none, a copy of the chain's `if` keeps the `if`'s context, its query an
+                    // always-true one of the same
+                    std::unique_ptr<IfPredPart> elsePart;
+                    if (ctx != nullptr) {
+                        elsePart = std::make_unique<IfPredPart>(std::move(src), IfPredPartType::Else, *ctx);
+                    } else {
+                        elsePart = std::make_unique<IfPredPart>(chain.ifPart->clone(true));
+                        elsePart->src = std::move(src);
+                        elsePart->type = IfPredPartType::Else;
+                        if (elsePart->query.has_value()) {
+                            elsePart->query = *elsePart->query | !*elsePart->query;
+                        }
+                    }
+                    auto elseContent = std::make_unique<ContentPart>(depth);
+                    parts.insert(parts.begin() + static_cast<std::ptrdiff_t>(i), std::move(elseContent));
+                    parts.insert(parts.begin() + static_cast<std::ptrdiff_t>(i), std::move(elsePart));
+                    i += 2;
+                    changed = true;
+                }
+            }
+
+            if (changed) {
+                section->rebuild();
+                added = true;
+            }
+        }
+
+        return added;
     }
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
@@ -671,6 +819,16 @@ namespace AGRemapCore {
         } else if (fillMode == RegFillMissingMode::BottomCover) {
             addBottomCover(graph, reg, fill, selection, skip, countMissingElse, coverDecided);
         } else if (fillMode == RegFillMissingMode::FillMissing) {
+            fillMissingGraph(graph, reg, fill, selection, everyMissingPart);
+        } else if (fillMode == RegFillMissingMode::FillMissingElse) {
+            // elseWhereVariable: the states the mod draws in, an `else` added only where it can run in one
+            std::optional<Z3Predicate> where;
+            if (!elseWhereVariable.empty() && this->runVariables != nullptr) {
+                if (const Z3Predicate* found = this->runVariables->template find<Z3Predicate>(elseWhereVariable)) {
+                    where = *found;
+                }
+            }
+            addMissingElses(graph, reg, where);
             fillMissingGraph(graph, reg, fill, selection, everyMissingPart);
         }
 

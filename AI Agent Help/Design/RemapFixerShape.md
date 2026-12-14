@@ -602,6 +602,193 @@ No other C++ site is affected: every other `keyFilters` entry is one filter for 
   consistently in both files and naming the same `.ib`. The real DIFFs are the same 16 characters' mods.
 * The Unit Tester: 3293 tests, OK.
 
+## BUILT, NOT SHIPPED (2026-12-12; amendment built 2026-12-13): a merged master whose branch has no copy of a component -- `RegFillMissingMode::FillMissingElse`
+
+**The regression (in-game epoch, NeuvilletteMelusent -> Neuvillette).** `NeuvilletteMelusentSynthMerged` is a merged
+master whose variant 1 (`$swapvar == 1`) ships no Coat: every Coat command list is `if $swapvar == 0 ... endif`, with no
+`else`. Master's merge (`GIMIMergeFixer`) enumerated the `$swapvar` states and merged the GAME's coat download into
+state 1 (its body draws `12081` + `26532` from `33879`, merged buffers of 35348 vertices), so the coat is drawn on
+Neuvillette in both variants. The list (and the compiled `GIMIClassicFixer`) draws variant 1 without a coat. The parser
+does fetch the coat's downloads (`fetched` holds `CoatA@ib`, `Coatposition`, ...), but no line binds them: the fill is
+`FillMissing`, which fills only the `IfContentPart`s that already exist, and state 1 has no part in those lists.
+
+**Why no existing edit does it.** `TopdownCover` + `coverOnlyUncovered` + `countMissingElse` (WWMI's use) does notice the
+uncovered path, but it puts the default at the TOP of the root, unconditionally. `ResGroupCollect` groups references by
+satisfiability, and a reference under no condition co-occurs with every other one, so the default joins every
+combination as well as the branch it should replace. Tried on the list: the fix of this one mod wrote **88,720 files**.
+
+**Proposal.** One new mode, `RegFillMissingMode::FillMissingElse`: when a section's `if` chain has no `else` and some path
+through it does not set the register (the same test as `countMissingElse`), append an `else` part to that chain holding
+the register. The default is then written only on the paths that lacked it, under the condition `ResGroupCollect`
+reads off the part, so it groups with state 1 alone. Core enum + `RegFillMissing` + binding + a unit test + Sphinx, and
+the skin parser's two download fills (the per-section `ib` and the buffers) gain it beside `FillMissing`, in the C++
+table and in the eight skin lists' fetch step.
+
+**Checks it would need:** the eight skin lists A/B'd against the compiled fix; the staged skin corpus against master
+by draws (SynthMerged's variant 1 must equal master's, every other mod unchanged); the GI/ZZZ sweep; the Unit Tester;
+SynthMerged's variant 1 in game.
+
+**As built (2026-12-12).** `RegFillMissing::addMissingElses(graph, reg)` (static, bound) walks each section's parts with a
+stack of open chains and inserts an empty `else` (written as the chain's `endif` is, indentation kept) before the `endif`
+of every chain that has none and sets the register in a branch -- in the branch's own lines or in a nested chain that
+does; then `FillMissingElse` is `fillMissingGraph` as before. A register a branch only reaches through `run =` does not
+count: the callee's own chain gets the `else`. `IniSectionGraph::normalize` was not used: it gives an empty `else` to
+EVERY chain, shared sections included. The skin parser's fetch (C++ and the eight lists) is now, per file: the `ib`'s
+`TopdownCover` as before, then `FillMissingElse` (the `ib` alone; a buffer with its reference's keys, every part).
+
+**What its first check found (2026-12-12): the rule is too wide, NOT shipped.** Lists = compiled on all 149 skin folders,
+and SynthMerged's variant 1 now draws master's coat byte for byte (`fa5c0e384a/24405`). But measured list-with against
+list-without on the skin corpus (143 SAME, 5 moved), it gives an `else` where master gives none, two ways:
+
+* **An `else` no state reaches**: BennettAdventure1's chains cover `$swapvar` 0-11 and LumineHeavenSynth's 0-1, every value
+  the mod's key cycles through; the `else` is a state the game never enters, yet it adds downloads and draws.
+* **An `else` that is another mod's**: Lumine11 / Lumine12 are namespace-merged, each member's sections
+  `if $\Lumine\Master\swapvar == 0 ... endif`. Their `else` is "another member is shown", and the game's body, bangs and
+  position downloads put there would draw the game model over every other member (12 master-equal draws lost, 14 new).
+
+**Amended proposal.** Fill the `else` only where the MOD draws: an option `onlyWhereDrawn` (a condition, the
+disjunction of the conditions every `drawindexed` / `draw` of the `.ini` runs under -- read in the parser with
+`GraphCollect` rows and `LogicTools.conditionOf`, written as one `if <IfPredPart::getIfPredStr(...)>` inside the `else`),
+and no `else` at all when `else AND onlyWhereDrawn` is unsatisfiable (Z3, as `countMissingElse` already asks). SynthMerged:
+the body draws under `$swapvar == 1` -> filled. Bennett1 / LumineHeavenSynth: nothing draws outside 0-11 / 0-1 -> none.
+Lumine11: the member draws only under its own `== 0` -> none.
+
+**The amendment as built (2026-12-13, the maintainer: "Build the narrower rule").** `RegFillMissing::addMissingElses(graph,
+reg, where)` adds the `else` only when `elsePath AND where` is satisfiable (`elsePath`: the chain's own path in the
+section AND none of its branch conditions; a chain it cannot decide, such as a graph with no Z3 context, still gets
+one), and `RegFillMissing::elseWhereVariable` names the run variable holding `where`. The skin parser and the eight
+lists file `modDraws` (the OR of every slot's `drawnWhere`) and pass it. `GraphEditVariables` carries a `Z3Predicate`
+to and from Python. Measured: lists = compiled on all 149 skin folders; list-with against list-without, 147 SAME and 2
+moved. SynthMerged's variant 1 draws the coat download under `if $swapvar == 1` (the mod's body plus the 26532-index
+coat, master's geometry; the blend pass's single `draw = 35348,0` is now right for variant 1 and a harmless overdraw
+for variant 0, where master writes one count per branch). Lumine11 / Lumine12 / LumineHeavenSynth: SAME. **Still
+wrong: BennettAdventure1**, whose body draws OUTSIDE the `$swapvar` chain, so `modDraws` is true in every state,
+`$swapvar == 12` included, and three unreachable `else`s come back (8 extra resource sections and their downloads; no
+reachable state draws differently).
+
+## BUILT (2026-12-13; designed with the maintainer): the values a variable can take -- `IniFile::variableBounds`
+
+**The gap.** Z3 treats `$swapvar` as any integer, so "none of 0-11" is satisfiable, while the game can only ever set
+the values the `.ini` writes. Nothing in the API knows that: `LogicTools` reasons over conditions, `GraphCollect` files
+the lines, and no function turns the lines that ASSIGN a variable into a constraint on it.
+
+**Which layer.** A fact about the FILE, like its `Z3Context` -- no graph edit (it edits nothing), no buffer or texture
+capability, no game data. The maintainer: the constraint is "saved at the IniFile, kind of like the z3 context we
+have". It is a GETTER a check opts into, not a background assumption of the context, so no other edit's output can
+move (the maintainer's choice).
+
+**Proposal.** `std::optional<Z3Predicate> IniFile::variableBounds()`, bound, computed lazily from the file's own lines on
+the first ask and dropped by `clear()` with the `Z3Context` it is built in (`getZ3Ctx()`, which every graph and
+`IfTemplate` of the file shares, so the bound combines with their conditions). It reads every `$<name> = ...` line of
+the file -- `[Constants]`, each `[Key...]`, the overrides and command lists -- and collects, per variable, every value
+written to it:
+
+* `[Constants]`' `global [persist] $name = v` (an undeclared initial value is `0`, 3DMigoto's default);
+* a `[Key...]` section's cycle list `$name = a, b, c` -> `a`, `b`, `c`;
+* any other assignment of a literal number.
+
+A variable with ANY assignment that is not a literal (`$x = $x + 1`, `$x = $y`, a `ref`), or that the file reads from
+another namespace (`$\Lumine\Master\swapvar`, set by a file this one does not see), gets no constraint -- so the result
+only ever REMOVES states the file can show it never enters, and a file it cannot read keeps today's behaviour (the
+`else` is added). The values are taken from every branch, conditions ignored: a superset of the reachable ones is
+still sound.
+
+**The fewest comparisons (the maintainer).** A variable's values become the existing `Ranges<long long>` (sorted,
+merged runs; `tools/Ranges.h`), and each run is written as the cheapest comparison: a range costs two comparisons and
+an equality one per value, so a run of three or more values is `$name >= a && $name <= b`, and a run of one or two
+values is its equalities (`$name == a`, `$name == a || $name == a + 1`: two comparisons either way, and the equalities
+read plainer); the runs are ORed. The function is `Z3Predicate::valuesOf(ctx, variable, ranges)`, bound. One extra term:
+a `.ini` variable is a Z3 REAL (`real_const`, named as the file spells it), so a predicate with a range also says the
+variable is a whole number (`z3::is_int`, printed `(= (to_real (to_int $x)) $x)`) -- without it `0.5` passes a
+`0 <= $x <= 11` bound and the `else` of a full chain stays reachable. Equalities need no such term. Note that
+`Ranges` keeps each run as `[start, end)`: the first build read `end` as the last value, so `{0, 1}` let `2` through,
+and four of the five new unit tests caught it. `$swapvar = 0,1,2,3` is one range, `0 <= $swapvar <= 3`; `$swapvar = 0,1,2,5,6,7` is
+two, `(0 <= $swapvar <= 2) || (5 <= $swapvar <= 7)`; `$swapvar = 0,2,4,6,8` has no run longer than one value, so it is
+equalities only, `$swapvar == 0 || $swapvar == 2 || ... || $swapvar == 8`. A variable whose
+values are not all integers gets no constraint (`Ranges` is integral). The result is the AND over the constrained
+variables, or none when no variable is constrained.
+
+**Where it is used.** The skin parser's `modDraws` becomes `(drawnWhere OR ...) AND iniFile.variableBounds()`, in C++
+and in the eight lists (one `GraphVarApply` reading `EditScope.ini()`), so `FillMissingElse` and the `RegFillMissing`
+edit stay as built. Nothing else reads it.
+
+**What it would do.** BennettAdventure1: `$swapvar` is written only by its key (`0, ..., 11`) and `[Constants]` (`0`),
+so `else AND variableBounds` is unsatisfiable and no `else` is added -- back to SAME. LumineHeavenSynth: already SAME, and
+stays so for the same reason when it no longer depends on where it draws. SynthMerged: `$swapvar` takes `0, 1`;
+`$swapvar == 1` stays reachable, so its coat is unchanged.
+
+**Checks it would need** (one batch, after it is built): unit tests for `variableBounds` (a key cycle as one
+range, a gapped cycle as two, a single value as `==`, `0,2,4,6,8` as five equalities and
+no range, a two-value run as two equalities, a `[Constants]` initial, a literal assignment in a command list,
+a non-literal or non-integer assignment -> unconstrained, a namespaced reference -> unconstrained, two variables ANDed,
+none -> no bound, recomputed after `clear()`); the eight lists against the compiled fix; list-with against list-without on the
+skin corpus (only Bennett1 should move, back to the pre-`FillMissingElse` output); the GI/ZZZ sweep; the Unit Tester;
+`core.pyi` and Sphinx.
+
+**As built and measured (2026-12-13).** Every value a variable is written, from every spelling of it in the file (a
+regex over keys, values and conditions; 3DMigoto's variable names are case-insensitive), is ANDed per spelling;
+namespaced variables are skipped. Cached on the `IniFile`, reset by `clearParse()` (which `clear()` runs before it
+replaces the `Z3Context`). Checks: the Unit Tester 3310 tests OK (five new in `test_PythonParity.py`); the eight lists
+against the compiled fix 149 of 149 identical, downloads Normal; list-with against list-without-`FillMissingElse` on the
+skin corpus: 148 identical, and the one change is NeuvilletteMelusentSynthMerged's variant-1 coat -- the fix this was
+for, byte-identical to the narrower rule's output. BennettAdventure1, LumineHeavenSynth, Lumine11 and Lumine12 are
+back to the pre-`FillMissingElse` output. Not run: the GI/ZZZ compiled sweep -- no build from before `FillMissingElse`
+was kept, and nothing outside the skin parser's fetch calls the new functions, so the skin corpus is where any change
+can land.
+
+**In game (2026-12-13), it is only half a fix.** On Neuvillette, SynthMerged's variant 1 has its coat again, but bright
+yellow, where the skin card draws it pale blue and white. Variant 0 matches. See the next section.
+
+## BUILT (2026-12-13): an `else` that adds a draw must bind its textures -- `notSelfBound` over the states the fix draws in
+
+**What happens.** In variant 1 the mod draws no coat, so the `else` adds the skin's downloaded coat to the body's copy
+`.ini` (`mergedRemapFix1.ini`): `ib = <the downloaded coat>`, then `run = ORFix`. Nothing in that file binds a texture --
+neither its `TextureOverride` nor the `else`. So the coat is drawn with whatever `merged.ini`'s body draw left bound, which
+that draw's `ORFix` has already re-slotted, and `ORFix` runs over it a second time. `ORFix` is an involution (Creating
+Remaps' "The fix libraries are involutions"), so the second call undoes the first and the coat reads the raw register
+order: yellow. Master binds `ps-t0`-`ps-t2` again before its second call, which is why it has no such fault. The mod with
+no coat at all (`NeuvilletteMelusentMissing`) is right too: its copy `.ini` binds the downloaded textures (`*RemapDL`) at
+the top of the section that draws the download.
+
+**Which rule misses it.** The parser's `notSelfBound` drops a slot's texture rows when the slot "binds the role itself
+before each of its draws, in every state it draws in" -- `graph.uncoveredWhere(drawUse, <binds the role>)` is
+unsatisfiable. That is judged over the states the MOD draws the slot in. The mod binds the coat's textures in variant 0,
+the only state it draws the coat in, so the rows are dropped and nothing binds the downloaded textures. The `else`
+`fetch` then adds a draw in variant 1, a state that check never saw.
+
+**Which layer.** A parser decision (one rule of `notSelfBound`, in `GIMIClassicParser` and the eight lists). No new edit,
+API or game data: every input already exists and is bound -- `modDraws`, `downloadsOn`, `IniSectionGraph::usedWhere`.
+
+**Proposal.** Judge `notSelfBound` over the states the slot draws in AFTER the fix. Those are the states the mod draws it
+in, plus the states the `else` adds its game `ib` in: where the mod draws anything (`modDraws`) and the slot's sections
+bind no `ib` of the mod's --
+
+    added = downloadsOn && modDraws && !graph.usedWhere(<an ib = line: LineUse::AtEnd>)
+
+A texture row is kept when `uncoveredWhere(drawUse, <binds the role>)` is satisfiable (today's rule) OR `added` is. The
+added draw binds no texture of its own, so any role of the slot is unbound there and needs the game file. From there the
+existing steps do the rest: `fetched` (the mod's bindings do not always hold) and `bound <row>` put the downloaded texture
+at the top of each of the slot's sections, with the mod's own lines after it under their `if`s. In the copy `.ini` that is
+the `TextureOverride`'s top, which starts a new binding generation before the `else`'s `ORFix`.
+
+**What it would do.** Only where the `else` fires, which the skin corpus measured: NeuvilletteMelusentSynthMerged alone. Its
+copy `.ini` gains the three coat `*RemapDL` bindings at the top of the body section, and the coat is drawn with the skin's
+game textures (right: the downloaded coat carries the game's UVs). Variant 0 keeps the mod's own textures, which come later
+under `if $swapvar == 0`. Every other folder stays byte-identical. Downloads off: no `else`, no change.
+
+**Checks it would need** (one batch): the Unit Tester; the eight lists against the compiled fix (149 folders, downloads
+Normal); list-with against list-without on the skin corpus (only SynthMerged moves, and its new lines are the three
+bindings); a pre-flight read of SynthMerged's fixed `.ini` in execution order, checking that each `ORFix` follows a fresh
+binding; then SynthMerged in game, both variants, both cards.
+
+**Built and checked, as predicted.** `notSelfBound` in `GIMIClassicParser.cpp` and the eight lists. Unit Tester OK; the
+eight lists equal the compiled fix on all 149 folders; against the previous build, 148 skin-corpus folders are unchanged
+and SynthMerged's `mergedRemapFix1.ini` gains only `ps-t0`-`ps-t2 = ...Body*RemapDL` at the top of the body section, plus
+their three resource sections. Read in execution order, both variants' `ORFix` now follow a fresh binding (variant 0
+rebinds the mod's own `.0` textures inside its `if`). In game (shop preview, both cards, both variants) variant 1's coat
+renders in the skin's own white and blue where it was yellow, and variant 0 is unchanged; the reload logged the same 60
+warnings as before (58 duplicate overrides, 2 `VertexLimitRaise`).
+
 ## Measurement
 
 Each list is A/B'd byte for byte against the compiled fix with `Tools/Misc/Diagnostics/listAB.py --processes`, downloads

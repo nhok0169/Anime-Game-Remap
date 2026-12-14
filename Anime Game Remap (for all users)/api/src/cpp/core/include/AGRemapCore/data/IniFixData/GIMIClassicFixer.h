@@ -175,6 +175,7 @@ namespace AGRemapCore {
                 std::string splitFrom;     //!< ``splits``: the slot of its component it is split off (a copy of its sections, taking the triangles whose texel of #splitRole is in #splitRanges -- :cpp:class:`IbSplitGroupResource`); empty, an ordinary slot
                 std::string splitRole = "lightmap"; //!< ``splits``: the role of the texture tested, ``"diffuse"`` or ``"lightmap"``
                 std::vector<std::pair<std::uint8_t, std::uint8_t>> splitRanges; //!< ``splits``: the alpha ranges, inclusive, that take a triangle
+                std::pair<std::string, std::string> donor; //!< ``(component, slot)`` whose textures it draws with when it has none of its own (the parser's slot's, :cpp:member:`GIMIClassicParser::Slot::donor`): where it binds nothing but those and is drawn through its donor's target object, it keeps them unedited (``ownTextures``); empty, none
             };
 
             /**
@@ -309,6 +310,7 @@ namespace AGRemapCore {
                 VGSplitGroupConfig::LineEdit splitTexcoordLine; //!< ``splitInto``: each line of a component's split texcoord edited (:cpp:func:`VGComponentSplit::fitTexcoordLine`), or empty for none
                 Colour flatNormalMap = Colour(55, 55, 255, 255); //!< ``splitInto``: the flat normal map made for a component whose slot reads one
                 bool splitDrawOnlyWhenUndrawn = false;          //!< ``splitInto``: a slot section gets ``drawindexed = auto`` only when the mod's own section draws on NO path (:cpp:member:`RegFillMissing::onlyWhenAbsent`) -- off, wherever some path lacks a draw, which draws every variant of an ``if`` / ``else if`` chain with no ``else`` at once, and a section drawing through a called ``CustomShader`` twice
+                bool splitUnreadSaysNothing = false;            //!< ``splitInto``: a mod's binding named as a metal map or a shadow ramp says nothing of its section's layout (:cpp:func:`TexRegLayout::readRows`'s 'unreadSaysNothing') -- a source whose older exports bind them at ``ps-t2`` / ``ps-t3``; off, anything at ``ps-t2`` says the normal-map layout, whatever it is named (a mod may name its textures one role off)
                 std::vector<std::string> bandObjs;              //!< ``splitInto``: the source objects whose light map takes #bands; empty, every one
                 std::vector<std::string> splitHidden;           //!< ``splitInto``: the skin's components (mod type names) whose own draw is hidden whatever the mod draws -- components no vertex of the source reaches
                 std::map<std::string, std::vector<std::string>> splitGuards; //!< ``splitInto``: per skin component (mod type name), its slots (``match_first_index``) nothing lands on: where the mod calls `TexFx`_, each withdraws the request the mod's draw made, which that slot's own outline draw would serve

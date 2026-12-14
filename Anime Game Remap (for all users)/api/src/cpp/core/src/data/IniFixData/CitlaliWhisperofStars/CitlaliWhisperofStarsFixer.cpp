@@ -63,12 +63,12 @@ namespace AGRemapCore {
         F::Component body{"Body", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBody), 37631,
                           {{"A", "body"}, {"B", "body"}, {"C", "body"}, {"D", "body"}}};
         body.offset = ground;
-        F::Component bangs{"Bangs", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBangs), 3210, {{"A", "body"}}};
+        F::Component bangs{"Bangs", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBangs), 3210, {{.name = "A", .target = "body", .donor = {"Body", "A"}}}};
         bangs.offset = ground;
 
         // the skin's eyes RAISED 4.2 mm to sit in Citlali's face, with no fade (at eye height the ground fade is ~0.014, which
         // would scale the correction away) -- only where the mod draws the game's face
-        F::Component eyes{"Eyes", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsEyes), 255, {{"A", "body"}}};
+        F::Component eyes{"Eyes", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsEyes), 255, {{.name = "A", .target = "body", .donor = {"Body", "A"}}}};
         eyes.offset = F::Offset{{0.0f, 0.00419f, 0.0f}, {0.0f, 0.0f}, true};
         t.components = {std::move(body), std::move(bangs), std::move(eyes)};
         t.bands = Bands;

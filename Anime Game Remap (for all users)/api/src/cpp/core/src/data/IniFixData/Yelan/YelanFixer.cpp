@@ -88,6 +88,9 @@ namespace AGRemapCore {
             // on its own head bone), the Eye the cut. Each draws the objects it keeps a triangle of,
             // which the split decides off the mod's files (on her own model the Bang and the Eye keep
             // the head alone). Only the Body carries the face.
+            // Master read every section of this source as the PLAIN layout (GIMIComponentFixerConfig::SourceLayout::Plain):
+            // an older export binds a metal map or a shadow ramp at ps-t2 / ps-t3, which says nothing of the layout
+            table.splitUnreadSaysNothing = true;
             table.splitInto = {
                 {"Body", ModTypeIdTools::getName(ModTypeId::YelanTranquilBody), "C", "67374", false, true, true},
                 {"Bang", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang), "A", "0", true, true, false},

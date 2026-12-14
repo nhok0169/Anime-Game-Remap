@@ -43,7 +43,7 @@ namespace AGRemapCore {
         hair.splitRole = TexRegLayout::LightMap;
         hair.splitRanges = {{100, 150}};
         F::Component main{"", ModTypeIdTools::getName(ModTypeId::LumineHeavenMain), 31179, {{"Head", "body"}, {"Body", "body"}, std::move(hair)}};
-        F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::LumineHeavenBang), 2740, {{"A", "head"}}};
+        F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::LumineHeavenBang), 2740, {{.name = "A", .target = "head", .donor = {"", "Head"}}}};
         // The Eye with its OWN textures (the skin's iris atlas), onto her head.
         F::Component eye{"Eye", ModTypeIdTools::getName(ModTypeId::LumineHeavenEye), 246, {{"A", "head"}}};
         t.components = {std::move(main), std::move(bang), std::move(eye)};

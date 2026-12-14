@@ -334,20 +334,38 @@ with all of them, so the switches went and every split row and list reads a sect
   what `placed` / `ownFile` did by hand (slice 3).
 * **A section calling `NNFix` itself and no `ORFix` is plain**, whatever it binds: NNFix reads only `ps-t0` / `ps-t1`. This
   was Yaoyao's `splitLayoutFromOwnCall` (Yaoyao3 / Yaoyao10 bind a "normal map" beside NNFix).
-* **A metal map or a shadow ramp says nothing** (`TexRegLayout::read`, by `RegValChecks::isMetalMap` / `isShadow`): an
-  older GIMI export binds them at `ps-t2` / `ps-t3`, which read as a normal-map layout turned Lumine4's kimono vivid green.
-  This was why Lumine and Aether had Detect switched off.
+* **A metal map or a shadow ramp says nothing -- for Lumine, Aether, Yelan and Bennett only**
+  (`TexRegLayout::read(..., unreadSaysNothing)`, `GIMIClassicFixer::Table::splitUnreadSaysNothing`): an older GIMI export
+  binds them at `ps-t2` / `ps-t3`, which read as a normal-map layout turned Lumine4's kimono vivid green. Those four were
+  read PLAIN by master (`SourceLayout::Plain`); Citlali, Charlotte, Neuvillette and Yaoyao were `Detect`, where anything
+  at `ps-t2` is the normal-map layout whatever it is named -- and that is what their mods need (2026-12-09, below).
 
 What it changes, measured old build against new by draws: Citlali4's `long-boots/DISABLED_Citlali.ini` binds only a normal
 map at `ps-t0` with `ORFix`; the shipped rule read it plain, the reader reads it as the normal-map layout (right). And
-Citlali5 (a merged master binding `Diffuse` / `LightMap` / `Shadow` at `ps-t0/1/2` with `ORFix`) went the other way: the
-shipped rule took its shadow ramp at `ps-t2` for the normal-map layout and drew her diffuse on the normal-map slot; the
-reader reads it plain and shifts it up (right -- the Lumine4 fault on a real Citlali mod). Two
+Citlali5 (a merged master binding `Diffuse` / `LightMap` / `Shadow` at `ps-t0/1/2` with `ORFix`) went the other way, and
+**this entry first called that right, which was WRONG**: in-game epoch 1 (2026-12-09) drew Citlali flat lavender on the
+skin, where master's fix rendered. Its textures are named one role off -- `Diffuse` is a normal map, `LightMap` the
+diffuse, `Shadow` the light map (look at the `.dds`, never the names) -- so it IS the normal-map layout, as master's
+position rule said. The name-based exclusion is now per source, on only for the four master read plain. Two
 more things moved onto the API in the same change: the shift DOWN (normal-map layout onto plain) is built from
 `TexRegLayout::shift(fixLibraryRoles(true), fixLibraryRoles(false))` -- a `RegRemove` of what it removes and one `RegRemap`
 of its moves -- while the shift UP stays hand-written, because it COPIES `ps-t0` (the flat normal map replaces the copy)
 and a rotation would move a mod's metal map at `ps-t2` onto the normal map; and Lumine's and Aether's diffuse glow pass is
 the texture filter **`CoolGlowFilter`** (bound, defaults = their numbers), where both rows and both lists had a pixel loop.
+
+**Two more rules the same in-game epoch settled against master (2026-12-09), each a decision in the merge's list:**
+
+* **A borrowing slot drawn through its DONOR's target object keeps the donor's files unedited** (`Slot::donor`, the
+  `ownTextures` set that gates `lightMaps`). CitlaliWhisper's Bangs and Eyes bind Body A's light map and are drawn as part
+  of Citlali's `body`: band-editing them moved bands at UVs Body A's own edit never reads (her bangs went the wrong
+  shade), where master bound the raw download. Yelan's Bang and Eye borrow Body A too, but are drawn through her `head`,
+  and there master's band edit is right (in game since 2026-09-13). So the rule is the target object, not borrowing: the
+  first version (skip every borrower) changed Yelan away from master, and only fixing the Yelan mods with master's build
+  and comparing by draws showed it. A slot binding anything that is neither a placed game file nor its donor's value
+  brings its own texture and is edited as before.
+* **A skin face recolour is carried unless the same file already overrides the target's face hash** (`faceStays`).
+  Master never carried one at all; the refactor does, and Bennett2's `Face.ini` (a `$is` watcher already on Bennett's face
+  diffuse hash) drew the face twice. The maintainer's choice: keep carrying, drop the copy only there.
 
 **A `ResGroupCollect`'s groups START from its first resource type** (the first key of `resEdits`, not of `srcRegs`), and
 every later type only extends them. So an OPTIONAL type listed first makes the whole collect depend on it: the split's
@@ -1189,6 +1207,24 @@ note naming them describes deleted code. Where their fields went: `Slot::splitFr
 `faceReg`, `diffuseEdits`, `sideMeshes` -> `GIMIClassicFixer::Table`; the parser's `Table` -> `GIMIClassicParser::Table`
 through `GIMIClassicParser::componentParser`. The reverse direction of every skin is checked against its list
 (`listAB.py`). The forward `makeGIMIComponentFixer` stays: rows still use it.
+
+## A SKIN MOD THAT BINDS A COMPONENT IN SOME BRANCHES ONLY: `FillMissingElse` and `IniFile::variableBounds` (2026-12-13)
+
+**And the draw the `else` adds needs its textures bound:** `notSelfBound` judges a slot over the states it draws in AFTER the
+fix, including where the `else` adds the game `ib`. Without that, the added coat in a copy `.ini` inherited textures another
+draw's `ORFix` had already re-slotted, a second `ORFix` undid them, and the coat rendered yellow. See RemapFixerShape.md's
+"an `else` that adds a draw must bind its textures".
+
+A merged skin mod may draw a component's buffers in some branches of a `$swapvar` chain and leave the others to the
+game (NeuvilletteMelusentSynthMerged: the coat only under `$swapvar == 1`). The merge's download fetch used to fill
+only where the mod draws, so variant 1 lost its coat; `RegFillMissingMode::FillMissingElse` now adds an `else` holding
+the download, but only where the parser's `modDraws` variable says the mod draws -- and `modDraws` is ANDed with
+`IniFile::variableBounds()`, the values the file ever writes to its variables (`[Constants]`, key cycles, literal
+assignments; ranges for runs of three or more values, equalities otherwise, from `Z3Predicate::valuesOf`). Without
+that bound an `else` lands in states the game never enters (`!($swapvar == 0) && ... && !($swapvar == 11)` on
+BennettAdventure1), which renders nothing different but adds resource sections and downloads. A variable written by a
+non-literal (`$x = $x + 1`), or read from another namespace, gets no bound, so the `else` is still added there. The
+design and its measurements are in [RemapFixerShape.md](../Design/RemapFixerShape.md).
 
 ## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
 

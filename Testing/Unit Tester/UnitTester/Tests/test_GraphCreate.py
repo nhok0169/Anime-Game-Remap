@@ -121,7 +121,8 @@ class GraphCreateTest(BaseUnitTest):
         FRB.GraphCreate((0, "comp", "a"), plainSections = [("T", [("y", "2")]), ("S", [("z", "3")])], append = True).edit(graphGroups, None)
 
         graph = graphGroups[0].graphs[("comp", "a")]
-        self.assertEqual(list(graph.sections), ["S", "T"])                # the graph's own first; a name it has stays its own
+        self.assertEqual(set(graph.sections), {"S", "T"})                 # a name it has stays its own
+        self.assertEqual(graph.targetSectionNames, ["S", "T"])            # the graph's own first (sections is a hash map: no order)
         self.assertEqual(graph.sections["S"].parts[0].entries(), [("x", "1")])
 
     def test_edit_plainSections_noAppend_replacesTheGraphThere(self):

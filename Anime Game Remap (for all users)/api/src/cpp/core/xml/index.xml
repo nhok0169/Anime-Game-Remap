@@ -7641,15 +7641,25 @@
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a3f62e7967467dd77c7e4d85827e189e4" kind="variable"><name>trackKeys</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1aa242fdb60fa5df69906cafe30222ee4d" kind="variable"><name>keysToTrack</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a8a0b6e1ffc8b4d06e78926d6a8461a8c" kind="variable"><name>everyGroup</name></member>
+    <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a43465748f1fa4ec8effdd7bc004d14d3" kind="variable"><name>resourcesPerGroup</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a700641923bebe510fb5882face064534" kind="variable"><name>resCalls</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" kind="variable"><name>name</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" kind="variable"><name>owned</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" kind="variable"><name>runVariables</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" kind="variable"><name>onlyWhen</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" kind="variable"><name>onlyWhenKey</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a772c3dad8dad5b42fe83277086495d0d" kind="function"><name>skipsKeywords</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4140bb6e6cfe7929c6cd7d278af31ac6" kind="function"><name>getGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa5499f268d94ce57b6f04be6e74a868f" kind="function"><name>heldAnywhere</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a403b21e06ef6988af927f931e5d4e855" kind="function"><name>gatesPass</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" kind="function"><name>addGraph</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1ab10d436ed1d28a7ac0e2ae01552c71d4" kind="function"><name>named</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a3e74270dfcf1dd047fa42bcde056d568" kind="function"><name>ResRegCollect</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a6dd26f6a26ecbeb5de1bb1bc70b572ed" kind="function"><name>clear</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a49a20da6ec9db9f9d763c6d941632f9e" kind="function"><name>editFromIni</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1ae61ecc29ef18d91b18ac00b54ee89bcd" kind="function"><name>editWithContext</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1ab53e60e186ad53fbc495ac4d8b1392bf" kind="function"><name>edit</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" kind="function"><name>whenOpen</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a6ae242a5b45ed56616e73fb66b4cc73a" kind="function"><name>takeGraphSettings</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a4640f798e6d4b9eebd5cc4fa7ec17a50" kind="function"><name>putGraphSettings</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a1d9eee9b8798ee19e6438a1e80a9f341" kind="function"><name>inEveryGroup</name></member>
@@ -7657,6 +7667,8 @@
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1ab3a243bad4fd648d6c18ac1dccfb686c" kind="function"><name>collectResourceNames</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a42b346a00f66ba288982f192fcb5033e" kind="function"><name>editImpl</name></member>
     <member refid="class_a_g_remap_core_1_1_res_reg_collect_1ad8ca0b4b0beb863e9ca2c7723dba2792" kind="function"><name>collectAndBuild</name></member>
+    <member refid="class_a_g_remap_core_1_1_res_reg_collect_1a09e9085cb025a1acb774d071d873f62c" kind="function"><name>inGroup</name></member>
+    <member refid="class_a_g_remap_core_1_1_res_reg_collect_1adeee4a9c9c79bc19cf07d88d69f02e39" kind="function"><name>configuredGroup</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_res_replace" kind="class"><name>AGRemapCore::ResReplace</name>
     <member refid="class_a_g_remap_core_1_1_res_replace_1a6e4080e177f1fca4700c4d4a1a88faaf" kind="typedef"><name>Base</name></member>

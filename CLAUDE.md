@@ -26,6 +26,21 @@ build/test/doc pipelines from scratch when they're already written down.
 | Vertex Group Remaps | [`AI Agent Help/VGRemaps/CLAUDE.md`](AI%20Agent%20Help/VGRemaps/CLAUDE.md) | touching `data/VGRemapData.cpp`, `Data/RemapDrafts/`, `Tools/VGRemapFinder`, or a **"the model is warped / kinked in game"** bug -- where the blend-weight table sits in the maintainer's 8-step remap process, the rule that **every source vertex group must map somewhere** (an unmapped one becomes a *negative* bone index, not nothing), which geometry copy matches the library's versions, and the two recipes: a new character's remap end to end, and diagnosing a deformed model in minutes |
 | Game View | [`AI Agent Help/GameView/CLAUDE.md`](AI%20Agent%20Help/GameView/CLAUDE.md) | about to **ask the maintainer for an in-game screenshot, a frame dump, or "does it look right now?"** -- don't; `Tools/GameView` takes screenshots, drives keyboard and mouse, reloads 3DMigoto and reports the reload's warnings per mod, takes labelled frame dumps, and parks / restores mod folders. Covers the elevated helper the USER starts (Genshin runs as admin, and Windows silently drops input from anything that is not), the per-mod verification loop, how to get a character on screen, and the rules: **never click anything that spends or sends, and never press Enter in the overworld (it opens chat)**. Also read it before **changing how GameView reads `d3d11_log.txt`** (a bug report against `reload` / `log`): the log is buffered, 3DMigoto goes silent while it loads Resource files, and `Tools/GameView/tests/` has the replay and parser tests |
 
+**A REFACTOR OR NEW SUBSYSTEM: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE FIRST (2026-12-15).** The GI fixer
+refactor took a month, and its shape ([`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)) was approved
+only three weeks in. Once it was approved, the rest took ten days. Write the hardest case end to end in the target shape
+and get it approved before slicing. Then:
+
+* The approved example is the spec, and the compiled code follows it.
+* Measure the existing API in a scratch copy before proposing an addition.
+* Keep the `.pyd` you are changing from.
+* Read `ini fixed N/M` before an A/B's `IDENTICAL`.
+* Read every folder the old-vs-new effect check changes before any in-game epoch.
+
+See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "A REFACTOR: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE
+FIRST". **The GI refactor is DONE (2026-12-14)**: every GI parser and fixer is one list of edits in that shape, and WWMI
+is the next one.
+
 **BEFORE ANY DESIGN, READ [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'S "DESIGN BEFORE CODE" (2026-11-13).** The
 WWMI fixer refactor took about two weeks, and most of it went on design mistakes the maintainer had to correct one at a
 time, each costing a build and an ~80-minute check to add and again to remove. They are now eleven questions to answer

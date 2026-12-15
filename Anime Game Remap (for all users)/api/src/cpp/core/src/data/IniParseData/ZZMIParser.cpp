@@ -24,7 +24,7 @@
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/ZZMIModObjs.h"
 #include "AGRemapCore/model/files/IniFile.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
 #include "AGRemapCore/data/IniParseData/TemplateParser.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
@@ -83,7 +83,7 @@ namespace AGRemapCore {
                     const ZZMIFixerConfig* cfg = &config_;
 
                     this->objTargetFuncs.emplace_back(
-                        [cfg, classifiers](GIMIParser<>&, const std::string& sectionName, Section* section, bool,
+                        [cfg, classifiers](MigotoParser<>&, const std::string& sectionName, Section* section, bool,
                                             ContentPart*, const Colouring* kvps) {
                             std::vector<ModObj> result;
                             if (kvps == nullptr) {
@@ -120,8 +120,9 @@ namespace AGRemapCore {
                     const BaseIniGraphGroupEdit<>::GraphId globalGraph{0, "global", ""};
                     auto global = std::make_unique<GraphCreate<>>(globalGraph, nullptr);
                     global->graphOf = [this]() { return this->globalGraph(); };
-                    auto sections = std::make_unique<GraphCollect<>>();
-                    sections->name = IniParseRows::Sections;
+                    auto sections = std::make_unique<GraphCollect<>>(GraphCollect<>::ByGraph<std::vector<std::string>>{},
+                                                                      GraphCollect<>::ByGraph<std::vector<std::string>>{},
+                                                                      IniParseRows::Sections);
                     sections->keyMatches.insert_or_assign(globalGraph, [](const std::string&) { return true; });
 
                     this->deferCommandEdits = true;

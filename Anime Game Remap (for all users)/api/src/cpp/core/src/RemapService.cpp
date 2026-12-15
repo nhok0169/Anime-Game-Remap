@@ -1155,6 +1155,13 @@ namespace AGRemapCore {
         }
 
         for (IniGroupedResource* group : groupsToFix) {
+            // the question asked of a resource above, asked of a group: one that shares its members with a group fixed
+            // earlier in this run (ResGroupCollect::perFileResTypes) has nothing left to write
+            RemapIniResourceMixin* remapGroup = dynamic_cast<RemapIniResourceMixin*>(group);
+            if (remapGroup != nullptr && remapGroup->fixIsFixed(stats) && remapGroup->fixExists(stats)) {
+                continue;
+            }
+
             try {
                 if (!_fixGroupedResource(*group)) {
                     continue;
@@ -1237,7 +1244,7 @@ namespace AGRemapCore {
 
         // Applied HERE rather than where the resource was built, and that is the point of it: the
         // texture writer is configured by whichever mod type's fix edit produced it (see
-        // GIMICharFixerConfig::TexEdit::compress), which is data, several layers down, and knows
+        // GIMIClassicFixer::TexEdit::compress), which is data, several layers down, and knows
         // nothing about how this run was invoked. This is the last place that holds both.
         _applyCompressTextures(resource);
 

@@ -65,6 +65,44 @@ to be reminded.
 - **A refactor branch compares against a `master` build, not against itself.** Its own sweeps say SAME while it
   lacks everything `master` gained.
 
+## A REFACTOR: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE FIRST (the GI refactor, 2026-11-13 to 2026-12-14)
+
+The GI fixer refactor took about a month. The maintainer approved the shape it ended in
+([`Design/RemapFixerShape.md`](../Design/RemapFixerShape.md)) on 2026-12-04, three weeks in. Most of the weeks before
+that went into slices that were built, swept and then rejected for not being that shape: step functions hiding several
+rules (`GIMIParseSteps`), rule helpers and local aliases in the lists, convenience classes over tables, lists that copied
+the compiled fix's special cases. Once the shape was written down, the remaining eight skins, five classic lists, Raiden,
+six review epochs and the in-game epoch took about ten days. What would have cut it, for any refactor or new subsystem:
+
+1. **Write ONE literal end-to-end example of the target shape for the HARDEST case, and get it approved, before slicing
+   anything.** Here that was `yelanList.py` (a multi-component skin merged onto one mesh) plus `keqingList.py` (a merge into
+   copy `.ini` files). Name the maintainer's words for the goal in the design doc ("around 190 lines", "4.x style, mistakes
+   found within seconds"). Every slice is then judged against the example, not argued.
+2. **The approved example is the spec, and the compiled code follows it.** Do not port a compiled special case into the
+   example because the A/B needs it. Make the compiled code simpler and have the example mirror it. The merge list turned out
+   to be the classic Keqing merge plus one `ResGroupCollect`. Copying the compiled fixer's per-skin branches had hidden that.
+3. **Before proposing an API addition, try the existing API in a scratch copy of the example and MEASURE it.** Of the last
+   two "still open" items (2026-12-14), one needed no API at all: `GraphGroupRemap`'s every-group flag already existed, built
+   for WWMI. The other needed one option (`ResRegCollect.resourcesPerGroup`), and the measurement showed exactly what the
+   existing `everyGroup` did wrong for GI.
+4. **An A/B is evidence only if the run FIXED something.** Read the harness's `ini fixed N/M` before its `IDENTICAL`, and pick
+   the corpus by the SOURCE's hashes rather than folder names. One Yelan A/B said "18 of 18 identical" over the target's own
+   mods, where both sides fixed nothing.
+5. **Keep the build you are changing FROM.** Copy `core*.pyd` aside before a rebuild, so the sweep can compare before and
+   after. Without it, the fallback is weaker but cheap: the example at `HEAD` against the example now, both on the new
+   build (`git show HEAD:<list> > <scratch>`), plus examples == compiled.
+6. **Prove a new test discriminates without a rebuild.** Subclass the bound class in a scratch script so the new option is
+   forced off, and run only the new tests: they must FAIL. (Import the class through the test module's own `FRB`; a second
+   `import FixRaidenBoss2` registers the pybind types twice and dies.)
+7. **Review epochs are cheap only when scoped.** Hand each reviewer what changed since the last epoch and the design doc's
+   "NOT taken" list, so declined items are not raised again. The maintainer expected epoch 4 to find little and epoch 5 to
+   be clean. Epoch 6 was.
+8. **Judge an in-game epoch against `master`, regressions only, and keep the synthetic shapes in it.** The one regression
+   the GI in-game epoch found was in a SYNTHETIC folder (`NeuvilletteMelusentSynthMerged`: a merged master whose variant 1
+   has no coat). It drew no coat, then a yellow coat, and no real mod on the machine had that shape. Its fix
+   (`FillMissingElse`, `IniFile::variableBounds`) was checked by fixing every corpus folder with the old build and the new
+   one: only that folder changed. Read every folder such a diff lists before calling it intended.
+
 ## USE THE API FIRST, EVERYWHERE -- AND ADD TO IT ONLY WHAT IT TRULY LACKS (the maintainer, 2026-11-01)
 
 The maintainer's most repeated rule, now written for the library and not only for prototypes: before writing a

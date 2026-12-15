@@ -244,7 +244,7 @@ Returns
 Optional[Tuple[Any, ...]]
     The found key, or ``None`` if none is found and 'errorOnNotFound' is ``False`` -- deliberately
     just the key, not the version it was resolved at (matching the exact contract real callers
-    like GIMIParser rely on; see the C++ core's own note on this)
+    like MigotoParser rely on; see the C++ core's own note on this)
         )doc"))
 
         .def("getKeys", [](const CoreModMappedAssets &self, const std::string &asset, const py::object &fromVersion, const py::object &fromNonVersionVals) {

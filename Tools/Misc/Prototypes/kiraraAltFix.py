@@ -19,7 +19,8 @@
 #
 # The API is imported from the repo at AG_REMAP_REPO, else from its Windows path (translated to
 # /mnt/<drive>/... on Linux). It needs a core module built on or after 2026-09-17 -- the
-# GIMICharFixerConfig.RegRef / TexEdit(srcObj, toReg) bindings this uses did not exist before.
+# GIMICharFixerConfig.RegRef / TexEdit(srcObj, toReg) bindings it first used did not exist before,
+# and on or after 2026-11-17 for GIMIClassicFixer.
 #
 
 import argparse
@@ -53,9 +54,10 @@ def importAPI():
 
 
 def kiraraAltFixer(FRB):
-    RegRef = FRB.GIMICharFixerConfig.RegRef
-    RegValChecks = FRB.GIMICharFixerConfig.RegValChecks
-    TexEdit = FRB.GIMICharFixerConfig.TexEdit
+    F = FRB.GIMIClassicFixer
+    RegRef = F.RegRef
+    RegValChecks = F.RegValChecks
+    TexEdit = F.TexEdit
 
     ORFix = FRB.IniKeywords.ORFixPath
     NNFix = r"CommandList\global\ORFix\NNFix"
@@ -79,24 +81,25 @@ def kiraraAltFixer(FRB):
     def reflectionKeys(obj: str):
         return [f"ResourceRef{obj}Diffuse", f"ResourceRef{obj}LightMap", "$CharacterIB"]
 
-    config = FRB.GIMICharFixerConfig()
-    config.drawnObjs = ["head", "body", "dress"]
-
     # Kirara's body is drawn a second time as part of KiraraBoots' head, while KiraraBoots' own body is hidden
-    config.objSplits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
-    config.objNewRegVals = [("body", [("ib", "null")])]
+    t = F.Table()
+    t.splits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
 
     # only darken the copy of Kirara's body that is drawn as KiraraBoots' head
-    config.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
-                       TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
+    t.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
+                  TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
 
     # ---- the rest is the same as the default fix ----
-    config.objRegRemovals = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
-    config.objRegRemaps = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
-                                      ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
-    config.objFixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+    t.removeRegs = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
+    t.removeFixCallPaths = [TexFx]
+    t.remapRegs = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
+                              ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
+    t.fixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+    t.newVals = [("body", [("ib", "null")])]
 
-    return FRB.makeGIMICharFixer(config)
+    # this fix downloads none of the game's files and keeps the shared drawindexed where it is: those two steps leave the list
+    return F.fixer(t).withList(lambda steps: [step for step in steps
+                                              if step.name not in ("declareDownloads", "moveDrawIndexed")])
 
 
 def relaunchUnderWsl(folder: str) -> int:

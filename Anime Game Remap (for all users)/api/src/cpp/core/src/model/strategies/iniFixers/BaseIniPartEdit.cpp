@@ -13,7 +13,41 @@
 
 #include "AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h"
 
+#include <set>
+#include <string>
+#include <tuple>
+
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
+
 
 namespace AGRemapCore {
     void BaseIniPartEdit::clear() {}
+
+    bool BaseIniPartEdit::whenOpen() const {
+        if (onlyWhen.empty()) {
+            return true;
+        }
+        if (runVariables == nullptr) {
+            return false;
+        }
+        if (const bool* flag = runVariables->find<bool>(onlyWhen)) {
+            return *flag;
+        }
+        using Objs = std::set<std::pair<std::string, std::string>>;
+        if (const Objs* objs = runVariables->find<Objs>(onlyWhen)) {
+            return onlyWhenKey.has_value() && objs->count(*onlyWhenKey) > 0;
+        }
+        using GroupObjs = std::set<std::tuple<long long, std::string, std::string>>;
+        if (const GroupObjs* objs = runVariables->find<GroupObjs>(onlyWhen)) {
+            if (!onlyWhenKey.has_value()) {
+                return false;
+            }
+            for (const auto& [group, component, obj] : *objs) {
+                if (component == onlyWhenKey->first && obj == onlyWhenKey->second) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

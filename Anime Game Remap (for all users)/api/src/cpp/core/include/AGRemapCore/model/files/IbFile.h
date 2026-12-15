@@ -66,6 +66,7 @@ namespace AGRemapCore {
              * @brief Constructs a new ``.ib`` file and immediately reads it
              *
              * @param src The source file or bytes for the ``.ib`` file
+             * @param bytesPerIndex The width of one index: ``4`` (``R32_UINT``) or ``2`` (``R16_UINT``, a 16-bit index buffer)
              */
             explicit IbFile(BinarySrc src, std::size_t bytesPerIndex = 4);
 
@@ -73,8 +74,9 @@ namespace AGRemapCore {
              * @brief
              @rst
              How many bytes one index takes in a buffer declared with this ``format`` -- 2 for
-             ``DXGI_FORMAT_R16_UINT``, and 4 for ``DXGI_FORMAT_R32_UINT``, an absent format, or
-             anything else, which is what every mod not saying otherwise uses
+             ``DXGI_FORMAT_R16_UINT`` (any 16-bit format, without regard to case), and 4 for
+             ``DXGI_FORMAT_R32_UINT``, an absent format, or anything else, which is what every mod not
+             saying otherwise uses
              @endrst
              *
              * @param dxgiFormat The ``format`` `KVP`_'s value from the buffer's `section`_
@@ -153,6 +155,19 @@ namespace AGRemapCore {
              */
             static std::pair<std::size_t, std::size_t> remapDrawRange(std::size_t indexCount, std::size_t firstIndex,
                                                                       const std::vector<std::size_t>& keptTriangleIds);
+
+            /**
+             * @brief
+             @rst
+             How many bytes each index of an index buffer takes, as its resource `section`_ declares it: its first
+             ``format``, as #bytesPerIndexOf(const std::string&) reads it; 4 for a resource with no ``format``
+             @endrst
+             *
+             * @param resourceKVPs The `KVPs`_ of the index buffer's resource `section`_, eg. from :cpp:func:`IniFile::resourceKVPs`
+             *
+             * @return The width of one index, in bytes
+             */
+            static std::size_t bytesPerIndexOf(const std::vector<std::pair<std::string, std::string>>& resourceKVPs);
 
             /**
              * @brief Makes the header for a dumped *ib.txt* file

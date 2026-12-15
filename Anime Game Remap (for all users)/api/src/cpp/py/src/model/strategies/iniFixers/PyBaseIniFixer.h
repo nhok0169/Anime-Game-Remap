@@ -51,8 +51,8 @@ using PyBaseIniFixerCore = AGRC::BaseIniFixer<std::string, std::string>;
  :raw-html:`<br />`
 
  .. note::
-    Because it is a real subclass, it is also what :cpp:class:`AGRemapCore::GIMIFixer`'s
-    ``FixerBase`` template parameter is instantiated with, so ``py::class_<PyGIMIFixer,
+    Because it is a real subclass, it is also what :cpp:class:`AGRemapCore::MigotoFixer`'s
+    ``FixerBase`` template parameter is instantiated with, so ``py::class_<PyMigotoFixer,
     PyBaseIniFixer>`` is genuine C++ inheritance
  @endrst
  */

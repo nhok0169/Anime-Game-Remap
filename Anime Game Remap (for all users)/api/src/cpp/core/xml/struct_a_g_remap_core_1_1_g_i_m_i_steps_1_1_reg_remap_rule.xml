@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMISteps::RegRemapRule</compoundname>
+    <includes refid="_g_i_m_i_steps_8h" local="no">GIMISteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a45c92ad7660f42df75524de3fb6b7f06" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::RegRemapRule::from</definition>
+        <argsstring></argsstring>
+        <name>from</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRemapRule::from</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="112" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a94efb72005f0d7d2009e83fd8d9fe281" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref" kindref="compound">RegRef</ref> &gt;</type>
+        <definition>std::vector&lt;RegRef&gt; AGRemapCore::GIMISteps::RegRemapRule::to</definition>
+        <argsstring></argsstring>
+        <name>to</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRemapRule::to</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="113" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a14823bd62d7d0efbe1f5526ea5685a0b" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMISteps::RegRemapRule::keepIfNoneMatch</definition>
+        <argsstring></argsstring>
+        <name>keepIfNoneMatch</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRemapRule::keepIfNoneMatch</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="114" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="114" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a27859b4193a7418673ae6ff42b582276" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::GIMISteps::RegRemapRule::RegRemapRule</definition>
+        <argsstring>(std::string from, std::vector&lt; RegRef &gt; to, bool keepIfNoneMatch=false)</argsstring>
+        <name>RegRemapRule</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRemapRule::RegRemapRule</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref" kindref="compound">RegRef</ref> &gt;</type>
+          <declname>to</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>keepIfNoneMatch</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="109" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="109" bodyend="110"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+One register renamed to one or more registers (``{&quot;ps-t0&quot;, {&quot;ps-t0&quot;, &quot;ps-t1&quot;}}``). With checks on the
+targets, &apos;keepIfNoneMatch&apos; keeps an occurrence no target takes on its own register, rather than dropping it
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="108" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="108" bodyend="115"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a45c92ad7660f42df75524de3fb6b7f06" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRemapRule</scope><name>from</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a14823bd62d7d0efbe1f5526ea5685a0b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRemapRule</scope><name>keepIfNoneMatch</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a27859b4193a7418673ae6ff42b582276" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRemapRule</scope><name>RegRemapRule</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_remap_rule_1a94efb72005f0d7d2009e83fd8d9fe281" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRemapRule</scope><name>to</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

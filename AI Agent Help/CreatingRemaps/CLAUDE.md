@@ -9,6 +9,1376 @@ Read [Architecture](../Architecture/CLAUDE.md) first if you have never touched
 
 <br>
 
+## A CLASSIC GI FIXER IS ONE LIST OVER A TABLE: `GIMIClassicFixer` (2026-11-17)
+
+`makeGIMICharFixer` and `GIMICharFixerConfig` went on 2026-11-15, and `GIMISteps`' step functions on 2026-11-17 (the
+maintainer: step functions hide rules; "just make it into plain edits"). Every classic-shape GI row (116 row functions
+in `core/src/data/IniFixData/<Name>/<Name>Fixer.cpp`) is now its TABLE, and `GIMIClassicFixer::fixer(t)`
+(`data/IniFixData/GIMIClassicFixer.{h,cpp}`) runs ONE list written out once over it, the shape `GIMIClassicParser` has:
+
+```cpp
+using S = GIMIClassicFixer;
+S::Table t{};
+t.splits = S::oneToOne({"head", "body", "dress"});
+t.texEdits.push_back({"head", "ps-t0", "TransparentDiffuse", &makeHeadTransparent});
+t.removeRegs = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}};
+t.remapRegs = {{"head", {{"ps-t1", {"ps-t2"}}, {"ps-t0", {"ps-t0", "ps-t1"}}}}};
+t.fixCalls = {{"head", {IniKeywords::ORFixPath}}};
+t.texAdds.push_back({"head", "ps-t0", "NormalMap", TexCreator(...)});
+return S::fixer(t);                                                     // or, leaving steps out:
+return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed", "faceSwap"}));
+```
+
+**The list**, each step named and each the library's own edits: `declareDownloads`, `split`, `blendRemap`, `positionEdit`,
+`texEdit` (one per entry), `firstIndex`, `removeRegs`, `srcRemoveRegs`, `removeFixCalls`, `remapRegs`, `srcRemapRegs`,
+`rename`, `moveDrawIndexed`, `fixCalls`, `remapHashes`, `newVals`, `faceSwap`, `texAdd` (one per entry). Each table field
+is what ONE step reads; an empty field makes its step change nothing. **A step a row leaves out** (`removeFixCalls`,
+`moveDrawIndexed`, `faceSwap` -- the pre-6.x rows) is the generic `TemplateFixer::withList` with `S::without(...)`, the
+same mechanism any user's change to a compiled list uses (`CppIniFixFactory.withList` in Python); no switch field.
+
+**The splits are the ONE source of which target object each source object becomes**, and they decide two steps:
+`split` moves the graphs only when some source object becomes another or several targets, and `rename` names the drawn
+objects only when nothing was split (a split renames them as it moves them). Measured before choosing that: always
+splitting (one-to-one) gives the same section CONTENTS and moves each drawn object's remapped section to the end of the
+file, so a sweep of the converted rows could not have said SAME; it is open as a simplification. `firstIndex`,
+`srcRemoveRegs`, `srcRemapRegs` and a `texEdit` with a `srcObj` read the same splits.
+
+**`GIMISteps` keeps only the parser -> fixer contract**: the records (`Download`, `Ref`, `Recolour`, `Adoption`), their
+variables (`DownloadsVar`, `RefsVar`, `RecoloursVar`, `AdoptedVar`, `GivenAwayVar`), `parsedResource`, and the one step
+both fixers share, `declareDownloads(TemplateFixer&)` (the component fixer calls it too). Its `Run`, `fixer` and step
+functions are gone, and so are `carryToggles` and `CarriedVar`: nothing filed it any more for a classic row, 0 carried
+toggles in 684 swept folders on the build before. (`bindingParser` still renames a SIBLING's toggle condition to
+`$<var>RemapRef`, and no component fixer has ever declared those copies -- an old, open gap for a sibling-toggled
+recolour on the eight multi-component sources.)
+
+**Reading an older note that names a config field or a step?**
+
+| `GIMICharFixerConfig` field | `GIMISteps` step (2026-11-15) | `GIMIClassicFixer::Table` (2026-11-17) |
+| --- | --- | --- |
+| `drawnObjs` / `objSplits` | `S::oneToOne(...)` / splits + `S::split` | `splits` |
+| `objRegRemovals` / `srcObjRegRemovals` | `S::removeRegs` / `S::srcRemoveRegs` | `removeRegs` / `srcRemoveRegs` |
+| `objRegRemaps` / `srcObjRegRemaps` | `S::remapRegs` / `S::srcRemapRegs` | `remapRegs` / `srcRemapRegs` |
+| `removeSrcFixCalls` / `removeSrcTexFxCalls` | `S::removeFixCalls(run, objs, true, paths)` or none | `removeFixCallPaths`, or `without({"removeFixCalls"})` |
+| `objFixCalls` | `S::fixCalls` | `fixCalls` (NNFix unless named; an empty list is none) |
+| `moveDrawIndexed` / `swapFaceRegs` | present or absent | present, or `without({...})` |
+| `texEdits` / `texAdds` / `positionEdit` | `S::texEdit` / `S::texAdd` / `S::positionEdit` | `texEdits` / `texAdds` / `positionEdit` |
+| `objNewRegVals` | `S::newVals` | `newVals` |
+| `copyPreamble`, the hidden face | `S::fixer`'s arguments | `copyPreamble`, `hiddenObjs` (default `{"face"}`) |
+
+The ORDER is the order the old template ran its edits in, and it matters (a `texEdit` names a register where it sits
+before `remapRegs` moves it). Every one of the 115 rows' step sequences was already a subsequence of this one order
+(checked by a census script before writing the list). The rows were converted mechanically, every comment kept, and
+A/B'd against the build before -- see the measurement below.
+
+**The acceptance tests are `Tools/Misc/Prototypes/amberList.py` and `ayakaList.py`** (2026-11-17), the maintainer's
+shape, written first for the easiest remap (Amber: no object remapping) and then for Ayaka, from the API ALONE -- it imports `FixRaidenBoss2` and nothing else (an acceptance test that
+leans on a helper file of its own proves nothing about the API). What Amber -> AmberCN needs, in the maintainer's words:
+replace hashes / indices, remap the blend, fix GI 6.1's face texture swap and call NNFix, and fix the draws.
+
+**A CONVENIENCE CLASS GETS AN ACCEPTANCE TEST THAT USES IT, beside the literal one (the maintainer, 2026-11-18).**
+`GIMIClassicParser` / `GIMIClassicFixer` are convenience classes (a table, and one list written out once over it), and the
+maintainer kept them on that condition. So there are two shapes per character, compared with each other: the LITERAL list
+(`amberList.py`, `monaList.py`, `ayakaList.py`: every edit written out, ~210 lines of code) and the TABLE
+(`amberTable.py`, `monaTable.py`: the parse and fix tables handed to the two classes, ~25 lines). Mona's fix is Amber's
+without the drawindexed move: one deleted block in `monaList.py`, one `withList` line in `monaTable.py`. All four are
+identical to the compiled fix on their ten synthetic folders, downloads on and off (`listAB.py`). What the table version
+does NOT show is what the list does by default (move drawindexed, re-issue NNFix, swap the face, download, invent missing
+objects) -- say it in a comment, and keep the literal list as the place that shows it.
+
+* **Parser = classification + downloads.** A `GIMIParser` over `GIMISectionClassifier.buildDefaultClassifier` (one line
+  names the six objects by their own hash type; the default holds EVERY character's hash types, and a texture hash type
+  stays an object). Its `commandEdits`: adopt an object a linked `.ini` draws, collect the rows, then which game files the
+  mod needs as five one-rule `GraphVarApply` filters (binds her mesh / not recoloured / not undrawn / not supplied by
+  a sibling / not unneeded), a `GraphCreate` per missing object (carrying `classifier.identityOf`) and a
+  `RegFillMissing` per file. The two parsers are the same list over different data.
+* **Fixer = the maintainer's six steps** (`RegRemove` of ORFix / NNFix, `RegAssetRemap` on hash and
+  `match_first_index`, the face `RegRemap`, `ResRegCollect` + `VGRemapBlendReplace`, `RegDelimitedAdd` NNFix PerPath, the
+  drawindexed fill / removal), plus declaring the downloads and the renames. Ayaka's adds her three texture edits, the
+  register removals and shift, ORFix / NNFix per object and the two invented normal maps -- each a plain edit.
+* **A `this =` recolour is CLASSIFIED BY ITS TEXTURE HASH and its hash remapped** like any object (the maintainer: "classify
+  by the hash, and remap the this") -- no binding into the object's section, no `RemapRef`, no toggle copy; a sibling
+  recolour `.ini` keeps its own toggle because it is fixed on its own, and BOTH branches of a toggled `this` are carried
+  (the compiled fix reads only the first). The one recolour rule kept: a texture the mod recolours by hash is not
+  downloaded, or the object's section would bind the download and the override would never fire. And a fix that EDITS
+  a texture edits its recolour too -- the same `ResRegCollect` + `TexReplace`, collected at the override's `this` key
+  instead of a register (Ayaka's transparent head diffuse). This DIFFERS from the compiled fix on the two recolour
+  shapes, on purpose.
+* **Adoption** (an object drawn from a LINKED `.ini` moves to the file that binds the buffers): the sibling's classifier
+  leaves it out, and the buffers file copies it with `IniFile.copyGraph(root)` -- every section the root reaches, deep
+  copies, each resource it names renamed `<name>RemapRef` and returned with all its keys to declare (it replaced
+  `GIMITemplateParser::adoptedCopies`' body). Siblings are only what `IniFile.linkedInis` links: a shared resource file
+  or a namespace reference, never folder layout.
+* **Measured, not argued -- and on REAL mods, not only the synthetic ones:** dropping the Z3 "unneeded ib" rule changed
+  no synthetic shape, and broke Ayaka9 / Ayaka10 (a merged master's variant that switches the mod off: the dress's game
+  ib downloaded); asking only whether a file HAS a mesh section rather than whether it BINDS one downloaded Ayaka's
+  whole model for Ayaka11's help overlay (a watcher of her position hash). Both rules are back. Every synthetic Amber /
+  Ayaka shape and all 12 real mods, downloads on and off, are byte-identical to the compiled fix except the two recolour
+  shapes per character. `Tools/Misc/Diagnostics/listAB.py <list file> <folders>` is the A/B.
+
+**API gaps the list found:** a Python step run by a COMPILED fixer sees no `EditScope` (no `.ini`, no parse data), so the
+list uses the Python `GIMIFixer`; and a Python fixer reaches its parser's file only through the property
+`GIMIParser._iniFile`. **Python** has the same table: `FixRaidenBoss2.GIMIClassicFixer.fixer(t)` with a
+`GIMIClassicFixer.Table`, and `overrideScript.py --ab` (GanyuTwilight) builds its row that way.
+
+**Both multi-component templates are deleted** (`makeGIMIMergeFixer` 2026-11-25, `makeGIMIComponentFixer` with slice 5,
+2026-12-03): every GI row is a `GIMIClassicFixer::Table`, a split onto a skin through `Table::splitInto`. The parser is a
+list since 2026-11-16 -- see the next section.
+**Binding gaps this found**: `TexReplace.modObj`; `GIMIObjPartFilter.filter` / `hashTypeParts` return callables that
+BORROW the filter (a filter that was a local variable goes away, and the predicate silently matches nothing; call
+`fixer.keepAlive(filter)`); the `DownloadTools` helpers (`make`, `bufResourceKVPs`, `ibResourceKVPs`,
+`vertexCountOf`); and `RegFillMissing.skipWhen` only as a property, not a constructor argument.
+
+<br>
+
+## THE SPLIT ONTO A SKIN AS A LIST: `yelanTranquilList.py` (2026-12-02)
+
+Yelan -> YelanTranquil (the classic character split onto a skin of three components) is now a literal list. It is ONE
+fixer for the skin (the maintainer's choice), where the compiled fix was three `makeGIMIComponentFixer` rows, one per
+target component, with `bindingParser` -- until it was mirrored as one row the same day (below). Its shape is the Keqing split, plus one buffer `ResGroupCollect` per (component,
+object) building a `VGSplitGroupResource`. A/B: `fullAB.sh`-style, 4 real Yelan mods and 14 synthetic ones
+(`giSynthCorpus.py --names Yelan`), both download modes. Compare the draws (`fixDrawTable.py`) and the MULTISET of
+`*Remap*.buf` md5s, never the file names. 35 of 36 runs give the same draws and the same buffer contents. What it needed,
+and what to know before the next skin:
+
+* **Read the split, don't redo it.** Draw counts and toggled draw ranges come from the split the resource WILL write:
+  `VGSplitGroupResource.split()` (new, bound; `vgSplitOf` in C++) returns the `VGComponentBuffers` without writing a file,
+  and `IbFile.remapDrawRange(count, first, split.keptTriangleIds[i])` maps a mod's `drawindexed` onto it. A 16-bit ib
+  needs `group.ibBytesPerIndex` (now settable from Python), and the copied ib section needs
+  `BufReplace(extraKVPs = [(K.Format, K.FormatR32UInt)])`, or 3DMigoto reads the 32-bit split as 16-bit and every count
+  doubles. A split texcoord needs `texcoordLineEdit = VGComponentSplit.fitTexcoordLine(line, 0, True, True)` (the
+  compiled defaults `normaliseVertexColour` / `zeroSecondUV`).
+* **Resolve a value through `iniFile.resourceKVPs(value, adoptedRefs)`**, never `IniParseData.resourceFile`, which a GI
+  parser does not fill. Adopted sections (a linked sibling's) declare resources the file itself does not.
+* **A file with none of her buffers gives up FIRST.** A side `.ini` that binds no blend of the mod's (downloads on, the
+  parser's fill gives it the game's) writes nothing. The `GraphGroupRemove(onlyWhen = "noBuffers")` runs right after the
+  decisions and BEFORE `declareDownloads`. Put the give-up after the declare and the downloads are still fetched: three
+  unreferenced `*RemapDL.buf` files that no undo deletes. Put it after the split and its buffers are still written.
+* **An object the mod hides in every state (`ib = null` in every branch)** is filtered out without `removeEmptied`, which
+  shifts the groups and so every later object's `match_first_index`. Its copy `.ini` is then removed by a
+  `GraphGroupRemove([group], onlyWhen = "undrawn", onlyWhenKey = obj)`, from the last group down.
+* **Run the band gates before the head's alpha edit.** The gate reads the diffuse, and the alpha edit changes it.
+
+**AND IT IS COMPILED (2026-12-02): ONE `Yelan -> YelanTranquil` ROW, `GIMIClassicFixer::Table::splitInto`.** The three
+per-component rows (`yelanTranquilBody6_1` / `Bang` / `Eye`, `makeGIMIComponentFixer`) are one row,
+`IniFixBuilderFuncs::yelanTranquil6_1`, and Yelan's parser is `GIMIClassicParser::parser` (no longer `bindingParser`). A
+table with `splitInto` (the components: slot, index, negative index, normal map, face -- since slice 2 every component
+may draw every source object, and which it keeps is decided from the files, below) and
+`splitObjs` runs `splitList`, the list's steps under the list's names (`writeNothing`, `declareDownloads`, `split`,
+`texEdits`, `shift`, `normalMap`, `bufferSplit`, `kept` / `draw`, `drawRanges`, `firstIndex`, `draws`, ...,
+`undrawnCopies`); `splitTexcoordLine` and `flatNormalMap` are its other two fields, and all four are bound. The remap
+graph (`getHashRemapTargets(Yelan)` = the three component ids) and the remover are unchanged: hashes and vertex groups are
+still filed per component. **Checked:** the compiled fix against the list on the 18 folders, downloads off and on: every
+draw the same, the same buffer contents, no section name declared twice. A mod fixed by the OLD build and fixed again by
+the new one equals a fresh fix (Yelan1, Yelan3, the identity), and the new undo restores it (Yelan1 keeps files of
+OLDER runs that were already unreferenced in the maintainer's folder; Windows names ignore case, so a new `_B` reuses a
+stale `_b`).
+
+**The trap it found, in the list and the C++ alike: a split buffer must carry its COMPONENT in its name.** Three components
+draw the head in the head's `.ini`, and `BufReplace` named each resource after the TARGET (`YelanTranquil`) and its kind,
+so `Yelan.ini` declared `ResourceYelanYelanTranquilRemapBlend0_0_0_0` three times over three files. 3DMigoto keeps the
+first of a repeated `Resource` section, so the Bang and the Eye would have drawn with the Body's buffers, and an undo
+deleted only one file per name. **`fixDrawTable.py` could not see it**: it resolves a binding by name, the same way on both
+sides. The buffers now pass `resSubType` = the component (`YelanYelanTranquilBodyRemapBlend...`; the ib
+`<component><Obj>`). Check every fix of a split for repeated section names (a ten-line counter over `^\[...\]` does it).
+
+Open, and the maintainer's call: (1) **merged masters**: the old compiled fix wrote each split buffer once per variant
+(34 / 31 files), the list and the new row each content once (17); on Yelan1 the new row writes 393 files against the
+list's 401 (the same contents). (2) **A mod's own recolour by texture hash** (`hash = 3f3fd885`, her head diffuse) is
+copied into the fix block under its own name and hash, where the mod's section still stands: a dead repeat in the mod's
+`.ini` (the old build put copies only in the `RemapFix<N>.ini` files). Neither build binds the recolour on the skin's
+draws. -- (2) is answered by slice 2 below (the maintainer chose "bind it explicitly").
+
+**SLICE 2 (2026-12-02): BENNETT -> BENNETTADVENTURE AND CHARLOTTE -> CHARLOTTEHURLOCK ON THE SAME ROW SHAPE**, with
+`bennettToAdventureList.py` and `charlotteToHurlockList.py` as their lists (A/B'd against the compiled rows on 23
+synthetic Charlotte folders plus her 8 real mods, the same for Bennett, and Yelan's 4 again, both download modes). What
+moved in the shared code, and why:
+
+* **Which source objects a component keeps is read off the split, not the config.** `SplitComponent::draws` is gone: a
+  mod's body may carry the eyes (a component the config gave only the head), and the config's list dropped them. The
+  decision `unkept` runs the split per toggle state (`VGComponentSplit::fromFiles(blend, ibs, specs, widths, position)`,
+  then `.split(name).stats.trianglesKept`), and a component an object gives no triangle in any state loses that object's
+  slot and copies (step `unkept`, gated `unkept <component>`). A state whose files are not all on disk counts every object
+  as kept -- the safe side.
+* **A recolour by texture hash is bound on its object: `GIMIClassicParser::Table::bindRecolours`** (set by the Yelan,
+  Bennett and Charlotte parse rows). The skin has no counterpart of the texture's hash, so remapping the override's hash
+  (the classic answer) drew nothing. The decision `recoloured <obj>` is the override's `this =` rows at the file's register
+  (`GraphCollect::lastWord`, as a template), and step `bindRecolours` puts them at the top of the object's root sections
+  (`RegIfTemplateAdd`, `Position::Top`); `fill` runs after, so the download lands above them where some state binds none,
+  and `notRecoloured` drops a download only when every state binds a recolour. The fixer's `overrides` step then removes
+  each override's own graph. **Still open:** a recolour in a SIBLING `.ini` (a `Recolour.ini` with its own `[Constants]`)
+  is not carried; the old component fixer carried it as `$colorRemapRef`.
+* **`ResGroupCollect` read a per-file resource type at the wrong depth** (`perFileResTypes`): a body drawn through a
+  `run =` list bound `ps-t2` twice. Fixed in the collector, so it reaches every grouped fix -- sweep before trusting it.
+* **A split ib's name dropped its `RemapRef`.** In a mod whose ib is declared in a LINKED `.ini`, the parser declares it
+  here as `Resource...IBRemapRef`, and `BufReplace` built the written split ib's name from that, so the fix's own file
+  was named as a reference and every undo LEFT it (two `*RemapIB*.ib` per fix / undo on `SplitLinked`, old build
+  included). `BufReplace::getFixResourceName` strips a trailing `RemapRef` now. A fix / re-fix / undo cycle on a copy
+  (`cycle.py`-style, md5 per file) is what found it; no A/B can, both sides share it.
+* **A resource edit that collected nothing builds nothing now (`BaseResEdit::buildResources`, where no graph exists
+  yet).** Not in `getResGraph`: `ResGroupCollect` calls that directly, and a `nullptr` there means "skip this member"
+  where an empty graph meant "this member is missing, drop the group" (`test_ResGroupCollect` case 1 caught it). The split's flat normal
+  map was one `TexCreate` per (component, object), all on graph `(0, <component>, NormalMapRemapTex)`. A resource edit
+  keeps a graph that already exists (`IniGraphReplaceMode::Ignore`, the default), so when the FIRST object's slot bound
+  no `ps-t0` (a head with no diffuse, or one recoloured by hash) its empty collect left an EMPTY graph, and the body's
+  collect then bound the texture in `RemapFix1.ini` with nothing declaring it and no `.dds` written (Bennett5,
+  `NoDiffuse`, `Recolour`). The split now has one `TexCreate` per component, and an empty collect builds no graph.
+  `Combine` was tried first and left an empty `[]` section on every Yelan mod -- it had never been used, so do not
+  reach for it without checking its output. The list never had the bug: it builds the texture in ONE `ResRegCollect`
+  over every group.
+* **An undo leaves one blank line** where the fix block was appended to the author's last line (seen on every
+  synthetic Charlotte / Bennett folder; the remover's, not this slice's). Harmless to 3DMigoto; a byte compare of an
+  undone folder against the original shows it.
+* **Where the old compiled fix and a list differ, check the old one first**: on the synthetic `CharlottePlain` the
+  difference was the old compiled row's bug, and the new row agrees with the list.
+
+**SLICE 3 (2026-12-03): CITLALI -> CITLALIWHISPEROFSTARS ON THE SAME ROW SHAPE**, with `citlaliToWhisperList.py` as its
+list. Her three per-component rows are one (`citlaliWhisperofStars6_7`), her parser is `GIMIClassicParser::parser` with
+`bindRecolours`, and `SplitComponent` took over what the component config carried for her: `offset` (the ground-plane
+lift, faded by height), `standIns`, `overlapRings`, `splitGroups` and `pushAway`. The split decides `skipsGameFace` (the
+mod's face section says `handling = skip`), which an offset moved "only with the game's face" reads. A/B: 15 synthetic
+folders plus her 7 real mods, all three download modes (Normal, Disabled, Always): 22 of 22 the same draws, the same buffer
+contents and no repeated section name in each. Set `COMPILED_TARGETS = None` in a list whose OLD compiled fix is one row
+per skin component, or `listAB.py`'s compiled side fixes nothing. Two bugs in shared code, both found by the list and the
+new row disagreeing with the identity-like expectation, not with each other:
+
+* **`GraphCollect::valueUnder` returns the LAST compatible row now.** It returned the first, but rows come in the order
+  3DMigoto runs them, and a later line overrides an earlier one. The parser fills a download at the TOP of a section where
+  some state binds none (an `if` / `else if` chain with no `else`), so the first compatible row was the game's download
+  and the mod's own binding under the condition lost: Citlali4 drew nothing. It reaches every caller (the split rows, the
+  old component fixer, WWMI's role toggles in `IniParseDataRoleFiles.cpp`); the 829-folder sweep against the slice-2
+  build is the check. `test_BranchedValues.py` pins it.
+* **A recolour's resource is not the mod's own file when deciding a layout.** The split's `normalLayout` asked whether a
+  slot binds "a file of the mod's own" at `ps-t2`; a resource a recolour's `this =` names (bound by `bindRecolours`) or a
+  game file from `files` was counted as one, so `CitlaliRecolourOwn`'s head was shifted twice and recolour A was lost.
+  Both are PLACED by the parser on the source's layout now (since slice 5, `TexRegLayout::readRows`' `placedRoles`).
+
+Against the OLD compiled Citlali rows, merged masters write fewer buffer files (one per content, as on Yelan), and in
+Always mode Citlali5 and the two merged masters draw fewer sections; the old rows' own differences were not chased further.
+
+**SLICE 4 (2026-12-03): NEUVILLETTE -> NEUVILLETTEMELUSENT ON THE SAME ROW SHAPE**, with `neuvilletteToMelusentList.py`
+as its list. His four per-component rows are one (`neuvilletteMelusent6_3`), his parser is `GIMIClassicParser::parser`, and
+`SplitComponent` took over the rest of what his component config carried -- each a field the list sets the same way:
+
+* `vgComponent`: the component the vertex group rows name, when it is not the component's own name (the skin's main mesh is
+  `""` in `VGRemapData`, filed as `Main`).
+* `mirroredObjs` / `mirrorOffset` / `mirrorBackedReach`: his single-layer dress drawn again mirrored, as a back face the
+  skin's shader lights from inside (`VGComponentSpec::mirroredIbs`, `VGSplitGroupResource::mirrorOffset`, both bound).
+* `dropTexFx`: the component's slots lose the mod's `TexFx` calls and `ps-t69` / `ps-t70` (step `dropTexFx`).
+* `seeThrough`: the opacity a draw the mod's `TexFx` mask marks see-through is blended at. Decision `seeThrough` reads the
+  mask over each draw's UVs (`DrawUVCoverage`, red 1-254); step `seeThrough` routes those draws through a
+  `CustomShader<Mod>RemapSeeThrough<N>` and step `seeThroughShaders` writes the shaders, in the object's own file
+  (`IniKeywords::BlendByFactor`, `BlendKeepTarget`, `BlendFactor`, `GIMIColourTarget`).
+* Side meshes (`ib_face`, `ib_headupper`) are classified by hash (`GIMIClassicParser::Table::sideMeshes`) and remapped in
+  place, hash and name.
+
+Two things went general on the way. **The decision `byName`** (a section whose resource NAMES say which register holds
+each role -- `TexRegLayout`'s rule, the old merge's `texRegsByName`) runs in every split list now, with steps `byName`
+and the decisions `byName plainLayout` / `byName normalLayout`. And **`IbFile` takes `bytesPerIndex` from Python**
+(it always did in C++), or a list reading a 16-bit index buffer raises -- and a list that swallows the error finds no
+see-through draw.
+
+Two gaps the old fix's draws found (`fixDrawTable.py`, old build against new, every folder and mode), both general:
+
+* **`GIMIClassicParser::parser` ignored `ObjRegs::coverRegs`** (only `bindingParser` read them). His mods write the head
+  on either layout, and on a head with `ps-t1` / `ps-t2` and no `ps-t0` the parser filled his diffuse download at `ps-t0`,
+  the normal-map register (the "hair ribbon drawn flat green" his parse table warns of). An object's textures with cover
+  registers are now ONE fill (step `fill`), as in `bindingParser`: separate fills would each count the one before as a
+  cover. Only his, Lumine's, Aether's and Yaoyao's tables set cover registers (all four on this parser since slice 5).
+  **A register the object's recolours bind is no cover** (`Table::bindRecolours` writes them above the fill): the first
+  build counted a recoloured diffuse at `ps-t1` as the section's own set and dropped the light map download with it
+  (NeuvilletteRecolourOwn's head drew with nothing at `ps-t2`).
+* **A section on the normal-map layout that binds no normal map, on a slot that reads one, gets the flat one** (step
+  `normalMap`, gated `normalLayout`): a marker filled where `ps-t0` is missing, and a collect that takes only the marker,
+  so a mod's own normal map is never replaced. The old fix gave it only by accident (it read the synthetic identity's
+  head as plain by its names), and left Neuvillette8's ORFix head with nothing at `ps-t0`.
+  Whether a section is on the normal-map layout is read off the bindings the PARSER placed too (a game file it filled, a
+  recolour it bound): such a binding counts only where its register is the role's normal-layout register and not its
+  plain one (`fixLibraryRoles(true)` against `(false)`) -- a light map at `ps-t2` says normal layout, a light map at
+  `ps-t1` says nothing, since a plain section's diffuse sits there too.
+
+The flat normal map is one file per component name (`NeuvilletteMelusentNormalMapRemapTex` for Main and Bang alike),
+where the old rows wrote one per component with the same pixels.
+
+What else moved against the old fix, measured by draws, every folder in three download modes: a toggled recolour by
+texture hash is bound in EVERY state now (the old rows bound only the first `if` and fell back to the game's diffuse in
+the `else`), and with downloads off the mod's own recolours are still bound (the old rows bound nothing). **Open (the
+split rows' decision, new to Neuvillette with this slice):** with `--download Always` the side components of a few mods (Neuvillette2-5, the merged synthetics)
+get one extra draw of an EMPTY index buffer -- decision `unkept` counts a state whose downloads are not yet on disk as
+keeping everything.
+
+**And one mod CRASHED the fix with `--download Always` (2026-12-03), about three runs in five, with nothing logged.**
+Bennett5's `Animation.ini` -- a merged master of eleven frames whose blend is bound under
+`$swapvar >= $frameStart && $swapvar <= $frameEnd`, two VARIABLES -- gets the game's blend filled in above that line, and
+since Z3 cannot know the variables are constants, every frame's split group pairs the DOWNLOADED blend (16433 vertices)
+with the mod's own ib and position (29545). `VGComponentSplit::split` skipped corners past the blend in every loop but the
+last, the renumbering of the kept index buffers, which read past its table: the access violation, and `Position.buf is
+... not a whole number of 16433 lines` in the runs that survived. That loop now drops such a triangle like every other
+(`test_triangleNamingAVertexPastTheBlend_isDropped`), and the crash is gone (0 of 8 runs). **Still open:** with downloads
+ALWAYS, the split groups of such a mod take the downloaded blend in every state and none takes the mod's, so every group
+fails and the remapped sections name blend files that are never written; the old component fixer wrote nothing for the same
+`.ini`. A crash that only one download mode reaches is found only by running every mode: `listAB.py` reports it as
+`the compiled fix of ... failed` with an EMPTY stderr, which is the tell of a native crash.
+
+**SLICE 5 (2026-12-03/04): LUMINE, AETHER AND YAOYAO ON THE SAME ROW SHAPE, AND A SECTION'S LAYOUT IS ONE READER.** With
+`lumineToHeavenList.py`, `aetherToHeavenList.py` and `yaoyaoToBambooList.py` all eight split pairs are `splitInto` rows;
+`GIMIComponentFixer`, `GIMIComponentFixerConfig` and `bindingParser`'s last users are gone. The rows had carried two
+switches for how a section's layout is read (`splitDetectLayout`, `splitLayoutFromOwnCall`; `DETECT_LAYOUT` /
+`LAYOUT_FROM_OWN_CALL` in the lists) and the decisions three helpers (`placed`, `ownFile`, `ownCallPlain`). Measured
+before deleting them -- every split decision on every corpus folder, reader against the shipped rule -- one reader agrees
+with all of them, so the switches went and every split row and list reads a section with
+**`TexRegLayout::readRows(rows, obj, registers(), false, placedRoles)`**:
+
+* **A binding the parser PLACED says nothing where the object binds its own.** `placedRoles` maps each resource the fix
+  placed (a game file `files` filled, a recolour `bindRecolours` bound) to its role; such bindings are read only when the
+  section binds nothing of the mod's, and then as their role (a placed diffuse at `ps-t1` says normal-map layout). This is
+  what `placed` / `ownFile` did by hand (slice 3).
+* **A section calling `NNFix` itself and no `ORFix` is plain**, whatever it binds: NNFix reads only `ps-t0` / `ps-t1`. This
+  was Yaoyao's `splitLayoutFromOwnCall` (Yaoyao3 / Yaoyao10 bind a "normal map" beside NNFix).
+* **A metal map or a shadow ramp says nothing -- for Lumine, Aether, Yelan and Bennett only**
+  (`TexRegLayout::read(..., unreadSaysNothing)`, `GIMIClassicFixer::Table::splitUnreadSaysNothing`): an older GIMI export
+  binds them at `ps-t2` / `ps-t3`, which read as a normal-map layout turned Lumine4's kimono vivid green. Those four were
+  read PLAIN by master (`SourceLayout::Plain`); Citlali, Charlotte, Neuvillette and Yaoyao were `Detect`, where anything
+  at `ps-t2` is the normal-map layout whatever it is named -- and that is what their mods need (2026-12-09, below).
+
+What it changes, measured old build against new by draws: Citlali4's `long-boots/DISABLED_Citlali.ini` binds only a normal
+map at `ps-t0` with `ORFix`; the shipped rule read it plain, the reader reads it as the normal-map layout (right). And
+Citlali5 (a merged master binding `Diffuse` / `LightMap` / `Shadow` at `ps-t0/1/2` with `ORFix`) went the other way, and
+**this entry first called that right, which was WRONG**: in-game epoch 1 (2026-12-09) drew Citlali flat lavender on the
+skin, where master's fix rendered. Its textures are named one role off -- `Diffuse` is a normal map, `LightMap` the
+diffuse, `Shadow` the light map (look at the `.dds`, never the names) -- so it IS the normal-map layout, as master's
+position rule said. The name-based exclusion is now per source, on only for the four master read plain. Two
+more things moved onto the API in the same change: the shift DOWN (normal-map layout onto plain) is built from
+`TexRegLayout::shift(fixLibraryRoles(true), fixLibraryRoles(false))` -- a `RegRemove` of what it removes and one `RegRemap`
+of its moves -- while the shift UP stays hand-written, because it COPIES `ps-t0` (the flat normal map replaces the copy)
+and a rotation would move a mod's metal map at `ps-t2` onto the normal map; and Lumine's and Aether's diffuse glow pass is
+the texture filter **`CoolGlowFilter`** (bound, defaults = their numbers), where both rows and both lists had a pixel loop.
+
+**Two more rules the same in-game epoch settled against master (2026-12-09), each a decision in the merge's list:**
+
+* **A borrowing slot drawn through its DONOR's target object keeps the donor's files unedited** (`Slot::donor`, the
+  `ownTextures` set that gates `lightMaps`). CitlaliWhisper's Bangs and Eyes bind Body A's light map and are drawn as part
+  of Citlali's `body`: band-editing them moved bands at UVs Body A's own edit never reads (her bangs went the wrong
+  shade), where master bound the raw download. Yelan's Bang and Eye borrow Body A too, but are drawn through her `head`,
+  and there master's band edit is right (in game since 2026-09-13). So the rule is the target object, not borrowing: the
+  first version (skip every borrower) changed Yelan away from master, and only fixing the Yelan mods with master's build
+  and comparing by draws showed it. A slot binding anything that is neither a placed game file nor its donor's value
+  brings its own texture and is edited as before.
+* **A skin face recolour is carried unless the same file already overrides the target's face hash** (`faceStays`).
+  Master never carried one at all; the refactor does, and Bennett2's `Face.ini` (a `$is` watcher already on Bennett's face
+  diffuse hash) drew the face twice. The maintainer's choice: keep carrying, drop the copy only there.
+
+**A `ResGroupCollect`'s groups START from its first resource type** (the first key of `resEdits`, not of `srcRegs`), and
+every later type only extends them. So an OPTIONAL type listed first makes the whole collect depend on it: the split's
+band edit listed the diffuse (optional, the gate's guide) first, and a section binding a light map and NO diffuse got no
+band edit at all -- the synthetic `YaoyaoNoDiffuse` drew her hair on band 255 where every older fix moved it to 127, and
+the list did the same, so only the old-against-new comparison saw it. The split's band collect (and every split list's)
+takes the light map first now. **The merge direction's band collect still lists the diffuse first** (its comment means "no
+guide, the mod's band stays", but an UNGATED move is lost with it) -- the maintainer's call, as is making the collector
+start from its first REQUIRED type, which would retire this trap for every caller.
+
+**Still open from slice 5:** a see-through part inside a MERGED MASTER (a `TexFx` mask under `$swapvar` branches) is not
+routed through `seeThrough`; `RegBranchAdd::perOccurrence` carries the per-branch draws, not the shader.
+
+<br>
+
+## THE MERGE FIX AS A LIST: `yelanList.py`, FROM THE RAW API (2026-11-18)
+
+**What the acceptance test is for (the maintainer, 2026-11-18): "build the fix using the raw API without using GIMI/WWMI
+specific fixers/parsers."** The first `yelanList.py` wrote only the PARSER out and ran the compiled merge fixer, so it
+had to file `GIMISteps` records under `GIMIComponentParser`'s variable names for that fixer to read -- it tested half a
+fix, through GIMI-specific contracts. Now the parser AND the fixer of YelanTranquil -> Yelan are lists of generic edits
+(`GIMIParser` / `GIMIFixer` only run them), every variable a plain name and a plain Python value, and the compiled
+`makeGIMIMergeFixer` row is what it is A/B'd against (`listAB.py --processes`). The order was the maintainer's: the
+list first, then the C++ merge fixer reshaped to it, as `GIMIClassicFixer` was to `amberList.py`.
+
+**IT IS KEQING'S MERGE PLUS ONE `ResGroupCollect` (the maintainer, 2026-11-18/19).** Its first two versions were programs,
+not lists: the first read the mod into a dict model and computed every draw by hand; the second, rewritten to match the
+compiled merge fixer byte for byte, carried every special case that fixer has gathered (a second slot on one object as a
+`CommandList` the first calls, per-variant draws, a member's textures bound before its draw, a donor's textures, watcher
+files) as ad hoc functions. The maintainer: "the only thing complicated is remapping objects which is something that
+should already be handled using GraphGroupRemap if you maybe test a mod like Keqing. Other than that, you just do grouped
+resource collection ResGroupCollect. The rest is the same." So `keqingList.py` and `keqingOpulentList.py` came first
+(`ayakaList.py`'s parser, and the classic fixer's list for a merge / split: declare, `GraphGroupRemap`, blend remap, texture
+edit, each target's index in its source object's window, fix calls out, rename, NNFix, hashes, face swap -- identical to
+the compiled fix on all 29 Keqing folders, downloads on and off), and `yelanList.py`'s fixer is that list with:
+
+* ONE decision, `normalLayout`: which register layout each slot's section is in (a slot binding `ps-t2` reads normal map /
+  diffuse / light map at `ps-t0` / `ps-t1` / `ps-t2`) -- mods of one slot disagree, the identity mod's Body C among them;
+* her band edit, layout move, fix calls out, hashes (under each COMPONENT's mod type name) and Yelan's index, all on the
+  slots BEFORE they move;
+* `bufferMerge`: one `ResGroupCollect` over the Body's buffer sections and every slot's index buffer, built by
+  `mergeGroup(query, isBuilt)` (a plain callable builder) -- run BEFORE the remap, while every slot is still a graph of the
+  mod's own file, so the collect reads one file's states;
+* `slotRemap`: one `GraphGroupRemap`, Bang onto Yelan's head in the mod's own file, the Eye onto it in a copy `.ini`
+  (`RemapFix1.ini`), the Body's buffer sections kept and the Bang's and Eye's dropped (the merge wrote one set);
+* the rename, the draws (`drawindexed = auto`, her blend skinning the most vertices any state merges), NNFix, the face.
+
+It is 169 lines of fixer where the compiled-shaped one was 470, and it differs from the compiled fix only as designed: the
+Eye draws from its own file over its own shifted index buffer, where the compiled fixer appends it to the Bang's and draws it
+from a `CommandList` -- 28 of 28 folders, every other file identical. The compiled merge fixer is to be reshaped to it, as
+`GIMIClassicFixer` was to `amberList.py`; until then its cases (`carried`, `memberBindings`, `branchDraws`, `borrow`,
+`watchers`, the TexFx restore) are measured, not in the list, and each needs an in-game check before it is cut.
+
+**AND ITS PARSER IS AYAKA'S (the maintainer, 2026-11-19: "your parser is taking up a lot more space with a lot more adhoc
+functions").** It had been written to match `GIMIComponentParser` file for file, so it mirrored that parser's rules as
+functions: recolours parsed into `"Body;A;diffuse"` dictionaries and bound by hand, raw-section readers beside the
+classified rows, a remappable flag for the old fixer, invented component sections and download records. It is now
+`ayakaList.py`'s parser (327 -> 158 lines, Keqing's is 157) with what a skin of several components truly adds: one
+classifier per component (a slot is the component's ib hash at the slot's index), and each texture of a slot an OBJECT,
+as Ayaka's texture overrides are. A recolour is then a file-table row like a download -- its override's first `this =`
+in place of the game file, bound by the same fill (`dependOnDownload` off for it, or downloads-off binds nothing) --
+because her draws never bind her own textures on the target, so a hash override would never fire there; a SIBLING's
+recolour is adopted by Ayaka's adoption, which now covers texture objects as well as slots. Same output as the
+compiled-parser-shaped list on all 28 Yelan and 18 Bennett runs. **A bug both reproduce (downloads off only):** a
+recolour of Body A's diffuse is bound on the Bang, which has no textures of its own, at its table diffuse register
+`ps-t1`; the Bang then binds no `ps-t2`, so it reads as the plain layout, where `ps-t1` is the light map -- the diffuse
+is band-edited as a light map and the head draws with no diffuse. The layout decision should take the table's layout
+for a slot whose textures the fix itself bound.
+
+**AND IT IS COMPILED: SLICE A, THE CLASSIC CLASSES EXTENDED (2026-11-19, the maintainer's choice over a new merge
+class).** Since the list is Keqing's plus a skin's additions, YelanTranquil -> Yelan and BennettAdventure -> Bennett now run
+`GIMIClassicParser::parser` / `GIMIClassicFixer::fixer` with a table field `components` (empty for a classic character, so
+no classic row changes). The parser's list is the list's parser (one classifier per component, each slot's textures objects,
+`recoloured` in place of `notRecoloured`, `File::texture` / `File::resource`, recolour fills that do not depend on
+downloads, an adopted recolour keeping only the resource its first `this =` names); the fixer runs `componentList`, the
+list's fixer step for step (`fixRows`, `normalLayout`, `writeNothing`, `declareDownloads`, `lightMaps`, `texFxLayout`,
+`layout`, `removeFixCalls`, `remapAssets`, `bufferMerge`, `slotRemap`, `rename`, `draws`, `fixCalls`, `faceSwap`). The other
+six skins still run `makeGIMIMergeFixer` / `GIMIComponentParser`. **Checked:** the compiled fix equals the Python lists on
+all 28 Yelan and 18 Bennett runs, comparing an `.ini` as its sections (the shared `GIMISteps::declareDownloads` declares a
+download where it is first referenced, the list in file-table order -- the same sections), except one real merged master
+(BennettAdventure1) whose 225 merged buffers are byte-identical under different collision suffixes; `yelanTable.py` (both
+convenience classes) is byte-identical to the compiled fix. **Two binding gaps it found:** a fixer written in Python could
+not run over a compiled parser at all (`CppBaseIniParser` had no `_iniFile`, which `GIMIFixer` and a list both read), and
+`GIMIObjPartFilter`'s callables (above). **Changed output, for the maintainer's in-game check:** an object's second slot
+(Yelan's Eye, Bennett's Body B and Eye) is drawn from `RemapFix1.ini` instead of a `CommandList` appended to the first slot.
+
+**SLICE B, THE FIRST OF THE OTHER SIX: CHARLOTTEHURLOCK -> CHARLOTTE (2026-11-20).** `charlotteHurlockList.py` is
+`yelanList.py` with her data and the two things her TARGET changes, and her rows now run the classic classes too:
+
+* **Charlotte reads a normal map** (`GIMIClassicFixer::Table::targetNormalMap`): normal map / diffuse / light map at
+  `ps-t0` / `ps-t1` / `ps-t2` under `ORFix` -- the skin's own normal-map layout, so a plain slot shifts UP and TexFx calls
+  switch to the normal-map variants; a normal-map slot that calls ORFix itself KEEPS its call and gets one more per
+  binding generation (`RegDelimitedAddMode::PerBindingGeneration`), as the merge fixer did.
+* **Bindings by name** (`texRegsByName`): a slot whose names can be believed (every texture at `ps-t0..2` names exactly
+  one role, no two the same) has each binding moved to the register its NAME says -- a mod dumped from the game writes
+  them in the game's order, which ORFix reads rotated. `TexRegLayout` is bound now (`byName` gives a `RegRemap`'s rules,
+  `removeNormalMap` a `RegRemove`'s keys), and so is a `KeyRemapData` read back from `RegRemap.keyRemap`, which raised.
+* **A borrowing slot takes its donor's normal map** (`GIMIClassicParser::Slot::donorNormalMap`): Charlotte reads one.
+
+All six of her slots land on Charlotte's body: Body A in the mod's own file, five copies. **Compared with the old merge
+fix by what is DRAWN, not by bytes** (`Tools/Misc/Diagnostics/fixDrawTable.py`: each draw's hash, the index values drawn,
+the files at `ps-t0..2`, ORFix), because the two layouts differ in every line. Every difference that is left is the old fix's: it drew
+the WHOLE merged ib with Body A's textures under every member's own draw, and its borrowing slots inherited the previous
+draw's normal map where the list binds the donor's. **That comparison found four gaps slice A shipped for Yelan and
+Bennett too, fixed in the shared code and in all three lists:**
+
+1. **A copy bound a resource only the mod's own `.ini` declared** -- a slot's merged index buffer, an edited light map.
+   3DMigoto namespaces each `.ini`'s `Resource` sections by its path, so the Eye drew with the game's ib. The copy rule in
+   `GIMIFixer::groupToStr` (downloads, since 2026-09-25) now declares every group-0 graph of only `Resource` sections a
+   copy names. `check_sections.py` had passed it: it pooled declarations per FOLDER, and is per file now.
+2. **Downloads off, a borrowing slot bound nothing** and drew with the TARGET's own textures (the old merge's `borrow`,
+   measured above on 51 of 95 folders, lost in slice A): the skin parser's `borrowed` binds the donor slot's own binding.
+3. **A recolour-only file with no linked mesh `.ini` drew nothing**: on a skin, `drawsMesh` keeps its files, so the whole
+   skin is drawn from her game files with the recolour bound (the 2026-10-07 feature).
+4. **A slot that draws anything got `drawindexed = auto` appended** -- an `ib = null` branch or toggled ranges the fill
+   cannot prove exhaustive -- so it drew twice, and its one ORFix landed after the `CommandList`'s draw. Only a slot that
+   draws NOTHING is filled now (the merge fixer's rule), per copy.
+
+After them the compiled Charlotte, Yelan and Bennett rows equal their lists on 74 of 76 runs, downloads on and off (the
+two others: BennettAdventure1's collision suffixes, as above).
+
+**Open, both shared with the old merge fix:** with downloads off, a slot bound only part of its textures reads as the plain
+layout (the "bug both reproduce" above); and a mod binding its textures through `Resource\GIMI\NormalMap = ...` lines
+(CharlotteHurlock2) has nothing to borrow with downloads off.
+
+**THEN REVIEW EPOCHS, BEFORE ANY MORE SKINS (the maintainer, 2026-11-20).** The acceptance lists exist to show that the
+refactor SIMPLIFIED -- simplicity and transparency -- and the maintainer still saw ad hoc functions. So: an independent,
+read-only review agent, epoch after epoch until one finds nothing; then the other skins; then in-game epochs until every mod
+renders as it did. **Epoch 1** found four bugs and ten simplicity faults, all fixed (the maintainer chose the two API
+additions and kept one file per skin):
+
+* bugs, both languages unless noted: the merged vertex count read only the FIRST component's blend toggles -- a component
+  toggling its own buffers left vertices unskinned; it is the maximum over `GraphCollect::states` of every component's
+  blends now. The ib format lookup was case-sensitive (`resourceNamed` now). In the Python lists: the fix-library check was
+  case-sensitive (`GIMIFixer.isFixLibraryCall` is bound), and a recolour written `this = ref Resource...` broke the
+  download name (a file's `resource` is its own field, as in C++).
+* **`GIMISectionClassifier::literalIndexToModObj`**: a skin's slot is classified directly by its component's ib hash and its
+  LITERAL `match_first_index` (and `identityOf` writes both) -- the lists and the C++ parser had classified by hash and then
+  rewritten `(component, "ib")` into a slot by string-matching the index. Slot indices stay out of `IndexData` for the
+  version-bucket reason above.
+* **`IniFile::adoptions` / `givenAway`** (identities, bindsBuffers): the cross-file adoption -- an object a linked `.ini`
+  draws, copied into the file that binds the buffers -- that every list (Keqing and Ayaka too) and both C++ parsers wrote
+  by hand, ~60 lines each, one of them re-reading its file from disk. Generic: an identity is the KVPs a section carries.
+* the C++ `componentList`'s decisions are named variables (`GraphVarApply` into `fixVariables()`: `normalLayout`, `byName`,
+  `ownFix`), as the lists' are, so a `withList` rewrite can read or replace them. **`TemplateFixer` does not file a step's
+  result into the parse data** (its `applyGraphGroupEdits` override lost what `GIMIFixer`'s does), so `componentList` reads
+  `fixRows` off the collect itself -- changing that reaches every compiled fixer, WWMI included, and is left for its own change.
+* the lists: data as named tuples (`Component`, `Slot`, `File`, shaped like the C++ structs), the skin parser files its
+  `downloads` and filters an adopted recolour in `adoptedRefs` where the C++ does, `TexFxLayout.switches` and
+  `DownloadTools.bufResourceKVPs` / `ibResourceKVPs` are bound and used. The skin lists share one shape. (They were one list under
+  several data blocks, kept identical by a `listLockstep.py`, until 2026-11-26: since then each carries only the steps its
+  pair's MODEL needs -- a split slot, a moved component, an outline gate, band or diffuse edits, side meshes -- and the
+  compiled `componentList` carries them all, switched by its table. A rule about what a MOD can look like is in every
+  list, never switched per pair: see "A MOD-SHAPE RULE APPLIES TO EVERY PAIR". Each list is checked against the compiled
+  fix.)
+
+**A MOD-SHAPE RULE APPLIES TO EVERY PAIR (the maintainer, 2026-11-26).** "Some edge case should not only be applied to a
+single mod, it should be applied to all mods", and a case found on one skin that has to be added to another later was a
+bug on the second all along. Sort every per-pair switch first: a fact about the two MODELS (which layout the target's
+shader reads, bands, offsets, side meshes, a split slot) stays per pair; a rule about how a MOD is written goes in every
+list and the C++ unconditionally. Three were switched per skin, and are general since 2026-11-26:
+
+* **Bindings by NAME, where the names can be believed** (`byNamed`): `texRegsByName` was on for six skins and off for
+  Yelan and Bennett; the table field is gone. A texture's role is never read off its PIXELS -- an author may paint a
+  diffuse green -- so the name heuristic, guarded by "every texture at `ps-t0..2` names exactly one distinct role", is
+  the rule. The 5.x rule "classify by hashes, not names" is about SECTIONS.
+* **TexFx guards** on the target objects no slot lands on, computed from the target's own index rows
+  (`Data::getIndexKeyToModObj`, in the lists the default classifier's `indexKeyToModObj["ib"]`) where a hand-kept
+  `texFxGuards` listed `dress` for Neuvillette and Lumine and nothing for Charlotte and Citlali, which both have a `head`
+  no slot lands on. Charlotte's and Citlali's TexFx mods (CharlotteHurlock5, CitlaliWhisper1) gain the guard -- not yet
+  seen in game.
+* **GIMI's old reflection keys** (`$CharacterIB`, `ResourceRef<Obj><Role>`, `TemplateFixer::reflectionKeys` /
+  `GIMIFixer.reflectionKeys()`): 4.x removed them per row and the char -> skin template for every character; the skin
+  lists did not. Removed on every slot (`reflectionKeys` step) -- and since the second batch that day on every classic
+  character too, by one `reflectionKeys` step of the classic list: ten rows had spelled them out (Diffuse and LightMap
+  only, KaeyaSailwind's extra copy left out), the other classic rows not at all.
+* **The face swap only for a face in the older order** (`TemplateFixer::faceMoves` / `GIMIFixer.faceMoves(rows, face,
+  faceReg)`): the skin lists swapped `ps-t0` and the face diffuse register only when the face's `ps-t0` names a diffuse or
+  nothing is bound at the other; the classic list swapped every face, so a classic mod already written in GI 6.x's order
+  had its face put back the old way. The classic list reads its face first (`faceRows`, `faceMoves`) and gates
+  `faceSwap` on it. None of the 732 face sections in the GIMI library is in the 6.x order, so no real output moved.
+
+**One generalisation was built and REVERTED:** `keepsOwnFixAt` (a mod's own fix call kept where its slot is already in
+the target's layout) without its normal-map-only gate. On a plain target it kept a merged master's NNFix inside the
+`CommandList` a branch runs AND let `RegDelimitedAdd` (`PerBindingGeneration`) add a second one at the end of the
+section, before the game's end-of-section draw (LumineHeavenSynth branch 0): two calls over one binding generation, which
+undo each other. **`fixCallPaths.py` could not see it** -- it read one section at a time and did not follow `run =` --
+and said 0 on both builds. It follows `run =` into the file's command lists now (and models nested `if`s), and a
+hand-built case of exactly this shape counts 2. **And it happens on a normal-map target today** (measured
+2026-11-26 over 173 GIMI folders): NeuvilletteMelusentSynthMerged on Neuvillette keeps the mod's ORFix inside each
+`$swapvar` branch of its `CommandList` and gets a second one after the `run =` -- 4 sections over its 4 files, so the
+game's end-of-section draw sees the bindings un-fixed. `PerBindingGeneration` is right that ONE path needs the call (a
+`$swapvar` no branch matches: an `if` / `else if` with no `else`), and wrong to add it on every path. No real mod in the
+library has the shape (CitlaliWhisper3/4 and CharlotteHurlock2 keep their calls and count 1). **Fixed in `RegDelimitedAdd`
+(2026-11-27), not in a list:** its per-generation pass read a calling part as ONE walk, so a path ending right after the
+`run =` never saw what the called list did. A `run =` into the graph now splits its part: what comes before it runs into
+the callee, what comes after runs from the state the callee RETURNED (a must over the list's last parts), and a `run =`
+to a list outside the graph (ORFix, TexFx) splits nothing. The one path that loses its call is the `$swapvar` no branch
+matches -- the same must-rule `PerPath` uses, and a value a merged master does not have. Pinned by
+`test_edit_perBindingGeneration_callServedInTheCallee_nothingAfterTheCall` (fails on the build before).
+
+**The helpers every list and both C++ parsers wrote are the library's** (2026-11-26): `GraphCollect.rowsOf(rows, modObj,
+key)` (of collected rows, one object's), `IniSectionGraph.drawUse` (the `useOf` of `usedWhere` / `uncoveredWhere` for a
+draw), `GIMISectionClassifier.bindsPosition(ini)` (the `bindsBuffers` of `IniFile.adoptions` / `givenAway`: its
+`bindsBuffer(ini, "position", "vb0")`).
+
+**And the per-slot texture binding is not Keqing's shape, measured (2026-11-26).** keqingList fills a game file where the
+mod binds none and leaves a recolour to its own override; the skin lists bind each slot's textures (`notSelfBound`,
+`boundByMod`, `bound`, `bind`). Rewritten in Keqing's shape, 140 of 159 test folders changed, and the reason is real: a
+DONOR slot (YelanTranquil's Bang and Eye draw with Body A's set) got the GAME's Body A textures where the list binds the
+mod's own, so a mod that repaints the body atlas loses its paint on the bangs. Simplify that chain; do not replace it.
+
+Checked: the C++ fix equals every list on 192 runs (the 190 identical plus BennettAdventure1's collision suffixes); sweep
+against slice B 552 synthetic + 132 real SAME; Unit Tester 3066 OK; the reviewer's toggled-Bangs reproduction now draws the
+32274 vertices its largest merge writes.
+
+**Epoch 2** found a bug both languages shared and listAB could not see: a 16-bit index buffer ADOPTED from a linked `.ini`
+was merged as 32-bit (half its indices lost), because the format was read from the file's own sections and an adopted
+resource lives only in the parse data. Fixed with **`IniFile::resourceKVPs(binding, elsewhere)`** -- a binding's resource
+keys from its section, else from resources declared elsewhere (the downloads and adoptions a parser filed) -- which every
+`fileOf` / `formatOf` reads now. And **`IniFile::adoptions` rewrites an adopted resource's `filename =` from the adopting
+file's folder** when the linked `.ini` sits in another. The rest (the maintainer chose each): the classifier is
+COMPONENT-AWARE (`GIMISectionClassifier::modTypeHashKeyToModObj`: objects per mod type name, asked in order;
+`literalIndexToModObj` is keyed by the object a hash identifies now, so two components' slots at index `0` cannot collide;
+`hashOnlyModObj(hash)` answers "is this her position" for `bindsPosition`), so one classifier serves a skin and three
+hand loops went; `componentList` declares downloads with the same generic edits as the lists, in record order, so the A/B
+is BYTE-identical now (the classic list still calls `GIMISteps::declareDownloads`); the give-away is a visible step
+(`givenAway`, then `giveAway`: a `GraphGroupRemap` of those objects to nothing), and a donor is a `(component, slot)` pair
+in the lists. **`giSynthCorpus.py` builds `Split` / `SplitLinked` for skins too now** (the last component's slot in a
+sibling) -- the corpus had no skin split across files, which is why the 16-bit bug went unseen. Checked: 198 of 204 list
+runs byte-identical; the other six are the unlinked `Split` cases and BennettAdventure1, where two files of one mod each
+merge buffers in one run and the names' counter differs (same contents, same draws by `fixDrawTable.py`); sweep against
+epoch 1 568 synthetic + 132 real SAME; Unit Tester 3071 OK.
+
+**Epoch 3** found the last CONTRACT layer: the fixer still asked `GIMISteps` for the files to declare, so what the parser
+handed the fixer was a C++ record, not a list step anyone could read (the maintainer: "Why do you still have GIMISteps,
+does that not break transparency"). Now the fixer reads the parser's two visible variables -- **`GIMIClassicParser::FilesVar`**
+(`"files"`; a file with an empty `resource` is a game file to download, filled objects first) and
+**`AdoptedRefsVar`** (`"adoptedRefs"`, the linked `.ini`'s resources it adopted) -- and declares them with the same
+`ResRegCollect` + `FileDownloadCreate` + `GraphCreate` the lists use, in both lists of `GIMIClassicFixer`. The skin parser is
+its own function now, **`GIMIClassicParser::componentParser`** (bound; the three skin rows call it, `parser` is classic
+only). **`RegFillMissing`'s settings are constructor arguments** (`coverOnlyUncovered`, `everyMissingPart`, `skipWhen`,
+`bindBefore`; core and binding), never properties set after. With downloads OFF, a skin component the mod lacks is LEFT
+OUT of the merge (the maintainer's choice) rather than merged as an empty member. And **`IniFile::givenAway` is exactly
+what a linked file's `adoptions` take from this one** (`Adoption::source`, compared by path); `adoptions` skips a linked
+file that draws the buffers itself. Its first build drew the body TWICE in all 47 `SplitLinked` folders (adopted by the
+main file and still drawn by `Side.ini`), and a unit test said why: **the `IniFile`s an `IniSharedState` holds have no
+`sharedState` of their own** (a pointer back would be an ownership cycle), so a linked file asked for ITS adoptions saw no
+links and answered nothing. `givenAway` asks this file's state for the sibling's links instead (a file-local
+`adoptionsAmong(adopter, linked, ...)` serves both). Any code that calls a method on a state's file which itself reads
+`linkedInis()` has the same trap.
+
+**Epoch 4** found one bug in both languages: with downloads off, a component left out of the merge still listed its
+slots' index buffers, so `VGComponentMerge` threw on a member it was not merging (a mod with its own Bang `ib` over the
+game's Bang buffers wrote no merged buffers at all) -- a slot is merged only with its component now. The rest made the
+two languages say the same thing once: the classic lists declare downloads from the parser's `files` (filled objects
+first, as `GIMIClassicFixer` does) where they had re-read their own table; a download's resource name and URL are
+`GIMIClassicParser::File::reference(source)` / `url()`, which the parser references and the fixer declares by (it was
+built twice); `Slot::donor` is a `(component, slot)` pair; `GIMISectionClassifier` takes `modTypeHashKeyToModObj` /
+`literalIndexToModObj` and `RegFillMissing` takes `coverRegs` / `onlyWhenAbsent` / `countMissingElse` as constructor
+arguments; `IniKeywords::FormatR32UInt` / `OverrideByteStride` / `OverrideVertexCount` are new; Python's
+`IniFile.adoptions` gives each adoption's source path (a third element); and the lists resolve an `.ini` path with
+`FileService.absPathOfRelPath`, which reads a `.\..\x` Windows path on Linux too. The classic `parser()` lost the skin
+branches it kept after the split. NOT done, by the maintainer's earlier choice ("Write it out in C++ too"): sharing the
+~200 lines `parser()` and `componentParser()` repeat -- each list stays readable top to bottom.
+
+**Epoch 5** found one regression of epoch 4's own: moving `RegFillMissing`'s settings into its constructor passed
+`false` for the classic `fill`'s `dependOnDownload` (it was `file.resource.empty()`, and the Python lists still passed
+`True`), which only `--download Always` can see -- a fill that depends on a download normalises the graph first. The
+sweeps run with downloads normal, so none saw it; the list A/B now runs `Always` as well as `Normal` and `Disabled`. The
+rest was a contract and a hidden rule. The fixer read a THIRD piece of parser data, the `collect` step's rows, to put the
+files of the objects the mod has sections of first; that order is now the parser's last filter, `filledFirst`, so
+`FilesVar` is the whole contract with `AdoptedRefsVar` and a rewrite that drops `collect` cannot silently reorder the
+downloads (`filesOf` keeps each object's own order, so nothing the fill writes moves). And the skin's `drawsMesh` hid
+"a recolour only draws the whole skin" as an exception inside a filter: it is its own decision now, `recolourOnly`
+(`GIMIClassicParser::RecolourOnlyVar`, the same meaning `bindingParser`'s has), which `drawsMesh` reads. The classic lists
+build their resource keys with `DownloadTools::bufResourceKVPs` / `ibResourceKVPs` as the C++ does, and name their
+download folder once (`FOLDER, VERSION, PREFIX`).
+
+**What it took in the API, all general:**
+
+* **`ResGroupCollect.optionalResTypes`** (core and binding, a constructor argument): a resource type a group may lack. A
+  group needs one resource of every type it collected, so a merged master whose Eye is `ib = null` in one variant dropped
+  that WHOLE variant, Bang and buffers included. A group that takes an optional member keeps the rest of its states as a
+  group of its own (its query AND NOT the member's). Default empty, so no existing collect moves.
+* **`GIMIObjPartFilter.filter` / `hashTypeParts` from Python hold their filter**, and `filter` IS the C++ filter: the binding
+  had captured the filter by reference (a list builds it in a local, so every window read a destroyed object and the index
+  edit wrote nothing), and had re-implemented only `window()`, dropping the namespace-merged fallback (an index inside an
+  `if` under a hash written earlier in the section) -- found by a folder holding two copies of a namespace-merged Keqing mod.
+* **`VGMergeGroupResource.drawsOf(object)` / `indexCountOf(path)` / `indexCounts`** (the member draw ranges, used by the
+  C++ merge fixer), and a `ResGroupCollect` builder may be a plain callable `(query, isBuilt) -> group`.
+* **Measured before cutting:** the compiled merge fixer's `preferAuthored` changed nothing on the 95-folder skin corpus with
+  downloads on OR off and was cut; `borrow` changed 51 of 95 folders with downloads OFF, so it stays -- measure both modes.
+
+**Five general bindings it needed, none Yelan's:** `ResGroupCollect` hands a Python builder that defines
+`beginGroup(query)` each group's query (the C++ builders always had it; the Python wrapper dropped it, so a merged
+master's per-variant buffers were unreachable from Python); `ResGroupCollect.combineQueries` (a group's query and a
+condition read off the `.ini` live in different `Z3Context`s); `BaseResEdit.extraKVPs` / `filePerSection` (the merge's
+buffers write a file per section and force `format = DXGI_FORMAT_R32_UINT` over a 16-bit mod's); `VGMergeGroupResource.
+ibBytesPerIndex`; and `TexFxLayout` (`retarget`, and the new `calls(normalMap)`), so the TexFx layout switch is one
+`RegNewVals` + `ReplaceIf` per family in the list rather than an opaque C++ vector of edits.
+
+**Four traps, each of which cost a run:**
+
+* **The fixer reads the mod AFTER the parser filled it.** The parser's fills edit the `.ini`'s OWN sections (a graph holds
+  the file's section objects), so the compiled fixer's "raw" section walk sees the downloads the parser referenced: the
+  Bang slot of the identity mod reads as the normal-map layout with Body A's game textures, NOT as a borrower. Reading the
+  parse's own pre-fill rows (`IniParseData.collected(IniParseRows.Objs)`) made it a borrower and bound the mod's Body A
+  textures on her head. Read with a `GraphCollect` at the start of the FIXER's list.
+* **A `ReplaceIf` predicate takes `(oldValue, modType)`.** `lambda value, call = call: ...` took the mod type as `call`, so
+  the TexFx switch could never fire -- and no test mod calls TexFx, so the A/B could not see it. The unit test of
+  `TexFxLayout` runs the switch on a part.
+* **`GIMIParser.commandGraphs` is a property** (a dict of graph per object), not a method.
+* **A file with nothing of the skin is not a mod with nothing drawn.** A recolour sibling (`Recolour.ini`) made the list
+  write an empty fix block where the compiled fixer gives up; and because the buffer merge then ran on that file first,
+  every merged resource of the REAL file was numbered `1_...` instead of `0_...`. A file drawing none of her slots writes
+  nothing (`GraphGroupRemove`), and the merge is gated on the same test -- removing the graphs alone still let the empty
+  collect take a merge number.
+
+**What the list does not cover yet, because Yelan's row does not set it** (each is a `GIMIMergeFixerConfig` field another
+skin's row sets): `texRegsByName`, `diffuseEdits`, a split slot (`Slot::splitFrom`), a slot drawn outside the outline
+pass (`Slot::outline`), a normal-map target (`targetLayout`, and `keepOwnFix` with it), `positionOffset` / `pushAway` /
+`splitGroups`, `sideMeshes`, `texFxGuardUnreached`, `faceOnlyWhenMoved`, `texcoordStride` / `texcoordPadFrom`. A list of
+another skin adds those as steps of its own. **Still literal in it:** `override_byte_stride` / `override_vertex_count`
+and TexFx's `$\texfx\_2` (no `IniKeywords` constant yet), and Yelan's target layout (`ps-t0` / `ps-t1`, NNFix).
+
+**Checked (the compiled-shaped version):** 28 of 28 folders IDENTICAL -- the eight synthetic YelanTranquil
+folders (identity, 16-bit, merged master, merged master with `ib = null`, missing component, toggled ranges, sibling
+recolour, own recolour) and six real mods, each with downloads on and off. **Downloads OFF is its own run**: two of the
+traps (a borrower's bindings, a carried copy's fill) only show there, where no parser fill gives the slot textures.
+**Fifth trap, from that run:** `RegFillMissing`'s fourth positional argument is `dependOnDownload`, not "to the front" --
+`RegFillMissing(reg, kvps, TopdownCover, True)` filled nothing with downloads off.
+
+**THE C++ FOLLOWS THE LIST AGAIN (2026-11-23): `GIMIClassicParser::componentParser` and `GIMIClassicFixer`'s
+`componentList` were rewritten step for step after `yelanList.py`, once the 17 review epochs had left the lists ahead.**
+One decision was the maintainer's: the parser needs two facts about the TARGET (whether it reads a normal map, whether a
+slot's resource NAMES can be believed) to choose which game files to fetch and bind, and a C++ parser row is per SOURCE.
+They chose "parser table, fixer reads it": `GIMIClassicParser::Table::targetNormalMap` / `texRegsByName`, and the parser
+FILES its decisions -- `targetNormalMap`, `normalLayout`, `byName`, `fetched`, `gameDraw`, `downloadsOn`,
+`linkedBuffers` (`GIMIClassicParser::TargetNormalMapVar` ...) -- which the fixer reads instead of deciding again. The
+three lists moved `normalLayout` / `byName` into their parser to match. The parser's `Slot` is the list's
+`{name, index, normalMap, donor}` (the three register fields and `donorNormalMap` went: a slot's registers are
+`TexRegLayout::fixLibraryRoles`, and a borrowing slot takes every role of its donor), a `File` carries `bindings`
+(rows: register, resource, condition) where it had one `resource`, and `GIMIClassicParser::fileKey` is what a
+decision knows a row by. The fixer's table lost `downloadPrefix`, `targetNormalMap` and `texRegsByName`.
+
+Three things the port needed, all general:
+
+* **`TemplateFixer` files a step's result in the parse data, as `GIMIFixer` does.** A fixer decision gates later edits
+  (`onlyWhen`, `onlyObjsIn`), and the gates read the PARSE DATA's variables, while `TemplateFixer` had sent each
+  `GraphVarApply` to its own `fixVariables()` (`adoptStep`, now gone) and filed no `GraphCollect`'s rows -- the gap
+  epoch 1 left "for its own change". Only `componentList` builds those two steps, so no other compiled fix moves.
+* **`TexGuideGroupResBuilder`**, the C++ builder of a `TexGuideGroupResource` (the light map's band move guided by
+  the diffuse of the same state), beside `VGMergeGroupResBuilder` / `VGSplitGroupResBuilder` -- Python hands
+  `ResGroupCollect` a callable, C++ had nothing. Unbound, like its two siblings.
+* **`VGMergeGroupResBuilder` copied every member as an `IniFixResource`**, and an `IniFixResource` resolves an EMPTY
+  fixed path to the mod's folder -- so a read-only input (a later component's buffer, a `ResIdentity`) looked like a
+  file to write, and the merge died with "could not write '<folder>\'". It copies a plain member as a plain
+  `IniResource` now. The old merge fixer never handed it an input, which is why it never showed.
+
+Two traps: `AGRemapCore::Row` (the asset row template) makes a file-local `using Row = ...` ambiguous -- the port says
+`CollectedRow`; and a binding whose type is bound LATER in `bindings.cpp` (here `GraphCollect.Row`, for `File.bindings`)
+gets its C++ name frozen into the signature, so the stub reads `list[..., ...]` -- define that member in a step after
+the type's init (`initCppGIMIClassicParserRows`). And `GIMIClassicParserComponentsTest` had never run: a test class must
+be imported in `Tests/__init__.py`, not only written in a registered file.
+
+Checked: every skin list against the compiled fix, 174 of 174 runs identical (the 44 synthetic skin folders, the 12 real
+mods and both identity mods of the three skins, with downloads normal, disabled and always); Unit Tester 3130 OK. Against the build before the port, downloads normal: 233 of 233 SAME -- the other five skins' 74
+synthetic folders and 27 real mods (the `VGMergeGroupResBuilder` fix reaches their merge fixer) and 132 real classic mods.
+
+**YAOYAOBAMBOO -> YAOYAO IS THE FOURTH SKIN ON THE CLASSIC CLASSES (2026-11-24): `yaoyaoBambooList.py`, then the C++.**
+It is the first skin whose main mesh is UNNAMED (its files `YaoyaoBambooHead.ib`, `YaoyaoBambooBlend.buf`), and it added
+three steps to the shared list (all four skin lists then), each general:
+
+* **`droppedDraws` / `dropDraws`**: her game draw's sections no component carries are dropped by a gated
+  `GraphGroupRemap` of their own, before `carry`. They used to go in `split` -- which, with a component named `""`, also
+  dropped the section `carry` had just moved onto the same graph id `(0, "", "ib")`.
+* **`faceStays` / `dropFace`**: the mod's own face section is NOT copied when her face hash IS the target's (Yaoyao and
+  the skin draw one face mesh, `c70ae897`) and its diffuse does not move (`faceMoves`): a copy would be a second override
+  on one hash. Read off the hash table, so it replaces the merge config's `faceOnlyWhenMoved` flag.
+* **`DIFFUSE_EDITS` / `GIMIClassicFixer::Table::diffuseEdits`**: texture filters per TARGET object, run on the diffuse of
+  every slot drawn through it (a `ResRegCollect` + `TexReplace`). Yaoyao's body diffuse alpha is set to 0 (her body
+  shader reads it as a glow).
+* **`carriesNothing` counts a WATCHER of her position**: YaoyaoBamboo1's
+  `UmbrellaGlider\Glider.ini` draws its glider only while `$activeYaoYaoRainlit` is set, which it sets on the SKIN's
+  position hash -- so on Yaoyao it needs the remapped copy the old merge wrote. The list wrote nothing for that file (it
+  carried only slot and face sections), and the glider would have vanished. A draw table cannot see this: only the
+  file's `.ini` diff did. The first component's position is split into every file the fix writes, and a watcher file
+  still gets one section, not one per copy: `GIMIFixer` writes no copy whose every section repeats the mod's own file
+  (2026-10-08). Slice C added `emptyCopies` / `dropPositions` to keep it out of the copies too; a drop-one-step
+  measurement (2026-11-26, 159 folders, downloads on and off, YaoyaoBamboo1 included) found them changing nothing, and
+  they went.
+
+The same `faceStays` rule moved five CharlotteHurlock mods (1, 2, 4, 5 and the identity): they recolour or bind her face
+on `58d9859b`, which the skin and Charlotte SHARE, and the fix used to add a second override of that hash beside the
+mod's own (a "possible mod conflict"). Nothing else in the three earlier skins moved.
+
+The C++ parser told "no donor" by an empty COMPONENT name (`donor.first.empty()`), so a donor `("", "Head")` read as
+none; it asks the slot name now. Two traps found on the way: `giSynthCorpus.py` ordered a skin's slots by NAME, so every
+unnamed-main skin's synthetic mods had Body at `match_first_index = 0` and Head after it -- the reverse of the game, and
+input neither fix can classify (it orders by each slot's first vertex now: regenerate a skin corpus made before
+2026-11-24); and an edited texture's file name can hold a SPACE (`YaoyaoBodyRemapTexGJ6 EU2.dds`) -- old behaviour of
+the texture-edit naming (compiled Keqing has it too), harmless to 3DMigoto, not yet looked into.
+
+Against the OLD merge fixer, compared by what each draws (`fixDrawTable.py`, the layouts differ by construction): the
+real mod draws the same 16 draws in all three download modes. Every synthetic difference is one of four known kinds:
+the old fix draws the merged Head buffer (Head + Bang + Eye) with `drawindexed = auto` and then the Bang and the Eye again;
+the list's unreachable `else` state on a merged master (Z3 cannot see `$swapvar`'s domain); and, where the OLD fix is
+wrong, a plain-layout mod read in the normal-map layout (light map as diffuse) and a toggled recolour bound once, at the
+light map's register. Checked: every skin list against the compiled fix, 225 of 225 runs identical (the four skins'
+synthetic folders -- Yaoyao's from the corrected corpus -- real mods and identities, downloads normal, disabled and
+always); against the build before the slice, downloads normal, 291 folders (the five other skins' 74 synthetic and 27
+real, the three earlier skins' 44 synthetic and 14 real, 132 real classic mods): 265 SAME, the 26 that moved being the
+21 YaoyaoBamboo folders and the five Charlotte face copies above; Unit Tester 3133 OK.
+
+**NEUVILLETTEMELUSENT -> NEUVILLETTE IS THE FIFTH (2026-11-24): `neuvilletteMelusentList.py`, then the C++.** Four
+more DATA fields in every skin list (empty in the other four, so their output did not move), each the old merge config's
+field as a visible step:
+
+* **`OFFSETS` / `Component::offset`** (`GIMIClassicFixer::Offset`: offset, fade, `onlyWithGameFace`): a component's
+  position moved as it is merged (`VGMergeComponentFiles.positionLineEdit` = `VGComponentSplit.offsetPositionLine`), read
+  per merge group so the decision `skipsGameFace` (a `handling = skip` on the face section) can hold it back. The C++
+  hands `VGMergeGroupResBuilder` a `ConfigResolver` for that, as Python's `merge(query, isBuilt)` reads the variable.
+* **`TEXCOORD_STRIDE` / `TEXCOORD_PAD_FROM`** (`Table::texcoordStride` / `texcoordPadFrom`): the merged texcoord at the
+  TARGET's stride (his 20 against the skin's 12) and the texcoord section's `stride` with it (`BufReplace.extraKVPs`).
+* **`SIDE_MESHES`** (both tables' `sideMeshes`): her face / head-upper meshes are objects `("", "ib_face")`, classified
+  among the skin's OWN rows (`modTypeHashKeyToModObj` keyed by `SOURCE`) and carried like the face -- hash remapped, copied,
+  renamed. It replaced `SideMeshes::build`, which re-parsed the file's text and wrote sections as strings.
+* **`TEXFX_GUARDS`** (`Table::texFxGuards`): a target object no slot lands on (his dress) gets a section with
+  `$\TexFx\use_default_shader = -1` where the mod calls TexFx -- a `GraphCreate` gated on the decision `texFxGuards`
+  (`IniKeywords.TexFxUseDefaultShader`, newly bound). A data list, not a rule: Yelan's dress and extra are unreached too and
+  were never guarded, and guarding them changes output no one has checked in game.
+
+Checked: every skin list against the compiled fix, 288 of 288 runs identical (normal, disabled, always); the merged
+position, texcoord and blend of the identity mod byte-identical to the OLD merge fix's (the eye offset and the 20-byte
+texcoord); a synthetic mask over her face and head-upper carried onto 24f8b383 / 8559c8e2; the TexFx guard on f055eadd /
+79377. Against the build before, 291 folders: 270 SAME, the 21 that moved all Neuvillette. Against the OLD merge fix by
+draws (`fixDrawTable.py`): the real mod, the identity and three of the four synthetics draw the same; the rest differ in
+the known kinds (the old fix draws each merged ib whole, then the members again; it binds a toggled recolour once; it loses
+a split sibling's Eye) and two open ones below. Unit Tester 3139 OK.
+
+**Trap: a list the build does not support yet passes a draw A/B.** The first A/B ran before the binding it needs was
+built, so the list SKIPPED every file -- and `fixDrawTable.py` compared the compiled fix with the UNFIXED mod, whose own
+member draws matched it. Check that the list side wrote its merged buffers before reading a draw table.
+
+**Fixed (2026-11-27): a merged master whose variant draws through its IB section's own `drawindexed = auto`**
+(`NeuvilletteMelusentSynthMerged`, variant 0 -- the shape GIMI exports: `handling = skip` + `drawindexed = auto` in the IB
+section, the slots binding only their `ib`). The fix drops the ib section's draw, and its fill only covers a slot that draws
+NOTHING in every state, so variant 0 drew nothing -- and so did variants 0, 1, 4 and 5 of a REAL 12-variant BennettAdventure
+master, whose IB section draws unconditionally. Step 9 now carries the ib section's draw over AFTER the fill, per state: each
+target object gets `drawindexed = auto` under the conditions its components' ib sections drew under, less the states where
+the object draws (`targetDraws`, `ibDraws <group>/<obj>`, `ibDrawn`). After the fill, not before: a split slot (Lumine's
+hair) has its own draws removed, so only the fill knows it must draw in every state -- the first version, run before the
+fill, left LumineHeavenSynthMerged's variant 1 without a head. The condition is written through `Z3Predicate::
+solverSimplify` (bound for it), each drawn condition simplified BEFORE it is negated: an `else if` branch's accumulated
+negations reduce to `$swapvar == n` only while un-negated, and `simplify` reduces neither.
+**It exposed the PerPath twin of `PerBindingGeneration`'s blind spot, in `RegDelimitedAdd::editPerPath`'s `mustInsert`:**
+a part calling a list in the graph asked what follows the call's RETURN as well as the callee, so a section drawing after
+its `run =` (the carried draw, in a real 12-variant BennettAdventure master) took `NNFix` after the call -- after every
+branch's draw, each of which lost its own call. What follows the return is asked only for a callee OUTSIDE the graph
+(TexFx, the case that rule was written for); test `test_edit_perPath_drawAfterACallInTheGraph_servedInTheCallee`, which
+fails on the build before.
+
+**Fixed (2026-11-27): a plain-layout slot on a normal-map target** (Charlotte, Citlali, Neuvillette) bound nothing at
+`ps-t0` after the shift up, so its draw read whatever normal map the previous draw left (review epoch 16's (a)2; the old
+merge bound the game's normal map download). The shift up is a ROTATION now -- `ps-t0` -> `ps-t1`, `ps-t1` -> `ps-t2`,
+`ps-t2` -> `ps-t0` -- and the parser lists a slot's normal map in the plain layout at `ps-t2`
+(`TexRegLayout::plainFree()`, `PLAIN_FREE` in the lists): the one register that layout leaves free, since a slot
+binding `ps-t2` reads as the normal-map layout (`TexRegLayout::read`). So the game normal map (or the donor's binding) is
+referenced and declared where the parser binds it, and the shift lands it on `ps-t0`. Binding it in the fixer after the
+shift was the first idea and does not work: the downloads are declared in fixer step 1, by the lines that reference
+them, before the shift. A plain target drops every normal map row (`readByTarget`), so its output does not move.
+
+**THE SIMPLIFICATION PASS (2026-11-25): TWO GENERAL API PIECES, AND HER GAME DRAW AS ONE RULE.** The maintainer: the
+skin list was still twice `keqingList.py`, "almost like no progress was done". What came out, in all five lists and the C++:
+
+* **`TexRegLayout::read(bindings, normalMapByDefault)` -> `Reading{normalMap, named, roles}`, with `roleOf(resource)` and
+  `Roles::of(role)`.** A slot's layout and whether its resource NAMES can be believed were four helpers in each list
+  (`layoutOf`, `namedRoles`, `onlyIn`, `roleRegs`) and their copies in `GIMIClassicParser.cpp`. Reading by name is the one
+  texture heuristic the maintainer accepts (in use since GI 6.1); everything else is read off registers.
+* **`GraphCollect::lastWord(rows, where, key)`**: the lines that bind what `rows` bind, as 3DMigoto runs them (the later
+  ones keep the last word; where they cover every state of `where`, the first is unconditioned, and one value is one line).
+  It replaced the lists' `bindingsOf` and the C++ `bindingsOf`.
+* **Her game's draw**: the parser invents the FIRST component's ib / vertex-limit sections where it has none, the fixer
+  keeps them and drops every other component's (`split`), or drops the first's too where every slot draws nothing
+  (`drawsNothing` -> `dropGameDraw`). `drawCarriers`, `droppedDraws`, `carry` and `dropDraws` went.
+
+Lists 564 -> 519 code lines each (Keqing 226); the C++ parser lost 90 lines and the fixer 28. Checked: every list against
+the compiled fix, 288 of 288 runs identical (96 folders, normal / disabled / always); 291-folder sweep against slice D.
+**Considered and NOT done, each for a reason:** listing each texture once by role (its register chosen per slot) -- a
+`RegFillMissing` takes its register when the list is BUILT, so it needs a fill reading its register from a variable, an API
+change; folding `recolourOnly` back into `drawsMesh` -- epoch 5 split it out on purpose, and `GIMIComponentFixer` reads
+`RecolourOnlyVar`; and the review's "recolour as Keqing does, by remapping the override's hash" -- on a skin the target's
+slots bind the skin's DOWNLOADS (mod resources), and a hash override never fires on a mod resource, so a recolour must be
+bound onto the slot.
+
+**A SKIN'S TEXTURE IS ONE ROW, AND ITS ib-SECTION DRAW IS ONE CALL (2026-11-27).** A texture of a skin used to be
+listed twice, at its role's register in both layouts, with a parser step (`onModLayout`) dropping the one the mod's layout
+did not use. It is one row per role now: `GIMIClassicParser::componentParser`'s `atLayout` step (and each list's) gives it
+its register per mod, `fileKey` names a row by `<component><obj>@<role>`, and the fixer's download collect reads a texture
+at every texture register, by its resource name. The draw a component's ib section wrote ("where those rows drew and
+this object draws nothing") is `GraphCollect::whereUnless(rows, unless, value, key, z3)`, in the eight lists and the
+compiled `componentList`, where both had about twenty lines of `Z3Predicate` arithmetic. Neither changed any output. The
+same day a texture its slot binds itself in every state is DROPPED from `files` (`notSelfBound`, a filter) rather than
+filed in a `selfBound` variable that two later steps had to skip; a list's downloads are declared in the order of the
+decided `files`, as the compiled fixer declares them (the static table order put one CharlotteHurlock4 resource
+section a position later). And each of the seven longer skin lists was cut to `yelanList.py`'s shape, keeping only
+the branches its pair's TABLES can reach -- measured over every GI version: the target's layout (a plain target has
+no `otherLayout` / `keepsOwnFixAt` / normal-map rows; a normal-map one no plain shift), `faceStays` only where the two
+face hashes can be equal (Yaoyao, Charlotte; always on with no `FACE_REG`, Aether and Lumine), TexFx guards only where
+a target object no slot lands on has an index row (Lumine, Charlotte, Citlali, Neuvillette). 865-880 lines each in
+the last commit, 497-598 now, every one SAME against the compiled fix on its folders in all three download modes.
+How a slot binds its textures is `TexRegLayout::readRows(rows, obj, regs, normalMapByDefault)` (its first binding at each
+register, off collected rows; an empty `Reading::regs` means it binds none, so a donor's reading is taken) and whether a
+line binds a role is `Reading::bindsRole(role, key, value)` -- in the lists and the compiled parser, where each had its
+own copy of both (2026-11-28). Review epoch 18's helpers went the same day, each to a general piece of API: a section of
+plain lines (an invented section, the adopted references, a TexFx guard) is `GraphCreate::plainSections` (a list, or a
+callable giving one, written into the group of `graphId`'s index -- no `templateOf` per section, no `group == 0` lambda);
+the `$var = ...` lines of the later components' position sections are `GraphCollect::distinctRows(rows, excluding)`; a
+TexFx call is `TexFxLayout::isCall`, and whether a file makes one `TexFxLayout::calledIn(ini)`; the target's fix-library registers are one
+`TARGET_ROLES = TexRegLayout.fixLibraryRoles(<target normal map>)` per list (no literal `ps-tN` for a role); and a list
+asks the asset tables with `get(...)` raising their own `KeyError` (the lists' `need()` is gone; the C++ keeps its `need`,
+which also guards a missing mod type). About 11 code lines a list. Epoch 19 then: an object's `handling = skip` lines are
+`GraphCollect::rowsOf(rows, obj, key, value)` (a value compared as 3DMigoto reads it, as the key is), `distinctRows`
+compares keys without regard to case, the target's unlanded objects come from `GIMISectionClassifier.defaultIndexKeyToModObj()`
+(the table the C++ reads, `Data::getIndexKeyToModObj`, with no classifier built), a split's register is
+`fixLibraryRoles(...).of(splitRole)` in the C++ too, and `IbSplitGroupResource` reports nothing written when its index
+buffer cannot be read. Epoch 20 found no bug: the step names the docs give for `componentParser` are the list's
+(`files`, not `everyFile`), the band move and diffuse edits read their registers off `fixLibraryRoles` too, every
+`handling = skip` test is `rowsOf(rows, obj, Handling, Skip)` (the classic C++ parser and the five classic lists
+included), and `RegIfTemplateAdd`'s `value` is compared as its key is. Epoch 21: a layout move by position is
+`TexRegLayout::shift(from, to)` (removals, then moves; the plain layout's normal map at `TexRegLayout::plainFree()` makes it the
+rotation), the fix libraries' registers are `TexRegLayout::registers()`, what binds a mesh is
+`GIMITemplateParser::meshKeys()` (Python `GIMIClassicParser.meshKeys`; the test itself is `bindsMesh`, epoch 37), the face's light map register is `TemplateFixer::faceLightMapReg()` (the classic list
+honours `Table::faceReg` now), and a GI texcoord's elements are `GIMIClassicFixer::texcoordLayout(stride)` -- in the C++
+and every list. `GraphCreate` honours `append` for `plainSections` too. **Each list's steps carry the compiled list's
+names** (`named(...)`; a decision is named after its variable), and every skin list files its table's normal maps and
+drops them in `readByTarget`, as the compiled parser does. (Until epoch 31 a `GraphCollect`'s `name` WAS the
+variable its rows are filed in, so a list could not name its `collect` step; that variable is `into` now.) Epoch 22: the classic lists
+(`amberList.py` ... `keqingOpulentList.py`) are named and ordered as `GIMIClassicFixer::list` too -- their one
+`RegAssetRemap` of hash and index is two (`firstIndex` early, `remapHashes` after the fix calls), as the compiled list
+has them (Amber's, Mona's and Ayaka's `firstIndex` stayed a `RegAssetRemap` over every object until epoch 44); the skin parser's first files step is `everyFile`, as the classic one's; `atLayout` and `readByTarget` read
+the `targetNormalMap` decision (C++ and lists), and the plain-target lists have `otherLayout`; the role names are
+`TexRegLayout::NormalMap` / `Diffuse` / `LightMap`, and `vb2` is `IniKeywords::Vb2`. Epoch 23 found a latent
+`RegDelimitedAdd` bug (`PerBindingGeneration`): a part calling SEVERAL lists of the graph was split only at its first
+and last `run =`, so a binding between two calls was never read and the second callee was entered with the state from
+before the first -- its draw got no fix call. Each call is a split now: a callee is entered with the state just before
+its `run =`, and every segment between two calls is walked (test
+`test_edit_perBindingGeneration_bindingBetweenTwoCalls_servedInTheSecondCallee`, which fails on the build before). And
+`TexRegLayout::read` reads a register stripped and lowercased, as `Reading::bindsRole` compares it. Epoch 24 found that
+split still too coarse, in three shapes now pinned by tests: the state after a call was ONE value per part (a must over
+every callee's return), so a callee that binds followed by one that draws lost its call; a callee called twice from one
+part took its entry state from the first call only, so it took a call inside itself that the second `run =` ran again
+(two calls on one generation, undoing each other); and a callee of two callers, one serving its own binding, was
+entered served, so the other caller's generation reached its draw unserved. Each call now has its own return state
+(`returnAfter[part][i]`, over the ends of THAT callee), a callee is entered live only when every `run =` reaching it is
+live, and where one is live into a callee entered served the addition goes just before that `run =`. Epoch 25: only
+where the callee DRAWS (or hands back) what the caller bound -- a `passes` may-analysis, the callee's first event before a
+rebind or a covered call being a draw -- or a callee that rebinds first got a second, undoing call; where a part filter
+rejects the `run =`, the latest allowed position after the segment's last event; and `pathEndOnlyWhenUndelimited` counts
+a callee's draws in this mode too, as in the others. Left as a limit: a list that calls ITSELF (or two that call each
+other) gets no addition -- no fixed position runs once per depth. Epoch 26 found one OLDER than this refactor, a shape real
+skin mods have: `ps-t0 = A`, the mod's own `run = ORFix`, then `if $y == 1` / `ps-t0 = Z` / `endif` and the draw -- the
+must-analysis lost the branch's generation where the branches rejoin (the draw is entered served by the other path), so
+`Z` drew with no fix call. A part still live at its end where every way on is entered served and still draws it
+(`joinsServed`; through a list's return too) takes the addition at its end, inside the branch; a live way on, or one that
+rebinds first, leaves it alone (no position serves both paths). `pathEndOnlyWhenUndelimited` is read per PATH now, in
+every mode (`delimitedParts`, a may-analysis; a branch running a list that draws no longer stops the `else` beside it
+from taking its call), and with no invalidator registers a call the part filter rejects at a `run =` is not moved back
+in front of the binding it serves. Proving the callee-branch case found three paths the CALL GRAPH had never had
+(`IniSectionGraph::computeSectionFlow`, bound): a callee path that skips a trailing `if` returns to its callers, the part
+after a leading `if` is a root's entry, and a callee a path can run NONE of (an `if` / `else if` chain with no `else`)
+gives its calling part an edge from its entry to its own return. **That last edge moved every merged master in the sweep
+on the first build** (25 folders: PerPath read it as a way out of the clean region and put NNFix / ORFix after `run =
+CommandList...`, behind every branch's draw) while all 3216 unit tests and every list-vs-compiled run stayed green -- both
+sides moved together. PerPath now ignores that edge, as it did before it existed. The trailing-`if` return then moved Citlali's ORFix from
+inside her `if vs != ...` gate to before it (onto the outline path, which draws nothing): a successor left dirty only
+by the OTHER paths joining it no longer pulls the addition forward unless the path leaving through it still draws
+(`delimitsAhead`, a forward may-analysis) -- and only where the node has a CLEAN way on to carry its path: the first
+build of that rule took the call out of Ayaka9 / Ayaka10's `handling = skip` branches, whose only way on is back to a
+caller the drawing branches made dirty (test `test_edit_perPath_aSkipBranchBesideDrawingBranches_servedInTheSkipBranch`).
+Still open and older: a ROOT part in
+`ends` that has successors (a path skipping a root's trailing `if`) is not a path end, so a generation live there gets
+no addition. Epoch 27 found PerPath still reading a part that calls INTO the graph as one node, the way PerBindingGeneration
+did before epoch 23: a draw after the `run =` made the whole callee look drawn-before (a callee branch that binds and
+draws took no call), and where the caller itself had to take the call -- its callee dirty, as the part after a leading
+`if` is since epoch 26 -- it went at the caller's END, after the `run =`, behind every draw of the callee. Such a part is
+split at its first internal call now (`firstCall`: delimiters before it on the entry node, after it on the exit node, and
+an exit holding one takes the call before it), and a caller taking the call takes it before that `run =` (tests
+`test_edit_perPath_drawAfterACallWithNoCondition_servedInTheCallee`, `..._callerServesBothEntriesOfItsCallee_beforeTheCall`,
+`..._secondCallerOfADirtyList_servedBeforeItsCall`). A root after its section's leading `if` is no longer clean on the
+path through the `if` (`..._rootAfterALeadingIf_notServedTwice`: it took a second call there). `buildPartPredecessorGraph`
+(which `RegSurroundedAdd`, TexFx's placement, reads) takes a callee's entries from `SectionFlow::entries` too, so the two
+flow models agree, and `IniSectionGraph.SectionFlow` is a bound class. Written down as PerPath's limit, never doubled: a
+path that skips a whole callee (an `if` chain with no `else`) or a root's leading `if`, and then draws, takes no call --
+every position serving it also serves a path that already took one. Epoch 28 found that split one call too coarse,
+the same way epoch 23 found PerBindingGeneration's: the call graph puts every callee of one part IN PARALLEL, so a draw
+between two calls (`run = A` drawing nothing, `drawindexed`, `run = B` binding and drawing) went to B, after the draw,
+and two lists that both draw (or one list called twice) each took a call on one path. PerPath's unit is now a STEP:
+a part is cut at EVERY `run =` into a list of the graph, its steps run in order with each callee between (a callee's
+last parts return into the step after its call), and a `run =` outside the graph cuts nothing -- which also retired
+the special cases for an external call's return (the exit-follows-entry rule, the unseen-predecessor skip, the
+`regionIsBare` pass). A step the part filter refuses takes no addition AND covers nothing (it used to count as served).
+Tests `test_edit_perPath_drawBetweenTwoCalls_servedBeforeTheDraw`, `..._twoListsThatBothDraw_servedOnce`,
+`..._listCalledTwice_servedOnceBeforeTheFirstCall`, each failing on the build before. The compiled classic fixer
+passed `pathEndOnlyWhenUndelimited = true` to PerPath, which ignores it; it passes `false` now. Epoch 29 found two more.
+A step the part filter refused made the list it calls look unserved, so the list took a call that the OTHER caller's
+path had already taken (two on one path): `covered` is a MAY-analysis now, and a step SOME path reaches with the
+addition placed takes none -- which also stops a list that calls itself from taking one per depth (it takes none, the
+PerBindingGeneration limit). And a list that only BINDS, called before and after a draw, pulled the call in front of its
+first `run =` (its entry looked dirty through the second call): a `run =` into a list no path through which delimits
+is a plain line now, not a cut. Tests `..._callerRefusedByTheFilter_otherCallerServedOnce`,
+`..._bindingListCalledAroundADraw_servedAfterTheFirstCall`, `..._listThatCallsItself_notServedTwice`, each failing on
+the build before; `..._skippableListThenADraw_skipPathTakesNone` pins a limit. PerPath's three no-addition shapes are
+in `RegDelimitedAdd`'s class doc: a skippable callee (or a root's leading `if`) followed by a draw, a root that is also a
+`run` target, and a list that calls itself. Epoch 30 found the may-covered rule non-local: a list called from inside one root's
+skippable `if` (that root's header serves both its paths) and from a second root left the second root's draw with NO call,
+though it was fixed alone. A step that would take the addition but is covered on only some paths now hands it back to
+each step leading into it that no path has served, which takes it at its end -- before its `run =` (test
+`..._listSharedWithASkippableCaller_otherCallerServedBeforeItsCall`, failing on the build before); the same rule gives
+a self-calling list's outside caller its one call. And rule 3 places by DRAWS: a part before an `if` with no `else`,
+inline or as a called list's first line, serves both paths and takes the call before the branch's binding
+(`..._inlineIfThenADraw_servedBeforeTheIf`, `..._listWithALineBeforeItsIf_servedBeforeTheIf` pin it); only a list a path
+can run none of refuses that position, for merged masters. Reading bindings there (Z3 on the branches' conditions) is
+open. The same epoch moved literals onto the API: `TexRegLayout::plainFree()` (it replaced `GIMIClassicParser::PlainFree`),
+`TemplateFixer::faceDiffuseReg()` (`Table::faceReg`'s default; four rows no longer spell it), and
+`BaseIniGraphGroupEdit::named` (each list aliases it, where each defined a lambda); `GraphCreate`'s two ways of writing
+sections share one `addGraphOf`, and the lists no longer pass `pathEndOnlyWhenUndelimited`, which PerPath ignores.
+Epoch 31 fuzzed PerPath (about 1,450 random graphs, every path enumerated) and found no double or late call. It found a
+naming trap instead: **`GraphCollect`'s own `name` WAS the variable its rows are filed in**, shadowing the step name every
+other edit has, so naming a collect step (`named`, or `.name =`) silently moved its rows to another variable, and the
+lists could not name theirs as the compiled lists do. The variable is `GraphCollect::into` now (constructor argument
+`into`, as `GraphVarApply`'s), and the step's `name` defaults to it; each list's parser collect is `named("collect", ...)`
+as the compiled parser's. Also from that epoch: the parser's three sets of step helpers are one `decision` /
+`groupZeroEdit` pair, the eight steps named after the fact are one `filter(name, ...)` each, the face swap is one
+`faceSwap(faceReg)` for both fixer lists, a draw is any of `IniKeywords::DrawCommands` (`drawUse`, the `targetDraws`
+collects), and `IbSplitGroupResource::split` gives none for an index buffer it cannot read (an empty one is written and
+counts as fixed).
+Epoch 32 found no correctness bug. Its tidy-ups: the step name follows `into` only through the CONSTRUCTOR (setting
+`into` later leaves the name), so the WWMI and ZZMI parsers pass it there and their collects are named steps now (they
+were `""`, which a `withList` rewrite could not find); and every "is this a draw" reads `DrawCommands` -- `meshKeys`,
+`notUnneeded` (compiled and the five classic lists, `drawsOf`) and the outline gate (Citlali's list too) -- where they
+had listed `drawindexed` and `draw` by hand.
+Epoch 33 found the same hand list twice more, both on the binding skins' path, which no list mirrors and so no list A/B
+can see: `bindingParser`'s `notUnneeded` (`drawindexed` and a literal `"draw"`) and `GIMITemplateParser::targetsBindSomething`
+(an older copy of `meshKeys()`). Both read `DrawCommands` / `meshKeys()` now, as does `IniParseData`'s draw test (it was
+`startsWith("draw")`). **Before calling a rule unified, grep for its literals (`"draw"`, `DrawIndexed`) over every
+parser, not only the ones a list mirrors.** And the Python `GraphCollect` now goes through the C++ constructor for
+`into`, so the naming rule has one source and `core/tests/GraphCollect_States_test.cpp` checks it in C++ (it links with
+the Compressonator libs and `ole32.lib` on top of the memory recipe).
+Epoch 34 found three more rules spelled twice, all between the classic classes and the forward (`bindingParser` /
+`GIMIComponentFixer`) path. **Is this a TexFx call** is one test everywhere now: the value, stripped, STARTS with
+`CommandList\TexFx\`, ignoring case, as 3DMigoto reads a `run =` path (it had been a substring test in one place and a
+lowercase prefix in another; the whole-file test reads `run =` lines with it, not the file's raw text, so a comment no
+longer counts). Epoch 35 gave both their final homes, `TexFxLayout::isCall` / `calledIn` (below). **Does this `.ini`
+bind her position buffer** is the classifier's in every parser (`GIMITemplateParser::bindsPosition` /
+`siblingBindsPosition` are gone; it is `GIMISectionClassifier::bindsPosition` since epoch 35). And a TexFx guard's three lines are
+`TemplateFixer::texFxGuardKeys` (bound as `GIMIFixer.texFxGuardKeys`), which the classic step, the component fixer and
+the four skin lists all read.
+Epoch 35 settled where each of those lives. **The TexFx tests are `TexFxLayout`'s** (bound): `isCall(value)` is the
+one prefix test, which `TexFxLayout::retarget` uses too (it had its own copy, and the two disagreed on a bare
+`CommandList\TexFx\`, which names no command list and is no call now), and `calledIn(ini)` is the whole-file test.
+**"The mod calls TexFx" is ONE scope, the whole file**: the classic `texFxGuards` step and the four skin lists read
+`calledIn(ini)` where they had read only the rows the objects reach -- a pending TexFx request is left by ANY draw, and a
+guard written for a request nobody made costs nothing. Measured: no output moved on the sweep or the lists.
+`TemplateFixer::isTexFxCall` / `iniCallsTexFx` are gone. **"Does this file bind her position buffer" is
+`GIMISectionClassifier::bindsPosition(ini)`** (bound), which the three C++ copies and thirteen list lambdas of
+`bindsBuffer(ini, "position", "vb0")` became. `meshKeys` moved down into `GIMITemplateParser` (the base class had
+included its derived class for it; `GIMIClassicParser.meshKeys` in Python is the same function). Not changed, though a
+review asked: the `bindingParser`'s `readAdoptions` checks `bindsPosition` itself because it walks the linked files
+itself rather than through `IniFile::adoptions` -- a second adoption walk, open, and it differs from `adoptions` in not
+skipping a sibling that binds the buffers itself.
+
+Epoch 37 (review 36's findings) finished both rules. **"A linked `.ini` binds her position buffer" is
+`GIMISectionClassifier::linkedBindsPosition(ini)`** (bound): the `notSiblingSupplied` steps of both classic parsers, the
+`linkedBuffers` decision and the thirteen lists had each spelled `any_of(ini.linkedInis(), bindsPosition)`. **"The mod
+binds some of her mesh" is `GIMITemplateParser::bindsMesh(rows, objs)`** (bound on `GIMIClassicParser`): any object of
+`objs` with a row at a `meshKeys()` key -- the `drawsMesh` filter, the `bindsMesh` decision and every list. The component
+fixer's `calledIn` call is null-guarded, the `meshKeys` / `calledIn` docs state the contract (not their callers, not
+"sections": `calledIn` scans every line of the file's text), and the five stale `*_8h.xml` header pages were re-spliced --
+`doxygenSplice.py --apply` takes a header's name (`TexFxLayout.h`) as well as a class, and a class splice does not bring
+its header along. No output moved.
+
+Epoch 38 (review 37's findings) retired the last "draws her mesh" rule. `bindingParser` still asked
+`GIMITemplateParser::drawsMesh(templates)` / `siblingDrawsMesh()` -- a section on one of her non-texture hashes binding
+`ib`, `vb0` or `vb1` -- where every other parser asks the classifier's `bindsPosition` / `linkedBindsPosition`. **Measured
+before replacing it** (a logging build over 62 real mods of the eight characters, 410 decisions): the two never disagreed
+one way, and 138 times the other -- 18 merged masters, whose override binds nothing but `run =`, which the old rule did
+not follow. Replaced (reading a linked file's recolours, and `nothingToRemap`'s sibling test), the same 62 mods were
+SAME, so `drawsMesh`, `siblingDrawsMesh` and the parser's `linkedInis()` wrapper are deleted. **The sweep corpus has no
+forward-direction mod of those eight characters** (its `C:/AGSynthGI/<Char>*` lines are MISSING), so the binding parser
+is exercised only by the real mods under `Importer/GIMI` -- run them (`realFwd`-style corpus) for any change to it.
+`targetsBindSomething` stays: it asks whether a file binds ANYTHING (a texture register too), a different question.
+And a `def` whose signature names a type bound LATER in `bindings.cpp` freezes as `Sequence[..., ...]` in the stub:
+`GIMIClassicParser.bindsMesh` moved into `initCppGIMIClassicParserRows`, and `initCppRegBranchAdd` runs after
+`initCppGraphCollect` (its `perBranch*` rows had the same garbled signature).
+
+Epoch 39 (review 38's findings) finished that stub trap: `GIMISectionClassifier.bindsBuffer` / `bindsPosition` /
+`linkedBindsPosition` and `TexFxLayout.calledIn` still read `ini: ...`, because their classes are bound before `IniFile`.
+They are defined in two late init functions now (`initCppGIMISectionClassifierLate`, `initCppTexFxLayoutLate`), called
+after `initCppIniFile` beside `initCppModTypeLateBindings` -- **grep a fresh stub for `: ...` after any binding change**,
+which is how all of these were found. That grep still finds 48 more, older (2026-12-01: `WWMIFixerConfig` 12,
+`IniParseData` 10, `GIMIClassicFixer` 6, `WWMIParserConfig` 6, `GIMIComponentFixerConfig` 5, eight classes one or two
+each) -- `[...]` in a list or `Callable` is the same trap. The binding parser lost its private `bindsPosition` wrapper (it calls
+`classifier_->bindsPosition` as it already called `linkedBindsPosition`); the classic `notSiblingSupplied` compares
+`ModObj`s (`BLEND` / `POSITION` / `TEXCOORD`) as its list does rather than object-name strings; the five classic lists
+build `MESH` once, as the compiled parser and the skin lists do; and the parser's own tests moved to
+`test_GIMIClassicParser.py` (`GIMIClassicParserTest`, with `GIMIClassicParserComponentsTest`), registered in
+`UnitTester/Tests/__init__.py`.
+
+Epoch 40 (review 39's findings) cleared that trap from the GI classes: a fresh stub's `def` lines with `...` in them went
+from 74 to 56, and none of the 56 is in a GI class. Each moved def is in a late function of its own file, called after the
+types it names -- `initCppGIMICharBuildersLate` (it replaced `initCppGIMIClassicFixerPushes`: the classic fixer's
+`Component.pushAway`, `TexEdit` / `TexAdd` constructors, `Table.bands` / `diffuseEdits`, `GIMISteps.parsedResource`,
+`TexRegLayout.readRows`), `initCppGIMIComponentBuildersLate` (it replaced `initCppTexFxLayoutLate`: the component
+config's `pushAway`, `lightMapEdit`, `flatNormal`), `initCppGIMIParserLate` (`textureOverrides`) and
+`initCppIParseResultLate` (`fileInto`, right after `initCppIniParseData`); `GIMIClassicParser.Toggled` is bound after
+`GIMISteps`, whose `Recolour` it holds. The count is of `def` lines matching `: ...`, `-> ...`, `[...]` or `[[...]`.
+`TexAdd.creator` is readable. **The five classic lists' `notUnneeded` is the compiled one's algebra now**: a Python
+`True` / `False` mixed with predicates through five hand-written helpers (`anyOf`, `both`, `either`, `negate`, `holds`)
+became one `anyOf` over `Z3Predicate.falseValue` / `trueValue` and the predicates' own `|`, `&`, `~` and `isSatisfiable`
+-- which needed the file's own context from Python, so `IniFile.z3Ctx` is bound (`IniFile::getZ3Ctx`; a constant of
+another context does not combine with a row's condition). The binding parser names its shared objects with the file's
+`IbObj` / `BlendObj` / `PositionObj` / `TexcoordObj`, which the classic parser reads too (epoch 43). Still
+open, the maintainer's call: "the condition any of these rows holds under" is written twice in C++ and five times in
+Python, and one bound `GraphCollect` function would make it one.
+
+Epoch 41 (review 40's findings): **the thirteen GI lists build in the file's own context** -- `Z3 = iniFile.z3Ctx` in
+`makeParser` and `makeFixer` (a fixer reads its file as `parser.iniFile`), as the compiled parser
+(`ctx->z3Ctx()`) and fixer (`iniFile->getZ3Ctx()`) do. The module-global `Z3 = FRB.Z3Context()` they kept "to outlive
+every section" is gone: the file's context lives as long as the file, which holds the sections, and the lists' conditions
+no longer pass through `IfPredPart::reparent` to meet the rows' own. The WuWa lists (`lynaeList.py`, `sanhuaList.py`,
+`changliList.py`, `editList.py`) still keep their own. Every field of the classic fixer's table entries reads back from
+Python: `TexEdit.filter` / `check` and `RegRef.check` are properties (a filter through `toTexFilter` /
+`fromPyRefFunction`, so the original Python callable comes back and an edit is handed the texture itself), and
+`Table.diffuseEdits` converts its filters the same way -- `def_readwrite` had used pybind11's own `std::function`
+conversion, which the component config's `diffuseEdits` note says hands a Python filter a COPY of the texture. The
+classic parser's hash tables name `IbObj` ... `OtherObj` rather than spelling `{"", "ib"}` beside them.
+
+Epoch 42 (review 41's findings): `TexEdit.check` and `RegRef.check` go through `toPyRefFunction` / `fromPyRefFunction`
+too, constructors included, so the Python callable itself reads back (`edit.check is RegValChecks.isDiffuse`) and the stub
+types them `Callable[[str], bool] | None` rather than `Any` -- pybind11's own `std::function` caster hands back a NEW
+wrapper on every read. A check from Python is then called through Python, as a filter is; the compiled tables' checks
+are C++ and never are. `TexEdit.filter` and `Table.diffuseEdits` read back as `Callable`, not `Optional`: none can be set
+to `None`. The classic parser names its hash-only objects in ONE file-level table, `HashOnlyObjs` (the shared objects
+and `FaceObj`), which both parsers read -- they had each written the same six entries. The classic lists read their
+file as `parser.iniFile`, as the skin lists do, not the private `_iniFile`.
+
+Epoch 43 (review 42's findings): **the names of the objects every GI character shares are API constants**,
+`GIMISteps::IbObj` / `BlendObj` / `PositionObj` / `TexcoordObj` / `OtherObj` / `FaceObj`, with `BufferObjs` (the four
+buffers, in order) and `SharedObjs` (all six), bound as `FRB.GIMISteps.*`. The classic fixer, both parsers, the table's
+`hiddenObjs` default and all thirteen lists read them where each had spelled `"ib"`, `"face"` ... (the fixer alone had
+the face's name in nine places). A role (`"ib"` as what a file IS), a resource type (`BufReplace(..., "ib")`) and a hash
+type (`hashes.get([..., "ib"])`) are different names that happen to be spelled alike, and stay literal. The classic
+parser's local copies (`IB`, `BLEND`, ... `FACE`) and the lambda captures they needed are gone: its steps read the
+file-level `IbObj` ... `FaceObj`. The classic lists reference the face's download at `FRB.GIMIFixer.faceLightMapReg()`,
+as the compiled parser does. The fixer's step table (header and docstring) lists `faceRows`, `faceMoves` and
+`reflectionKeys`, and says `faceSwap` runs only where `faceMoves` finds the face in the older order. A check now has a
+test that it survives a `RegRemapRule` tuple and `Table.removeRegs` / `remapRegs` (`test_RegRef_checkSurvivesARuleAndTheTable`).
+**A `static inline` constant copied into a file-level object is safe only where its header comes first** (C++'s partial
+ordering of inline variables): the parser's `const ModObj IbObj("", GIMISteps::IbObj)` is, a row TABLE built during
+another file's static initialisation would not be -- the rows are built in functions, so `hiddenObjs`' default is.
+
+Epoch 44 (review 43's findings, and the end of the review loop): **the six skin lists' last `"face"` literal is
+`FACE[1]`, and the Lumine and Aether lists rename the face as the compiled fix always does** (`renames` lists `Face`
+on every skin); their A/B had matched only because those two tables carry no face today, so it was a gap no check
+could see. **Amber's, Mona's and Ayaka's `firstIndex` is the compiled step now** (Keqing's list already was): a
+`RegNewVals` of each drawn object's target index inside its source window (`GIMIObjPartFilter`), where it had been a
+`RegAssetRemap` over every object -- which would have written `HashNotFound` into a shared section's
+`match_first_index` the index table lacks, and remapped a face or texture override's, where the compiled fix leaves
+both; no test mod writes one there. The step table's `split` row is aligned again (an epoch-43 edit had broken the RST) and `SharedObjs`' C++
+doc reads as its Python one. **Why it stopped here (the maintainer, 2026-12-02, after 11 epochs on a 3-4 estimate):** a
+reviewer asked for anything wrong always finds something, and fixing every SUGGESTION each epoch grew the surface the
+next review read -- epoch 43 found no correctness bug, only naming and doc polish. So a review now reports only
+behaviour bugs, list-vs-compiled divergences and docs that are WRONG, and a clean review at that bar ends the loop.
+Run only the checks a change can reach: epoch 44 changed lists and comments, so it ran lists-vs-compiled and spliced
+`core/xml`, with no rebuild or sweep. **The polish backlog, for the maintainer to choose from (not defects):** a bound
+`GIMISteps` table of hash type -> shared object (written in the C++ parser and again in all thirteen lists'
+`HASH_OBJECTS`), with the hash-key literals (`IbHashKey`, `tex_face_diffuse`) the fixer and parser both spell;
+`GIMIComponentFixer.cpp` and Raiden's parser / fixer reading the `GIMISteps` constants; one name for the rename step
+(`rename` on the classic path, `renames` on the skin path, so a `withList` filter by name differs) and for the position
+/ texcoord copies; a constant for buffers + `other`; the fixer's local `SharedObjs` alias; the skin path's ~30 step names
+documented; `faceSwap`'s row naming `Table::faceReg` rather than `ps-t1`; `File::obj`'s doc mentioning a skin's slot
+objects; and `texFilterOf` returning `None` rather than throwing on a state Python cannot reach.
+
+**CITLALI, LUMINE AND AETHER ARE ON THE CLASSIC CLASSES TOO (2026-11-25): ALL EIGHT SKINS RUN ONE LIST.**
+`citlaliWhisperofStarsList.py`, `lumineHeavenList.py` and `aetherHeavenList.py` are the shared list with their data, and
+their C++ rows run `GIMIClassicParser::componentParser` / `GIMIClassicFixer::fixer`. What they needed, each a step present
+in every list (empty data makes it do nothing), and two general pieces of API the maintainer chose:
+
+* **A slot kept out of the target's outline pass** (`NOT_OUTLINED` / `GIMIClassicFixer::Table::notOutlined`; Citlali's dress,
+  Body B and C): each of its draws is wrapped WHERE IT STANDS in `if vs != ` `IniKeywords::ORFixOutlineFilter`
+  (`RegIfTemplateAdd`'s `Position::AroundKey`, one edit per draw key over an empty `if` block, 2026-11-28), in EVERY
+  section of the slot (`everySection`): a merged master draws inside the `CommandList`s its sections call, and the roots-only
+  first version gated none of them, list and compiled alike (review epoch 19, `CitlaliWhisperofStarsMerged`). Its key is
+  matched stripped and without regard to case, as 3DMigoto reads one. The first
+  version collected the draws and wrote them back at the BOTTOM under their own `if` -- review epoch 18 found that a
+  section rebinding a texture between two draws then drew both with the last binding, the same in list and compiled. The API
+  piece: **3DMigoto's shader operands** (`vs`, `ps`, `cs`, `ds`, `gs`, `hs`) are variables of the `.ini` predicate grammar
+  now (`IfPredTokenizer::shaderOperands`, read by the tokenizer and written back by `Z3IfPredGenerator`), so
+  `IfPredPart::getLogicQuery(ParseContext("vs != 037730.0"), z3)` is a predicate; it was `None` before, and a mod's own
+  `if vs == ...` section had no query. The old merge fixer wrote the condition as text.
+* **A slot split by a texture** (`SPLITS` / `GIMIClassicFixer::Slot::splitFrom`, `splitRole`, `splitRanges`; Lumine's and
+  Aether's main Head, hair to the head and cloth to the body): a `GraphCopy` of the slot (renamed after the split slot), then
+  ONE `ResGroupCollect` per half over the slot's index buffer, its component's texcoord and the slot's light map, built by
+  the new **`IbSplitGroupResource`** (`IbSplitConfig`: the ranges, the texcoord layout, which half; C++
+  `IbSplitGroupResBuilder`). A split is two groups, one writing the taken triangles and one the rest -- a `BufReplace` of
+  kind `ib` cannot tell two halves of one source apart. Each half keeps EVERY triangle in its place, the other half's
+  written degenerate (first index three times), so the mod's own draws -- toggled ranges included -- hold for both halves
+  (2026-11-28). The first version dropped the mod's draws and drew each half whole, so a mod toggling parts of the Head
+  drew both parts always (review epoch 18, `LumineHeavenRanges`). On LumineHeaven's identity mod the halves are 4478 and 14569 triangles, the old
+  fixer's exact split.
+* **A face not carried** (`FACE_REG = ""` / `Table::faceReg` empty; Lumine and Aether draw different face meshes from their
+  skins): `faceStays` holds, so the mod's own face section stays as written.
+* **`PUSH_AWAY` / `SPLIT_GROUPS`** (`Component::pushAway` / `splitGroups`; Aether's drape and coat): each component's merge
+  input takes them (`VGMergeComponentFiles.pushAway` and `VGMergeComponentSpec.splitGroups`, bound now).
+
+Traps: a resource id is `(group, component, name)` -- `(0, *slot, kind)` is a 4-tuple and the collect silently bound
+nothing; a member typed in a binding registered LATER in `bindings.cpp` (`VGPushAway` for `Component.pushAway`) reads
+`list[...]` in the stub -- bind it in the file's late init function, called after the types it names (`initCppGIMICharBuildersLate`); and a header changed WHILE a build
+runs leaves objects of two `Table` layouts in one `.pyd`, which segfaults every list -- rebuild after the edit.
+
+Checked: every skin list against the compiled fix, 258 of 258 runs identical (the three new skins' 54 folders in normal,
+disabled and always; the five earlier skins' 96 in normal); the 291-folder sweep against the build before: 232 SAME, the
+59 that moved all Citlali / Lumine / Aether. Against the OLD merge fix by draws (`fixDrawTable.py`): the same split halves
+and members, and on the identity mods of Aether and Citlali byte-identical merged blend / position / texcoord (the pushes,
+shared groups and ground offsets carried exactly); every other difference is a known kind -- the old fix draws each merged
+ib whole, binds a copy's ib declared only in the mod's own file with downloads off (`NOIB`), or leaves a slot unsplit when
+its light map is a recolour or a plain-layout file. Unit Tester 3166 OK. Lists 519 -> 569 code lines (the outline and split
+steps).
+
+**`makeGIMIMergeFixer` / `GIMIMergeFixerConfig` and `GIMIComponentParser` are DELETED (2026-11-25, the maintainer's
+go-ahead)**, with their bindings, their unit tests, the seven per-pair reverse prototypes (`*FromHeavenFix.py`,
+`citlaliFromWhisperFix.py`, `charlotteFromHurlockFix.py`, `yaoyaoFromBambooFix.py`, `neuvilletteFromMelusentFix.py`,
+`adventureToBennettFix.py`) and the four `ab*Rev.py` oracles that ran them; `abAether.py` lost `--reverse`. Every older
+note naming them describes deleted code. Where their fields went: `Slot::splitFrom` / `splitBands` ->
+`GIMIClassicFixer::Slot::splitFrom` / `splitRanges`; `Component::positionOffset` / `positionOffsetFade` ->
+`Component::offset`; `pushAway`, `splitGroups`, `texcoordStride` -> the same names on `GIMIClassicFixer::Component`;
+`faceReg`, `diffuseEdits`, `sideMeshes` -> `GIMIClassicFixer::Table`; the parser's `Table` -> `GIMIClassicParser::Table`
+through `GIMIClassicParser::componentParser`. The reverse direction of every skin is checked against its list
+(`listAB.py`). The forward `makeGIMIComponentFixer` stays: rows still use it.
+
+## A SKIN MOD THAT BINDS A COMPONENT IN SOME BRANCHES ONLY: `FillMissingElse` and `IniFile::variableBounds` (2026-12-13)
+
+**And the draw the `else` adds needs its textures bound:** `notSelfBound` judges a slot over the states it draws in AFTER the
+fix, including where the `else` adds the game `ib`. Without that, the added coat in a copy `.ini` inherited textures another
+draw's `ORFix` had already re-slotted, a second `ORFix` undid them, and the coat rendered yellow. See RemapFixerShape.md's
+"an `else` that adds a draw must bind its textures".
+
+A merged skin mod may draw a component's buffers in some branches of a `$swapvar` chain and leave the others to the
+game (NeuvilletteMelusentSynthMerged: the coat only under `$swapvar == 1`). The merge's download fetch used to fill
+only where the mod draws, so variant 1 lost its coat; `RegFillMissingMode::FillMissingElse` now adds an `else` holding
+the download, but only where the parser's `modDraws` variable says the mod draws -- and `modDraws` is ANDed with
+`IniFile::variableBounds()`, the values the file ever writes to its variables (`[Constants]`, key cycles, literal
+assignments; ranges for runs of three or more values, equalities otherwise, from `Z3Predicate::valuesOf`). Without
+that bound an `else` lands in states the game never enters (`!($swapvar == 0) && ... && !($swapvar == 11)` on
+BennettAdventure1), which renders nothing different but adds resource sections and downloads. A variable written by a
+non-literal (`$x = $x + 1`), or read from another namespace, gets no bound, so the `else` is still added there. The
+design and its measurements are in [RemapFixerShape.md](../Design/RemapFixerShape.md).
+
+## THE SKIN PARSER IS ONE LIST TOO: `GIMIComponentParser` (2026-11-18)
+
+`makeGIMIComponentParser` and `GIMIComponentParserConfig` are gone. The parser of a GI skin of several components (the
+eight sources of `makeGIMIMergeFixer`: YelanTranquil, BennettAdventure, CharlotteHurlock, CitlaliWhisperofStars,
+NeuvilletteMelusent, YaoyaoBamboo, LumineHeaven, AetherHeaven) is `GIMIComponentParser::parser(table, rewrite)` over a
+`GIMIComponentParser::Table` -- the old config's fields, unchanged, so the eight rows changed only their type names. It
+classifies as before (one classifier per component, a slot by the component's ib hash and its literal index), then runs
+ONE list: `readRecolours`, `readAdoptions`, `adopt`, `everyFile`, `notRecoloured`, `byName` (present only with
+`Table::downloadsByName`), `noRecolours`, `remappable`, `noFiles`, `notUndrawn`, with downloads on `invent`, `fill`,
+`downloads`, then `bindRecolours`, `declareRefs`, `skipGameDraw`, `raiseVertexLimit`. **The last four come AFTER the
+files are referenced, as in `bindingParser`**: the old path added its downloads before it bound recolours, so a recolour
+sits ABOVE the download lines and is bound on an invented section too, and the component IB / vertex-limit sections find
+their owner among the invented slots (a recolour-only `tex.ini`); put first, the sweep moved 15 skin folders. It files the same contract as the
+classic parser (`GIMISteps`' `DownloadsVar`, `RefsVar`, `RecoloursVar`, `AdoptedVar` -- an `Adoption` names its
+`component` now) plus `IniParseData::hasRemappableContent` / `isUndrawn`, which the merge reads. The download records are
+`GIMIClassicParser::File`s with `component` set. The old `GIMITemplateParser` download machinery (`this->downloads`,
+`getDownloads` / `addDownloads`, a parser writing sections INTO the `.ini`) is no longer used by any GI parser of a list.
+
+**What the merge fixer had to learn, and it is the component fixer's shape:** `GIMISteps::declareDownloads` first in its
+list (and in the watcher's), a resource looked up through `GIMISteps::parsedResource` when the `.ini` does not declare it,
+and its section walk reads every ROOT the parser's graphs hold that the `.ini` does not -- an adopted slot, an invented
+section -- after the `.ini`'s own (`graphRoots_`, the component fixer's `adoptedRoots_` generalised). So the parser
+invents with `GraphCreate` + `SectionText` like the classic list, and nothing a parser makes is put in the `.ini`.
+
+**ONE RESOURCE, ONE DECLARATION.** A slot with no textures of its own downloads its DONOR's (Bangs A borrows Body A's), and
+the donor's download has the donor slot's own name: `...BodyADiffuseRemapDL` is Body A's record AND Bangs A's. Deduped by
+name, the record kept was Body A's, which the mod's own Body A texture never references -- nothing was collected and the
+borrowing slots' lines dangled (every skin folder of the sweep). `declareDownloads` now makes one collect per RESOURCE over
+every object a record names, one `FileDownloadCreate`, declared only where something references it; a classic character
+never has two records for one resource, so its output cannot move. **The first version of that grouping kept pointers
+into `cond ? std::vector<Download>{} : *downloads` -- a temporary COPY -- and declared nothing for anyone, classic
+characters included.** A synthetic classic mod with one texture removed from its own section (so the fill lands in an
+existing section, not an invented one) is what caught it; the corpus has no such classic mod, so build one when touching
+`declareDownloads`.
+
+**`RegFillMissing::bindBefore` is the old `GIMIParser::ParserConfig::drawKey` as a general cover option**: a binding
+counts as covering a root only if it comes before this key (`drawindexed`), so a slot that draws before it binds gets the
+download at its top (Citlali's gloves, boots and hat on a CitlaliWhisperofStars mod; CharlotteHurlock2's Body A, which
+binds its textures after `drawindexed`). 0 of 2715 sections in the 684-folder sweep corpus do this -- **that corpus holds
+no real skin mod**, which is why the skin corpus (the eight skins' synthetic folders plus every real skin mod under
+`Importer/GIMI`) has to be swept too. **And a cover re-tested the register itself** (`addCover` / `addBottomCover`
+returned early when every root bound it somewhere), so the first version filled nothing; `coverDecided` now passes the
+caller's decision through, which without `bindBefore` is never looser than the plain test.
+
+**The acceptance test of the convenience class is `Tools/Misc/Prototypes/yelanTable.py`** (the table through
+`GIMIComponentParser.parser`, the compiled merge fixer after it); `yelanList.py` is the whole fix from the raw API since
+2026-11-18 -- see "THE MERGE FIX AS A LIST" above. A Python parser feeding the COMPILED merge fixer has to file the
+records it reads (`GIMISteps.Download` / `Ref` / `Recolour` / `Adoption`): a non-empty Python list of one of them filed
+as a variable crosses as the C++ vector the fixer reads. Three traps the first written-out parser hit: **a `GraphCollect`'s `name` WAS the variable its rows are filed in** --
+renaming the step (`step.name = "collect"`) filed them under `collect` and every rule saw no rows (the variable is
+`GraphCollect.into` since epoch 31, and `name` is only the step's); read them with `IniParseData.collected`; **a bound `GIMIParser` takes no new attributes** (`parser._kept = ...` raised inside the factory,
+and the fix was skipped with nothing logged -- keep what edits borrow in the closures); and **`listAB.py` needs
+`--processes` for a merge**: the merge names its merged buffers uniquely within a process, so the second fix of one mod in
+the same process writes `<name>_B.buf` and the compiled fix differs from itself.
+
+## A CLASSIC GI PARSER IS ONE LIST NOW: `GIMIClassicParser` (2026-11-16)
+
+`makeGIMICharParser`, `GIMICharParserConfig`, `GIMICharParser.{h,cpp}` and then `GIMIParseSteps` are gone. Every
+classic-shape GI parse row (57 functions in `core/src/data/IniParseData/<Name>/<Name>Parser.cpp`) is its table and
+nothing else:
+
+```cpp
+GIMIClassicParser::Table config{};
+config.modTypeId = ModTypeId::AmberCN;
+config.folder = "AmberCN";  config.version = "4_0";  config.prefix = "AmberCN";
+config.drawnObjs = {"head", "body"};
+config.texcoordStride = 12;
+return GIMIClassicParser::parser(config);
+```
+
+**`parser` IS THE ACCEPTANCE LISTS' SHAPE SINCE 2026-11-17; THE TWENTY-STEP LIST BELOW IS `bindingParser`.** `parser`
+builds a plain `TemplateParser` (no subclass): the default classifier with the character's names for its shared objects
+(`ib`, `blend_vb`, `position_vb`, `texcoord_vb`, `draw_vb` -> `other`, `tex_face_diffuse` -> `face`) and a hash lookup
+only among her own rows (`setHashNonVersionVals`), each texture hash type an object of its own (`("", "tex_<obj>_<role>")`,
+sorted), and ONE list -- `adoptions`, `adoptedRefs`, `adopt`, `collect`, `everyFile`, `drawsMesh`, `notRecoloured`,
+`notUndrawn`, `notSiblingSupplied`, `notUnneeded`, then with downloads on an `invent` per object, `fill` and
+`downloads` -- step for step `Tools/Misc/Prototypes/amberList.py`'s. It binds NO recolour: a texture override keeps its
+`this =`, and the fixer remaps its hash (`GIMIClassicFixer`'s `remapHashes` / `rename` reach the parser's `tex_` objects through
+`textureObjsOf`). `TemplateParser`'s `ownClassifier` / `ownStep` / `ownResEdit` / `addCommandEdit` are public for it,
+with `keepAlive` for data the steps share.
+**`bindingParser` keeps the old list for the EIGHT multi-component sources** (Aether, Bennett, Charlotte, Citlali, Lumine,
+Neuvillette, Yaoyao, Yelan): `GIMIComponentFixer` reads `RecolourOnlyVar` / `AdoptedVar` / `DownloadsVar`, and a component
+skin has only `tex_a_` / `tex_b_` hash types, so a hash remap cannot carry a recolour there. It goes when the component
+fixer carries recolours itself.
+**What moved, measured** (552 synthetic + 132 real folders, downloads on, old build against new; everything else SAME):
+the recolour shapes of every classic character (the override is no longer also bound at the object's register); a
+face whose own section is a `this =` override (HuTao7, Kaeya1, Klee5, Diluc2, Ningguang2, Rosaria2: the `ps-t1 =` copy
+of it is gone), and a face toggled in every branch (Fischl2, Kaeya2: no face download, which no branch showed); and
+CherryHutao6's `textures.ini`, a position WATCHER with recolours, which the old list drew a second downloaded vanilla
+model in -- the watcher rule (`drawsMesh` asks whether a file BINDS a mesh) keeps only its recolours. RosariaSplit
+differed once and was SAME re-run: the "before" side's downloads had failed.
+**A texture edit edits that texture's recolour too (2026-11-17), as a second visible step, not a rule.** With no recolour
+bound at a register, an `S::texEdit` on `("head", "ps-t0")` no longer reaches a mod's `hash = <her head diffuse>` /
+`this = ...` override, so each classic row writes the twin after its edits, the shape `ayakaList.py` has:
+`S::texEdit(run, objs, {"tex_head_diffuse", IniKeywords::This, "TransparentDiffuse", &makeHeadTransparent})` -- the
+texture's own object (`tex_<source object>_<role>`, the role the register holds in the parse table) at `this`, NO
+`srcObj` (claims cover drawn objects only, so a guarded twin edits nothing). Fourteen characters carry them; Arlecchino
+and AyakaSpringbloom have no texture hash types. Three traps: **a twin named like its edit makes the same graph and
+takes over its file** (Kirara's face twin, on the `face` object itself, is `OpaqueFaceRecolour`, or every Kirara mod's
+edited face file changed); **two objects sharing one texture hash both classify its override**, so CherryHuTao and
+DilucFlamme (dress diffuse = body diffuse) keep only the BODY's twin -- one texture, one recolour, one edit (DilucFlamme's
+two edits differ at alpha 125-130); and a register's role is the TABLE's, not the edit's name, though here they agree.
+Both lists now match the compiled fix on all 84 folders, downloads on and off.
+
+**Why not `GIMIParseSteps`.** Its eight step functions (`chooseDownloads`, `fillDownloads`, `bindRecolours`, ...) each
+hid several rules behind one name, and the maintainer's rule is that a parser IS a list of edits. Every row ran the
+same eight, so the list now lives ONCE, written out in `GIMIClassicParser::Parser::list()` (`GIMIClassicParser.cpp`),
+one rule per step, each named (`BaseIniGraphGroupEdit::name`):
+
+| step | kind | does |
+| --- | --- | --- |
+| `readRecolours` | decide | `RecoloursVar`; also files `NeedsModelVar`, `OwnOverridesVar` |
+| `readAdoptions` / `adopt` | decide / edit | `AdoptedVar`; each adoption's sections copied into its graph (`GraphCreate`) |
+| `everyFile` | decide | `FilesVar` = the table's files (`GIMIClassicParser::files(table)`) |
+| `notRecoloured`, `notUndrawn`, `notSiblingSupplied`, `notUnneeded` | decide | `FilesVar` -> `FilesVar`, one drop rule each |
+| `noFiles`, `noRecolours` | decide | empty for a file with nothing of the character to remap (`noCarried` went 2026-11-17) |
+| `recolourOnly` | decide | `RecolourOnlyVar` (read by the component fixer too) |
+| `invent` / `fill` | edit | a section for an object the mod has none for (`InventedVar`); `RegFillMissing` per file; `DownloadsVar` |
+| `toggledBound` | decide | `ToggledBoundVar`: each toggled recolour with the download it replaces -- read BEFORE `bindPlain` adds to the section |
+| `bindPlain` / `bindToggled` | edit | `RegIfTemplateAdd` at the top of the entry section; `RegRemove` + `RegIfTemplateAdd` under the `if` |
+| `declareRefs` | decide | `RefsVar` |
+| `skipGameDraw` / `raiseVertexLimit` | edit | for a recolour, the ib skipped and the vertex limit raised |
+
+The records are the contract with the fixer (`GIMISteps::DownloadsVar` / `RefsVar` / `RecoloursVar` /
+`AdoptedVar` / `GivenAwayVar`). **The give-away (an object a sibling `.ini` draws) is still a CLASSIFICATION rule**, filed
+in `getSectionTargets` before classifying: it decides which graphs exist. The one state left outside the variables is the
+base's `siblingRefs_` / `adoptedRefs_` (shared with the component parser's `declareSiblingRefs`). **Changing a rule** is
+a rewrite of the list: `GIMIClassicParser::parser(table, rewrite)`, in Python
+`FixRaidenBoss2.GIMIClassicParser.parser(table, lambda steps: [s for s in steps if s.name != "notUndrawn"])`.
+
+**The table.** `files(table)` writes one `File` per (object, register): per drawn object its normal map (if `objRegs`
+names one), diffuse, light map (unless in `objsWithoutLightMap`) and `ib`; the face diffuse; blend / position / texcoord.
+Old config fields, for reading older notes:
+
+| `GIMICharParserConfig` / `GIMIParseSteps::StandardFiles` field | now |
+| --- | --- |
+| `downloadCharFolder` / `downloadVersionFolder` / `downloadPrefix` | `Table::folder` / `version` / `prefix` |
+| `drawnObjs`, `texcoordStride`, `positionStride`, `blendStride`, `objsWithoutLightMap` | same names on `Table` |
+| `objDownloadRegs` (`ObjDownloadRegs`, its `coverRegs`) | `Table::objRegs` (`ObjRegs`, its `coverRegs`) |
+| `faceDownload` / `faceDownloadVersionFolder` / `faceDownloadPrefix` | `face` / `faceVersion` / `facePrefix` |
+
+**Two traps from the move.** A file-local alias named `Downloads` inside the parser class is shadowed by
+`GIMIParser::Downloads` (an `ordered_map`), and MSVC reports it as `push_back is not a member of tsl::ordered_map` -- the
+alias is `DownloadList`. And **a lambda nested inside a pybind binding lambda crashed MSVC (C1001) in
+`PyGIMICharBuilders.cpp`**: the rewrite is a named function bound with `std::bind`; do the same when adding to that file.
+
+**Checked** with downloads ON (`regressBuilds.py --download normal`, old build against new): 552 synthetic and 132 real
+folders SAME; Unit Tester 3007 OK; Integration Tester its 7 baseline `MixedModsTest` failures, no new ones. The Python
+lists (`amberList.py`, `ayakaList.py`) no longer use it: they classify in the parser and read in the fixer, the shape
+the C++ is moving to.
+
+<br>
+
 ## A WUWA REMAP NOW: WHAT THE 2026 REFACTOR LEFT YOU, AND WHAT TO DO WITH IT (2026-11-13)
 
 Read this first for any WuWa remap request: a new pair, a bug in a pair, or a game update. It is the short version
@@ -2734,7 +4104,7 @@ surprises you.
 | **dark shards or wedges in LAYERED hair** (long hair of two-sided sheets, a fringe over a fringe) that turn with the camera, while the same mod's texture and bones check out | "YAOYAO <-> YAOYAOBAMBOO", point 8. It is the outline shell of the INNER faces, drawn in front of the outer ones. Confirm with `if vs != 037730.0` around the draw (shards gone, so it is the outline), locate it with `Tools/Misc/Diagnostics/outlinePaint.py`, then fix with `Component::innerOutlineObjs`. Lowering the outline width does NOT shrink them, and that is the test that rules out "the shell sits too far out" |
 | **white cheeks** on the remap, **and on the BASE outfit too** | "The face diffuse" below (a `ps-t0` <-> `ps-t1` swap). A remap corrects the base as well; the maintainer calls this a GI 6.1 break, not the mod's fault. If the output has **no remapped face section at all**, the swap never ran: see "YAOYAO <-> YAOYAOBAMBOO", point 9 (a face hash two characters share, and the versionless lookup). Check the face in the SHOP PREVIEW at full-resolution crops over several frames, because a single frame can catch a blink |
 | **the face washes out / loses its lashes** after a remap onto (or from) a skin, the eyes themselves right | "LUMINE <-> LUMINEHEAVEN", point 2: the two characters draw DIFFERENT face meshes and a face atlas does not move between them. Compare the face-shader draws' ib hashes in both frame dumps; if they differ, carry no face (`Component::face = false`, the merge's `faceReg = ""`) |
-| **one slot's texture is wrong only on the TARGET of a merge** (dark eyes, a light map colouring a part), the mod right on its own skin | "LUMINE <-> LUMINEHEAVEN", point 5: the mod binds that slot in the GAME's register order and a per-register download doubled a role. Read the fixed `.ini`'s member block for two textures of one role; `GIMIComponentParserConfig::downloadsByName` |
+| **one slot's texture is wrong only on the TARGET of a merge** (dark eyes, a light map colouring a part), the mod right on its own skin | "LUMINE <-> LUMINEHEAVEN", point 5: the mod binds that slot in the GAME's register order and a per-register download doubled a role. Read the fixed `.ini`'s member block for two textures of one role; `GIMIComponentParser::Table::downloadsByName` |
 | a **GLOW looks wrong on the target** -- gold / orange where the source glows blue, or a glowing part DARKER than on the source | "LUMINE <-> LUMINEHEAVEN", point 7. A diffuse alpha of 255 is "glow" on most GI body shaders, and the target's shader may tint every glow its own colour. Paint the glow white on both sides to see the tint, then clear the alpha of the pixels the tint ruins AND bake the lost brightness into their colour, tapered, or bright parts clip to cyan. Then "A FIX LIBRARY DECIDES WHAT A PASS READS" for any TexFx glow, whose variant follows the section's layout |
 | the **inside of a skirt / coat** shows the OUTSIDE's texture, or black, where the source shows a pattern | "LUMINE <-> LUMINEHEAVEN", point 7: the source's shader is two-sided and textures back faces through `TEXCOORD1`. `Component::mirrorBackUV` on the mirrored layer |
 | **grey / brown polygons poking through** a coat or skirt that models its own lining | "LUMINE <-> LUMINEHEAVEN", point 4: mirrored twins landing in front of the lining. `Component::mirrorBackedReach` |
@@ -3771,8 +5141,8 @@ from the table. A one-line `std::printf` of the three sizes settled all of it in
 
 ## CitlaliWhisperofStars -> Citlali: the reverse, PROTOTYPED AS NOTHING BUT A CONFIG (2026-09-22)
 
-`Tools/Misc/Prototypes/citlaliFromWhisperFix.py` is a `GIMIComponentParserConfig` and a
-`GIMIMergeFixerConfig` handed to the bound `makeGIMIComponentParser` / `makeGIMIMergeFixer` and
+`Tools/Misc/Prototypes/citlaliFromWhisperFix.py` is a `GIMIComponentParser.Table` and a
+`GIMIMergeFixerConfig` handed to the bound `GIMIComponentParser.parser` / `makeGIMIMergeFixer` and
 registered on `CppStrategyOverrides` -- the first prototype with no hand-rolled `.ini` step at all.
 Its only custom code is the light map band move, because `MaterialBandRemapFilter` has no binding.
 Everything else it needed went into the library, each default-off (1588 files over ten mods, five
@@ -3782,7 +5152,7 @@ through the merge template, byte-identical before and after):
   every source normal map under `NNFix`. Citlali reads normal map / diffuse / light map at
   `ps-t0/1/2` under `ORFix`, the skin's own layout: `TargetLayout::NormalMap` passes it through,
   shifts a plain slot UP, and issues `ORFix`. `downloadPrefix` is bound too.
-* **`GIMIComponentParserConfig::Slot::donorNormalMap`.** A texture-borrowing slot (the Bangs, the
+* **`GIMIComponentParser::Slot::donorNormalMap`.** A texture-borrowing slot (the Bangs, the
   Eyes) downloaded its donor's diffuse and light map only, so on a normal-map target it read
   whatever normal map the game had bound.
 * **A merged member is compared with what is BOUND before it**, not with the representative's
@@ -4967,7 +6337,7 @@ redrawn since (`d298f0bc`, filed at 6.3). Prototypes: `Tools/Misc/Prototypes/lum
    LumineHeaven1's Eye binds only `ps-t1 = ...Diffuse` -- right on the skin's own 6.x eye shader, which reads the diffuse
    there. The parser saw `ps-t0` empty and downloaded the game's eye diffuse into it, so the Eye member carried TWO textures
    named a diffuse; the merge's `texRegsByName` rightly believed neither, read by position, and the mod's diffuse became the
-   light map: dark brown eyes on Lumine. `GIMIComponentParserConfig::downloadsByName` (new, off by default): when a slot's
+   light map: dark brown eyes on Lumine. `GIMIComponentParser::Table::downloadsByName` (new, off by default): when a slot's
    own section binds under names that are believed, a role it binds gets no download and a missing role whose register is
    taken is downloaded onto a free one -- the Eye now carries the mod's diffuse and the GAME's eye light map, amber again.
    Decided before `Parser::getSectionTargets` applies the downloads, off the slot's own section only (not through `run =`).
@@ -5048,7 +6418,7 @@ redrawn since (`d298f0bc`, filed at 6.3). Prototypes: `Tools/Misc/Prototypes/lum
 `YelanTranquil -> Yelan` is the **third fixer template**: `GIMIMergeFixerConfig` +
 `makeGIMIMergeFixer(config)` in `data/IniFixData/GIMIMergeFixer.{h,cpp}`, with YelanTranquil's own
 choices in `data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp` and a
-`makeGIMIComponentParser` row in `data/IniParseData/YelanTranquil/YelanTranquilParser.cpp`. One
+`GIMIComponentParser::parser` row in `data/IniParseData/YelanTranquil/YelanTranquilParser.cpp`. One
 `.ini` group out, always -- the target draws through ONE set of buffer hashes, so unlike the
 split there is nothing to write a second file for.
 
@@ -5110,7 +6480,7 @@ bindings of the same register, the download last. **The modder's face was silent
 stock one.**
 
 There is no "either register" form of a download need (`GIMIParser::getDownloads` checks one at a
-time), so `makeGIMIComponentParser` registers **no** face download at all, with a comment saying
+time), so `GIMIComponentParser::parser` registers **no** face download at all, with a comment saying
 why. Before adding a download, ask whether the register it keys on is the same in every mod of that
 character.
 
@@ -5257,7 +6627,7 @@ each looked like success on its own:
    it the section has no `hash`, which means no draw call matches it AND the merge's own file
    discovery (which walks the sections looking each one's `hash` up) cannot find it either. The
    measured symptom was four `RemapDL` resources fetched, written, referenced by nothing, and paid
-   for. `makeGIMIComponentParser` answers it from the same tables its classifiers use, exactly as
+   for. `GIMIComponentParser::parser` answers it from the same tables its classifiers use, exactly as
    `makeGIMICharParser` does.
 2. **`IniFile::fix` runs BEFORE `RemapService::fixResources`,** so nothing that needs a downloaded
    file's BYTES can measure it while the `.ini` is being written -- and the vertex count of every
@@ -5295,7 +6665,7 @@ Two consequences, each of which was shipped as a bug first:
 - **A textureless slot must be given the GAME's textures, not a sibling slot's.** The first fix
   "borrowed" the mod's own body texture for a textureless eye, which is right for exactly one mod
   and wrong for the four others -- their eye UVs address the game's eye atlas, not the mod's body
-  one. `Slot::textureDonor` in `GIMIComponentParserConfig` names where a textureless slot's
+  one. `Slot::textureDonor` in `GIMIComponentParser` names where a textureless slot's
   textures come from, and the answer is a download of the game's, not a peer.
 - **A GATE on "the mod is missing the whole component" is an over-fit.** It was built, it made the
   NSFW mod correct, and the maintainer's next two downloads broke on it anyway: a mod can HAVE the
@@ -9949,6 +11319,10 @@ geometry and hides the originals, is written by hand:
 
 - `data/IniParseData/GIMICharParser.h` — `makeGIMICharParser(GIMICharParserConfig)`
 - `data/IniFixData/GIMICharFixer.h` — `makeGIMICharFixer(GIMICharFixerConfig)`
+
+(**Both are gone** -- the parser is `GIMIClassicParser` since 2026-11-16 and the fixer `GIMIClassicFixer` since 2026-11-17; see
+the first two sections of this file. The config below is the old shape; its fields map one to one onto
+`GIMIClassicParser::Table`.)
 
 All 43 use `makeGIMICharParser`; 42 of them use `makeGIMICharFixer`, and the forty-third (Yelan)
 uses its multi-component sibling `makeGIMIComponentFixer` on the fix side while still taking the

@@ -94,7 +94,7 @@ The texture edit Jean and JeanCN both apply when remapping onto JeanSea :raw-htm
 :raw-html:`&lt;br /&gt;`
 
 Its own translation unit because both characters use it and neither owns it -- the same reason
-:cpp:func:`makeGIMICharFixer` is shared rather than copied per character
+:cpp:class:`GIMISteps` is shared rather than copied per character
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniFixData/JeanShading.h" line="32" column="5" bodyfile="include/AGRemapCore/data/IniFixData/JeanShading.h" bodystart="32" bodyend="68"/>

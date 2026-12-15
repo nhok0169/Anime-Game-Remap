@@ -22,6 +22,7 @@
 #include <utility>
 
 #include "AGRemapCore/model/buffers/InnerLayerOutline.h"
+#include "AGRemapCore/model/files/BinaryFile.h"
 #include "AGRemapCore/model/files/BlendFile.h"
 #include "AGRemapCore/model/files/IbFile.h"
 
@@ -130,6 +131,29 @@ namespace AGRemapCore {
         }
 
         return triangles;
+    }
+
+
+    VGComponentSplit VGComponentSplit::fromFiles(const std::string& blendPath, const std::vector<std::string>& ibPaths,
+                                                 std::vector<VGComponentSpec> specs,
+                                                 const std::unordered_map<std::string, std::size_t>& ibBytesPerIndex,
+                                                 const std::string& positionPath) {
+        BlendFile blendFile(blendPath);
+        auto [weights, indices] = readBlend(blendFile);
+        std::vector<Triangles> triangles;
+        for (const std::string& path : ibPaths) {
+            const auto width = ibBytesPerIndex.find(path);
+            IbFile ibFile(path, width == ibBytesPerIndex.end() ? 4 : width->second);
+            triangles.push_back(readIb(ibFile));
+        }
+
+        VGComponentSplit split(std::move(weights), std::move(indices), std::move(triangles), specs);
+        if (!positionPath.empty() && std::any_of(specs.begin(), specs.end(), [&split](const VGComponentSpec& spec) {
+                return split.needsGeometry(spec.name); })) {
+            BinaryFile positions(positionPath);
+            split.readGeometry(positions.read());
+        }
+        return split;
     }
 
 
@@ -730,7 +754,10 @@ namespace AGRemapCore {
             std::vector<std::size_t> keptIds;
             std::size_t dropped = 0;
             for (std::size_t t = 0; t < ibs_[i].size(); ++t) {
-                if (keepMask[i][t]) {
+                // a triangle naming a vertex past the blend (an index buffer of another mesh) is no triangle of it
+                const bool inBlend = std::all_of(ibs_[i][t].begin(), ibs_[i][t].end(),
+                                                 [n](unsigned long long corner) { return corner < n; });
+                if (keepMask[i][t] && inBlend) {
                     kept.push_back(ibs_[i][t]);
                     keptIds.push_back(t);
                 } else {

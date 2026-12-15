@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="namespace_a_g_remap_core_1_1_z_z_m_i_mod_objs" kind="namespace" language="C++">
+    <compoundname>AGRemapCore::ZZMIModObjs</compoundname>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_a_g_remap_core_1_1_z_z_m_i_mod_objs_1a4908d10de7b92fb5e25e54e5af38f3b9" prot="public" static="no" mutable="no">
+        <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>const std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::ZZMIModObjs::HashKinds</definition>
+        <argsstring></argsstring>
+        <name>HashKinds</name>
+        <qualifiedname>AGRemapCore::ZZMIModObjs::HashKinds</qualifiedname>
+        <initializer>                               = {
+{&quot;ib&quot;, &quot;ib&quot;}, {&quot;blend_vb&quot;, &quot;blend&quot;}, {&quot;texcoord_vb&quot;, &quot;texcoord&quot;}, {&quot;draw_vb&quot;, &quot;vertexlimit&quot;},
+{&quot;position_vb&quot;, &quot;position&quot;}}</initializer>
+        <briefdescription>
+<para>The hash types that name a component&apos;s graphs, and the object each sorts into. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/ZZMIModObjs.h" line="37" column="34" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="37" bodyend="39"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_a_g_remap_core_1_1_z_z_m_i_mod_objs_1ac614b6243b6dfdf1ce279c862c45e4a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>std::pair&lt; std::string, std::string &gt; AGRemapCore::ZZMIModObjs::objOf</definition>
+        <argsstring>(const std::string &amp;comp, const std::string &amp;name)</argsstring>
+        <name>objOf</name>
+        <qualifiedname>AGRemapCore::ZZMIModObjs::objOf</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>comp</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A component&apos;s mod object. The ZZZ component goes into the OBJECT name and the mod object&apos;s
+own component stays ``&quot;&quot;``: a non-empty component means &quot;the same object drawn more than
+once&quot; to the graph groups
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>comp</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The component, by its source name </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The object within it </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/ZZMIModObjs.h" line="52" column="26" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="52" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1_1_z_z_m_i_mod_objs_1af65f38bd5d4304d2616edcc8ff204c77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; AGRemapCore::ZZMIModObjs::compObjs</definition>
+        <argsstring>(const ZZMIFixerConfig::Component &amp;c)</argsstring>
+        <name>compObjs</name>
+        <qualifiedname>AGRemapCore::ZZMIModObjs::compObjs</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component" kindref="compound">ZZMIFixerConfig::Component</ref> &amp;</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Every object of one component: its draw slots, one per :cpp:var:`HashKinds` entry, and one
+``tex_&lt;role&gt;`` per texture role
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>c</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The component </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/ZZMIModObjs.h" line="65" column="28" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="65" bodyend="79"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+The mod objects a ZZMI character&apos;s parser sorts a mod into and its fixers edit, named the same
+on both sides -- :cpp:func:`makeZZMIParser` and :cpp:func:`makeZZMIFixer` share them
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/ZZMIModObjs.h" line="33" column="5"/>
+  </compounddef>
+</doxygen>

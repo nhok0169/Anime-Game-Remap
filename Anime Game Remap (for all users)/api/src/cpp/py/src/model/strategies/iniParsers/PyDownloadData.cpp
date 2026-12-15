@@ -103,6 +103,27 @@ Returns
 :class:`str`
     The path
                     )doc"))
+        .def_static("bufResourceKVPs", &Tools::bufResourceKVPs, py::arg("stride"), py::doc(R"doc(
+A plain buffer resource's `KVPs`_ -- ``type = Buffer`` and the given stride
+
+Parameters
+----------
+stride: :class:`int`
+    The byte size of one vertex in the buffer
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The `KVPs`_
+                    )doc"))
+        .def_static("ibResourceKVPs", &Tools::ibResourceKVPs, py::doc(R"doc(
+An index buffer resource's `KVPs`_ -- ``type = Buffer`` and a 32-bit uint format
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The `KVPs`_
+                    )doc"))
         .def_static("fixedFileName", &Tools::fixedFileName, py::arg("prefix"), py::arg("kind"), py::arg("ext"), py::doc(R"doc(
 The name a download is saved under: ``<prefix><kind><RemapDL><ext>`` -- eg. ``"AmberBlendRemapDL.buf"``
 

@@ -15,26 +15,26 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::fischlHighness4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what FischlHighness does differently lives here.
 
         // head and body only; Fischl's dress is geometry this skin does not have.
 
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::FischlHighness;
-        config.downloadCharFolder = "FischlHighness";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "FischlHighness";
+        config.folder = "FischlHighness";
+        config.version = "4_0";
+        config.prefix = "FischlHighness";
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

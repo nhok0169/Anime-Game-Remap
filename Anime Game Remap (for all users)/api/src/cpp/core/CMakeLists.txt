@@ -55,13 +55,14 @@ add_library(AGRemapCore STATIC
     src/data/IniParseData/Raiden/RaidenParser.cpp
     src/data/IniParseData/Amber/AmberParser.cpp
     src/data/IniFixData/AmberCN/AmberCNFixer.cpp
-    src/data/IniFixData/GIMICharFixer.cpp
+    src/data/IniFixData/GIMISteps.cpp
+    src/data/IniFixData/GIMIClassicFixer.cpp
     src/data/IniFixData/MonaCN/MonaCNFixer.cpp
     src/data/IniFixData/Mona/MonaFixer.cpp
     src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp
     src/data/IniFixData/Rosaria/RosariaFixer.cpp
     src/data/IniParseData/AmberCN/AmberCNParser.cpp
-    src/data/IniParseData/GIMICharParser.cpp
+    src/data/IniParseData/GIMIClassicParser.cpp
     src/data/IniParseData/MonaCN/MonaCNParser.cpp
     src/data/IniParseData/Mona/MonaParser.cpp
     src/data/IniParseData/RosariaCN/RosariaCNParser.cpp
@@ -128,7 +129,6 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.cpp
     src/data/IniParseData/Keqing/KeqingParser.cpp
     src/data/IniParseData/KeqingOpulent/KeqingOpulentParser.cpp
-    src/data/IniFixData/GIMIComponentFixer.cpp
     src/data/IniFixData/WWMIFixer.cpp
     src/data/IniFixData/WWMISections.cpp
     src/data/IniFixData/Chisa/ChisaFixer.cpp
@@ -176,10 +176,8 @@ add_library(AGRemapCore STATIC
     src/data/IniParseData/Sanhua/SanhuaParser.cpp
     src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp
     src/data/IniFixData/Yelan/YelanFixer.cpp
-    src/data/IniFixData/GIMIMergeFixer.cpp
     src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp
     src/data/IniParseData/Yelan/YelanParser.cpp
-    src/data/IniParseData/GIMIComponentParser.cpp
     src/data/IniParseData/YelanTranquil/YelanTranquilParser.cpp
     src/data/IniParseData/Bennett/BennettParser.cpp
     src/data/IniFixData/Bennett/BennettFixer.cpp
@@ -211,6 +209,8 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp
     src/model/strategies/iniFixers/graphGroupEdits/VGSplitGroupResBuilder.cpp
     src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp
+    src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp
+    src/model/strategies/iniFixers/graphGroupEdits/IbSplitGroupResBuilder.cpp
     src/data/IniFixData/Shenhe/ShenheFixer.cpp
     src/data/IniFixData/ShenheFrostFlower/ShenheFrostFlowerFixer.cpp
     src/data/IniParseData/Shenhe/ShenheParser.cpp
@@ -218,6 +218,7 @@ add_library(AGRemapCore STATIC
     src/model/iniresources/RemapPositionResource.cpp
     src/model/iniresources/VGSplitGroupResource.cpp
     src/model/iniresources/VGMergeGroupResource.cpp
+    src/model/iniresources/IbSplitGroupResource.cpp
     src/data/IniFixData/Xiangling/XianglingFixer.cpp
     src/data/IniParseData/Xiangling/XianglingParser.cpp
     src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp
@@ -268,6 +269,7 @@ add_library(AGRemapCore STATIC
     src/model/iftemplate/IfPredPart.cpp
     src/tools/z3/Z3Context.cpp
     src/tools/z3/Z3Predicate.cpp
+    src/tools/z3/LogicTools.cpp
     src/model/strategies/ModTypeIdData.cpp
     src/model/assets/Hashes.cpp
     src/model/assets/Indices.cpp
@@ -328,13 +330,15 @@ add_library(AGRemapCore STATIC
     src/model/strategies/iniFixers/IniFixBuilder.cpp
     src/model/strategies/iniFixers/IniFileFixContext.cpp
     src/data/IniFixData/TemplateFixer.cpp
+    src/data/IniFixData/GIMIFixer.cpp
     src/model/strategies/iniFixers/GraphEditVariables.cpp
     src/model/strategies/iniFixers/ShaderFilterTags.cpp
     src/model/strategies/iniFixers/CustomShaderBackups.cpp
     src/model/strategies/iniFixers/graphGroupEdits/GraphVarTake.cpp
     src/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.cpp
+    src/model/strategies/iniFixers/graphGroupEdits/GraphVarFilter.cpp
     src/model/strategies/iniParsers/IniFileParseContext.cpp
-    src/data/IniParseData/GIMITemplateParser.cpp
+    src/data/IniParseData/GIMIParser.cpp
     src/data/IniParseData/TemplateParser.cpp
     src/model/strategies/iniFixers/graphGroupEdits/IniFileResEditContext.cpp
     src/model/strategies/iniFixers/graphGroupEdits/ResGroupCollectInstantiation.cpp
@@ -347,8 +351,8 @@ add_library(AGRemapCore STATIC
     src/model/IniNamingTools.cpp
     src/model/IniSectionGraphInstantiation.cpp
     src/model/strategies/iniRemovers/RemapIniRemoverInstantiation.cpp
-    src/model/strategies/iniFixers/GIMIFixerInstantiation.cpp
-    src/model/strategies/iniParsers/GIMIParserInstantiation.cpp
+    src/model/strategies/iniFixers/MigotoFixerInstantiation.cpp
+    src/model/strategies/iniParsers/MigotoParserInstantiation.cpp
     src/model/strategies/iniParsers/IniParseDownloadDataInstantiation.cpp
     src/model/strategies/iniParsers/GIMISectionClassifierInstantiation.cpp
     src/model/strategies/iniFixers/RemapIniFixContextInstantiation.cpp
@@ -396,6 +400,7 @@ add_library(AGRemapCore STATIC
     src/model/strategies/texEditors/texFilters/ChannelMapFilter.cpp
     src/model/strategies/texEditors/texFilters/RegionFilter.cpp
     src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp
+    src/model/strategies/texEditors/texFilters/CoolGlowFilter.cpp
     src/model/strategies/texEditors/texFilters/HueAdjust.cpp
     src/model/strategies/texEditors/texFilters/PixelFilter.cpp
     src/model/strategies/texEditors/BaseTexEditor.cpp
@@ -485,9 +490,10 @@ set(AGREMAP_UNITY_EXCLUDE
     "src/data/IniFixBuilderData.cpp"
     "src/data/IniParseBuilderData.cpp"
     "src/data/IniRemoveBuilderData.cpp"
-    "src/data/IniFixData/GIMICharFixer.cpp"
+    "src/data/IniFixData/GIMISteps.cpp"
+    "src/data/IniFixData/GIMIClassicFixer.cpp"
     "src/data/IniFixData/Raiden/RaidenFixer.cpp"
-    "src/data/IniParseData/GIMICharParser.cpp"
+    "src/data/IniParseData/GIMIClassicParser.cpp"
     "src/data/IniParseData/Raiden/RaidenParser.cpp"
     "src/model/assets/Hashes.cpp"
     "src/model/assets/Indices.cpp"

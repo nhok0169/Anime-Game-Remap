@@ -115,7 +115,7 @@ factory: Optional[Callable[[:class:`CppBaseIniParser`, :class:`str`], Optional[:
                             py::arg("parser"), py::arg("toModName"), py::arg("modTypeId") = py::none());
                     },
                     R"doc(
-The factory used when none is supplied -- builds a :class:`GIMIFixer` owning its own fix context
+The factory used when none is supplied -- builds a :class:`MigotoFixer` owning its own fix context
 
 Returns
 -------

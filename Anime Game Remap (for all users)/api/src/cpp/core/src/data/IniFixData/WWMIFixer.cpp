@@ -59,7 +59,7 @@
 #include "AGRemapCore/model/files/IniSharedState.h"
 #include "AGRemapCore/model/iniresources/RemapBlendResource.h"
 #include "AGRemapCore/model/strategies/ModType.h"
-#include "AGRemapCore/model/strategies/iniFixers/GIMIFixer.h"
+#include "AGRemapCore/model/strategies/iniFixers/MigotoFixer.h"
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/ShaderFilterTags.h"
 #include "AGRemapCore/model/strategies/iniFixers/CustomShaderBackups.h"
@@ -88,7 +88,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 
 #include <stdexcept>
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/tools/TextTools.h"
@@ -98,7 +98,7 @@
 namespace AGRemapCore {
     namespace {
 
-        using Fixer = GIMIFixer<>;
+        using Fixer = MigotoFixer<>;
         using ObjGroupEdit = GraphGroupEdit<>;
         using ModObj = ObjGroupEdit::ModObj;
         using GraphId = GraphRemove<>::GraphId;
@@ -714,7 +714,7 @@ namespace AGRemapCore {
 
                 // The sections the parser placed in its graph 'obj', in the order it placed them
                 std::vector<std::string> sectionsOf(const ModObj& obj) const {
-                    auto* parser = dynamic_cast<GIMIParser<>*>(this->getParser());
+                    auto* parser = dynamic_cast<MigotoParser<>*>(this->getParser());
                     if (parser == nullptr) {
                         return {};
                     }
@@ -1011,7 +1011,7 @@ namespace AGRemapCore {
                     // after its parser has parsed.
                     const IniParseData& data = parseData();
                     WWMIFixerConfig::SectionTargets targets;
-                    if (auto* parser = dynamic_cast<GIMIParser<>*>(this->getParser())) {
+                    if (auto* parser = dynamic_cast<MigotoParser<>*>(this->getParser())) {
                         targets = IniParseData::sectionTargetsOf(parser->sectionTargets());
                     }
                     drawnInfo_ = config_.drawnOf(data, targets, static_cast<int>(source_.slots.size()), source_.name,
@@ -2436,7 +2436,7 @@ namespace AGRemapCore {
                     // Members rather than locals: buildPerGroupEdits below reads both, and the two
                     // phases were one function when they shared them by scope.
                     hashOnlyObjs_.clear();
-                    if (auto* parser = dynamic_cast<GIMIParser<>*>(this->getParser())) {
+                    if (auto* parser = dynamic_cast<MigotoParser<>*>(this->getParser())) {
                         for (const ModObj& obj : parser->modObjs()) {
                             if (!StringTools::startsWith(obj.second, WWMINames::SlotPrefix) && obj.first != IniGraphModObjKeywords::Texture
                                     && !isCopiedObj(obj)) {
@@ -2913,7 +2913,7 @@ namespace AGRemapCore {
                     }
 
                     std::vector<GraphId> textureGraphs;
-                    if (auto* parser = dynamic_cast<GIMIParser<>*>(this->getParser())) {
+                    if (auto* parser = dynamic_cast<MigotoParser<>*>(this->getParser())) {
                         for (const ModObj& obj : parser->modObjs()) {
                             if (obj.first == IniGraphModObjKeywords::Texture) {
                                 textureGraphs.emplace_back(0, obj.first, obj.second);
@@ -2966,7 +2966,7 @@ namespace AGRemapCore {
 
                     // the parser's graphs the copies came from are the mod's own sections, which its own file keeps
                     std::vector<GraphId> copied;
-                    if (auto* parser = dynamic_cast<GIMIParser<>*>(this->getParser())) {
+                    if (auto* parser = dynamic_cast<MigotoParser<>*>(this->getParser())) {
                         for (const ModObj& obj : parser->modObjs()) {
                             if (isCopiedObj(obj)) {
                                 copied.emplace_back(0, obj.first, obj.second);

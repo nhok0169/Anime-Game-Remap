@@ -5,7 +5,7 @@ the API cannot say something is marked `GAP:`.
 
     import sanhuaExorcistEdits as E
     E.use(FRB.ModTypeId.Chisa, FRB.ModTypeId.ChisaParfait)     # the pair; Sanhua -> SanhuaExorcist by default
-    E.makeParser(iniFile, modTypeId)                           # -> GIMIParser
+    E.makeParser(iniFile, modTypeId)                           # -> MigotoParser
 
 The compiled makeWWMIParser / makeWWMIFixer for the pair is the oracle.
 """
@@ -188,7 +188,7 @@ def makeParser(iniFile, modTypeId, onlyThisFile = False):
             objs = [(TEXTURE, "")]
         return objs
 
-    parser = FRB.GIMIParser(iniFile, modObjs = modObjs, objTargetFuncs = [target], disjointModObjs = False,
+    parser = FRB.MigotoParser(iniFile, modObjs = modObjs, objTargetFuncs = [target], disjointModObjs = False,
                             keysToTrack = {FRB.IniKeywords.Hash, FRB.IniKeywords.MatchFirstIndex, FRB.IniKeywords.MatchIndexCount},
                             modTypeId = modTypeId)
 
@@ -202,18 +202,18 @@ def makeParser(iniFile, modTypeId, onlyThisFile = False):
     resourceSections = FRB.ResRegCollect({GLOBAL: anyKey},
                                          {"": FRB.ResIdentity(RESOURCES, createResModel = False, fileOf = parser.resourceNamed)},
                                          resPredicates = {GLOBAL: lambda reg, value, iterData: parser.resourceNamed(value) != ""})
-    files = FRB.GraphCollect({RESOURCES: [FRB.IniKeywords.Filename]}, name = FRB.IniParseRows.Resources)
+    files = FRB.GraphCollect({RESOURCES: [FRB.IniKeywords.Filename]}, into = FRB.IniParseRows.Resources)
     declared = FRB.GraphCollect({GLOBAL: [FRB.IniKeywords.Filename, FRB.IniKeywords.Type, FRB.IniKeywords.Format,
                                           FRB.IniKeywords.Stride, FRB.IniKeywords.Global + " " + FRB.IniKeywords.WWMIMeshVertexCount]},
-                                name = FRB.IniParseRows.Declared)
-    sections = FRB.GraphCollect({GLOBAL: anyKey}, name = FRB.IniParseRows.Sections)
+                                into = FRB.IniParseRows.Declared)
+    sections = FRB.GraphCollect({GLOBAL: anyKey}, into = FRB.IniParseRows.Sections)
     removeGraphs = FRB.GraphRemove([RESOURCES, GLOBAL])
-    slotRows = FRB.GraphCollect({graphId(obj): anyKey for obj in modObjs if PARSE.slotOf(obj) is not None}, name = FRB.IniParseRows.Objs)
+    slotRows = FRB.GraphCollect({graphId(obj): anyKey for obj in modObjs if PARSE.slotOf(obj) is not None}, into = FRB.IniParseRows.Objs)
 
     # ---- step 3: each texture override's hash, `this` and `match_priority`; the roles the .ini states; and the toggles ----
     overrides = FRB.GraphCollect({graphId(obj): [FRB.IniKeywords.Hash, FRB.IniKeywords.This, FRB.IniKeywords.MatchPriority]
                                   for obj in modObjs},
-                                 name = OVERRIDE_ROWS)
+                                 into = OVERRIDE_ROWS)
     roleKeys, toggleKeys = {}, {}
     for obj in modObjs:
         if obj[0] == TEXTURE:
@@ -224,13 +224,13 @@ def makeParser(iniFile, modTypeId, onlyThisFile = False):
             # a slot's registers, as an author spells them
             roleKeys[graphId(obj)] = lambda key, regs = list(REGISTER_ROLES[PARSE.slotOf(obj)]): any(
                 FRB.IniNamingTools.sameKey(key, reg) for reg in regs)
-    roles = FRB.GraphCollect(roleKeys, name = ROLE_ROWS, withConditions = True)
-    toggles = FRB.GraphCollect(toggleKeys, name = TOGGLE_ROWS)
+    roles = FRB.GraphCollect(roleKeys, into = ROLE_ROWS, withConditions = True)
+    toggles = FRB.GraphCollect(toggleKeys, into = TOGGLE_ROWS)
     # what a linked file sets that a fix carries as it is (IniParseData.LinkedLine): RabbitFX's glow map on a slot's draw,
     # with its condition -- read from a file parsed in its only-this-file mode
     carried = FRB.GraphCollect({graphId(obj): (lambda key: FRB.IniNamingTools.sameKey(key, FRB.RabbitFX.GlowMapKey))
                                 for obj in (modObjs if onlyThisFile and (ROLES or REGISTER_ROLES) else []) if PARSE.slotOf(obj) is not None},
-                               name = CARRIED_ROWS, withConditions = True)
+                               into = CARRIED_ROWS, withConditions = True)
 
     # ---- the variables made from the rows: WWMI's readings of them, the config's decision functions (WWMIParserConfig),
     # each handed the parser's graphs and their sections in its order ----
@@ -406,7 +406,7 @@ def makeFixer(parser, toModName, modTypeId):
             edit.name = name
             steps.append(edit)
 
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = steps, modsToFix = [toModName])
+    fixer = FRB.MigotoFixer(parser, graphGroupEdits = steps, modsToFix = [toModName])
     fixer.keepAlive(stages)               # what the stages' edits borrow lives as long as the fixer
     # a copy carries the fix's own sections and none of the mod's texture overrides live: the mod's own file keeps
     # serving the mod on its own character

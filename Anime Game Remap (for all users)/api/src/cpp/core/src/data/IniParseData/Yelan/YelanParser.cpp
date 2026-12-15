@@ -15,13 +15,13 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::yelan4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what Yelan does differently lives here.
         //
         // Four drawn objects, in draw order: her identity mod (the game's own model, built from
@@ -31,15 +31,17 @@ namespace AGRemapCore {
         //
         // The downloads are that identity: Data/Mod Downloads/GI/Yelan/4_0 holds the game's own
         // buffers and textures, so a mod that names no lightmap for an object still draws with one.
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Yelan;
-        config.downloadCharFolder = "Yelan";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Yelan";
+        config.folder = "Yelan";
+        config.version = "4_0";
+        config.prefix = "Yelan";
         config.drawnObjs = {"head", "body", "dress", "extra"};
         config.texcoordStride = 20;
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

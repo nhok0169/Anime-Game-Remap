@@ -87,7 +87,8 @@ z3: Optional[:class:`Z3Context`]
         (void)trackKeys;
         (void)keysToTrack;
         PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
-        self.Core::edit(parsedGraph, nullptr, modName);
+        // 'self' IS a Core (no trampoline), and MSVC 18 Community rejects 'self.Core::' on it
+        self.edit(parsedGraph, nullptr, modName);
         return graph;
     }, py::arg("graph"), py::arg("modType"), py::arg("modName") = "", py::arg("partFilter") = py::none(),
        py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(), py::doc(R"doc(

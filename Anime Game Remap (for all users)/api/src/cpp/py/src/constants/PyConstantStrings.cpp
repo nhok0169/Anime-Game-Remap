@@ -33,7 +33,7 @@ void initCppConstantStrings(pybind11::module_ &m) {
     py::class_<AGRC::IniComments> comments(m, "IniComments", R"doc(
 Comment blocks this software writes into the .ini files it generates
 
-Nothing in the library assigns these on its own -- each is the text a setting such as :attr:`GIMIFixer.copyPreamble` is
+Nothing in the library assigns these on its own -- each is the text a setting such as :attr:`MigotoFixer.copyPreamble` is
 meant to be set to, kept as a named constant so a caller opting in does not have to carry the paragraph itself
     )doc");
     comments.attr("GIMIObjMergerPreamble") = py::str(AGRC::IniComments::GIMIObjMergerPreamble);
@@ -251,6 +251,12 @@ The `KVP`_ key holding how many indices of the model a `section`_ draws
         .def_readonly_static("MatchVertexCount", &AGRC::IniKeywords::MatchVertexCount, py::doc(R"doc(
 The `KVP`_ key holding how many vertices the model a `section`_ draws has
         )doc"))
+        .def_readonly_static("OverrideByteStride", &AGRC::IniKeywords::OverrideByteStride, py::doc(R"doc(
+The `KVP`_ key giving the byte size of one vertex of the buffers a `section`_ draws, in place of the game's
+        )doc"))
+        .def_readonly_static("OverrideVertexCount", &AGRC::IniKeywords::OverrideVertexCount, py::doc(R"doc(
+The `KVP`_ key giving how many vertices the buffers a `section`_ draws hold, in place of the game's
+        )doc"))
         .def_readonly_static("MatchPriority", &AGRC::IniKeywords::MatchPriority, py::doc(R"doc(
 The `KVP`_ key breaking the tie when several `sections`_ match one draw
         )doc"))
@@ -314,6 +320,9 @@ The `KVP`_ key naming a `section`_'s position vertex buffer
 The `KVP`_ key naming a `section`_'s blend **or** texcoord vertex buffer -- which of
 the two it is depends on the `section`_, not on the key
         )doc"))
+        .def_readonly_static("Vb2", &AGRC::IniKeywords::Vb2, py::doc(R"doc(
+The `KVP`_ key naming a `section`_'s third vertex buffer -- on a GI skin, its texcoord or blend
+        )doc"))
         .def_readonly_static("Handling", &AGRC::IniKeywords::Handling, py::doc(R"doc(
 The `KVP`_ key controlling how a draw call is handled -- ``skip`` is the only value
 this software writes, alongside :attr:`Draw`, after a downloaded ``Blend.buf``
@@ -325,6 +334,11 @@ The `KVP`_ key issuing a non-indexed draw, written as ``<vertex count>,0`` -- th
         .def_readonly_static("DrawIndexed", &AGRC::IniKeywords::DrawIndexed, py::doc(R"doc(
 The `KVP`_ key that actually draws a model. What a texture fix has to be issued in
 front of -- see :class:`RegDelimitedAdd`
+        )doc"))
+        .def_readonly_static("DrawCommands", &AGRC::IniKeywords::DrawCommands, py::doc(R"doc(
+List[:class:`str`]: Every `KVP`_ key by which 3DMigoto draws: :attr:`Draw`, ``drawauto``, :attr:`DrawIndexed`,
+``drawinstanced``, ``drawindexedinstanced`` and the two ``...indirect`` forms -- each reads the bound textures at its
+own line (:meth:`IniSectionGraph.drawUse`)
         )doc"))
         .def_readonly_static("ORFixPath", &AGRC::IniKeywords::ORFixPath, py::doc(R"doc(
 The sub-command call to `ORFix`_ (Outline Reflection Fix) :raw-html:`<br />`
@@ -378,6 +392,13 @@ one of them is actually bound, never simply because the character's row names on
         )doc"))
         .def_readonly_static("PsT70", &AGRC::IniKeywords::PsT70, py::doc(R"doc(
 The second of `TexFx`_'s two dedicated registers -- see :attr:`PsT69`
+        )doc"))
+        .def_readonly_static("TexFxUseDefaultShader", &AGRC::IniKeywords::TexFxUseDefaultShader, py::doc(R"doc(
+`TexFx`_'s variable that, at ``-1``, makes it leave a draw to the game's own shader
+        )doc"))
+        .def_readonly_static("ORFixOutlineFilter", &AGRC::IniKeywords::ORFixOutlineFilter, py::doc(R"doc(
+The ``filter_index`` ORFix gives every outline vertex shader: a draw is in the outline pass where ``vs`` is this, so
+``if vs != 037730.0`` keeps lines out of it
         )doc"))
         .def_readonly_static("TexFxTransparency0", &AGRC::IniKeywords::TexFxTransparency0, py::doc(R"doc(
 `TexFx`_'s transparency sub-command for a diffuse living on ``ps-t0``, GI 5.0 and later
@@ -541,6 +562,9 @@ A resource's ``format`` of one unsigned byte an element
         .def_readonly_static("FormatR16UInt", &AGRC::IniKeywords::FormatR16UInt, py::doc(R"doc(
 A resource's ``format`` of one unsigned 16-bit integer an element
         )doc"))
+        .def_readonly_static("FormatR32UInt", &AGRC::IniKeywords::FormatR32UInt, py::doc(R"doc(
+A resource's ``format`` of one unsigned 32-bit integer an element -- eg. an index buffer's
+        )doc"))
         .def_readonly_static("FormatR32G32B32Float", &AGRC::IniKeywords::FormatR32G32B32Float, py::doc(R"doc(
 A resource's ``format`` of three 32-bit floats an element
         )doc"))
@@ -564,6 +588,18 @@ A ``[CustomShader...]``'s blend state
         )doc"))
         .def_readonly_static("Alpha", &AGRC::IniKeywords::Alpha, py::doc(R"doc(
 A ``[CustomShader...]``'s alpha blend state of one render target, keyed ``alpha[<target>]``
+        )doc"))
+        .def_readonly_static("BlendFactor", &AGRC::IniKeywords::BlendFactor, py::doc(R"doc(
+A ``[CustomShader...]``'s blend factor of one channel, keyed ``blend_factor[<channel>]``: what ``BLEND_FACTOR`` in a blend state reads
+        )doc"))
+        .def_readonly_static("BlendByFactor", &AGRC::IniKeywords::BlendByFactor, py::doc(R"doc(
+A blend state (:cpp:member:`BlendState`) that mixes a draw into its render target by the blend factor (:cpp:member:`BlendFactor`): the draw's share the factor, the target's the rest
+        )doc"))
+        .def_readonly_static("BlendKeepTarget", &AGRC::IniKeywords::BlendKeepTarget, py::doc(R"doc(
+A blend state (:cpp:member:`BlendState`) that leaves its render target as it was under the draw
+        )doc"))
+        .def_readonly_static("GIMIColourTarget", &AGRC::IniKeywords::GIMIColourTarget, py::doc(R"doc(
+The render target a GI character's draw writes its colour to (``o1``, the G-buffer's colour), as a ``[CustomShader...]``'s blend keys number it (``blend[1]``)
         )doc"))
         .def_readonly_static("Cull", &AGRC::IniKeywords::Cull, py::doc(R"doc(
 A ``[CustomShader...]``'s cull mode

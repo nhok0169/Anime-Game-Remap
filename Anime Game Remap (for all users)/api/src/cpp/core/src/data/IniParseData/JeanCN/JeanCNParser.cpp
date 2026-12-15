@@ -15,23 +15,23 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::jeanCN4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what JeanCN does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::JeanCN;
-        config.downloadCharFolder = "JeanCN";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "JeanCN";
+        config.folder = "JeanCN";
+        config.version = "4_0";
+        config.prefix = "JeanCN";
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 
@@ -39,7 +39,7 @@ namespace AGRemapCore {
     //
     // The pure-Python row DID differ at 5.5: it added a 'texEdits' entry declaring the body's
     // ShadeLightMap edit. That edit still happens -- it moved to the FIXER, where
-    // GIMICharFixerConfig::texEdits both makes the texture and repoints the register, the two
+    // GIMIClassicFixer's texEdit step both makes the texture and repoints the register, the two
     // halves the original split between the parser (which declared it) and the fixer's RegTexEdit
     // (which used it). It also only ever applied to the JeanSea remap, which is a fixer's business
     // rather than a parser's.

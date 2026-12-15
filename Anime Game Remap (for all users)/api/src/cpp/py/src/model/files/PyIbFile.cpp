@@ -89,6 +89,11 @@ Parameters
 src: Union[:class:`str`, :class:`bytes`]
     The source file or bytes for the ``.ib`` file
 
+bytesPerIndex: :class:`int`
+    The width of one index: ``4`` (``R32_UINT``) or ``2`` (``R16_UINT``, a 16-bit index buffer) :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``4``
+
 Raises
 ------
 :class:`BufFileNotRecognized`
@@ -98,11 +103,11 @@ Raises
     If 'src' holds raw bytes that are not valid for a ``.ib`` file
     )doc");
 
-    ibFile.def(py::init([](py::object src) {
+    ibFile.def(py::init([](py::object src, std::size_t bytesPerIndex) {
         return translateBufFileErrors([&]() {
-            return std::make_unique<AGRC::IbFile>(pyToBinarySrc(src));
+            return std::make_unique<AGRC::IbFile>(pyToBinarySrc(src), bytesPerIndex);
         });
-    }), py::arg("src"));
+    }), py::arg("src"), py::arg("bytesPerIndex") = 4);
 
     ibFile.attr("TriangleBufElementKey") = AGRC::IbFile::TriangleBufElementKey;
     ibFile.attr("VerticesPerTriangle") = AGRC::IbFile::VerticesPerTriangle;
@@ -164,6 +169,42 @@ Returns
 -------
 Tuple[:class:`int`, :class:`int`]
     The range in the copy, as ``(index count, first index)``
+    )doc"));
+
+    ibFile.def_static("bytesPerIndexOf", py::overload_cast<const std::string&>(&AGRC::IbFile::bytesPerIndexOf), py::arg("dxgiFormat"),
+                      py::doc(R"doc(
+How many bytes one index takes in a buffer declared with this ``format`` -- 2 for ``DXGI_FORMAT_R16_UINT`` (any 16-bit
+format, without regard to case), and 4 for ``DXGI_FORMAT_R32_UINT``, an absent format, or anything else
+
+Parameters
+----------
+dxgiFormat: :class:`str`
+    The ``format`` `KVP`_'s value from the buffer's `section`_
+
+Returns
+-------
+:class:`int`
+    The width of one index, in bytes
+    )doc"));
+
+    ibFile.def_static("bytesPerIndexOf", py::overload_cast<const std::vector<std::pair<std::string, std::string>>&>(&AGRC::IbFile::bytesPerIndexOf),
+                      py::arg("resourceKVPs"), py::doc(R"doc(
+How many bytes each index of an index buffer takes, as its resource `section`_ declares it: its first ``format``, read as
+the overload taking a format reads it; 4 for a resource with no ``format``
+
+.. code-block:: python
+
+    IbFile.bytesPerIndexOf(iniFile.resourceKVPs("ResourceBodyIB") or [])
+
+Parameters
+----------
+resourceKVPs: List[Tuple[:class:`str`, :class:`str`]]
+    The `KVPs`_ of the index buffer's resource `section`_, eg. from :meth:`IniFile.resourceKVPs`
+
+Returns
+-------
+:class:`int`
+    The width of one index, in bytes
     )doc"));
 
     ibFile.def("windingReversed", [](const AGRC::IbFile& self, std::size_t firstIndex, std::size_t indexCount) {

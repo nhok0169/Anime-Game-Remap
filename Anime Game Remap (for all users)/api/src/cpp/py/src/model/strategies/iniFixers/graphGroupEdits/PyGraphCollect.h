@@ -75,8 +75,8 @@ class PyGraphCollect: public AGRC::GraphCollect<std::string, std::string> {
         /**
          * @brief Constructs a new collect -- see the `Python`_ class's own description for each argument
          */
-        PyGraphCollect(py::object keys, py::object contextKeys, py::object partPredicates, py::object valPredicates,
-                       py::object trackKeys, py::object keysToTrack);
+        PyGraphCollect(py::object keys, py::object contextKeys, std::string into, py::object partPredicates,
+                       py::object valPredicates, py::object trackKeys, py::object keysToTrack);
 
         /**
          * @brief Re-derives every per-graph C++ member from its `Python`_ counterpart

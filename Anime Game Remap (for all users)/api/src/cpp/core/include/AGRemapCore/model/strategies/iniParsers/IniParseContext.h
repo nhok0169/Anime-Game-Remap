@@ -48,7 +48,7 @@ namespace AGRemapCore {
 
      .. note::
         Graph *creation* deliberately lives behind #graphGroups rather than being something
-        :cpp:class:`GIMIParser` does for itself, for the reason
+        :cpp:class:`MigotoParser` does for itself, for the reason
         :cpp:class:`IIniGraphGroups`'s own ownership contract spells out: the `Python`_
         implementation's graphs are `Python`_ objects with their own keep-alive bookkeeping, which
         cannot be reconstructed from a bare C++ graph after the fact. Every graph a parser
@@ -56,7 +56,7 @@ namespace AGRemapCore {
         :raw-html:`<br />` :raw-html:`<br />`
 
         Routing it through :cpp:class:`IIniGraphGroups` specifically (rather than a bespoke
-        factory) is what makes :cpp:func:`GIMIParser::editCommands` work at all: the
+        factory) is what makes :cpp:func:`MigotoParser::editCommands` work at all: the
         ``graphGroupEdits/`` edit it hands the command graphs to already speaks exactly that
         interface, so the parser's own graphs *are* the group being edited, with no conversion
      @endrst
@@ -165,7 +165,7 @@ namespace AGRemapCore {
 
              Separate from #sectionIfTemplates specifically because that one is an
              ``std::unordered_map`` and this order is load-bearing: it is the order used both
-             to classify `sections`_ by name and to seed :cpp:func:`GIMIParser::buildGlobalGraph`'s
+             to classify `sections`_ by name and to seed :cpp:func:`MigotoParser::buildGlobalGraph`'s
              target list, and the rendered output of every graph built from it inherits that order
              @endrst
              */

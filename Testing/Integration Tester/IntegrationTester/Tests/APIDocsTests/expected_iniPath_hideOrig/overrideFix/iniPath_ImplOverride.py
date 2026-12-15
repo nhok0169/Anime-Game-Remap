@@ -10,9 +10,10 @@ import FixRaidenBoss2 as FRB
 
 iniRunPath = FRB.FileService.parseOSPath(os.path.dirname(os.path.abspath(__file__)))
 
-RegRef = FRB.GIMICharFixerConfig.RegRef
-RegValChecks = FRB.GIMICharFixerConfig.RegValChecks
-TexEdit = FRB.GIMICharFixerConfig.TexEdit
+F = FRB.GIMIClassicFixer
+RegRef = F.RegRef
+RegValChecks = F.RegValChecks
+TexEdit = F.TexEdit
 
 ORFix = FRB.IniKeywords.ORFixPath
 NNFix = r"CommandList\global\ORFix\NNFix"
@@ -33,24 +34,25 @@ def reflectionKeys(obj: str):
 
 # ==== Override how Kirara is fixed ======
 
-config = FRB.GIMICharFixerConfig()
-config.drawnObjs = ["head", "body", "dress"]
-
 # Kirara's body is drawn a second time as part of KiraraBoots' head, while KiraraBoots' own body is hidden
-config.objSplits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
-config.objNewRegVals = [("body", [("ib", "null")])]
+t = F.Table()
+t.splits = [("head", ["head"]), ("body", ["body", "head"]), ("dress", ["dress"])]
 
 # Edit Kirara's body so that her body's skin tone matches with her face
-config.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
-                   TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
+t.texEdits = [TexEdit("head", "ps-t1", "DarkenDiffuse", darkenDiffuse, srcObj = "body"),
+              TexEdit("face", "ps-t0", "OpaqueFaceDiffuse", makeFaceOpaque, toReg = "ps-t1")]
 
 # ---- the rest is the same as the default fix ----
-config.objRegRemovals = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
-config.objRegRemaps = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
-                                  ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
-config.objFixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+t.removeRegs = [("head", reflectionKeys("Head")), ("body", reflectionKeys("Body")), ("dress", reflectionKeys("Dress"))]
+t.removeFixCallPaths = [TexFx]
+t.remapRegs = [("dress", [("ps-t1", [RegRef("ps-t0", RegValChecks.isDiffuse)], True),
+                          ("ps-t2", [RegRef("ps-t1", RegValChecks.isLightMap)], True)])]
+t.fixCalls = [("head", [ORFix, TexFx]), ("body", [ORFix, TexFx]), ("dress", [NNFix, TexFx])]
+t.newVals = [("body", [("ib", "null")])]
 
-FRB.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", FRB.makeGIMICharFixer(config))
+# this fix downloads none of the game's files and keeps the shared drawindexed where it is: those two steps leave the list
+factory = F.fixer(t).withList(lambda steps: [step for step in steps if step.name not in ("declareDownloads", "moveDrawIndexed")])
+FRB.CppStrategyOverrides.setFixer("Kirara", "KiraraBoots", factory)
 
 # ========================================
 

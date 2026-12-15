@@ -108,7 +108,7 @@ void check(bool condition, const char* description) {
 }
 
 // A parser that reports which "flavour" built it, so a test can tell which row of the args table
-// actually won. Stands in for the concrete GIMIParser/GIMIObjParser subclasses the pure-Python
+// actually won. Stands in for the concrete MigotoParser/GIMIObjParser subclasses the pure-Python
 // IniParseBuilderData picks between, none of which exist in C++ yet.
 class TaggedParser: public BaseIniParser<> {
     public:

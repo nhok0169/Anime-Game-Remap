@@ -24,6 +24,9 @@
 #include "AGRemapCore/model/files/BinaryFile.h"
 #include "AGRemapCore/model/files/BlendFile.h"
 #include "AGRemapCore/model/files/IbFile.h"
+#include "AGRemapCore/model/files/IniFile.h"
+#include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
+#include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/tools/files/FileService.h"
 #include "AGRemapCore/view/BaseLogger.h"
 
@@ -95,7 +98,7 @@ namespace AGRemapCore {
                 // component a buffer of ITS width: a 12-byte Texcoord (COLOR + TEXCOORD) onto a slot
                 // whose shader also reads TEXCOORD1 at offset 12 puts every such read into the NEXT
                 // vertex's COLOR. Widening is the writer's job because nothing downstream can resize
-                // a line -- see GIMIComponentFixerConfig::Component::texcoordStride.
+                // a line -- see GIMIClassicFixer::SplitComponent::texcoordStride.
                 ByteVec edited;
                 edited.reserve(data.size());
                 std::size_t outStride = 0;
@@ -125,6 +128,33 @@ namespace AGRemapCore {
 
             return VGComponentSplit::keepLines(data, stride, kept);
         }
+    }
+
+
+    std::optional<VGComponentBuffers> vgSplitOf(const IniGroupedResource& group, const VGSplitGroupConfig& config) {
+        const IniFixResource* blend = nullptr;
+        const IniFixResource* position = nullptr;
+        std::vector<std::string> ibPaths = config.ibPaths;
+        for (IniResource* member : group.memberResources()) {
+            const auto* fixResource = dynamic_cast<const IniFixResource*>(member);
+            if (fixResource == nullptr) {
+                continue;
+            }
+            if (member->type == BlendType) {
+                blend = fixResource;
+            } else if (member->type == PositionType) {
+                position = fixResource;
+            } else if (member->type == IbType && config.ibPaths.empty()) {
+                ibPaths.push_back(fixResource->srcPath);
+            }
+        }
+
+        if (blend == nullptr || FileService::fileSize(blend->srcPath).value_or(0) == 0) {
+            return std::nullopt;
+        }
+
+        return VGComponentSplit::fromFiles(blend->srcPath, ibPaths, config.specs, config.ibBytesPerIndex,
+                                           position == nullptr ? std::string() : position->srcPath).split(config.component);
     }
 
 
@@ -373,6 +403,73 @@ namespace AGRemapCore {
     VGSplitGroupResource::VGSplitGroupResource(std::string name, std::unordered_map<std::string, std::unique_ptr<IniResource>> resources,
                                                 VGSplitGroupConfig config, std::function<bool(IniGroupedResource&)> fixFunc, bool isBuilt):
         RemapIniGroupedResource(std::move(name), std::move(resources), std::move(fixFunc), isBuilt), config(std::move(config)) {}
+
+
+    const VGSplitGroupConfig& VGSplitGroupResource::splitConfig() const {
+        return config;
+    }
+
+
+    std::optional<VGComponentBuffers> VGSplitGroupResource::split() const {
+        return vgSplitOf(*this, config);
+    }
+
+
+    namespace {
+        // every split group of the file for the component, each with its split
+        std::vector<std::pair<const VGSplitGroupConfig*, VGComponentBuffers>> splitsOf(IniFile& iniFile, const std::string& component) {
+            std::vector<std::pair<const VGSplitGroupConfig*, VGComponentBuffers>> found;
+            for (const auto& group : iniFile.getGroupedResources()) {
+                const auto* split = dynamic_cast<const VGSplitGroupMixin*>(group.get());
+                if (split == nullptr || split->splitConfig().component != component) {
+                    continue;
+                }
+                if (std::optional<VGComponentBuffers> buffers = vgSplitOf(*group, split->splitConfig())) {
+                    found.emplace_back(&split->splitConfig(), std::move(*buffers));
+                }
+            }
+            return found;
+        }
+    }
+
+
+    std::optional<std::size_t> VGSplitGroupResource::keptVertices(IniFile& iniFile, const std::string& component) {
+        std::optional<std::size_t> most;
+        for (const auto& [config, buffers] : splitsOf(iniFile, component)) {
+            most = std::max(most.value_or(buffers.stats.keptVertices), buffers.stats.keptVertices);
+        }
+        return most;
+    }
+
+
+    std::string VGSplitGroupResource::remapDrawRange(IniFile& iniFile, const std::string& component, const std::string& ibPath,
+                                                     const std::string& value) {
+        const std::optional<IniParseData::DrawRange> numbered = IniParseData::drawRangeOf(value);
+        if (!numbered.has_value()) {
+            return value;
+        }
+        for (const auto& [config, buffers] : splitsOf(iniFile, component)) {
+            const std::vector<std::string>& ibPaths = config->ibPaths;
+            const auto at = std::find(ibPaths.begin(), ibPaths.end(), ibPath);
+            if (at == ibPaths.end()) {
+                continue;
+            }
+            const auto [count, first] = IbFile::remapDrawRange(static_cast<std::size_t>(numbered->first),
+                static_cast<std::size_t>(numbered->second), buffers.keptTriangleIds[static_cast<std::size_t>(at - ibPaths.begin())]);
+            // every field past the first two kept, as the mod wrote it
+            std::string remapped = std::to_string(count) + ", " + std::to_string(first);
+            std::size_t start = 0;
+            for (std::size_t field = 0; start <= value.size(); ++field) {
+                const std::size_t end = std::min(value.find(',', start), value.size());
+                if (field >= 2) {
+                    remapped += ", " + std::string(StringTools::strip(std::string_view(value).substr(start, end - start)));
+                }
+                start = end + 1;
+            }
+            return remapped;
+        }
+        return value;
+    }
 
 
     bool VGSplitGroupResource::_fix() {

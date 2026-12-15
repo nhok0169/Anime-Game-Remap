@@ -23,6 +23,8 @@
 
 
 namespace AGRemapCore {
+    class IniFile;
+
 
     /**
      * @brief
@@ -46,6 +48,29 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Whether a ``run =`` value calls one of TexFx's command lists: the value, stripped, is
+             :cpp:member:`IniKeywords::TexFxFolder`, a ``\`` and a command list's name, matched case-insensitively, as
+             3DMigoto matches a command list's path
+             @endrst
+             *
+             * @param value The ``run =`` value
+             */
+            static bool isCall(const std::string& value);
+
+            /**
+             * @brief
+             @rst
+             Whether the ``.ini`` file 'ini' calls `TexFx`_ anywhere: any ``run =`` line of the file's text that
+             #isCall. The whole file, not only what its objects reach: a pending TexFx request is left by any draw
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             */
+            static bool calledIn(const IniFile& ini);
+
+            /**
+             * @brief
+             @rst
              The same family's call for the given layout, or ``std::nullopt`` when ``value`` is not one of TexFx's
              per-layout sub-commands or already names that layout. Case-insensitive, as 3DMigoto matches a path
              @endrst
@@ -54,6 +79,15 @@ namespace AGRemapCore {
              * @param normalMap Whether the part is drawn on the normal-map layout
              */
             static std::optional<std::string> retarget(const std::string& value, bool normalMap);
+
+            /**
+             * @brief
+             @rst
+             Every family's call for ``normalMap``'s layout, in TexFx's order: ``T.0``, ``Transparency.0``, ... for a part
+             with no normal map, ``T.1``, ``Transparency.1``, ... for one with it at ``ps-t0``
+             @endrst
+             */
+            static std::vector<std::string> calls(bool normalMap);
 
             /**
              * @brief

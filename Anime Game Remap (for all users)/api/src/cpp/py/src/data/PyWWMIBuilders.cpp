@@ -708,7 +708,7 @@ two names, or the second overwrites the first
         )doc"))
         // A property over toPyRefFunction rather than def_readwrite: pybind11's own conversion of a
         // filter hands it a COPY of the texture, so an edit written in Python would save the
-        // unedited texture (see GIMIComponentFixerConfig.diffuseEdits)
+        // unedited texture (see GIMIClassicFixer.Table.diffuseEdits)
         .def_property("makeFilter",
             [](const AGRC::WWMIFixerConfig::TexEdit &self) {
                 return fromPyRefFunction<AGRC::TexEditor::Filter(const AGRC::WWMIFixerConfig::TexEditContext&),
@@ -913,8 +913,7 @@ Builds the parser for a mod of one Wuthering Waves character -- see :class:`WWMI
 Builds the fixer that remaps a mod of one Wuthering Waves character onto another -- see
 :class:`WWMIFixerConfig`
 
-The fourth fixer template, next to :func:`makeGIMICharFixer`, :func:`makeGIMIComponentFixer` and
-:func:`makeGIMIMergeFixer`, and the first for a game other than Genshin: one fixer for the pair,
+A fixer template next to :class:`GIMIClassicFixer`, and the first for a game other than Genshin: one fixer for the pair,
 every source component of the mod's ``.ini`` handled by it, the target's components being draw
 slots rather than mod types of their own
 

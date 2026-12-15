@@ -108,7 +108,7 @@ factory: Optional[Callable[[:class:`IniFile`, Optional[:class:`int`]], Optional[
                             py::arg("iniFile"), py::arg("modTypeId") = py::none());
                     },
                     R"doc(
-The factory used when none is supplied -- builds a :class:`GIMIParser` owning its own parse context
+The factory used when none is supplied -- builds a :class:`MigotoParser` owning its own parse context
 
 Returns
 -------

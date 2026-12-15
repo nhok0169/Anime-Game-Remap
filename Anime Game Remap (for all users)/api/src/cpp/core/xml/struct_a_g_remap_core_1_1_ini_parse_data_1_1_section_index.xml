@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index" kind="struct" language="C++" prot="private">
+    <compoundname>AGRemapCore::IniParseData::SectionIndex</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index_1a97a499de45a8d2a81db1c3c83e8b0332" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_graph_edit_variables_1_1_value" kindref="compound">GraphEditVariables::Value</ref></type>
+        <definition>GraphEditVariables::Value AGRemapCore::IniParseData::SectionIndex::source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>AGRemapCore::IniParseData::SectionIndex::source</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="1326" column="43" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="1326" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index_1aecab16b2fb99e6789a7e7703e59bf1ce" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::IniParseData::SectionIndex::order</definition>
+        <argsstring></argsstring>
+        <name>order</name>
+        <qualifiedname>AGRemapCore::IniParseData::SectionIndex::order</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="1327" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="1327" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index_1a222fb9ead7e02a63f810edf8c9c9c800" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::vector&lt; const <ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a02bb99ec0af7341da75c88756c346886" kindref="member">CollectedRow</ref> * &gt; &gt;</type>
+        <definition>std::map&lt;std::string, std::vector&lt;const CollectedRow*&gt; &gt; AGRemapCore::IniParseData::SectionIndex::rows</definition>
+        <argsstring></argsstring>
+        <name>rows</name>
+        <qualifiedname>AGRemapCore::IniParseData::SectionIndex::rows</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="1328" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="1328" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>AGRemapCore::GraphEditVariables::Value</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables_1_1_value"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::IniParseData::SectionIndex</label>
+        <link refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>source</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="1325" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="1325" bodyend="1329"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index_1aecab16b2fb99e6789a7e7703e59bf1ce" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseData::SectionIndex</scope><name>order</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index_1a222fb9ead7e02a63f810edf8c9c9c800" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseData::SectionIndex</scope><name>rows</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_section_index_1a97a499de45a8d2a81db1c3c83e8b0332" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseData::SectionIndex</scope><name>source</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -49,8 +49,9 @@ std::vector<std::string> keysFromPy(const py::object& obj) {
 }
 
 
-PyGraphCollect::PyGraphCollect(py::object keys, py::object contextKeys, py::object partPredicates, py::object valPredicates,
-                               py::object trackKeys, py::object keysToTrack):
+PyGraphCollect::PyGraphCollect(py::object keys, py::object contextKeys, std::string into, py::object partPredicates,
+                               py::object valPredicates, py::object trackKeys, py::object keysToTrack):
+    Core({}, {}, std::move(into)),
     keysObj(keys.is_none() ? py::object(py::dict()) : std::move(keys)),
     contextKeysObj(contextKeys.is_none() ? py::object(py::dict()) : std::move(contextKeys)),
     partPredicatesObj(std::move(partPredicates)), valPredicatesObj(std::move(valPredicates)),
@@ -156,11 +157,18 @@ void PyGraphCollect::refresh() {
 
 void initCppIParseResult(pybind11::module_ &m) {
     py::class_<AGRC::IParseResult, py::smart_holder>(m, "IParseResult", R"doc(
-An edit with a result a parser keeps: after running an edit of :attr:`GIMIParser.commandEdits`, the parser hands its :class:`IniParseData` to the edit's :meth:`fileInto`
+An edit with a result a parser keeps: after running an edit of :attr:`MigotoParser.commandEdits`, the parser hands its :class:`IniParseData` to the edit's :meth:`fileInto`
 when the edit is one of these
 
 :class:`GraphCollect` files its rows this way
-    )doc")
+    )doc");
+}
+
+
+// Bound after initCppIniParseData (bindings.cpp): fileInto takes one, and pybind11 bakes a def()'s signature when it is registered
+void initCppIParseResultLate(pybind11::module_ &m) {
+    auto cls = py::reinterpret_borrow<py::class_<AGRC::IParseResult>>(py::type::of<AGRC::IParseResult>());
+    cls
         .def("fileInto", &AGRC::IParseResult::fileInto, py::arg("data"), R"doc(
 Files what the last run found into 'data'
 
@@ -169,6 +177,7 @@ Parameters
 data: :class:`IniParseData`
     The parser's data
         )doc");
+    (void)m;
 }
 
 
@@ -190,8 +199,8 @@ value, and optionally
   the value carried in, and a value set on a sibling ``if`` branch is never carried
 * ``withConditions``: the condition of the ``if`` blocks the part sits in
 
-The rows stay until the next :meth:`edit` or :meth:`clear`. Run as one of :attr:`GIMIParser.commandEdits`, a collect with a :attr:`name` files its rows in the parser's
-:attr:`BaseIniParser.parseData` (:meth:`IniParseData.collected`)
+The rows stay until the next :meth:`edit` or :meth:`clear`. Run in a parser's or a fixer's list, a collect with an :attr:`into` files its rows in the ``.ini`` file's
+:class:`IniParseData` (:meth:`IniParseData.collected`)
 
 .. warning::
     The rows are a snapshot of the graphs as they were when the collect ran, and nothing keeps them up to date.
@@ -213,9 +222,10 @@ contextKeys: Optional[Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], List
 
     **Default**: ``None``
 
-name: :class:`str`
-    The name the rows are filed under in :class:`IniParseData` when this runs as one of
-    :attr:`GIMIParser.commandEdits` -- empty files nothing :raw-html:`<br />` :raw-html:`<br />`
+into: :class:`str`
+    The variable the rows are filed under in :class:`IniParseData` when this runs in a parser's or a fixer's list --
+    empty files nothing. Also the step's :attr:`BaseIniGraphGroupEdit.name`, as a :class:`GraphVarApply` is named
+    after its variable, until the step is named otherwise :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``""``
 
@@ -289,9 +299,10 @@ exactly when one's list starts with the other's. Always filled
 :class:`int`: The part's position among its `section`_'s parts, counted from 0 as :attr:`blocks` counts them (an ``if``
 line is a part too). Always filled
         )doc"))
-        .def_static("conditioned", &Row::conditioned, py::arg("value"), py::arg("condition"), py::doc(R"doc(
-A row of only a value and the condition it holds under -- for a value derived from a collected one (the file a bound
-resource names, say) that keeps the collected row's condition
+        .def_static("conditioned", &Row::conditioned, py::arg("value"), py::arg("condition"), py::arg("key") = "", py::doc(R"doc(
+A row of only a value, the condition it holds under and, optionally, a key -- for a value derived from a collected one
+(the file a bound resource names, say) that keeps the collected row's condition, or a line to write under it
+(:meth:`GraphCollect.templateOf`)
 
 Parameters
 ----------
@@ -332,10 +343,62 @@ List[:class:`GraphCollect.Row`]
     The rows
     )doc"));
 
+    cls.def_static("rowsOf", [](const std::vector<CollectCore::Row>& rows, const py::object& modObj,
+                                const py::object& key, const std::optional<std::string>& value) {
+        // one object or a list of them, one key or a list of them -- the list form of the core function either way
+        std::vector<std::pair<std::string, std::string>> modObjs;
+        if (py::isinstance<py::list>(modObj)) {
+            modObjs = modObj.cast<std::vector<std::pair<std::string, std::string>>>();
+        } else {
+            modObjs.push_back(modObj.cast<std::pair<std::string, std::string>>());
+        }
+        std::optional<std::vector<std::string>> keys;
+        if (py::isinstance<py::list>(key)) {
+            keys = key.cast<std::vector<std::string>>();
+        } else if (!key.is_none()) {
+            keys = std::vector<std::string>{key.cast<std::string>()};
+        }
+
+        std::vector<CollectCore::Row> found;
+        for (const CollectCore::Row* row : CollectCore::rowsOf(rows, modObjs, keys, value)) {
+            found.push_back(*row);
+        }
+        return found;
+    }, py::arg("rows"), py::arg("modObj"), py::arg("key") = py::none(), py::arg("value") = py::none(), py::doc(R"doc(
+Of 'rows' (what a collect filed), the ones of the mod object 'modObj' -- and of those, the ones of 'key', if given, and of
+'value', if given: eg. the ``handling = skip`` lines of an object. A key and a value are compared stripped and without
+regard to case, as 3DMigoto reads them :raw-html:`<br />` :raw-html:`<br />`
+
+'modObj' and 'key' may each be a LIST, keeping the rows of any of the objects and any of the keys -- eg. every texture
+binding of an object's main and outline sections, ``rowsOf(rows, [body, bodyOutline], ["ps-t0", "ps-t1"])``. A row is
+kept once, in its order in 'rows'
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The rows, eg. a collect's :attr:`rows`
+
+modObj: Union[Tuple[:class:`str`, :class:`str`], List[Tuple[:class:`str`, :class:`str`]]]
+    The mod object whose rows to keep (a row's ``graphId`` without its .ini index), or a list of them
+
+key: Optional[Union[:class:`str`, List[:class:`str`]]]
+    The key whose rows to keep, a list of them, or ``None`` for every key. **Default**: ``None``
+
+value: Optional[:class:`str`]
+    The value whose rows to keep, or ``None`` for every value. **Default**: ``None``
+
+Returns
+-------
+List[:class:`GraphCollect.Row`]
+    The rows kept, in their order in 'rows'
+    )doc"));
+
     cls.def_static("valueUnder", &CollectCore::valueUnder, py::arg("rows"), py::arg("fallback"), py::arg("query"), py::arg("z3Ctx"),
                    py::doc(R"doc(
-The value of 'rows' that holds under 'query': the first whose condition can hold together with it. The first row when
-there is only one row or no query, and when none is compatible; 'fallback' when 'rows' is empty
+The value of 'rows' that holds under 'query': the LAST whose condition can hold together with it -- 'rows' in the order
+3DMigoto runs them, a later line overriding an earlier one (a binding the parser filled at the top of a section, then
+the mod's own under a condition). The first row when there is only one row or no query, and when none is compatible;
+'fallback' when 'rows' is empty
 
 Parameters
 ----------
@@ -400,6 +463,139 @@ Returns
     Whether one can
     )doc"));
 
+    cls.def_static("distinctRows", &CollectCore::distinctRows, py::arg("rows"), py::arg("excluding") = std::vector<Row>(), py::doc(R"doc(
+The rows of 'rows' that are not lines of 'excluding', each line once (the first) -- a line being its key (stripped,
+without regard to case, as 3DMigoto reads it), its value (stripped) and its condition: eg. the variables later sections
+set, carried into a section that sets some of them already
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The rows, in order
+
+excluding: List[:class:`GraphCollect.Row`]
+    Rows whose lines are left out :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+Returns
+-------
+List[:class:`GraphCollect.Row`]
+    The rows kept, in order
+    )doc"));
+
+    cls.def_static("templateOf", [](const std::vector<Row>& rows, AGRC::Z3Context& z3Ctx, std::string name) {
+        return CollectCore::templateOf(rows, z3Ctx, std::move(name));
+    }, py::arg("rows"), py::arg("z3Ctx"), py::arg("name") = "", py::keep_alive<0, 2>(), py::doc(R"doc(
+The lines of 'rows' written back as a `section`_: each row's ``key = value``, in order, under an ``if`` of its condition
+(:meth:`IfPredPart.getIfPredStr`), consecutive rows of one condition in one ``if`` block. A row with no condition, or one
+that holds in every state, is written with no ``if`` :raw-html:`<br />` :raw-html:`<br />`
+
+The inverse of a collect with :attr:`withConditions`: what a mod writes under its ``if`` blocks, carried somewhere else
+under the same states -- eg. lines put at the top of another `section`_ with :class:`RegIfTemplateAdd`. A row can be made
+rather than collected (:meth:`GraphCollect.Row.conditioned`)
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The lines, each with its condition
+
+z3Ctx: :class:`Z3Context`
+    The context the written ``if`` lines are parsed in
+
+name: :class:`str`
+    The name of the `section`_ :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+Raises
+------
+ValueError
+    A condition with no ``.ini`` predicate equivalent
+
+Returns
+-------
+:class:`IfTemplate`
+    The `section`_
+    )doc"));
+
+    cls.def_static("lastWord", &CollectCore::lastWord, py::arg("rows"), py::arg("where"), py::arg("key"), py::doc(R"doc(
+The lines that bind what 'rows' bind, in order, each under its own condition, the later ones keeping the last word -- as
+3DMigoto runs them. Where they hold together in every state of 'where' (:meth:`covers`), the first is written with no
+condition (it binds whatever the later ones do not), and one value in all of them is one line; where they do not, they are
+written as they are, and the states they miss bind nothing of theirs
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The values bound, each with its condition, in the order they run
+
+where: Optional[:class:`Z3Predicate`]
+    The states asked about, or ``None`` for every state
+
+key: :class:`str`
+    The key each line binds, eg. ``ps-t0``
+
+Returns
+-------
+List[:class:`GraphCollect.Row`]
+    The lines, for :meth:`templateOf`
+    )doc"));
+
+    cls.def_static("whereUnless", &CollectCore::whereUnless, py::arg("rows"), py::arg("unless"), py::arg("value"), py::arg("key"),
+                   py::arg("z3Ctx"), py::doc(R"doc(
+The line ``key = value`` written where some row of 'rows' holds and no row of 'unless' does -- eg. a draw a `section`_
+needs in the states where another `section`_ drew and it draws nothing itself
+
+Each condition is moved into 'z3Ctx' first, and the line's condition is simplified, so an ``else if`` branch's negations
+of the branches before it are evaluated away. A row with no condition holds in every state: one in 'rows' leaves the line
+no condition but what 'unless' takes away, one in 'unless' leaves no state at all
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The values, each with its condition
+
+unless: List[:class:`GraphCollect.Row`]
+    The values whose states are taken away, each with its condition
+
+value: :class:`str`
+    The value of the line
+
+key: :class:`str`
+    The key of the line, eg. ``drawindexed``
+
+z3Ctx: :class:`Z3Context`
+    The context the conditions are combined in -- it must outlive the result
+
+Returns
+-------
+List[:class:`GraphCollect.Row`]
+    The line, for :meth:`templateOf` -- or no line when 'rows' is empty or no state is left
+    )doc"));
+
+    cls.def_static("covers", &CollectCore::covers, py::arg("rows"), py::arg("where") = py::none(), py::doc(R"doc(
+Whether in every state of 'where' some row of 'rows' holds -- eg. whether lines written at the top of a `section`_, each
+under its own ``if``, bind something in every state the `section`_ draws in (:meth:`IniSectionGraph.usedWhere`). A row
+with no condition holds in every state. A row whose condition belongs to another :class:`Z3Context` than 'where' (than
+the first row with a condition, with no 'where') cannot be compared, and holds in none
+
+Parameters
+----------
+rows: List[:class:`GraphCollect.Row`]
+    The values, each with its condition
+
+where: Optional[:class:`Z3Predicate`]
+    The states asked about, or ``None`` for every state :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+Returns
+-------
+:class:`bool`
+    Whether they cover them
+    )doc"));
+
     cls.def_static("states", [](const std::vector<std::vector<Row>>& lists, AGRC::Z3Context* z3Ctx) {
         std::vector<const std::vector<Row>*> pointers;
         for (const std::vector<Row>& list : lists) {
@@ -429,16 +625,16 @@ List[Optional[:class:`Z3Predicate`]]
     The states -- or a single ``None`` when nothing branches
     )doc"));
 
-    cls.def(py::init([](py::object keys, py::object contextKeys, std::string name, py::object partPredicates,
+    cls.def(py::init([](py::object keys, py::object contextKeys, std::string into, py::object partPredicates,
                         py::object valPredicates, py::object trackKeys, py::object keysToTrack, bool withConditions,
                         bool everyGroup) {
-        auto result = std::make_unique<PyGraphCollect>(std::move(keys), std::move(contextKeys), std::move(partPredicates),
-                                                       std::move(valPredicates), std::move(trackKeys), std::move(keysToTrack));
-        result->name = std::move(name);
+        auto result = std::make_unique<PyGraphCollect>(std::move(keys), std::move(contextKeys), std::move(into),
+                                                       std::move(partPredicates), std::move(valPredicates),
+                                                       std::move(trackKeys), std::move(keysToTrack));
         result->withConditions = withConditions;
         result->everyGroup = everyGroup;
         return result;
-    }), py::arg("keys"), py::arg("contextKeys") = py::none(), py::arg("name") = std::string(),
+    }), py::arg("keys"), py::arg("contextKeys") = py::none(), py::arg("into") = std::string(),
         py::arg("partPredicates") = py::none(), py::arg("valPredicates") = py::none(), py::arg("trackKeys") = false,
         py::arg("keysToTrack") = py::none(), py::arg("withConditions") = false, py::arg("everyGroup") = false);
 
@@ -454,8 +650,8 @@ List[Optional[:class:`Z3Predicate`]]
                       py::doc(R"doc(Union[:class:`bool`, Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], :class:`bool`]]: Whether to track `KVPs`_ while searching)doc"))
        .def_property("keysToTrack", [](const PyGraphCollect& self) { return self.keysToTrackObj; }, [](PyGraphCollect& self, py::object value) { self.keysToTrackObj = std::move(value); self.refresh(); },
                       py::doc(R"doc(Optional[Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Optional[Set[:class:`str`]]]]: Which keys to track while searching each graph)doc"))
-       .def_readwrite("name", &PyGraphCollect::name,
-                      py::doc(R"doc(:class:`str`: The name the rows are filed under in :class:`IniParseData` -- empty files nothing)doc"))
+       .def_readwrite("into", &PyGraphCollect::into,
+                      py::doc(R"doc(:class:`str`: The variable the rows are filed under in :class:`IniParseData` -- empty files nothing. The constructor names the step after it; setting it later leaves :attr:`name` as it was)doc"))
        .def_readwrite("withConditions", &PyGraphCollect::withConditions,
                       py::doc(R"doc(:class:`bool`: Whether each row records the condition its part sits in)doc"))
        .def_readwrite("everyGroup", &PyGraphCollect::everyGroup,

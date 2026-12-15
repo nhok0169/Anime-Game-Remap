@@ -39,7 +39,7 @@ using PyGIMISectionClassifierCore = AGRC::GIMISectionClassifier<std::string, std
  :raw-html:`<br />`
 
  That is option 3 of the three ways a binding can hold a `Python`_-supplied container (see this
- project's own architecture notes), and it is forced here rather than chosen: ``GIMIParser``'s own
+ project's own architecture notes), and it is forced here rather than chosen: ``MigotoParser``'s own
  test suite builds a default classifier and then *assigns into*
  ``hashKeyOnlyToModObj``/``indexKeyToModObj`` afterwards, so a parse-once-at-construction binding
  would silently ignore everything the caller set up. Keeping the raw dicts also preserves object
@@ -61,10 +61,13 @@ class PyGIMISectionClassifier: public PyGIMISectionClassifierCore {
          * @param version The version of the .ini file, or ``None``
          * @param hashNonVersionVals The filter values used when searching 'hashes'
          * @param indexNonVersionVals The filter values used when searching 'indices'
+         * @param literalIndexToModObj The Python ``literalIndexToModObj`` dict, or ``None``
+         * @param modTypeHashKeyToModObj The Python ``modTypeHashKeyToModObj`` dict, or ``None``
          */
         PyGIMISectionClassifier(py::object hashKeyOnlyToModObj, py::object hashes, py::object indexKeyToModObj,
                                  py::object indices, py::object version, py::object hashNonVersionVals,
-                                 py::object indexNonVersionVals);
+                                 py::object indexNonVersionVals, py::object literalIndexToModObj = py::none(),
+                                 py::object modTypeHashKeyToModObj = py::none());
 
         /**
          * @brief The exact Python object given for ``hashKeyOnlyToModObj``
@@ -75,6 +78,16 @@ class PyGIMISectionClassifier: public PyGIMISectionClassifierCore {
          * @brief The exact Python object given for ``indexKeyToModObj``
          */
         py::object indexKeyToModObjObj;
+
+        /**
+         * @brief The exact Python object given for ``literalIndexToModObj``
+         */
+        py::object literalIndexToModObjObj;
+
+        /**
+         * @brief The exact Python object given for ``modTypeHashKeyToModObj``
+         */
+        py::object modTypeHashKeyToModObjObj;
 
         /**
          * @brief The exact Python object given for ``hashes``

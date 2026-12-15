@@ -15,23 +15,23 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::keqingOpulent4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what KeqingOpulent does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::KeqingOpulent;
-        config.downloadCharFolder = "KeqingOpulent";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "KeqingOpulent";
+        config.folder = "KeqingOpulent";
+        config.version = "4_0";
+        config.prefix = "KeqingOpulent";
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 20;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

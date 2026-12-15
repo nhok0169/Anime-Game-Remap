@@ -173,6 +173,16 @@ namespace AGRemapCore {
             bool addNewKVPs;
 
             /**
+             * @brief
+             @rst
+             Keys whose new value is the variable of the given name, as text (:cpp:func:`GraphEditVariables::text`), read
+             from the list the edit runs in (:cpp:member:`BaseIniPartEdit::runVariables`) -- in place of, or besides, the
+             key's entry in \ref vals. A variable that does not exist leaves its key to \ref vals. **Default**: empty
+             @endrst
+             */
+            std::vector<std::pair<K, std::string>> fromVariables;
+
+            /**
              * @brief Constructs a new value-assigning register edit
              *
              * @param vals The registers to change, paired with their new values
@@ -184,7 +194,8 @@ namespace AGRemapCore {
              **Default**: ``false``
              @endrst
              */
-            explicit RegNewVals(std::vector<std::pair<K, NewValSpec>> vals = {}, bool addNewKVPs = false);
+            explicit RegNewVals(std::vector<std::pair<K, NewValSpec>> vals = {}, bool addNewKVPs = false,
+                                std::vector<std::pair<K, std::string>> fromVariables = {});
 
             /**
              * @brief

@@ -110,7 +110,7 @@ using PyRemapIniRemoverCore = AGRC::RemapIniRemover<std::string, std::string, st
  Keeps the caller's own `Python`_ ``IniFile`` on
  :cpp:member:`PyBaseIniRemover::iniFileObj` and re-points #ctxImpl at it at the start of every
  :cpp:func:`remove` (see #refresh) -- the same "the `Python`_ attribute is the truth, the core
- members are derived from it" contract ``PyGIMIParser`` keeps, and a real requirement here: the
+ members are derived from it" contract ``PyMigotoParser`` keeps, and a real requirement here: the
  pure-Python original is constructed once per ``.ini`` file but its ``iniFile`` attribute is a
  plain, assignable one
  @endrst

@@ -26,6 +26,21 @@ build/test/doc pipelines from scratch when they're already written down.
 | Vertex Group Remaps | [`AI Agent Help/VGRemaps/CLAUDE.md`](AI%20Agent%20Help/VGRemaps/CLAUDE.md) | touching `data/VGRemapData.cpp`, `Data/RemapDrafts/`, `Tools/VGRemapFinder`, or a **"the model is warped / kinked in game"** bug -- where the blend-weight table sits in the maintainer's 8-step remap process, the rule that **every source vertex group must map somewhere** (an unmapped one becomes a *negative* bone index, not nothing), which geometry copy matches the library's versions, and the two recipes: a new character's remap end to end, and diagnosing a deformed model in minutes |
 | Game View | [`AI Agent Help/GameView/CLAUDE.md`](AI%20Agent%20Help/GameView/CLAUDE.md) | about to **ask the maintainer for an in-game screenshot, a frame dump, or "does it look right now?"** -- don't; `Tools/GameView` takes screenshots, drives keyboard and mouse, reloads 3DMigoto and reports the reload's warnings per mod, takes labelled frame dumps, and parks / restores mod folders. Covers the elevated helper the USER starts (Genshin runs as admin, and Windows silently drops input from anything that is not), the per-mod verification loop, how to get a character on screen, and the rules: **never click anything that spends or sends, and never press Enter in the overworld (it opens chat)**. Also read it before **changing how GameView reads `d3d11_log.txt`** (a bug report against `reload` / `log`): the log is buffered, 3DMigoto goes silent while it loads Resource files, and `Tools/GameView/tests/` has the replay and parser tests |
 
+**A REFACTOR OR NEW SUBSYSTEM: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE FIRST (2026-12-15).** The GI fixer
+refactor took a month, and its shape ([`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)) was approved
+only three weeks in. Once it was approved, the rest took ten days. Write the hardest case end to end in the target shape
+and get it approved before slicing. Then:
+
+* The approved example is the spec, and the compiled code follows it.
+* Measure the existing API in a scratch copy before proposing an addition.
+* Keep the `.pyd` you are changing from.
+* Read `ini fixed N/M` before an A/B's `IDENTICAL`.
+* Read every folder the old-vs-new effect check changes before any in-game epoch.
+
+See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "A REFACTOR: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE
+FIRST". **The GI refactor is DONE (2026-12-14)**: every GI parser and fixer is one list of edits in that shape, and WWMI
+is the next one.
+
 **BEFORE ANY DESIGN, READ [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'S "DESIGN BEFORE CODE" (2026-11-13).** The
 WWMI fixer refactor took about two weeks, and most of it went on design mistakes the maintainer had to correct one at a
 time, each costing a build and an ~80-minute check to add and again to remove. They are now eleven questions to answer
@@ -228,7 +243,7 @@ downloads). The two characters draw DIFFERENT face meshes, so a face atlas canno
 either way (the lashes vanished when it was). Yaoyao's head fix was half right here: the diffuse alpha (orange hair
 without it) yes, the band move (it gilded her hair) no. Older mods' metal map at `ps-t2` needs `SourceLayout::Plain`. And a
 skin mod written in the game's register order got a doubled role from a per-register download (dark eyes on Lumine):
-`GIMIComponentParserConfig::downloadsByName`, new and off by default. **The maintainer's first check (2026-09-30) found
+`GIMIComponentParser::Table::downloadsByName`, new and off by default. **The maintainer's first check (2026-09-30) found
 two more, both general:** a mirrored inner layer pokes through a coat that models its own lining (grey polygons;
 `Component::mirrorBackedReach` gives a triangle with a layer facing the other way right behind it no twin), and a skin
 slot holding cloth beside hair went to her head draw, which shades everything as hair (white sleeves yellow in shade;
@@ -599,6 +614,79 @@ freed wrapper of an earlier file RemapService had lent the parser factory at tha
 deleted the new file (500 of 2000 calls, measured). `IniFile` is watched and `py::smart_holder` now. Any class C++
 both lends by reference and creates by owning return is exposed the same way. See
 [Architecture](AI%20Agent%20Help/Architecture/CLAUDE.md)'s "A pybind11 wrapper for a raw, non-owning pointer".
+
+**THE APPROVED SHAPE OF A FIX, AND THE MIGOTO / GI SPLIT (2026-12-04).** The maintainer approved
+[`AI Agent Help/Design/RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md) as the end goal: a parser is a
+`GIMIParser` with a classifier and ONE list, a fixer a `GIMIFixer` with ONE list around one explicit `GraphGroupRemap`,
+every rule written out where it runs (`GraphVarFilter`, list `GraphCollect.rowsOf`, `LogicTools.conditionOf` /
+`sometimes` / `always` / `never` where a rule reasons over conditions), no helper functions hiding a rule and no local
+aliases -- `keqingList.py` and `yelanList.py` are written in it. **A rule that asks whether a line EXISTS must not be
+rewritten as `sometimes(conditionOf(...))`**: on a variant whose lines can never run, the two disagree, and the list then
+stops matching the compiled fix (the design file has the measured case). The generic graph classes are now **`MigotoParser` / `MigotoFixer`** (the old template `GIMIParser` /
+`GIMIFixer`, used by WuWa and ZZZ too); **`GIMIParser` / `GIMIFixer` are the GI classes** under `TemplateParser` /
+`TemplateFixer`, holding the GI statics (`isFixLibraryCall`, `reflectionKeys`, `faceMoves`, ..., `meshKeys`,
+`bindsMesh`). `GIMITemplateParser` is that `GIMIParser` now, and `textureOverrides` moved to `TemplateParser` (older
+notes below still say `GIMITemplateParser::textureOverrides`).
+
+**THE CLASSIC GI FIXER IS ONE LIST OVER A TABLE (2026-11-17): `GIMIClassicFixer`.** `makeGIMICharFixer` /
+`GIMICharFixerConfig` went on 2026-11-15 and `GIMISteps`' step functions on 2026-11-17. Every classic row is its
+`GIMIClassicFixer::Table` (splits, register removals and remaps, texture edits, fix calls, ...) and `S::fixer(t)` runs ONE
+list written out once (`declareDownloads`, `split`, `blendRemap`, ..., `remapHashes`, `newVals`, `faceSwap`, `texAdd`); a
+row that leaves a step out uses the generic `TemplateFixer::withList(S::fixer(t), S::without({...}))`. `GIMISteps` keeps
+only the parser -> fixer contract (records, variables, `declareDownloads`); `carryToggles` / `CarriedVar` are gone (inert).
+Bound to Python (`FixRaidenBoss2.GIMIClassicFixer.fixer(table)`, `.withList` to change the list). The literal acceptance
+lists are `Tools/Misc/Prototypes/amberList.py`, `monaList.py` and `ayakaList.py`; **the maintainer kept the two classes
+as CONVENIENCE classes on the condition that each has an acceptance test USING it** -- `amberTable.py` / `monaTable.py`,
+compared with the literal ones (all identical to the compiled fix, 2026-11-18). See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS ONE LIST OVER A TABLE", which also
+maps every old config field and step to its table field for reading older notes.
+**AND THE SKIN PARSER (2026-11-18): `GIMIComponentParser`, one list over a table, for the eight multi-component GI
+sources.** `makeGIMIComponentParser` / `GIMIComponentParserConfig` are gone; the merge fixer now declares the parser's
+downloads itself (`GIMISteps::declareDownloads`) and reads the roots the parser's graphs hold, so no parser writes into the
+`.ini`. `declareDownloads` declares a resource ONCE over every object naming it (a donor slot's download is the borrowing
+slots' too), and `RegFillMissing::bindBefore` replaced the parser's draw-before-bind rule. Its convenience-class test is
+`Tools/Misc/Prototypes/yelanTable.py` (compiled fixer after it), compared with `listAB.py --processes`. See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "THE SKIN PARSER IS ONE LIST TOO".
+**AND THE MERGE FIX FROM THE RAW API (2026-11-18): `yelanList.py` writes YelanTranquil -> Yelan's parser AND fixer as
+lists of generic edits** -- the maintainer: an acceptance list builds the fix "using the raw API without using GIMI/WWMI
+specific fixers/parsers", which the parser-only version (feeding the compiled fixer `GIMISteps` records) did not. It
+needed five general bindings (`beginGroup` reaching a Python grouped builder, `ResGroupCollect.combineQueries`,
+`BaseResEdit.extraKVPs` / `filePerSection`, `VGMergeGroupResource.ibBytesPerIndex`, `TexFxLayout`), and it is the shape
+the C++ merge fixer is reshaped to next. The fixer reads the mod AFTER the parser's fills (they edit the `.ini`'s own
+sections). **Its fixer is Keqing's merge plus one `ResGroupCollect`** (the maintainer, 2026-11-19: "the only thing
+complicated is remapping objects ... GraphGroupRemap ... Other than that, you just do grouped resource collection"):
+`keqingList.py` / `keqingOpulentList.py` (the classic merge and split, identical to the compiled fix on all 29 Keqing
+folders) came first, and Yelan's list is that list with one layout decision and the buffer merge -- 169 lines, the Eye
+drawn from a copy `.ini` (`GraphGroupRemap`) where the compiled fixer still appends it to the Bang. It needed
+`ResGroupCollect.optionalResTypes` (a slot `null` in one variant dropped the whole variant) and a `GIMIObjPartFilter`
+binding that keeps its filter alive and calls the C++ filter (the namespace-merged fallback was missing). Its parser is
+Ayaka's too (327 -> 158 lines). **And slice A compiled it (2026-11-19):** `GIMIClassicParser` / `GIMIClassicFixer` take a
+skin's `components`, and the Yelan and Bennett rows run them -- equal to the lists on all 46 runs. **Slice B (2026-11-20)
+moved CharlotteHurlock -> Charlotte** (`charlotteHurlockList.py`; a target that reads a normal map, bindings by name,
+`TexRegLayout` bound) and found four gaps slice A had, all fixed: a copy `.ini` bound a resource only the mod's own
+`.ini` declared (3DMigoto namespaces resources per file -- `check_sections.py` is per file now), downloads-off borrowing
+slots bound nothing, a recolour-only file drew nothing, and a slot that draws got a second `drawindexed = auto`. Compare
+two fix layouts by what they DRAW (`Tools/Misc/Diagnostics/fixDrawTable.py`). **Since 2026-11-25 all eight skins run the
+classic classes** (Citlali's outline gate through `vs` as a predicate variable, Lumine's and Aether's hair split by
+`IbSplitGroupResource`), and `makeGIMIMergeFixer` / `GIMIComponentParser` are deleted (2026-11-25). **Since 2026-12-04 so
+are the eight forward splits onto a skin** (`GIMIClassicFixer::Table::splitInto`; `makeGIMIComponentFixer` and
+`bindingParser` deleted), and a section's layout is one reader, `TexRegLayout::readRows(..., placedRoles)`. See Creating
+Remaps' "THE MERGE FIX AS A LIST", "CITLALI, LUMINE AND AETHER ARE ON THE CLASSIC CLASSES TOO" and "SLICE 5".
+**AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
+`GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
+maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a
+`GIMIClassicParser::Table` and `return GIMIClassicParser::parser(config);`, and the parser's constructor writes ONE list
+of twenty named steps, one rule each (`readRecolours`, `readAdoptions`, `adopt`, `everyFile`, `notRecoloured`,
+`notUndrawn`, `notSiblingSupplied`, `notUnneeded`, `noFiles`, `noRecolours`, `noCarried`, `recolourOnly`, `invent`,
+`fill`, `toggledBound`, `bindPlain`, `bindToggled`, `declareRefs`, `skipGameDraw`, `raiseVertexLimit`). A DECISION is a
+`GraphVarApply` (its inputs, the rule, the variable it files); an EDIT builds library edits from those variables; steps
+hand each other data only through `IniParseData::variables()`. `parser(table, rewrite)` hands the list to a rewrite
+(bound: `FixRaidenBoss2.GIMIClassicParser.parser(table, lambda steps: ...)`). SAME on 552 synthetic and 132 real
+folders with downloads ON. The two multi-component templates are still templates. **Since 2026-11-17 `parser` is
+`amberList.py`'s shape** -- a plain `TemplateParser`, texture overrides classified as objects of their own, NO recolour
+bound (the fixer remaps the override's hash) -- and that twenty-step list is `bindingParser`, kept for the eight
+multi-component sources, whose component fixer reads the bound recolours. See Creating Remaps' "A CLASSIC GI
+PARSER IS ONE LIST NOW".
 
 **A FIXER IS A LIST OF EDITS, NOT A PROGRAM (the maintainer, 2026-10-27 -- the SECOND time they have had to say
 it, after the Chisa remap).** The intended shape of every fixer, template or not, is a composition of the
@@ -1591,7 +1679,7 @@ binding -- `parseIniReplaceVals` walked a reference into a temporary, silent on 
 under GCC 13 -- fixed; see Architecture's pybind gotchas. **Confirmed in game on 2026-09-13.**
 **AND SO IS THE REVERSE (2026-09-14): `YelanTranquil -> Yelan` IS THE THIRD FIXER TEMPLATE.**
 `makeGIMIMergeFixer` is to a multi-component SOURCE on a one-mesh target what
-`makeGIMIComponentFixer` is to the other direction, with `makeGIMIComponentParser` beside it and
+`makeGIMIComponentFixer` is to the other direction, with `GIMIComponentParser::parser` beside it and
 `VGComponentMerge` / `VGMergeGroupResource` / `VGMergeGroupResBuilder` mirroring the split trio
 in core. Always ONE `.ini` group out. Four findings are written up in Creating Remaps' "The
 reverse direction is COMPILED TOO", and the first is the one to read before any of it:

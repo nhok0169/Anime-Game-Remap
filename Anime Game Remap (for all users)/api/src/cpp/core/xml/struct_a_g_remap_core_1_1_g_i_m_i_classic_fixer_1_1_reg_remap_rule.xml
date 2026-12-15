@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicFixer::RegRemapRule</compoundname>
+    <includes refid="_g_i_m_i_classic_fixer_8h" local="no">GIMIClassicFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1aebf0520b7672ba0946cc8a7c81ec0562" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::RegRemapRule::from</definition>
+        <argsstring></argsstring>
+        <name>from</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::RegRemapRule::from</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="142" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a323156bfdbb00f1bd1407661a8a2e8cf" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref" kindref="compound">RegRef</ref> &gt;</type>
+        <definition>std::vector&lt;RegRef&gt; AGRemapCore::GIMIClassicFixer::RegRemapRule::to</definition>
+        <argsstring></argsstring>
+        <name>to</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::RegRemapRule::to</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="143" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a85ed7a0ada6a64171659c9026c890e94" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMIClassicFixer::RegRemapRule::keepIfNoneMatch</definition>
+        <argsstring></argsstring>
+        <name>keepIfNoneMatch</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::RegRemapRule::keepIfNoneMatch</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="144" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="144" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a8005e1350b9ee36deac7a54548edb089" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::GIMIClassicFixer::RegRemapRule::RegRemapRule</definition>
+        <argsstring>(std::string from, std::vector&lt; RegRef &gt; to, bool keepIfNoneMatch=false)</argsstring>
+        <name>RegRemapRule</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::RegRemapRule::RegRemapRule</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_ref" kindref="compound">RegRef</ref> &gt;</type>
+          <declname>to</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>keepIfNoneMatch</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="139" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="139" bodyend="140"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+One register renamed to one or more registers (``{&quot;ps-t0&quot;, {&quot;ps-t0&quot;, &quot;ps-t1&quot;}}``). With checks on the
+targets, &apos;keepIfNoneMatch&apos; keeps an occurrence no target takes on its own register, rather than dropping it
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="138" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="138" bodyend="145"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1aebf0520b7672ba0946cc8a7c81ec0562" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::RegRemapRule</scope><name>from</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a85ed7a0ada6a64171659c9026c890e94" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::RegRemapRule</scope><name>keepIfNoneMatch</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a8005e1350b9ee36deac7a54548edb089" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::RegRemapRule</scope><name>RegRemapRule</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_reg_remap_rule_1a323156bfdbb00f1bd1407661a8a2e8cf" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::RegRemapRule</scope><name>to</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -15,6 +15,7 @@
 // ##### EndCredits
 
 #include <filesystem>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -35,6 +36,7 @@
 #include "AGRemapCore/model/strategies/iniClassifiers/BaseIniClassifier.h"
 #include "AGRemapCore/tools/ObjectLifetime.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
+#include "AGRemapCore/tools/z3/Z3Predicate.h"
 #include "AGRemapCore/view/BaseLogger.h"
 
 
@@ -646,6 +648,132 @@ namespace AGRemapCore {
             IniSectionGraph<std::string, std::string> sectionGraph(const std::string& root);
 
             /**
+             * @brief What #copyGraph copies out of a file
+             */
+            struct GraphCopy {
+                /**
+                 * @brief Every `section`_ of the graph, deep-copied, with its name, in this file's order
+                 */
+                std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> sections;
+
+                /**
+                 * @brief Each resource of this file the copies name, under its new name and with all its `KVPs`_, by name
+                 */
+                std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>> resources;
+            };
+
+            /**
+             * @brief
+             @rst
+             A copy of the call graph from the `section`_ 'root' (#sectionGraph), to paste into another ``.ini`` file
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             The copies are deep: editing them never touches this file. Each value naming one of this file's resources
+             (``ResourceX``, ``ref ResourceX``, or a field of a list of them) is renamed to the resource's name followed
+             by 'resourceSuffix', and each such resource comes back under that name with every `KVP`_ it has here --
+             another file cannot name this one's resources, so it declares them again as its own. With ``RemapRef`` (the
+             default) as the suffix, an undo leaves the files they name alone. A 'root' the file does not have gives an
+             empty copy
+             @endrst
+             *
+             * @param root The `section`_ to start from
+             * @param resourceSuffix What each copied resource's name is followed by. **Default**: ``RemapRef``
+             *
+             * @return The copied `sections`_ and the resources they name
+             */
+            GraphCopy copyGraph(const std::string& root, const std::string& resourceSuffix = "RemapRef");
+
+            /**
+             * @brief What a `section`_ carries for an object to be found by it, eg. its ``hash`` and ``match_first_index``
+             */
+            using Identity = std::vector<std::pair<std::string, std::string>>;
+
+            /**
+             * @brief Resources declared somewhere other than this file's text, each by name with its `KVPs`_ -- see #resourceKVPs
+             */
+            using Resources = std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>>;
+
+            /**
+             * @brief
+             @rst
+             The `KVPs`_ of the resource a binding names (``ResourceX``, ``ref ResourceX``) -- every key of its `section`_
+             here, found as 3DMigoto finds it, without regard to case (#resourceNamed); else of the resource of that name
+             in 'elsewhere', eg. the game files a parser referenced for the fix to declare, or the resources an adoption
+             copied in (#adoptions). ``std::nullopt`` when neither has it
+             @endrst
+             *
+             * @param binding The value of the binding
+             * @param elsewhere Resources declared somewhere other than this file's text. **Default**: none
+             *
+             * @return The resource's `KVPs`_, eg. its ``filename`` and ``format``
+             */
+            std::optional<std::vector<std::pair<std::string, std::string>>> resourceKVPs(const std::string& binding,
+                                                                                          const Resources& elsewhere = {});
+
+            /**
+             * @brief
+             @rst
+             The file the resource a binding names reads (its ``filename``), as an absolute path from this file's folder
+             -- the resource found as #resourceKVPs finds it. ``std::nullopt`` for no binding, ``null``, a resource
+             neither here nor in 'elsewhere', or one with no ``filename``. Whether the file is on disk is not asked
+             @endrst
+             *
+             * @param binding The value of the binding, eg. ``ResourceBodyIB`` or ``ref ResourceBodyIB``
+             * @param elsewhere Resources declared somewhere other than this file's text. **Default**: none
+             *
+             * @return The file's absolute path
+             */
+            std::optional<std::string> resourcePath(const std::string& binding, const Resources& elsewhere = {});
+
+            /**
+             * @brief Whether a file draws an object's buffers itself -- see #adoptions
+             */
+            using BindsBuffers = std::function<bool(IniFile&)>;
+
+            /**
+             * @brief One object #adoptions copies in: which of the identities it is, and its copied `sections`_
+             */
+            struct Adoption {
+                std::size_t identity;                      //!< the index of the object's identity in what #adoptions was given
+                std::shared_ptr<GraphCopy> copy;           //!< its `section`_ in the linked file, with every one it reaches (#copyGraph)
+                IniFile* source = nullptr;                 //!< the linked file it is adopted from
+            };
+
+            /**
+             * @brief
+             @rst
+             The objects this file ADOPTS from its linked files (#linkedInis) -- for a mod whose objects are split across
+             ``.ini`` files :raw-html:`<br />` :raw-html:`<br />`
+
+             When 'bindsBuffers' says this file draws the buffers itself, each identity that no `section`_ here carries
+             and a linked file that does NOT draw the buffers carries is adopted: that `section`_ with every one it
+             reaches, copied (#copyGraph). A `section`_ is matched when each of the identity's keys has the given value (first value,
+             stripped, compared without regard to case). A graph is not adopted when one of its `sections`_ is named here
+             too, nor when another adoption already took one of them. An empty identity matches nothing
+             @endrst
+             *
+             * @param identities What a `section`_ of each object carries
+             * @param bindsBuffers Whether a file draws the buffers itself
+             *
+             * @return Each adopted object, in the order of 'identities'
+             */
+            std::vector<Adoption> adoptions(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers);
+
+            /**
+             * @brief
+             @rst
+             The reverse of #adoptions: which of 'identities' a linked file's #adoptions takes from this file -- the
+             objects this file then leaves alone
+             @endrst
+             *
+             * @param identities What a `section`_ of each object carries
+             * @param bindsBuffers Whether a file draws the buffers itself
+             *
+             * @return The indices into 'identities' of the objects given away
+             */
+            std::vector<std::size_t> givenAway(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers);
+
+            /**
              * @brief
              @rst
              Adds a `section`_, replacing any already stored under 'name' :raw-html:`<br />`
@@ -884,6 +1012,33 @@ namespace AGRemapCore {
              * @return The state
              */
             VarState varState(const std::set<std::string>& vars);
+
+            /**
+             * @brief
+             @rst
+             The values this file's variables can take, as one condition in #getZ3Ctx -- what tells a check that an
+             ``if`` chain covering every value a key cycles through leaves no state for an ``else``. Built from the
+             file's own lines on the first ask; #clear and #clearParse drop it :raw-html:`<br />` :raw-html:`<br />`
+
+             Every value written to a variable of this file counts, whatever ``if`` it sits under (a superset of the
+             values it takes, which is still sound):
+
+             * a ``[Constants]`` declaration, ``global [persist] $x = v`` (a declaration with no value, and a variable
+               no ``[Constants]`` declares, start at ``0``, 3DMigoto's default);
+             * a ``[Key...]`` cycle, ``$x = a, b, c``;
+             * any other assignment of a literal integer.
+
+             Each variable is :cpp:func:`Z3Predicate::valuesOf` its values (runs of three or more as a range, the rest as
+             equalities), for every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto's are
+             not), and the result is the AND over them. A variable gets NO constraint when any line assigns it
+             something other than a literal integer (``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another
+             namespace (``$\\ns\\x``) is never one of this file's. Not a background assumption of #getZ3Ctx: a
+             check that wants it ANDs it in
+             @endrst
+             *
+             * @return The condition, or ``std::nullopt`` when no variable is constrained
+             */
+            const std::optional<Z3Predicate>& variableBounds();
 
             /**
              * @brief
@@ -1452,6 +1607,9 @@ namespace AGRemapCore {
             // Shared by every IfTemplate #readIfTemplates produces -- see #getIfTemplates' own doc
             // comment for why this needs to be shared rather than one-fresh-context-per-section.
             Z3Context z3Ctx_;
+
+            // #variableBounds, built on the first ask (the outer optional: whether it was built)
+            std::optional<std::optional<Z3Predicate>> variableBounds_;
 
             // Reads the raw bytes at 'path' as text, normalizing "\r\n"/"\r" line endings down to
             // "\n" (matching Python text-mode's universal newline translation), and stores the

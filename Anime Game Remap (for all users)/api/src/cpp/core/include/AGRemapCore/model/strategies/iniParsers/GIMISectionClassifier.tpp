@@ -41,8 +41,11 @@ namespace AGRemapCore {
     GIMISectionClassifier<K, V, KeyHash, KeyEqual>::GIMISectionClassifier(
             std::unordered_map<K, ModObj, KeyHash, KeyEqual> hashKeyOnlyToModObj, Assets* hashes,
             std::unordered_map<K, IndexModObjs, KeyHash, KeyEqual> indexKeyToModObj, Assets* indices,
-            std::optional<Version> version, ClassifierConfig config):
+            std::optional<Version> version, ClassifierConfig config,
+            std::vector<std::pair<K, std::unordered_map<K, ModObj, KeyHash, KeyEqual>>> modTypeHashKeyToModObj,
+            std::unordered_map<ModObj, std::map<V, ModObj>, ModObjHash> literalIndexToModObj):
         hashKeyOnlyToModObj(std::move(hashKeyOnlyToModObj)), indexKeyToModObj(std::move(indexKeyToModObj)),
+        modTypeHashKeyToModObj(std::move(modTypeHashKeyToModObj)), literalIndexToModObj(std::move(literalIndexToModObj)),
         version(std::move(version)), hashes_(hashes), indices_(indices), config_(std::move(config)) {}
 
 
@@ -117,6 +120,100 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<std::pair<K, V>> GIMISectionClassifier<K, V, KeyHash, KeyEqual>::identityOf(const ModObj& modObj,
+                                                                                               const K& modName) const {
+        std::vector<std::pair<K, V>> kvps;
+
+        // An object told apart by a LITERAL index: the hash of the object it refines and that value -- see
+        // literalIndexToModObj
+        for (const auto& [base, objs] : literalIndexToModObj) {
+            for (const auto& [index, obj] : objs) {
+                if (obj != modObj) {
+                    continue;
+                }
+                kvps = identityOf(base, modName);
+                if (!kvps.empty()) {
+                    kvps.emplace_back(config_.matchFirstIndexKey, index);
+                }
+                return kvps;
+            }
+        }
+
+        // An object of one mod type's rows: the hash of its type, among that mod type's rows -- see modTypeHashKeyToModObj
+        for (const auto& [name, types] : modTypeHashKeyToModObj) {
+            for (const auto& [hashKey, obj] : types) {
+                if (obj != modObj) {
+                    continue;
+                }
+                if (hashes_ != nullptr) {
+                    if (std::optional<V> hash = hashes_->get({name, hashKey}, version, false)) {
+                        kvps.emplace_back(config_.hashKey, *hash);
+                    }
+                }
+                return kvps;
+            }
+        }
+
+        // An object told apart by index first: the hash it shares with the others AND its own index. Asked before the
+        // hash-only map, which may hold the same hash type for the section with no index at all
+        for (const auto& [hashKey, objs] : indexKeyToModObj) {
+            for (const auto& [indexKey, obj] : objs) {
+                if (obj != modObj) {
+                    continue;
+                }
+                if (hashes_ != nullptr) {
+                    if (std::optional<V> hash = hashes_->get({modName, hashKey}, version, false)) {
+                        kvps.emplace_back(config_.hashKey, *hash);
+                    }
+                }
+                if (indices_ != nullptr) {
+                    if (std::optional<V> index = indices_->get({modName, indexKey.first, indexKey.second}, version, false)) {
+                        kvps.emplace_back(config_.matchFirstIndexKey, *index);
+                    }
+                }
+                return kvps;
+            }
+        }
+
+        for (const auto& [hashKey, obj] : hashKeyOnlyToModObj) {
+            if (obj != modObj || hashes_ == nullptr) {
+                continue;
+            }
+            if (std::optional<V> hash = hashes_->get({modName, hashKey}, version, false)) {
+                kvps.emplace_back(config_.hashKey, *hash);
+            }
+            return kvps;
+        }
+
+        return kvps;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::optional<typename GIMISectionClassifier<K, V, KeyHash, KeyEqual>::ModObj> GIMISectionClassifier<K, V, KeyHash, KeyEqual>::hashOnlyModObj(
+            const V& hash) const {
+        if (hashes_ == nullptr) {
+            return std::nullopt;
+        }
+        std::optional<std::vector<K>> row = hashes_->getKey(hash, version, hashNonVersionVals_, false);
+        if (row.has_value() && !row->empty()) {
+            auto found = hashKeyOnlyToModObj.find(row->back());
+            if (found != hashKeyOnlyToModObj.end()) {
+                return found->second;
+            }
+        }
+        for (const auto& [name, types] : modTypeHashKeyToModObj) {
+            row = hashes_->getKey(hash, version, std::vector<std::optional<K>>{name, std::nullopt}, false);
+            auto found = (row.has_value() && !row->empty()) ? types.find(row->back()) : types.end();
+            if (found != types.end()) {
+                return found->second;
+            }
+        }
+        return std::nullopt;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::vector<typename GIMISectionClassifier<K, V, KeyHash, KeyEqual>::ModObj> GIMISectionClassifier<K, V, KeyHash, KeyEqual>::classify(
             const std::string& sectionName, Section* section, const Colouring& partKeys) const {
         // 'section' was unused in the pure-Python original's body; it is read now for a
@@ -126,7 +223,7 @@ namespace AGRemapCore {
         std::vector<ModObj> result;
 
         // A section this software wrote is not part of the original mod, and must never be
-        // classified as one of its mod objects. GIMIParser::classifyByTextureOverrideName has
+        // classified as one of its mod objects. MigotoParser::classifyByTextureOverrideName has
         // always refused these; the by-KVP path did not, and that asymmetry is a real bug: a
         // remapped section keeps a perfectly valid 'hash' (the TARGET mod's), so it classifies
         // just as convincingly as the original it was made from.
@@ -175,17 +272,36 @@ namespace AGRemapCore {
                 continue;
             }
 
+            // the type of hash, among the classifier's own rows -- and the object it identifies alone, there or among
+            // one mod type's rows of modTypeHashKeyToModObj
+            K hashKey{};
+            const ModObj* hashOnly = nullptr;
             std::optional<std::vector<K>> hashKeyRow = hashes_->getKey(hashVal, version, hashNonVersionVals_, false);
-            if (!hashKeyRow.has_value() || hashKeyRow->empty()) {
+            if (hashKeyRow.has_value() && !hashKeyRow->empty()) {
+                hashKey = hashKeyRow->back();
+                auto found = hashKeyOnlyToModObj.find(hashKey);
+                hashOnly = (found == hashKeyOnlyToModObj.end()) ? nullptr : &found->second;
+            }
+            if (hashOnly == nullptr) {
+                for (const auto& [name, types] : modTypeHashKeyToModObj) {
+                    std::optional<std::vector<K>> row = hashes_->getKey(hashVal, version, std::vector<std::optional<K>>{name, std::nullopt}, false);
+                    auto found = (row.has_value() && !row->empty()) ? types.find(row->back()) : types.end();
+                    if (found != types.end()) {
+                        hashKey = row->back();
+                        hashOnly = &found->second;
+                        break;
+                    }
+                }
+            }
+            if (!hashKeyRow.has_value() && hashOnly == nullptr) {
                 continue;
             }
 
-            const K& hashKey = hashKeyRow->back();
-
             auto hashIndexToModObj = indexKeyToModObj.find(hashKey);
-            auto hashModObj = hashKeyOnlyToModObj.find(hashKey);
-            bool inHashOnly = hashModObj != hashKeyOnlyToModObj.end();
-            bool hashInIndex = hashIndexToModObj != indexKeyToModObj.end();
+            auto hashLiteralToModObj = hashOnly == nullptr ? literalIndexToModObj.end() : literalIndexToModObj.find(*hashOnly);
+            bool inHashOnly = hashOnly != nullptr;
+            bool hashInLiteral = hashLiteralToModObj != literalIndexToModObj.end();
+            bool hashInIndex = hashIndexToModObj != indexKeyToModObj.end() || hashInLiteral;
 
             std::optional<long long> nextHashInd;
             if (i != hashValsLen - 1) {
@@ -197,7 +313,7 @@ namespace AGRemapCore {
             }
 
             if (!hashInIndex) {
-                addResult(hashModObj->second);
+                addResult(*hashOnly);
                 continue;
             }
 
@@ -242,7 +358,19 @@ namespace AGRemapCore {
             for (const V& indexVal : indexVals) {
                 const ModObj* indexModObj = nullptr;
 
-                if (indices_ != nullptr) {
+                // a literal index first -- see literalIndexToModObj
+                if (hashInLiteral) {
+                    V literal = indexVal;
+                    if constexpr (std::is_same_v<V, std::string>) {
+                        literal = std::string(StringTools::strip(indexVal));
+                    }
+                    auto found = hashLiteralToModObj->second.find(literal);
+                    if (found != hashLiteralToModObj->second.end()) {
+                        indexModObj = &found->second;
+                    }
+                }
+
+                if (indexModObj == nullptr && indices_ != nullptr && hashIndexToModObj != indexKeyToModObj.end()) {
                     std::optional<std::vector<K>> indexKeyRow = indices_->getKey(indexVal, version, indexNonVersionVals_, false);
 
                     if (indexKeyRow.has_value() && indexKeyRow->size() >= 2) {
@@ -256,14 +384,14 @@ namespace AGRemapCore {
                 }
 
                 if (indexModObj == nullptr && inHashOnly) {
-                    addResult(hashModObj->second);
+                    addResult(*hashOnly);
                 } else if (indexModObj != nullptr) {
                     addResult(*indexModObj);
                 }
             }
 
             if (indexVals.empty() && inHashOnly) {
-                addResult(hashModObj->second);
+                addResult(*hashOnly);
             }
         }
 

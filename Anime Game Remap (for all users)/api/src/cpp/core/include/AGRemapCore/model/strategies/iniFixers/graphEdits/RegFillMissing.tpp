@@ -23,9 +23,12 @@
 #include <unordered_set>
 #include <utility>
 
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
+
 #include "AGRemapCore/constants/DownloadMode.h"
 #include "AGRemapCore/constants/IfPredPartType.h"
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
+#include "AGRemapCore/tools/z3/Z3Context.h"
 #include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/model/files/IniFile.h"
 
@@ -34,9 +37,14 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     RegFillMissing<K, V, KeyHash, KeyEqual>::RegFillMissing(K reg, FillMissingFunc fillMissing,
                                                              RegFillMissingMode fillMode, bool dependOnDownload,
-                                                             bool trackKeys, std::optional<KeySet> keysToTrack):
-        reg(std::move(reg)), fillMissing(std::move(fillMissing)), fillMode(fillMode), dependOnDownload(dependOnDownload),
-        trackKeys(trackKeys), keysToTrack(std::move(keysToTrack)) {}
+                                                             bool trackKeys, std::optional<KeySet> keysToTrack,
+                                                             bool coverOnlyUncovered, bool everyMissingPart,
+                                                             std::optional<std::pair<K, V>> skipWhen, std::optional<K> bindBefore,
+                                                             std::vector<K> coverRegs, bool onlyWhenAbsent, bool countMissingElse):
+        reg(std::move(reg)), fillMissing(std::move(fillMissing)), fillMode(fillMode), onlyWhenAbsent(onlyWhenAbsent),
+        coverOnlyUncovered(coverOnlyUncovered), everyMissingPart(everyMissingPart), coverRegs(std::move(coverRegs)),
+        countMissingElse(countMissingElse), skipWhen(std::move(skipWhen)), bindBefore(std::move(bindBefore)),
+        dependOnDownload(dependOnDownload), trackKeys(trackKeys), keysToTrack(std::move(keysToTrack)) {}
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::FillMissingFunc RegFillMissing<K, V, KeyHash, KeyEqual>::makeFillMissing(
@@ -61,6 +69,28 @@ namespace AGRemapCore {
             }
         };
     }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    bool RegFillMissing<K, V, KeyHash, KeyEqual>::reachesBefore(const Section& section, const K& reg, const K& key) {
+        for (const auto& part : section.parts()) {
+            const auto* content = dynamic_cast<const ContentPart*>(part.get());
+            if (content == nullptr) {
+                continue;
+            }
+
+            // within the part too: a section that draws and then binds writes both in one part
+            const auto bindings = content->getValsWithInds(reg);
+            const auto reached = content->getValsWithInds(key);
+            if (!reached.empty() && (bindings.empty() || reached.front().first < bindings.front().first)) {
+                return true;
+            }
+            if (!bindings.empty()) {
+                return false;
+            }
+        }
+        return false;
+    }
+
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     bool RegFillMissing<K, V, KeyHash, KeyEqual>::partHasKVP(const ContentPart& part, const std::pair<K, V>& kvp) {
@@ -237,16 +267,164 @@ namespace AGRemapCore {
     }
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    bool RegFillMissing<K, V, KeyHash, KeyEqual>::addMissingElses(Graph& graph, const K& reg, const std::optional<Z3Predicate>& where) {
+        // the conditions are combined in the graph's context where it has one; a part's query or 'where' from another
+        // context is rebuilt there. With no context, a query 'where' cannot be combined with leaves its chain undecided,
+        // and an undecided chain gets its `else` (FillMissingElse's unconditioned rule)
+        Z3Context* ctx = graph.z3Ctx();
+        std::optional<Z3Predicate> within = where;
+        if (within.has_value() && ctx != nullptr && !within->belongsTo(*ctx)) {
+            within = IfPredPart::reparent(*within, *ctx);
+        }
+        auto usable = [&](const std::optional<Z3Predicate>& query) -> std::optional<Z3Predicate> {
+            if (!query.has_value()) {
+                return std::nullopt;
+            }
+            if (ctx != nullptr && !query->belongsTo(*ctx)) {
+                return IfPredPart::reparent(*query, *ctx);
+            }
+            if (within.has_value() && !query->sameContext(*within)) {
+                return std::nullopt;
+            }
+            return query;
+        };
+        // a condition held in no state of nullopt's "every state"
+        auto both = [](const std::optional<Z3Predicate>& a, const std::optional<Z3Predicate>& b) -> std::optional<Z3Predicate> {
+            if (!a.has_value()) {
+                return b;
+            }
+            return b.has_value() ? std::optional<Z3Predicate>(*a & *b) : a;
+        };
+
+        // One entry per open `if`: whether the chain has an `else`, whether any of its branches sets 'reg', the `if` part,
+        // the condition the chain starts under, the branches so far (OR'd), and whether a query could not be read
+        struct OpenChain {
+            bool hasElse = false;
+            bool setsReg = false;
+            const IfPredPart* ifPart = nullptr;
+            std::optional<Z3Predicate> outer;
+            std::optional<Z3Predicate> taken;
+            bool undecided = false;
+        };
+
+        bool added = false;
+        for (const auto& entry : graph.sections()) {
+            Section* section = entry.second;
+            if (section == nullptr) {
+                continue;
+            }
+
+            auto& parts = section->parts();
+            std::vector<OpenChain> open;
+            std::optional<Z3Predicate> path;
+            bool changed = false;
+
+            for (std::size_t i = 0; i < parts.size(); ++i) {
+                if (const auto* content = dynamic_cast<const ContentPart*>(parts[i].get())) {
+                    if (!open.empty() && content->containsKey(reg)) {
+                        open.back().setsReg = true;
+                    }
+                    continue;
+                }
+
+                const auto* pred = dynamic_cast<const IfPredPart*>(parts[i].get());
+                if (pred == nullptr) {
+                    continue;
+                }
+
+                if (pred->type == IfPredPartType::If) {
+                    OpenChain chain;
+                    chain.ifPart = pred;
+                    chain.outer = path;
+                    chain.taken = usable(pred->query);
+                    chain.undecided = !chain.taken.has_value();
+                    path = both(chain.outer, chain.taken);
+                    open.push_back(std::move(chain));
+                } else if (pred->type == IfPredPartType::Elif && !open.empty()) {
+                    OpenChain& chain = open.back();
+                    std::optional<Z3Predicate> query = usable(pred->query);
+                    chain.undecided = chain.undecided || !query.has_value();
+                    path = both(chain.outer, chain.taken.has_value() ? std::optional<Z3Predicate>(!*chain.taken) : std::nullopt);
+                    path = both(path, query);
+                    if (query.has_value()) {
+                        chain.taken = chain.taken.has_value() ? std::optional<Z3Predicate>(*chain.taken | *query) : query;
+                    }
+                } else if (pred->type == IfPredPartType::Else && !open.empty()) {
+                    OpenChain& chain = open.back();
+                    chain.hasElse = true;
+                    path = both(chain.outer, chain.taken.has_value() ? std::optional<Z3Predicate>(!*chain.taken) : std::nullopt);
+                } else if (pred->type == IfPredPartType::EndIf && !open.empty()) {
+                    const OpenChain chain = open.back();
+                    const int depth = static_cast<int>(open.size());
+                    open.pop_back();
+                    path = chain.outer;
+
+                    // a nested chain that sets the register sets it in the branch around it, on some paths
+                    if (chain.setsReg && !open.empty()) {
+                        open.back().setsReg = true;
+                    }
+                    if (chain.hasElse || !chain.setsReg) {
+                        continue;
+                    }
+
+                    // the `else` runs where the chain's branches do not, inside the branches around it: skipped where that
+                    // cannot be a state the mod draws in
+                    if (within.has_value() && !chain.undecided) {
+                        std::optional<Z3Predicate> elsePath = both(chain.outer,
+                            chain.taken.has_value() ? std::optional<Z3Predicate>(!*chain.taken) : std::nullopt);
+                        if (!both(elsePath, within)->isSatisfiable()) {
+                            continue;
+                        }
+                    }
+
+                    // the `else` written as the `endif` is: its indentation and line ending kept
+                    std::string src = pred->src;
+                    const std::size_t keyword = StringTools::toLower(src).find("endif");
+                    src = (keyword == std::string::npos) ? "else" : src.substr(0, keyword) + "else" + src.substr(keyword + 5);
+
+                    // An `else`'s own query is the literal 'true' (the walk negates the branches before it), built in the
+                    // graph's context; with none, a copy of the chain's `if` keeps the `if`'s context, its query an
+                    // always-true one of the same
+                    std::unique_ptr<IfPredPart> elsePart;
+                    if (ctx != nullptr) {
+                        elsePart = std::make_unique<IfPredPart>(std::move(src), IfPredPartType::Else, *ctx);
+                    } else {
+                        elsePart = std::make_unique<IfPredPart>(chain.ifPart->clone(true));
+                        elsePart->src = std::move(src);
+                        elsePart->type = IfPredPartType::Else;
+                        if (elsePart->query.has_value()) {
+                            elsePart->query = *elsePart->query | !*elsePart->query;
+                        }
+                    }
+                    auto elseContent = std::make_unique<ContentPart>(depth);
+                    parts.insert(parts.begin() + static_cast<std::ptrdiff_t>(i), std::move(elseContent));
+                    parts.insert(parts.begin() + static_cast<std::ptrdiff_t>(i), std::move(elsePart));
+                    i += 2;
+                    changed = true;
+                }
+            }
+
+            if (changed) {
+                section->rebuild();
+                added = true;
+            }
+        }
+
+        return added;
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::Graph& RegFillMissing<K, V, KeyHash, KeyEqual>::fillMissingGraph(
-            Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection) {
+            Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection, bool everyPart) {
         if (!fillMissing) {
             return graph;
         }
 
-        // Targets only. getKeyMissingParts also reports the sections whose verdict a parent
-        // superseded by bubbling the fill up to itself, and filling those too gives one placement
-        // per section instead of one per graph.
-        std::unordered_map<std::string, std::set<ContentPart*>> parts = graph.targetsGetKeyMissingParts(reg);
+        // Targets only, unless every part is asked for. getKeyMissingParts also reports the sections
+        // whose verdict a parent superseded by bubbling the fill up to itself, and filling those too
+        // gives one placement per section instead of one per graph.
+        std::unordered_map<std::string, std::set<ContentPart*>> parts =
+            everyPart ? graph.getKeyMissingParts(reg) : graph.targetsGetKeyMissingParts(reg);
 
         // The same part can be reachable from more than one section, and getKeyMissingParts reports
         // it under each -- fill it exactly once, matching the pure-Python original's own
@@ -256,7 +434,7 @@ namespace AGRemapCore {
             Section* section = graph.getSection(entry.first);
             for (ContentPart* part : entry.second) {
                 if (part != nullptr) {
-                    missing.insert(guardedBranchEnd(section, part));
+                    missing.insert(everyPart ? part : guardedBranchEnd(section, part));
                 }
             }
         }
@@ -316,7 +494,7 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::Graph& RegFillMissing<K, V, KeyHash, KeyEqual>::addCover(
             Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection,
-            const std::unordered_set<std::string>* skipRoots, bool countMissingElse) {
+            const std::unordered_set<std::string>* skipRoots, bool countMissingElse, bool coverDecided) {
         if (!fillMissing) {
             return graph;
         }
@@ -331,7 +509,8 @@ namespace AGRemapCore {
             }
         }
 
-        if (!needCover) {
+        // a caller that decided coverage itself (bindBefore can call a root uncovered that binds the register)
+        if (!needCover && !coverDecided) {
             return graph;
         }
 
@@ -449,7 +628,7 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegFillMissing<K, V, KeyHash, KeyEqual>::Graph& RegFillMissing<K, V, KeyHash, KeyEqual>::addBottomCover(
             Graph& graph, const K& reg, const FillMissingFunc& fillMissing, const PartSelection& selection,
-            const std::unordered_set<std::string>* skipRoots, bool countMissingElse) {
+            const std::unordered_set<std::string>* skipRoots, bool countMissingElse, bool coverDecided) {
         if (!fillMissing) {
             return graph;
         }
@@ -464,7 +643,8 @@ namespace AGRemapCore {
             }
         }
 
-        if (!needCover) {
+        // a caller that decided coverage itself (bindBefore can call a root uncovered that binds the register)
+        if (!needCover && !coverDecided) {
             return graph;
         }
 
@@ -543,6 +723,33 @@ namespace AGRemapCore {
             bool callerTrackKeys, const std::optional<KeySet>& callerKeysToTrack) {
         (void)modName;
 
+        // valueVariable: this run's value, filled in place of the given function for this edit only
+        if constexpr (std::is_constructible_v<V, std::string>) {
+            if (!valueVariable.empty() && this->runVariables != nullptr) {
+                std::optional<std::string> text = this->runVariables->text(valueVariable);
+                if (text.has_value()) {
+                    FillMissingFunc given = std::move(fillMissing);
+                    std::string name = std::move(valueVariable);
+                    fillMissing = makeFillMissing(reg, V(*text), fillMode == RegFillMissingMode::TopdownCover);
+                    valueVariable.clear();
+                    try {
+                        editImpl(graph, ini, modType, modName, partFilter, callerTrackKeys, callerKeysToTrack);
+                    } catch (...) {
+                        fillMissing = std::move(given);
+                        valueVariable = std::move(name);
+                        throw;
+                    }
+                    fillMissing = std::move(given);
+                    valueVariable = std::move(name);
+                    return graph;
+                }
+            }
+            // the value comes from a variable this run does not have: nothing is filled, never the literal stand-in
+            if (!valueVariable.empty()) {
+                return graph;
+            }
+        }
+
         PartSelection selection;
         selection.partFilter = partFilter;
         selection.modType = modType;
@@ -558,7 +765,44 @@ namespace AGRemapCore {
         if (onlyWhenAbsent && fillMode != RegFillMissingMode::FillMissing) {
             skipRoots = rootsWithReg(graph, reg, selection);
         }
+
+        // What counts as covering a root: the register, or any of coverRegs -- see coverRegs and coverOnlyUncovered --
+        // bound before bindBefore when that is set
+        if (fillMode != RegFillMissingMode::FillMissing && (coverOnlyUncovered || !coverRegs.empty() || bindBefore.has_value())) {
+            const auto boundInTime = [&graph, this](const std::string& root, const K& bound) {
+                if (!bindBefore.has_value()) {
+                    return true;
+                }
+                const Section* section = graph.getSection(root, false);
+                return section == nullptr || !reachesBefore(*section, bound, *bindBefore);
+            };
+
+            std::unordered_map<std::string, bool> covered;
+            for (const auto& [root, byReg] : graph.rootsAreFullyCovered(reg, countMissingElse)) {
+                covered[root] = byReg && boundInTime(root, reg);
+            }
+            for (const K& cover : coverRegs) {
+                for (const auto& [root, byCover] : graph.rootsAreFullyCovered(cover, countMissingElse)) {
+                    covered[root] = covered[root] || (byCover && boundInTime(root, cover));
+                }
+            }
+
+            bool anyUncovered = false;
+            for (const auto& [root, isCovered] : covered) {
+                anyUncovered = anyUncovered || !isCovered;
+                if (isCovered && coverOnlyUncovered) {
+                    skipRoots.insert(root);
+                }
+            }
+            if (!anyUncovered) {
+                return graph;
+            }
+        }
         const std::unordered_set<std::string>* skip = skipRoots.empty() ? nullptr : &skipRoots;
+
+        // the coverage decided above, by coverOnlyUncovered / coverRegs / bindBefore, which the cover does not test again
+        const bool coverDecided = fillMode != RegFillMissingMode::FillMissing
+                                  && (coverOnlyUncovered || !coverRegs.empty() || bindBefore.has_value());
 
         // A part carrying skipWhen's KVP is never handed to the filler.
         FillMissingFunc fill = fillMissing;
@@ -571,11 +815,21 @@ namespace AGRemapCore {
         }
 
         if (fillMode == RegFillMissingMode::TopdownCover) {
-            addCover(graph, reg, fill, selection, skip, countMissingElse);
+            addCover(graph, reg, fill, selection, skip, countMissingElse, coverDecided);
         } else if (fillMode == RegFillMissingMode::BottomCover) {
-            addBottomCover(graph, reg, fill, selection, skip, countMissingElse);
+            addBottomCover(graph, reg, fill, selection, skip, countMissingElse, coverDecided);
         } else if (fillMode == RegFillMissingMode::FillMissing) {
-            fillMissingGraph(graph, reg, fill, selection);
+            fillMissingGraph(graph, reg, fill, selection, everyMissingPart);
+        } else if (fillMode == RegFillMissingMode::FillMissingElse) {
+            // elseWhereVariable: the states the mod draws in, an `else` added only where it can run in one
+            std::optional<Z3Predicate> where;
+            if (!elseWhereVariable.empty() && this->runVariables != nullptr) {
+                if (const Z3Predicate* found = this->runVariables->template find<Z3Predicate>(elseWhereVariable)) {
+                    where = *found;
+                }
+            }
+            addMissingElses(graph, reg, where);
+            fillMissingGraph(graph, reg, fill, selection, everyMissingPart);
         }
 
         return graph;

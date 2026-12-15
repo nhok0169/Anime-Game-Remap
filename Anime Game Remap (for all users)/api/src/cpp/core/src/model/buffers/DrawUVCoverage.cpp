@@ -14,15 +14,21 @@
 #include "AGRemapCore/model/buffers/DrawUVCoverage.h"
 
 #include <algorithm>
-#include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <memory>
 #include <numeric>
+#include <optional>
 #include <set>
 #include <stdexcept>
 
+#include "AGRemapCore/model/buffers/BufElementType.h"
 #include "AGRemapCore/model/files/IbFile.h"
 #include "AGRemapCore/model/files/TexcoordFile.h"
+#include "AGRemapCore/model/files/TextureFile.h"
+#include "AGRemapCore/model/files/VbFile.h"
+#include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
+#include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/tools/files/FileService.h"
 
 
@@ -83,6 +89,60 @@ namespace AGRemapCore {
             }
         }
         return covered;
+    }
+
+    std::vector<std::string> DrawUVCoverage::markedDraws(const std::string& ib, std::size_t ibBytesPerIndex, const std::string& texcoord,
+                                                         int texcoordStride, const std::vector<std::pair<std::string, std::string>>& texcoordLayout,
+                                                         const std::string& mask, const std::vector<std::string>& draws, int low, int high,
+                                                         const std::string& uvElement) {
+        std::vector<std::string> marked;
+        if (ib.empty() || texcoord.empty() || mask.empty()) {
+            return marked;
+        }
+
+        try {
+            std::vector<std::unique_ptr<BufElementType>> elements;
+            std::size_t vertexBytes = 0;
+            for (const auto& [semantic, format] : texcoordLayout) {
+                elements.push_back(std::make_unique<BufElementType>(semantic, format, VbFile::parseFormatName(format)));
+                vertexBytes += elements.back()->getSize();
+            }
+            if (texcoordStride <= 0 || vertexBytes != static_cast<std::size_t>(texcoordStride)) {
+                return marked;
+            }
+
+            TextureFile maskFile(mask);
+            maskFile.open();
+            const long long width = maskFile.getWidth(), height = maskFile.getHeight();
+            if (width <= 0 || height <= 0) {
+                return marked;
+            }
+
+            TexcoordFile uvs(texcoord, std::move(elements), uvElement);
+            std::vector<double> us = uvs.column(uvElement, 0), vs = uvs.column(uvElement, 1);
+            const std::size_t vertices = us.size();
+            const DrawUVCoverage coverage(IbFile(ib, ibBytesPerIndex).getIndices(), std::move(us), std::move(vs), vertices);
+            const TexelTest test = [&maskFile, low, high](long long x, long long y) {
+                const int red = maskFile.getPixel(static_cast<int>(x), static_cast<int>(y)).red;
+                return red >= low && red <= high;
+            };
+
+            std::set<std::string> seen;
+            for (const std::string& draw : draws) {
+                const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(draw);
+                if (!range.has_value()) {
+                    continue;
+                }
+                const Count counted = coverage.count(range->second, range->first, width, height, test);
+                std::string value(StringTools::strip(draw));
+                if (counted.vertices > 0 && counted.matched * 2 > counted.vertices && seen.insert(value).second) {
+                    marked.push_back(std::move(value));
+                }
+            }
+        } catch (const std::exception&) {
+            return marked;
+        }
+        return marked;
     }
 
     std::vector<DrawUVCoverage::Triangle> DrawUVCoverage::triangles(const std::vector<std::pair<long long, long long>>& ranges) const {

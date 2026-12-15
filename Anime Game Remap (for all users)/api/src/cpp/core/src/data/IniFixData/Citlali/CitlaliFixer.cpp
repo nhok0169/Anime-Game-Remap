@@ -19,7 +19,8 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIComponentFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/model/buffers/VGComponentSplit.h"
 #include "AGRemapCore/model/iniresources/VGSplitGroupResource.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
 
@@ -42,23 +43,23 @@ namespace AGRemapCore {
         };
 
 
-        GIMIComponentFixerConfig citlaliWhisperofStarsConfig() {
-            // Remapped onto CitlaliWhisperofStars -- the third skin of SEVERAL components. Every
-            // value was read off the prototype (Tools/Misc/Prototypes/citlaliWhisperofStarsFix.py),
-            // confirmed in game on her identity mod and one real mod, and off the two 6.7 frame
-            // dumps (Tools/Misc/Diagnostics/giDrawTable.py).
-            GIMIComponentFixerConfig config{};
-            config.targetSkin = ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStars);
-            config.drawnObjs = {"head", "body"};
+        GIMIClassicFixer::Table citlaliWhisperofStarsTable() {
+            // Remapped onto CitlaliWhisperofStars -- the third skin of SEVERAL components. ONE fixer for
+            // the whole skin: the classic list split onto it (GIMIClassicFixer::Table::splitInto), step
+            // for step Tools/Misc/Prototypes/citlaliToWhisperList.py. Every value was read off the first
+            // prototype (Tools/Misc/Prototypes/citlaliWhisperofStarsFix.py), confirmed in game on her
+            // identity mod and one real mod, and off the two 6.7 frame dumps
+            // (Tools/Misc/Diagnostics/giDrawTable.py).
+            GIMIClassicFixer::Table table{};
+            table.splitObjs = {"head", "body"};
 
             // What differs in KIND from Bennett: Citlali's own sections are already the normal-map
             // layout her target slots read, so a mod's normal map, diffuse and light map pass through
             // -- no register shift and no invented normal map -- and a mod still on the plain layout
-            // (no ps-t2) gets Bennett's shift. Per object, read off the mod's own section.
-            config.sourceLayout = GIMIComponentFixerConfig::SourceLayout::Detect;
+            // (no ps-t2) gets Bennett's shift -- per object, as the fixer reads its section.
 
-            // Both characters read the face diffuse at ps-t1 (GI 6.x). Swap only a mod still on ps-t0.
-            config.faceSwapOnlyFromDiffuseReg = true;
+            // Both characters read the face diffuse at ps-t1 (GI 6.x): only a mod still on ps-t0 is
+            // swapped (the list's ``faceMoves``).
 
             // Every component draws through slot A, spelled out as "0" rather than read from
             // IndexData -- see Component::slotIndex. Slot A: the only Body slot with the skin's
@@ -68,17 +69,10 @@ namespace AGRemapCore {
             // All three components read the normal-map layout (shader 2c157719180b096c in the
             // frame dump). Her hair has bones of its own (21-34), so the Bangs is a real target,
             // unlike BennettAdventure's. All three take the graph cut: on her identity mod every
-            // triangle is drawn by exactly one component.
-            GIMIComponentFixerConfig::Component body{};
-            body.name = "Body";
-            body.modTypeName = ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBody);
-            body.slot = "A";
-            body.slotIndex = "0";
-            body.negativeIndex = false;
-            body.normalMap = true;
-            body.face = true;
-            body.texcoordStride = 20;
-            body.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            // triangle is drawn by exactly one component. Each draws the objects it keeps a triangle of
+            // (the split decides).
+            GIMIClassicFixer::SplitComponent body{"Body", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBody),
+                                                  "A", "0", false, true, true, 20, {"ps-t0", "ps-t1", "ps-t2"}, {}};
 
             // ---- the ground plane ----
             //
@@ -94,7 +88,6 @@ namespace AGRemapCore {
             //
             // Set on `body` BEFORE the two copies below, so all three components move together --
             // shifting one of them alone shears the model apart at its seams.
-            body.positionOffset = {0.0f, 0.0450f, 0.0f};
 
             // AND IT FADES OUT BY THE FACE, which is the half this did not have on its first run
             // (2026-10-04). This mod carries NO face mesh -- only a face DIFFUSE bound by hash -- so
@@ -104,15 +97,15 @@ namespace AGRemapCore {
             // is just over her eye groups at 1.384: the head stays where the game's face is and the
             // 4.5 cm is taken up through the body, which is where the two models differ anyway (the
             // skin's foot and knee groups sit 2-6 cm higher than hers, her head group 1 cm lower).
-            body.positionOffsetFade = {-0.0629f, 1.400f};
+            body.offset = GIMIClassicFixer::Offset{{0.0f, 0.0450f, 0.0f}, {-0.0629f, 1.400f}, false};
 
-            GIMIComponentFixerConfig::Component bangs = body;
+            GIMIClassicFixer::SplitComponent bangs = body;
             bangs.name = "Bangs";
             bangs.modTypeName = ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBangs);
             bangs.face = false;
             bangs.texcoordStride = 12;
 
-            GIMIComponentFixerConfig::Component eyes = bangs;
+            GIMIClassicFixer::SplitComponent eyes = bangs;
             eyes.name = "Eyes";
             eyes.modTypeName = ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsEyes);
 
@@ -132,13 +125,12 @@ namespace AGRemapCore {
             // on it would scale this 4.2 mm correction down to 0.05 mm and do nothing whatever.
             // Inherited from `body` it was instead adding 0.49 mm on average, which is the other
             // 0.5 mm of the 4.7 mm total the eyes were out by.
-            eyes.positionOffset = {0.0f, -0.00419f, 0.0f};
-            eyes.positionOffsetFade = {0.0f, 0.0f};
 
             // ...but only into the GAME's face -- the Neuvillette rule. A mod that hides the face
             // diffuse and draws its own inside its head mesh reaches the skin unshifted, and its
-            // eyes are placed for THAT face: shifted down, they would look out below it.
-            eyes.offsetOnlyWithGameFace = true;
+            // eyes are placed for THAT face: shifted down, they would look out below it (the decision
+            // ``skipsGameFace``).
+            eyes.offset = GIMIClassicFixer::Offset{{0.0f, -0.00419f, 0.0f}, {0.0f, 0.0f}, true};
 
             // ---- the two long front braids ----
             //
@@ -338,59 +330,43 @@ namespace AGRemapCore {
             bangs.pushAway = {VGPushAway{{25, 26}, {+0.0700f, 1.130f, -0.1183f}, 0.0600f, -1, {1.22f, 1.32f}},
                               VGPushAway{{31, 32}, {-0.0700f, 1.130f, -0.1183f}, 0.0600f, 1, {1.22f, 1.32f}}};
 
-            config.components = {body, bangs, eyes};
+            table.splitInto = {body, bangs, eyes};
+
+            // The split texcoord: its vertex colour made neutral and its second UV zeroed.
+            table.splitTexcoordLine = [](const ByteVec& line) {
+                return VGComponentSplit::fitTexcoordLine(line, 0, true, true);
+            };
 
             // Every component receives geometry, so nothing of the skin's is hidden. Its Body slot D
             // (a small plain-shader piece) stops drawing with the rest of its Body, whose ib section
             // the fix leaves skipping.
-            config.hiddenComponents = {};
 
             // Body slots B, C and D -- every Body draw but slot A's. Slot B's outline draws before
             // slot A's, so without these a TexFx request from the mod's slot A draw was served
             // there: the skin's whole ib over the mod's buffers, as a shiny web between the arms
             // and the hair (2026-09-22). Bangs and Eyes are one slot each.
-            config.unremappedSlots = {{ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBody), {"60888", "111096", "122916"}}};
-            config.diffuseEdits = {};
+            table.splitGuards = {{ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStarsBody), {"60888", "111096", "122916"}}};
 
-            config.lightMapEdit = MaterialBandRemapFilter::lightMapEdit(Bands);
-            config.lightMapObjs = {"body"};
+            // The band move on her BODY only (255 on her head is her hair). Not BC7-compressed: the
+            // alpha is a band SELECTOR (the split's band edit never compresses).
+            table.bands = Bands;
+            table.bandObjs = {"body"};
 
-            // NOT BC7-compressed: the alpha being edited is a band SELECTOR -- see Bennett's config.
-            config.compressTextures = false;
+            // Nothing of hers is hidden but what no component draws (the list's ``hide`` step).
+            table.hiddenObjs = {};
 
-            config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
-            return config;
+            table.copyPreamble = IniComments::GIMIObjMergerPreamble;
+            return table;
         }
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::citlaliWhisperofStarsBody6_7() {
-        return makeGIMIComponentFixer(citlaliWhisperofStarsConfig(), "Body");
+    IniFixBuilder::Factory IniFixBuilderFuncs::citlaliWhisperofStars6_7() {
+        return GIMIClassicFixer::fixer(citlaliWhisperofStarsTable());
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::citlaliWhisperofStarsBangs6_7() {
-        return makeGIMIComponentFixer(citlaliWhisperofStarsConfig(), "Bangs");
-    }
-
-
-    IniFixBuilder::Factory IniFixBuilderFuncs::citlaliWhisperofStarsEyes6_7() {
-        return makeGIMIComponentFixer(citlaliWhisperofStarsConfig(), "Eyes");
-    }
-
-
-    IniFixBuilder::Factory CitlaliFixer::body6_7() {
-        return IniFixBuilderFuncs::citlaliWhisperofStarsBody6_7();
-    }
-
-
-    IniFixBuilder::Factory CitlaliFixer::bangs6_7() {
-        return IniFixBuilderFuncs::citlaliWhisperofStarsBangs6_7();
-    }
-
-
-    IniFixBuilder::Factory CitlaliFixer::eyes6_7() {
-        return IniFixBuilderFuncs::citlaliWhisperofStarsEyes6_7();
+    IniFixBuilder::Factory CitlaliFixer::citlaliWhisperofStars6_7() {
+        return IniFixBuilderFuncs::citlaliWhisperofStars6_7();
     }
 }

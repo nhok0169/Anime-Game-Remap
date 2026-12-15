@@ -222,47 +222,6 @@ Parameters
 remappable: :class:`bool`
     Whether the file carries anything to remap
        )doc")
-       .def("isRecolourOnly", &AGRC::IniParseData::isRecolourOnly, R"doc(
-Whether the .ini file is a RECOLOUR and nothing else: it draws none of the character's mesh, no other
-.ini file beside it does, and it overrides a texture of the character that the target does not draw.
-Its whole model then comes from downloads, with the mod's textures bound in place of the downloaded
-ones :raw-html:`<br />` :raw-html:`<br />`
-
-**Default**: ``False``
-
-Returns
--------
-:class:`bool`
-    Whether the file is a recolour and nothing else
-       )doc")
-       .def("setRecolourOnly", &AGRC::IniParseData::setRecolourOnly, py::arg("recolourOnly"), R"doc(
-Sets :meth:`isRecolourOnly`
-
-Parameters
-----------
-recolourOnly: :class:`bool`
-    Whether the file is a recolour and nothing else
-       )doc")
-       .def("carriedSections", &AGRC::IniParseData::carriedSections, R"doc(
-`Sections`_ a fix writes into every .ini file it generates, so a SIBLING's toggle keeps working there:
-a ``[Constants]`` declaring a copy of each variable a carried recolour's condition reads, and a copy of
-each sibling ``[Key...]`` section that cycles one, both under the copy's name
-
-**Default**: empty -- nothing to carry
-
-Returns
--------
-:class:`str`
-    The `sections`_, as .ini text
-       )doc")
-       .def("setCarriedSections", &AGRC::IniParseData::setCarriedSections, py::arg("sections"), R"doc(
-Sets :meth:`carriedSections`
-
-Parameters
-----------
-sections: :class:`str`
-    The `sections`_, as .ini text
-       )doc")
        .def("isUndrawn", &AGRC::IniParseData::isUndrawn, py::arg("modObj"), R"doc(
 Whether the mod leaves a mod object UNDRAWN -- on its own character the game never draws it, so a fix
 must not draw a download of it over the mod's own buffers
@@ -550,18 +509,18 @@ file: :class:`str`
     Its ``filename =``
        )doc")
        .def("collected", &AGRC::IniParseData::collected, py::arg("name"), py::return_value_policy::copy, R"doc(
-The rows of the :class:`GraphCollect` named 'name' among the parser's :attr:`GIMIParser.commandEdits`, in the order
+The rows of the :class:`GraphCollect` filing into 'name' in a parser's or a fixer's list, in the order
 it collected them. Empty for a name nothing filed
 
 .. warning::
     The rows describe the graphs as they were when the collect ran (see :class:`GraphCollect`). A collect among
-    deferred :attr:`GIMIParser.commandEdits` runs on the FIRST ask of this data, so that first ask has to come
+    deferred :attr:`MigotoParser.commandEdits` runs on the FIRST ask of this data, so that first ask has to come
     before any edit to the graphs it reads. Asked first after an edit, the rows are read from the edited graphs
 
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 Returns
 -------
@@ -569,12 +528,12 @@ List[:class:`GraphCollect.Row`]
     The rows
        )doc")
        .def("collectedSections", &AGRC::IniParseData::collectedSections, py::arg("name"), py::return_value_policy::copy, R"doc(
-The `sections`_ the :class:`GraphCollect` named 'name' has rows in, in the order they are written in the .ini file
+The `sections`_ the :class:`GraphCollect` filing into 'name' has rows in, in the order they are written in the .ini file
 
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 Returns
 -------
@@ -588,14 +547,14 @@ List[:class:`str`]
                 }
                 return rows;
             }, py::arg("name"), py::arg("section"), R"doc(
-The rows of the :class:`GraphCollect` named 'name' in 'section', in the order they are written: each line once however
+The rows of the :class:`GraphCollect` filing into 'name' in 'section', in the order they are written: each line once however
 many graphs reached it, and a key's rows among the section's others rather than grouped by key as a collect files
 them. Empty for a section with none
 
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 section: :class:`str`
     The `section`_, as the file names it
@@ -610,14 +569,14 @@ List[:class:`GraphCollect.Row`]
                 const AGRC::IniParseData::CollectedRow* row = self.firstCollected(name, section, key);
                 return row == nullptr ? std::nullopt : std::optional<AGRC::IniParseData::CollectedRow>(*row);
             }, py::arg("name"), py::arg("section"), py::arg("key"), R"doc(
-The first row of the :class:`GraphCollect` named 'name' that holds 'key' in 'section' itself -- not in a section it
+The first row of the :class:`GraphCollect` filing into 'name' that holds 'key' in 'section' itself -- not in a section it
 ``run =``\s -- in the order the collect found them. 'section' is matched regardless of case, as 3DMigoto matches a
 section's name; 'key' exactly
 
 Parameters
 ----------
 name: :class:`str`
-    The collect's :attr:`GraphCollect.name`
+    The collect's :attr:`GraphCollect.into`
 
 section: :class:`str`
     The `section`_
@@ -928,7 +887,7 @@ The name of the variable :meth:`blendVersion` reads: a string, the version
        )doc")
        .def("variables", py::overload_cast<>(&AGRC::IniParseData::variables), py::return_value_policy::reference_internal, R"doc(
 The variables of the parse: what the parser's edits save for later ones to read. Each :class:`GraphCollect` files its
-rows in the variable named after it (a list of :class:`GraphCollect.Row`, read by :meth:`collected`), and a
+rows in the variable its :attr:`GraphCollect.into` names (a list of :class:`GraphCollect.Row`, read by :meth:`collected`), and a
 :class:`GraphVarApply` makes a variable from others. Asking for them runs the steps deferred to the first ask, like
 every other read of this data
 

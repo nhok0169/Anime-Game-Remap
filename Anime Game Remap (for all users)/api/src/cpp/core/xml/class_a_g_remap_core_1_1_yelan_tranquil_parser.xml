@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/YelanTranquil/YelanTranquilParser.h" line="40" column="45" bodyfile="src/data/IniParseData/YelanTranquil/YelanTranquilParser.cpp" bodystart="83" bodyend="85"/>
+        <location file="include/AGRemapCore/data/IniParseData/YelanTranquil/YelanTranquilParser.h" line="40" column="45" bodyfile="src/data/IniParseData/YelanTranquil/YelanTranquilParser.cpp" bodystart="57" bodyend="59"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -44,7 +44,7 @@ YelanTranquil&apos;s own ``.ini`` parsers :raw-html:`&lt;br /&gt;` :raw-html:`&l
 
 The FIRST parser for a skin of several components -- a ``Body`` drawing three slots, a ``Bang``
 and an ``Eye``, each with its own buffers and its own hashes. See
-:cpp:func:`makeGIMIComponentParser`. Pair this with :cpp:class:`YelanTranquilFixer`
+:cpp:func:`GIMIClassicParser::componentParser`. Pair this with :cpp:class:`YelanTranquilFixer`
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniParseData/YelanTranquil/YelanTranquilParser.h" line="32" column="5" bodyfile="include/AGRemapCore/data/IniParseData/YelanTranquil/YelanTranquilParser.h" bodystart="32" bodyend="41"/>

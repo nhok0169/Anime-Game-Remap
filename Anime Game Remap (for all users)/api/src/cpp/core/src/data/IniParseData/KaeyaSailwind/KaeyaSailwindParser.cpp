@@ -15,23 +15,23 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::kaeyaSailwind4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what KaeyaSailwind does differently lives here.
 
         // Same three objects as Kaeya. The asymmetry is entirely on the fix side: his model has a
         // fourth index to fill and hers does not.
 
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::KaeyaSailwind;
-        config.downloadCharFolder = "KaeyaSailwind";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "KaeyaSailwind";
+        config.folder = "KaeyaSailwind";
+        config.version = "4_0";
+        config.prefix = "KaeyaSailwind";
         config.drawnObjs = {"head", "body", "dress"};
         config.texcoordStride = 20;
 
@@ -43,9 +43,9 @@ namespace AGRemapCore {
         // are one slot off (Diffuse / LightMap / Shadow for normal map / diffuse / lightmap). Left
         // there, the shift put the lightmap on ps-t0 beside the downloaded diffuse -- two ps-t0
         // lines -- and nothing on ps-t1.
-        config.objDownloadRegs = {{"body", "ps-t1", "ps-t2"}};
+        config.objRegs = {{"body", "ps-t1", "ps-t2"}};
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

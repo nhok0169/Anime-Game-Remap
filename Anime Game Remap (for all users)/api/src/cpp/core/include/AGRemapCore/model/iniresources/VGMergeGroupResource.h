@@ -57,8 +57,18 @@ namespace AGRemapCore {
         /**
          * @brief
          @rst
+         The component's vertex count when its ``Blend.buf`` is not on disk yet -- a game file downloaded only when the
+         resources are fixed, after the ``.ini`` file is written (see :cpp:func:`VGMergeGroupConfig::vertexCount`). ``0``
+         (the default) when unknown
+         @endrst
+         */
+        long long vertexCount = 0;
+
+        /**
+         * @brief
+         @rst
          Applied to every line of this component's ``Position.buf`` as it is read, or empty -- eg. the
-         Eye moved to the target's eye height (:cpp:member:`GIMIMergeFixerConfig::Component::positionOffset`)
+         Eye moved to the target's eye height (:cpp:member:`GIMIClassicFixer::Component::offset`)
          @endrst
          */
         std::function<ByteVec(const ByteVec&)> positionLineEdit;
@@ -68,7 +78,7 @@ namespace AGRemapCore {
          @rst
          Pushes of this component's vertices by their weight share on the pushes' SOURCE groups, read off this
          component's own blend and positions before :cpp:member:`positionLineEdit` -- see
-         :cpp:member:`GIMIMergeFixerConfig::Component::pushAway`. Empty by default
+         :cpp:member:`GIMIClassicFixer::Component::pushAway`. Empty by default
          @endrst
          */
         std::vector<VGPushAway> pushAway;
@@ -100,6 +110,35 @@ namespace AGRemapCore {
          @endrst
          */
         std::vector<std::pair<std::string, std::string>> members;
+    };
+
+    /**
+     * @brief
+     @rst
+     Where one member of a :cpp:struct:`VGMergeObject` sits in the merged index buffer: the range a
+     ``drawindexed = <count>, <start>, 0`` draws it with
+     @endrst
+     */
+    struct VGMergeDraw {
+        /**
+         * @brief The member's source component
+         */
+        std::string component;
+
+        /**
+         * @brief The member's source ``.ib``
+         */
+        std::string path;
+
+        /**
+         * @brief How many indices it draws
+         */
+        long long count = 0;
+
+        /**
+         * @brief The index it starts at: every member before it, one after another
+         */
+        long long start = 0;
     };
 
     /**
@@ -156,6 +195,67 @@ namespace AGRemapCore {
          @endrst
          */
         long long texcoordPadFrom = -1;
+
+        /**
+         * @brief
+         @rst
+         The index count of a source ``.ib`` that is not on disk yet, keyed by its path -- a game file
+         that is downloaded only when the resources are fixed, after the ``.ini`` file that draws it is
+         written. A path on disk is measured instead (see :cpp:func:`indexCountOf`)
+         @endrst
+         */
+        std::unordered_map<std::string, long long> indexCounts;
+
+        /**
+         * @brief
+         @rst
+         How many indices a source ``.ib`` holds: its size at its declared width
+         (:cpp:member:`ibBytesPerIndex`), else its :cpp:member:`indexCounts` entry, else ``0``
+         @endrst
+         *
+         * @param path The source ``.ib``
+         * @return The index count, ``0`` when it is unknown
+         */
+        long long indexCountOf(const std::string& path) const;
+
+        /**
+         * @brief
+         @rst
+         The range each member of an object draws in the merged index buffer, in draw order: the
+         members' index buffers are concatenated, so each starts where the ones before it end. A
+         member whose path is empty (``ib = null`` in this state of the mod) draws nothing and takes no
+         room. **Empty** when any member's count is unknown -- a guessed count would draw whatever sits
+         at that offset, and every member after it too
+         @endrst
+         *
+         * @param object The target object
+         * @return Each member's range
+         */
+        std::vector<VGMergeDraw> drawsOf(const VGMergeObject& object) const;
+
+        /**
+         * @brief
+         @rst
+         Takes a member a collect found (:cpp:func:`ResGroupCollect::GroupedResBuilder::addResource`) as 'component''s
+         file, so a group's config need not name its files: a component whose ``blend``, ``position`` or ``texcoord``
+         path is empty takes the member of that :cpp:member:`IniResource::type`, and an index buffer (type ``buf``) not
+         yet an object's becomes an object of its own, drawn from 'component' -- 2 bytes an index when its `section`_
+         declares ``DXGI_FORMAT_R16_UINT`` (:cpp:member:`IniResource::keys`). A path the config already gives is kept
+         @endrst
+         *
+         * @param component The source component the member belongs to -- the first name of the member's resource type
+         * @param resource The member
+         */
+        void addMember(const std::string& component, const IniResource& resource);
+
+        /**
+         * @brief
+         @rst
+         How many vertices the merged buffers hold: the sum over the components with a ``Blend.buf`` of its vertex
+         count, read off the file, else the component's :cpp:member:`VGMergeComponentFiles::vertexCount`
+         @endrst
+         */
+        long long vertexCount() const;
     };
 
     /**

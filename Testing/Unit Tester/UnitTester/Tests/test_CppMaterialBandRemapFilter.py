@@ -64,6 +64,26 @@ class CppMaterialBandRemapFilterTest(BaseUnitTest):
 
         self.assertEqual(alphasOf(tf), [255])
 
+    def test_passUnguided_off_noDiffuse_gatedMoveKeepsTheModsBand_ungatedStillMoves(self):
+        tf = texOf([(0, 0, 0, 128), (0, 0, 0, 10)])
+        bands = [Band(128, 255, FRB.CppMaterialBandRemapFilter.skinColoured), Band(10, 20)]
+        FRB.CppMaterialBandRemapFilter(bands, "", passUnguided = False).transform(tf)
+
+        self.assertEqual(alphasOf(tf), [128, 20])
+
+    def test_passUnguided_off_unreadableDiffuse_gatedMoveKeepsTheModsBand(self):
+        tf = texOf([(0, 0, 0, 128)])
+        missing = os.path.join(tempfile.gettempdir(), "agremapNoSuchDiffuse.dds")
+        FRB.CppMaterialBandRemapFilter([Band(128, 255, FRB.CppMaterialBandRemapFilter.skinColoured)], missing, passUnguided = False).transform(tf)
+
+        self.assertEqual(alphasOf(tf), [128])
+
+    def test_passUnguided_defaultsOn_andRoundTrips(self):
+        filter = FRB.CppMaterialBandRemapFilter()
+        self.assertTrue(filter.passUnguided)
+        filter.passUnguided = False
+        self.assertFalse(filter.passUnguided)
+
     def test_gate_readsTheDiffuseUnderThePixel(self):
         folder = tempfile.mkdtemp()
         try:

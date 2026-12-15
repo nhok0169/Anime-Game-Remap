@@ -174,7 +174,7 @@ class RegBranchAddTest(BaseUnitTest):
         graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
 
         with self.assertRaises(TypeError):
-            FRB.RegBranchAdd(lambda query, iterData: ("a", [], [], [], "too many")).edit(graph, None)
+            FRB.RegBranchAdd(lambda query, iterData: ("a", [], [], [], [], "too many")).edit(graph, None)
 
     def test_edit_removals_dropTheKeysBeforeAnythingIsSetOrAdded(self):
         # a branch that must stop binding a raw buffer: its vb0 goes, its draw is SET, and nothing else moves
@@ -188,6 +188,33 @@ class RegBranchAddTest(BaseUnitTest):
         self.compareList(self._contentEntries(section), [
             [("vb0", "Pos0"), ("draw", "9, 0")],
             [("draw", "0,0")],
+        ])
+
+    def test_edit_perOccurrence_setsEachOccurrenceInTheBranchesOwnPart(self):
+        # a variant drawing two toggled ranges: each is set from its own value, in order, and nothing is appended
+        section = FRB.IfTemplate(self._chain([FRB.IfContentPart({"ib": [(0, f"Ib{i}")], "drawindexed": [(1, "30, 0, 0"), (2, "60, 30, 0")]}, 1)
+                                              for i in range(2)]))
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+
+        branchOf = self._branchOf(2, lambda i: (f"body;{i}", [], [], [], [("drawindexed", [f"{10 + i}, 0, 0", f"{20 + i}, {10 + i}, 0"])]))
+        FRB.RegBranchAdd(branchOf).edit(graph, None)
+
+        self.compareList(self._contentEntries(section), [
+            [("ib", "Ib0"), ("drawindexed", "10, 0, 0"), ("drawindexed", "20, 10, 0")],
+            [("ib", "Ib1"), ("drawindexed", "11, 0, 0"), ("drawindexed", "21, 11, 0")],
+        ])
+
+    def test_edit_perOccurrence_fewerValues_laterOccurrencesKept_absentKeyNotAdded(self):
+        section = FRB.IfTemplate(self._chain([FRB.IfContentPart({"drawindexed": [(0, "30, 0, 0"), (1, "60, 30, 0")]}, 1),
+                                              FRB.IfContentPart({"ib": [(0, "Ib1")]}, 1)]))
+        graph = FRB.IniSectionGraph({"root": section}, ["root"], z3Ctx = _Z3CTX)
+
+        branchOf = self._branchOf(2, lambda i: (f"body;{i}", [], [], [], [("drawindexed", ["7, 0, 0"])]))
+        FRB.RegBranchAdd(branchOf).edit(graph, None)
+
+        self.compareList(self._contentEntries(section), [
+            [("drawindexed", "7, 0, 0"), ("drawindexed", "60, 30, 0")],
+            [("ib", "Ib1")],
         ])
 
     def test_edit_reassignedBranchOf_takesEffect(self):

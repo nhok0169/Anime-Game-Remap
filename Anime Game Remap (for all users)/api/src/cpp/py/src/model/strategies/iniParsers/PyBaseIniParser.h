@@ -47,7 +47,7 @@ using PyBaseIniParserCore = AGRC::BaseIniParser<std::string, std::string>;
  * ``_iniFile`` is the *`Python`_* ``IniFile`` (``model/files/IniFile.py``), an unrelated class to
    :cpp:class:`AGRemapCore::IniFile` -- see :cpp:class:`AGRemapCore::IniParseContext`'s own note.
    Real callers read it straight off a parser (``BaseIniFixer.__init__``'s
-   ``self._iniFile = parser._iniFile``, ``GIMIFixer.getFix``, ``IniFixBuilder.build``), so it has to
+   ``self._iniFile = parser._iniFile``, ``MigotoFixer.getFix``, ``IniFixBuilder.build``), so it has to
    stay a plain attribute rather than becoming something they'd have to reach through a context
  * ``_modsToFix`` is a ``Set[str]`` the *fixers* own the lifecycle of, not the parser
    (``MultiModFixer`` assigns into it per mod being fixed and restores it afterwards;
@@ -57,9 +57,9 @@ using PyBaseIniParserCore = AGRC::BaseIniParser<std::string, std::string>;
  :raw-html:`<br />`
 
  .. note::
-    Because it is a real subclass, it is also what :cpp:class:`AGRemapCore::GIMIParser`'s
-    ``ParserBase`` template parameter is instantiated with, so ``GIMIParser`` inherits both of these
-    and ``py::class_<PyGIMIParser, PyBaseIniParser>`` is genuine C++ inheritance. See that
+    Because it is a real subclass, it is also what :cpp:class:`AGRemapCore::MigotoParser`'s
+    ``ParserBase`` template parameter is instantiated with, so ``MigotoParser`` inherits both of these
+    and ``py::class_<PyMigotoParser, PyBaseIniParser>`` is genuine C++ inheritance. See that
     parameter's own documentation
  @endrst
  */
@@ -98,7 +98,7 @@ class PyBaseIniParser: public PyBaseIniParserCore {
          :raw-html:`<br />`
 
          Must be called whenever #iniFileObj changes -- the constructor, the ``_iniFile`` setter,
-         and ``PyGIMIParser::refresh`` all do
+         and ``PyMigotoParser::refresh`` all do
          @endrst
          */
         void syncCoreIniFile();

@@ -39,8 +39,8 @@ The data and the logic for every remap live in the library's C++ core (see :doc:
 * `core/src/data`_ (and the matching headers in `core/include/AGRemapCore/data`_): the tables of hashes, indices, vertex counts,
   vertex group remaps, and the builder tables that pick the .ini parser and .ini fixer for each character
 * `core/src/data/IniParseData`_ and `core/src/data/IniFixData`_: **one folder per character** holding that character's
-  .ini parser and .ini fixers. The files at the top level of these folders (eg. ``GIMICharFixer.cpp``) are the shared
-  templates that the characters are built from
+  .ini parser and .ini fixers. The files at the top level of these folders (eg. ``GIMIClassicFixer.cpp``, the one list
+  a classic GI character's fix runs over its table) are the shared pieces that the characters are built from
 * `core/src/constants`_: the registration of the characters (:cpp:enum:`AGRemapCore::ModTypeId`, :cpp:class:`AGRemapCore::GIBuilder`, ...)
 
 A remap is a pair of directions (``character -> skin`` and ``skin -> character``) and each direction is built and tested on its own.
@@ -148,8 +148,8 @@ Rather than rebuilding the C++ core for each attempt, prototype the .ini parser 
 :class:`FixRaidenBoss2.CppStrategyOverrides` registers a parser or a fixer at runtime, which takes the place of the
 compiled one for that character.
 
-For a character of the standard shape, the prototype is just a configuration handed to the same functions the
-compiled characters use (eg. :class:`FixRaidenBoss2.GIMICharFixerConfig` with :func:`FixRaidenBoss2.makeGIMICharFixer`).
+For a character of the standard shape, the prototype is the same table the compiled characters fill
+(:class:`FixRaidenBoss2.GIMIClassicFixer.Table`, handed to :meth:`FixRaidenBoss2.GIMIClassicFixer.fixer`).
 See `overrideScript.py`_ for a small example, and the other scripts in `Prototypes`_ for full remaps.
 
 Run the prototype on the mods from step 5 until the remapped mods work in the game. Build the prototype from the classes of the
@@ -162,7 +162,8 @@ library wherever possible, and note anything the library cannot do yet: those ga
 -----------------------------------------
 This part indicates how the .ini files of a character will be parsed:
 which sections belong to which object of the character, and which files to download from step 1
-(see :cpp:struct:`AGRemapCore::GIMICharParserConfig` for the options of the standard shape).
+(for a one-mesh GIMI character, its data table -- a :cpp:struct:`AGRemapCore::GIMIClassicParser::Table` -- handed to
+:cpp:func:`AGRemapCore::GIMIClassicParser::parser`).
 
 a. Add the parser to the character's folder at `core/src/data/IniParseData`_ (and its header in `core/include/AGRemapCore/data/IniParseData`_)
 b. Add a row for the character and the game version at `IniParseBuilderData.cpp`_
@@ -189,14 +190,14 @@ Most fixers are a configuration for one of the shared templates:
       - Configuration
       - Template
     * - A one-mesh character onto another one-mesh character
-      - :cpp:struct:`AGRemapCore::GIMICharFixerConfig`
-      - :cpp:func:`AGRemapCore::makeGIMICharFixer`
+      - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table`
+      - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A one-mesh character onto a skin made of several components
-      - :cpp:struct:`AGRemapCore::GIMIComponentFixerConfig`
-      - :cpp:func:`AGRemapCore::makeGIMIComponentFixer`
+      - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table` (its ``splitInto``)
+      - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A skin made of several components onto a one-mesh character
-      - :cpp:struct:`AGRemapCore::GIMIMergeFixerConfig`
-      - :cpp:func:`AGRemapCore::makeGIMIMergeFixer`
+      - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table` (its ``components``)
+      - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A Wuthering Waves character
       - :cpp:struct:`AGRemapCore::WWMIFixerConfig`
       - :cpp:func:`AGRemapCore::makeWWMIFixer`

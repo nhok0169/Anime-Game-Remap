@@ -61,7 +61,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="404" column="21" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="404" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="468" column="21" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="468" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_component_split_1a336e769ece991a3087b56ae2fdd1fb28" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_v_g_component_split_1ac0e4ae55a6af2af066027cce029a84f8" kindref="member">Indices</ref></type>
@@ -75,7 +75,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="405" column="21" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="405" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="469" column="21" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="469" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_component_split_1a4265f9b88e1ca5808754e1b1012ebc0a" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_v_g_component_split_1a2a68c79a4ee8bb83b1f8e15cd47847f1" kindref="member">Triangles</ref> &gt;</type>
@@ -89,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="406" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="406" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="470" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="470" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_component_split_1a46b7066cffe375dcf9f52ecb1bea8833" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_component_spec" kindref="compound">VGComponentSpec</ref> &gt;</type>
@@ -103,7 +103,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="407" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="407" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="471" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="471" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_component_split_1a3e08666d5cf9c703b5ad4324096a5673" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -117,7 +117,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="408" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="408" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="472" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="472" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_component_split_1a3aa451a23a476bd96ec8ae71640d83aa" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::array&lt; float, 3 &gt; &gt;</type>
@@ -131,7 +131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="409" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="409" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="473" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="473" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_component_split_1a0540c0504bd9c7c929e63602d02b1d45" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::array&lt; float, 3 &gt; &gt;</type>
@@ -145,7 +145,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="410" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="410" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="474" column="25" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="474" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -212,7 +212,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="286" column="13" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="61" bodyend="76"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="286" column="13" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="62" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a5f632c741402cbefd73b0693e88852b0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -226,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="354" column="25" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="190" bodyend="192"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="418" column="25" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="214" bodyend="216"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a187d0901ffb710d5c67575290f9c5480" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_component_spec" kindref="compound">VGComponentSpec</ref> &gt; &amp;</type>
@@ -240,7 +240,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="355" column="31" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="195" bodyend="197"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="419" column="31" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="219" bodyend="221"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a45345a1711a71f484e348fcf8e0bf654" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -267,7 +267,7 @@ every triangle of a mirrored buffer is mirrored
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="365" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="401" bodyend="404"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="429" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="425" bodyend="428"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1ab2d96f55b32fad3b30257a2155418305" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -286,7 +286,7 @@ every triangle of a mirrored buffer is mirrored
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="370" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="407" bodyend="414"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="434" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="431" bodyend="438"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1ad5f2bf020d73fdc3a98f84fe085f9b20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -312,7 +312,7 @@ reads it this way
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="382" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="417" bodyend="427"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="446" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="441" bodyend="451"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a589bc6290b5efa5636371c003eb59649" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_v_g_component_buffers" kindref="compound">VGComponentBuffers</ref></type>
@@ -341,7 +341,7 @@ reads it this way
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="389" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="283" bodyend="296"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="453" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="307" bodyend="320"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -387,7 +387,7 @@ Decodes a ``Blend.buf`` into weights and indices :raw-html:`&lt;br /&gt;` :raw-h
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="309" column="30" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="79" bodyend="107"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="309" column="30" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="80" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a467bd29245be5c8441bbba127bfc62a7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_v_g_component_split_1a2a68c79a4ee8bb83b1f8e15cd47847f1" kindref="member">Triangles</ref></type>
@@ -406,7 +406,94 @@ Decodes a ``Blend.buf`` into weights and indices :raw-html:`&lt;br /&gt;` :raw-h
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="314" column="30" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="110" bodyend="133"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="314" column="30" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="111" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a2beb9e354a3ac2af1a28c91866d6bc05" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_v_g_component_split_1a6f92e43248a484e60db51315efcdfef6" kindref="member">VGComponentSplit</ref></type>
+        <definition>VGComponentSplit AGRemapCore::VGComponentSplit::fromFiles</definition>
+        <argsstring>(const std::string &amp;blendPath, const std::vector&lt; std::string &gt; &amp;ibPaths, std::vector&lt; VGComponentSpec &gt; specs, const std::unordered_map&lt; std::string, std::size_t &gt; &amp;ibBytesPerIndex={}, const std::string &amp;positionPath=&quot;&quot;)</argsstring>
+        <name>fromFiles</name>
+        <qualifiedname>AGRemapCore::VGComponentSplit::fromFiles</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>blendPath</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>ibPaths</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_component_spec" kindref="compound">VGComponentSpec</ref> &gt;</type>
+          <declname>specs</declname>
+        </param>
+        <param>
+          <type>const std::unordered_map&lt; std::string, std::size_t &gt; &amp;</type>
+          <declname>ibBytesPerIndex</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>positionPath</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The split of a mod&apos;s buffers read from its files: its ``Blend.buf`` at &apos;blendPath&apos; and the index buffer of
+every drawn object at &apos;ibPaths&apos; -- what :cpp:class:`VGSplitGroupResource` splits, with no resource group. The
+mod&apos;s positions and normals are read from &apos;positionPath&apos; when it is given and some component of &apos;specs&apos; asks
+about them (\ref needsGeometry). Eg. which objects a component keeps triangles of
+(``split(component).stats.trianglesKept``), before anything is collected for it
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>blendPath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod&apos;s <computeroutput>Blend.buf</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ibPaths</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index buffer of every drawn object, in draw order </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>specs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Every component of the target <ndash/> the split is joint </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ibBytesPerIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The width of an index of the index buffers that are not 4 bytes an index (a 16-bit <computeroutput>.ib</computeroutput>) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>positionPath</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod&apos;s <computeroutput>Position.buf</computeroutput>, or empty</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The split </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="334" column="37" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="137" bodyend="157"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1aa591aa7fb4c0a9fb51cbfb05b513a9b9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -429,7 +516,7 @@ Decodes a ``Blend.buf`` into weights and indices :raw-html:`&lt;br /&gt;` :raw-h
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="319" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="136" bodyend="155"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="342" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="160" bodyend="179"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a44ed6e33b54a99762e8c2bfa2790e133" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -448,7 +535,7 @@ Decodes a ``Blend.buf`` into weights and indices :raw-html:`&lt;br /&gt;` :raw-h
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="324" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="158" bodyend="167"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="347" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="182" bodyend="191"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a1742242ab075e1f7a492b704b8ff80af" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -488,7 +575,7 @@ Keeps only the given lines of a fixed-stride buffer, in the order given -- how a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="335" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="170" bodyend="187"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="358" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="194" bodyend="211"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a87b6cf7210a11d17e31d2dfbcde2e0fc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -537,7 +624,145 @@ depth. The tangent is kept. A line shorter than the normal is returned as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="352" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="430" bodyend="448"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="375" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="454" bodyend="472"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1aa043eaa8b982b44bb96eb27050d4d0c3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
+        <definition>ByteVec AGRemapCore::VGComponentSplit::offsetPositionLine</definition>
+        <argsstring>(const ByteVec &amp;line, const std::array&lt; float, 3 &gt; &amp;offset, const std::array&lt; float, 2 &gt; &amp;fade={0.0f, 0.0f})</argsstring>
+        <name>offsetPositionLine</name>
+        <qualifiedname>AGRemapCore::VGComponentSplit::offsetPositionLine</qualifiedname>
+        <param>
+          <type>const <ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref> &amp;</type>
+          <declname>line</declname>
+        </param>
+        <param>
+          <type>const std::array&lt; float, 3 &gt; &amp;</type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type>const std::array&lt; float, 2 &gt; &amp;</type>
+          <declname>fade</declname>
+          <defval>{0.0f, 0.0f}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A GIMI ``Position.buf`` line with its POSITION (the first three floats) moved by &apos;offset&apos;,
+optionally faded out with height: with ``fade = {full, none}`` and ``none &gt; full``, the offset
+is whole at or below the height ``full``, nothing at or above ``none``, and in proportion
+between them -- scaled by the line&apos;s ORIGINAL height. Any other &apos;fade&apos; moves every line the
+whole &apos;offset&apos;. The normal and the tangent are kept; a line shorter than a position is
+returned as it is
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The source line </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offset</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How far to move the position, per axis, in model units </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fade</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The heights <computeroutput>{full, none}</computeroutput> the offset fades between. <bold>Default</bold>: <computeroutput>{0, 0}</computeroutput>, no fade</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The moved line </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="394" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="475" bodyend="498"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a36e66f0e4d2433b5c1a868ba30cc8ef3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
+        <definition>ByteVec AGRemapCore::VGComponentSplit::fitTexcoordLine</definition>
+        <argsstring>(const ByteVec &amp;line, std::size_t width, bool neutralColour, bool zeroSecondUV)</argsstring>
+        <name>fitTexcoordLine</name>
+        <qualifiedname>AGRemapCore::VGComponentSplit::fitTexcoordLine</qualifiedname>
+        <param>
+          <type>const <ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref> &amp;</type>
+          <declname>line</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>neutralColour</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>zeroSecondUV</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A GIMI ``Texcoord.buf`` line (``COLOR`` R8G8B8A8, ``TEXCOORD`` float2, then an optional
+``TEXCOORD1`` float2) fitted for another character&apos;s shader:
+
+#. resized to &apos;width&apos; bytes first, when &apos;width&apos; is not ``0`` -- widening zero-pads at the end,
+   where ``TEXCOORD1`` sits, and narrowing drops the end
+#. with &apos;neutralColour&apos;, the vertex colour&apos;s green and blue set to ``128``
+#. with &apos;zeroSecondUV&apos;, ``TEXCOORD1`` (bytes 12 to 20) set to zeros, when the line has it
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>line</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The source line </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The width of the line to write, in bytes, or <computeroutput>0</computeroutput> to keep its own </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>neutralColour</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether to set the vertex colour&apos;s green and blue to <computeroutput>128</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>zeroSecondUV</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether to zero <computeroutput>TEXCOORD1</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The fitted line </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="416" column="28" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="501" bodyend="519"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -561,7 +786,7 @@ depth. The tangent is kept. A line shorter than the normal is returned as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="397" column="24" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="202" bodyend="246"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="461" column="24" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="226" bodyend="270"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a976c6b3ece8ca3ebbc3a047010b79c64" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -579,7 +804,7 @@ depth. The tangent is kept. A line shorter than the normal is returned as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="398" column="25" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="250" bodyend="263"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="462" column="25" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="274" bodyend="287"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a40d9d1de6d57dc31bf149965f637dea9" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; bool &gt;</type>
@@ -597,7 +822,7 @@ depth. The tangent is kept. A line shorter than the normal is returned as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="399" column="25" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="267" bodyend="280"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="463" column="25" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="291" bodyend="304"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1acb2803a433f3473065fa8f5ce0b6b944" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_v_g_component_buffers" kindref="compound">VGComponentBuffers</ref></type>
@@ -615,7 +840,7 @@ depth. The tangent is kept. A line shorter than the normal is returned as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="400" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="451" bodyend="508"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="464" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="522" bodyend="579"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1add0cc01f605e916543f36ee3d381e575" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_v_g_component_buffers" kindref="compound">VGComponentBuffers</ref></type>
@@ -633,7 +858,7 @@ depth. The tangent is kept. A line shorter than the normal is returned as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="401" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="511" bodyend="882"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="465" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="582" bodyend="953"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a6565d5d61fb4574c590f6fbbcce352e4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -655,7 +880,7 @@ depth. The tangent is kept. A line shorter than the normal is returned as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="402" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="302" bodyend="398"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="466" column="18" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="326" bodyend="422"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -678,12 +903,14 @@ Weights are decoded from the file&apos;s own 32-bit floats and handled as ``floa
 byte the same as that tool&apos;s
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="272" column="5" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="272" bodyend="411"/>
+    <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="272" column="5" bodyfile="include/AGRemapCore/model/buffers/VGComponentSplit.h" bodystart="272" bodyend="475"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a6565d5d61fb4574c590f6fbbcce352e4" prot="private" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>addMirroredLayer</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1aa591aa7fb4c0a9fb51cbfb05b513a9b9" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>encodeBlend</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a44ed6e33b54a99762e8c2bfa2790e133" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>encodeIb</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a36e66f0e4d2433b5c1a868ba30cc8ef3" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>fitTexcoordLine</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a976c6b3ece8ca3ebbc3a047010b79c64" prot="private" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>forwardShares</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a2beb9e354a3ac2af1a28c91866d6bc05" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>fromFiles</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a4265f9b88e1ca5808754e1b1012ebc0a" prot="private" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>ibs_</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1ac0e4ae55a6af2af066027cce029a84f8" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>Indices</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a336e769ece991a3087b56ae2fdd1fb28" prot="private" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>indices_</name></member>
@@ -693,6 +920,7 @@ byte the same as that tool&apos;s
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a87b6cf7210a11d17e31d2dfbcde2e0fc" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>mirrorPositionLine</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1ab2d96f55b32fad3b30257a2155418305" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>needsGeometry</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a0540c0504bd9c7c929e63602d02b1d45" prot="private" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>normals_</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_component_split_1aa043eaa8b982b44bb96eb27050d4d0c3" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>offsetPositionLine</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a3aa451a23a476bd96ec8ae71640d83aa" prot="private" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>positions_</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1a6743c5bf640d533dae31d1f9b7cd1cf6" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>readBlend</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_component_split_1ad5f2bf020d73fdc3a98f84fe085f9b20" prot="public" virt="non-virtual"><scope>AGRemapCore::VGComponentSplit</scope><name>readGeometry</name></member>

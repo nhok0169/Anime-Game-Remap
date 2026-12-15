@@ -15,23 +15,23 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::monaCN4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what MonaCN does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::MonaCN;
-        config.downloadCharFolder = "MonaCN";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "MonaCN";
+        config.folder = "MonaCN";
+        config.version = "4_0";
+        config.prefix = "MonaCN";
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

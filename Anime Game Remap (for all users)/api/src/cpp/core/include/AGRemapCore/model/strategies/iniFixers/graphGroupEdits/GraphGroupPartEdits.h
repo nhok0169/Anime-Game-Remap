@@ -102,6 +102,12 @@ namespace AGRemapCore {
              */
             Edit* edit() const { return edit_; }
 
+            void setRunVariables(const GraphEditVariables* variables) override {
+                if (edit_ != nullptr) {
+                    edit_->runVariables = variables;
+                }
+            }
+
             PartEditKind kind() const override {
                 // A null edit is skipped rather than crashed on, matching how the binding layer
                 // reports an object it does not recognise.
@@ -222,6 +228,12 @@ namespace AGRemapCore {
              * @brief The adapted edit -- borrowed, never owned
              */
             Edit* edit() const { return edit_; }
+
+            void setRunVariables(const GraphEditVariables* variables) override {
+                if (edit_ != nullptr) {
+                    edit_->runVariables = variables;
+                }
+            }
 
             PartEditKind kind() const override {
                 return edit_ == nullptr ? PartEditKind::None : PartEditKind::RegEdit;

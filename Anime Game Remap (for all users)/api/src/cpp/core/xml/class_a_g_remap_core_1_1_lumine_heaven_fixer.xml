@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" line="37" column="13"/>
+        <location file="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" line="38" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" line="42" column="43" bodyfile="src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp" bodystart="120" bodyend="122"/>
+        <location file="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp" bodystart="71" bodyend="73"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,12 +43,13 @@
 LumineHeaven&apos;s own fixers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 The SEVENTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-:cpp:class:`LumineFixer`&apos;s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
-:cpp:class:`LumineHeavenParser`. One parser option came out of it -- downloads that follow a slot&apos;s resource
-names (``GIMIComponentParserConfig::downloadsByName``)
+:cpp:class:`LumineFixer`&apos;s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
+:cpp:class:`LumineHeavenParser`. Its main ``Head`` slot holds her back hair beside
+the skin&apos;s sleeves, so its hair is split off onto her head by light map band (a split slot, :cpp:member:`GIMIClassicFixer::Slot::splitFrom`,
+written by :cpp:class:`IbSplitGroupResource`)
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" line="34" column="5" bodyfile="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" bodystart="34" bodyend="43"/>
+    <location file="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" line="35" column="5" bodyfile="include/AGRemapCore/data/IniFixData/LumineHeaven/LumineHeavenFixer.h" bodystart="35" bodyend="44"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_lumine_heaven_fixer_1aa62029d02ed4bbc4d48871923fecb351" prot="public" virt="non-virtual"><scope>AGRemapCore::LumineHeavenFixer</scope><name>LumineHeavenFixer</name></member>
       <member refid="class_a_g_remap_core_1_1_lumine_heaven_fixer_1a3518804ebe8571b180a1d1c8fd8f94e9" prot="public" virt="non-virtual"><scope>AGRemapCore::LumineHeavenFixer</scope><name>toLumine6_3</name></member>

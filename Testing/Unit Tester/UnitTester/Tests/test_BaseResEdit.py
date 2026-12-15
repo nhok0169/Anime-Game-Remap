@@ -51,6 +51,18 @@ class BaseResEditTest(BaseUnitTest):
     def test_init_graphReplaceModeDefaultsToNone(self):
         self.assertIsNone(FRB.BaseResEdit("t", (0, "", "a")).graphReplaceMode)
 
+    def test_extraKVPs_defaultsEmpty_andReadsBack(self):
+        edit = FRB.BufReplace((0, "", "mergedIb"), "ib")
+        self.assertEqual(edit.extraKVPs, [])
+        edit.extraKVPs = [("format", "DXGI_FORMAT_R32_UINT")]
+        self.assertEqual(edit.extraKVPs, [("format", "DXGI_FORMAT_R32_UINT")])
+
+    def test_filePerSection_defaultsFalse_andReadsBack(self):
+        edit = FRB.BufReplace((0, "", "mergedBlend"), "blend")
+        self.assertFalse(edit.filePerSection)
+        edit.filePerSection = True
+        self.assertTrue(edit.filePerSection)
+
     # ================================================
     # ================ fileAddGraphId =================
 

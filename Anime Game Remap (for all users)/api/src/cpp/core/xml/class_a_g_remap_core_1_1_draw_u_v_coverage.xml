@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="195" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="195" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="225" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="225" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1a20ef06653e9bbb14970977c076b1683e" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="196" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="196" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="226" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="226" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1afdfc468721075c9ab4d7f92cc850c4fd" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="197" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="197" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="227" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="227" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1a658833b8572d93e9ddd5f8a217b6a8e8" prot="private" static="no" mutable="no">
         <type>std::size_t</type>
@@ -91,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="198" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="198" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="228" column="25" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="228" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -158,7 +158,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="77" column="13" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="31" bodyend="32"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="77" column="13" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="37" bodyend="38"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1af83edbe37041121b81abe92d263c08a5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_draw_u_v_coverage_1_1_count" kindref="compound">Count</ref></type>
@@ -237,7 +237,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="121" column="19" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="51" bodyend="73"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="121" column="19" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="57" bodyend="79"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1ac0c479de664437488f414273e551acf9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; long long, long long &gt; &gt;</type>
@@ -269,9 +269,8 @@
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-             The ``drawindexed`` ranges more than &apos;share&apos; of whose distinct vertices land on texels &apos;test&apos; accepts
-             (
-ef count), in the order given
+The ``drawindexed`` ranges more than &apos;share&apos; of whose distinct vertices land on texels &apos;test&apos; accepts
+(#count), in the order given
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -320,7 +319,7 @@ ef count), in the order given
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="139" column="25" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="75" bodyend="86"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="138" column="25" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="81" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1ab47dad14098b99698258604a5db44eac" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a0c388992aa39e3deb8882bb30c10ce88" kindref="member">Triangle</ref> &gt;</type>
@@ -354,7 +353,7 @@ past the end of the index list or a vertex at or past the mesh&apos;s vertex cou
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="154" column="25" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="88" bodyend="111"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="184" column="25" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="148" bodyend="171"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1a487139c8fea8328b5eceb157cb872923" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; bool &gt;</type>
@@ -443,7 +442,7 @@ number is read as ``0``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="191" column="25" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="160" bodyend="251"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="221" column="25" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="220" bodyend="311"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -513,7 +512,7 @@ first U and V of each vertex of &apos;texcoordFile&apos;, whose stride is its si
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="96" column="35" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="34" bodyend="43"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="96" column="35" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="40" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1a2331c579c77f2ad0ffcf3d19a19d3e43" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; long long, long long &gt;</type>
@@ -580,7 +579,156 @@ first U and V of each vertex of &apos;texcoordFile&apos;, whose stride is its si
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="108" column="30" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="45" bodyend="49"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="108" column="30" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="51" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1a190739086ddcb4d8c36242acf3cdacac" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; AGRemapCore::DrawUVCoverage::markedDraws</definition>
+        <argsstring>(const std::string &amp;ib, std::size_t ibBytesPerIndex, const std::string &amp;texcoord, int texcoordStride, const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;texcoordLayout, const std::string &amp;mask, const std::vector&lt; std::string &gt; &amp;draws, int low, int high, const std::string &amp;uvElement=&quot;TEXCOORD&quot;)</argsstring>
+        <name>markedDraws</name>
+        <qualifiedname>AGRemapCore::DrawUVCoverage::markedDraws</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>ib</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>ibBytesPerIndex</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>texcoord</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>texcoordStride</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+          <declname>texcoordLayout</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>mask</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>draws</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>low</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>high</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>uvElement</declname>
+          <defval>&quot;TEXCOORD&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The ``drawindexed`` values of &apos;draws&apos; that a mask marks: more than half of the range&apos;s distinct vertices
+land, at their first UV, on a texel of &apos;mask&apos; whose red is from &apos;low&apos; to &apos;high&apos; (#count). Read off the
+mesh&apos;s files: the index list of &apos;ib&apos; and the UVs of &apos;texcoord&apos;, each vertex laid out as &apos;texcoordLayout&apos;
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Nothing is marked when a file is not given or cannot be read, or when the elements of &apos;texcoordLayout&apos; do
+not add up to &apos;texcoordStride&apos; (the mod&apos;s texcoord is not laid out as given). A value that is not a
+``drawindexed`` range (:cpp:func:`IniParseData::drawRangeOf`) is never marked
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ib</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mesh&apos;s index buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ibBytesPerIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How many bytes each of its indices takes </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>texcoord</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mesh&apos;s texcoord buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>texcoordStride</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How many bytes each vertex takes in &apos;texcoord&apos; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>texcoordLayout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Each element of a vertex in &apos;texcoord&apos;, in order, as <computeroutput>(semantic, format)</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mask</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mask texture </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>draws</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>drawindexed</computeroutput> values to test </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>low</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lowest red a marked texel has </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>high</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The highest red a marked texel has </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>uvElement</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The semantic of the element holding the UV. <bold>Default</bold>: <computeroutput>TEXCOORD</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The marked values of &apos;draws&apos;, stripped, in the order given, each once </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="168" column="32" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="94" bodyend="146"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_draw_u_v_coverage_1a04111f7ab16427cf477ba1d15e471ab4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::size_t &gt;</type>
@@ -615,7 +763,7 @@ that paints it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="168" column="32" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="113" bodyend="158"/>
+        <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="198" column="32" bodyfile="src/model/buffers/DrawUVCoverage.cpp" bodystart="173" bodyend="218"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -634,13 +782,14 @@ A UV is wrapped into ``[0, 1)`` the way a sampler in wrap mode reads it, and a U
 finite number is read as ``0``
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="42" column="5" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="42" bodyend="199"/>
+    <location file="include/AGRemapCore/model/buffers/DrawUVCoverage.h" line="42" column="5" bodyfile="include/AGRemapCore/model/buffers/DrawUVCoverage.h" bodystart="42" bodyend="229"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1af83edbe37041121b81abe92d263c08a5" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>count</name></member>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1ac0c479de664437488f414273e551acf9" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>coveredRanges</name></member>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a5616b7afc689cbfb0040c0dcf8c8b46d" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>DrawUVCoverage</name></member>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1aa7c6e8f5375ed6daf15f7c042109a9b7" prot="private" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>indices_</name></member>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a04111f7ab16427cf477ba1d15e471ab4" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>islands</name></member>
+      <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a190739086ddcb4d8c36242acf3cdacac" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>markedDraws</name></member>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a9f49bde4905e9f202b6419117aa07177" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>ofMesh</name></member>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a487139c8fea8328b5eceb157cb872923" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>region</name></member>
       <member refid="class_a_g_remap_core_1_1_draw_u_v_coverage_1a2331c579c77f2ad0ffcf3d19a19d3e43" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawUVCoverage</scope><name>texelOf</name></member>

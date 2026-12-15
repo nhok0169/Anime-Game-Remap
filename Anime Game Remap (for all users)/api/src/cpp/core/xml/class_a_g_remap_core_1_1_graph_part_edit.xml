@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="54" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="54" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="56" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_graph_part_edit_1ad728865920b1b164b56498efd57c37c6" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_graph_group_edit_1ad70556047757df684bc20e0c489d8bc2" kindref="member">Owner::PartEditKind</ref></type>
@@ -51,7 +51,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="59" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="59" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="61" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_graph_part_edit_1ab3ee80d5f294618b31b1960c2e7ffe5d" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_graph_group_edit_1a5430877519d5654aa1cddfa78402b65d" kindref="member">Owner::Graph</ref></type>
@@ -66,7 +66,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="64" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="64" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="66" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="66" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_graph_part_edit_1a375544312a58fd12fdf9b4bd065507f6" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_graph_group_edit_1a6676f22a6124f6d75c226d8c991b2cc8" kindref="member">Owner::ContentPart</ref></type>
@@ -81,7 +81,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="69" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="69" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="71" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="71" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_graph_part_edit_1af29ae97be957405fe6a86cb1b8b96d83" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_graph_group_edit_1a319e5f6132b5c59462fb767505d44f97" kindref="member">Owner::PartFilter</ref></type>
@@ -99,7 +99,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="74" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="74" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="76" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_graph_part_edit_1a1ff60f87934675a57a665c8419450032" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_graph_group_edit_1a7e68bb221a4b1f227105f71c00e10758" kindref="member">Owner::OrderRanges</ref></type>
@@ -114,7 +114,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="79" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="79" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="81" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_graph_part_edit_1a8a33eee9da2b6fb95008b8c6bbffa2e5" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_graph_group_edit_1aeb03f2c516d1d0b338d83693d0cd880f" kindref="member">Owner::KeySet</ref></type>
@@ -129,7 +129,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="84" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="84" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="86" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_graph_part_edit_1a49dc421ddc0c6f3abf8adb2c0964f2cb" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_edit" kindref="compound">BaseIniGraphEdit</ref>&lt; K, V, KeyHash, KeyEqual &gt;</type>
@@ -144,7 +144,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="89" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="89" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="91" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="91" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -160,7 +160,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="132" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="132" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="140" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="140" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -191,7 +191,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="96" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="96" bodyend="96"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="98" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="98" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_part_edit_1a2ce6aa2f8517acca7b536e794139ea7d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_part_edit_1a49dc421ddc0c6f3abf8adb2c0964f2cb" kindref="member">Edit</ref> *</type>
@@ -206,7 +206,28 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="101" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="101" bodyend="101"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="103" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_part_edit_1a3f9c22c7405778ae36fbde71eabf7d77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::GraphPartEdit&lt; K, V, KeyHash, KeyEqual &gt;::setRunVariables</definition>
+        <argsstring>(const GraphEditVariables *variables) override</argsstring>
+        <name>setRunVariables</name>
+        <qualifiedname>AGRemapCore::GraphPartEdit::setRunVariables</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1a5e0d2464aebdc217fa20760f863d0bba">setRunVariables</reimplements>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables" kindref="compound">GraphEditVariables</ref> *</type>
+          <declname>variables</declname>
+        </param>
+        <briefdescription>
+<para>Hands the edit the variables of the list it runs in (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" kindref="member">BaseIniPartEdit::runVariables</ref></computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>No-op by default </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="105" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="105" bodyend="109"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_part_edit_1ae32316394a57d9b55d45210dcc77e8b1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_part_edit_1ad728865920b1b164b56498efd57c37c6" kindref="member">PartEditKind</ref></type>
@@ -222,7 +243,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="103" column="26" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="103" bodyend="107"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="111" column="26" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="111" bodyend="115"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_part_edit_1a01c2516ad81f6912cc2fd3c8544395a6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_part_edit_1ab3ee80d5f294618b31b1960c2e7ffe5d" kindref="member">Graph</ref> *</type>
@@ -264,7 +285,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="109" column="19" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="109" bodyend="124"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="117" column="19" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="117" bodyend="132"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_part_edit_1ae5d210aaffcb787fe45d5db584cbfccc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type>void</type>
@@ -355,7 +376,7 @@ Restricts an edit to specific areas of a :cpp:class:`IfContentPart` -- an empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="126" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="126" bodyend="129"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="134" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="134" bodyend="137"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1ad1ceace82c57b3811b1e8f1c9d501a37" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_part_edit_1ab3ee80d5f294618b31b1960c2e7ffe5d" kindref="member">Graph</ref> *</type>
@@ -480,7 +501,7 @@ The resulting graph. Normally &apos;graph&apos; itself; an edit that genuinely p
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="203" column="35"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h" line="208" column="35"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -561,6 +582,13 @@ be given a single edit. This class and \\ref RegPartEdit are that missing half
       <node id="5">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
       </node>
       <node id="2">
         <label>AGRemapCore::GraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::PartEdit</label>
@@ -576,7 +604,7 @@ be given a single edit. This class and \\ref RegPartEdit are that missing half
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="48" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="48" bodyend="133"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" line="50" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h" bodystart="50" bodyend="141"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_graph_part_edit_1a375544312a58fd12fdf9b4bd065507f6" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphPartEdit</scope><name>ContentPart</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_part_edit_1a49dc421ddc0c6f3abf8adb2c0964f2cb" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphPartEdit</scope><name>Edit</name></member>
@@ -593,6 +621,7 @@ be given a single edit. This class and \\ref RegPartEdit are that missing half
       <member refid="class_a_g_remap_core_1_1_graph_part_edit_1a8e08490647f0b9c208b9bf1430e57365" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphPartEdit</scope><name>Owner</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_part_edit_1ad728865920b1b164b56498efd57c37c6" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphPartEdit</scope><name>PartEditKind</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_part_edit_1af29ae97be957405fe6a86cb1b8b96d83" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphPartEdit</scope><name>PartFilter</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_part_edit_1a3f9c22c7405778ae36fbde71eabf7d77" prot="public" virt="virtual"><scope>AGRemapCore::GraphPartEdit</scope><name>setRunVariables</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_group_edit_1_1_part_edit_1a5655970b449b654d2b10c4ef85d24d66" prot="public" virt="virtual"><scope>AGRemapCore::GraphPartEdit</scope><name>~PartEdit</name></member>
     </listofallmembers>
   </compounddef>

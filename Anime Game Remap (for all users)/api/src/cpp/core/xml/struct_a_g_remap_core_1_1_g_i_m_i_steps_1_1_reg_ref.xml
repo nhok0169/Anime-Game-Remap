@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMISteps::RegRef</compoundname>
+    <includes refid="_g_i_m_i_steps_8h" local="no">GIMISteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1a07ae81fb6f5996bd2ff81eaf7d2d7a05" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::RegRef::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRef::reg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="97" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1abdc7b183e74ef3213621cdd71e4b6206" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c28b623af64be71fdbc298f8a56cf53" kindref="member">RegValCheck</ref></type>
+        <definition>RegValCheck AGRemapCore::GIMISteps::RegRef::check</definition>
+        <argsstring></argsstring>
+        <name>check</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRef::check</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="98" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1aec7e91c818a5ef3760d7db0a38fc391c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::GIMISteps::RegRef::RegRef</definition>
+        <argsstring>(const char *reg)</argsstring>
+        <name>RegRef</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRef::RegRef</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>reg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="93" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="93" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1afe8815482b80cdd42189ad9572b00b4b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::GIMISteps::RegRef::RegRef</definition>
+        <argsstring>(std::string reg)</argsstring>
+        <name>RegRef</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRef::RegRef</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>reg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="94" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="94" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1a034c37676f58f5eb3f788581ae25c190" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::GIMISteps::RegRef::RegRef</definition>
+        <argsstring>(std::string reg, RegValCheck check)</argsstring>
+        <name>RegRef</name>
+        <qualifiedname>AGRemapCore::GIMISteps::RegRef::RegRef</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a3c28b623af64be71fdbc298f8a56cf53" kindref="member">RegValCheck</ref></type>
+          <declname>check</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="95" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="95" bodyend="95"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+A register, optionally only where its value passes a check (eg. ``{&quot;ps-t2&quot;, RegValChecks::isLightMap}``).
+A plain ``&quot;ps-t2&quot;`` is every occurrence
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="92" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="92" bodyend="99"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1abdc7b183e74ef3213621cdd71e4b6206" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRef</scope><name>check</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1a07ae81fb6f5996bd2ff81eaf7d2d7a05" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRef</scope><name>reg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1aec7e91c818a5ef3760d7db0a38fc391c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRef</scope><name>RegRef</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1afe8815482b80cdd42189ad9572b00b4b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRef</scope><name>RegRef</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_reg_ref_1a034c37676f58f5eb3f788581ae25c190" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::RegRef</scope><name>RegRef</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

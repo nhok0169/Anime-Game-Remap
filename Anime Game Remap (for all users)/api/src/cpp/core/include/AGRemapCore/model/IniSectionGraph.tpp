@@ -13,7 +13,11 @@
 
 #include <algorithm>
 #include <limits>
+#include <type_traits>
 #include <unordered_map>
+
+#include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/tools/StringTools.h"
 
 namespace AGRemapCore {
 
@@ -565,6 +569,145 @@ namespace AGRemapCore {
     }
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    Z3Predicate IniSectionGraph<K, V, KeyHash, KeyEqual>::uncoveredWhere(const std::function<LineUse(const K&, const V&)>& useOf,
+                                                                        const std::function<std::optional<bool>(const K&, const V&)>& bindingOf,
+                                                                        bool endIfUnused) const {
+        const Z3Predicate always = trueQuery();
+        Z3Context& z3 = *z3Ctx_;
+        const Z3Predicate never = Z3Predicate::falseValue(z3);
+
+        // every binding met so far, in run order, with the condition it runs under
+        struct Binding {
+            Z3Predicate when;
+            bool covers;
+        };
+        std::vector<Binding> bindings;
+
+        // the states the last binding holding in them covers
+        auto covered = [&bindings, &never]() {
+            Z3Predicate good = never, seen = never;
+            for (auto it = bindings.rbegin(); it != bindings.rend(); ++it) {
+                if (it->covers) {
+                    good = good | (it->when & !seen);
+                }
+                seen = seen | it->when;
+            }
+            return good;
+        };
+
+        Z3Predicate uncovered = never;
+        std::vector<std::pair<Z3Predicate, bool>> endUses;            // (condition, compared) of each AtEnd use
+        bool used = false;
+        std::vector<std::string> calls;                                 // the sections being walked, to cut a cycle
+
+        std::function<void(NodeType*, const Z3Predicate&, bool)> walkNode;
+        auto walkSection = [&](const std::string& name, const Z3Predicate& when, bool foreign) {
+            Section* section = getSection(name, false);
+            if (section == nullptr || section->tree() == nullptr || section->tree()->root() == nullptr
+                    || std::find(calls.begin(), calls.end(), name) != calls.end()) {
+                return;
+            }
+            calls.push_back(name);
+            walkNode(section->tree()->root(), when, foreign);
+            calls.pop_back();
+        };
+
+        // 'foreign': the conditions around here belong to another context, so 'when' is only what the callers say
+        walkNode = [&](NodeType* node, const Z3Predicate& when, bool foreign) {
+            std::optional<Z3Predicate> notBefore;                       // none of the chain's earlier branches holds
+            for (const auto& element : node->parts()) {
+                if (ContentPart* const* part = std::get_if<ContentPart*>(&element)) {
+                    notBefore.reset();
+                    for (const auto& [key, value] : (*part)->entries()) {
+                        const LineUse use = useOf(key, value);
+                        if (use != LineUse::Unused) {
+                            used = true;
+                        }
+                        if (use == LineUse::Here) {
+                            uncovered = uncovered | (foreign ? when : (when & !covered()));
+                        } else if (use == LineUse::AtEnd) {
+                            endUses.emplace_back(when, !foreign);
+                        }
+
+                        if (!foreign) {
+                            if (std::optional<bool> binds = bindingOf(key, value); binds.has_value()) {
+                                bindings.push_back(Binding{when, *binds});
+                            }
+                        }
+
+                        if (KeyEqual{}(key, runConfig_.runKey)) {
+                            walkSection(runConfig_.sectionNameOf(value), when, foreign);
+                        }
+                    }
+                    continue;
+                }
+
+                NodeType* child = std::get<NodeType*>(element);
+                const IfPredPart* pred = child->ifPredPart;
+                if (pred == nullptr || pred->type == IfPredPartType::EndIf) {
+                    notBefore.reset();
+                    walkNode(child, when, foreign);
+                    continue;
+                }
+                if (pred->type == IfPredPartType::If) {
+                    notBefore.reset();
+                }
+
+                const std::optional<Z3Predicate>& test = pred->query;
+                const bool childForeign = foreign || (test.has_value() && !test->belongsTo(z3));
+                Z3Predicate branch = when;
+                if (!childForeign) {
+                    if (notBefore.has_value()) {
+                        branch = branch & *notBefore;
+                    }
+                    if (test.has_value()) {
+                        branch = branch & *test;
+                    }
+                }
+                walkNode(child, branch, childForeign);
+
+                if (!childForeign && test.has_value()) {
+                    notBefore = notBefore.has_value() ? (*notBefore & !*test) : !*test;
+                }
+            }
+        };
+
+        for (const std::string& root : roots_) {
+            walkSection(root, always, false);
+        }
+
+        // the reads at the end, against every binding of the walk
+        const Z3Predicate atEnd = covered();
+        for (const auto& [when, compared] : endUses) {
+            uncovered = uncovered | (compared ? (when & !atEnd) : when);
+        }
+        if (!used && endIfUnused && !roots_.empty()) {
+            uncovered = uncovered | !atEnd;
+        }
+        return uncovered;
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    Z3Predicate IniSectionGraph<K, V, KeyHash, KeyEqual>::usedWhere(const std::function<LineUse(const K&, const V&)>& useOf,
+                                                                   bool endIfUnused) const {
+        return uncoveredWhere(useOf, [](const K&, const V&) { return std::optional<bool>(); }, endIfUnused);
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    LineUse IniSectionGraph<K, V, KeyHash, KeyEqual>::drawUse(const K& key, const V& value) {
+        if constexpr (std::is_same_v<K, std::string> && std::is_same_v<V, std::string>) {
+            const std::string k = StringTools::toLower(std::string(StringTools::strip(key)));
+            if (std::find(IniKeywords::DrawCommands.begin(), IniKeywords::DrawCommands.end(), k) != IniKeywords::DrawCommands.end()) {
+                return LineUse::Here;
+            }
+            const std::string v = StringTools::toLower(std::string(StringTools::strip(value)));
+            return k == IniKeywords::Ib && v != IniKeywords::Null ? LineUse::AtEnd : LineUse::Unused;
+        } else {
+            return LineUse::Unused;
+        }
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::unordered_map<std::string, std::set<typename IniSectionGraph<K, V, KeyHash, KeyEqual>::ContentPart*>> IniSectionGraph<K, V, KeyHash, KeyEqual>::getKeyMissingParts(const K& key) const {
         std::unordered_set<std::string> visited;
         std::unordered_map<std::string, std::set<ContentPart*>> sectionsMissingParts;
@@ -601,8 +744,26 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::unordered_map<typename IniSectionGraph<K, V, KeyHash, KeyEqual>::ContentPart*, std::vector<typename IniSectionGraph<K, V, KeyHash, KeyEqual>::ContentPart*>>
     IniSectionGraph<K, V, KeyHash, KeyEqual>::computeSectionPredecessors(const std::vector<std::unique_ptr<IfTemplatePart>>& parts) {
-        std::unordered_map<ContentPart*, std::vector<ContentPart*>> predecessors;
-        std::vector<ContentPart*> current;
+        return computeSectionFlow(parts).predecessors;
+    }
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    typename IniSectionGraph<K, V, KeyHash, KeyEqual>::SectionFlow
+    IniSectionGraph<K, V, KeyHash, KeyEqual>::computeSectionFlow(const std::vector<std::unique_ptr<IfTemplatePart>>& parts) {
+        // 'current' holds what may run last so far; nullptr stands for the START of the section, so a part it
+        // precedes can run first, and a section that ends with it in 'current' can run no part at all
+        SectionFlow flow;
+        std::unordered_map<ContentPart*, std::vector<ContentPart*>>& predecessors = flow.predecessors;
+        std::vector<ContentPart*> current{nullptr};
+        auto withoutStart = [](const std::vector<ContentPart*>& parts) {
+            std::vector<ContentPart*> result;
+            for (ContentPart* part : parts) {
+                if (part != nullptr) {
+                    result.push_back(part);
+                }
+            }
+            return result;
+        };
 
         struct Frame {
             std::vector<ContentPart*> preEntry;
@@ -615,7 +776,10 @@ namespace AGRemapCore {
             IfTemplatePart* partBase = partOwned.get();
 
             if (auto* contentPart = dynamic_cast<ContentPart*>(partBase)) {
-                predecessors[contentPart] = current;
+                predecessors[contentPart] = withoutStart(current);
+                if (std::find(current.begin(), current.end(), nullptr) != current.end()) {
+                    flow.entries.push_back(contentPart);
+                }
                 current = {contentPart};
                 continue;
             }
@@ -675,7 +839,9 @@ namespace AGRemapCore {
             }
         }
 
-        return predecessors;
+        flow.ends = withoutStart(current);
+        flow.passThrough = std::find(current.begin(), current.end(), nullptr) != current.end();
+        return flow;
     }
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
@@ -685,16 +851,13 @@ namespace AGRemapCore {
         std::unordered_map<std::string, std::vector<ContentPart*>> entryPoints;
 
         for (const auto& entry : sections_) {
-            auto sectionPredecessors = computeSectionPredecessors(entry.second->parts());
-            std::vector<ContentPart*> eps;
-
-            for (auto& p : sectionPredecessors) {
+            // the parts a call can run first are the call graph's (SectionFlow::entries): the part after a leading
+            // `if` with no `else` too, which has a predecessor in its section and is still a call's entry
+            SectionFlow flow = computeSectionFlow(entry.second->parts());
+            for (auto& p : flow.predecessors) {
                 predecessors[p.first] = p.second;
-                if (p.second.empty()) {
-                    eps.push_back(p.first);
-                }
             }
-            entryPoints[entry.first] = std::move(eps);
+            entryPoints[entry.first] = std::move(flow.entries);
         }
 
         for (const auto& entry : sections_) {
@@ -734,19 +897,21 @@ namespace AGRemapCore {
         std::unordered_map<ContentPart*, std::vector<std::string>> callTargetsOfPart;
         std::unordered_map<std::string, std::vector<ContentPart*>> callersOfSection;
         std::unordered_map<std::string, std::vector<ContentPart*>> entryPointsOfSection;
+        std::unordered_set<ContentPart*> endParts;                 // a path through its section can end here
+        std::unordered_set<std::string> passThroughSections;      // a path can run none of its parts
 
         for (const auto& entry : sections_) {
             const std::string& sectionName = entry.first;
             Section* section = entry.second;
-            auto sectionPredecessors = computeSectionPredecessors(section->parts());
+            SectionFlow flow = computeSectionFlow(section->parts());
+            auto& sectionPredecessors = flow.predecessors;
 
-            std::vector<ContentPart*> entryPoints;
-            for (auto& p : sectionPredecessors) {
-                if (p.second.empty()) {
-                    entryPoints.push_back(p.first);
-                }
+            // a part a path can run first -- after an `if` with no `else` it skips, too
+            entryPointsOfSection[sectionName] = flow.entries;
+            endParts.insert(flow.ends.begin(), flow.ends.end());
+            if (flow.passThrough) {
+                passThroughSections.insert(sectionName);
             }
-            entryPointsOfSection[sectionName] = entryPoints;
 
             std::unordered_map<ContentPart*, std::vector<ContentPart*>> succ;
             for (auto& p : sectionPredecessors) {
@@ -792,6 +957,7 @@ namespace AGRemapCore {
 
             Node selfExit{pid, false};
             if (!targets.empty()) {
+                bool passesThrough = false;
                 for (const auto& target : targets) {
                     auto epIt = entryPointsOfSection.find(target);
                     if (epIt == entryPointsOfSection.end()) {
@@ -800,18 +966,24 @@ namespace AGRemapCore {
                     for (auto* entryId : epIt->second) {
                         forwardEdges[Node{pid, false}].push_back(Node{entryId, false});
                     }
+                    passesThrough = passesThrough || passThroughSections.count(target) != 0;
                 }
                 selfExit = Node{pid, true};
+                // a callee a path can run none of: the call returns at once
+                if (passesThrough) {
+                    forwardEdges[Node{pid, false}].push_back(selfExit);
+                }
             }
 
             auto succIt2 = withinSuccessors.find(pid);
             std::vector<ContentPart*> succs = (succIt2 != withinSuccessors.end()) ? succIt2->second : std::vector<ContentPart*>{};
 
-            if (!succs.empty()) {
-                for (auto* succ : succs) {
-                    forwardEdges[selfExit].push_back(Node{succ, false});
-                }
-            } else {
+            for (auto* succ : succs) {
+                forwardEdges[selfExit].push_back(Node{succ, false});
+            }
+            // a part a path through its section can end at -- the last one, or one an `if` at the end skips from --
+            // returns to every caller
+            if (endParts.count(pid) != 0) {
                 auto secIt = sectionOfPart.find(pid);
                 if (secIt != sectionOfPart.end()) {
                     auto callersIt = callersOfSection.find(secIt->second);

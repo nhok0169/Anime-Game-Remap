@@ -70,6 +70,7 @@ std::optional<PyRegBranchAdd::Core::KeySet> parseKeysToTrack(const py::object &k
 //   (key, additions)                      -> append 'additions' in the branch named 'key'
 //   (key, additions, replacements)        -> ...and SET 'replacements' there
 //   (key, additions, replacements, removals) -> ...after REMOVING the keys in 'removals'
+//   (key, additions, replacements, removals, perOccurrence) -> ...and SET each listed key's values occurrence by occurrence
 // An empty key also means nothing belongs here, as it does in the core.
 PyRegBranchAdd::Core::Branch parseBranch(const py::object &result) {
     PyRegBranchAdd::Core::Branch branch;
@@ -79,8 +80,8 @@ PyRegBranchAdd::Core::Branch parseBranch(const py::object &result) {
 
     py::sequence items = py::reinterpret_borrow<py::sequence>(result);
     const std::size_t count = py::len(items);
-    if (count == 0 || count > 4) {
-        throw py::type_error("A RegBranchAdd branchOf must return None or a (key, additions[, replacements[, removals]]) tuple");
+    if (count == 0 || count > 5) {
+        throw py::type_error("A RegBranchAdd branchOf must return None or a (key, additions[, replacements[, removals[, perOccurrence]]]) tuple");
     }
 
     branch.key = py::str(items[0]).cast<std::string>();
@@ -98,6 +99,16 @@ PyRegBranchAdd::Core::Branch parseBranch(const py::object &result) {
         }
     }
 
+    if (count > 4 && !items[4].is_none()) {
+        for (auto entry : py::reinterpret_borrow<py::iterable>(items[4])) {
+            py::sequence pair = py::reinterpret_borrow<py::sequence>(entry);
+            if (py::len(pair) != 2) {
+                throw py::type_error("A RegBranchAdd branchOf's perOccurrence must be a list of (key, values) pairs");
+            }
+            branch.perOccurrence.emplace_back(py::str(pair[0]).cast<std::string>(), pair[1].cast<std::vector<std::string>>());
+        }
+    }
+
     return branch;
 }
 
@@ -109,7 +120,8 @@ static py::object branchToPy(const PyRegBranchAdd::Core::Branch &branch) {
     if (branch.key.empty()) {
         return py::none();
     }
-    return py::make_tuple(branch.key, py::cast(branch.additions), py::cast(branch.replacements), py::cast(branch.removals));
+    return py::make_tuple(branch.key, py::cast(branch.additions), py::cast(branch.replacements), py::cast(branch.removals),
+                          py::cast(branch.perOccurrence));
 }
 
 namespace {
@@ -195,7 +207,7 @@ which every branch's condition is satisfiable with
 
 Parameters
 ----------
-branchOf: Optional[Callable[[:class:`Z3Predicate`, :class:`SectionIterData`], Optional[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]], List[Tuple[:class:`str`, :class:`str`]], List[:class:`str`]]]]]
+branchOf: Optional[Callable[[:class:`Z3Predicate`, :class:`SectionIterData`], Optional[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]], List[Tuple[:class:`str`, :class:`str`]], List[:class:`str`], List[Tuple[:class:`str`, List[:class:`str`]]]]]]]
     Decides what belongs in each branch, from the condition a part runs under and the part itself.
     It answers ``None`` for nothing, or a tuple of: :raw-html:`<br />` :raw-html:`<br />`
 
@@ -205,7 +217,12 @@ branchOf: Optional[Callable[[:class:`Z3Predicate`, :class:`SectionIterData`], Op
        added where it carries nothing. For a key the branch already answers for itself, like a
        ``draw``, where a second one would not correct the first
     #. *Optional:* the keys to REMOVE from that branch, before anything is set or appended --- for a
-       binding the branch must stop making :raw-html:`<br />` :raw-html:`<br />`
+       binding the branch must stop making
+    #. *Optional:* ``(key, values)`` pairs SET occurrence by occurrence in that branch's part, in its
+       left-to-right order: the n-th value replaces the n-th occurrence, an occurrence past the list keeps
+       its value, and nothing is added where the part has no such key --- for a key every occurrence of
+       which the branch rewrites from its own value, like each numbered ``drawindexed`` of a variant moved
+       onto that variant's own index buffer :raw-html:`<br />` :raw-html:`<br />`
 
     ``None`` makes the edit a no-op :raw-html:`<br />` :raw-html:`<br />`
 

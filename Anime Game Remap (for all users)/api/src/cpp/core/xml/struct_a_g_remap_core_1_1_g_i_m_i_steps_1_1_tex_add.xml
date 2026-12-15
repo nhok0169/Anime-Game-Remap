@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMISteps::TexAdd</compoundname>
+    <includes refid="_g_i_m_i_steps_8h" local="no">GIMISteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1a95b6e44b5e35c61406dbbbc57034a080" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::TexAdd::obj</definition>
+        <argsstring></argsstring>
+        <name>obj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::TexAdd::obj</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="140" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1aaaee4af2513b74194867266d58934cb5" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::TexAdd::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::GIMISteps::TexAdd::reg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="141" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1a688de14fd893adbcdd07a136175f9407" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::TexAdd::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::GIMISteps::TexAdd::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="142" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1ad87e44b040e7f1a87e725f9c0df5ecc9" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_tex_creator" kindref="compound">TexCreator</ref></type>
+        <definition>TexCreator AGRemapCore::GIMISteps::TexAdd::creator</definition>
+        <argsstring></argsstring>
+        <name>creator</name>
+        <qualifiedname>AGRemapCore::GIMISteps::TexAdd::creator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="143" column="28" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A texture made from nothing and bound at one object&apos;s register (see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1a77862dc049e9130021f1d76f149b3b74" kindref="member">texAdd</ref></computeroutput>). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AGRemapCore::BaseTexEditor</label>
+        <link refid="class_a_g_remap_core_1_1_base_tex_editor"/>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::Colour</label>
+        <link refid="class_a_g_remap_core_1_1_colour"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::GIMISteps::TexAdd</label>
+        <link refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>creator</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::TexCreator</label>
+        <link refid="class_a_g_remap_core_1_1_tex_creator"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>colour</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="139" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="139" bodyend="144"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1ad87e44b040e7f1a87e725f9c0df5ecc9" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::TexAdd</scope><name>creator</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1a688de14fd893adbcdd07a136175f9407" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::TexAdd</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1a95b6e44b5e35c61406dbbbc57034a080" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::TexAdd</scope><name>obj</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_tex_add_1aaaee4af2513b74194867266d58934cb5" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::TexAdd</scope><name>reg</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

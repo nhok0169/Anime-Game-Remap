@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="52" column="17" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="52" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="57" column="17" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="57" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_guided_scale_filter_1a038a922c3c469224160b019697951a7d" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_channel_map_filter_1a0f0e53404b39f31d310f9d5e4454f979" kindref="member">ChannelMapFilter::Read</ref></type>
@@ -53,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="57" column="36" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="57" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="62" column="36" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_guided_scale_filter_1aac2b416be0749c0fa2b45ed4a6fab1f9" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::array&lt; double, 3 &gt; &gt;</type>
@@ -69,7 +69,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="62" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="62" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="67" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -86,10 +86,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="67" column="18" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="67" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="72" column="18" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="72" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::GuidedScaleFilter::setGuide</definition>
+        <argsstring>(const std::string &amp;path) override</argsstring>
+        <name>setGuide</name>
+        <qualifiedname>AGRemapCore::GuidedScaleFilter::setGuide</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1">setGuide</reimplements>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>Sets <ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1afb2894a2be88d0d741b903e4ac328423" kindref="member">guide</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="52" column="18" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="52" bodyend="52"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_guided_scale_filter_1a47006b831e6c538314a32e9debfc64a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void AGRemapCore::GuidedScaleFilter::transform</definition>
@@ -119,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="69" column="18" bodyfile="src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp" bodystart="27" bodyend="99"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="74" column="18" bodyfile="src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp" bodystart="27" bodyend="99"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -148,7 +168,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="36" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="38" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -192,7 +212,7 @@ texture as it is
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="42" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="42" bodyend="70"/>
+    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="42" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" bodystart="42" bodyend="75"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a99268be530b6bf275e985c8a66cfcb0a" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>channel</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1aac2b416be0749c0fa2b45ed4a6fab1f9" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>factors</name></member>
@@ -200,6 +220,7 @@ texture as it is
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>linear</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>operator()</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a038a922c3c469224160b019697951a7d" prot="public" virt="non-virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>read</name></member>
+      <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb" prot="public" virt="virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>setGuide</name></member>
       <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a47006b831e6c538314a32e9debfc64a5" prot="public" virt="virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>transform</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a3c6cf0921cb9288dbffedfd8239187bf" prot="public" virt="virtual"><scope>AGRemapCore::GuidedScaleFilter</scope><name>~BaseTexFilter</name></member>
     </listofallmembers>

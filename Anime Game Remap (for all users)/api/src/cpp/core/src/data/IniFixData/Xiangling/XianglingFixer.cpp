@@ -21,7 +21,7 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/model/buffers/BufValue.h"
 #include "AGRemapCore/model/files/BufFile.h"
 #include "AGRemapCore/model/files/TextureFile.h"
@@ -50,6 +50,26 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::xiangling4_0() {
+        using S = GIMIClassicFixer;
+        // ...and the shift itself IS the same for all three, so it stays target-keyed. Both renames
+        // in one entry so they are applied in a single pass: ps-t0 -> ps-t1 must not then be re-read
+        // as the input to ps-t1 -> ps-t2.
+        //
+        // ps-t0 keeps a copy of itself so the slot is still bound when the texAdd below overwrites
+        // it -- the same trick Ganyu uses, and for the same reason.
+        const std::vector<GIMIClassicFixer::RegRemapRule> shift = {
+            {"ps-t1", {"ps-t2"}}, {"ps-t0", {"ps-t0", "ps-t1"}}};
+        // ---- the position translation ----
+        //
+        // Xiangling and XianglingCheer were authored around DIFFERENT ORIGINS -- about 0.78
+        // units apart in Y -- so a mod remapped between them is correct in every other way and
+        // still lands in mid-air. Every vertex moves to match.
+        //
+        // This is the only pair in the repo that needs it: 46 of the 47 entries in the
+        // pure-Python PositionEditorData table are None. See
+        // GIMIClassicFixer's positionEdit step before assuming a new character wants one.
+        const double OffsetY = 0.7755;
+        const double OffsetZ = -0.0405;
         // Remapped onto XianglingCheer -- a MERGE, and the direction that GAINS a normal map.
         //
         // Xiangling draws head, body and dress; XianglingCheer draws head and body. All three of
@@ -62,90 +82,64 @@ namespace AGRemapCore {
         // maintainers then baked the same swap into ORFix itself, so a part that was ALREADY calling
         // ORFix needs no new row -- and this fix's head calls ORFix. The pure-Python table has no
         // xiangling6_1 for exactly this reason; the absence is the answer, not an oversight.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
         // ORDER IS THE CLAIM ORDER, so this reads out as: the mod's own file gets the head, the
         // first generated copy the body, and the second the dress -- which is what the old script's
         // three files hold. 'body' also maps to itself, in the first file only.
-        config.objSplits = {{"head", {"head"}}, {"body", {"head", "body"}}, {"dress", {"head"}}};
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"head", "body"}}, {"dress", {"head"}}};
 
+        // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries.
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        t.positionEdit = [OffsetY, OffsetZ](const BufLineData& line, long long, double, long long) {
+                             BufLineData result = line;
+                         
+                             // POSITION is the element name PositionFile gives the first 12 bytes of a vertex;
+                             // a line that somehow has none is left exactly as it came in rather than guessed at.
+                             auto position = result.find("POSITION");
+                             if (position == result.end() || position->second.size() < 3) {
+                                 return result;
+                             }
+                         
+                             // A Float32 decodes to the variant's double alternative. Anything else is not a
+                             // coordinate this fix knows how to move, so it is left alone.
+                             if (std::holds_alternative<double>(position->second[1])) {
+                                 position->second[1] = std::get<double>(position->second[1]) + OffsetY;
+                             }
+                         
+                             if (std::holds_alternative<double>(position->second[2])) {
+                                 position->second[2] = std::get<double>(position->second[2]) + OffsetZ;
+                             }
+                         
+                             return result;
+                         };
+        // The head's diffuse is darkened on the way over -- and ONLY the head's. All three sources
+        // land on the target's head, so without the srcObj this would darken the body and dress
+        // copies too; the old script's RemapFix1 and RemapFix2 point at the untouched
+        // ...BodyDiffuse.0 and ...DressDiffuse.0.
+        t.texEdits.push_back({"head", "ps-t0", "DarkDiffuse", &darkenDiffuse, true, "head"});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_head_diffuse", IniKeywords::This, "DarkDiffuse", &darkenDiffuse, true});
         // ---- the registers each source object arrives with ----
         //
         // SOURCE-keyed, because the three sources do not agree: only the body carries a ps-t3 worth
         // removing. Keyed by target instead, that ps-3 removal would also strip the head's and the
         // dress's -- which they may well have, since a 4.0-era mod binds a shadow ramp there.
-        config.srcObjRegRemovals = {{"head", {"ps-t2"}},
-                                    {"body", {"ps-t2", "ps-t3"}},
-                                    {"dress", {"ps-t2"}}};
-
-        // ...and the shift itself IS the same for all three, so it stays target-keyed. Both renames
-        // in one entry so they are applied in a single pass: ps-t0 -> ps-t1 must not then be re-read
-        // as the input to ps-t1 -> ps-t2.
-        //
-        // ps-t0 keeps a copy of itself so the slot is still bound when the texAdd below overwrites
-        // it -- the same trick Ganyu uses, and for the same reason.
-        const std::vector<GIMICharFixerConfig::RegRemapRule> shift = {
-            {"ps-t1", {"ps-t2"}}, {"ps-t0", {"ps-t0", "ps-t1"}}};
-        config.objRegRemaps = {{"head", shift}, {"body", shift}};
-
-        // The head's diffuse is darkened on the way over -- and ONLY the head's. All three sources
-        // land on the target's head, so without the srcObj this would darken the body and dress
-        // copies too; the old script's RemapFix1 and RemapFix2 point at the untouched
-        // ...BodyDiffuse.0 and ...DressDiffuse.0.
-        config.texEdits = {{"head", "ps-t0", "DarkDiffuse", &darkenDiffuse, true, "head"}};
-
-        // The normal map that fills the slot the shift vacated. No srcObj: the pure-Python row
-        // declares one for every source object, and the collectors are built per group, so one
-        // entry produces one texture per source -- named after that source's own resource.
-        config.texAdds = {{"head", "ps-t0", "NormMap",
-                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)}};
-
-        // The body is bound to nothing: everything it draws is coming through the head above.
-        config.objNewRegVals = {{"body", {{IniKeywords::Ib, "null"}}}};
-
+        t.srcRemoveRegs = {{"head", {"ps-t2"}},
+                          {"body", {"ps-t2", "ps-t3"}},
+                          {"dress", {"ps-t2"}}};
+        t.remapRegs = {{"head", shift}, {"body", shift}};
         // ORFix on the head and NOTHING on the body -- an empty list is how "no call at all" is
         // asked for, since the default is NNFix. See this function's own note on why ORFix alone is
         // enough here.
-        config.objFixCalls = {{"head", {IniKeywords::ORFixPath}}, {"body", {}}};
-
-        // ---- the position translation ----
-        //
-        // Xiangling and XianglingCheer were authored around DIFFERENT ORIGINS -- about 0.78
-        // units apart in Y -- so a mod remapped between them is correct in every other way and
-        // still lands in mid-air. Every vertex moves to match.
-        //
-        // This is the only pair in the repo that needs it: 46 of the 47 entries in the
-        // pure-Python PositionEditorData table are None. See
-        // GIMICharFixerConfig::positionEdit before assuming a new character wants one.
-        const double OffsetY = 0.7755;
-        const double OffsetZ = -0.0405;
-
-        config.positionEdit = [OffsetY, OffsetZ](const BufLineData& line, long long, double, long long) {
-            BufLineData result = line;
-
-            // POSITION is the element name PositionFile gives the first 12 bytes of a vertex;
-            // a line that somehow has none is left exactly as it came in rather than guessed at.
-            auto position = result.find("POSITION");
-            if (position == result.end() || position->second.size() < 3) {
-                return result;
-            }
-
-            // A Float32 decodes to the variant's double alternative. Anything else is not a
-            // coordinate this fix knows how to move, so it is left alone.
-            if (std::holds_alternative<double>(position->second[1])) {
-                position->second[1] = std::get<double>(position->second[1]) + OffsetY;
-            }
-
-            if (std::holds_alternative<double>(position->second[2])) {
-                position->second[2] = std::get<double>(position->second[2]) + OffsetZ;
-            }
-
-            return result;
-        };
-        // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries.
-        return makeGIMICharFixer(std::move(config));
+        t.fixCalls = {{"head", {IniKeywords::ORFixPath}}, {"body", {}}};
+        // The body is bound to nothing: everything it draws is coming through the head above.
+        t.newVals = {{"body", {{IniKeywords::Ib, "null"}}}};
+        // The normal map that fills the slot the shift vacated. No srcObj: the pure-Python row
+        // declares one for every source object, and the collectors are built per group, so one
+        // entry produces one texture per source -- named after that source's own resource.
+        t.texAdds.push_back({"head", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapBlue)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

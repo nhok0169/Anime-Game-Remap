@@ -162,4 +162,21 @@ namespace AGRemapCore {
             values_.erase(name);
         }
     }
+
+    std::optional<std::string> GraphEditVariables::text(const std::string& name) const {
+        const Value* found = value(name);
+        if (found == nullptr) {
+            return std::nullopt;
+        }
+        if (const auto* string = found->as<std::string>()) {
+            return *string;
+        }
+        if (const auto* number = found->as<long long>()) {
+            return std::to_string(*number);
+        }
+        if (const auto* flag = found->as<bool>()) {
+            return std::string(*flag ? "1" : "0");
+        }
+        return std::nullopt;
+    }
 }

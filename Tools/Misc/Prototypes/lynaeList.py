@@ -312,15 +312,15 @@ def lists(FROM, TO):
     PARSE = [
         # the rows the fixer reads: every declaration and every key of the file, of each component, of each role's overrides
         FRB.GraphCreate(GLOBAL, z3 = Z3, sectionsOf = lambda group: list(ini().getIfTemplates().values()) if group == 0 else []),
-        FRB.GraphCollect({GLOBAL: [K.Filename, K.Type, K.Format, K.Stride]}, name = FRB.IniParseRows.Declared),
-        FRB.GraphCollect({GLOBAL: lambda key: True}, name = FRB.IniParseRows.Sections),
+        FRB.GraphCollect({GLOBAL: [K.Filename, K.Type, K.Format, K.Stride]}, into = FRB.IniParseRows.Declared),
+        FRB.GraphCollect({GLOBAL: lambda key: True}, into = FRB.IniParseRows.Sections),
         FRB.GraphRemove([GLOBAL]),
-        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, name = FRB.IniParseRows.Objs, withConditions = True),   # (with each row's root section)
+        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, into = FRB.IniParseRows.Objs, withConditions = True),   # (with each row's root section)
 
         # a section that only WATCHES the source's vb0 is the fix's only in a file that draws none of her components (a help
         # overlay's, a skill effect's): there it is carried onto the target's vb0; beside her components it rides along as written
         FRB.GraphFilter([(0, "", "watch")], lambda owner, part, i: not data().collected(FRB.IniParseRows.Objs), removeEmptied = True),
-        FRB.GraphCollect({(0, TEXTURE, role): [K.Hash, K.This] for _, role in ROLES}, name = "this", withConditions = True),
+        FRB.GraphCollect({(0, TEXTURE, role): [K.Hash, K.This] for _, role in ROLES}, into = "this", withConditions = True),
 
         # which numbering the mod's bone ids are in
         FRB.GraphVarApply([], lambda: boneNumbering(), "boneNumbering"),
@@ -502,9 +502,9 @@ def lists(FROM, TO):
 
     LINKED_PARSE = [   # what is read of a linked .ini: its declarations, and every key of each component
         FRB.GraphCreate(GLOBAL, z3 = Z3, sectionsOf = lambda group: list(ini().getIfTemplates().values()) if group == 0 else []),
-        FRB.GraphCollect({GLOBAL: [K.Filename]}, name = FRB.IniParseRows.Declared),
+        FRB.GraphCollect({GLOBAL: [K.Filename]}, into = FRB.IniParseRows.Declared),
         FRB.GraphRemove([GLOBAL]),
-        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, name = FRB.IniParseRows.Objs)]
+        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, into = FRB.IniParseRows.Objs)]
 
 
     def linkedFiles():
@@ -523,7 +523,7 @@ def lists(FROM, TO):
                     found.setdefault((c, role), os.path.relpath(os.path.join(sibling.folder, declared.value.strip()), here.folder))
         return found
 
-    parser = lambda ini_, edits = None: FRB.GIMIParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
+    parser = lambda ini_, edits = None: FRB.MigotoParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
                                                        modTypeId = getattr(FRB.ModTypeId, SOURCE), keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount},
                                                        commandEdits = PARSE if edits is None else edits)
 
@@ -942,7 +942,7 @@ makeParser = lambda ini_, modTypeId: at(ini_).parser(ini_)
 
 
 def makeFixer(parser, toModName, modTypeId):
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
+    fixer = FRB.MigotoFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
     fixer.copyHiddenSectionNames = {name for name in parser._iniFile.getSectionNames() if name.startswith(K.TextureOverride)}
     fixer.copyPreamble = FRB.IniComments.GIMIObjMergerPreamble
     return fixer

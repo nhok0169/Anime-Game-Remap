@@ -93,6 +93,6 @@ Returns
 -------
 Optional[Dict[Union[:class:`str`, :class:`int`], :class:`str`]]
     The new content of the fixed .ini file(s) -- always ``None`` here, since this base class fixes
-    nothing. See :meth:`GIMIFixer.fix` for a real one
+    nothing. See :meth:`MigotoFixer.fix` for a real one
     )doc");
 }

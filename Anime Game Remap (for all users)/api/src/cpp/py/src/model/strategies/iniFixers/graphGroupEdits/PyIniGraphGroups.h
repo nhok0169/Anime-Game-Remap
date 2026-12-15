@@ -40,7 +40,7 @@ namespace AGRC = AGRemapCore;
  :cpp:class:`AGRemapCore::IIniGraphGroups`; this is the implementation that lets those algorithms
  run directly against real `Python`_ objects, with **no conversion at the boundary**. That matters:
  ``IniGraphGroup.graphs`` is a genuine `Python`_ ``dict`` whose *reference* semantics real call
- sites depend on (``GIMIParser.py`` reads ``graphGroups[0].graphs`` back out expecting the same
+ sites depend on (``MigotoParser.py`` reads ``graphGroups[0].graphs`` back out expecting the same
  object), and the graphs inside it are real ``IniSectionGraph`` `Python`_ objects carrying their own
  keep-alive bookkeeping. Copying either into a C++ container and back would silently break both.
  @endrst
@@ -151,7 +151,7 @@ class PyIniGraphGroups: public AGRC::IIniGraphGroups<std::string, std::string> {
 
          Breaks :cpp:class:`AGRemapCore::IIniGraphGroups`'s "every pointer stays valid" promise for
          exactly those graphs, so call it only once nothing holds a ``Graph*`` from this view any
-         more (``PyGIMIParser::clear`` is the one caller). A graph `Python`_ still references
+         more (``PyMigotoParser::clear`` is the one caller). A graph `Python`_ still references
          elsewhere lives on through that reference
 
          .. warning::

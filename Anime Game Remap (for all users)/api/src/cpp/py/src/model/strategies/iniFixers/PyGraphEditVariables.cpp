@@ -9,6 +9,7 @@
 //   HazrateGolabi#1364 (for being awesome, and improving the code)
 // ##### EndCredits
 
+#include <set>
 #include <cstddef>
 #include <memory>
 #include <optional>
@@ -20,13 +21,16 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 
+#include "AGRemapCore/data/IniFixData/GIMISteps.h"
 #include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarFilter.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarTake.h"
 #include "AGRemapCore/model/strategies/iniParsers/IParseResult.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
+#include "AGRemapCore/tools/z3/Z3Predicate.h"
 
 #include "graphGroupEdits/PyBaseIniGraphGroupEdit.h"
 #include "graphGroupEdits/PyIniGraphGroups.h"
@@ -65,6 +69,8 @@ List[:class:`IniGraphGroup`]
 
     using Value = AGRC::GraphEditVariables::Value;
     using Rows = std::vector<AGRC::GraphCollectRow<>>;
+    using ObjSet = std::set<std::pair<std::string, std::string>>;     // the objects a decision picks (GraphGroupEdit::onlyObjsIn)
+    using GroupObjSet = std::set<std::tuple<long long, std::string, std::string>>;   // ...each in one group
 
     // A Python object held as a variable's value: let go of with the GIL held, whichever thread drops the last copy
     struct PyHeld {
@@ -80,6 +86,17 @@ List[:class:`IniGraphGroup`]
 
         py::object object;
     };
+
+    // A list of 'T' (a record the binding knows) as the C++ vector, or nothing when one of its items is not a 'T'
+    template <typename T>
+    std::optional<Value> recordsFromPy(const py::handle& object) {
+        for (auto item : object) {
+            if (!py::isinstance<T>(item)) {
+                return std::nullopt;
+            }
+        }
+        return Value::of<std::vector<T>>(object.cast<std::vector<T>>());
+    }
 
     // A value as Python sees it: the C++ types the binding knows cross as their Python types (a sections variable by
     // reference, kept alive by 'owner' when one is given), a Python object as itself. 'name' names it in an error
@@ -97,8 +114,29 @@ List[:class:`IniGraphGroup`]
         if (auto* rows = value.as<Rows>()) {
             return py::cast(*rows);
         }
+        if (auto* section = value.as<AGRC::GraphEditVariables::Section>()) {
+            return owner ? py::cast(section, py::return_value_policy::reference_internal, owner)
+                         : py::cast(section, py::return_value_policy::reference);
+        }
         if (auto* text = value.as<std::string>()) {
             return py::str(*text);
+        }
+        if (auto* predicate = value.as<AGRC::Z3Predicate>()) {
+            return py::cast(*predicate);
+        }
+        if (auto* objs = value.as<ObjSet>()) {
+            py::set result;
+            for (const auto& [component, object] : *objs) {
+                result.add(py::make_tuple(component, object));
+            }
+            return std::move(result);
+        }
+        if (auto* groupObjs = value.as<GroupObjSet>()) {
+            py::set result;
+            for (const auto& [group, component, object] : *groupObjs) {
+                result.add(py::make_tuple(group, component, object));
+            }
+            return std::move(result);
         }
         if (auto* flag = value.as<bool>()) {
             return py::bool_(*flag);
@@ -114,6 +152,29 @@ List[:class:`IniGraphGroup`]
         }
         if (auto* roles = value.as<AGRC::IniParseData::RoleFileData>()) {
             return py::cast(*roles);
+        }
+
+        // the records a GI parser files for its fixer (GIMISteps)
+        if (auto* downloads = value.as<std::vector<AGRC::GIMISteps::Download>>()) {
+            return py::cast(*downloads);
+        }
+        if (auto* refs = value.as<std::vector<AGRC::GIMISteps::Ref>>()) {
+            return py::cast(*refs);
+        }
+        if (auto* recolours = value.as<std::vector<AGRC::GIMISteps::Recolour>>()) {
+            return py::cast(*recolours);
+        }
+        if (auto* adoptions = value.as<std::vector<AGRC::GIMISteps::Adoption>>()) {
+            return py::cast(*adoptions);
+        }
+
+        // a list (what a GraphVarFilter filters), each item as Python sees it
+        if (auto* items = value.as<std::vector<Value>>()) {
+            py::list result;
+            for (const Value& item : *items) {
+                result.append(valueToPy(item, owner, name));
+            }
+            return std::move(result);
         }
         throw py::type_error("the variable '" + name + "' holds a C++ value Python cannot read");
     }
@@ -133,6 +194,43 @@ List[:class:`IniGraphGroup`]
         if (py::isinstance<py::str>(object)) {
             return Value::of<std::string>(object.cast<std::string>());
         }
+        if (py::isinstance<py::set>(object) || py::isinstance<py::frozenset>(object)) {
+            bool allObjs = true;
+            for (auto item : object) {
+                allObjs = allObjs && py::isinstance<py::tuple>(item) && py::len(item) == 2
+                    && py::isinstance<py::str>(item.cast<py::tuple>()[0]) && py::isinstance<py::str>(item.cast<py::tuple>()[1]);
+            }
+            if (allObjs) {
+                ObjSet objs;
+                for (auto item : object) {
+                    py::tuple pair = item.cast<py::tuple>();
+                    objs.emplace(pair[0].cast<std::string>(), pair[1].cast<std::string>());
+                }
+                return Value::of<ObjSet>(std::move(objs));
+            }
+            bool allGroupObjs = py::len(object) > 0;
+            for (auto item : object) {
+                allGroupObjs = allGroupObjs && py::isinstance<py::tuple>(item) && py::len(item) == 3
+                    && py::isinstance<py::int_>(item.cast<py::tuple>()[0]) && py::isinstance<py::str>(item.cast<py::tuple>()[1])
+                    && py::isinstance<py::str>(item.cast<py::tuple>()[2]);
+            }
+            if (allGroupObjs) {
+                GroupObjSet objs;
+                for (auto item : object) {
+                    py::tuple id = item.cast<py::tuple>();
+                    objs.emplace(id[0].cast<long long>(), id[1].cast<std::string>(), id[2].cast<std::string>());
+                }
+                return Value::of<GroupObjSet>(std::move(objs));
+            }
+        }
+        if (py::isinstance<AGRC::GraphEditVariables::Section>(object)) {
+            // a section (eg. the template a RegIfTemplateAdd adds), held as a copy C++ reads
+            return Value::of<AGRC::GraphEditVariables::Section>(std::move(*object.cast<const AGRC::GraphEditVariables::Section&>().deepcopy()));
+        }
+        if (py::isinstance<AGRC::Z3Predicate>(object)) {
+            // a condition (eg. the states a mod draws in, for RegFillMissing.elseWhereVariable), held as a copy C++ reads
+            return Value::of<AGRC::Z3Predicate>(object.cast<AGRC::Z3Predicate>());
+        }
         if (py::isinstance<AGRC::IniParseData::ResourceData>(object)) {
             return Value::of<AGRC::IniParseData::ResourceData>(object.cast<AGRC::IniParseData::ResourceData>());
         }
@@ -147,6 +245,25 @@ List[:class:`IniGraphGroup`]
             if (allRows) {
                 return Value::of<Rows>(object.cast<Rows>());
             }
+
+            // a list of one of the records a GI parser files for its fixer, as the C++ vector the fixer reads
+            for (auto fromPy : {&recordsFromPy<AGRC::GIMISteps::Download>, &recordsFromPy<AGRC::GIMISteps::Ref>,
+                                &recordsFromPy<AGRC::GIMISteps::Recolour>, &recordsFromPy<AGRC::GIMISteps::Adoption>}) {
+                if (std::optional<Value> records = fromPy(object)) {
+                    return std::move(*records);
+                }
+            }
+        }
+        if (py::isinstance<py::list>(object)) {
+            // any other list, as a list C++ can walk (a GraphVarFilter's): a bool, a number or a str item as its C++
+            // value, any other item as the object itself
+            std::vector<Value> items;
+            for (auto item : object) {
+                const bool plain = py::isinstance<py::bool_>(item) || py::isinstance<py::int_>(item)
+                    || py::isinstance<py::float_>(item) || py::isinstance<py::str>(item);
+                items.push_back(plain ? valueFromPy(item) : Value::make<PyHeld>(py::reinterpret_borrow<py::object>(item)));
+            }
+            return Value::of<std::vector<Value>>(std::move(items));
         }
         return Value::make<PyHeld>(py::reinterpret_borrow<py::object>(object));
     }
@@ -171,6 +288,46 @@ List[:class:`IniGraphGroup`]
             }
             return valueFromPy(result);
         };
+    }
+
+    // A Python function as a GraphVarFilter's test: given the item and the inputs as Python sees them
+    AGRC::GraphVarFilter::Keep keepFromPy(py::object fn) {
+        if (fn.is_none()) {
+            return nullptr;
+        }
+
+        auto held = std::make_shared<PyHeld>(std::move(fn));
+        return [held](const Value& item, const std::vector<const Value*>& inputs) -> bool {
+            py::gil_scoped_acquire gil;
+            py::list values;
+            values.append(valueToPy(item, py::handle(), "an item"));
+            for (const Value* input : inputs) {
+                values.append(input == nullptr ? py::none() : valueToPy(*input, py::handle(), "an input"));
+            }
+            return py::bool_(held->object(*values));
+        };
+    }
+
+    // A GraphVarFilter's test as a Python function, for a test made in C++
+    py::object keepToPy(const AGRC::GraphVarFilter::Keep& fn) {
+        if (!fn) {
+            return py::none();
+        }
+        return py::cpp_function([fn](py::args args) -> bool {
+            if (args.size() == 0) {
+                throw py::type_error("a GraphVarFilter's test takes the item first");
+            }
+            std::vector<Value> held;
+            held.reserve(args.size());
+            std::vector<const Value*> inputs;
+            for (auto arg : args) {
+                held.push_back(arg.is_none() ? Value() : valueFromPy(arg));
+                inputs.push_back(arg.is_none() ? nullptr : &held.back());
+            }
+            const Value item = held.front();
+            inputs.erase(inputs.begin());
+            return fn(item, inputs);
+        });
     }
 
     // An Apply as a Python function, for an edit whose function was made in C++
@@ -203,8 +360,10 @@ edit to another. A variable holds a value of any type, read and written like a d
 
 A value crosses between Python and C++ as the first type both know: a :class:`str`, :class:`bool`, :class:`int` or
 :class:`float`, a list of :class:`GraphCollect.Row` (what a :class:`GraphCollect` files), an
-:class:`IniParseData.ResourceData` or :class:`IniParseData.RoleFileData` (each a copy), or a
-:class:`GraphEditVariables.Sections`. Any other Python object is held as itself, readable from Python only
+:class:`IniParseData.ResourceData` or :class:`IniParseData.RoleFileData` (each a copy), an :class:`IfTemplate` (a copy:
+eg. the template a :class:`RegIfTemplateAdd` reads, :attr:`RegIfTemplateAdd.templateVariable`; its ``if`` lines keep
+the :class:`Z3Context` they were built in, which must outlive the variable), or a :class:`GraphEditVariables.Sections`.
+Any other Python object is held as itself, readable from Python only
 
 A fixer keeps the `sections`_ it writes in one (:class:`GraphEditVariables.Sections`): an edit copies sections of a
 graph into it (:class:`GraphVarTake`), code adds sections it builds itself (:meth:`GraphEditVariables.Sections.add`),
@@ -402,6 +561,20 @@ Returns
 :class:`GraphEditVariables`
     The variables
             )doc"))
+        .def("text", &Vars::text, py::arg("name"), R"doc(
+The variable named 'name' as the text an ``.ini`` value is written with: a string as it is, a whole number in decimal, a
+:class:`bool` as ``1`` / ``0`` -- or ``None`` when there is no such variable or it holds another type
+
+Parameters
+----------
+name: :class:`str`
+    The variable's name
+
+Returns
+-------
+Optional[:class:`str`]
+    The text
+    )doc")
         .def("apply", [](Vars& self, const std::vector<std::string>& inputs, py::object fn, const std::string& into) {
                 self.apply(inputs, applyFromPy(std::move(fn)), into);
             }, py::arg("inputs"), py::arg("fn"), py::arg("into"), py::doc(R"doc(
@@ -494,7 +667,7 @@ Makes a variable of the parse from others: when the parser files it, the variabl
 :meth:`IniParseData.variables` are handed to :attr:`fn`, and what it returns replaces the variable :attr:`into` -- see
 :meth:`GraphEditVariables.apply`
 
-Put it in :attr:`GIMIParser.commandEdits` after the edits that file its inputs
+Put it in :attr:`MigotoParser.commandEdits` after the edits that file its inputs
 (a :class:`GraphCollect` files its rows in the variable named after it). It changes no graph; it reads only variables,
 so anything a graph says is collected into one first.
 
@@ -550,4 +723,64 @@ The name of the variable written
 :type: :class:`str`
         )doc");
     defEdit<AGRC::GraphVarApply>(apply, EditReturns);
+
+    auto filter = py::class_<AGRC::GraphVarFilter, AGRC::GraphVarApply, py::smart_holder>(m, "GraphVarFilter", R"doc(
+This class inherits from :class:`GraphVarApply`
+
+Keeps the items of a list variable that pass a test: each item of the variable :attr:`variable` is handed to
+:attr:`keep` with the values of the variables named :attr:`filterInputs`, and the items it keeps, in order, replace the
+variable :raw-html:`<br />` :raw-html:`<br />`
+
+A rule of a parse is then one visible step: "a file the mod already binds on the object is not downloaded" is a filter of
+the files variable over the collected rows. A variable that does not exist is left as it is; one that holds something
+other than a list raises when the filter runs. Like :class:`GraphVarApply`, it runs over a parser's variables when the
+parser files it, or over a fixer's own (``variables``) when the edit runs
+
+:example:
+
+.. code-block:: python
+
+    import FixRaidenBoss2 as FRB
+
+    # keep the files no row of the mod binds already
+    FRB.GraphVarFilter("files", ["Bindings"], lambda file, rows: all(row.value != file[1] for row in rows or []))
+
+Parameters
+----------
+variable: :class:`str`
+    The name of the list variable filtered (and written)
+
+filterInputs: List[:class:`str`]
+    The names of the variables :attr:`keep` reads, in the order it is given them
+
+keep: Callable[..., :class:`bool`]
+    The test of one item: given the item and the values of :attr:`filterInputs` (``None`` for a missing one), whether the
+    item is kept
+
+variables: Optional[:class:`GraphEditVariables`]
+    A fixer's variables, which the filter runs over when the edit runs; ``None`` (the default) for a parser's, where the
+    parser files it
+    )doc");
+    filter.def(py::init([](std::string variable, std::vector<std::string> filterInputs, py::object keep, AGRC::GraphEditVariables* variables) {
+                   auto edit = std::make_unique<AGRC::GraphVarFilter>(std::move(variable), std::move(filterInputs), keepFromPy(std::move(keep)));
+                   edit->variables = variables;
+                   return edit;
+               }), py::arg("variable"), py::arg("filterInputs"), py::arg("keep"), py::arg("variables") = nullptr, py::keep_alive<1, 5>())
+        .def_readwrite("variable", &AGRC::GraphVarFilter::variable, R"doc(
+The name of the list variable filtered (and written)
+
+:type: :class:`str`
+        )doc")
+        .def_readwrite("filterInputs", &AGRC::GraphVarFilter::filterInputs, R"doc(
+The names of the variables :attr:`keep` reads, in the order it is given them
+
+:type: List[:class:`str`]
+        )doc")
+        .def_property("keep", [](const AGRC::GraphVarFilter& self) { return keepToPy(self.keep); },
+                      [](AGRC::GraphVarFilter& self, py::object keep) { self.keep = keepFromPy(std::move(keep)); }, R"doc(
+The test of one item
+
+:type: Callable[..., :class:`bool`]
+        )doc");
+    defEdit<AGRC::GraphVarFilter>(filter, EditReturns);
 }

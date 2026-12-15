@@ -18,8 +18,8 @@
 // Two things had to be true before this could pass, and each failed silently on
 // its own:
 //   * IniFixBuilder::defaultFactory returned a do-nothing BaseIniFixer, so no
-//     GIMIFixer was ever built. fix() returned an empty map for every .ini file.
-//   * A GIMIFixer with no 'sectionToStr' in its config renders an EMPTY string --
+//     MigotoFixer was ever built. fix() returned an empty map for every .ini file.
+//   * A MigotoFixer with no 'sectionToStr' in its config renders an EMPTY string --
 //     it builds its groups correctly and then writes nothing. Neither IfTemplate
 //     nor IfContentPart has a toStr of its own (deliberately), so the renderer
 //     is handed in as a callback: renderIfTemplate.
@@ -29,7 +29,7 @@
 // endif indentation, which dedents BEFORE writing a closer and indents AFTER
 // writing an opener.
 //
-// ...and GIMIFixer::fixKey, which is what keeps "where does this get written"
+// ...and MigotoFixer::fixKey, which is what keeps "where does this get written"
 // separate from "what is it keyed by". Only the former can have no answer.
 //
 // Needs the full static lib. Build AGRemapCore first ("cd cbuild && ninja
@@ -101,7 +101,7 @@ static void testFileLessIniStillProducesAFix() {
 
     // Where a fix is WRITTEN and what it is KEYED BY are the fixer's two separate decisions, and
     // only the first can be unanswerable. A text-only .ini file has nowhere to write, but its fix
-    // still exists -- GIMIFixer::fixKey falls back to the group index. This used to come back as
+    // still exists -- MigotoFixer::fixKey falls back to the group index. This used to come back as
     // an empty map, with the fix produced and then dropped for want of a key.
     AGRC::IniFile ini(std::nullopt, raidenIni());
     ini.classify();
@@ -265,7 +265,7 @@ static void testFixProducesAFix() {
 
     std::unordered_map<std::string, std::string> fix = ini.fix(false, true, false);
 
-    // Before the default fixer was a real GIMIFixer with a renderer, this was empty for every
+    // Before the default fixer was a real MigotoFixer with a renderer, this was empty for every
     // input -- first because no fixer was built, then because one with no sectionToStr renders
     // nothing.
     check(!fix.empty(), "fix() produces at least one entry");

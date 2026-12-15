@@ -122,6 +122,56 @@ class GraphEditVariablesTest(BaseUnitTest):
         self.assertEqual(variables["c"], {"sum": 22})
         self.assertEqual(list(group.graphs[("", "src")].targetSectionNames), ["One"])
 
+    def test_aList_crossesAsAList_itsItemsAsThemselves(self):
+        variables = FRB.GraphEditVariables()
+        held = ("Body", "A")
+        variables["files"] = ["a.dds", held, 3]
+        files = variables["files"]
+        self.assertEqual(files, ["a.dds", held, 3])
+        self.assertIs(files[1], held)
+        variables["empty"] = []
+        self.assertEqual(variables["empty"], [])
+
+    def test_varFilter_keepsTheItemsThatPass_inOrder_overItsInputs(self):
+        variables = FRB.GraphEditVariables()
+        variables["files"] = ["a.dds", "b.dds", "c.dds"]
+        variables["bound"] = {"b.dds"}
+        keep = FRB.GraphVarFilter("files", ["bound", "missing"], lambda f, bound, missing: missing is None and f not in bound,
+                                  variables = variables)
+        group = FRB.IniGraphGroup({("", "src"): self.graph("One")})
+
+        keep.edit([group], None)
+        self.assertEqual(variables["files"], ["a.dds", "c.dds"])
+        self.assertEqual(list(group.graphs[("", "src")].targetSectionNames), ["One"])
+        self.assertIsInstance(keep, FRB.GraphVarApply)
+
+    def test_varFilter_inAParse_filtersWhenFiled_aMissingVariableIsLeft(self):
+        data = FRB.IniParseData()
+        data.variables()["n"] = [1, 2, 3, 4]
+        FRB.GraphVarFilter("n", [], lambda n: n % 2 == 0).fileInto(data)
+        self.assertEqual(data.variables()["n"], [2, 4])
+
+        FRB.GraphVarFilter("none", [], lambda n: True).fileInto(data)
+        self.assertNotIn("none", data.variables())
+
+    def test_varFilter_aVariableNotAList_raises(self):
+        data = FRB.IniParseData()
+        data.variables()["n"] = 3
+        with self.assertRaises(ValueError):
+            FRB.GraphVarFilter("n", [], lambda n: True).fileInto(data)
+
+    def test_varFilter_fieldsReadAndWrite(self):
+        variables = FRB.GraphEditVariables()
+        variables["x"] = ["a", "bb"]
+        keep = FRB.GraphVarFilter("files", [], lambda f: True, variables = variables)
+        keep.variable, keep.filterInputs = "x", []
+        keep.keep = lambda f: len(f) > 1
+        self.assertEqual((keep.variable, keep.filterInputs), ("x", []))
+        self.assertTrue(keep.keep("bb"))
+
+        keep.edit([], None)
+        self.assertEqual(variables["x"], ["bb"])
+
     def test_varApply_fieldsReadAndWrite(self):
         apply = FRB.GraphVarApply(["a"], lambda a: a, "b")
         apply.inputs, apply.into = ["x", "y"], "z"

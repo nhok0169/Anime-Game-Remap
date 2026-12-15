@@ -1216,3 +1216,50 @@ filename = RaidenShogunBlend.buf"""
         self.assertNotIn("Life]", resultFix[0])
         self.assertEqual(resultFix[1].count("[TextureOverrideRaidenShogunBlendCopyLife]\n"), 1)
         self.assertEqual(resultFix[1].count("vb1 = ResourceRaidenShogunRikaJenovaLifeRemapBlend\n"), 1)
+
+    # ====================== resourcesPerGroup ==========================
+
+    def test_resourcesPerGroup_eachGroupDeclaresWhatItBinds(self):
+        # each group rebinds the blend AND declares the remapped resource in its own block
+        collect = FRB.ResRegCollect({(0, "", "blend"): "vb1"}, {"blendType": FRB.RemapBlendReplace((0, "", "remapBlend"))},
+                                    everyGroup = True, resourcesPerGroup = True)
+        resultFix = self._fixWithCopy(collect)
+
+        self.assertTrue(collect.resourcesPerGroup)
+        self.assertEqual(len(resultFix), 2)
+        for txt in resultFix:
+            block = self._fixBlock(txt)
+            self.assertIn("vb1 = ResourceRaidenShogunRikaRemapBlend\n", block)
+            self.assertEqual(block.count("[ResourceRaidenShogunRikaRemapBlend]\n"), 1)
+
+    def test_resourcesPerGroup_buildsInTheGroupThatNamesIt(self):
+        # the source graph lives only in group 1: the resource is built there, not in the configured group 0
+        self.create()
+        collect = FRB.ResRegCollect({(0, "", "blend"): "vb1"}, {"blendType": FRB.RemapBlendReplace((0, "", "remapBlend"))},
+                                    everyGroup = True, resourcesPerGroup = True)
+        self._fixer.graphGroupEdits = [FRB.GraphGroupRemap(remap = {(0, "", "blend"): [(1, "", "blend", lambda name: name + "Copy")]}), collect]
+
+        self.writeIniTxt(self._everyGroupIniTxt)
+        self._iniFile.clear()
+        self._iniFile.parse()
+        resultFix = [self._fixBlock(txt) for txt in self._iniFile.fix().values()]
+
+        self.assertEqual(len(resultFix), 2)
+        self.assertNotIn("[ResourceRaidenShogunRikaRemapBlend]", resultFix[0])
+        self.assertEqual(resultFix[1].count("[ResourceRaidenShogunRikaRemapBlend]\n"), 1)
+        self.assertEqual(resultFix[1].count("vb1 = ResourceRaidenShogunRikaRemapBlend\n"), 1)
+
+    def test_resourcesPerGroup_withoutEveryGroup_changesNothing(self):
+        # the control's output exactly
+        control = self._fixWithCopy(FRB.ResRegCollect({(0, "", "blend"): "vb1"}, {"blendType": FRB.RemapBlendReplace((0, "", "remapBlend"))}))
+        withFlag = self._fixWithCopy(FRB.ResRegCollect({(0, "", "blend"): "vb1"}, {"blendType": FRB.RemapBlendReplace((0, "", "remapBlend"))},
+                                                       resourcesPerGroup = True))
+        self.assertEqual(control, withFlag)
+
+    def test_resourcesPerGroup_leavesTheResourceTargetAsConfigured(self):
+        # the per-group targets are set for one edit only
+        replace = FRB.RemapBlendReplace((0, "", "remapBlend"))
+        collect = FRB.ResRegCollect({(0, "", "blend"): "vb1"}, {"blendType": replace}, everyGroup = True, resourcesPerGroup = True)
+        first = self._fixWithCopy(collect)
+        self.assertEqual(tuple(replace.resModObj), (0, "", "remapBlend"))
+        self.assertEqual(first, self._fixWithCopy(collect))

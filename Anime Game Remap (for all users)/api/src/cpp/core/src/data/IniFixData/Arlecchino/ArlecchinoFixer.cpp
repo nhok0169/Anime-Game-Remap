@@ -15,7 +15,7 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ColourReplaceFilter.h"
 #include "AGRemapCore/constants/Colours.h"
@@ -48,31 +48,35 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::arlecchino5_4() {
+        using S = GIMIClassicFixer;
         // THE 5.4 FIX for Arlecchino -> ArlecchinoBoss, verified only against the old script at
         // --version 5.4 --fromVersion 5.4 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body", "dress"});
 
         // The WHOLE row: two normal-map edits, one per object, both on ps-t0. No removals, no
         // shifts, no re-issues. arlecchino5_7 is what adds the rest.
-        config.texEdits = {{"head", "ps-t0", "YellowHeadNormal", &yellowHeadNormal},
-                           {"body", "ps-t0", "YellowBodyNormal", &yellowBodyNormal}};
-
+        t.texEdits.push_back({"head", "ps-t0", "YellowHeadNormal", &yellowHeadNormal});
+        t.texEdits.push_back({"body", "ps-t0", "YellowBodyNormal", &yellowBodyNormal});
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}},
+                     {"dress", std::vector<std::string>{}}};
         // ---- the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
-
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::arlecchino5_7() {
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
+        using S = GIMIClassicFixer;
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body", "dress"});
 
+        // HER NORMAL MAPS GO YELLOW, and the two objects go yellow DIFFERENTLY -- the head keeps
+        // everything that is not purple, the body is repainted wholesale. Both sit on ps-t0 and both
+        // come from arlecchino5_4's RegTexEdit, which 5_7 carries forward unchanged. The dress has no
+        // entry in either row and keeps its own normal map.
+        t.texEdits.push_back({"head", "ps-t0", "YellowHeadNormal", &yellowHeadNormal});
+        t.texEdits.push_back({"body", "ps-t0", "YellowBodyNormal", &yellowBodyNormal});
         // ONE-TO-ONE, and NOT the Raiden shape despite the target being a boss. Raiden's remap keeps
         // the source's hashes and hides the originals; hers REPLACES them -- ib e811d2a1 becomes
         // 480f1267, and every vertex buffer likewise -- while the indices are identical on both sides
@@ -81,36 +85,15 @@ namespace AGRemapCore {
         //
         // No objSplits: arlecchino5_7 is a GIMIObjRegEditFixer with an empty object list.
 
-        // The reflection-support keys, stripped per object exactly as KaeyaSailwind -> Kaeya strips
-        // them: ResourceRef<Obj>Diffuse, ResourceRef<Obj>LightMap and $CharacterIB name the SOURCE's
-        // slots. Unlike that row, this one covers every object it draws -- there is no fourth copy
-        // to leave out.
-        config.objRegRemovals = {{"head", {"ResourceRefHeadDiffuse", "ResourceRefHeadLightMap",
-                                           "$CharacterIB"}},
-                                 {"body", {"ResourceRefBodyDiffuse", "ResourceRefBodyLightMap",
-                                           "$CharacterIB"}},
-                                 {"dress", {"ResourceRefDressDiffuse", "ResourceRefDressLightMap",
-                                            "$CharacterIB"}}};
-
-        // HER NORMAL MAPS GO YELLOW, and the two objects go yellow DIFFERENTLY -- the head keeps
-        // everything that is not purple, the body is repainted wholesale. Both sit on ps-t0 and both
-        // come from arlecchino5_4's RegTexEdit, which 5_7 carries forward unchanged. The dress has no
-        // entry in either row and keeps its own normal map.
-        config.texEdits = {{"head", "ps-t0", "YellowHeadNormal", &yellowHeadNormal},
-                           {"body", "ps-t0", "YellowBodyNormal", &yellowBodyNormal}};
-
+        // The Ib* entries on all three objects plus the postModel drawindexed removal.
         // ORFIX ON THE TWO OBJECTS THAT CARRY A NORMAL MAP, NNFix on the one that does not.
         // ORFix is the normal-map library, and head and body are exactly the two the texEdits
         // above repaint -- the dress has no entry there and keeps the default. The pure-Python
         // arlecchino5_7 re-issues neither (it carries no NNFix/ORFix machinery at all), so this
         // is a deliberate divergence from that row, confirmed in game by the maintainer.
-        config.objFixCalls = {{"head", {IniKeywords::ORFixPath}},
-                              {"body", {IniKeywords::ORFixPath}}};
-
-        // The Ib* entries on all three objects plus the postModel drawindexed removal.
-        config.moveDrawIndexed = true;
-
-        return makeGIMICharFixer(std::move(config));
+        t.fixCalls = {{"head", {IniKeywords::ORFixPath}},
+                     {"body", {IniKeywords::ORFixPath}}};
+        return S::fixer(t);
     }
 
 

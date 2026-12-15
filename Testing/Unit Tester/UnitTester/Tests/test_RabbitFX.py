@@ -179,6 +179,34 @@ class DrawUVCoverageTest(BaseUnitTest):
         with self.assertRaises(RuntimeError):
             FRB.DrawUVCoverage.ofMesh(index, texcoord, 3)        # 32 bytes are not 3 whole vertices
 
+    def test_markedDraws_theDrawsMostOfWhoseVerticesTheMaskMarks(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        index, texcoord, mask = (os.path.join(folder.name, name) for name in ("Index.buf", "Texcoord.buf", "Mask.dds"))
+        # the two triangles of test_count_distinctVerticesOfTheRange: vertices 0 and 2 on the left texel, 1 and 3 on the right
+        with open(index, "wb") as file:
+            file.write(struct.pack("<6I", 0, 1, 2, 2, 3, 0))
+        layout = FRB.GIMIClassicFixer.texcoordLayout(12)          # a colour, then the UV: 12 bytes a vertex
+        with open(texcoord, "wb") as file:
+            for u in (0.1, 0.9, 0.2, 0.8):
+                file.write(struct.pack("<4B2f", 0, 0, 0, 0, u, 0.5))
+        # the left texel marked (red 100), the right one not (red 0)
+        maskFile = FRB.CppTextureFile(mask)
+        maskFile.setPixels(bytes([100, 0, 0, 255, 0, 0, 0, 255]), 2, 1)
+        maskFile.save(compress = False)
+
+        draws = ["6, 0, 0", " 3, 3, 0 ", "3, 0, 0", "3, 0, 0", "auto"]
+        marked = lambda **changes: FRB.DrawUVCoverage.markedDraws(**{**dict(ib = index, ibBytesPerIndex = 4, texcoord = texcoord,
+            texcoordStride = 12, texcoordLayout = layout, mask = mask, draws = draws, low = 1, high = 254), **changes})
+
+        # each triangle 2 of 3 on the mark; the whole mesh only half; stripped, each once; "auto" is not a range
+        self.assertEqual(marked(), ["3, 3, 0", "3, 0, 0"])
+        self.assertEqual(marked(low = 101), [])
+        # a texcoord not laid out as given, or a file missing, marks nothing
+        self.assertEqual(marked(texcoordStride = 20), [])
+        self.assertEqual(marked(mask = os.path.join(folder.name, "missing.dds")), [])
+        self.assertEqual(marked(ib = ""), [])
+
 
 class WWMIKeywordsTest(BaseUnitTest):
     """

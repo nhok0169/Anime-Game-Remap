@@ -1,0 +1,277 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_cool_glow_filter" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::CoolGlowFilter</compoundname>
+    <basecompoundref refid="class_a_g_remap_core_1_1_base_tex_filter" prot="public" virt="non-virtual">AGRemapCore::BaseTexFilter</basecompoundref>
+    <includes refid="_cool_glow_filter_8h" local="no">CoolGlowFilter.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_cool_glow_filter_1aaf5e2e9b22a78f47cb79f49ce54a1216" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::CoolGlowFilter::glowAlpha</definition>
+        <argsstring></argsstring>
+        <name>glowAlpha</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::glowAlpha</qualifiedname>
+        <initializer>= 200</initializer>
+        <briefdescription>
+<para>a texel whose alpha is above this is a glow. <bold>Default</bold>: 200 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="43" column="17" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_cool_glow_filter_1a193710f86be3982cf6d137fbc4d6384e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::CoolGlowFilter::brightPeak</definition>
+        <argsstring></argsstring>
+        <name>brightPeak</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::brightPeak</qualifiedname>
+        <initializer>= 60</initializer>
+        <briefdescription>
+<para>a glow whose largest channel is above this is cool when blue is above red. <bold>Default</bold>: 60 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="44" column="17" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_cool_glow_filter_1a89d33a95d860464248df764e9e4346eb" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::CoolGlowFilter::darkFloor</definition>
+        <argsstring></argsstring>
+        <name>darkFloor</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::darkFloor</qualifiedname>
+        <initializer>= 10</initializer>
+        <briefdescription>
+<para>a glow whose largest channel is at most this is black, whatever its hue. <bold>Default</bold>: 10 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="45" column="17" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_cool_glow_filter_1ae620e8c6d91c6459f60459550d0f619d" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::CoolGlowFilter::darkMargin</definition>
+        <argsstring></argsstring>
+        <name>darkMargin</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::darkMargin</qualifiedname>
+        <initializer>= 12</initializer>
+        <briefdescription>
+<para>a darker glow is cool when blue is this far above both red and green. <bold>Default</bold>: 12 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="46" column="17" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_cool_glow_filter_1aa454b29d2f720ef0ddd16ce59c6b02d2" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double AGRemapCore::CoolGlowFilter::gain</definition>
+        <argsstring></argsstring>
+        <name>gain</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::gain</qualifiedname>
+        <initializer>= 2.2</initializer>
+        <briefdescription>
+<para>the gain on a cleared texel at most <ref refid="class_a_g_remap_core_1_1_cool_glow_filter_1a0ab28a20d300717a7496108b551342f8" kindref="member">gainFull</ref> bright. <bold>Default</bold>: 2.2 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="47" column="20" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_cool_glow_filter_1a0ab28a20d300717a7496108b551342f8" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double AGRemapCore::CoolGlowFilter::gainFull</definition>
+        <argsstring></argsstring>
+        <name>gainFull</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::gainFull</qualifiedname>
+        <initializer>= 64.0</initializer>
+        <briefdescription>
+<para>a cleared texel this bright (its largest channel) or darker takes the whole <ref refid="class_a_g_remap_core_1_1_cool_glow_filter_1aa454b29d2f720ef0ddd16ce59c6b02d2" kindref="member">gain</ref>. <bold>Default</bold>: 64 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="48" column="20" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_cool_glow_filter_1a53e911d807b1eba24a0e23c4cdfb6209" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double AGRemapCore::CoolGlowFilter::gainTop</definition>
+        <argsstring></argsstring>
+        <name>gainTop</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::gainTop</qualifiedname>
+        <initializer>= 192.0</initializer>
+        <briefdescription>
+<para>a cleared texel this bright or brighter takes no gain. <bold>Default</bold>: 192 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="49" column="20" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_cool_glow_filter_1adf8257879728960c3e54a78ef0bf2d14" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::CoolGlowFilter::transform</definition>
+        <argsstring>(TextureFile &amp;texFile) override</argsstring>
+        <name>transform</name>
+        <qualifiedname>AGRemapCore::CoolGlowFilter::transform</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_base_tex_filter_1a93d99b0e0a407d94d8b77dd7f4400cad">transform</reimplements>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_texture_file" kindref="compound">TextureFile</ref> &amp;</type>
+          <declname>texFile</declname>
+        </param>
+        <briefdescription>
+<para>Applies a transformation to &apos;texFile&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>No-op by default</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>texFile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The texture to be edited </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="51" column="18" bodyfile="src/model/strategies/texEditors/texFilters/CoolGlowFilter.cpp" bodystart="25" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::BaseTexFilter::operator()</definition>
+        <argsstring>(TextureFile &amp;texFile)</argsstring>
+        <name>operator()</name>
+        <qualifiedname>AGRemapCore::BaseTexFilter::operator()</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_texture_file" kindref="compound">TextureFile</ref> &amp;</type>
+          <declname>texFile</declname>
+        </param>
+        <briefdescription>
+<para>Calls <ref refid="class_a_g_remap_core_1_1_base_tex_filter_1a93d99b0e0a407d94d8b77dd7f4400cad" kindref="member">transform</ref> for this filter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>texFile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The texture to be edited </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="38" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::BaseTexFilter::setGuide</definition>
+        <argsstring>(const std::string &amp;path)</argsstring>
+        <name>setGuide</name>
+        <qualifiedname>AGRemapCore::BaseTexFilter::setGuide</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb">setGuide</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a8d636a0775a290025d79fce3cdc05d7a">setGuide</reimplementedby>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Takes the file of the texture this filter is guided by -- eg. the diffuse a light map&apos;s bands are gated by
+(:cpp:member:`MaterialBandRemapFilter::diffusePath`). No-op by default, for a filter guided by nothing
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The guide&apos;s file </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="56" column="26" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" bodystart="56" bodyend="56"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+This class inherits from :cpp:class:`BaseTexFilter`
+
+Turns each GLOW painted in a COOL colour into an ordinary lit texel: its alpha is cleared and the brightness the glow
+gave it is baked into its colour :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+For a diffuse whose alpha a GI shader reads as a glow (an alpha above #glowAlpha), moved onto a shader that tints
+every glow a warm colour of its own -- where a blue glow would come out green or dark red, and a warm one barely
+changes. A texel is a cool glow when its alpha is above #glowAlpha and either it is brighter than #brightPeak
+(its largest channel) with blue above red, or brighter than #darkFloor and distinctly blue: blue at least
+#darkMargin above both red and green. A texel no brighter than #darkFloor is black whatever its hue, and keeps its
+alpha :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A cleared texel&apos;s colour is multiplied by a gain that is #gain on a texel whose largest channel is at most
+#gainFull and tapers linearly to 1 at #gainTop and above -- a bright blue multiplied clips to cyan. Results are
+rounded and clamped to 0-255
+</verbatim> </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AGRemapCore::BaseTexFilter</label>
+        <link refid="class_a_g_remap_core_1_1_base_tex_filter"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::CoolGlowFilter</label>
+        <link refid="class_a_g_remap_core_1_1_cool_glow_filter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>AGRemapCore::BaseTexFilter</label>
+        <link refid="class_a_g_remap_core_1_1_base_tex_filter"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::CoolGlowFilter</label>
+        <link refid="class_a_g_remap_core_1_1_cool_glow_filter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" line="41" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h" bodystart="41" bodyend="52"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1a193710f86be3982cf6d137fbc4d6384e" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>brightPeak</name></member>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1a89d33a95d860464248df764e9e4346eb" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>darkFloor</name></member>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1ae620e8c6d91c6459f60459550d0f619d" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>darkMargin</name></member>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1aa454b29d2f720ef0ddd16ce59c6b02d2" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>gain</name></member>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1a0ab28a20d300717a7496108b551342f8" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>gainFull</name></member>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1a53e911d807b1eba24a0e23c4cdfb6209" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>gainTop</name></member>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1aaf5e2e9b22a78f47cb79f49ce54a1216" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>glowAlpha</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" virt="non-virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>operator()</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" prot="public" virt="virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>setGuide</name></member>
+      <member refid="class_a_g_remap_core_1_1_cool_glow_filter_1adf8257879728960c3e54a78ef0bf2d14" prot="public" virt="virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>transform</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a3c6cf0921cb9288dbffedfd8239187bf" prot="public" virt="virtual"><scope>AGRemapCore::CoolGlowFilter</scope><name>~BaseTexFilter</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

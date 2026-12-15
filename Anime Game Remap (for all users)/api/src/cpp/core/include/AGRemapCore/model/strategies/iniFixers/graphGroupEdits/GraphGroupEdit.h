@@ -163,6 +163,11 @@ namespace AGRemapCore {
                     virtual PartEditKind kind() const = 0;
 
                     /**
+                     * @brief Hands the edit the variables of the list it runs in (:cpp:member:`BaseIniPartEdit::runVariables`). No-op by default
+                     */
+                    virtual void setRunVariables(const GraphEditVariables* variables) { (void)variables; }
+
+                    /**
                      * @brief Applies this edit to a whole graph. Only called when #kind is ``GraphEdit``
                      *
                      * @param graph The graph to edit
@@ -295,6 +300,16 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The one group the FIRST entry of ef edits applies in, instead of each entry in the group of its own index -- an
+             edit on the graphs of one ``.ini`` file alone (eg. the file one source object is split into), written without
+             an empty entry for each group before it. Ignored when ef everyGroup is set. **Default**: ``std::nullopt``
+             @endrst
+             */
+            std::optional<long long> group;
+
+            /**
+             * @brief
+             @rst
              Objects a graph of any of which, in ANY group, is what lets the edit run: nothing is edited when no group holds
              one -- eg. a parser's marker graph for something only some mods have, so a list that is the same for every mod
              edits only those. As :cpp:member:`GraphCreate::onlyWith`. Empty (the default) always runs
@@ -310,6 +325,17 @@ namespace AGRemapCore {
              @endrst
              */
             std::vector<ModObj> onlyWithout;
+
+            /**
+             * @brief
+             @rst
+             The name of a variable holding the objects the edit acts on (a ``std::set`` of objects), read from the list it
+             runs in (:cpp:member:`BaseIniPartEdit::runVariables`) -- so a decision of the list picks which objects an edit
+             written once reaches. The edits of an object not in it are skipped, and nothing is edited when there is no such
+             variable. Empty (the default) acts on every object of \ref edits
+             @endrst
+             */
+            std::string onlyObjsIn;
 
             /**
              * @brief Constructs a new graph-group edit

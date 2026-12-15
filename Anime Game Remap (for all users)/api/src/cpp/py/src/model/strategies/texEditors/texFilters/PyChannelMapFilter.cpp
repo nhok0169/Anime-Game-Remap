@@ -23,6 +23,7 @@
 
 #include "AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/RegionFilter.h"
 #include "PyTexFilterCommon.h"
@@ -259,6 +260,99 @@ linear: :class:`bool`
             syncTextureFileToImg(texFileObj);
         }, py::arg("texFile"), py::doc(R"doc(
 Scales the colour of 'texFile' by the guide
+
+Parameters
+----------
+texFile: :class:`CppTextureFile`
+    The texture to be edited
+        )doc"));
+}
+
+
+void initCppCoolGlowFilter(pybind11::module_ &m) {
+    py::class_<AGRC::CoolGlowFilter, AGRC::BaseTexFilter, py::smart_holder>(m, "CoolGlowFilter", R"doc(
+This class inherits from :class:`CppBaseTexFilter`
+
+Turns each GLOW painted in a COOL colour into an ordinary lit texel: its alpha is cleared and the brightness the glow gave
+it is baked into its colour :raw-html:`<br />` :raw-html:`<br />`
+
+For a diffuse whose alpha a GI shader reads as a glow (an alpha above :attr:`glowAlpha`), moved onto a shader that tints
+every glow a warm colour of its own -- where a blue glow would come out green or dark red, and a warm one barely changes.
+A texel is a cool glow when its alpha is above :attr:`glowAlpha` and either it is brighter than :attr:`brightPeak` (its
+largest channel) with blue above red, or brighter than :attr:`darkFloor` and distinctly blue: blue at least
+:attr:`darkMargin` above both red and green. A texel no brighter than :attr:`darkFloor` is black whatever its hue, and
+keeps its alpha :raw-html:`<br />` :raw-html:`<br />`
+
+A cleared texel's colour is multiplied by a gain that is :attr:`gain` on a texel whose largest channel is at most
+:attr:`gainFull` and tapers linearly to 1 at :attr:`gainTop` and above -- a bright blue multiplied clips to cyan. Results
+are rounded and clamped to 0-255
+
+Parameters
+----------
+glowAlpha: :class:`int`
+    A texel whose alpha is above this is a glow :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``200``
+
+brightPeak: :class:`int`
+    A glow whose largest channel is above this is cool when blue is above red :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``60``
+
+darkFloor: :class:`int`
+    A glow whose largest channel is at most this is black, whatever its hue :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``10``
+
+darkMargin: :class:`int`
+    A darker glow is cool when blue is this far above both red and green :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``12``
+
+gain: :class:`float`
+    The gain on a cleared texel at most :attr:`gainFull` bright :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``2.2``
+
+gainFull: :class:`float`
+    A cleared texel this bright (its largest channel) or darker takes the whole :attr:`gain` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``64``
+
+gainTop: :class:`float`
+    A cleared texel this bright or brighter takes no gain :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``192``
+    )doc")
+        .def(py::init([](int glowAlpha, int brightPeak, int darkFloor, int darkMargin, double gain, double gainFull, double gainTop) {
+            AGRC::CoolGlowFilter filter;
+            filter.glowAlpha = glowAlpha;
+            filter.brightPeak = brightPeak;
+            filter.darkFloor = darkFloor;
+            filter.darkMargin = darkMargin;
+            filter.gain = gain;
+            filter.gainFull = gainFull;
+            filter.gainTop = gainTop;
+            return filter;
+        }), py::arg("glowAlpha") = 200, py::arg("brightPeak") = 60, py::arg("darkFloor") = 10, py::arg("darkMargin") = 12,
+            py::arg("gain") = 2.2, py::arg("gainFull") = 64.0, py::arg("gainTop") = 192.0)
+        .def_readwrite("glowAlpha", &AGRC::CoolGlowFilter::glowAlpha, py::doc(":class:`int`: A texel whose alpha is above this is a glow"))
+        .def_readwrite("brightPeak", &AGRC::CoolGlowFilter::brightPeak,
+            py::doc(":class:`int`: A glow whose largest channel is above this is cool when blue is above red"))
+        .def_readwrite("darkFloor", &AGRC::CoolGlowFilter::darkFloor,
+            py::doc(":class:`int`: A glow whose largest channel is at most this is black, whatever its hue"))
+        .def_readwrite("darkMargin", &AGRC::CoolGlowFilter::darkMargin,
+            py::doc(":class:`int`: A darker glow is cool when blue is this far above both red and green"))
+        .def_readwrite("gain", &AGRC::CoolGlowFilter::gain, py::doc(":class:`float`: The gain on a cleared texel at most :attr:`gainFull` bright"))
+        .def_readwrite("gainFull", &AGRC::CoolGlowFilter::gainFull,
+            py::doc(":class:`float`: A cleared texel this bright (its largest channel) or darker takes the whole :attr:`gain`"))
+        .def_readwrite("gainTop", &AGRC::CoolGlowFilter::gainTop, py::doc(":class:`float`: A cleared texel this bright or brighter takes no gain"))
+        .def("transform", [](AGRC::CoolGlowFilter &self, py::object texFileObj) {
+            AGRC::TextureFile &texFile = syncTextureFileFromImg(texFileObj);
+            self.transform(texFile);
+            syncTextureFileToImg(texFileObj);
+        }, py::arg("texFile"), py::doc(R"doc(
+Clears each cool glow of 'texFile', its brightness baked into its colour
 
 Parameters
 ----------

@@ -324,7 +324,7 @@ def hashOnlyObjs(shapeKeys: bool) -> Dict[str, Tuple[str, str]]:
 
 def makeParser(sourceType, shapeKeys: bool = False):
     """
-    A GIMIParser whose sections are sorted by the API's hash / index classifier -- the draw slots by the
+    A MigotoParser whose sections are sorted by the API's hash / index classifier -- the draw slots by the
     vb0 hash plus their match_first_index, the bone-data and shape-key overrides by a hash of their own.
     The texture overrides carry hashes the library does not know and stay unclassified: they keep
     serving the mod on the source and never fire while the target is drawn.
@@ -339,7 +339,7 @@ def makeParser(sourceType, shapeKeys: bool = False):
         classifier = FRB.GIMISectionClassifier(dict(hashOnly), sourceType.hashes, {"vb0": {obj: obj for obj in slots}}, sourceType.indices, version)
         classifier.hashNonVersionVals = {"name": SourceName}
         classifier.indexNonVersionVals = {"name": SourceName}
-        parser = FRB.GIMIParser(iniFile, modObjs = slots + list(hashOnly.values()), objTargetFuncs = [classifier], modTypeId = modTypeId)
+        parser = FRB.MigotoParser(iniFile, modObjs = slots + list(hashOnly.values()), objTargetFuncs = [classifier], modTypeId = modTypeId)
         parser.trackKeys = True
         parser.keysToTrack = {"hash", "match_first_index", "match_index_count"}
         _alive.append(classifier)
@@ -896,7 +896,7 @@ def makeFixer(sourceType, targetType, remapOverride: Optional[Dict[int, int]] = 
             appended.append("\n".join([f"[{createdResource[role]}]", f"filename = {texFile}", ""]))
 
         _alive.extend(graphEdits)
-        fixer = FRB.GIMIFixer(parser, graphGroupEdits = graphEdits, modsToFix = [toModName])
+        fixer = FRB.MigotoFixer(parser, graphGroupEdits = graphEdits, modsToFix = [toModName])
         fixer.appendedSections = "\n".join(appended)
         _alive.append(fixer)
 

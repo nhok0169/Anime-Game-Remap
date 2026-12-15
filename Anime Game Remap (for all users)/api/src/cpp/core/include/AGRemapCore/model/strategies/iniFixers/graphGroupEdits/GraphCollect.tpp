@@ -15,11 +15,18 @@
 // ##### EndCredits
 
 #include <algorithm>
+#include <memory>
+#include <set>
+#include <stdexcept>
+#include <tuple>
 #include <tsl/ordered_map.h>
 #include <type_traits>
 #include <utility>
 
 #include "AGRemapCore/constants/IfPredPartType.h"
+#include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/model/iftemplate/IfContentPart.h"
+#include "AGRemapCore/model/iftemplate/IfTemplate.h"
 #include "AGRemapCore/model/iftemplate/IfPredPart.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
@@ -88,8 +95,10 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
-    GraphCollect<K, V, KeyHash, KeyEqual>::GraphCollect(ByGraph<std::vector<K>> keys, ByGraph<std::vector<K>> contextKeys, std::string name):
-        keys(std::move(keys)), contextKeys(std::move(contextKeys)), name(std::move(name)) {}
+    GraphCollect<K, V, KeyHash, KeyEqual>::GraphCollect(ByGraph<std::vector<K>> keys, ByGraph<std::vector<K>> contextKeys, std::string into):
+        keys(std::move(keys)), contextKeys(std::move(contextKeys)), into(std::move(into)) {
+        this->name = this->into;
+    }
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
@@ -168,6 +177,63 @@ namespace AGRemapCore {
         bool compatible(const Z3Predicate& a, const Z3Predicate& b, Z3Context* z3Ctx) {
             return ResGroupCollect<K, V, KeyHash, KeyEqual>::combineQueries(a, b, z3Ctx).isSatisfiable();
         }
+
+        // Whether a row is of 'key' (if given) and of 'value' (if given), compared stripped and without regard to case
+        template <typename K, typename V, typename KeyHash, typename KeyEqual>
+        bool rowMatches(const GraphCollectRow<K, V, KeyHash, KeyEqual>& row, const std::optional<K>& key, const std::optional<V>& value) {
+            if (key.has_value()) {
+                if constexpr (std::is_same_v<K, std::string>) {
+                    if (!StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.key)), std::string(StringTools::strip(*key)))) {
+                        return false;
+                    }
+                } else if (!KeyEqual()(row.key, *key)) {
+                    return false;
+                }
+            }
+            if (value.has_value()) {
+                if constexpr (std::is_same_v<V, std::string>) {
+                    return StringTools::equalsIgnoreCase(std::string(StringTools::strip(row.value)), std::string(StringTools::strip(*value)));
+                } else {
+                    return row.value == *value;
+                }
+            }
+            return true;
+        }
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<const typename GraphCollect<K, V, KeyHash, KeyEqual>::Row*> GraphCollect<K, V, KeyHash, KeyEqual>::rowsOf(
+            const std::vector<Row>& rows, const ModObj& modObj, const std::optional<K>& key, const std::optional<V>& value) {
+        std::vector<const Row*> found;
+        for (const Row& row : rows) {
+            if (row.graphId.modObj == modObj && GraphCollectDetail::rowMatches<K, V, KeyHash, KeyEqual>(row, key, value)) {
+                found.push_back(&row);
+            }
+        }
+        return found;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<const typename GraphCollect<K, V, KeyHash, KeyEqual>::Row*> GraphCollect<K, V, KeyHash, KeyEqual>::rowsOf(
+            const std::vector<Row>& rows, const std::vector<ModObj>& modObjs, const std::optional<std::vector<K>>& keys,
+            const std::optional<V>& value) {
+        // each row once and in its own order, however many of the objects and keys it matches
+        std::vector<const Row*> found;
+        for (const Row& row : rows) {
+            if (std::find(modObjs.begin(), modObjs.end(), row.graphId.modObj) == modObjs.end()) {
+                continue;
+            }
+            const bool kept = !keys.has_value()
+                ? GraphCollectDetail::rowMatches<K, V, KeyHash, KeyEqual>(row, std::nullopt, value)
+                : std::any_of(keys->begin(), keys->end(), [&row, &value](const K& key) {
+                      return GraphCollectDetail::rowMatches<K, V, KeyHash, KeyEqual>(row, key, value); });
+            if (kept) {
+                found.push_back(&row);
+            }
+        }
+        return found;
     }
 
 
@@ -182,9 +248,9 @@ namespace AGRemapCore {
             return rows.front().value;
         }
 
-        for (const Row& row : rows) {
-            if (row.condition.has_value() && GraphCollectDetail::compatible<K, V, KeyHash, KeyEqual>(*query, *row.condition, z3Ctx)) {
-                return row.value;
+        for (auto row = rows.rbegin(); row != rows.rend(); ++row) {
+            if (row->condition.has_value() && GraphCollectDetail::compatible<K, V, KeyHash, KeyEqual>(*query, *row->condition, z3Ctx)) {
+                return row->value;
             }
         }
 
@@ -232,6 +298,155 @@ namespace AGRemapCore {
         }
 
         return false;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    bool GraphCollect<K, V, KeyHash, KeyEqual>::covers(const std::vector<Row>& rows, const std::optional<Z3Predicate>& where) {
+        std::optional<Z3Predicate> anchor = where;                      // the context the conditions are compared in
+        std::optional<Z3Predicate> held;                                // the states some row holds in
+        for (const Row& row : rows) {
+            if (!row.condition.has_value()) {
+                return true;
+            }
+            if (!anchor.has_value()) {
+                anchor = *row.condition;
+            }
+            if (!row.condition->sameContext(*anchor)) {
+                continue;
+            }
+            held = held.has_value() ? (*held | *row.condition) : *row.condition;
+        }
+
+        if (!held.has_value()) {
+            return where.has_value() && !where->isSatisfiable();
+        }
+        return !(where.has_value() ? (*where & !*held) : !*held).isSatisfiable();
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<typename GraphCollect<K, V, KeyHash, KeyEqual>::Row> GraphCollect<K, V, KeyHash, KeyEqual>::lastWord(
+            const std::vector<Row>& rows, const std::optional<Z3Predicate>& where, const K& key) {
+        std::vector<Row> lines;
+        for (const Row& row : rows) {
+            lines.push_back(Row::conditioned(row.value, row.condition, key));
+        }
+        if (lines.empty() || !covers(rows, where)) {
+            return lines;
+        }
+
+        std::vector<Row> covering{Row::conditioned(lines.front().value, std::nullopt, key)};
+        const bool oneValue = std::all_of(lines.begin(), lines.end(), [&](const Row& row) { return row.value == lines.front().value; });
+        if (!oneValue) {
+            covering.insert(covering.end(), lines.begin() + 1, lines.end());
+        }
+        return covering;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<typename GraphCollect<K, V, KeyHash, KeyEqual>::Row> GraphCollect<K, V, KeyHash, KeyEqual>::whereUnless(
+            const std::vector<Row>& rows, const std::vector<Row>& unless, const V& value, const K& key, Z3Context& z3Ctx) {
+        const auto whenOf = [&z3Ctx](const Row& row) -> std::optional<Z3Predicate> {
+            if (!row.condition.has_value()) {
+                return std::nullopt;
+            }
+            std::optional<Z3Predicate> moved = IfPredPart::reparent(*row.condition, z3Ctx);
+            return moved.has_value() ? moved : row.condition;
+        };
+        const auto always = [](const Row& row) { return !row.condition.has_value(); };
+        if (rows.empty() || std::any_of(unless.begin(), unless.end(), always)) {
+            return {};
+        }
+
+        std::optional<Z3Predicate> when;                // the states the line holds in; none for every state
+        if (std::none_of(rows.begin(), rows.end(), always)) {
+            for (const Row& row : rows) {
+                when = when.has_value() ? (*when | *whenOf(row)) : *whenOf(row);
+            }
+        }
+        for (const Row& row : unless) {
+            const Z3Predicate taken = !whenOf(row)->solverSimplify();
+            when = when.has_value() ? (*when & taken) : taken;
+        }
+        if (when.has_value() && !when->isSatisfiable()) {
+            return {};
+        }
+        if (when.has_value()) {
+            when = when->solverSimplify();
+        }
+        return {Row::conditioned(value, when, key)};
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<typename GraphCollect<K, V, KeyHash, KeyEqual>::Row> GraphCollect<K, V, KeyHash, KeyEqual>::distinctRows(
+            const std::vector<Row>& rows, const std::vector<Row>& excluding) {
+        // a line: its key (stripped, lowered: 3DMigoto reads a key without regard to case) and value (stripped), and its
+        // condition as text
+        const auto line = [](const Row& r) {
+            return std::make_tuple(StringTools::toLower(std::string(StringTools::strip(r.key))), std::string(StringTools::strip(r.value)),
+                                   r.condition.has_value() ? r.condition->toString() : std::string());
+        };
+        std::set<std::tuple<std::string, std::string, std::string>> seen;
+        for (const Row& r : excluding) {
+            seen.insert(line(r));
+        }
+        std::vector<Row> kept;
+        for (const Row& r : rows) {
+            if (seen.insert(line(r)).second) {
+                kept.push_back(r);
+            }
+        }
+        return kept;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::unique_ptr<IfTemplate<K, V, KeyHash, KeyEqual>> GraphCollect<K, V, KeyHash, KeyEqual>::templateOf(
+            const std::vector<Row>& rows, Z3Context& z3Ctx, std::string name) {
+        std::vector<std::unique_ptr<IfTemplatePart>> parts;
+        std::optional<std::string> open;                 // the condition of the `if` block open, as written
+        std::vector<std::pair<K, V>> lines;              // the run of lines not yet made a part
+
+        const auto flush = [&]() {
+            if (!lines.empty()) {
+                parts.push_back(std::make_unique<IfContentPart<K, V, KeyHash, KeyEqual>>(lines, open.has_value() ? 1 : 0));
+                lines.clear();
+            }
+        };
+        const auto close = [&]() {
+            flush();
+            if (open.has_value()) {
+                parts.push_back(std::make_unique<IfPredPart>("endif", IfPredPartType::EndIf, z3Ctx));
+                open.reset();
+            }
+        };
+
+        for (const Row& row : rows) {
+            std::optional<std::string> when;
+            if (row.condition.has_value() && (!*row.condition).isSatisfiable()) {
+                when = IfPredPart::getIfPredStr(*row.condition);
+                if (!when.has_value()) {
+                    throw std::invalid_argument("GraphCollect::templateOf: a condition with no .ini predicate: " +
+                                                row.condition->toString());
+                }
+            }
+            if (when != open) {
+                close();
+                if (when.has_value()) {
+                    parts.push_back(std::make_unique<IfPredPart>("if " + *when, IfPredPartType::If, z3Ctx));
+                    open = when;
+                }
+            }
+            lines.emplace_back(row.key, row.value);
+        }
+        close();
+
+        IfTemplateRunConfig<K, V> runConfig{IniKeywords::Run, [](const V& val) { return val; },
+                                            [](const std::string& section) { return section; }};
+        return std::make_unique<IfTemplate<K, V, KeyHash, KeyEqual>>(std::move(parts), std::move(runConfig), std::move(name));
     }
 
 
@@ -290,8 +505,8 @@ namespace AGRemapCore {
     void GraphCollect<K, V, KeyHash, KeyEqual>::fileInto(IniParseData& data) const {
         // IniParseData holds std::string rows
         if constexpr (std::is_same_v<K, std::string> && std::is_same_v<V, std::string>) {
-            if (!name.empty()) {
-                data.setCollected(name, rows_);
+            if (!into.empty()) {
+                data.setCollected(into, rows_);
             }
         } else {
             (void)data;

@@ -26,12 +26,13 @@
 #include "AGRemapCore/tools/z3/Z3Context.h"
 #include "AGRemapCore/model/iftemplate/IfTemplate.h"
 #include "AGRemapCore/constants/IniKeywords.h"
-#include "AGRemapCore/model/strategies/iniFixers/GIMIFixer.h"
+#include "AGRemapCore/model/strategies/iniFixers/MigotoFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h"
 #include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarTake.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/GraphRename.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCreate.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphRemove.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegAssetRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFileFixContext.h"
@@ -49,16 +50,16 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      A subclass builds its edits in its constructor and puts them, in the order they run, in
-     :cpp:member:`GIMIFixer::graphGroupEdits`. The sections it writes of its own (sections that belong
+     :cpp:member:`MigotoFixer::graphGroupEdits`. The sections it writes of its own (sections that belong
      to no mod object) are built as `section`_\ s with :cpp:func:`makeSection` or
-     :cpp:func:`renderSection` and handed over through :cpp:member:`GIMIFixer::appendedSections`.
+     :cpp:func:`renderSection` and handed over through :cpp:member:`MigotoFixer::appendedSections`.
      This class then supplies what every such fixer needs and none of them is about:
 
      * the fix context: an :cpp:class:`IniFileFixContext` over the parser's ``.ini`` file, owned here
        and installed as the fixer's context
      * the section renderer: :cpp:func:`renderIfTemplate`
      * applying the edits: :cpp:func:`applyGraphGroupEdits` hands every edit the REAL ``.ini`` file, so
-       a :cpp:class:`ResRegCollect` can build the resources it collects (the :cpp:class:`GIMIFixer`
+       a :cpp:class:`ResRegCollect` can build the resources it collects (the :cpp:class:`MigotoFixer`
        default hands them ``nullptr``)
      * giving up: :cpp:func:`giveUp` replaces the edit list with one :cpp:class:`GraphGroupRemove`, so
        the fixer writes nothing for the ``.ini`` file rather than the mod's own sections again under
@@ -68,16 +69,16 @@ namespace AGRemapCore {
 
      .. note::
         `C++`_ only. A fixer built from `Python`_ gets the same behaviour from the bound
-        :cpp:class:`GIMIFixer`, whose `pybind11`_ layer already hands its edits the real `Python`_
+        :cpp:class:`MigotoFixer`, whose `pybind11`_ layer already hands its edits the real `Python`_
         ``IniFile``, so there is nothing of this class for such a fixer to reach
      @endrst
      */
-    class TemplateFixer: public GIMIFixer<std::string, std::string> {
+    class TemplateFixer: public MigotoFixer<std::string, std::string> {
         public:
             /**
              * @brief The fixer this derives from
              */
-            using Fixer = GIMIFixer<std::string, std::string>;
+            using Fixer = MigotoFixer<std::string, std::string>;
 
             /**
              * @brief A section the fixer writes of its own
@@ -163,9 +164,9 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             THE FIX'S VARIABLES: the sections it writes of its own (#addFixSection) and the decisions a template's
-             steps make (a :cpp:class:`GraphVarApply` over them) -- which a step of a user's own, put in
-             :cpp:member:`GIMIFixer::graphGroupEdits` before the stage that reads a decision, can read and replace
+             THE FIX'S OWN SECTIONS (#addFixSection), as variables. A step's RESULT -- a :cpp:class:`GraphVarApply`'s decision,
+             a :cpp:class:`GraphCollect`'s rows -- is filed in the parser's parse data (:cpp:func:`IniParseData::variables`)
+             as :cpp:class:`MigotoFixer` files it, so a later step reads it and a step gated on it (``onlyWhen``) runs by it
              @endrst
              */
             GraphEditVariables& fixVariables();
@@ -173,22 +174,11 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Makes 'step' a step of this fixer's list: a :cpp:class:`GraphVarApply` with no
-             :cpp:member:`GraphVarApply::variables` is given #fixVariables
-             @endrst
-             *
-             * @param step The step
-             */
-            void adoptStep(GroupEdit* step);
-
-            /**
-             * @brief
-             @rst
-             THE FIXER'S WHOLE LIST, in the order it runs: :cpp:member:`GIMIFixer::graphGroupEdits`, then the step
+             THE FIXER'S WHOLE LIST, in the order it runs: :cpp:member:`MigotoFixer::graphGroupEdits`, then the step
              named ``fixSections`` -- which puts the sections #addFixSection added into the groups, one graph per
              group (a :cpp:class:`GraphCreate`) -- and one step per kind of section (#addFixSection with a kind), each
              adding its kind's to that graph, then :cpp:member:`fixSectionEdits`, the steps that read or change
-             those sections. Once #withList has replaced the list, it is :cpp:member:`GIMIFixer::graphGroupEdits`
+             those sections. Once #withList has replaced the list, it is :cpp:member:`MigotoFixer::graphGroupEdits`
              alone. The steps are **borrowed** from the fixer
              @endrst
              *
@@ -199,8 +189,8 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Makes 'steps' the fixer's whole list (#list): each step is adopted (#adoptStep), and a list without the
-             ``fixSections`` step writes none of the fix's own sections. **Borrowed**: the steps must outlive the fixer's
+             Makes 'steps' the fixer's whole list (#list): a list without the ``fixSections`` step writes none of the fix's
+             own sections. **Borrowed**: the steps must outlive the fixer's
              run. A fixer that gave up keeps its list
              @endrst
              *
@@ -227,8 +217,8 @@ namespace AGRemapCore {
              THE FIXER'S LIST, HANDED TO THE USER: a fixer factory that builds what 'factory' builds, gives its whole
              list (#list, each step named by :cpp:member:`BaseIniGraphGroupEdit::name`) to 'rewrite', and runs the list
              it returns -- the same list edited, steps added, removed, replaced or reordered, or a list of the user's
-             own. Every step it returns is adopted (#adoptStep), and the list it returns is the whole fix: a list
-             without the ``fixSections`` step writes none of the fix's own sections. A fixer that gave up keeps its
+             own. The list it returns is the whole fix: a list without the ``fixSections`` step writes none of the fix's
+             own sections. A fixer that gave up keeps its
              list. 'factory' must build a template fixer
              @endrst
              *
@@ -283,32 +273,6 @@ namespace AGRemapCore {
              */
             static std::string renderSection(const std::string& name, const KVPs& kvps);
 
-            /**
-             * @brief
-             @rst
-             Whether a ``run =`` value calls one of the fix libraries every remapped draw re-issues --
-             :cpp:member:`IniKeywords::ORFixPath` or :cpp:member:`IniKeywords::NNFixPath` -- matched
-             case-insensitively, as 3dmigoto matches a command list's path
-             @endrst
-             *
-             * @param value The ``run =`` value
-             */
-            static bool isFixLibraryCall(const std::string& value);
-
-            /**
-             * @brief
-             @rst
-             The text of a `section`_ that withdraws a `TexFx`_ request for one draw the fix leaves
-             to the game: ``$\TexFx\use_default_shader = -1`` on that draw's ``hash`` and
-             ``match_first_index``
-             @endrst
-             *
-             * @param name The `section`_'s name
-             * @param hash The draw's ``hash``
-             * @param firstIndex The draw's ``match_first_index``
-             */
-            static std::string texFxGuardSection(const std::string& name, const std::string& hash, const std::string& firstIndex);
-
         protected:
             /**
              * @brief What the parser read of the ``.ini`` file -- its :cpp:func:`BaseIniParser::parseData`
@@ -347,15 +311,6 @@ namespace AGRemapCore {
              * @param logLine The line logged
              */
             void giveUp(const std::string& logLine);
-
-            /**
-             * @brief
-             @rst
-             Whether the ``.ini`` file calls `TexFx`_ anywhere -- a ``run =`` into
-             :cpp:member:`IniKeywords::TexFxFolder`
-             @endrst
-             */
-            bool iniCallsTexFx() const;
 
             /**
              * @brief The version the .ini file is fixed to, or ``std::nullopt`` when there is no .ini file or it names none
@@ -416,7 +371,7 @@ namespace AGRemapCore {
              :raw-html:`<br />` :raw-html:`<br />`
 
              The sections go into the groups as ONE graph per group (see :cpp:class:`GraphCreate`),
-             after every :cpp:member:`GIMIFixer::graphGroupEdits` entry has run and before
+             after every :cpp:member:`MigotoFixer::graphGroupEdits` entry has run and before
              :cpp:member:`fixSectionEdits`, so an edit run there reads and changes them as it does
              the mod's own. A section the group already renders with the same name and text is written
              once :raw-html:`<br />` :raw-html:`<br />`
@@ -460,7 +415,7 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             An edit for :cpp:member:`GIMIFixer::graphGroupEdits` that makes `sections`_ an earlier
+             An edit for :cpp:member:`MigotoFixer::graphGroupEdits` that makes `sections`_ an earlier
              edit built in a graph into the fix's own: each named `section`_ of graph 'graph' goes to
              :cpp:func:`addFixSection`, and the graph is removed :raw-html:`<br />` :raw-html:`<br />`
 
@@ -492,11 +447,11 @@ namespace AGRemapCore {
              * @brief
              @rst
              The edits to run after :cpp:func:`addFixSection`'s sections are in the groups, in order
-             -- **borrowed**, like :cpp:member:`GIMIFixer::graphGroupEdits` :raw-html:`<br />`
+             -- **borrowed**, like :cpp:member:`MigotoFixer::graphGroupEdits` :raw-html:`<br />`
              :raw-html:`<br />`
 
              What it is for: an edit that reads or changes the fix's own sections, or that has to run
-             on every group :cpp:member:`GIMIFixer::graphGroupEdits` made (see
+             on every group :cpp:member:`MigotoFixer::graphGroupEdits` made (see
              :cpp:class:`IterGraphGroupEdit`). :cpp:func:`giveUp` empties it
              @endrst
              */
@@ -550,7 +505,7 @@ namespace AGRemapCore {
             bool gaveUp_ = false;
             GraphGroupRemove<std::string, std::string> removeEveryGroup_;
 
-            // whether withList replaced the list: GIMIFixer::graphGroupEdits is then the whole of it
+            // whether withList replaced the list: MigotoFixer::graphGroupEdits is then the whole of it
             bool listRewritten_ = false;
     };
 }

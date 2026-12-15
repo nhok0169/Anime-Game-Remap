@@ -144,4 +144,81 @@ namespace AGRemapCore {
 
         return _fix();
     }
+
+
+    TexGuideGroupResource::TexGuideGroupResource(std::string name, std::string guideType,
+                                                 std::vector<std::shared_ptr<BaseTexFilter>> filters, bool isBuilt):
+        RemapIniGroupedResource(std::move(name), std::unordered_map<std::string, std::unique_ptr<IniResource>>{}, nullptr,
+                                isBuilt),
+        guideType(std::move(guideType)), filters(std::move(filters)) {}
+
+
+    bool TexGuideGroupResource::fixGuided(const std::vector<IniResource*>& members, const std::string& guideType,
+                                          const std::vector<BaseTexFilter*>& filters) {
+        std::string guide;
+        for (const IniResource* member : members) {
+            if (member != nullptr && member->type == guideType) {
+                guide = member->srcPath;
+                break;
+            }
+        }
+        for (BaseTexFilter* filter : filters) {
+            if (filter != nullptr) {
+                filter->setGuide(guide);
+            }
+        }
+
+        bool fixed = true;
+        for (IniResource* member : members) {
+            if (RemapTexEditResource* edit = dynamic_cast<RemapTexEditResource*>(member)) {
+                fixed = edit->fix() && fixed;
+            }
+        }
+        return fixed;
+    }
+
+
+    bool TexGuideGroupResource::editsFixed(const std::vector<IniResource*>& members, const RemapStats& stats) {
+        bool anyEdit = false;
+        for (const IniResource* member : members) {
+            if (const RemapTexEditResource* edit = dynamic_cast<const RemapTexEditResource*>(member)) {
+                anyEdit = true;
+                if (!edit->fixIsFixed(stats)) {
+                    return false;
+                }
+            }
+        }
+        return anyEdit;
+    }
+
+
+    bool TexGuideGroupResource::fixIsFixed(const RemapStats& stats) const {
+        return editsFixed(memberResources(), stats);
+    }
+
+
+    bool TexGuideGroupResource::editsExist(const std::vector<IniResource*>& members, const RemapStats& stats) {
+        for (const IniResource* member : members) {
+            if (const RemapTexEditResource* edit = dynamic_cast<const RemapTexEditResource*>(member)) {
+                if (!edit->fixExists(stats)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+
+    bool TexGuideGroupResource::fixExists(const RemapStats& stats) const {
+        return editsExist(memberResources(), stats);
+    }
+
+
+    bool TexGuideGroupResource::_fix() {
+        std::vector<BaseTexFilter*> raw;
+        for (const std::shared_ptr<BaseTexFilter>& filter : filters) {
+            raw.push_back(filter.get());
+        }
+        return fixGuided(memberResources(), guideType, raw);
+    }
 }

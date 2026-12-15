@@ -198,7 +198,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getIndexDat
         //
         // NO rows for YelanTranquil's components, ON PURPOSE. Their draw slots' indices (Body A 0 /
         // B 53631 / C 67374, Bang A 0, Eye A 0) live in the fixer's config
-        // (GIMIComponentFixerConfig::Component::slotIndex) instead, because of how the REVERSE
+        // (GIMIClassicFixer::SplitComponent::index) instead, because of how the REVERSE
         // lookup resolves: ModMappedAssets::getKey buckets every row holding a value by version,
         // takes the newest bucket at or below the version asked, and searches only inside it. A
         // "0" filed at 5.7 would make the 5.7 bucket THE bucket for "0", and every classic

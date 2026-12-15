@@ -16,7 +16,7 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "AGRemapCore/constants/Colours.h"
 #include "AGRemapCore/model/textures/Colour.h"
@@ -43,89 +43,74 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::lisa5_7() {
+        using S = GIMIClassicFixer;
         // THE 5.7 FIX for Lisa -> LisaStudent, verified only against the old script at
         // --version 5.7 --fromVersion 5.7 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
 
-        config.objSplits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         // AND NOTHING ELSE. By 5.7 the register shift, the invented normal map and the TexFx
         // re-issue are all gone -- lisa5_7's body is three removals and the merge. A row can
         // get SIMPLER with the version, which is why none of these is safe to interpolate.
-        config.objRegRemovals = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}, {"dress", {"ps-t2"}}};
-
+        t.removeRegs = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}, {"dress", {"ps-t2"}}};
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}},
+                     {"dress", std::vector<std::string>{}}};
         // ---- the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
-
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::lisa5_4() {
+        using S = GIMIClassicFixer;
         // THE 5.4 FIX for Lisa -> LisaStudent, verified only against the old script at
         // --version 5.4 --fromVersion 5.4 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
         // THE MERGE, same shape as lisa4_0: TARGET <- sources, so her body AND dress both land
         // on LisaStudent's body.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
 
-        config.objRegRemovals = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}, {"dress", {"ps-t2"}}};
-
-        config.objRegRemaps = {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                         {"ps-t1", {{"ps-t2"}}, true}}},
-                               {"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                         {"ps-t1", {{"ps-t2"}}, true},
-                                         {"ps-t2", {{"ps-t3"}}, true}}}};
-
-        // PURPLE from 5.4, where lisa4_0 invents a yellow one.
-        config.texAdds = {{"head", "ps-t0", "NormMap",
-                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)},
-                          {"body", "ps-t0", "NormMap",
-                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}};
-
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        t.removeRegs = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}, {"dress", {"ps-t2"}}};
+        t.remapRegs = {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                {"ps-t1", {{"ps-t2"}}, true}}},
+                      {"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                {"ps-t1", {{"ps-t2"}}, true},
+                                {"ps-t2", {{"ps-t3"}}, true}}}};
         // ---- the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
-        config.removeSrcTexFxCalls = true;   // its TexFxRemove is a FOLDER match
-
-        config.objFixCalls = {{"head", {IniKeywords::TexFxTransparency1}},
-                              {"body", {IniKeywords::TexFxTransparency1}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // (no face swap)
+        // PURPLE from 5.4, where lisa4_0 invents a yellow one.
+        t.texAdds.push_back({"head", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)});
+        t.texAdds.push_back({"body", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::lisa4_0() {
+        using S = GIMIClassicFixer;
         // THE 4.0 FIX for Lisa -> LisaStudent, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
         // THE MERGE onto LisaStudent, and the direction matters: lisa4_0's map is
         // {"head": ["head"], "body": ["body", "dress"]}, which in the pure-Python MERGE notation
         // reads TARGET <- sources -- her body AND her dress both land on LisaStudent's body.
         // objSplits here is keyed the other way, by SOURCE, so the same thing is written out as
         // three entries. Reading the map as source-keyed inverts the remap into a split.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
 
-        config.objRegRemovals = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}, {"dress", {"ps-t2"}}};
-
-        config.objRegRemaps = {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                         {"ps-t1", {{"ps-t2"}}, true}}},
-                               {"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                         {"ps-t1", {{"ps-t2"}}, true},
-                                         {"ps-t2", {{"ps-t3"}}, true}}}};
-
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        t.removeRegs = {{"head", {"ps-t2"}}, {"body", {"ps-t3"}}, {"dress", {"ps-t2"}}};
+        //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
+        // (the mod's own fix calls are kept)
+        t.remapRegs = {{"head", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                {"ps-t1", {{"ps-t2"}}, true}}},
+                      {"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                                {"ps-t1", {{"ps-t2"}}, true},
+                                {"ps-t2", {{"ps-t3"}}, true}}}};
+        // ---- what this row does with the 6.1-era defaults ----
+        // (no face swap)
         // TWO ENTRIES, ONE FILE, and that is deliberate. The old script writes
         // LisaStudentHeadNormMapRemapTex.dds AND LisaStudentBodyNormMapRemapTex.dds; this writes a
         // single LisaStudentNormMapRemapTex.dds that both objects bind. They are the same 1024x1024
@@ -137,39 +122,22 @@ namespace AGRemapCore {
         // one only-new, with nothing DIFFERING. Same for nilouBreeze4_8 (3 -> 1) and kiraraBoots4_8
         // (1 -> 1, name only). A row with a single texAdd, like ganyu4_0, shows no divergence at
         // all, which is what makes this easy to misread as a missing texture.
-        config.texAdds = {{"head", "ps-t0", "NormMap",
-                            TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)},
-                          {"body", "ps-t0", "NormMap",
-                            TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)}};
-
-        // ---- what this row does with the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
-        //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
-        config.removeSrcTexFxCalls = true;   // its TexFxRemove is a FOLDER match
-
-        // The external libraries this row re-issues, keyed by TARGET. An empty list means
-        // none, and REPLACES the template's default NNFix.
-        config.objFixCalls = {{"head", {IniKeywords::TexFxTransparency1Pre5_0}},
-                              {"body", {IniKeywords::TexFxTransparency1Pre5_0}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        t.texAdds.push_back({"head", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)});
+        t.texAdds.push_back({"body", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize4_0, NormalMapSize4_0, Colours::NormalMapYellow)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::lisa6_1ToLisaStudent() {
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
-
+        using S = GIMIClassicFixer;
         // THE MERGE. LisaStudent draws head and body only, so Lisa's dress has nowhere of its
         // own to go and is drawn through LisaStudent's BODY. Same shape as
         // KleeBlossomingStarlight -> Klee, with the characters the other way round.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body"}}, {"dress", {"body"}}};
 
-        // The generated second file explains itself -- see IniComments::GIMIObjMergerPreamble,
-        // which is the paragraph the pure-Python merge wrote for exactly this.
-        config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
         // Three registers LisaStudent has no use for, one per object and each a DIFFERENT slot --
         // lisa6_1's RegRemove(remove = {"head": {"ps-t2"}, "body": {"ps-t3"}, "dress": {"ps-t2"}}).
         // The asymmetry is real rather than a transcription slip; her body is the odd one out.
@@ -178,11 +146,9 @@ namespace AGRemapCore {
         // it is a source that lands on LisaStudent's body, so a target-keyed entry named
         // "dress" builds an edit for a mod object that never appears and removes nothing.
         // Source-keyed is the merge's half of the same field -- see srcObjRegRemovals.
-        config.objRegRemovals = {{"head", {"ps-t2"}},
-                                 {"body", {"ps-t3"}}};
-
-        config.srcObjRegRemovals = {{"dress", {"ps-t2"}}};
-
+        t.removeRegs = {{"head", {"ps-t2"}},
+                       {"body", {"ps-t3"}}};
+        t.srcRemoveRegs = {{"dress", {"ps-t2"}}};
         // ---- SHE IS GAINING A NORMAL MAP, WHICH LISA DOES NOT HAVE ----
         //
         // The exact mirror of lisaStudent6_1ToLisa, which drops one. Lisa reads ps-t0
@@ -204,10 +170,14 @@ namespace AGRemapCore {
         //
         // Transcribed from lisa5_4/lisa4_0, NOT from lisa6_1 -- the 6.1 row carries only the
         // removals and the NNFix re-issue, which is the gap this closes.
-        config.objRegRemaps = {{"head", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}}}},
-                               {"body", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}},
-                                          {"ps-t2", {"ps-t3"}}}}};
-
+        t.remapRegs = {{"head", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}}}},
+                      {"body", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}},
+                                 {"ps-t2", {"ps-t3"}}}}};
+        // ORFix rather than the default NNFix, because the TARGET now has a normal map --
+        // ORFix is the normal-map one. Same single line that separates ganyu6_1 from
+        // ganyuTwilight6_1, and the reason lisaStudent6_1ToLisa keeps the default.
+        t.fixCalls = {{"head", {IniKeywords::ORFixPath}},
+                     {"body", {IniKeywords::ORFixPath}}};
         // ...and the normal map that fills the slot the shift vacated, one per target.
         // Declared against ps-t0 because that is where it sits when the collectors run:
         // they go before the register edits, so this names the register BEFORE the shift.
@@ -218,18 +188,11 @@ namespace AGRemapCore {
         // identical flat colour. That is only right because the two ARE identical: giving the head
         // and the body different colours would need different names, or the second would silently
         // overwrite the first.
-        config.texAdds = {{"head", "ps-t0", "NormalMap",
-                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)},
-                          {"body", "ps-t0", "NormalMap",
-                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)}};
-
-        // ORFix rather than the default NNFix, because the TARGET now has a normal map --
-        // ORFix is the normal-map one. Same single line that separates ganyu6_1 from
-        // ganyuTwilight6_1, and the reason lisaStudent6_1ToLisa keeps the default.
-        config.objFixCalls = {{"head", {IniKeywords::ORFixPath}},
-                              {"body", {IniKeywords::ORFixPath}}};
-
-        return makeGIMICharFixer(std::move(config));
+        t.texAdds.push_back({"head", "ps-t0", "NormalMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)});
+        t.texAdds.push_back({"body", "ps-t0", "NormalMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapPurple1)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

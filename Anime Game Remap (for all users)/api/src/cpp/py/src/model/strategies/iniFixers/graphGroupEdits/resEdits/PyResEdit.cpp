@@ -17,6 +17,8 @@
 
 #include <utility>
 
+#include <pybind11/stl.h>
+
 #include "../../../../iftemplate/PyIfTemplate.h"
 #include "AGRemapCore/model/iniresources/IniResource.h"
 
@@ -491,6 +493,23 @@ Returns
 
     bindResEditCommonMethods(baseCls);
 
+    // ResEditConfig's two settings an edit's user chooses; its file / value conversions stay the binding's
+    baseCls.def_property("extraKVPs", [](const PyBaseResEditCore &self) { return self.config.extraKVPs; },
+                         [](PyBaseResEditCore &self, std::vector<std::pair<std::string, std::string>> kvps) {
+                             self.config.extraKVPs = std::move(kvps);
+                         }, py::doc(R"doc(
+List[Tuple[:class:`str`, :class:`str`]]: Extra `KVPs`_ to force onto each resource section this edit generates, replacing the
+copied value where the key is already there and adding it where it is not --- a ``stride`` or a ``format`` that describes
+the file being REPLACED rather than the one the mod wrote. **Default**: ``[]``
+    )doc"));
+    baseCls.def_property("filePerSection", [](const PyBaseResEditCore &self) { return self.config.filePerSection; },
+                         [](PyBaseResEditCore &self, bool perSection) { self.config.filePerSection = perSection; },
+                         py::doc(R"doc(
+:class:`bool`: Whether two `section`_\ s naming the SAME source file each get a fixed file of their own, rather than both
+writing one --- for a member of a resource group, whose output depends on the other members too. The first section to
+name a file keeps the plain fixed name. **Default**: ``False``
+    )doc"));
+
 
     auto identityCls = py::class_<PyResIdentity, PyBaseResEditCore, py::smart_holder>(m, "ResIdentity", R"doc(
 This class inherits from :class:`BaseResEdit`
@@ -508,15 +527,25 @@ createResModel: :class:`bool`
     **Default**: ``True``
 
 fileOf: Optional[Callable[[:class:`str`], :class:`str`]]
-    The resource `section`_ a register's value names -- eg. :meth:`GIMIParser.resourceNamed`, which finds it
+    The resource `section`_ a register's value names -- eg. :meth:`MigotoParser.resourceNamed`, which finds it
     without regard to case -- or ``None`` for the value itself :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+resType: Optional[:class:`str`]
+    The type its models carry (:attr:`resType`) -- eg. ``"blend"`` for a member a group tells apart by type -- or ``None``
+    for the default :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
     )doc");
 
-    identityCls.def(py::init([](py::object resModObj, bool createResModel, py::object fileOf) {
-        return std::make_unique<PyResIdentity>(std::move(resModObj), createResModel, std::move(fileOf));
-    }), py::arg("resModObj"), py::arg("createResModel") = true, py::arg("fileOf") = py::none());
+    identityCls.def(py::init([](py::object resModObj, bool createResModel, py::object fileOf, const py::object &resType) {
+        auto edit = std::make_unique<PyResIdentity>(std::move(resModObj), createResModel, std::move(fileOf));
+        if (!resType.is_none()) {
+            edit->resType = resType.cast<std::string>();
+        }
+        return edit;
+    }), py::arg("resModObj"), py::arg("createResModel") = true, py::arg("fileOf") = py::none(), py::arg("resType") = py::none());
 
     identityCls.def_readwrite("createResModel", &PyResIdentity::createResModel, py::doc(R"doc(
 :class:`bool`: Whether to build the models for the resources

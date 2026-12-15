@@ -56,7 +56,9 @@ namespace AGRemapCore {
 
      Where the light map and the diffuse differ in size the diffuse is sampled nearest-neighbour,
      and **a diffuse that is absent or cannot be read makes every gate PASS** -- the band legend is
-     the better of the two guesses when there is nothing to check against
+     the better of the two guesses when there is nothing to check against -- unless #passUnguided is
+     off, when a gated move applies only where its diffuse is read, and the rest of the light map stays
+     as the mod ships it
      @endrst
      */
     class MaterialBandRemapFilter: public BaseTexFilter {
@@ -138,9 +140,12 @@ namespace AGRemapCore {
              *      range contains a pixel's band is the one that applies
              * @param diffusePath The diffuse to read the gates against. If this names no readable
              *      file, every gate passes
-             * @param channel The channel holding the band -- see ef channel. **Default**: ``3`` (alpha)
+             * @param channel The channel holding the band -- see \ref channel. **Default**: ``3`` (alpha)
+             * @param passUnguided Whether a gated move applies where there is no diffuse to read -- see
+             *      \ref passUnguided. **Default**: ``true``
              */
-            explicit MaterialBandRemapFilter(std::vector<Band> bands = {}, std::string diffusePath = "", std::size_t channel = 3);
+            explicit MaterialBandRemapFilter(std::vector<Band> bands = {}, std::string diffusePath = "", std::size_t channel = 3,
+                                             bool passUnguided = true);
 
             /**
              * @brief The moves to apply, all from the ORIGINAL alpha
@@ -153,6 +158,11 @@ namespace AGRemapCore {
             std::string diffusePath;
 
             /**
+             * @brief The guide is the diffuse the bands are gated by: sets #diffusePath
+             */
+            void setGuide(const std::string& path) override { diffusePath = path; }
+
+            /**
              * @brief
              @rst
              The channel of the light map that holds the band, ``0`` (red) to ``3`` (alpha). GI keeps
@@ -161,6 +171,18 @@ namespace AGRemapCore {
              @endrst
              */
             std::size_t channel = 3;
+
+            /**
+             * @brief
+             @rst
+             Whether a GATED move applies where there is no diffuse to read -- no #diffusePath, a file that
+             cannot be read, or a pixel past its edge. ``true``: the gate passes, the band legend being the
+             better guess. ``false``: the move does not apply there and the pixel keeps the mod's band, so a
+             light map whose guide did not land (a failed download, or downloads off) is never edited
+             blind. A move with no gate applies either way
+             @endrst
+             */
+            bool passUnguided = true;
 
             void transform(TextureFile &texFile) override;
 
@@ -204,7 +226,7 @@ namespace AGRemapCore {
              @endrst
              *
              * @param bands The moves to apply
-             * @param channel The channel holding the band -- see ef channel. **Default**: ``3`` (alpha)
+             * @param channel The channel holding the band -- see \ref channel. **Default**: ``3`` (alpha)
              */
             static std::function<TexEditor::Filter(const std::string&)> lightMapEdit(std::vector<Band> bands, std::size_t channel = 3);
     };

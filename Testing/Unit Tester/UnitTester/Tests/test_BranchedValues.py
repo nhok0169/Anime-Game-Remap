@@ -55,6 +55,13 @@ class BranchedValuesTest(unittest.TestCase):
         self.assertEqual(rows[1].guards, ["$swapvar == 0"])
         self.assertEqual(rows[2].guards, ["$swapvar == 1"])
 
+    def test_rowsOf_collectedRows_ofOneObjectAndKey(self):
+        row = FRB.GraphCollect.Row.conditioned
+        rows = [row("a", None, "ps-t0"), row("b", None, " PS-T1 ")]
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, ("", ""), "ps-t1")], ["b"])
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, ("", ""))], ["a", "b"])
+        self.assertEqual(FRB.GraphCollect.rowsOf(rows, ("", "body"), "ps-t0"), [])
+
     def test_sectionGraph_missingRoot_isEmpty(self):
         self.assertEqual(self._rows("TextureOverrideNothing", "ib"), [])
 
@@ -67,6 +74,13 @@ class BranchedValuesTest(unittest.TestCase):
         self.assertEqual(FRB.GraphCollect.valueUnder(rows, "", None, z3), "ResourceBody0")
         self.assertEqual(FRB.GraphCollect.valueUnder([], "fallback", None, z3), "fallback")
 
+    def test_valueUnder_aLaterLineOverridesAnEarlierOne(self):
+        # 3DMigoto runs a section's lines in order, so of two bindings that can both hold, the later one is bound: a
+        # download the parser filled at the top of a section, then the mod's own binding under its condition
+        earlier = self._rows("TextureOverrideBody", "ib")[1]
+        later = FRB.GraphCollect.Row.conditioned("ResourceLater", earlier.condition, "ib")
+        self.assertEqual(FRB.GraphCollect.valueUnder([earlier, later], "", earlier.condition, None), "ResourceLater")
+
     def test_onlyUnder_isTheOneCompatibleRow(self):
         rows = self._rows("TextureOverrideBody", "ib")[1:]
         self.assertEqual(FRB.GraphCollect.onlyUnder(rows, rows[0].condition, None), 0)
@@ -78,6 +92,30 @@ class BranchedValuesTest(unittest.TestCase):
         rows = self._rows("TextureOverrideBody", "ib")
         self.assertTrue(FRB.GraphCollect.anyUnder(rows[:1], rows[1].condition, None))
         self.assertFalse(FRB.GraphCollect.anyUnder([], None, None))
+
+    def test_rowsOf_listsOfObjectsAndKeys_eachRowOnceInItsOrder(self):
+        row = FRB.GraphCollect.Row.conditioned
+        rows = [row("a", None, "ps-t0"), row("b", None, " PS-T1 "), row("c", None, "ps-t2")]
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, [("", ""), ("", "x")], ["ps-t2", "ps-t0"])], ["a", "c"])
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, [("", "")])], ["a", "b", "c"])
+        self.assertEqual([r.value for r in FRB.GraphCollect.rowsOf(rows, ("", ""), ["ps-t1"], "B")], ["b"])
+        self.assertEqual(FRB.GraphCollect.rowsOf(rows, [("", "x")], ["ps-t0"]), [])
+        self.assertEqual(FRB.GraphCollect.rowsOf(rows, ("", ""), []), [])
+
+    # ====================== LogicTools =================================
+
+    def test_logicTools_conditionOf_theOrOfTheRows(self):
+        L = FRB.LogicTools
+        z3 = FRB.Z3Context()
+        ibs = self._rows("TextureOverrideBody", "ib")
+        self.assertTrue(L.always(L.conditionOf(ibs[:1], z3)))           # no condition: always holds
+        self.assertTrue(L.never(L.conditionOf([], z3)))                 # no rows: never
+        either = L.conditionOf(ibs[1:], z3)                             # $swapvar == 0 or 1
+        self.assertTrue(L.sometimes(either))
+        self.assertFalse(L.always(either))
+        self.assertFalse(L.never(either))
+        self.assertTrue(L.sometimes(L.conditionOf(ibs[1:2], z3)))
+        self.assertFalse(L.sometimes(L.conditionOf(ibs[1:2], z3) & L.conditionOf(ibs[2:3], z3)))
 
     # ====================== states =====================================
 

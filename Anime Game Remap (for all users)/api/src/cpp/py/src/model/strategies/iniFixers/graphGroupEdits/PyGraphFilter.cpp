@@ -14,8 +14,12 @@
 #include "PyGraphFilter.h"
 
 #include <memory>
+#include <optional>
+#include <string>
 #include <utility>
 #include <vector>
+
+#include <pybind11/stl.h>
 
 #include "PyIniGraphGroups.h"
 #include "../../../iftemplate/PyIfContentPart.h"
@@ -102,13 +106,32 @@ predicate: Optional[Callable[[:class:`IfTemplate`, :class:`IfContentPart`, :clas
     always sees the part as it was. ``None`` keeps everything :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+removeEmptied: :class:`bool`
+    See :attr:`removeEmptied` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+onlyWhen: :class:`str`
+    See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
-    cls.def(py::init([](py::object graphIds, py::object predicate, bool removeEmptied) {
+    cls.def(py::init([](py::object graphIds, py::object predicate, bool removeEmptied, std::string onlyWhen,
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
         auto edit = std::make_unique<PyGraphFilter>(graphIdsOf(graphIds), toGraphPredicate(predicate));
         edit->removeEmptied = removeEmptied;
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
         return edit;
-    }), py::arg("graphIds"), py::arg("predicate") = py::none(), py::arg("removeEmptied") = false);
+    }), py::arg("graphIds"), py::arg("predicate") = py::none(), py::arg("removeEmptied") = false,
+        py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none());
 
     cls.def_readwrite("removeEmptied", &PyGraphFilter::removeEmptied, py::doc(R"doc(
 :class:`bool`: Whether a graph the predicate would leave with no `KVP`_ at all is taken out of its group -- eg. a mod object

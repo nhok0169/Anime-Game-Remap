@@ -25,7 +25,7 @@ namespace AGRemapCore {
      CharlotteHurlock's own parsers :raw-html:`<br />` :raw-html:`<br />`
 
      A skin of FOUR components (Body, Bangs, Eyes, Camera), read one component at a time -- see
-     :cpp:func:`makeGIMIComponentParser`. The Camera is an accessory rather than part of her, so it
+     :cpp:func:`GIMIClassicParser::componentParser`. The Camera is an accessory rather than part of her, so it
      is not configured and nothing of it is read. Pair this with :cpp:class:`CharlotteHurlockFixer`
      @endrst
      */

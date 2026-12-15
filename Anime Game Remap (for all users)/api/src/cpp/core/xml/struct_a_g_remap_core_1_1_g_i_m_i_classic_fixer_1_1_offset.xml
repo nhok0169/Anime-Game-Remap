@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicFixer::Offset</compoundname>
+    <includes refid="_g_i_m_i_classic_fixer_8h" local="no">GIMIClassicFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1af8835cfae95c08452ee3997c41c4a71a" prot="public" static="no" mutable="no">
+        <type>std::array&lt; float, 3 &gt;</type>
+        <definition>std::array&lt;float, 3&gt; AGRemapCore::GIMIClassicFixer::Offset::offset</definition>
+        <argsstring></argsstring>
+        <name>offset</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Offset::offset</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>how far, <computeroutput>(x, y, z)</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="184" column="28" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="184" bodyend="184"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1a96b35c96622d63a2e659def086b2f3e4" prot="public" static="no" mutable="no">
+        <type>std::array&lt; float, 2 &gt;</type>
+        <definition>std::array&lt;float, 2&gt; AGRemapCore::GIMIClassicFixer::Offset::fade</definition>
+        <argsstring></argsstring>
+        <name>fade</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Offset::fade</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>whole at or below the first height, nothing at or above the second; <computeroutput>(0, 0)</computeroutput>, no fade (:cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_v_g_component_split_1aa043eaa8b982b44bb96eb27050d4d0c3" kindref="member">VGComponentSplit::offsetPositionLine</ref></computeroutput>) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="185" column="28" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="185" bodyend="185"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1aa4f532aa3e44b9d158a71a981e0c6e81" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMIClassicFixer::Offset::onlyWithGameFace</definition>
+        <argsstring></argsstring>
+        <name>onlyWithGameFace</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Offset::onlyWithGameFace</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>only where the mod draws the game&apos;s face: a mod hiding it brings its own, and its eyes sit where that face has them </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="186" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="186" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Where a component of a skin is moved to the target&apos;s height, as its position is merged (see :cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component_1a6ff164ac80f57fd86e4fa07deece7341" kindref="member">Component::offset</ref></computeroutput>). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="183" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="183" bodyend="187"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1a96b35c96622d63a2e659def086b2f3e4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Offset</scope><name>fade</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1af8835cfae95c08452ee3997c41c4a71a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Offset</scope><name>offset</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_offset_1aa4f532aa3e44b9d158a71a981e0c6e81" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Offset</scope><name>onlyWithGameFace</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

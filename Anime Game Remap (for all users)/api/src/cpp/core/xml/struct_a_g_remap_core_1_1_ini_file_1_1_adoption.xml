@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_ini_file_1_1_adoption" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::IniFile::Adoption</compoundname>
+    <includes refid="_ini_file_8h" local="no">IniFile.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_adoption_1adb53df96bbea1e78ec8889dbfb688f6b" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::IniFile::Adoption::identity</definition>
+        <argsstring></argsstring>
+        <name>identity</name>
+        <qualifiedname>AGRemapCore::IniFile::Adoption::identity</qualifiedname>
+        <briefdescription>
+<para>the index of the object&apos;s identity in what <ref refid="class_a_g_remap_core_1_1_ini_file_1a375139efb9a8bcfe28ea78957acd22b2" kindref="member">adoptions</ref> was given </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="721" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="721" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_adoption_1a72fc2074d2adfc4f42fdb7d096020a6e" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; <ref refid="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy" kindref="compound">GraphCopy</ref> &gt;</type>
+        <definition>std::shared_ptr&lt;GraphCopy&gt; AGRemapCore::IniFile::Adoption::copy</definition>
+        <argsstring></argsstring>
+        <name>copy</name>
+        <qualifiedname>AGRemapCore::IniFile::Adoption::copy</qualifiedname>
+        <briefdescription>
+<para>its <computeroutput>section</computeroutput>_ in the linked file, with every one it reaches (<ref refid="class_a_g_remap_core_1_1_ini_file_1aac19e4196f8eb56300015e19b4b3a3fc" kindref="member">copyGraph</ref>) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="722" column="33" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="722" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_adoption_1a39424d2ebe9bc099f675066fb3d8d939" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_file_1a3583dd3572187d43974dc2b5381ea14f" kindref="member">IniFile</ref> *</type>
+        <definition>IniFile* AGRemapCore::IniFile::Adoption::source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>AGRemapCore::IniFile::Adoption::source</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+<para>the linked file it is adopted from </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="723" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="723" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One object <ref refid="class_a_g_remap_core_1_1_ini_file_1a375139efb9a8bcfe28ea78957acd22b2" kindref="member">adoptions</ref> copies in: which of the identities it is, and its copied <computeroutput>sections</computeroutput>_. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AGRemapCore::BaseIniClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_classifier"/>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::IniFile</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>iniClassifier_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>z3Ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::IniFile::Adoption</label>
+        <link refid="struct_a_g_remap_core_1_1_ini_file_1_1_adoption"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>source</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::Z3Context</label>
+        <link refid="class_a_g_remap_core_1_1_z3_context"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/files/IniFile.h" line="720" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="720" bodyend="724"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_adoption_1a72fc2074d2adfc4f42fdb7d096020a6e" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::Adoption</scope><name>copy</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_adoption_1adb53df96bbea1e78ec8889dbfb688f6b" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::Adoption</scope><name>identity</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_adoption_1a39424d2ebe9bc099f675066fb3d8d939" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::Adoption</scope><name>source</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

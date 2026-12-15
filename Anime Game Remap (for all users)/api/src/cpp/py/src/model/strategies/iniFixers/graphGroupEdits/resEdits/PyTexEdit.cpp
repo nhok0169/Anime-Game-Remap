@@ -262,10 +262,11 @@ namespace {
 
 
 PyTexReplace::PyTexReplace(py::object resModObj, py::object texEditor, std::string resType, py::object fixFunc,
-                            const py::object &resSubType):
+                            const py::object &resSubType, std::string modObj):
     PyResEditMixin<AGRC::TexReplace<std::string, std::string>>(
         PyBaseResEditCore::GraphId(), editorOf(texEditor), makeResEditConfig(), std::move(resType), parseOptionalSubType(resSubType)),
     texEditorObj(std::move(texEditor)) {
+    this->modObj = std::move(modObj);
     setFixFunc(std::move(fixFunc));
     resModObjObj = std::move(resModObj);
     graphReplaceModeObj = py::none();
@@ -343,11 +344,24 @@ resSubType: Optional[:class:`str`]
     The name of the subtype of the resource :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+modObj: :class:`str`
+    The mod object the edit belongs to, which the edited file's name carries (``<Mod><ModObj>RemapTex...``), so two
+    edits of different objects never write one file. Empty builds the name from the source resource
+    instead :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
     )doc");
 
-    cls.def(py::init<py::object, py::object, std::string, py::object, py::object>(),
+    cls.def(py::init<py::object, py::object, std::string, py::object, py::object, std::string>(),
             py::arg("resModObj"), py::arg("texEditor"), py::arg("resType") = "resourceRemapTexEdit",
-            py::arg("fixFunc") = py::none(), py::arg("resSubType") = py::none());
+            py::arg("fixFunc") = py::none(), py::arg("resSubType") = py::none(), py::arg("modObj") = "");
+
+    cls.def_property("modObj", [](const PyTexReplace &self) { return self.modObj; },
+                     [](PyTexReplace &self, std::string modObj) { self.modObj = std::move(modObj); }, py::doc(R"doc(
+:class:`str`: The mod object the edit belongs to, which the edited file's name carries -- empty builds the name from the
+source resource
+    )doc"));
 
     cls.def_property("texEditor", [](const PyTexReplace &self) { return self.texEditorObj; },
                      [](PyTexReplace &self, py::object editor) { self.setTexEditor(std::move(editor)); }, py::doc(R"doc(

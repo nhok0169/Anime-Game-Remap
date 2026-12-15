@@ -18,7 +18,8 @@
 #include <vector>
 
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/TransparencyAdjustFilter.h"
 #include "AGRemapCore/model/textures/Colour.h"
@@ -62,40 +63,38 @@ namespace AGRemapCore {
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::keqingOpulent4_0() {
+        using S = GIMIClassicFixer;
         // THE 4.0 FIX for KeqingOpulent -> Keqing. Kept for the historical record: the game cannot be
         // rolled back, so an A/B against the old script at --version 4.0 --fromVersion 4.0 is
         // the whole of its verification.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
-
         // THE SPLIT, the inverse of keqing4_0's merge.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
 
         // Her head's lightmap loses its reflections. Same edit as her 6.1 row.
-        config.texEdits = {{"head", "ps-t1", "NonReflectiveLightMap", &removeReflections}};
-
-        // ---- the three 6.1-era defaults this row predates ----
-        //
-        // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
-        // still belongs on faceDiffuseReg.
-        config.swapFaceRegs = false;
-
+        t.texEdits.push_back({"head", "ps-t1", "NonReflectiveLightMap", &removeReflections});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_head_lightmap", IniKeywords::This, "NonReflectiveLightMap", &removeReflections});
         // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
         // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
         // on would delete the modder's call with nothing putting it back.
-        config.removeSrcFixCalls = false;
-
+        // (the mod's own fix calls are kept)
         // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
         // for its target, including with an empty list, and it is keyed by TARGET -- a
         // split's second copy is its own target and needs its own entry.
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}},
+                     {"dress", std::vector<std::string>{}}};
+        // ---- the three 6.1-era defaults this row predates ----
+        //
+        // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
+        // still belongs on GIMIFixer::faceLightMapReg (ps-t0), where a 6.x face binds its light map.
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::keqingOpulent6_1() {
+        using S = GIMIClassicFixer;
         // Remapped onto Keqing -- the direction that SPLITS, and the exact mirror of keqing6_1's
         // merge.
         //
@@ -103,24 +102,23 @@ namespace AGRemapCore {
         // body graph is emitted twice, once carrying Keqing's body index (10824) and once her dress
         // index (48216), both under Keqing's own ib hash. Both copies bind the same textures, which
         // is the point: one mesh is being shown through two of the target's draw calls.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
-
         // 'head' is listed even though it maps to itself: objSplits is all-or-nothing, and an
         // object left out of it is dropped from the remap entirely.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
 
+        // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries that
+        // switch it on.
         // Unlike a merge, a split needs no copyPreamble -- both targets are distinct objects and
         // fit in one .ini file.
 
         // See reflectiveColours above for what this is actually doing. Declared against ps-t1
         // because that is where a lightmap hangs, and against 'head' only: the pure-Python row
         // names the head and nothing else.
-        config.texEdits = {{"head", "ps-t1", "NonReflectiveLightMap", &removeReflections}};
-
-        // moveDrawIndexed stays false: the pure-Python row carries none of the Ib* entries that
-        // switch it on.
-        return makeGIMICharFixer(std::move(config));
+        t.texEdits.push_back({"head", "ps-t1", "NonReflectiveLightMap", &removeReflections});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_head_lightmap", IniKeywords::This, "NonReflectiveLightMap", &removeReflections});
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

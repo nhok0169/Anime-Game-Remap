@@ -126,7 +126,7 @@ class PyTexReplace: public PyResEditMixin<AGRC::TexReplace<std::string, std::str
          * @param resSubType The name of the subtype of the resource, or ``None``
          */
         PyTexReplace(py::object resModObj, py::object texEditor, std::string resType, py::object fixFunc,
-                      const py::object &resSubType);
+                      const py::object &resSubType, std::string modObj = "");
 
         py::object pySelf() const override;
         void buildResModel(const std::string &resType, const std::string &srcPath, const std::string &fixedPath,

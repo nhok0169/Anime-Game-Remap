@@ -46,7 +46,7 @@ namespace AGRemapCore {
      **Free functions, not methods.** Neither :cpp:class:`IfTemplate` nor
      :cpp:class:`IfContentPart` has a ``toStr`` of its own, and that is deliberate: what a
      `section`_ looks like is the caller's business, which is why
-     :cpp:type:`GIMIFixer::SectionToStr` is a callback rather than a virtual. These are the
+     :cpp:type:`MigotoFixer::SectionToStr` is a callback rather than a virtual. These are the
      *default* answer a caller can reach for -- :cpp:func:`IniFixBuilder::defaultFactory` passes
      this one -- not an answer forced on every caller :raw-html:`<br />` :raw-html:`<br />`
 

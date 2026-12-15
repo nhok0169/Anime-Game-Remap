@@ -213,6 +213,21 @@ It is in `model/`, not `model/iftemplate/`: that whole directory is deliberately
 keyword knowledge -- nothing in it includes `constants/IniKeywords.h` -- and this needs
 `IniKeywords::Run` for its run config. `model/IniNamingTools.h` is the neighbour it belongs with.
 
+## A STRUCT HOLDING A CONTEXT IS NOT COPYABLE, AND PYBIND11 WILL NOT BELIEVE IT UNTIL YOU SAY SO (2026-11-15)
+
+`GIMISteps::Run` (gone since 2026-11-17) held an `IniFileFixContext`, whose graph groups are a `std::deque<std::unique_ptr<...>>`. Bound with
+`py::class_<Run>`, it failed to compile deep inside `<xmemory>` (`C2672: 'std::construct_at': no matching overloaded
+function`), because `std::is_copy_constructible<std::deque<std::unique_ptr<T>>>` is TRUE: the deque declares a copy
+constructor whose body cannot compile. pybind11 trusts the trait and instantiates it. **Delete the copy constructor
+and copy assignment of any bound struct that holds such a member**, and construct it in place
+(`std::make_shared<Run>(args...)`, not `make_shared<Run>(Run{...})`, which needs a copy or a move).
+
+Two more from the same session, on MSVC 18 **Community** (the laptop), which code built on the other machine had never met:
+`self.Core::edit(...)` where `self` IS a `Core` (not a subclass) is rejected (`'Core': is not a class or namespace
+name`; write `self.edit(...)` when the class has no trampoline), and a lambda nested inside a binding's lambda in a long
+init function crashed the compiler (`C1001`) on the same line twice -- a named function in an anonymous namespace
+compiles. Neither is memory: the build repeats it.
+
 ## C++ core conventions (`api/src/cpp/core`)
 - `AGRemapCore` has zero Python/pybind11 dependency — it's meant to be usable as a standalone
   C++ library too (`-e core` build mode, see [Building](../Building/CLAUDE.md)). Keep it that
@@ -1318,7 +1333,7 @@ Kirara docs example and **reading the texture it wrote**:
   nothing, and saved the UNEDITED texture --- the face diffuse came out with the source's alpha,
   byte for byte. **Any binding that accepts a Python callable for a `std::function` taking a
   non-const reference has this bug** -- including one whose callable RETURNS such a function, the
-  shape of `GIMIMergeFixerConfig.lightMapEdit`. To prove an edit landed, run it with the filter as a
+  shape of `GIMIComponentFixerConfig.lightMapEdit`. To prove an edit landed, run it with the filter as a
   no-op and compare: the body diffuse averaged 75.4 with a no-op filter and 51.7 with the gamma
   filter, where the broken build gave the same number both times.
 
@@ -2336,6 +2351,8 @@ Two things about it that were got wrong first and are worth not repeating:
 
 ### Overriding a character: the config route first (2026-09-09)
 
+(**Superseded:** all four are gone -- the classic fixer is `GIMIClassicFixer`'s list over a table (2026-11-17) and the classic parser a
+list of edits, `GIMIClassicParser` (2026-11-16), both bound; see Creating Remaps' first two sections. Kept for history.)
 **`GIMICharParserConfig`, `GIMICharFixerConfig`, `makeGIMICharParser` and `makeGIMICharFixer`
 are bound.** For a character of the standard GIMI shape --- drawn objects sharing one `ib` and
 separated by `match_first_index` --- overriding the fix is now a config declaration of about

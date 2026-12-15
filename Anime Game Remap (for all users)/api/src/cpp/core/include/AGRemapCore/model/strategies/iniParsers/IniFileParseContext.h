@@ -41,7 +41,7 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      This is what lets :cpp:func:`IniParseBuilder::defaultFactory` build a real
-     :cpp:class:`GIMIParser` rather than the do-nothing :cpp:class:`BaseIniParser`
+     :cpp:class:`MigotoParser` rather than the do-nothing :cpp:class:`BaseIniParser`
 
      :raw-html:`<br />`
 

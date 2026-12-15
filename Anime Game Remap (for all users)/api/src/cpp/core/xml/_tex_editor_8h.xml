@@ -8,7 +8,6 @@
     <includes refid="_base_tex_editor_8h" local="yes">AGRemapCore/model/strategies/texEditors/BaseTexEditor.h</includes>
     <includedby refid="_g_i_m_i_char_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMICharFixer.h</includedby>
     <includedby refid="_g_i_m_i_component_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h</includedby>
-    <includedby refid="_g_i_m_i_merge_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMIMergeFixer.h</includedby>
     <includedby refid="_lynae_skin_codes_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeSkinCodes.h</includedby>
     <includedby refid="_w_w_m_i_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/WWMIFixer.h</includedby>
     <includedby refid="_remap_tex_resource_8h" local="yes">include/AGRemapCore/model/iniresources/RemapTexResource.h</includedby>

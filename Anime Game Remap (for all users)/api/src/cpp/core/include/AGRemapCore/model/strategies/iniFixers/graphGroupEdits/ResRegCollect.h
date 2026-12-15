@@ -315,10 +315,30 @@ namespace AGRemapCore {
 
              What it is for: a collect configured before the number of groups is known -- eg. in a
              fixer whose edits make copies of the ``.ini`` -- that still builds each resource once
-             for all the groups together. **Default**: ``false``
+             for all the groups together (see \ref resourcesPerGroup for one per group). **Default**: ``false``
              @endrst
              */
             bool everyGroup = false;
+
+            /**
+             * @brief
+             @rst
+             With \ref everyGroup, whether each group builds the resources ITS OWN sections name, into
+             itself, rather than one build of every group's resources together :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             The edit then runs once per group, on the settings \ref everyGroup copies into that group alone,
+             and each resource edit's target graph (its ``resModObj``) keeps its distance from the configured
+             group -- the lowest group \ref srcRegs, \ref extraSrcRegs and \ref srcRegMatches name -- as a
+             target in \ref remaps does. A target that would land before the first group is not built
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             What it is for: copies of an ``.ini`` file that must each declare the resources they bind
+             (3DMigoto reads a resource only from the file that declares it), without declaring the other
+             copies' too. Without \ref everyGroup it does nothing. **Default**: ``false``
+             @endrst
+             */
+            bool resourcesPerGroup = false;
 
             /**
              * @brief One collected reference to the resource
@@ -446,6 +466,8 @@ namespace AGRemapCore {
             GraphSettings takeGraphSettings();
             void putGraphSettings(GraphSettings settings);
             GraphSettings inEveryGroup(const GraphSettings& configured, const GraphGroups& graphGroups) const;
+            static GraphSettings inGroup(GraphSettings settings, std::size_t group);
+            static std::optional<std::size_t> configuredGroup(const GraphSettings& configured);
 
             GraphGroups& remapGraphs(GraphGroups& graphGroups, RemappedGraphs* remappedGraphs);
             void collectResourceNames(const std::string& resSubType, ResEdit& resEdit,

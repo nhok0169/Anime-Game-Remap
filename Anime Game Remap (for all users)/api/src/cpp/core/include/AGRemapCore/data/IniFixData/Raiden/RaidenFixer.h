@@ -26,8 +26,8 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      Split out of :cpp:class:`IniFixBuilderData`'s own translation unit for the same reason
-     :cpp:class:`RaidenParser` is -- a real generator is a fixer subclass plus every edit it owns,
-     where the stub it replaces is one line. :cpp:class:`IniFixBuilderFuncs` still declares the
+     :cpp:class:`RaidenParser` is -- a real generator is a list of named edits, where the stub it
+     replaces is one line. :cpp:class:`IniFixBuilderFuncs` still declares the
      entry point; only the *definition* lives here :raw-html:`<br />` :raw-html:`<br />`
 
      Pair this with :cpp:class:`RaidenParser`: the fixer's mod objects are the ones that parser

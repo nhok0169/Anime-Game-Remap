@@ -54,7 +54,9 @@ from .test_GIMIParser import GIMIParserTest
 from .test_ParseSteps import ParseStepsTest
 from .test_IniBuilders import IniParseBuilderTest, IniFixBuilderTest, IniRemoveBuilderTest
 from .test_StrategyOverrides import StrategyOverridesTest
-from .test_GIMICharBuilders import GIMICharBuildersTest
+from .test_GIMIClassicFixer import GIMIClassicFixerTest
+from .test_GIMIClassicParser import GIMIClassicParserTest, GIMIClassicParserComponentsTest
+from .test_TexFxLayout import TexFxLayoutTest
 from .test_GIMIComponentBuilders import GIMIComponentBuildersTest
 from .test_GIMISectionClassifier import GIMISectionClassifierTest
 from .test_GIMIObjPartFilter import GIMIObjPartFilterTest
@@ -66,11 +68,14 @@ from .test_GraphGroupEdit import GraphGroupEditTest
 from .test_BaseResEdit import BaseResEditTest
 from .test_ResEdits import ResEditsTest
 from .test_HeldResEdits import HeldResEditsTest, HeldTexEditorsTest
+from .test_IbSplitGroupResource import IbSplitGroupResourceTest, ShaderOperandsTest, SkinListTableFieldsTest
+from .test_SplitReaders import SplitReadersTest
 from .test_IniNamingTools import IniNamingToolsTest
 from .test_PythonParity import PythonParityTest
 from .test_ObjectLifetime import ObjectLifetimeTest, IniFileLifetimeTest, GraphKeeperTest
 from .test_GameDataTables import GameDataTablesTest
 from .test_BranchedValues import BranchedValuesTest, ElseConditionTest, TemplateValuesTest
+from .test_CopyGraph import CopyGraphTest
 from .test_ListValue import ListValueTest, IbFileRemapDrawRangeTest, SectionTextTest
 from .test_DownloadData import DownloadDataTest, LoadedInisTest, IniSharedStateTest
 from .test_ResCollects import ResCollectsTest
@@ -170,7 +175,7 @@ from .test_CppTransparencyAdjustFilter import CppTransparencyAdjustFilterTest
 from .test_CppTexFilterOnCppTextureFile import CppTexFilterOnCppTextureFileTest
 from .test_CppInvertAlphaFilter import CppInvertAlphaFilterTest
 from .test_CppMaterialBandRemapFilter import CppMaterialBandRemapFilterTest
-from .test_ChannelFilters import ChannelMapFilterTest, GuidedScaleFilterTest, RegionFilterTest
+from .test_ChannelFilters import ChannelMapFilterTest, CoolGlowFilterTest, GuidedScaleFilterTest, RegionFilterTest
 from .test_WWMIHelpers import WWMIHelpersTest
 from .test_NeuvilletteTemplateOptions import NeuvilletteTemplateOptionsTest
 from .test_InnerLayerOutline import InnerLayerOutlineTest, VGSplitGroupInnerOutlineTest
@@ -187,7 +192,7 @@ __all__ += ["ModTypesTest", "ModTypeTest", "RemapServiceCLITest", "GIMIFixerTest
 __all__ += ["TrieTest", "AlgoTest", "PyWrapAhoCorasickDFATest", "DFATest", "AhoCorasickDFATest", "IniClassifierTest", "IfTemplateTreeTest"]
 __all__ += ["ColourRangeTest", "VersionSetTest", "IntToolsTest", "IfContentPartTest", "IfPredTokenizerTest", "SLR1ParserTest", "IfPredParserTest", "IfPredPartTest", "IfPredLogicGeneratorTest", "IniSectionGraphTest"]
 __all__ += ["ModAssetsTest", "ModDictAssetsTest", "ModMappedAssetsTest", "HashesTest", "IndicesTest", "VertexCountsTest", "VGRemapsTest", "GraphGroupRemapTest", "GraphInheritTest", "GraphRemoveTest", "GraphGroupRemoveTest", "IterGraphGroupEditTest", "GraphRenameTest", "ResRegCollectTest", "GraphCollectTest", "ResGroupCollectTest", "VGComponentSplitTest", "VGSplitGroupResourceTest", "BufReplaceTest", "SympyTokenizerTest", "SympyParserTest"]
-__all__ += ["BaseIniGraphGroupEditTest", "GraphGroupEditTest", "BaseResEditTest", "ResEditsTest", "HeldResEditsTest", "HeldTexEditorsTest", "IniNamingToolsTest", "BranchedValuesTest", "ElseConditionTest", "TemplateValuesTest", "ListValueTest", "IbFileRemapDrawRangeTest", "SectionTextTest", "DownloadDataTest", "LoadedInisTest", "IniSharedStateTest", "ResCollectsTest"]
+__all__ += ["BaseIniGraphGroupEditTest", "GraphGroupEditTest", "BaseResEditTest", "ResEditsTest", "HeldResEditsTest", "HeldTexEditorsTest", "IniNamingToolsTest", "BranchedValuesTest", "ElseConditionTest", "TemplateValuesTest", "CopyGraphTest", "ListValueTest", "IbFileRemapDrawRangeTest", "SectionTextTest", "DownloadDataTest", "LoadedInisTest", "IniSharedStateTest", "ResCollectsTest"]
 __all__ += ["BaseIniGraphEditTest", "RegFillMissingTest"]
 __all__ += ["SympyIfPredGeneratorTest", "CppAhoCorasickDFATest", "CppTrieTest"]
 __all__ += ["ModTypeIdDataTest", "ModTypeTest", "GIBuilderTest", "ModTypeIdTest", "GameTypeIdTest", "GameTypesTest"]
@@ -212,7 +217,9 @@ __all__ += ["IniGraphGroupTest"]
 __all__ += ["BaseIniParserTest", "GIMISectionClassifierTest", "GIMIObjPartFilterTest"]
 __all__ += ["IniParseBuilderTest", "IniFixBuilderTest", "IniRemoveBuilderTest"]
 __all__ += ["StrategyOverridesTest"]
-__all__ += ["GIMICharBuildersTest"]
+__all__ += ["GIMIClassicFixerTest"]
+__all__ += ["GIMIClassicParserTest", "GIMIClassicParserComponentsTest"]
+__all__ += ["TexFxLayoutTest"]
 __all__ += ["GIMIComponentBuildersTest"]
 __all__ += ["BaseIniFixerTest"]
 __all__ += ["NeuvilletteTemplateOptionsTest"]
@@ -224,3 +231,5 @@ __all__ += ["PythonParityTest"]
 __all__ += ["ChannelMapFilterTest", "GuidedScaleFilterTest", "RegionFilterTest", "WWMIHelpersTest"]
 __all__ += ["ObjectLifetimeTest", "IniFileLifetimeTest", "GraphKeeperTest"]
 __all__ += ["GameDataTablesTest"]
+__all__ += ["IbSplitGroupResourceTest", "ShaderOperandsTest", "SkinListTableFieldsTest"]
+__all__ += ["SplitReadersTest"]

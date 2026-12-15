@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/NeuvilletteMelusent/NeuvilletteMelusentParser.h" line="40" column="45" bodyfile="src/data/IniParseData/NeuvilletteMelusent/NeuvilletteMelusentParser.cpp" bodystart="84" bodyend="86"/>
+        <location file="include/AGRemapCore/data/IniParseData/NeuvilletteMelusent/NeuvilletteMelusentParser.h" line="40" column="45" bodyfile="src/data/IniParseData/NeuvilletteMelusent/NeuvilletteMelusentParser.cpp" bodystart="87" bodyend="89"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
 NeuvilletteMelusent&apos;s own ``.ini`` parsers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A skin of FOUR components -- an UNNAMED main mesh (component ``&quot;&quot;``: Head, Body, Dress), a ``Coat``, a
-``Bang`` and an ``Eye`` -- see :cpp:func:`makeGIMIComponentParser`. Pair this with
+``Bang`` and an ``Eye`` -- see :cpp:func:`GIMIClassicParser::componentParser`. Pair this with
 :cpp:class:`NeuvilletteMelusentFixer`
 </verbatim> </para>
     </detaileddescription>

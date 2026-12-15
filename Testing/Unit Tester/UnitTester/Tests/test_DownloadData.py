@@ -164,6 +164,62 @@ class IniSharedStateTest(unittest.TestCase):
             f.write("[Later]\nx = 1\n")
         self.assertNotIn("Later", self._state.file(path).getIfTemplates())
 
+    def test_iniFile_adoptions_copyTheLinkedFilesSectionOfAnObjectThisFileLacks(self):
+        # mod.ini binds the buffers (its own TextureOverrideBody); textures.ini draws the recolour of 22222222
+        ini = FRB.IniFile(self._path("mesh/mod.ini"))
+        ini.sharedState = self._state
+        bindsBuffers = lambda f: "TextureOverrideBody" in f.getIfTemplates()
+        found = ini.adoptions([[("hash", "11111111")], [("hash", "22222222")], []], bindsBuffers)
+        self.assertEqual([index for index, _, _ in found], [1])
+        self.assertEqual(os.path.normcase(found[0][2]), os.path.normcase(self._path("elsewhere/far/textures.ini")))
+        sections, resources = found[0][1]
+        self.assertEqual([name for name, _ in sections], ["TextureOverrideRecolour"])
+        self.assertEqual([name for name, _ in resources], ["ResourceRedRemapRef"])
+
+    def test_iniFile_adoptions_aResourceInAnotherFolderIsNamedFromThisOne(self):
+        ini = FRB.IniFile(self._path("mesh/mod.ini"))
+        ini.sharedState = self._state
+        found = ini.adoptions([[("hash", "22222222")]], lambda f: "TextureOverrideBody" in f.getIfTemplates())
+        resources = dict(found[0][1][1])
+        self.assertEqual(dict(resources["ResourceRedRemapRef"])["filename"], "..\\elsewhere\\far\\Red.dds")
+
+    def test_iniFile_resourceKVPs_ownElsewhereOrNone(self):
+        ini = FRB.IniFile(self._path("mesh/mod.ini"))
+        self.assertEqual(dict(ini.resourceKVPs("ref resourcediffuse"))["filename"], "Diffuse.dds")
+        self.assertEqual(ini.resourceKVPs("ResourceGame", [("ResourceGame", [("filename", "Game.dds"), ("format", "R16")])]),
+                         [("filename", "Game.dds"), ("format", "R16")])
+        self.assertIsNone(ini.resourceKVPs("ResourceNowhere"))
+
+    def test_iniFile_adoptions_nothingWhenThisFileDoesNotBindTheBuffers(self):
+        ini = FRB.IniFile(self._path("mesh/mod.ini"))
+        ini.sharedState = self._state
+        self.assertEqual(ini.adoptions([[("hash", "22222222")]], lambda f: False), [])
+
+    def test_iniFile_givenAway_whatALinkedBufferFileAdopts(self):
+        ini = FRB.IniFile(self._path("elsewhere/far/textures.ini"))
+        ini.sharedState = self._state
+        bindsBuffers = lambda f: "TextureOverrideBody" in f.getIfTemplates()
+        self.assertEqual(ini.givenAway([[("hash", "11111111")], [("hash", " 22222222 ")]], bindsBuffers), [1])
+
+    def test_iniFile_adoptions_aLinkedFileDrawingTheBuffersKeepsItsObjects(self):
+        ini = FRB.IniFile(self._path("mesh/mod.ini"))
+        ini.sharedState = self._state
+        self.assertEqual(ini.adoptions([[("hash", "22222222")]], lambda f: True), [])
+
+    def test_iniFile_givenAway_isExactlyWhatALinkedFilesAdoptionsTake(self):
+        ini = FRB.IniFile(self._path("elsewhere/far/textures.ini"))
+        ini.sharedState = self._state
+        # mod.ini binds the buffers but already carries 11111111 -- so it adopts only 22222222
+        bindsBuffers = lambda f: "TextureOverrideBody" in f.getIfTemplates()
+        identities = [[("hash", "11111111")], [("hash", "22222222")]]
+        adopter = FRB.IniFile(self._path("mesh/mod.ini"))
+        adopter.sharedState = self._state
+        adopted = [i for i, _, _ in adopter.adoptions(identities, bindsBuffers)]
+        self.assertEqual(adopted, [1])
+        self.assertEqual(ini.givenAway(identities, bindsBuffers), adopted)
+        # nothing that draws the buffers: nothing given away
+        self.assertEqual(ini.givenAway(identities, lambda f: False), [])
+
     def test_iniFile_linkedInis_throughItsSharedState(self):
         ini = FRB.IniFile(self._path("elsewhere/far/textures.ini"))
         self.assertEqual(ini.linkedInis(), [])

@@ -43,46 +43,48 @@ NN_FIX = "CommandList\\global\\ORFix\\NNFix"
 TN_0 = "CommandList\\TexFx\\TN.0"
 
 
+def standardParser(standard: "FRB.GIMIClassicParser.Table") -> "FRB.CppIniParseFactory":
+    """The parser of the classic GIMI character shape, as the compiled rows build it"""
+    return FRB.GIMIClassicParser.parser(standard)
+
+
 def parserConfig():
     """What GanyuTwilight's .ini file looks like."""
-    config = FRB.GIMICharParserConfig()
+    config = FRB.GIMIClassicParser.Table()
     config.modTypeId = modTypeOf(MOD).modTypeId
     config.drawnObjs = OBJS
-    config.downloadCharFolder = MOD
-    config.downloadVersionFolder = "4_4"
-    config.downloadPrefix = MOD
+    config.folder = MOD
+    config.version = "4_4"
+    config.prefix = MOD
 
     # Per character, and worth checking rather than copying -- Amber and Mona are 12.
     config.texcoordStride = 20
     return config
 
 
-def fixerConfig():
-    """What her fix does differently. Remapped onto Ganyu, the direction that LOSES a normal map.
+def fixer():
+    """Her fix, as the classic list over a table. Remapped onto Ganyu, the direction that LOSES a normal map.
 
     GanyuTwilight is a 4.4-era model: ps-t0 normal map, ps-t1 diffuse, ps-t2 lightmap. Ganyu predates
     that and reads ps-t0 diffuse, ps-t1 lightmap. So the normal map goes and the other two slide down
-    a slot -- both renames in ONE entry, or ps-t1 -> ps-t0 gets re-read as the input to ps-t2 -> ps-t1.
+    a slot -- both renames in ONE rule list, or ps-t1 -> ps-t0 gets re-read as the input to ps-t2 -> ps-t1.
     """
-    config = FRB.GIMICharFixerConfig()
-    config.drawnObjs = OBJS
-
+    F = FRB.GIMIClassicFixer
+    t = F.Table()
+    t.splits = F.oneToOne(OBJS)
     # The head's normal map goes, along with the reflection resources and the shared IB reference.
-    config.objRegRemovals = [(obj, (["ps-t0"] if (obj == "head") else [])
-                                   + ["ResourceRef" + obj.capitalize() + "Diffuse",
-                                      "ResourceRef" + obj.capitalize() + "LightMap", "$CharacterIB"])
-                             for obj in OBJS]
-
-    config.objRegRemaps = [("head", [("ps-t1", ["ps-t0"]), ("ps-t2", ["ps-t1"])])]
-
+    t.removeRegs = [(obj, (["ps-t0"] if (obj == "head") else [])
+                          + ["ResourceRef" + obj.capitalize() + "Diffuse",
+                             "ResourceRef" + obj.capitalize() + "LightMap", "$CharacterIB"])
+                    for obj in OBJS]
+    # The mod's own ORFix / NNFix calls go, and its TexFx call the fix issues again below.
+    t.removeFixCallPaths = [TN_0]
+    t.remapRegs = [("head", [("ps-t1", ["ps-t0"]), ("ps-t2", ["ps-t1"])])]
     # NNFix rather than ORFix on the head, because the target has no normal map -- ORFix is the
     # normal-map one. TexFx is re-issued alongside it, naming ps-t0 as the diffuse's home now that
     # the shift has put it there. body and dress are not listed, so they take the default: NNFix.
-    config.objFixCalls = [("head", [NN_FIX, TN_0])]
-
-    # The shared drawindexed comes off ("", "ib") and is re-issued per drawn object.
-    config.moveDrawIndexed = True
-    return config
+    t.fixCalls = [("head", [NN_FIX, TN_0])]
+    return F.fixer(t)
 
 
 _modTypes = {}
@@ -105,8 +107,8 @@ def runFix(folder, override):
     FRB.CppStrategyOverrides.clear()
 
     if (override):
-        FRB.CppStrategyOverrides.setParser(MOD, FRB.makeGIMICharParser(parserConfig()))
-        FRB.CppStrategyOverrides.setFixer(MOD, TARGET, FRB.makeGIMICharFixer(fixerConfig()))
+        FRB.CppStrategyOverrides.setParser(MOD, standardParser(parserConfig()))
+        FRB.CppStrategyOverrides.setFixer(MOD, TARGET, fixer())
 
     service = FRB.RemapService(path = folder, keepBackups = False)
     service.fix()

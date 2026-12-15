@@ -27,7 +27,7 @@ namespace AGRemapCore {
 
      A ``Body`` (draw slots ``A`` and ``B``), a ``Bang`` and an ``Eye``, each with its own buffers
      and its own vertex-group index space -- the YelanTranquil shape. See
-     :cpp:func:`makeGIMIComponentParser`. Pair this with :cpp:class:`BennettAdventureFixer`
+     :cpp:func:`GIMIClassicParser::componentParser`. Pair this with :cpp:class:`BennettAdventureFixer`
      @endrst
      */
     class BennettAdventureParser {

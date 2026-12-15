@@ -26,7 +26,19 @@ Per character, one folder each:
                    behind a `$color` toggle with an `else` branch
   <Name>RecolourOwn the same recolour inside the mesh's own `.ini`
   <Name>Split      the identity with its last object's section and resources in a sibling `Side.ini`, which the
-                   file binding the buffers adopts (only when that mesh has more than one object)
+                   file binding the buffers adopts (when that mesh has more than one object, or -- a skin -- is the last
+                   component, whose buffers stay in the main file)
+  <Name>SplitLinked the same, with `Side.ini` LINKED to the main file (it declares the main file's position buffer,
+                   so the two name one resource file) and drawing its object through a `run =` command list --
+                   the shape a linked sibling's adoption and give-away actually run on
+  <Name>SplitKept  the same, with the main file naming the side's command list too, so nothing is adopted: the side,
+                   linked and binding none of the buffers, draws its object itself
+  <Name>Face       the identity with a pre-6.x face: its diffuse, by texture hash, bound at ps-t0 alone
+  <Name>TexFx      the identity with its first textured object calling TexFx's transparency on its diffuse
+  <Name>NoDiffuse  the identity with its first textured object's diffuse left out (a light map with no guide when
+                   nothing is downloaded)
+  <Name>Plain      the identity bound in the plain layout (diffuse ps-t0, light map ps-t1), the light map's resource
+                   named after no role
 
 None of these is a real mod, and none replaces one: they cover the STRUCTURAL axes (branches, ranges, widths,
 absences) on every character at once, which is what a change to the templates' shared code moves. `--list`
@@ -83,6 +95,10 @@ class Part:
                            if m and not any(m.group(1).startswith(c) for c in notObjs))
         if indices:
             self.objs.sort(key = lambda o: int(indices.get(o.lower(), "0")))
+        else:
+            # a skin's slots have no IndexData rows: in the game's draw order, which is the order of their vertices (a
+            # dump lays a mesh's vertices out draw by draw) -- an unnamed main mesh draws its Head before its Body
+            self.objs.sort(key = lambda o: (self.firstVertex(folder, prefix + o + ".ib"), o))
         self.first, at = {}, 0
         for o in self.objs:
             self.first[o] = at
@@ -91,6 +107,12 @@ class Part:
         self.vertices = os.path.getsize(pos) // 40 if os.path.isfile(pos) else 0
         self.texStride = (os.path.getsize(os.path.join(folder, prefix + "Texcoord.buf")) // self.vertices
                           if self.vertices else 20)
+
+    @staticmethod
+    def firstVertex(folder, ib):
+        data = array.array("I")
+        data.frombytes(open(os.path.join(folder, ib), "rb").read())
+        return min(data) if data else 0
 
     def textures(self, o):
         roles = SkinRoles if any(os.path.isfile(os.path.join(self.folder, self.prefix + x + "NormalMap.dds")) for x in self.objs) else Roles
@@ -227,6 +249,101 @@ def split(ps):
     return main, side
 
 
+def splitLinked(ps):
+    """split(), with the side file linked to the main one and its object drawn through a command list"""
+    main, _side = split(ps)
+    p = ps[-1]
+    o = p.objs[-1]
+    body = objSection(p, o)
+    head, rest = body[:3], [line for line in body[3:] if line]
+    side = head + ["run = CommandList%s%sSide" % (p.prefix, o), "", "[CommandList%s%sSide]" % (p.prefix, o)] + rest + [""]
+    side += ["[Resource%s%sIB]" % (p.prefix, o), "type = Buffer", "format = DXGI_FORMAT_R32_UINT",
+             "filename = %s%s.ib" % (p.prefix, o), ""]
+    for role, _ in p.textures(o):
+        side += ["[Resource%s%s%s]" % (p.prefix, o, role), "filename = %s%s%s.dds" % (p.prefix, o, role), ""]
+    side += ["[Resource%sPosition]" % p.prefix, "type = Buffer", "stride = 40", "filename = %sPosition.buf" % p.prefix, ""]
+    return main, side
+
+
+def splitKept(ps):
+    """splitLinked(), with the main file naming the side's command list too: a graph one of whose sections the adopter
+    names is not adopted (IniFile.adoptions), so the side keeps drawing its object -- linked, binding none of the buffers"""
+    main, side = splitLinked(ps)
+    p = ps[-1]
+    return main + ["[CommandList%s%sSide]" % (p.prefix, p.objs[-1]), ""], side
+
+
+def face(ps):
+    """the identity with a pre-6.x face: the face's diffuse, by its texture hash, bound at ps-t0 alone"""
+    h = next((p.hashes["tex_face_diffuse"] for p in ps if "tex_face_diffuse" in p.hashes), None)
+    if h is None:
+        return None
+    name = re.sub(r"(Body|Bang|Eye|Main)$", "", ps[0].prefix)
+    file = name + "FaceDiffuse.dds"
+    if not os.path.isfile(os.path.join(ps[0].folder, file)):
+        return None
+    return identity(ps) + ["[TextureOverride%sFace]" % name, "hash = " + h, "ps-t0 = Resource%sFaceDiffuse" % name, "",
+                           "[Resource%sFaceDiffuse]" % name, "filename = " + file, ""]
+
+
+def firstTextured(ps):
+    """the first object binding a diffuse: (part, object, its textures)"""
+    for p in ps:
+        for o in p.objs:
+            if any(role == "Diffuse" for role, _ in p.textures(o)):
+                return p, o, p.textures(o)
+    return None
+
+
+def texFx(ps):
+    """the identity with the first textured object calling TexFx's transparency on its diffuse (ps-t69 bound, the
+    sub-command for the register the diffuse sits at)"""
+    p, o, roles = firstTextured(ps)
+    reg = dict(roles)["Diffuse"]
+    out, inside = [], False
+    for line in identity(ps):
+        if line.startswith("["):
+            inside = line == "[TextureOverride%s%s]" % (p.prefix, o)
+        if inside and line == "drawindexed = auto":
+            out += ["ps-t69 = Resource%s%sDiffuse" % (p.prefix, o), "run = CommandList\\TexFx\\TN.%s" % reg[-1]]
+        out.append(line)
+    return out
+
+
+def noDiffuse(ps):
+    """the identity with the first textured object's diffuse left out (its light map kept): a band move with no guide
+    where the diffuse is not downloaded"""
+    p, o, _ = firstTextured(ps)
+    drop = "Resource%s%sDiffuse" % (p.prefix, o)
+    out, skip = [], False
+    for line in identity(ps):
+        if line.startswith("["):
+            skip = line == "[%s]" % drop
+        if skip or line.endswith("= " + drop):
+            continue
+        out.append(line)
+    return out
+
+
+def plain(ps):
+    """the identity bound in the PLAIN layout (diffuse ps-t0, light map ps-t1, no normal map), the light map's resource
+    named after no role: its diffuse's name says the layout, and its names cannot be believed"""
+    out, skip = [], False
+    for line in identity(ps):
+        if line.startswith("["):
+            skip = line.endswith("NormalMap]")
+        m = re.match(r"(ps-t\d+) = (Resource\w+?)(NormalMap|Diffuse|LightMap)$", line)
+        if skip or (m and m.group(3) == "NormalMap"):
+            continue
+        if m:
+            line = "%s = %s%s" % ({"Diffuse": "ps-t0", "LightMap": "ps-t1"}[m.group(3)], m.group(2),
+                                  "Diffuse" if m.group(3) == "Diffuse" else "Tex")
+        elif line.startswith("[Resource") and line.endswith("LightMap]"):
+            line = line[:-len("LightMap]")] + "Tex]"
+        out.append(line)
+    return out
+
+
 def identity(ps, dropLast = False):
     ps = ps[:-1] if dropLast and len(ps) > 1 else ps
     lines = []
@@ -348,11 +465,27 @@ def build(name, root):
         out = os.path.join(root, name + "RecolourOwn")
         write(out, name, folder, mesh + recolour(ps), ps)
         made.append(out)
-    if len(ps[-1].objs) > 1:
+    if len(ps[-1].objs) > 1 or len(ps) > 1:
         main, side = split(ps)
         out = os.path.join(root, name + "Split")
         write(out, name, folder, main, ps, siblings = {"Side.ini": side})
         made.append(out)
+        main, side = splitLinked(ps)
+        out = os.path.join(root, name + "SplitLinked")
+        write(out, name, folder, main, ps, siblings = {"Side.ini": side})
+        made.append(out)
+        main, side = splitKept(ps)
+        out = os.path.join(root, name + "SplitKept")
+        write(out, name, folder, main, ps, siblings = {"Side.ini": side})
+        made.append(out)
+    shapes = [("Face", face(ps))]
+    if firstTextured(ps) is not None:
+        shapes += [("TexFx", texFx(ps)), ("NoDiffuse", noDiffuse(ps)), ("Plain", plain(ps))]
+    for suffix, lines in shapes:
+        if lines is not None:
+            out = os.path.join(root, name + suffix)
+            write(out, name, folder, lines, ps)
+            made.append(out)
     return made, "%d folders, %s" % (len(made), " + ".join("%s(%s)" % (p.prefix, ",".join(p.objs)) for p in ps))
 
 

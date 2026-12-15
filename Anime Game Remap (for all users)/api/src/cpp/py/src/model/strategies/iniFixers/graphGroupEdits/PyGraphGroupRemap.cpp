@@ -14,9 +14,12 @@
 #include "PyGraphGroupRemap.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
+
+#include <pybind11/stl.h>
 
 
 namespace {
@@ -62,9 +65,9 @@ namespace {
         return parsed;
     }
 
-    py::dict remapToPy(const PyGraphGroupRemap &edit) {
+    py::dict remapToPy(const PyGraphGroupRemap::RemapList &remap) {
         py::dict result;
-        for (const auto &[from, targets] : edit.remap) {
+        for (const auto &[from, targets] : remap) {
             py::list given;
             for (const PyGraphGroupRemap::RemapTarget &target : targets) {
                 py::tuple id = graphIdToPy(target.id);
@@ -103,22 +106,57 @@ remap: Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], List[Union[Tuple[:c
         #. An optional rename function if the tuple has 4 values. The rename function takes in the old name of the `section`_
         #. An optional flag, the 5th value: ``True`` makes the target a copy in EVERY group there is, once
            every other target has made the groups it makes
+
+onlyWhen: :class:`str`
+    See :attr:`BaseIniPartEdit.onlyWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+onlyWhenKey: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseIniPartEdit.onlyWhenKey` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
     // py::init(factory) rather than py::init<py::object>(): the core class owns std::function
     // members, and a factory returning a unique_ptr avoids ever needing to move-construct the
     // class itself -- see PyRegAdd.cpp's identical note.
-    cls.def(py::init([](py::object remap) {
-        return std::make_unique<PyGraphGroupRemap>(parseRemap(remap));
-    }), py::arg("remap"));
+    cls.def(py::init([](py::object remap, std::string onlyWhen, std::optional<std::pair<std::string, std::string>> onlyWhenKey) {
+        auto edit = std::make_unique<PyGraphGroupRemap>(parseRemap(remap));
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
+        return edit;
+    }), py::arg("remap"), py::arg("onlyWhen") = std::string(), py::arg("onlyWhenKey") = py::none());
 
     cls.def_property("remap", [](const PyGraphGroupRemap &self) {
-        return remapToPy(self);
+        return remapToPy(self.remap);
     }, [](PyGraphGroupRemap &self, py::object remap) {
         self.remap = parseRemap(remap);
     }, py::doc(R"doc(
 Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], List[Union[Tuple[:class:`int`, :class:`str`, :class:`str`], Tuple[:class:`int`, :class:`str`, :class:`str`, Callable[[:class:`str`], :class:`str`]]]]]:
 The remap for the graphs
+    )doc"));
+
+    cls.def_static("copies", [](const std::vector<std::pair<PyGraphGroupRemap::ModObj, PyGraphGroupRemap::ModObj>> &claims) {
+        return remapToPy(PyGraphGroupRemap::copies(claims));
+    }, py::arg("claims"), py::doc(R"doc(
+The :attr:`remap` of a map of mod objects onto other mod objects, where several sources onto ONE target are drawn from
+copies of the .ini: the k-th claim of a target object (counting from 0, in the order of 'claims') goes to .ini group k
+-- the first the .ini file itself, each later one a copy (see :meth:`remapGraphs` on a target past the last group)
+:raw-html:`<br />` :raw-html:`<br />`
+
+Every source is read from group 0. A source with several claims (one object split onto several) gets one target per
+claim, in the order of 'claims', and the sources are in the order of their first claim
+
+Parameters
+----------
+claims: List[Tuple[Tuple[:class:`str`, :class:`str`], Tuple[:class:`str`, :class:`str`]]]
+    The ``(source mod object, target mod object)`` claims, in order
+
+Returns
+-------
+Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], List[Tuple[:class:`int`, :class:`str`, :class:`str`]]]
+    The remap: each source's ``(0, *source)`` -> its ``(k, *target)``\ s
     )doc"));
 
     cls.def_static("copyGraph", [](py::object fromGraph, const py::object &modObj, const py::object &newModObj,

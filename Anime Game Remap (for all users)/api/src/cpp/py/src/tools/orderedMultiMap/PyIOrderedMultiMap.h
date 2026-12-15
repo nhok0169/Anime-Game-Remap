@@ -212,6 +212,14 @@ using PyIniIOrderedMultiMap = AGRC::IOrderedMultiMap<std::string, std::string>;
 std::vector<std::pair<std::string, PyIniIOrderedMultiMap::KeyRemapValue>> parseIniKeyRemap(const py::dict &keyRemap);
 
 /**
+ @rst
+ The inverse of :cpp:func:`parseIniKeyRemap` for one value: a ``.ini`` remap rule as Python reads it -- a list of keys and
+ ``RemappedKeyData``, or a ``KeyRemapData`` -- whose predicates read the key and value as strings
+ @endrst
+ */
+py::object iniKeyRemapValueToPy(const PyIniIOrderedMultiMap::KeyRemapValue &value);
+
+/**
  * @copydoc parseIniKeyRemap
  */
 std::vector<std::pair<std::string, PyIniIOrderedMultiMap::ReplaceSpec>> parseIniReplaceVals(const py::dict &newVals);

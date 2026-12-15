@@ -643,7 +643,7 @@ List[:class:`IfContentPart`]
                 // The same rule as core's renderIfContentPart: an empty value is a line that had no
                 // '=' when it was read (3dmigoto's `local $var`), written back as it came in. A
                 // Python-built fixer renders through THIS path, not core's -- see makeFixerConfig
-                // in PyGIMIFixer.cpp -- which is how the first WWMI fix came out with
+                // in PyMigotoFixer.cpp -- which is how the first WWMI fix came out with
                 // `local $state_id_0 = ` while core already had the rule (2026-09-19).
                 const std::string value = py::str(entries[i].second).cast<std::string>();
                 if (!value.empty()) {

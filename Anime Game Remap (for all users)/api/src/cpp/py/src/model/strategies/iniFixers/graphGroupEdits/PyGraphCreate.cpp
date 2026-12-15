@@ -46,6 +46,16 @@ void PyGraphCreate::refresh() {
         graph = graphOfResult.is_none() ? nullptr : graphOfResult.cast<PyIniSectionGraph*>();
     }
 
+    // plain sections: a list, or a callable asked for one when the edit runs
+    plainSections = nullptr;
+    if (plainSectionsObj && !plainSectionsObj.is_none()) {
+        plainSections = [this]() {
+            py::gil_scoped_acquire gil;
+            py::object result = PyCallable_Check(plainSectionsObj.ptr()) ? plainSectionsObj() : plainSectionsObj;
+            return result.is_none() ? PlainSections{} : result.cast<PlainSections>();
+        };
+    }
+
     // unset (a null handle until the property is assigned) or None: no graph is built from sections
     if (!sectionsOfObj || sectionsOfObj.is_none()) {
         sectionsOf = nullptr;
@@ -119,20 +129,47 @@ newPartIds: :class:`bool`
 
     // every setting of the edit can be given here, as the property of the same name
     cls.def(py::init([](py::object graphId, py::object graph, bool minimal, bool newPartIds, py::object sectionsOf,
-                        AGRC::Z3Context* z3, py::object onlyWith, py::object onlyWithout, bool append) {
+                        AGRC::Z3Context* z3, py::object onlyWith, py::object onlyWithout, bool append, std::string onlyWhen,
+                        std::optional<std::pair<std::string, std::string>> onlyWhenKey, py::object plainSections) {
         auto edit = std::make_unique<PyGraphCreate>(std::move(graphId), std::move(graph), minimal, newPartIds);
         edit->z3 = z3;
         edit->append = append;
+        edit->onlyWhen = std::move(onlyWhen);
+        edit->onlyWhenKey = std::move(onlyWhenKey);
         edit->onlyWith = PyIniGraphGroups::modObjsFromPy(onlyWith);
         edit->onlyWithout = PyIniGraphGroups::modObjsFromPy(onlyWithout);
-        if (!sectionsOf.is_none()) {
+        if (!sectionsOf.is_none() || !plainSections.is_none()) {
             edit->sectionsOfObj = std::move(sectionsOf);
+            edit->plainSectionsObj = std::move(plainSections);
             edit->refresh();
         }
         return edit;
     }), py::arg("graphId"), py::arg("graph") = py::none(), py::arg("minimal") = true, py::arg("newPartIds") = true,
         py::arg("sectionsOf") = py::none(), py::arg("z3") = nullptr, py::arg("onlyWith") = py::none(),
-        py::arg("onlyWithout") = py::none(), py::arg("append") = false, py::keep_alive<1, 7>());
+        py::arg("onlyWithout") = py::none(), py::arg("append") = false, py::arg("onlyWhen") = std::string(),
+        py::arg("onlyWhenKey") = py::none(), py::arg("plainSections") = py::none(), py::keep_alive<1, 7>());
+
+    cls.def_property("plainSections", [](const PyGraphCreate &self) {
+        return self.plainSectionsObj ? self.plainSectionsObj : py::none();
+    }, [](PyGraphCreate &self, py::object plainSections) {
+        self.plainSectionsObj = std::move(plainSections);
+        self.refresh();
+    }, py::doc(R"doc(
+Optional[Union[List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]], Callable[[], List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]]]]]: `Sections`_ of plain `KVPs`_ (no ``if``), each ``(name, KVPs)`` --- or a callable asked for them when the edit runs :raw-html:`<br />` :raw-html:`<br />`
+
+Set, the edit builds them into a graph and adds it to the group of :attr:`graphId`'s .ini index (appending that group
+when it is the one past the end), instead of adding :attr:`graph`: eg. a section the fix invents for an object, or one
+withdrawing a request. A section of a name given twice is written once, the first; no sections add nothing. Takes precedence
+over :attr:`sectionsOf`, which is unused while this is set. **Default**: ``None``
+
+:example:
+
+.. code-block:: python
+
+    guard = FRB.GraphCreate((0, "", "headTexFxGuard"), z3 = z3,
+                            plainSections = [("TextureOverrideHeadTexFxGuard", [("hash", ib), ("match_first_index", "0"),
+                                                                                 (FRB.IniKeywords.TexFxUseDefaultShader, "-1")])])
+    )doc"));
 
     cls.def_property("graphId", [](const PyGraphCreate &self) {
         return self.graphIdObj;
@@ -176,7 +213,7 @@ out as a graph in each group -- a fixer's own sections into its file and every c
     )doc"));
 
     cls.def_readwrite("append", &PyGraphCreate::append, py::doc(R"doc(
-:class:`bool`: Whether a graph built from :attr:`sectionsOf` is ADDED TO the graph already under :attr:`graphId`'s object in
+:class:`bool`: Whether a graph built from :attr:`plainSections` or :attr:`sectionsOf` is ADDED TO the graph already under :attr:`graphId`'s object in
 that group (its `sections`_ first, then these) rather than replacing it -- so several edits, each named for what it writes,
 can write one graph between them. **Default**: ``False``
     )doc"));

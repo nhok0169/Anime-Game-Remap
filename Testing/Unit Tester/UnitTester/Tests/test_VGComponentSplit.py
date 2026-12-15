@@ -95,6 +95,16 @@ class VGComponentSplitTest(BaseUnitTest):
         self.assertEqual(len(body.keptTriangleIds[0]), body.stats.trianglesKept[0])
         self.assertEqual(len(bang.keptTriangleIds[0]), bang.stats.trianglesKept[0])
 
+    def test_triangleNamingAVertexPastTheBlend_isDropped(self):
+        # An index buffer of another mesh than the blend's (a game blend downloaded beside the mod's own ib) names vertices
+        # the blend does not have: such a triangle is no triangle of the split, whatever its other corners say
+        split = FRB.VGComponentSplit(Weights, Indices, [[[0, 1, 2], [1, 2, 7]]], makeSpecs())
+        body = split.split("Body")
+
+        self.assertEqual(body.ibs, [[[0, 1, 2]]])
+        self.assertEqual(body.keptTriangleIds, [[0]])
+        self.assertEqual(body.stats.trianglesDropped, [1])
+
     # ================ seams between two cut components ================
 
     # A strip of four triangles over six vertices: 0-1 wholly on the Main's group 0, 4-5 wholly on the Coat's
@@ -441,6 +451,31 @@ class VGSplitGroupResourceTest(BaseUnitTest):
         group = self._makeGroup("Body", ibPaths = [])
         self.assertTrue(group.fix())
         self.assertEqual(len(self._read("HeadFixed.ib")), 2 * 12)
+
+    def test_split_theFixsSplitWithoutWritingIt(self):
+        split = FRB.VGComponentSplit(Weights, Indices, Ibs, makeSpecs())
+        for component in ["Body", "Bang"]:
+            expected = split.split(component)
+            got = self._makeGroup(component).split()
+            self.assertEqual(got.stats.keptVertices, expected.stats.keptVertices)
+            self.assertEqual(got.keptTriangleIds, expected.keptTriangleIds)
+            self.assertEqual(got.ibs, expected.ibs)
+            self.assertFalse(os.path.exists(os.path.join(self._folder, "BlendFixed.buf")))
+
+        # the group's ib members when it is given no paths: only the head's ib, as test_fix_ibPathsDefaultToTheGroupsOwnMembers
+        self.assertEqual(len(self._makeGroup("Body", ibPaths = []).split().keptTriangleIds), 1)
+
+        # a 16-bit index buffer at its declared width
+        with open(os.path.join(self._folder, "Head16.ib"), "wb") as f:
+            f.write(b"".join(struct.pack("<3H", *tri) for tri in Ibs[0]))
+        group = self._makeGroup("Body", ibPaths = [os.path.join(self._folder, "Head16.ib"), os.path.join(self._folder, "Body.ib")])
+        group.ibBytesPerIndex = {os.path.join(self._folder, "Head16.ib"): 2}
+        self.assertEqual(group.split().ibs, split.split("Body").ibs)
+
+        # no blend member, or one whose file is missing: nothing to split
+        self.assertIsNone(FRB.VGSplitGroupResource("group", component = "Body", specs = makeSpecs()).split())
+        os.remove(os.path.join(self._folder, "Blend.buf"))
+        self.assertIsNone(self._makeGroup("Body").split())
 
     def test_fix_noBlendMember_raises(self):
         group = FRB.VGSplitGroupResource("group", component = "Body", specs = makeSpecs())

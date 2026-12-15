@@ -171,6 +171,11 @@ addNewKVPs: :class:`bool`
     Whether to add new `KVPs`_ if the register keys do not exist in the :class:`IfContentPart` :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``False``
+
+fromVariables: Optional[Dict[:class:`str`, :class:`str`]]
+    See :attr:`fromVariables` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc");
 
     py::class_<PyFromOldVal, py::smart_holder>(m, "FromOldVal", R"doc(
@@ -209,9 +214,34 @@ Callable[[:class:`str`, Optional[:class:`ModType`]], :class:`str`]: The callable
 ``producer(oldValue, modType)``
         )doc"));
 
-    cls.def(py::init([](py::object vals, bool addNewKVPs) {
-        return std::make_unique<PyRegNewVals>(parseNewVals(vals), addNewKVPs);
-    }), py::arg("vals"), py::arg("addNewKVPs") = false);
+    cls.def(py::init([](py::object vals, bool addNewKVPs, py::object fromVariables) {
+        auto edit = std::make_unique<PyRegNewVals>(parseNewVals(vals), addNewKVPs);
+        if (!fromVariables.is_none()) {
+            for (auto item : fromVariables.cast<py::dict>()) {
+                edit->fromVariables.emplace_back(py::str(item.first).cast<std::string>(), py::str(item.second).cast<std::string>());
+            }
+        }
+        return edit;
+    }), py::arg("vals"), py::arg("addNewKVPs") = false, py::arg("fromVariables") = py::none());
+
+    cls.def_property("fromVariables", [](const PyRegNewVals &self) {
+        py::dict result;
+        for (const auto &[key, name] : self.fromVariables) {
+            result[py::str(key)] = name;
+        }
+        return result;
+    }, [](PyRegNewVals &self, py::object fromVariables) {
+        self.fromVariables.clear();
+        if (!fromVariables.is_none()) {
+            for (auto item : fromVariables.cast<py::dict>()) {
+                self.fromVariables.emplace_back(py::str(item.first).cast<std::string>(), py::str(item.second).cast<std::string>());
+            }
+        }
+    }, py::doc(R"doc(
+Dict[:class:`str`, :class:`str`]: Keys whose new value is the variable of the given name, as text
+(:meth:`GraphEditVariables.text`), read from the list the edit runs in -- a parser's or a fixer's parse data -- in place
+of, or besides, the key's entry in :attr:`vals`. A variable that does not exist leaves its key to :attr:`vals`
+    )doc"));
 
     cls.def_property("vals", [](const PyRegNewVals &self) {
         return newValsToPy(self);

@@ -65,7 +65,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              A parser's graphs and the sections it placed in each, in the parser's order: the shape of
-             :cpp:func:`GIMIParser::sectionTargets` as a list
+             :cpp:func:`MigotoParser::sectionTargets` as a list
              @endrst
              */
             using SectionTargets = std::vector<std::pair<ModObj, std::vector<std::string>>>;
@@ -76,7 +76,7 @@ namespace AGRemapCore {
              A parser's graphs and their sections as a #SectionTargets list, in the order 'targets' gives them
              @endrst
              *
-             * @tparam Targets A map of a mod object to its sections, such as :cpp:func:`GIMIParser::sectionTargets`
+             * @tparam Targets A map of a mod object to its sections, such as :cpp:func:`MigotoParser::sectionTargets`
              *
              * @param targets The graphs and their sections
              *
@@ -214,50 +214,6 @@ namespace AGRemapCore {
              * @param remappable Whether the file carries anything to remap
              */
             void setRemappableContent(bool remappable);
-
-            /**
-             * @brief
-             @rst
-             Whether the ``.ini`` file is a RECOLOUR and nothing else: it draws none of the
-             character's mesh, no other ``.ini`` file beside it does, and it overrides a texture of the
-             character that the target does not draw. Its whole model then comes from downloads, with
-             the mod's textures bound in place of the downloaded ones -- so a fixer that reads the
-             mod's buffers while it is being built has to fetch those downloads first
-             :raw-html:`<br />` :raw-html:`<br />`
-             **Default**: ``false``
-             @endrst
-             */
-            bool isRecolourOnly() const;
-
-            /**
-             * @brief Sets #isRecolourOnly
-             *
-             * @param recolourOnly Whether the file is a recolour and nothing else
-             */
-            void setRecolourOnly(bool recolourOnly);
-
-            /**
-             * @brief
-             @rst
-             `Sections`_ a fix writes into every ``.ini`` file it generates, so a SIBLING's toggle keeps
-             working there: a ``[Constants]`` declaring a copy of each variable a carried recolour's
-             condition reads, and a copy of each sibling ``[Key...]`` section that cycles one, both
-             under the copy's name :raw-html:`<br />` :raw-html:`<br />`
-
-             A file with no ``namespace =`` is named after its PATH, so a variable of one ``.ini``
-             cannot be read from another. The copy is driven by the same key under the same
-             condition, so the two keep in step :raw-html:`<br />` :raw-html:`<br />`
-             **Default**: empty -- nothing to carry
-             @endrst
-             */
-            const std::string& carriedSections() const;
-
-            /**
-             * @brief Sets #carriedSections
-             *
-             * @param sections The `sections`_, as ``.ini`` text
-             */
-            void setCarriedSections(std::string sections);
 
             /**
              * @brief
@@ -730,7 +686,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              The variables of the parse: what the parser's edits save for later ones to read. Each
-             :cpp:class:`GraphCollect` files its rows in the variable named after it (a list of
+             :cpp:class:`GraphCollect` files its rows in the variable its :cpp:member:`GraphCollect::into` names (a list of
              :cpp:type:`CollectedRow`, read by #collected), and a :cpp:class:`GraphVarApply` makes a variable from
              others. Asking for them runs the steps deferred to the first ask, like every other read of this data
              @endrst
@@ -745,30 +701,30 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The rows of the :cpp:class:`GraphCollect` named 'name' among the parser's
-             :cpp:member:`GIMIParser::commandEdits`, in the order it collected them: the variable of that name (see
+             The rows of the :cpp:class:`GraphCollect` filing into 'name' in a parser's or a fixer's list, in the
+             order it collected them: the variable of that name (see
              #variables). Empty for a name nothing filed, or a variable holding another type
 
              .. warning::
                 The rows describe the graphs as they were when the collect ran (see :cpp:class:`GraphCollect`).
-                A collect among deferred :cpp:member:`GIMIParser::commandEdits` runs on the FIRST ask of this data, so
+                A collect among deferred :cpp:member:`MigotoParser::commandEdits` runs on the FIRST ask of this data, so
                 that first ask has to come before any edit to the graphs it reads: a fixer asks in its constructor,
                 before its edits run. Asked first after an edit, the rows are read from the edited graphs
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              */
             const std::vector<CollectedRow>& collected(const std::string& name) const;
 
             /**
              * @brief
              @rst
-             The first row of the :cpp:class:`GraphCollect` named 'name' that holds 'key' in 'section' itself -- not in
+             The first row of the :cpp:class:`GraphCollect` filing into 'name' that holds 'key' in 'section' itself -- not in
              a section it ``run =``\s -- in the order the collect found them. 'section' is matched regardless of case,
              as 3DMigoto matches a section's name; 'key' exactly. ``nullptr`` when there is none
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              * @param section The `section`_
              * @param key The key
              */
@@ -777,23 +733,23 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The `sections`_ the :cpp:class:`GraphCollect` named 'name' has rows in, in the order they are written in the
+             The `sections`_ the :cpp:class:`GraphCollect` filing into 'name' has rows in, in the order they are written in the
              ``.ini`` file
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              */
             const std::vector<std::string>& collectedSections(const std::string& name) const;
 
             /**
              * @brief
              @rst
-             The rows of the :cpp:class:`GraphCollect` named 'name' in 'section', in the order they are written: each line
+             The rows of the :cpp:class:`GraphCollect` filing into 'name' in 'section', in the order they are written: each line
              once however many graphs reached it, and a key's rows among the section's others rather than grouped by key
              as a collect files them. Empty for a section with none
              @endrst
              *
-             * @param name The collect's :cpp:member:`GraphCollect::name`
+             * @param name The collect's :cpp:member:`GraphCollect::into`
              * @param section The `section`_, as the file names it
              */
             const std::vector<const CollectedRow*>& sectionRows(const std::string& name, const std::string& section) const;
@@ -1361,8 +1317,6 @@ namespace AGRemapCore {
             RoleFileData& rolesToWrite();
 
             bool remappable_ = true;
-            bool recolourOnly_ = false;
-            std::string carriedSections_;
             GraphEditVariables variables_;
 
             // A collect's rows by section, in written order -- built on the first ask, rebuilt when the variable holds

@@ -19,7 +19,8 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIComponentFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/model/buffers/VGComponentSplit.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
 
 
@@ -44,118 +45,86 @@ namespace AGRemapCore {
         // whiteFurColoured is that test with slightly looser thresholds, and the two differ by 614
         // pixels out of 888305 on his head lightmap -- 0.07% -- so it is reused rather than
         // near-duplicated. What the gate CANNOT do is separate his two objects, which is why
-        // lightMapObjs exists: see below.
+        // bandObjs exists: see below.
         const std::vector<MaterialBandRemapFilter::Band> Bands = {
             {0, 177, &MaterialBandRemapFilter::whiteFurColoured},
         };
 
 
-        GIMIComponentFixerConfig bennettAdventureConfig() {
+        GIMIClassicFixer::Table bennettAdventureTable() {
             // Remapped onto BennettAdventure -- the second skin of SEVERAL components, after
-            // YelanTranquil. See GIMIComponentFixerConfig for what each field does; every value here
-            // was read off the prototype (Tools/Misc/Prototypes/bennettAdventureFix.py), which four
-            // rounds on real mods confirmed in game.
-            GIMIComponentFixerConfig config{};
-            config.targetSkin = ModTypeIdTools::getName(ModTypeId::BennettAdventure);
-            config.drawnObjs = {"head", "body"};
+            // YelanTranquil. ONE fixer for the whole skin: the classic list split onto it
+            // (GIMIClassicFixer::Table::splitInto), step for step
+            // Tools/Misc/Prototypes/bennettToAdventureList.py. Every value was read off the first
+            // prototype (Tools/Misc/Prototypes/bennettAdventureFix.py), which four rounds on real mods
+            // confirmed in game.
+            GIMIClassicFixer::Table table{};
+            table.splitObjs = {"head", "body"};
 
-            // Which of her draw slots each component draws the mod through. All three take slot A,
-            // and the Body's slotIndex is spelled out as "0" rather than left to IndexData for the
-            // reason that field exists: a reverse lookup there resolves through the newest version
-            // bucket holding a value, so a 5.x skin's slot at index 0 would shadow every classic
-            // character's head.
+            // Which of her draw slots each component draws the mod through: both take slot A at
+            // index 0, spelled out because a reverse lookup in IndexData resolves through the newest
+            // version bucket holding a value, where a 5.x skin's slot at index 0 would shadow every
+            // classic character's head. The Body carries the face, on the normal-map layout; the Eye is
+            // on the plain one. Each draws the objects it keeps a triangle of (the split decides).
             //
-            // The Body takes the graph cut and carries the face; the Eye takes the cut. Her Body
-            // reads the normal-map layout, her Eye does not.
+            // Her Body carries a second UV set and vanilla Bennett does not, so his 12-byte texcoord is
+            // widened to her 20; her Eye reads 12. Read off BennettAdventureIdentity: her Body slot
+            // binds three texture registers, her Eye two.
             //
-            // THERE IS NO BANG COMPONENT HERE, AND THAT IS THE DIFFERENCE FROM YELAN. Her Bang
-            // genuinely receives geometry; BennettAdventure's cannot. Bennett has no hair bone --
-            // his hair and his face are both on his head bone -- so his forward Bang vertex-group
-            // row is EMPTY, and there is no partition that gives her Bang his hair without also
-            // giving it his face. A Bang component here would draw nothing whatever it was handed.
-            // His hair still arrives: the Body component draws it, as part of his head object.
-            //
-            // The consequence is NOT yet handled by this template -- see the note at the bottom of
-            // this file.
-            GIMIComponentFixerConfig::Component body{};
-            body.name = "Body";
-            body.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureBody);
-            body.slot = "A";
-            body.slotIndex = "0";
-            body.negativeIndex = false;
-            body.normalMap = true;
-            body.face = true;
-            // Her Body carries a second UV set; vanilla Bennett does not, so his 12-byte Texcoord is
-            // widened to her 20. Her Eye reads 12, so a mod that DOES carry one is narrowed there.
-            body.texcoordStride = 20;
-            // Read off BennettAdventureIdentity: her Body slot binds three, her Eye two.
-            body.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            // Master read every section of this source as the PLAIN layout (GIMIComponentFixerConfig::SourceLayout::Plain):
+            // an older export binds a metal map or a shadow ramp at ps-t2 / ps-t3, which says nothing of the layout
+            table.splitUnreadSaysNothing = true;
+            // THERE IS NO BANG COMPONENT HERE, AND THAT IS THE DIFFERENCE FROM YELAN. Bennett has no
+            // hair bone -- his hair and his face are both on his head bone -- so his forward Bang
+            // vertex-group row is EMPTY, and there is no partition that gives her Bang his hair without
+            // also giving it his face. His hair arrives through the Body, as part of his head object.
+            table.splitInto = {
+                {"Body", ModTypeIdTools::getName(ModTypeId::BennettAdventureBody), "A", "0", false, true, true,
+                 20, {"ps-t0", "ps-t1", "ps-t2"}, {}},
+                {"Eye", ModTypeIdTools::getName(ModTypeId::BennettAdventureEye), "A", "0", false, false, false,
+                 12, {"ps-t0", "ps-t1"}, {}},
+            };
 
-            GIMIComponentFixerConfig::Component eye{};
-            eye.name = "Eye";
-            eye.modTypeName = ModTypeIdTools::getName(ModTypeId::BennettAdventureEye);
-            eye.slot = "A";
-            eye.slotIndex = "0";
-            eye.negativeIndex = false;
-            eye.normalMap = false;
-            eye.face = false;
-            eye.texcoordStride = 12;
-            eye.slotRegisters = {"ps-t0", "ps-t1"};
-
-            config.components = {body, eye};
+            // The split texcoord: its vertex colour made neutral and its second UV zeroed.
+            table.splitTexcoordLine = [](const ByteVec& line) {
+                return VGComponentSplit::fitTexcoordLine(line, 0, true, true);
+            };
 
             // Her Bang receives nothing (see above) -- but it still DRAWS. Left alone, her own front
-            // fringe sits on top of the hair the Body component draws, which in game reads as parts
-            // of the hair having two different shades of white. Suppress its draw instead.
-            config.hiddenComponents = {ModTypeIdTools::getName(ModTypeId::BennettAdventureBang)};
+            // fringe sits on top of the hair the Body draws, which in game reads as parts of the hair
+            // having two different shades of white. Its draw is hidden instead.
+            table.splitHidden = {ModTypeIdTools::getName(ModTypeId::BennettAdventureBang)};
 
             // NO diffuse edit. Yelan's recipe puts her head diffuse at alpha 1, because Tranquil's
             // shader darkens by diffuse alpha and Yelan's ignores it. Neither half of that was
             // measured for this pair, and an alpha change is not a no-op: it is the material band
-            // selector on a lightmap and an opacity on a diffuse. His textures pass through
-            // untouched until a measurement says otherwise.
-            config.diffuseEdits = {};
+            // selector on a lightmap and an opacity on a diffuse.
+            //
+            // The hair lift, on the HEAD ONLY: the band legend is per OBJECT here. Band 0 is his
+            // silver hair on his head and his dark cloth on his body, and the colour gate does not
+            // separate them -- measured on his shipped 4.0 assets, it takes 84.7% of the head
+            // lightmap (the whole hair) and still 6.0% of the BODY's, 62462 pixels that mean cloth
+            // there.
+            table.bands = Bands;
+            table.bandObjs = {"head"};
 
-            // The hair lift, on the HEAD ONLY. The band legend is per OBJECT here, which is the one
-            // way this config differs in kind from Yelan's: band 0 is his silver hair on his head
-            // and his dark cloth on his body, and the colour gate does not separate them. Measured
-            // on his shipped 4.0 assets, the gate takes 84.7% of the head lightmap -- the whole
-            // hair -- and still 6.0% of the BODY's, 62462 pixels that mean cloth there.
-            config.lightMapEdit = MaterialBandRemapFilter::lightMapEdit(Bands);
-            config.lightMapObjs = {"head"};
+            // Nothing of his is hidden but what no component draws (the list's ``hide`` step).
+            table.hiddenObjs = {};
 
-            // NOT BC7-compressed, because the thing being edited is the alpha and the alpha is a
-            // band SELECTOR: a 4x4 block holding both a moved pixel (177) and an unmoved one (255)
-            // is split the difference by the encoder, and a band legend reads the result as a
-            // different material. Measured on the prototype: re-compression moved an UNEDITED body
-            // map's band from 255 to 254.
-            config.compressTextures = false;
-
-            // The generated second and third files explain themselves.
-            config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
-            return config;
+            // The generated second file explains itself.
+            table.copyPreamble = IniComments::GIMIObjMergerPreamble;
+            return table;
         }
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::bennettAdventureBody6_1() {
-        return makeGIMIComponentFixer(bennettAdventureConfig(), "Body");
+    IniFixBuilder::Factory IniFixBuilderFuncs::bennettAdventure6_1() {
+        return GIMIClassicFixer::fixer(bennettAdventureTable());
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::bennettAdventureEye6_1() {
-        return makeGIMIComponentFixer(bennettAdventureConfig(), "Eye");
-    }
-
-
-    IniFixBuilder::Factory BennettFixer::body6_1() {
-        return IniFixBuilderFuncs::bennettAdventureBody6_1();
-    }
-
-
-    IniFixBuilder::Factory BennettFixer::eye6_1() {
-        return IniFixBuilderFuncs::bennettAdventureEye6_1();
+    IniFixBuilder::Factory BennettFixer::bennettAdventure6_1() {
+        return IniFixBuilderFuncs::bennettAdventure6_1();
     }
 }
 
@@ -166,11 +135,11 @@ namespace AGRemapCore {
 // Bennett has no hair bone -- his hair and his face are both on his head bone -- so his forward
 // Bang vertex-group row is empty and there is no partition that gives her Bang his hair without
 // also giving it his face. A Bang component would draw nothing whatever it was handed, which is why
-// there is no Bang entry in `components` and no Bang row in IniFixBuilderData.
+// there is no Bang entry in `splitInto`.
 //
 // But a target component nothing is remapped onto STILL DRAWS the skin's own geometry: her front
 // fringe would sit on top of the hair his Body component draws, and in game that reads as parts of
-// the hair having two different shades of white. `hiddenComponents` suppresses that draw with a
+// the hair having two different shades of white. `splitHidden` suppresses that draw with a
 // TextureOverride on her Bang's ib hash carrying `handling = skip` and no drawindexed -- the same
 // shape the fix leaves on a component it DOES remap, minus the re-issued draw.
 //

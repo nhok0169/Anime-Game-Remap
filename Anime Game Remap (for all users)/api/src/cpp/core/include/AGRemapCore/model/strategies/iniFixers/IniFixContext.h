@@ -42,12 +42,12 @@ namespace AGRemapCore {
      :raw-html:`<br />`
 
      .. note::
-        #makeGraphGroups is here rather than being something :cpp:class:`GIMIFixer` does for itself
+        #makeGraphGroups is here rather than being something :cpp:class:`MigotoFixer` does for itself
         for the reason :cpp:class:`IIniGraphGroups`'s own ownership contract spells out: a plain
         C++ caller's groups are owned C++ values, while the `Python`_-facing ones are a `Python`_
         ``list`` of ``IniGraphGroup`` objects whose ``graphs`` really is a `Python`_ ``dict``.
         Each fixer owns the one it is handed, so handing a chain of fixers' groups along
-        (:cpp:member:`GIMIFixer::prevFixer`) is a pointer move rather than a copy
+        (:cpp:member:`MigotoFixer::prevFixer`) is a pointer move rather than a copy
      @endrst
      *
      * @tparam K The type of the keys stored in a referenced :cpp:class:`IfContentPart`
@@ -77,7 +77,7 @@ namespace AGRemapCore {
              The names of the mods this ``.ini`` file should be fixed to, empty when the ``.ini``
              file was never classified :raw-html:`<br />` :raw-html:`<br />`
 
-             Only consulted when :cpp:member:`GIMIFixer::modsToFix` was not set explicitly
+             Only consulted when :cpp:member:`MigotoFixer::modsToFix` was not set explicitly
              @endrst
              */
             virtual std::vector<std::string> modsToFix() const = 0;

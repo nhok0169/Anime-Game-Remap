@@ -21,7 +21,7 @@
 
 #include "AGRemapCore/model/Version.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseDownloadData.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 
 
 namespace AGRemapCore {
@@ -59,12 +59,12 @@ namespace AGRemapCore {
             /**
              * @brief The mod object a download is registered against
              */
-            using ModObj = GIMIParser<>::ModObj;
+            using ModObj = MigotoParser<>::ModObj;
 
             /**
              * @brief The per-mod-object, per-register download map \ref DownloadStore fills in
              */
-            using Downloads = GIMIParser<>::Downloads;
+            using Downloads = MigotoParser<>::Downloads;
 
             /**
              * @brief A resource `section`_'s `KVPs`_ -- ``type``/``stride``/``format`` and friends
@@ -240,7 +240,7 @@ namespace AGRemapCore {
      Owns the :cpp:class:`DownloadData` objects a parser hands out by pointer
      :raw-html:`<br />` :raw-html:`<br />`
 
-     :cpp:member:`GIMIParser::downloads` holds **borrowed** pointers, so something has to keep the
+     :cpp:member:`MigotoParser::downloads` holds **borrowed** pointers, so something has to keep the
      objects alive for exactly as long as the parser. Hold one of these as a parser member,
      declared **before** anything that reads ``downloads``, and add through it
      @endrst

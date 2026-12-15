@@ -132,8 +132,12 @@ void testTableShape() {
     // +2 on 2026-10-20: Changli <-> ChangliNymph, both directions stubs (toVersion 2.4 / 1.4).
     // +3 on 2026-10-24: Aether's three per-component rows at 6.3.
     // +4 on 2026-10-27: Miyabi's four per-component rows at 3.2, the first ZZZ pair.
-    check(IniFixBuilderData::repo()->size() == 164,
-          "the fix table has 164 rows -- 78 historical, the 50 at 6.1 this port added, the four WuWa stubs, Citlali's three at 6.7, the CitlaliWhisperofStars merge back, Charlotte's two at 6.7, the CharlotteHurlock merge back, Neuvillette's four at 6.3, the NeuvilletteMelusent merge back, Yaoyao's three at 6.3, the YaoyaoBamboo merge back, Lumine's three at 6.3, the LumineHeaven merge back and the two Lynae stubs and the two Changli stubs and Aether's three at 6.3 and the AetherHeaven merge back and Miyabi's four at 3.2");
+    // -2 on 2026-12-02: Yelan's three per-component rows became one (GIMIClassicFixer::Table::splitInto).
+    // -1 on 2026-12-02: Bennett's and Charlotte's per-component rows became one each.
+    // -2 on 2026-12-03: Citlali's three per-component rows became one.
+    // -6 on 2026-12-03: Yaoyao's, Lumine's and Aether's three per-component rows became one each.
+    check(IniFixBuilderData::repo()->size() == 149,
+          "the fix table has 149 rows -- 78 historical, the 49 at 6.1 this port added, the four WuWa stubs, Citlali's one at 6.7, the CitlaliWhisperofStars merge back, Charlotte's one at 6.7, the CharlotteHurlock merge back, Neuvillette's one at 6.3, the NeuvilletteMelusent merge back, Yaoyao's one at 6.3, the YaoyaoBamboo merge back, Lumine's one at 6.3, the LumineHeaven merge back and the two Lynae stubs and the two Changli stubs and Aether's one at 6.3 and the AetherHeaven merge back and Miyabi's four at 3.2");
 
     // The remove table has no Python original -- one row per GI mod type, all at 4.0.
     // +2 on 2026-10-27: Miyabi and MiyabiBlossom, the first ZZZ rows (stubs, at 3.2).

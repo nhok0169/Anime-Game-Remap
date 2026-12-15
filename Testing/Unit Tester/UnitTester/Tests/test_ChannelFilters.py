@@ -160,3 +160,24 @@ class GuidedScaleFilterTest(BaseUnitTest):
             tf = texOf([(100, 100, 100, 255)])
             FRB.GuidedScaleFilter(guide, 0, self.factors({0: (2.0, 2.0, 2.0)})).transform(tf)
             self.assertEqual(pixelsOf(tf), [(100, 100, 100, 255)])
+
+
+class CoolGlowFilterTest(BaseUnitTest):
+    """:class:`CoolGlowFilter`: a glow in a cool colour cleared, its brightness baked into its colour"""
+
+    def test_aCoolGlow_cleared_withTheTaperedGain(self):
+        tf = texOf([(30, 40, 100, 255), (5, 5, 20, 255), (200, 250, 255, 255)])
+        FRB.CoolGlowFilter().transform(tf)
+        # peak 100: gain 1 + 1.2 * (192 - 100) / 128; a dark distinctly blue texel takes all of 2.2; peak 255 none
+        self.assertEqual(pixelsOf(tf), [(56, 75, 186, 0), (11, 11, 44, 0), (200, 250, 255, 0)])
+
+    def test_aWarmGlow_aNonGlow_andABlackTexel_kept(self):
+        pixels = [(100, 40, 30, 255), (30, 40, 100, 200), (3, 3, 9, 255), (40, 40, 45, 255)]
+        tf = texOf(pixels)
+        FRB.CoolGlowFilter().transform(tf)
+        self.assertEqual(pixelsOf(tf), pixels)
+
+    def test_theThresholds_areSettable(self):
+        tf = texOf([(30, 40, 100, 150)])
+        FRB.CoolGlowFilter(glowAlpha = 100, gain = 1.0).transform(tf)
+        self.assertEqual(pixelsOf(tf), [(30, 40, 100, 0)])

@@ -15,6 +15,7 @@
 
 #include "AGRemapCore/tools/z3/Z3Context.h"
 #include "AGRemapCore/tools/z3/Z3Predicate.h"
+#include "../PyRanges.h"
 
 namespace py = pybind11;
 namespace AGRC = AGRemapCore;
@@ -105,6 +106,19 @@ Returns
     The simplified predicate
         )doc"))
 
+        .def("solverSimplify", &AGRC::Z3Predicate::solverSimplify,
+    py::doc(R"doc(
+A simplified, logically-equivalent form of this predicate that also uses what the predicate
+itself implies -- eg. the condition of branch *n* of an ``if`` / ``else if`` chain,
+``x != 0 AND x != 1 AND ... AND x == n``, comes back as ``x == n``, which :meth:`simplify`
+leaves as it found it
+
+Returns
+-------
+:class:`Z3Predicate`
+    The simplified predicate
+        )doc"))
+
         .def("isSatisfiable", &AGRC::Z3Predicate::isSatisfiable,
     py::doc(R"doc(
 Whether this predicate is satisfiable -- ie. whether some assignment of its free variables makes
@@ -175,5 +189,39 @@ Returns
 -------
 :class:`Z3Predicate`
     The literal ``False`` predicate
+        )doc"))
+
+        // PyRanges, not the core Ranges: only the former is a registered pybind11 type
+        .def_static("valuesOf", [](AGRC::Z3Context& ctx, const std::string& variable, const PyRanges<long long>& values) {
+            return AGRC::Z3Predicate::valuesOf(ctx, variable, values);
+        }, py::arg("ctx"), py::arg("variable"), py::arg("values"),
+    py::doc(R"doc(
+That 'variable' holds one of 'values', with the fewest comparisons
+
+'values' is read as its runs of consecutive integers. A run of three or more values is a range,
+``variable >= a && variable <= b``; a run of one or two is its equalities (``variable == a``, two comparisons either
+way); the runs are ORed. A `Z3`_ variable of an ``.ini`` condition is a real number, so a predicate with any range also
+says the variable is an integer -- without that, ``0 <= $x <= 11`` would let ``$x`` be ``0.5``, a value none of the
+equalities of an ``if`` chain covers. A run unbounded on one side is ``variable >= a`` (or ``<= b``).
+
+``{0, 1, 2, 3}`` is ``0 <= $x <= 3``; ``{0, 1, 2, 5, 6, 7}`` is ``(0 <= $x <= 2) || (5 <= $x <= 7)``; ``{0, 2, 4, 6, 8}``
+is five equalities. No values is ``False``; every value is ``True``
+
+Parameters
+----------
+ctx: :class:`Z3Context`
+    The context the returned predicate will belong to
+
+variable: :class:`str`
+    The variable, spelled as a condition spells it (``$swapvar``: `Z3`_ names are case-sensitive, so ``$SwapVar`` is
+    another variable)
+
+values: :class:`Ranges`
+    The values
+
+Returns
+-------
+:class:`Z3Predicate`
+    The predicate
         )doc"));
 }

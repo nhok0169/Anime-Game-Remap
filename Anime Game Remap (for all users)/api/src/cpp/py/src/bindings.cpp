@@ -70,7 +70,8 @@ void initCppVGComponentMerge(pybind11::module_ &m);
 void initCppModType(pybind11::module_ &m);
 void initCppGlobalModTypes(pybind11::module_ &m);
 void initCppGIMICharBuilders(pybind11::module_ &m);
-void initCppGIMIComponentBuilders(pybind11::module_ &m);
+void initCppGIMIClassicParserRows(pybind11::module_ &m);
+void initCppGIMIFixTools(pybind11::module_ &m);
 void initCppWWMIBuilders(pybind11::module_ &m);
 void initCppLynaeData(pybind11::module_ &m);
 void initCppStrategyOverrides(pybind11::module_ &m);
@@ -142,6 +143,7 @@ void initCppVGRemapBlendReplace(pybind11::module_ &m);
 void initCppResRegCollect(pybind11::module_ &m);
 void initCppIParseResult(pybind11::module_ &m);
 void initCppGraphCollect(pybind11::module_ &m);
+void initCppLogicTools(pybind11::module_ &m);
 void initCppResGroupCollect(pybind11::module_ &m);
 void initCppHash64(pybind11::module_ &m);
 void initCppHash128(pybind11::module_ &m);
@@ -187,6 +189,7 @@ void initCppInvertAlphaFilter(pybind11::module_ &m);
 void initCppMaterialBandRemapFilter(pybind11::module_ &m);
 void initCppChannelMapFilter(pybind11::module_ &m);
 void initCppGuidedScaleFilter(pybind11::module_ &m);
+void initCppCoolGlowFilter(pybind11::module_ &m);
 void initCppRegionFilter(pybind11::module_ &m);
 void initCppHueAdjust(pybind11::module_ &m);
 void initCppPixelFilter(pybind11::module_ &m);
@@ -218,17 +221,19 @@ void initCppRemapBlendResource(pybind11::module_ &m);
 void initCppRemapTexAddResource(pybind11::module_ &m);
 void initCppRemapFileAddResource(pybind11::module_ &m);
 void initCppRemapTexEditResource(pybind11::module_ &m);
+void initCppTexGuideGroupResource(pybind11::module_ &m);
+void initCppIbSplitGroupResource(pybind11::module_ &m);
 void initCppTextureRoles(pybind11::module_ &m);
 void initCppIniParseData(pybind11::module_ &m);
 void initCppBaseIniParser(pybind11::module_ &m);
 void initCppGIMISectionClassifier(pybind11::module_ &m);
 void initCppDownloadData(pybind11::module_ &m);
-void initCppGIMIParser(pybind11::module_ &m);
+void initCppMigotoParser(pybind11::module_ &m);
 void initCppGraphEditVariables(pybind11::module_ &m);
 void initCppShaderFilterTags(pybind11::module_ &m);
 void initCppCustomShaderBackups(pybind11::module_ &m);
 void initCppBaseIniFixer(pybind11::module_ &m);
-void initCppGIMIFixer(pybind11::module_ &m);
+void initCppMigotoFixer(pybind11::module_ &m);
 void initCppMultiModFixer(pybind11::module_ &m);
 void initCppIniFixingContext(pybind11::module_ &m);
 void initCppIniRemovalContext(pybind11::module_ &m);
@@ -241,6 +246,11 @@ void initCppIniParseBuilder(pybind11::module_ &m);
 void initCppIniFixBuilder(pybind11::module_ &m);
 void initCppIniRemoveBuilder(pybind11::module_ &m);
 void initCppModTypeLateBindings(pybind11::module_ &m);
+void initCppGIMISectionClassifierLate(pybind11::module_ &m);
+void initCppGIMIFixToolsLate(pybind11::module_ &m);
+void initCppGIMICharBuildersLate(pybind11::module_ &m);
+void initCppIParseResultLate(pybind11::module_ &m);
+void initCppMigotoParserLate(pybind11::module_ &m);
 
 namespace py = pybind11;
 
@@ -312,8 +322,8 @@ PYBIND11_MODULE(core, m) {
 
     initCppModType(m);
     initCppGlobalModTypes(m); // must come after initCppModType (its all() returns CppModTypes)
-    initCppGIMICharBuilders(m); // must come after initCppTexEditor (a TexEdit filter) and before initCppStrategyOverrides (which recognises its factories)
-    initCppGIMIComponentBuilders(m); // must come after initCppGIMICharBuilders (shares its PyIniParseFactory/PyIniFixFactory wrappers)
+    initCppGIMICharBuilders(m); // must come before initCppStrategyOverrides (which recognises its factories); its defs naming a type bound later are in initCppGIMICharBuildersLate
+    initCppGIMIFixTools(m);
     initCppWWMIBuilders(m); // same wrappers, same ordering; must come after initCppModTypeId and initCppColour (its configs hold a ModTypeId and a Colour)
     initCppLynaeData(m); // must come after initCppWWMIBuilders (hands its configs' types across)
     initCppStrategyOverrides(m); // takes Python factories; no ordering constraint of its own
@@ -369,7 +379,6 @@ PYBIND11_MODULE(core, m) {
     initCppRegBottomAdd(m); // must come after initCppBaseIniGraphEdit (registers its base) and initCppRegSurroundedAdd (shares its parseAdditions/additionsToPy)
     initCppRegIfTemplateAdd(m); // must come after initCppBaseIniGraphEdit (registers its base) and initCppIfTemplate (its template is one)
     initCppRegDelimitedAdd(m); // must come after initCppBaseIniGraphEdit (registers its base) and initCppRegSurroundedAdd (shares its parsers)
-    initCppRegBranchAdd(m); // must come after initCppBaseIniGraphEdit (registers its base), initCppRegSurroundedAdd (shares its parseAdditions), initCppZ3Predicate and initCppSectionIterData (what branchOf is handed)
 
     // ----- iniFixers/graphGroupEdits (full replacement of the pure-Python graphGroupEdits
     // package -- see Architecture/CLAUDE.md's "Two different outcomes for porting a class") -----
@@ -393,6 +402,9 @@ PYBIND11_MODULE(core, m) {
     initCppResRegCollect(m); // must come after initCppBaseIniGraphGroupEdit (registers its base) and initCppResEdit (its resEdits values)
     initCppIParseResult(m);
     initCppGraphCollect(m); // must come after initCppBaseIniGraphGroupEdit and initCppIParseResult (registers its bases)
+    initCppLogicTools(m); // must come after initCppGraphCollect (GraphCollect.Row) and initCppZ3Predicate
+    initCppGIMIClassicParserRows(m); // must come after initCppGraphCollect (GraphCollect.Row) and initCppGIMICharBuilders (the class it extends)
+    initCppRegBranchAdd(m); // must come after initCppBaseIniGraphEdit (registers its base), initCppRegSurroundedAdd (shares its parseAdditions), initCppZ3Predicate, initCppSectionIterData (what branchOf is handed) and initCppGraphCollect (GraphCollect.Row, its perBranch rows)
     initCppGraphEditVariables(m); // must come after initCppBaseIniGraphGroupEdit (its edits' base), the IfTemplate and Z3Context bindings
     initCppShaderFilterTags(m); // must come after the IfTemplate binding (its sections)
     initCppCustomShaderBackups(m); // must come after the IfTemplate binding (its sections)
@@ -441,6 +453,7 @@ PYBIND11_MODULE(core, m) {
     initCppMaterialBandRemapFilter(m); // must come after initCppBaseTexFilter (registers its base)
     initCppChannelMapFilter(m);        // must come after initCppBaseTexFilter (registers its base)
     initCppGuidedScaleFilter(m);       // after initCppChannelMapFilter (uses its Read)
+    initCppCoolGlowFilter(m);
     initCppRegionFilter(m);            // after initCppBaseTexFilter (registers its base)
     initCppHueAdjust(m); // must come after initCppBaseTexFilter (registers its base)
     initCppPixelFilter(m); // must come after initCppBaseTexFilter/initCppBasePixelTransform
@@ -478,19 +491,22 @@ PYBIND11_MODULE(core, m) {
     initCppRemapTexAddResource(m); // must come after initCppRemapIniResource (registers its base); CppTexCreator already registered above
     initCppRemapFileAddResource(m); // must come after initCppRemapIniResource (registers its base)
     initCppRemapTexEditResource(m); // must come after initCppRemapIniResource (registers its base); CppTexEditor likewise
+    initCppTexGuideGroupResource(m); // must come after initCppIniGroupedResource (registers its base) and the texture filters
+    initCppIbSplitGroupResource(m);  // must come after initCppIniGroupedResource (registers its base)
 
-    // ----- iniParsers (full replacement of the pure-Python BaseIniParser/GIMIParser pair --
+    // ----- iniParsers (full replacement of the pure-Python BaseIniParser/MigotoParser pair --
     // see Architecture/CLAUDE.md's "Two different outcomes for porting a class") -----
     initCppTextureRoles(m);
     initCppIniParseData(m); // must come after initCppTextureRoles (hands it across)
+    initCppIParseResultLate(m); // must come after initCppIniParseData (fileInto takes one)
     initCppBaseIniParser(m); // must come after initCppIniParseData (its parseData)
     initCppGIMISectionClassifier(m); // must come after initCppHashes/initCppIndices (its assets) and initCppIfContentPartColour (what it classifies from)
     initCppDownloadData(m); // must come after initCppIfTemplate/initCppIfContentPart (the parts it adds to), initCppFileDownload and initCppIniResource (what it builds)
-    initCppGIMIParser(m); // must come after initCppBaseIniParser (registers its base), initCppIniGraphGroup/initCppIniSectionGraph (the graphs it builds) and initCppRemapIniDownload (the downloads it records)
+    initCppMigotoParser(m); // must come after initCppBaseIniParser (registers its base), initCppIniGraphGroup/initCppIniSectionGraph (the graphs it builds) and initCppRemapIniDownload (the downloads it records)
 
-    // ----- iniFixers (full replacement of the pure-Python BaseIniFixer/GIMIFixer pair) -----
+    // ----- iniFixers (full replacement of the pure-Python BaseIniFixer/MigotoFixer pair) -----
     initCppBaseIniFixer(m);
-    initCppGIMIFixer(m); // must come after initCppBaseIniFixer (registers its base), initCppGIMIParser (what it fixes from) and initCppResEdit (its pyCoreModule() is how the package's own constants are reached)
+    initCppMigotoFixer(m); // must come after initCppBaseIniFixer (registers its base), initCppMigotoParser (what it fixes from) and initCppResEdit (its pyCoreModule() is how the package's own constants are reached)
     initCppMultiModFixer(m); // must come after initCppBaseIniFixer (registers its base)
 
     // ----- iniRemovers (the C++ RemapIniRemover reached through an IniRemoveContext -- see that
@@ -517,6 +533,14 @@ PYBIND11_MODULE(core, m) {
 
     // ModType::fixIni takes a IniFile, so it can only be bound now that one exists.
     initCppModTypeLateBindings(m);
+
+    // The defs that name a type bound after their own class: an IniFile (GIMISectionClassifier.bindsBuffer / bindsPosition /
+    // linkedBindsPosition, TexFxLayout.calledIn, GIMIParser.textureOverrides), or VGPushAway, CppTextureFile, CppTexCreator,
+    // CppMaterialBandRemapFilter.Band, GraphCollect.Row and IniParseData (the GIMI builders' late functions)
+    initCppGIMISectionClassifierLate(m);
+    initCppGIMIFixToolsLate(m);
+    initCppGIMICharBuildersLate(m);
+    initCppMigotoParserLate(m);
 
     // Last: it reads the Python types of the classes it watches (IfTemplate, IfTemplatePart, IniSectionGraph) off
     // the module

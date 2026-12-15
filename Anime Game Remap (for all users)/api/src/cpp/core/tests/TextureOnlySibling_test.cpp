@@ -24,11 +24,11 @@
 //   * the sibling's fix keeps only its own watcher, on the target's position hash: no ib, no
 //     buffer, no draw and no download (GIMICharParser's getSectionTargets)
 //   * no RemapFix copy is written for it: a copy whose every section repeats the mod's own file
-//     draws nothing new and only declares the same hashes twice (GIMIFixer::fix)
+//     draws nothing new and only declares the same hashes twice (MigotoFixer::fix)
 //   * the mesh file still gets the copy its extra -> head merge needs, and binds the sibling's
 //     textures under RemapRef resources
 //   * no fix writes a TextureOverride without a hash: CherryHuTao has no face row in HashData, so
-//     the face download's invented section had nothing to match on (GIMIParser::addDownloads)
+//     the face download's invented section had nothing to match on (MigotoParser::addDownloads)
 //   * the recolour keeps its toggle on the target: bound under `if $colorRemapRef == 0` after the
 //     download, ahead of the draw, with the mesh file declaring that copy of the sibling's `$color`
 //     and driving it with a copy of the sibling's `left` key -- in the generated copy too, which is a

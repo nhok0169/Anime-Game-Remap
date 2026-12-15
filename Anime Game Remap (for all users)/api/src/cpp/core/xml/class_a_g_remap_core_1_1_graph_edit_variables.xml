@@ -54,7 +54,7 @@ the variable as it is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="366" column="30" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" bodystart="366" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="377" column="30" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" bodystart="377" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -557,6 +557,38 @@ Raises ``std::invalid_argument`` when the variable holds a value of another type
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="348" column="28" bodyfile="src/model/strategies/iniFixers/GraphEditVariables.cpp" bodystart="138" bodyend="140"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_edit_variables_1a965f3780033f27da4e570dfc561859ec" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>std::optional&lt; std::string &gt; AGRemapCore::GraphEditVariables::text</definition>
+        <argsstring>(const std::string &amp;name) const</argsstring>
+        <name>text</name>
+        <qualifiedname>AGRemapCore::GraphEditVariables::text</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The variable named &apos;name&apos; as the text an `.ini` value is written with: a string as it is, a whole number in
+decimal, a ``bool`` as ``1`` / ``0`` -- or ``std::nullopt`` when there is no such variable or it holds another type
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The variable&apos;s name </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="359" column="27" bodyfile="src/model/strategies/iniFixers/GraphEditVariables.cpp" bodystart="166" bodyend="181"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_edit_variables_1acccb104282d7791ab2a00f553cbfb019" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
         <definition>std::vector&lt; std::string &gt; AGRemapCore::GraphEditVariables::sectionsNames</definition>
@@ -570,7 +602,7 @@ Raises ``std::invalid_argument`` when the variable holds a value of another type
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="353" column="25" bodyfile="src/model/strategies/iniFixers/GraphEditVariables.cpp" bodystart="142" bodyend="150"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="364" column="25" bodyfile="src/model/strategies/iniFixers/GraphEditVariables.cpp" bodystart="142" bodyend="150"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_edit_variables_1a9d948612825a7be89c023becfdff5d34" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -588,7 +620,7 @@ other variable. A sections variable stays, empty: an edit may hold a place in it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="362" column="18" bodyfile="src/model/strategies/iniFixers/GraphEditVariables.cpp" bodystart="152" bodyend="164"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="373" column="18" bodyfile="src/model/strategies/iniFixers/GraphEditVariables.cpp" bodystart="152" bodyend="164"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -659,7 +691,7 @@ its rows into one, and a :cpp:class:`GraphVarApply` makes a variable from others
    it holds, and an edit that changes the graph a variable was written to does not change the variable
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="49" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" bodystart="49" bodyend="367"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" line="49" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h" bodystart="49" bodyend="378"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1a24b858d0a1842fed8be8a5c5593af962" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>Apply</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1a8ddc24c073e7081453b22bd8e75adcb2" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>apply</name></member>
@@ -681,6 +713,7 @@ its rows into one, and a :cpp:class:`GraphVarApply` makes a variable from others
       <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1acccb104282d7791ab2a00f553cbfb019" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>sectionsNames</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1ae5a131dcea90363fa23115c43f8e6005" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>set</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1a5ab1d66beff9371a1aabd6bba12e76d6" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>setObject</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1a965f3780033f27da4e570dfc561859ec" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>text</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1a03cd852e35e900cfe78689c447d7a2f3" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>value</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_edit_variables_1a15d9355dc523c06fee7650ad0a32c8e7" prot="private" virt="non-virtual"><scope>AGRemapCore::GraphEditVariables</scope><name>values_</name></member>
     </listofallmembers>

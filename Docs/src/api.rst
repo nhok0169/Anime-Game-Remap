@@ -25,9 +25,10 @@ You rarely need more than a handful of the classes on this page. Depending on wh
 - **Fix a single Blend.buf file**: :class:`BlendFile`.
 - **Choose which characters are fixed, and onto what**: the supported mod types are :class:`ModTypes`
   (one :class:`ModType` per character), named by :class:`ModTypeId`.
-- **Change how a character is remapped without rebuilding the library**: build a fixer with
-  :func:`makeGIMICharFixer` from a :class:`GIMICharFixerConfig` (or one of the other ``make...Fixer`` /
-  ``make...Parser`` functions) and register it with :class:`CppStrategyOverrides`.
+- **Change how a character is remapped without rebuilding the library**: build a classic character's fixer from a table
+  with :meth:`GIMIClassicFixer.fixer` and its parser with :meth:`GIMIClassicParser.parser` (or one of the ``make...Fixer`` /
+  ``make...Parser`` functions) and register it with
+  :class:`CppStrategyOverrides`.
 - **Edit textures**: :class:`TextureFile` together with :class:`TexEditor` / :class:`TexCreator` and the texture
   filters (:class:`GammaFilter`, :class:`HueAdjust`, ...).
 
@@ -745,6 +746,17 @@ ChannelMapFilter
 
 :raw-html:`<br />`
 
+CoolGlowFilter
+==============
+
+.. attributetable:: FixRaidenBoss2.CoolGlowFilter
+
+.. autoclass:: FixRaidenBoss2.CoolGlowFilter
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 GuidedScaleFilter
 =================
 
@@ -1050,45 +1062,34 @@ GIBuilder
 
 :raw-html:`<br />`
 
-GIMICharFixerConfig
-===================
+GIMIClassicFixer
+================
 
-.. attributetable:: FixRaidenBoss2.GIMICharFixerConfig
+.. attributetable:: FixRaidenBoss2.GIMIClassicFixer
 
-.. autoclass:: FixRaidenBoss2.GIMICharFixerConfig
+.. autoclass:: FixRaidenBoss2.GIMIClassicFixer
     :members:
     :private-members:
 
 :raw-html:`<br />`
 
-GIMICharParserConfig
-====================
+GIMISteps
+=========
 
-.. attributetable:: FixRaidenBoss2.GIMICharParserConfig
+.. attributetable:: FixRaidenBoss2.GIMISteps
 
-.. autoclass:: FixRaidenBoss2.GIMICharParserConfig
+.. autoclass:: FixRaidenBoss2.GIMISteps
     :members:
     :private-members:
 
 :raw-html:`<br />`
 
-GIMIComponentFixerConfig
-========================
+GIMIClassicParser
+=================
 
-.. attributetable:: FixRaidenBoss2.GIMIComponentFixerConfig
+.. attributetable:: FixRaidenBoss2.GIMIClassicParser
 
-.. autoclass:: FixRaidenBoss2.GIMIComponentFixerConfig
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
-GIMIComponentParserConfig
-=========================
-
-.. attributetable:: FixRaidenBoss2.GIMIComponentParserConfig
-
-.. autoclass:: FixRaidenBoss2.GIMIComponentParserConfig
+.. autoclass:: FixRaidenBoss2.GIMIClassicParser
     :members:
     :private-members:
 
@@ -1100,17 +1101,6 @@ GIMIFixer
 .. attributetable:: FixRaidenBoss2.GIMIFixer
 
 .. autoclass:: FixRaidenBoss2.GIMIFixer
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
-GIMIMergeFixerConfig
-====================
-
-.. attributetable:: FixRaidenBoss2.GIMIMergeFixerConfig
-
-.. autoclass:: FixRaidenBoss2.GIMIMergeFixerConfig
     :members:
     :private-members:
 
@@ -1144,6 +1134,28 @@ GIMISectionClassifier
 .. attributetable:: FixRaidenBoss2.GIMISectionClassifier
 
 .. autoclass:: FixRaidenBoss2.GIMISectionClassifier
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MigotoFixer
+===========
+
+.. attributetable:: FixRaidenBoss2.MigotoFixer
+
+.. autoclass:: FixRaidenBoss2.MigotoFixer
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MigotoParser
+============
+
+.. attributetable:: FixRaidenBoss2.MigotoParser
+
+.. autoclass:: FixRaidenBoss2.MigotoParser
     :members:
     :private-members:
 
@@ -1209,6 +1221,17 @@ GraphVarApply
 .. attributetable:: FixRaidenBoss2.GraphVarApply
 
 .. autoclass:: FixRaidenBoss2.GraphVarApply
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GraphVarFilter
+==============
+
+.. attributetable:: FixRaidenBoss2.GraphVarFilter
+
+.. autoclass:: FixRaidenBoss2.GraphVarFilter
     :members:
     :private-members:
 
@@ -1874,40 +1897,6 @@ IterGraphGroupEdit
 
 :raw-html:`<br />`
 
-makeGIMICharFixer
-=================
-
-.. autofunction:: FixRaidenBoss2.makeGIMICharFixer
-
-:raw-html:`<br />`
-
-makeGIMICharParser
-==================
-
-.. autofunction:: FixRaidenBoss2.makeGIMICharParser
-
-:raw-html:`<br />`
-
-makeGIMIComponentFixer
-======================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIComponentFixer
-
-:raw-html:`<br />`
-
-makeGIMIComponentParser
-=======================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIComponentParser
-
-:raw-html:`<br />`
-
-makeGIMIMergeFixer
-==================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIMergeFixer
-
-:raw-html:`<br />`
 
 makeWWMIFixer
 =============
@@ -2387,6 +2376,39 @@ RemapTexEditResource
 
 :raw-html:`<br />`
 
+TexGuideGroupResource
+=====================
+
+.. attributetable:: FixRaidenBoss2.TexGuideGroupResource
+
+.. autoclass:: FixRaidenBoss2.TexGuideGroupResource
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IbSplitConfig
+=============
+
+.. attributetable:: FixRaidenBoss2.IbSplitConfig
+
+.. autoclass:: FixRaidenBoss2.IbSplitConfig
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IbSplitGroupResource
+====================
+
+.. attributetable:: FixRaidenBoss2.IbSplitGroupResource
+
+.. autoclass:: FixRaidenBoss2.IbSplitGroupResource
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 ResCreate
 =========
 
@@ -2558,6 +2580,39 @@ SideMeshes
 .. attributetable:: FixRaidenBoss2.SideMeshes
 
 .. autoclass:: FixRaidenBoss2.SideMeshes
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TexFxLayout
+===========
+
+.. attributetable:: FixRaidenBoss2.TexFxLayout
+
+.. autoclass:: FixRaidenBoss2.TexFxLayout
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TexRegLayout
+============
+
+.. attributetable:: FixRaidenBoss2.TexRegLayout
+
+.. autoclass:: FixRaidenBoss2.TexRegLayout
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+RegValChecks
+============
+
+.. attributetable:: FixRaidenBoss2.RegValChecks
+
+.. autoclass:: FixRaidenBoss2.RegValChecks
     :members:
     :private-members:
 
@@ -2910,6 +2965,17 @@ VGMergeComponentSpec
 .. attributetable:: FixRaidenBoss2.VGMergeComponentSpec
 
 .. autoclass:: FixRaidenBoss2.VGMergeComponentSpec
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+VGMergeDraw
+===========
+
+.. attributetable:: FixRaidenBoss2.VGMergeDraw
+
+.. autoclass:: FixRaidenBoss2.VGMergeDraw
     :members:
     :private-members:
 
@@ -3373,6 +3439,14 @@ IniKeywords
 ===========
 
 .. autoclass:: FixRaidenBoss2.IniKeywords
+    :members:
+
+:raw-html:`<br />`
+
+LineUse
+=======
+
+.. autoclass:: FixRaidenBoss2.LineUse
     :members:
 
 :raw-html:`<br />`
@@ -4259,6 +4333,17 @@ Trie
 .. attributetable:: FixRaidenBoss2.Trie
 
 .. autoclass:: FixRaidenBoss2.Trie
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+LogicTools
+==========
+
+.. attributetable:: FixRaidenBoss2.LogicTools
+
+.. autoclass:: FixRaidenBoss2.LogicTools
     :members:
     :private-members:
 

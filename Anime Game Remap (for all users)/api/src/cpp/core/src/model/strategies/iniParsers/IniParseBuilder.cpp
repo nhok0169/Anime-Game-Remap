@@ -17,23 +17,23 @@
 
 #include <utility>
 
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
 
 
 namespace AGRemapCore {
     namespace {
-        // A GIMIParser that owns the context it reads through. GIMIParser holds a bare Context*, so
+        // A MigotoParser that owns the context it reads through. MigotoParser holds a bare Context*, so
         // something has to keep one alive for exactly as long as the parser -- and a Factory hands
         // back only the parser. Declaring the context after the base means it is constructed before
         // the constructor body runs, which is where setCtx can safely take its address.
-        class OwnedContextGIMIParser: public GIMIParser<> {
+        class OwnedContextMigotoParser: public MigotoParser<> {
             public:
-                explicit OwnedContextGIMIParser(IniFile* iniFile, std::optional<int> modTypeId):
-                    GIMIParser<>(nullptr), ctx_(iniFile, modTypeId) {
+                explicit OwnedContextMigotoParser(IniFile* iniFile, std::optional<int> modTypeId):
+                    MigotoParser<>(nullptr), ctx_(iniFile, modTypeId) {
                     this->setCtx(&ctx_);
 
-                    // GIMIParser's own constructor calls Base() and never tells BaseIniParser which
+                    // MigotoParser's own constructor calls Base() and never tells BaseIniParser which
                     // .ini file it reads -- it works through the context instead. That matters here:
                     // BaseIniFixer::setParser takes ITS .ini file from parser->getIniFile(), so
                     // leaving it null would silently blind every fixer built over this parser --
@@ -47,12 +47,12 @@ namespace AGRemapCore {
     }
 
     IniParseBuilder::Factory IniParseBuilder::defaultFactory() {
-        // A real GIMIParser rather than a do-nothing BaseIniParser: the pure-Python
-        // ModType.__init__ defaults to "IniParseBuilder(GIMIParser)", so a bare base here was a
+        // A real MigotoParser rather than a do-nothing BaseIniParser: the pure-Python
+        // ModType.__init__ defaults to "IniParseBuilder(MigotoParser)", so a bare base here was a
         // divergence, not a design choice. 'modTypeId' is what lets the context answer
-        // modTypeName/hasModType, which GIMIParser reads when naming what it builds.
+        // modTypeName/hasModType, which MigotoParser reads when naming what it builds.
         return [](IniFile* iniFile, std::optional<int> modTypeId) {
-            return std::make_shared<OwnedContextGIMIParser>(iniFile, modTypeId);
+            return std::make_shared<OwnedContextMigotoParser>(iniFile, modTypeId);
         };
     }
 

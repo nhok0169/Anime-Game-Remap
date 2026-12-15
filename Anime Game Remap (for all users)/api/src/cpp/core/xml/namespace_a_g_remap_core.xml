@@ -95,6 +95,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_colour_replace" prot="public">AGRemapCore::ColourReplace</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_colour_replace_filter" prot="public">AGRemapCore::ColourReplaceFilter</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_colours" prot="public">AGRemapCore::Colours</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_cool_glow_filter" prot="public">AGRemapCore::CoolGlowFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_correct_gamma" prot="public">AGRemapCore::CorrectGamma</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_custom_shader_backups" prot="public">AGRemapCore::CustomShaderBackups</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_dark_diffuse" prot="public">AGRemapCore::DarkDiffuse</innerclass>
@@ -135,16 +136,13 @@
     <innerclass refid="class_a_g_remap_core_1_1_generator" prot="public">AGRemapCore::Generator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_builder" prot="public">AGRemapCore::GIBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_api_normalizer" prot="public">AGRemapCore::GIMIApiNormalizer</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_char_fixer_config" prot="public">AGRemapCore::GIMICharFixerConfig</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_char_parser_config" prot="public">AGRemapCore::GIMICharParserConfig</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config" prot="public">AGRemapCore::GIMIComponentFixerConfig</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config" prot="public">AGRemapCore::GIMIComponentParserConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer" prot="public">AGRemapCore::GIMIClassicFixer</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser" prot="public">AGRemapCore::GIMIClassicParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_fixer" prot="public">AGRemapCore::GIMIFixer</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config" prot="public">AGRemapCore::GIMIMergeFixerConfig</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter" prot="public">AGRemapCore::GIMIObjPartFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_parser" prot="public">AGRemapCore::GIMIParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier" prot="public">AGRemapCore::GIMISectionClassifier</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_template_parser" prot="public">AGRemapCore::GIMITemplateParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_g_i_m_i_steps" prot="public">AGRemapCore::GIMISteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_ini_classifiers" prot="public">AGRemapCore::GlobalIniClassifiers</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_ini_remove_builders" prot="public">AGRemapCore::GlobalIniRemoveBuilders</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_global_mod_types" prot="public">AGRemapCore::GlobalModTypes</innerclass>
@@ -166,6 +164,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_graph_rename" prot="public">AGRemapCore::GraphRename</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_tools" prot="public">AGRemapCore::GraphTools</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_var_apply" prot="public">AGRemapCore::GraphVarApply</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_graph_var_filter" prot="public">AGRemapCore::GraphVarFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_var_rename" prot="public">AGRemapCore::GraphVarRename</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_graph_var_take" prot="public">AGRemapCore::GraphVarTake</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_guided_scale_filter" prot="public">AGRemapCore::GuidedScaleFilter</innerclass>
@@ -180,6 +179,9 @@
     <innerclass refid="class_a_g_remap_core_1_1_hu_tao_fixer" prot="public">AGRemapCore::HuTaoFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_hu_tao_parser" prot="public">AGRemapCore::HuTaoParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_ib_file" prot="public">AGRemapCore::IbFile</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_ib_split_config" prot="public">AGRemapCore::IbSplitConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_ib_split_group_res_builder" prot="public">AGRemapCore::IbSplitGroupResBuilder</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_ib_split_group_resource" prot="public">AGRemapCore::IbSplitGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_if_content_part" prot="public">AGRemapCore::IfContentPart</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_if_content_part_colour_change" prot="public">AGRemapCore::IfContentPartColourChange</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_if_content_part_colouring" prot="public">AGRemapCore::IfContentPartColouring</innerclass>
@@ -283,6 +285,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_list_tools" prot="public">AGRemapCore::ListTools</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_list_value" prot="public">AGRemapCore::ListValue</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_logger" prot="public">AGRemapCore::Logger</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_logic_tools" prot="public">AGRemapCore::LogicTools</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lru_cache" prot="public">AGRemapCore::LruCache</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lumine_fixer" prot="public">AGRemapCore::LumineFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lumine_heaven_fixer" prot="public">AGRemapCore::LumineHeavenFixer</innerclass>
@@ -295,6 +298,8 @@
     <innerclass refid="class_a_g_remap_core_1_1_material_band_remap_filter" prot="public">AGRemapCore::MaterialBandRemapFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_material_codes" prot="public">AGRemapCore::MaterialCodes</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_material_colours" prot="public">AGRemapCore::MaterialColours</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_migoto_fixer" prot="public">AGRemapCore::MigotoFixer</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_migoto_parser" prot="public">AGRemapCore::MigotoParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_miyabi_parser" prot="public">AGRemapCore::MiyabiParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_mod_assets" prot="public">AGRemapCore::ModAssets</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_mod_data_assets" prot="public">AGRemapCore::ModDataAssets</innerclass>
@@ -344,6 +349,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_reg_delimited_add" prot="public">AGRemapCore::RegDelimitedAdd</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_fill_missing" prot="public">AGRemapCore::RegFillMissing</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_if_template_add" prot="public">AGRemapCore::RegIfTemplateAdd</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_region_filter" prot="public">AGRemapCore::RegionFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_new_vals" prot="public">AGRemapCore::RegNewVals</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_part_edit" prot="public">AGRemapCore::RegPartEdit</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_reg_remap" prot="public">AGRemapCore::RegRemap</innerclass>
@@ -412,6 +418,8 @@
     <innerclass refid="class_a_g_remap_core_1_1_tex_creator" prot="public">AGRemapCore::TexCreator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_editor" prot="public">AGRemapCore::TexEditor</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_fx_layout" prot="public">AGRemapCore::TexFxLayout</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder" prot="public">AGRemapCore::TexGuideGroupResBuilder</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_tex_guide_group_resource" prot="public">AGRemapCore::TexGuideGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_reg_layout" prot="public">AGRemapCore::TexRegLayout</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_replace" prot="public">AGRemapCore::TexReplace</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_tex_thumbprint" prot="public">AGRemapCore::TexThumbprint</innerclass>
@@ -440,6 +448,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_v_g_counts" prot="public">AGRemapCore::VGCounts</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_component_files" prot="public">AGRemapCore::VGMergeComponentFiles</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_component_spec" prot="public">AGRemapCore::VGMergeComponentSpec</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_draw" prot="public">AGRemapCore::VGMergeDraw</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_merge_group_config" prot="public">AGRemapCore::VGMergeGroupConfig</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder" prot="public">AGRemapCore::VGMergeGroupResBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_merge_group_resource" prot="public">AGRemapCore::VGMergeGroupResource</innerclass>
@@ -450,6 +459,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_v_g_remap_blend_replace" prot="public">AGRemapCore::VGRemapBlendReplace</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_remaps" prot="public">AGRemapCore::VGRemaps</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_split_group_config" prot="public">AGRemapCore::VGSplitGroupConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_v_g_split_group_mixin" prot="public">AGRemapCore::VGSplitGroupMixin</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder" prot="public">AGRemapCore::VGSplitGroupResBuilder</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_split_group_resource" prot="public">AGRemapCore::VGSplitGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_blend" prot="public">AGRemapCore::WWMIBlend</innerclass>
@@ -657,6 +667,49 @@ Different replacement modes for when the :cpp:class:`IniSectionGraph` already ex
         <inbodydescription>
         </inbodydescription>
         <location file="include/AGRemapCore/constants/IniGraphReplaceMode.h" line="27" column="5" bodyfile="include/AGRemapCore/constants/IniGraphReplaceMode.h" bodystart="27" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>LineUse</name>
+        <qualifiedname>AGRemapCore::LineUse</qualifiedname>
+        <enumvalue id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1a92e592d90b9548016776a6fb68dccded" prot="public">
+          <name>Unused</name>
+          <briefdescription>
+<para>The line reads nothing. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1a7e1321b3c8423b30c1cb077a2e3ac4f0" prot="public">
+          <name>Here</name>
+          <briefdescription>
+<para>The line reads the state of the keys at the line itself, as a <computeroutput>drawindexed</computeroutput> does. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1a8d04b2d09dcc744cf134542097642db5" prot="public">
+          <name>AtEnd</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><verbatim>embed:rst 
+The line marks a read that happens when the walk is over, in the states the line runs in (eg. an ``ib =`` in a
+``TextureOverride``: the game draws once the `section`_ has run)
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What a line of a `section`_ is to :cpp:func:`IniSectionGraph::uncoveredWhere`: where the state of the keys
+before it is read
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/LineUse.h" line="27" column="5" bodyfile="include/AGRemapCore/constants/LineUse.h" bodystart="27" bodyend="46"/>
       </memberdef>
       <memberdef kind="enum" id="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" prot="public" static="no" strong="yes">
         <type></type>
@@ -1393,8 +1446,8 @@ carries ``Main``
 <para><verbatim>embed:rst 
 YelanTranquil&apos;s ``Body`` component, as a fix TARGET :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-A skin of several components is fixed by one fixer per component (see
-:cpp:func:`makeGIMIComponentFixer`), and the tables the fixer reads --
+A skin of several components is a fix target per component (see
+:cpp:member:`GIMIClassicFixer::Table::splitInto`), and the tables the fixer reads --
 :cpp:class:`IniFixBuilderData`, :cpp:class:`HashData`, :cpp:class:`IndexData` -- are keyed
 by a mod type NAME. So each component is a mod type of its own for those tables&apos; purposes:
 ``YelanTranquilBody`` carries the Body&apos;s hashes and slot indices, and Yelan remaps onto it.
@@ -2247,7 +2300,7 @@ the mod is being fixed onto
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" line="20" column="22" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" bodystart="20" bodyend="122" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphTextures.h" declline="34" declcolumn="22"/>
+        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" line="20" column="22" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" bodystart="20" bodyend="123" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphTextures.h" declline="34" declcolumn="22"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1af9d959b1e6776f8f06ff2455c63126f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
@@ -2292,139 +2345,6 @@ mod&apos;s files are
         <inbodydescription>
         </inbodydescription>
         <location file="src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp" bodystart="19" bodyend="95" declfile="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitTextures.h" declline="34" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a03e4a44334e80ff84e9ad65a846dc8c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::makeGIMICharFixer</definition>
-        <argsstring>(GIMICharFixerConfig config)</argsstring>
-        <name>makeGIMICharFixer</name>
-        <qualifiedname>AGRemapCore::makeGIMICharFixer</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_fixer_config" kindref="compound">GIMICharFixerConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the fixer for a character with the **standard GIMI shape**, paired with
-:cpp:func:`makeGIMICharParser` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-What it does, for a remap onto a genuinely different model (a CN skin, or a skin&apos;s base
-character):
-
-#. remaps every ``hash`` with :cpp:class:`RegAssetRemap`, and every drawn object&apos;s
-   ``match_first_index`` with a **forward** lookup -- see :cpp:class:`RegAssetRemap`&apos;s own
-   warning for why the index cannot use the same tool
-#. rebuilds the ``Blend.buf`` through :cpp:class:`VGRemapBlendReplace`
-#. swaps the face&apos;s diffuse and lightmap registers with :cpp:class:`RegRemap` -- the cure for
-   the white cheek spots, GI 6.x having swapped which register the shader reads each out of --
-   and **hides the original face section**, the one thing it hides, because a CN pair shares
-   its ``tex_face_diffuse`` hash and the two would otherwise both bind
-#. drops the mod&apos;s own ``ORFix``/``NNFix`` calls and re-issues ``NNFix`` where it belongs
-#. renames each graph with the convention belonging to **its own kind**
-
-.. note::
-   This is **not** the shape for remapping onto a boss that shares the source&apos;s geometry --
-   that keeps the source&apos;s hashes and has to hide the originals instead. Raiden has her own
-   fixer for exactly that reason
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>What this character does differently <ndash/> see <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_fixer_config" kindref="compound">GIMICharFixerConfig</ref> </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/GIMICharFixer.cpp" line="1254" column="28" bodyfile="src/data/IniFixData/GIMICharFixer.cpp" bodystart="1254" bodyend="1258" declfile="include/AGRemapCore/data/IniFixData/GIMICharFixer.h" declline="635" declcolumn="28"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1afa90e717a5e7edeab5e5d9188ef93001" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::makeGIMIComponentFixer</definition>
-        <argsstring>(GIMIComponentFixerConfig config, std::string component)</argsstring>
-        <name>makeGIMIComponentFixer</name>
-        <qualifiedname>AGRemapCore::makeGIMIComponentFixer</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_component_fixer_config" kindref="compound">GIMIComponentFixerConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <param>
-          <type>std::string</type>
-          <declname>component</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the fixer that remaps a classic-shape GIMI mod onto ONE component of a
-multi-component skin, from the config -- see :cpp:class:`GIMIComponentFixerConfig`
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Called once per component of the target, each result a row of :cpp:class:`IniFixBuilderData`
-keyed by that component&apos;s own :cpp:enum:`ModTypeId`
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The pair&apos;s config <ndash/> the same one for every component </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>component</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Which of <computeroutput>config.components</computeroutput> this fixer is for, by name </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/GIMIComponentFixer.cpp" line="2401" column="28" bodyfile="src/data/IniFixData/GIMIComponentFixer.cpp" bodystart="2401" bodyend="2405" declfile="include/AGRemapCore/data/IniFixData/GIMIComponentFixer.h" declline="803" declcolumn="28"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a6b7f466c05086ab110d37ffdefb77645" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::makeGIMIMergeFixer</definition>
-        <argsstring>(GIMIMergeFixerConfig config)</argsstring>
-        <name>makeGIMIMergeFixer</name>
-        <qualifiedname>AGRemapCore::makeGIMIMergeFixer</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_merge_fixer_config" kindref="compound">GIMIMergeFixerConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the fixer for a mod of a skin of SEVERAL components onto a single-component target
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-One fixer, not one per component: the target draws through ONE set of buffer hashes, so all of
-the source&apos;s components end up in one ``.ini`` file over one merged set of buffers
-(:cpp:class:`VGMergeGroupResource`). Several source slots landing on one target object become a
-single draw rather than a second file, which is what the merge&apos;s concatenated index buffers are
-for :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-.. note::
-   A target of several components -- a WuWa skin onto a WuWa skin -- is NOT this function&apos;s
-   shape and is deliberately left open. The pieces that would serve it are here though: the
-   slots name their target object by string, and :cpp:class:`VGComponentMerge` knows nothing
-   about the target at all
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/GIMIMergeFixer.cpp" line="3307" column="28" bodyfile="src/data/IniFixData/GIMIMergeFixer.cpp" bodystart="3307" bodyend="3311" declfile="include/AGRemapCore/data/IniFixData/GIMIMergeFixer.h" declline="572" declcolumn="28"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a725ad2ea6514c2a70bc2dccef27771d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
@@ -2764,7 +2684,7 @@ mod&apos;s files are
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" bodystart="19" bodyend="94" declfile="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaTextures.h" declline="34" declcolumn="22"/>
+        <location file="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" bodystart="19" bodyend="96" declfile="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaTextures.h" declline="34" declcolumn="22"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a0b98826622962dae0367d431c7e7a700" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
@@ -2831,7 +2751,7 @@ as one step -- then ``shaderFiles``, ``fixFiles``, ``latch`` and ``texEdits``. C
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/WWMIFixer.cpp" line="4622" column="28" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="4622" bodyend="4624" declfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" declline="2375" declcolumn="28"/>
+        <location file="src/data/IniFixData/WWMIFixer.cpp" line="4087" column="28" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="4087" bodyend="4089" declfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" declline="2534" declcolumn="28"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1add108ea30a6b29f945e77947f8fa7577" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -2880,92 +2800,6 @@ target component&apos;s own :cpp:enum:`ModTypeId`
         </inbodydescription>
         <location file="src/data/IniFixData/ZZMIFixer.cpp" line="1488" column="28" bodyfile="src/data/IniFixData/ZZMIFixer.cpp" bodystart="1488" bodyend="1492" declfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" declline="332" declcolumn="28"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a938d3c6bc885d2a0d0f811dccbc91d6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::makeGIMICharParser</definition>
-        <argsstring>(GIMICharParserConfig config)</argsstring>
-        <name>makeGIMICharParser</name>
-        <qualifiedname>AGRemapCore::makeGIMICharParser</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_parser_config" kindref="compound">GIMICharParserConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the parser for a character with the **standard GIMI shape**: drawn objects sharing one
-``ib`` and separated by ``match_first_index``, plus `blend`_/position/texcoord/ib named
-outright by their own hashes, plus ``(&quot;&quot;, &quot;other&quot;)`` and ``(&quot;&quot;, &quot;face&quot;)``
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Every mod object it produces:
-
-======================  ====================================================================
-Mod object              What it is
-======================  ====================================================================
-each of &apos;drawnObjs&apos;     a drawn part -- ``ib`` hash **plus** its own ``match_first_index``
-``(&quot;&quot;, &quot;ib&quot;)``          the shared draw call -- the ``ib`` hash and **no** index
-``(&quot;&quot;, &quot;blend&quot;)``       the ``Blend.buf`` the fix remaps
-``(&quot;&quot;, &quot;position&quot;)``
-``(&quot;&quot;, &quot;texcoord&quot;)``
-``(&quot;&quot;, &quot;other&quot;)``       ``draw_vb`` -- VertexLimitRaise, a hash swap and nothing else
-``(&quot;&quot;, &quot;face&quot;)``        ``tex_face_diffuse`` -- tracked so the fix can swap its REGISTERS
-======================  ====================================================================
-
-Pair it with :cpp:func:`makeGIMICharFixer`; the two agree on these names by hand, and neither
-half makes sense alone
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>What this character does differently <ndash/> see <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_char_parser_config" kindref="compound">GIMICharParserConfig</ref> </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/GIMICharParser.cpp" line="1220" column="30" bodyfile="src/data/IniParseData/GIMICharParser.cpp" bodystart="1220" bodyend="1277" declfile="include/AGRemapCore/data/IniParseData/GIMICharParser.h" declline="278" declcolumn="30"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a584e65cf26c955c00926e1dcbcfa8933" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::makeGIMIComponentParser</definition>
-        <argsstring>(GIMIComponentParserConfig config)</argsstring>
-        <name>makeGIMIComponentParser</name>
-        <qualifiedname>AGRemapCore::makeGIMIComponentParser</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_component_parser_config" kindref="compound">GIMIComponentParserConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the parser for a mod of a skin made of SEVERAL components :raw-html:`&lt;br /&gt;`
-:raw-html:`&lt;br /&gt;`
-
-:cpp:func:`makeGIMICharParser` cannot express one: its mod objects are all ``(&quot;&quot;, obj)``, its
-index map has the single key ``ib``, and its hash filter names one mod type -- while a
-multi-component skin files each component&apos;s hashes under that COMPONENT&apos;s mod type name. So this
-builds **one classifier per component**, each filtered to its own name, and a section is offered
-to each in turn; a hash value is unique to one character, so at most one answers
-:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-The mod objects it produces are ``(component, kind)`` -- ``(&quot;Body&quot;, &quot;blend&quot;)``,
-``(&quot;Bang&quot;, &quot;position&quot;)`` -- and ``(component, slot)`` for a drawn object, which is what lets a
-fixer address one component&apos;s buffers without touching another&apos;s. The ``match_first_index`` of a
-drawn object is resolved from :cpp:member:`GIMIComponentParserConfig::Slot::index` rather than
-through :cpp:class:`Indices`; see there for why
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/GIMIComponentParser.cpp" line="917" column="30" bodyfile="src/data/IniParseData/GIMIComponentParser.cpp" bodystart="917" bodyend="933" declfile="include/AGRemapCore/data/IniParseData/GIMIComponentParser.h" declline="224" declcolumn="30"/>
-      </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a71353ecec052c71edfa6c5b90da4c4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
         <definition>IniParseBuilder::Factory AGRemapCore::makeWWMIParser</definition>
@@ -2994,7 +2828,7 @@ Builds the parser for a mod of one Wuthering Waves character -- see :cpp:struct:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/WWMIParser.cpp" line="890" column="30" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="890" bodyend="892" declfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" declline="296" declcolumn="30"/>
+        <location file="src/data/IniParseData/WWMIParser.cpp" line="552" column="30" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="552" bodyend="554" declfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" declline="471" declcolumn="30"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1aad3c3e3d2d3d9a180071dc09ae8b1565" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -3027,7 +2861,7 @@ the drawn objects resolved from :cpp:member:`ZZMIFixerConfig::Component::slots`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniParseData/ZZMIParser.cpp" line="139" column="30" bodyfile="src/data/IniParseData/ZZMIParser.cpp" bodystart="139" bodyend="149" declfile="include/AGRemapCore/data/IniParseData/ZZMIParser.h" declline="32" declcolumn="30"/>
+        <location file="src/data/IniParseData/ZZMIParser.cpp" line="140" column="30" bodyfile="src/data/IniParseData/ZZMIParser.cpp" bodystart="140" bodyend="150" declfile="include/AGRemapCore/data/IniParseData/ZZMIParser.h" declline="32" declcolumn="30"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1af345bf406bf262670fdd608726f76ee4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>long long</type>
@@ -3177,7 +3011,7 @@ Renders one :cpp:class:`IfTemplate` -- a whole ``.ini`` `section`_ -- as text
 **Free functions, not methods.** Neither :cpp:class:`IfTemplate` nor
 :cpp:class:`IfContentPart` has a ``toStr`` of its own, and that is deliberate: what a
 `section`_ looks like is the caller&apos;s business, which is why
-:cpp:type:`GIMIFixer::SectionToStr` is a callback rather than a virtual. These are the
+:cpp:type:`MigotoFixer::SectionToStr` is a callback rather than a virtual. These are the
 *default* answer a caller can reach for -- :cpp:func:`IniFixBuilder::defaultFactory` passes
 this one -- not an answer forced on every caller :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
@@ -3298,7 +3132,7 @@ draws one source object needs no member at all: its index buffer is already righ
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iniresources/VGMergeGroupResource.cpp" line="51" column="10" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="51" bodyend="194" declfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" declline="187" declcolumn="10"/>
+        <location file="src/model/iniresources/VGMergeGroupResource.cpp" line="143" column="10" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="143" bodyend="294" declfile="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" declline="287" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a27bf55b7bda9b241d64b7ce37fd368a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -3377,7 +3211,57 @@ and ``texcoord`` (at most one each) and ``buf`` (the index buffers, any number, 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="131" column="10" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="131" bodyend="370" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="247" declcolumn="10"/>
+        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="161" column="10" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="161" bodyend="400" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="251" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1addae35dda1a20da478c4ba2e27bcaa4b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_component_buffers" kindref="compound">VGComponentBuffers</ref> &gt;</type>
+        <definition>std::optional&lt; VGComponentBuffers &gt; AGRemapCore::vgSplitOf</definition>
+        <argsstring>(const IniGroupedResource &amp;group, const VGSplitGroupConfig &amp;config)</argsstring>
+        <name>vgSplitOf</name>
+        <qualifiedname>AGRemapCore::vgSplitOf</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &amp;</type>
+          <declname>group</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config" kindref="compound">VGSplitGroupConfig</ref> &amp;</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The split :cpp:func:`fixVGSplitGroup` makes for the config&apos;s component, computed without writing anything: the
+group&apos;s ``Blend.buf`` member over the index buffers it is given (the config&apos;s ``ibPaths``, else its ``ib`` members),
+at their declared widths -- eg. how many vertices the component keeps (``stats.keptVertices``) and which source
+triangles each of its index buffers keeps (``keptTriangleIds``, for moving a draw range onto the split buffer:
+:cpp:func:`IbFile::remapDrawRange`). None when the group has no blend member or its file is not on disk yet (eg. a
+game file downloaded only when the resources are fixed). The config&apos;s line edits do not change what it holds
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>group</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The group of resources </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>What to split and for which component</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The component&apos;s split buffers, or none </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/model/iniresources/VGSplitGroupResource.cpp" line="134" column="19" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="134" bodyend="158" declfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" declline="269" declcolumn="19"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1acfa9613659a36bc4765c5f2fca7f218f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

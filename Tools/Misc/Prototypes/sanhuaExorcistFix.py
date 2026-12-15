@@ -31,19 +31,19 @@
 #
 # ---- What the API does with a WWMI .ini, and what this script adds to it (2026-09-19) ----
 #
-# The GIMIParser sorts the mod's sections by the library's hashes exactly as it sorts a GIMI mod's:
+# The MigotoParser sorts the mod's sections by the library's hashes exactly as it sorts a GIMI mod's:
 # the seven [TextureOverrideComponentN] by the vb0 hash plus their match_first_index (Indices rows
 # typed componentN), [TextureOverrideMarkBoneDataCB] by the cb4 hash, the shape-key overrides by
 # theirs. Each object's graph follows its `run =` calls, so the shared CommandListMergeSkeleton /
 # TriggerResourceOverrides / OverrideSharedResources / CleanupSharedResources come along and are
-# written once, renamed. The GIMIFixer then applies, per object: RegAssetRemap on `hash` (vb0 -> vb0,
+# written once, renamed. The MigotoFixer then applies, per object: RegAssetRemap on `hash` (vb0 -> vb0,
 # cb4 -> cb4, shape keys -> shape keys, all through the Hashes remap map) and on the shape-key
 # checksum (ShapeKeyChecksums, the reverse-then-forward lookup the table was added for); RegNewVals
 # for the target slot's match_first_index / match_index_count / vg_offset / vg_count (the slot plan
 # is not the identity, so these are read from the target's tables rather than remapped by type);
 # RegSurroundedAdd of a `run =` to a per-component texture command list; ResRegCollect of the blend
 # register into a RemapBlend resource; GraphRename with the Remap keyword. What no graph edit can
-# express is text the fixer appends inside the fix block (GIMIFixer.appendedSections): the texture
+# express is text the fixer appends inside the fix block (MigotoFixer.appendedSections): the texture
 # command lists (an `if ps == <filter>` block), the section for the target slot nothing is drawn
 # through, the [ShaderOverride] filter tags and the invented mask's resource.
 #
@@ -451,7 +451,7 @@ def hashOnlyObjs(shapeKeys: bool) -> Dict[str, Tuple[str, str]]:
 
 def makeParser(sourceType, shapeKeys: bool = False):
     """
-    A GIMIParser whose sections are sorted by the API's hash / index classifier -- the seven draw
+    A MigotoParser whose sections are sorted by the API's hash / index classifier -- the seven draw
     slots by the vb0 hash plus their match_first_index, the bone-data and shape-key overrides by a
     hash of their own. The texture overrides carry hashes the library does not know and stay
     unclassified: they keep serving the mod on Sanhua and never fire while Exorcist is drawn.
@@ -465,7 +465,7 @@ def makeParser(sourceType, shapeKeys: bool = False):
         classifier = FRB.GIMISectionClassifier(dict(hashOnly), sourceType.hashes, {"vb0": {obj: obj for obj in SlotObjs}}, sourceType.indices, version)
         classifier.hashNonVersionVals = {"name": SourceName}
         classifier.indexNonVersionVals = {"name": SourceName}
-        parser = FRB.GIMIParser(iniFile, modObjs = SlotObjs + list(hashOnly.values()), objTargetFuncs = [classifier], modTypeId = modTypeId)
+        parser = FRB.MigotoParser(iniFile, modObjs = SlotObjs + list(hashOnly.values()), objTargetFuncs = [classifier], modTypeId = modTypeId)
         parser.trackKeys = True
         parser.keysToTrack = {"hash", "match_first_index", "match_index_count"}
         _alive.append(classifier)
@@ -874,7 +874,7 @@ def makeFixer(sourceType, targetType, remapOverride: Optional[Dict[int, int]] = 
             appended.append("\n".join([f"[{maskResource}]", f"filename = {maskFile}", ""]))
 
         _alive.extend(graphEdits)
-        fixer = FRB.GIMIFixer(parser, graphGroupEdits = graphEdits, modsToFix = [toModName])
+        fixer = FRB.MigotoFixer(parser, graphGroupEdits = graphEdits, modsToFix = [toModName])
         fixer.appendedSections = "\n".join(appended)
         _alive.append(fixer)
 

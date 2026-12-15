@@ -26,7 +26,7 @@ namespace AGRemapCore {
      :raw-html:`<br />`
 
      Its own translation unit because both characters use it and neither owns it -- the same reason
-     :cpp:func:`makeGIMICharFixer` is shared rather than copied per character
+     :cpp:class:`GIMISteps` is shared rather than copied per character
      @endrst
      */
     class JeanShading {

@@ -310,7 +310,7 @@ namespace AGRemapCore {
         std::string downloadVersionFolder;
 
         /**
-         * @brief What every generated ``.ini`` file opens with -- see :cpp:member:`GIMIFixer::copyPreamble`
+         * @brief What every generated ``.ini`` file opens with -- see :cpp:member:`MigotoFixer::copyPreamble`
          */
         std::string copyPreamble;
     };

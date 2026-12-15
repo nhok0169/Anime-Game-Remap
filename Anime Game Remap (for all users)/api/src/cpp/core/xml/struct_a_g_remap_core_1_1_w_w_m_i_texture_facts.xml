@@ -147,7 +147,7 @@ This character&apos;s download folder, version folder and file prefix under
 at all :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 Beside the roles rather than on the fixer&apos;s config for the reason
-:cpp:member:`GIMICharParserConfig::downloadCharFolder` is: they describe the character a
+:cpp:member:`GIMIParseSteps::StandardFiles::folder` is: they describe the character a
 mod was made FOR, so a second target for the same source would otherwise repeat them
 </verbatim> </para>
         </detaileddescription>

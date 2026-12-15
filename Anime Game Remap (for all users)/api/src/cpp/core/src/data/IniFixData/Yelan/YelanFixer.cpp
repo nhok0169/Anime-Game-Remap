@@ -21,7 +21,8 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIComponentFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/model/buffers/VGComponentSplit.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
@@ -70,94 +71,61 @@ namespace AGRemapCore {
 
 
 
-        GIMIComponentFixerConfig yelanTranquilConfig() {
-            // Remapped onto YelanTranquil -- the first skin of SEVERAL components, and the shape
-            // every GI character from Bennett on takes. See GIMIComponentFixerConfig for what each
-            // field does; every value here was read off the prototype
-            // (Tools/Misc/Prototypes/yelanTranquilFix.py), which four mods confirmed in game:
+        GIMIClassicFixer::Table yelanTranquilTable() {
+            // Remapped onto YelanTranquil -- the first skin of SEVERAL components. ONE fixer for the
+            // whole skin: the classic list split onto it (GIMIClassicFixer::Table::splitInto), step for
+            // step Tools/Misc/Prototypes/yelanTranquilList.py. Every value was read off the first
+            // prototype (Tools/Misc/Prototypes/yelanTranquilFix.py), which four mods confirmed in game:
             // the china dress, the Fontaine outfit with its cape, a Clorinde port, and Yelan's own
             // identity mod.
-            GIMIComponentFixerConfig config{};
-            config.targetSkin = ModTypeIdTools::getName(ModTypeId::YelanTranquil);
-            config.drawnObjs = {"head", "body", "dress", "extra"};
+            GIMIClassicFixer::Table table{};
+            table.splitObjs = {"head", "body", "dress", "extra"};
 
             // Which of Tranquil's draw slots each component draws the mod through, by the slot's
             // register layout: her Body's slot C and her Bang read the normal-map layout (ps-t0
             // normal map, ps-t1 diffuse, ps-t2 lightmap, under ORFix), her Eye reads ps-t0 diffuse
-            // / ps-t1 lightmap under NNFix. The Body takes the graph cut, the Bang the negative
-            // index (it draws the mod's whole head and keeps the head weight on its own head bone),
-            // the Eye the cut. Only the Body carries the face.
-            GIMIComponentFixerConfig::Component body{};
-            body.name = "Body";
-            body.modTypeName = ModTypeIdTools::getName(ModTypeId::YelanTranquilBody);
-            body.slot = "C";
-            body.slotIndex = "67374";
-            body.negativeIndex = false;
-            body.normalMap = true;
-            body.face = true;
+            // / ps-t1 lightmap under NNFix. The Bang takes the negative index (it keeps the head weight
+            // on its own head bone), the Eye the cut. Each draws the objects it keeps a triangle of,
+            // which the split decides off the mod's files (on her own model the Bang and the Eye keep
+            // the head alone). Only the Body carries the face.
+            // Master read every section of this source as the PLAIN layout (GIMIComponentFixerConfig::SourceLayout::Plain):
+            // an older export binds a metal map or a shadow ramp at ps-t2 / ps-t3, which says nothing of the layout
+            table.splitUnreadSaysNothing = true;
+            table.splitInto = {
+                {"Body", ModTypeIdTools::getName(ModTypeId::YelanTranquilBody), "C", "67374", false, true, true},
+                {"Bang", ModTypeIdTools::getName(ModTypeId::YelanTranquilBang), "A", "0", true, true, false},
+                {"Eye", ModTypeIdTools::getName(ModTypeId::YelanTranquilEye), "A", "0", false, false, false},
+            };
 
-            GIMIComponentFixerConfig::Component bang{};
-            bang.name = "Bang";
-            bang.modTypeName = ModTypeIdTools::getName(ModTypeId::YelanTranquilBang);
-            bang.slot = "A";
-            bang.slotIndex = "0";
-            bang.negativeIndex = true;
-            bang.normalMap = true;
-            bang.face = false;
-
-            GIMIComponentFixerConfig::Component eye{};
-            eye.name = "Eye";
-            eye.modTypeName = ModTypeIdTools::getName(ModTypeId::YelanTranquilEye);
-            eye.slot = "A";
-            eye.slotIndex = "0";
-            eye.negativeIndex = false;
-            eye.normalMap = false;
-            eye.face = false;
-
-            config.components = {body, bang, eye};
+            // The split texcoord: its vertex colour made neutral and its second UV zeroed.
+            table.splitTexcoordLine = [](const ByteVec& line) {
+                return VGComponentSplit::fitTexcoordLine(line, 0, true, true);
+            };
 
             // The texture recipe (the maintainer's Copy28, plus the band legend above): the head
             // diffuse at alpha 1, every lightmap through the band table, a flat normal map created
-            // per normal-map slot -- pre-corrected to (55, 55, 255), what the reference's 127 under
-            // an sRGB header samples as, since a created texture is written untagged -- and every
-            // texture with its mip chain.
-            config.diffuseEdits = {{"head", &alphaOne}};
-            config.lightMapEdit = MaterialBandRemapFilter::lightMapEdit(Bands);
+            // per normal-map slot (Table::flatNormalMap) -- pre-corrected to (55, 55, 255), what the
+            // reference's 127 under an sRGB header samples as, since a created texture is written
+            // untagged -- and every texture with its mip chain.
+            table.bands = Bands;
+            table.diffuseEdits = {{"head", {&alphaOne}}};
+
+            // Nothing of hers is hidden but what no component draws (the list's ``hide`` step).
+            table.hiddenObjs = {};
 
             // The generated second, third and fourth files explain themselves.
-            config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
-            return config;
+            table.copyPreamble = IniComments::GIMIObjMergerPreamble;
+            return table;
         }
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::yelanTranquilBody6_1() {
-        return makeGIMIComponentFixer(yelanTranquilConfig(), "Body");
+    IniFixBuilder::Factory IniFixBuilderFuncs::yelanTranquil6_1() {
+        return GIMIClassicFixer::fixer(yelanTranquilTable());
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::yelanTranquilBang6_1() {
-        return makeGIMIComponentFixer(yelanTranquilConfig(), "Bang");
-    }
-
-
-    IniFixBuilder::Factory IniFixBuilderFuncs::yelanTranquilEye6_1() {
-        return makeGIMIComponentFixer(yelanTranquilConfig(), "Eye");
-    }
-
-
-    IniFixBuilder::Factory YelanFixer::body6_1() {
-        return IniFixBuilderFuncs::yelanTranquilBody6_1();
-    }
-
-
-    IniFixBuilder::Factory YelanFixer::bang6_1() {
-        return IniFixBuilderFuncs::yelanTranquilBang6_1();
-    }
-
-
-    IniFixBuilder::Factory YelanFixer::eye6_1() {
-        return IniFixBuilderFuncs::yelanTranquilEye6_1();
+    IniFixBuilder::Factory YelanFixer::yelanTranquil6_1() {
+        return IniFixBuilderFuncs::yelanTranquil6_1();
     }
 }

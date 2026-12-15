@@ -629,7 +629,7 @@ namespace AGRemapCore {
              @rst
              The parser for a 6.1-era **Raiden** ``.ini`` file :raw-html:`<br />` :raw-html:`<br />`
 
-             Builds a :cpp:class:`GIMIParser` over four mod objects, classified by a single
+             A :cpp:class:`GIMIParser` over five mod objects with no command edits, classified by a single
              :cpp:class:`GIMISectionClassifier` in the two ways it supports:
              :raw-html:`<br />` :raw-html:`<br />`
 
@@ -640,12 +640,14 @@ namespace AGRemapCore {
                are in the classifier's ``indexKeyToModObj`` rather than its ``hashKeyOnlyToModObj``
              * ``("", "blend")`` is the ``Blend.buf`` the fix remaps, and its ``blend_vb`` hash
                names it outright -- so it *is* in ``hashKeyOnlyToModObj``, with no index involved
+             * ``("", "face")`` is named by her face diffuse's hash (:cpp:func:`GIMIParser::faceDiffuseHashKey`), the
+               same way
 
              :raw-html:`<br />`
 
              The parser is also built with ``disjointModObjs`` **false**, so one `section`_ may be
-             attributed to several mod objects -- see the constructed parser's own comment for the
-             3dmigoto grammar bug behind that
+             attributed to several mod objects: a mod drawing her whole ``ib`` in one section is all
+             three of head, body and dress
              @endrst
              */
             static IniParseBuilder::Factory raiden6_1();
@@ -825,7 +827,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              CitlaliWhisperofStars' 6.7 parser -- a skin of THREE components (a Body of four draw
-             slots, a Bangs and an Eyes), built by :cpp:func:`makeGIMIComponentParser`
+             slots, a Bangs and an Eyes), built by :cpp:func:`GIMIClassicParser::componentParser`
              @endrst
              */
             static IniParseBuilder::Factory citlaliWhisperofStars6_7();
@@ -836,7 +838,7 @@ namespace AGRemapCore {
              The parser for a **CharlotteHurlock** ``.ini`` file :raw-html:`<br />` :raw-html:`<br />`
 
              A skin of several components, read one component at a time -- see
-             :cpp:func:`makeGIMIComponentParser` and
+             :cpp:func:`GIMIClassicParser::componentParser` and
              ``data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp``
              @endrst
              */

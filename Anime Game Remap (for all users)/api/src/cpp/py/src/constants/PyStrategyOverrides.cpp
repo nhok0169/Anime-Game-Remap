@@ -33,7 +33,7 @@ namespace AGRC = AGRemapCore;
 
 namespace {
 
-// A factory built by makeGIMICharParser/makeGIMICharFixer is used AS-IS. Wrapping it in the
+// A factory built by GIMIClassicParser::parser/GIMIClassicFixer::fixer is used AS-IS. Wrapping it in the
 // Python-callable path instead would send a C++-constructed strategy out to Python and back
 // through holdPyStrategy for no reason -- nothing in Python ever touches it.
 AGRC::IniParseBuilder::Factory parseFactoryOf(py::object factory) {
@@ -86,7 +86,7 @@ It is a prototyping aid. A fix worth keeping belongs in the C++ tables.
 
     import FixRaidenBoss2 as FRB
 
-    class MyParser(FRB.GIMIParser):
+    class MyParser(FRB.MigotoParser):
         pass
 
     FRB.CppStrategyOverrides.setParser("Raiden", lambda iniFile, modTypeId: MyParser(iniFile), version = "6.1")
@@ -106,7 +106,7 @@ Registers a parser factory for a mod
 :type modName: :class:`str`
 
 :param factory:
-    Either a :class:`CppIniParseFactory` from :func:`makeGIMICharParser`, or a callable invoked
+    Either a :class:`CppIniParseFactory` from :meth:`GIMIClassicParser.parser`, or a callable invoked
     as ``factory(iniFile, modTypeId)`` returning a parser
 :type factory: Union[:class:`CppIniParseFactory`, Callable[[:class:`CppIniFile`, Optional[:class:`int`]], :class:`BaseIniParser`]]
 

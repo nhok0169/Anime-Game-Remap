@@ -39,6 +39,19 @@ namespace AGRemapCore {
              */
             explicit IfPredTokenizer(bool setup = true);
 
+            /**
+             * @brief
+             @rst
+             3DMigoto's shader operands, the names a predicate reads with no ``$``: ``vs``, ``ps``, ``cs``, ``ds``,
+             ``gs`` and ``hs``, each the ``filter_index`` of the shader of that type bound for the current draw (eg.
+             ``if vs != 037730.0``, false in the outline passes ORFix tags). Each is read as a variable of its own name,
+             as a ``$`` variable is
+             @endrst
+             *
+             * @return The operands
+             */
+            static const std::vector<std::string>& shaderOperands();
+
         protected:
             void addStates() override;
             void addTransitions() override;

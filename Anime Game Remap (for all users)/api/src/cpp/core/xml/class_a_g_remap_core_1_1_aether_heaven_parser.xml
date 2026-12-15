@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/AetherHeaven/AetherHeavenParser.h" line="40" column="45" bodyfile="src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp" bodystart="79" bodyend="81"/>
+        <location file="include/AGRemapCore/data/IniParseData/AetherHeaven/AetherHeavenParser.h" line="40" column="45" bodyfile="src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp" bodystart="65" bodyend="67"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -42,7 +42,7 @@
 <para><verbatim>embed:rst 
 AetherHeaven&apos;s own ``.ini`` parsers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-A skin of three components -- an unnamed main mesh, a Bang and an Eye. See :cpp:func:`makeGIMIComponentParser`.
+A skin of three components -- an unnamed main mesh, a Bang and an Eye. See :cpp:func:`GIMIClassicParser::componentParser`.
 Pair this with :cpp:class:`AetherHeavenFixer`
 </verbatim> </para>
     </detaileddescription>

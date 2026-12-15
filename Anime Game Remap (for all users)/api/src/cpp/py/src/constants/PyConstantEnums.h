@@ -19,6 +19,7 @@
 #include "AGRemapCore/constants/DownloadMode.h"
 #include "AGRemapCore/constants/IfPredPartType.h"
 #include "AGRemapCore/constants/IniGraphReplaceMode.h"
+#include "AGRemapCore/constants/LineUse.h"
 #include "AGRemapCore/constants/RegFillMissingMode.h"
 
 

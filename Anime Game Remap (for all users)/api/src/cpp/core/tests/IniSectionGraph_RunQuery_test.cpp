@@ -28,7 +28,7 @@
 // branch's predicate as well as its own -- `$swapvar == 0 AND $swapvar != 0 AND $swapvar == 1`,
 // which is unsatisfiable. Nothing reported it, because an .ini renders from its parts and only a
 // caller asking the graph for a part's CONDITION ever sees this. The first such caller was the
-// merge's per-branch draws (GIMIMergeFixer, RegBranchAdd), and every branch of a twelve-variant
+// merge's per-branch draws (GIMIClassicFixer, RegBranchAdd), and every branch of a twelve-variant
 // merged mod was attributed to no branch at all.
 //
 // The shape below is that mod's, reduced: a TextureOverride that binds nothing and only

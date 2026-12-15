@@ -45,6 +45,15 @@ class RegRemapTest(BaseUnitTest):
         edit.edit(part, "root", None)
         self.compareList(part.entries(), [("ps-t1", "Diffuse"), ("ps-t0", "LightMap")])
 
+    def test_keyRemap_readsBackAKeyRemapData(self):
+        # the getter used to raise TypeError on a KeyRemapData value: no caster for the C++ one
+        edit = FRB.RegRemap({"ps-t0": FRB.KeyRemapData([FRB.RemappedKeyData("ps-t1")], True)})
+        value = edit.keyRemap["ps-t0"]
+        self.assertTrue(value.keepKeyWithoutRemap)
+        part = FRB.IfContentPart({"ps-t0": [(0, "Diffuse")]}, 0)
+        FRB.RegRemap(edit.keyRemap).edit(part, "root", None)
+        self.compareList(part.entries(), [("ps-t1", "Diffuse")])
+
     def test_edit_twoWaySwap_onlyOneSidePresent_movesItAndAddsNothing(self):
         # the common case for a face section: it binds ps-t0 and says nothing about ps-t1, so the
         # other half of the swap finds nothing to move and must not invent a register

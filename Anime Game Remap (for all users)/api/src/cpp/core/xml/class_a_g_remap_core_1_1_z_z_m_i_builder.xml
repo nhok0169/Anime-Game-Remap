@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_z_z_m_i_builder" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIBuilder</compoundname>
+    <includes refid="_z_z_m_i_builder_8h" local="no">ZZMIBuilder.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_z_z_m_i_builder_1a58cd4b3470eccc79c8a18a65e9aab7df" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref></type>
+        <definition>ModType AGRemapCore::ZZMIBuilder::miyabi</definition>
+        <argsstring>()</argsstring>
+        <name>miyabi</name>
+        <qualifiedname>AGRemapCore::ZZMIBuilder::miyabi</qualifiedname>
+        <briefdescription>
+<para>Creates the :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref></computeroutput> for Miyabi. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/ZZMIBuilder.h" line="40" column="28" bodyfile="src/constants/ZZMIBuilder.cpp" bodystart="95" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_z_z_m_i_builder_1ab2e26a4129ce81dc45cae78add7b796f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref></type>
+        <definition>ModType AGRemapCore::ZZMIBuilder::miyabiBlossom</definition>
+        <argsstring>()</argsstring>
+        <name>miyabiBlossom</name>
+        <qualifiedname>AGRemapCore::ZZMIBuilder::miyabiBlossom</qualifiedname>
+        <briefdescription>
+<para>Creates the :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref></computeroutput> for MiyabiBlossom (Miyabi&apos;s Dignified Blossom skin). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/ZZMIBuilder.h" line="45" column="28" bodyfile="src/constants/ZZMIBuilder.cpp" bodystart="99" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_z_z_m_i_builder_1af496f8e2ebf127f241332973bd7a817b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &gt;</type>
+        <definition>std::vector&lt; ModType &gt; AGRemapCore::ZZMIBuilder::all</definition>
+        <argsstring>()</argsstring>
+        <name>all</name>
+        <qualifiedname>AGRemapCore::ZZMIBuilder::all</qualifiedname>
+        <briefdescription>
+<para>Every ZZZ :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref></computeroutput>, freshly built on each call. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/ZZMIBuilder.h" line="50" column="32" bodyfile="src/constants/ZZMIBuilder.cpp" bodystart="104" bodyend="110"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+Creates new :cpp:class:`ModType` objects for ZZZ (Zenless Zone Zero) mods -- the ZZMI
+counterpart of :cpp:class:`GIBuilder` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A ZZMI mod is GIMI-shaped (per-component ``Position`` / ``Texcoord`` / ``Blend`` buffers, objects by
+``match_first_index``), so a ZZZ mod type carries the same asset tables a GI one does and reads the
+same builder data tables. Every component of a ZZZ character skins from its own bone palette, so a
+character is also a remap source under each of its component names
+(:cpp:func:`ModTypeIdTools::getComponentIds`)
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/constants/ZZMIBuilder.h" line="35" column="5" bodyfile="include/AGRemapCore/constants/ZZMIBuilder.h" bodystart="35" bodyend="51"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_z_z_m_i_builder_1af496f8e2ebf127f241332973bd7a817b" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIBuilder</scope><name>all</name></member>
+      <member refid="class_a_g_remap_core_1_1_z_z_m_i_builder_1a58cd4b3470eccc79c8a18a65e9aab7df" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIBuilder</scope><name>miyabi</name></member>
+      <member refid="class_a_g_remap_core_1_1_z_z_m_i_builder_1ab2e26a4129ce81dc45cae78add7b796f" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIBuilder</scope><name>miyabiBlossom</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -26,7 +26,7 @@ namespace {
     py::dict keyRemapToPy(const PyRegRemap &edit) {
         py::dict result;
         for (const auto &[key, value] : edit.keyRemap) {
-            result[py::str(key)] = py::cast(value);
+            result[py::str(key)] = iniKeyRemapValueToPy(value);
         }
         return result;
     }

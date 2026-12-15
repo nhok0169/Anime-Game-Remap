@@ -61,18 +61,12 @@ class InnerLayerOutlineTest(BaseUnitTest):
         with self.assertRaises(ValueError):
             FRB.InnerLayerOutline.readPositions(b"".join(lines), 12)
 
-    def test_componentFixerConfig_innerOutline_offByDefault(self):
+    def test_splitComponent_innerOutlineObjs_noneByDefault(self):
         # empty by default: no component's texcoord moves, as every earlier config was confirmed with
-        component = FRB.GIMIComponentFixerConfig.Component()
+        component = FRB.GIMIClassicFixer.SplitComponent("Bang")
         self.assertEqual(component.innerOutlineObjs, [])
-        self.assertAlmostEqual(component.innerOutlineReach, 0.1, places = 6)
-        self.assertTrue(component.innerOutlineFacingAxis)
         component.innerOutlineObjs = ["head"]
-        component.innerOutlineReach = 0.05
-        component.innerOutlineFacingAxis = False
         self.assertEqual(component.innerOutlineObjs, ["head"])
-        self.assertAlmostEqual(component.innerOutlineReach, 0.05, places = 6)
-        self.assertFalse(component.innerOutlineFacingAxis)
 
 
 class VGSplitGroupInnerOutlineTest(BaseUnitTest):

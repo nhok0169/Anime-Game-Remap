@@ -97,6 +97,15 @@ class IniFileTest(BaseUnitTest):
     def test_getSectionNameFromLine(self):
         self.assertEqual(FRB.IniFile.getSectionNameFromLine("[TextureOverrideBody]"), "TextureOverrideBody")
 
+    def test_z3Ctx_theContextItsSectionsConditionsAreBuiltIn(self):
+        ini = FRB.IniFile(txt = "[TextureOverrideBody]\nhash = abc123\nif $a == 1\n    vb0 = ResourceBody\nendif\n")
+        condition = FRB.GraphCollect.rowsOf(ini.sectionGraph("TextureOverrideBody"), "vb0")[0].condition
+
+        self.assertIsInstance(ini.z3Ctx, FRB.Z3Context)
+        self.assertTrue((condition & FRB.Z3Predicate.trueValue(ini.z3Ctx)).isSatisfiable())
+        self.assertFalse((condition & FRB.Z3Predicate.falseValue(ini.z3Ctx)).isSatisfiable())
+        self.assertFalse((condition & ~condition | FRB.Z3Predicate.falseValue(ini.z3Ctx)).isSatisfiable())
+
     # ================================================
     # ======== a section declared more than once =====
     # 3DMigoto's rule (IniHandler.cpp) for an included .ini: a prefixed section's repeat is rejected, any

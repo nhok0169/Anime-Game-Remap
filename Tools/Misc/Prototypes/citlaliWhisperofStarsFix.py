@@ -227,7 +227,7 @@ def componentSpecs(components: List[str]) -> List[FRB.VGComponentSpec]:
 # ============================================================================== the parser
 
 def makeParser(modType: FRB.ModType):
-    """A GIMIParser sorted by the API's hash / index classifier, as makeGIMICharParser builds one"""
+    """A GIMIParser sorted by the API's hash / index classifier, as GIMIClassicParser.parser builds one"""
     drawnObjs = [("", name) for name in Citlali["objects"].values()]
     hashOnly = {"ib": ("", "ib"), "blend_vb": ("", "blend"), "position_vb": ("", "position"), "texcoord_vb": ("", "texcoord"),
                 "draw_vb": ("", "other"), "tex_face_diffuse": ("", "face")}
@@ -570,7 +570,7 @@ def makeFixer(component: str, components: List[str]):
         dropFixCalls = FRB.RegRemove({"run": lambda _ind, val: val in (NNFix, ORFix)})
         fillDraw = FRB.RegFillMissing("drawindexed", "auto", fillMode = FRB.RegFillMissingMode.BottomCover)
         removeDraw = FRB.RegRemove({"drawindexed": None})
-        addFix = FRB.RegDelimitedAdd([("run", plan["fix"])], {"drawindexed": []}, pathEndOnlyWhenUndelimited = True,
+        addFix = FRB.RegDelimitedAdd([("run", plan["fix"])], {"drawindexed": []},
                                     mode = FRB.RegDelimitedAddMode.PerPath)   # ONE call per path: ORFix / NNFix re-slot the ps-t registers, so two undo each other
         normalBack = FRB.RegRemap({"ps-tNormal": ["ps-t0"]})
         # difference 3: swap the face registers only for a mod binding its face diffuse at ps-t0

@@ -31,9 +31,9 @@ namespace AGRemapCore {
      and a mod may hide one by hash to put something of its own in its place (Neuvillette9's mask:
      ``ib = null`` on Neuvillette's face meshes). The other character draws its OWN side meshes under
      different hashes, so the mod's section reaches nothing there, and the face showed through the mask
-     in pieces (2026-09-26). Shared by both multi-component templates: the component one
-     (:cpp:member:`GIMIComponentFixerConfig::sideMeshes`, a character onto a skin) and the merge one
-     (:cpp:member:`GIMIMergeFixerConfig::sideMeshes`, a skin onto a character) -- the same trap, both ways
+     in pieces (2026-09-26). Both multi-component directions use it, through
+     :cpp:member:`GIMIClassicFixer::Table::sideMeshes`: a character onto a skin, and a skin onto a character -- the
+     same trap, both ways
      @endrst
      */
     class SideMeshes {

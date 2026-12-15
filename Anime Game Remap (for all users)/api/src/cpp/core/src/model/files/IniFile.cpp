@@ -22,9 +22,12 @@
 #include <fstream>
 #include <filesystem>
 #include <iterator>
+#include <map>
+#include <set>
 #include <sstream>
 #include <unordered_map>
 #include <unordered_set>
+#include <regex>
 #include <stdexcept>
 #include <utility>
 #include <variant>
@@ -36,6 +39,8 @@
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/model/files/GIMIApiNormalizer.h"
+#include "AGRemapCore/model/iftemplate/ListValue.h"
+#include "AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h"
 #include "AGRemapCore/model/strategies/iniClassifiers/IniClassifyStats.h"
 #include "AGRemapCore/model/strategies/iniFixers/BaseIniFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h"
@@ -185,6 +190,104 @@ namespace AGRemapCore {
                 }
             }
         }
+    }
+
+    const std::optional<Z3Predicate>& IniFile::variableBounds() {
+        if (variableBounds_.has_value()) {
+            return *variableBounds_;
+        }
+
+        const auto& templates = getIfTemplates();
+        const std::string constants = StringTools::toLower(IniKeywords::Constants);
+
+        // every value written to each variable of this file (lowercased names), and those written something else
+        std::map<std::string, std::set<long long>> values;
+        std::set<std::string> declared;
+        std::set<std::string> unconstrained;
+        const auto literal = [](std::string text, long long& out) {
+            text = std::string(StringTools::strip(text));
+            if (text.empty()) {
+                return false;
+            }
+            std::size_t used = 0;
+            try {
+                out = std::stoll(text, &used);
+            } catch (const std::exception&) {
+                return false;
+            }
+            return used == text.size();
+        };
+
+        // every spelling of each variable, as a condition writes it: `$name`, but not `$\ns\name`
+        static const std::regex varPattern(R"(\$([A-Za-z_][A-Za-z0-9_]*))");
+        std::map<std::string, std::set<std::string>> spellings;
+        const auto spell = [&spellings](const std::string& text) {
+            for (auto it = std::sregex_iterator(text.begin(), text.end(), varPattern); it != std::sregex_iterator(); ++it) {
+                spellings[StringTools::toLower((*it)[1].str())].insert("$" + (*it)[1].str());
+            }
+        };
+
+        for (const auto& [name, section] : templates) {
+            if (section == nullptr) {
+                continue;
+            }
+            const bool isConstants = StringTools::toLower(name) == constants;
+            for (const auto& part : section->parts()) {
+                if (const auto* pred = dynamic_cast<const IfPredPart*>(part.get())) {
+                    spell(pred->src);
+                }
+            }
+            forEachLine(*section, [&](const std::string& key, const std::string& value, const std::string&) {
+                spell(key);
+                spell(value);
+                const std::vector<std::string> vars = assignedVars(key);
+                if (vars.empty()) {
+                    return;
+                }
+                const std::string& var = vars.front();
+                if (isConstants) {
+                    declared.insert(var);
+                    if (StringTools::strip(value).empty()) {
+                        values[var].insert(0);
+                        return;
+                    }
+                }
+
+                std::set<long long>& written = values[var];
+                std::size_t start = 0;
+                while (true) {
+                    const std::size_t comma = value.find(',', start);
+                    long long v = 0;
+                    if (!literal(value.substr(start, comma == std::string::npos ? std::string::npos : comma - start), v)) {
+                        unconstrained.insert(var);
+                        return;
+                    }
+                    written.insert(v);
+                    if (comma == std::string::npos) {
+                        break;
+                    }
+                    start = comma + 1;
+                }
+            });
+        }
+
+        std::optional<Z3Predicate> result;
+        for (auto& [var, written] : values) {
+            if (unconstrained.count(var) > 0) {
+                continue;
+            }
+            if (declared.count(var) == 0) {
+                written.insert(0);
+            }
+            const Ranges<long long> runs(written);
+            for (const std::string& spelling : spellings[var]) {
+                Z3Predicate bound = Z3Predicate::valuesOf(z3Ctx_, spelling, runs);
+                result = result.has_value() ? (*result & bound) : std::move(bound);
+            }
+        }
+
+        variableBounds_ = std::move(result);
+        return *variableBounds_;
     }
 
     IniParseData* IniFile::parseDataOf(const ModType& modType) {
@@ -390,6 +493,7 @@ namespace AGRemapCore {
 
     void IniFile::clearParse() {
         ifTemplatesRead_ = false;
+        variableBounds_.reset();
 
         // Matches the pure-Python original's own "self._iniParser = None" / "self._iniFixer = None"
         // in clear(). Both are bound to this file's now-discarded state, so neither can be reused --
@@ -603,7 +707,7 @@ namespace AGRemapCore {
 
         // RESTORE THE FILE IF ANYTHING BELOW THROWS.
         //
-        // A fix moves the .ini file aside before it writes one (GIMIFixer -> disableIni, which
+        // A fix moves the .ini file aside before it writes one (MigotoFixer -> disableIni, which
         // renames it to RemapBKUP<name>.txt and does NOT copy it back), so from that rename until
         // the write there is no .ini file on disk. Any exception in that window -- and the fixers
         // below can throw for a dozen reasons, an unmapped asset among them -- used to leave the
@@ -947,6 +1051,249 @@ namespace AGRemapCore {
 
     Z3Context* IniFile::getZ3Ctx() {
         return &z3Ctx_;
+    }
+
+
+    namespace {
+        // the section of 'ini' carrying every key of 'identity' -- see IniFile::adoptions
+        std::string sectionCarrying(IniFile& ini, const IniFile::Identity& identity) {
+            if (identity.empty()) {
+                return std::string();
+            }
+            for (const auto& [name, section] : ini.getIfTemplates()) {
+                if (section == nullptr) {
+                    continue;
+                }
+                const bool carries = std::all_of(identity.begin(), identity.end(), [&section](const auto& kvp) {
+                    const std::optional<std::string> val = section->firstVal(kvp.first);
+                    return val.has_value() && StringTools::equalsIgnoreCase(StringTools::strip(*val), StringTools::strip(kvp.second));
+                });
+                if (carries) {
+                    return name;
+                }
+            }
+            return std::string();
+        }
+
+        std::set<std::string> reachedFrom(IniFile& ini, const std::string& root) {
+            std::set<std::string> names;
+            auto graph = ini.sectionGraph(root);
+            for (const auto& entry : graph.sections()) {
+                names.insert(entry.first);
+            }
+            return names;
+        }
+
+        // whether no section reached from 'root' is named in 'other' too
+        bool movableTo(IniFile& ini, const std::string& root, IniFile& other) {
+            const auto& theirs = other.getIfTemplates();
+            for (const std::string& name : reachedFrom(ini, root)) {
+                if (theirs.find(name) != theirs.end()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // IniFile::adoptions of 'adopter' among the files 'linked' to it
+        std::vector<IniFile::Adoption> adoptionsAmong(IniFile& adopter, const std::vector<IniFile*>& linked,
+                                                      const std::vector<IniFile::Identity>& identities,
+                                                      const IniFile::BindsBuffers& bindsBuffers) {
+            std::vector<IniFile::Adoption> found;
+            if (!bindsBuffers || !bindsBuffers(adopter)) {
+                return found;
+            }
+            std::set<std::string> taken;
+            for (std::size_t i = 0; i < identities.size(); ++i) {
+                if (identities[i].empty() || !sectionCarrying(adopter, identities[i]).empty()) {
+                    continue;
+                }
+                for (IniFile* sibling : linked) {
+                    const std::string root = sectionCarrying(*sibling, identities[i]);
+                    if (root.empty() || !sibling->getFile().has_value() || bindsBuffers(*sibling) || !movableTo(*sibling, root, adopter)) {
+                        continue;                           // a file drawing the buffers itself keeps its objects
+                    }
+                    const std::set<std::string> names = reachedFrom(*sibling, root);
+                    if (std::any_of(names.begin(), names.end(), [&taken](const std::string& n) { return taken.count(n) != 0; })) {
+                        continue;
+                    }
+                    taken.insert(names.begin(), names.end());
+                    auto copy = std::make_shared<IniFile::GraphCopy>(sibling->copyGraph(root));
+                    // a copied resource's file is named from THIS file's folder -- a linked .ini may sit anywhere
+                    if (FileService::pathKey(sibling->getFolder()) != FileService::pathKey(adopter.getFolder())) {
+                        for (auto& resource : copy->resources) {
+                            for (auto& [key, value] : resource.second) {
+                                if (StringTools::equalsIgnoreCase(key, IniKeywords::Filename) && !value.empty()) {
+                                    const std::string file = FileService::absPathOfRelPath(FileService::iniPathToRel(value), sibling->getFolder());
+                                    value = FileService::pathToIniStr(FileService::strToPath(FileService::getRelPath(file, adopter.getFolder())));
+                                }
+                            }
+                        }
+                    }
+                    found.push_back(IniFile::Adoption{i, std::move(copy), sibling});
+                    break;
+                }
+            }
+            return found;
+        }
+    }
+
+
+    std::optional<std::vector<std::pair<std::string, std::string>>> IniFile::resourceKVPs(const std::string& binding,
+                                                                                           const Resources& elsewhere) {
+        const std::string declared = resourceNamed(binding);
+        if (!declared.empty()) {
+            std::vector<std::pair<std::string, std::string>> kvps;
+            for (const auto& part : getIfTemplates().at(declared)->parts()) {
+                if (const auto* content = dynamic_cast<const IfContentPart<std::string, std::string>*>(part.get()); content != nullptr) {
+                    for (const auto& kvp : content->entries()) {
+                        kvps.emplace_back(kvp.first, std::string(StringTools::strip(kvp.second)));
+                    }
+                }
+            }
+            return kvps;
+        }
+        const std::string name = IniNamingTools::boundResource(binding);
+        for (const auto& [other, kvps] : elsewhere) {
+            if (!name.empty() && StringTools::equalsIgnoreCase(other, name)) {
+                return kvps;
+            }
+        }
+        return std::nullopt;
+    }
+
+
+    std::optional<std::string> IniFile::resourcePath(const std::string& binding, const Resources& elsewhere) {
+        const std::string value(StringTools::strip(binding));
+        if (value.empty() || StringTools::equalsIgnoreCase(value, IniKeywords::Null)) {
+            return std::nullopt;
+        }
+        const auto kvps = resourceKVPs(value, elsewhere);
+        if (!kvps.has_value()) {
+            return std::nullopt;
+        }
+        for (const auto& [key, val] : *kvps) {
+            if (StringTools::equalsIgnoreCase(key, IniKeywords::Filename)) {
+                const std::string file(StringTools::strip(val));
+                return file.empty() ? std::nullopt : std::optional<std::string>(FileService::absPathOfRelPath(file, getFolder()));
+            }
+        }
+        return std::nullopt;
+    }
+
+
+    std::vector<IniFile::Adoption> IniFile::adoptions(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers) {
+        return adoptionsAmong(*this, linkedInis(), identities, bindsBuffers);
+    }
+
+
+    std::vector<std::size_t> IniFile::givenAway(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers) {
+        std::vector<std::size_t> given;
+        if (!bindsBuffers || bindsBuffers(*this)) {
+            return given;
+        }
+        // exactly what a linked file's adoptions take from this one (this file by its path: a linked file may hold
+        // another IniFile of it)
+        const std::optional<std::string> file = getFile();
+        if (!file.has_value()) {
+            return given;
+        }
+        const auto key = FileService::pathKey(*file);
+        // a linked file is the run's copy, which holds no state of its own: its links are asked of this file's state
+        for (IniFile* sibling : linkedInis()) {
+            std::vector<IniFile*> theirs;
+            for (const std::string& path : sharedState->linked(*sibling->getFile())) {
+                if (IniFile* other = sharedState->file(path)) {
+                    theirs.push_back(other);
+                }
+            }
+            for (const Adoption& adoption : adoptionsAmong(*sibling, theirs, identities, bindsBuffers)) {
+                const std::optional<std::string> from = adoption.source == nullptr ? std::nullopt : adoption.source->getFile();
+                if (from.has_value() && FileService::pathKey(*from) == key) {
+                    given.push_back(adoption.identity);
+                }
+            }
+        }
+        std::sort(given.begin(), given.end());
+        given.erase(std::unique(given.begin(), given.end()), given.end());
+        return given;
+    }
+
+
+    IniFile::GraphCopy IniFile::copyGraph(const std::string& root, const std::string& resourceSuffix) {
+        using Section = IfTemplate<std::string, std::string>;
+        GraphCopy result;
+        const auto& templates = getIfTemplates();
+        auto graph = sectionGraph(root);
+        const auto& reached = graph.sections();
+
+        // A value naming a resource of this file: `ref X`, `X`, or a field of `X, Y`
+        auto resourceOf = [&templates](const std::string& field) -> std::string {
+            const std::string name = IniNamingTools::removeRefPrefix(field);
+            auto found = templates.find(name);
+            return (found != templates.end() && found->second != nullptr
+                    && found->second->firstVal(IniKeywords::Filename).has_value()) ? name : std::string();
+        };
+
+        std::map<std::string, std::string> renames;
+        std::map<std::string, std::vector<std::pair<std::string, std::string>>> resources;
+        for (const auto& entry : templates) {
+            if (entry.second == nullptr || reached.find(entry.first) == reached.end()) {
+                continue;
+            }
+
+            std::unique_ptr<Section> copy = entry.second->deepcopy();
+            for (auto& part : copy->parts()) {
+                auto* content = dynamic_cast<Section::ContentPart*>(part.get());
+                if (content == nullptr) {
+                    continue;
+                }
+
+                std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>> vals;
+                std::set<std::string> renamedKeys;
+                for (const auto& [key, value] : content->entries()) {
+                    for (const std::string& field : ListValue(value).fields()) {
+                        const std::string resource = resourceOf(field);
+                        if (resource.empty()) {
+                            continue;
+                        }
+                        if (renames.emplace(resource, resource + resourceSuffix).second) {
+                            std::vector<std::pair<std::string, std::string>> kvps;
+                            for (const auto& resPart : templates.at(resource)->parts()) {
+                                if (const auto* resContent = dynamic_cast<const Section::ContentPart*>(resPart.get())) {
+                                    for (const auto& kvp : resContent->entries()) {
+                                        kvps.emplace_back(kvp.first, std::string(StringTools::strip(kvp.second)));
+                                    }
+                                }
+                            }
+                            resources[resource + resourceSuffix] = std::move(kvps);
+                        }
+                        if (renamedKeys.insert(key).second) {
+                            vals.emplace_back(key, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
+                                [&renames, &resourceOf](const std::string& old, const ModType*) {
+                                    ListValue renamed(old);
+                                    for (std::size_t i = 0; i < renamed.size(); ++i) {
+                                        const std::string field = *renamed.at(static_cast<long long>(i));
+                                        const std::string resource = resourceOf(field);
+                                        if (!resource.empty()) {
+                                            renamed.set(static_cast<long long>(i),
+                                                        field.substr(0, field.size() - resource.size()) + renames.at(resource));
+                                        }
+                                    }
+                                    return renamed.str();
+                                })));
+                        }
+                    }
+                }
+                if (!vals.empty()) {
+                    RegNewVals<>(std::move(vals)).edit(*content, entry.first);
+                }
+            }
+            result.sections.emplace_back(entry.first, std::move(copy));
+        }
+
+        result.resources.assign(std::make_move_iterator(resources.begin()), std::make_move_iterator(resources.end()));
+        return result;
     }
 
 

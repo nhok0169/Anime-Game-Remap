@@ -108,7 +108,7 @@ namespace AGRemapCore {
      The :cpp:class:`BaseIniRemover` specialization to inherit from :raw-html:`<br />`
      :raw-html:`<br />`
 
-     Spliced in as a template parameter for the same reason :cpp:class:`GIMIParser`'s own
+     Spliced in as a template parameter for the same reason :cpp:class:`MigotoParser`'s own
      ``ParserBase`` is: the `pybind11`_ layer's base (``PyBaseIniRemover``) carries `Python`_ state
      that has no core equivalent, and passing it here makes
      ``py::class_<PyRemapIniRemover, PyBaseIniRemover>`` genuine C++ inheritance rather than something

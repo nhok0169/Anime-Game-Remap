@@ -69,6 +69,11 @@ class PyGraphCreate: public AGRC::GraphCreate<std::string, std::string> {
         py::object sectionsOfObj;
 
         /**
+         * @brief The exact `Python`_ object given for ``plainSections`` -- a list of ``(name, KVPs)``, a callable giving one, or ``None``
+         */
+        py::object plainSectionsObj;
+
+        /**
          * @brief What #sectionsOfObj returned in the current edit, kept alive while the edit reads it
          */
         py::list sectionsOfResults;

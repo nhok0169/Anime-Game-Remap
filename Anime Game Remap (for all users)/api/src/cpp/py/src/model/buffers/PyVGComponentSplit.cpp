@@ -98,12 +98,35 @@ overlapRings: :class:`int`
     unchanged :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``0``, no overlap
+
+splitGroups: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]
+    See :attr:`splitGroups` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``{}``
+
+mirroredIbs: List[:class:`int`]
+    See :attr:`mirroredIbs` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+mirrorBackedReach: :class:`float`
+    See :attr:`mirrorBackedReach` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``0``
     )doc")
         .def(py::init([](const std::string &name, const py::object &remap, const py::object &secondary, bool negativeIndex,
-                         double claimShare, std::size_t overlapRings) {
-            return vgComponentSpecFromPy(name, remap, secondary, negativeIndex, claimShare, overlapRings);
+                         double claimShare, std::size_t overlapRings,
+                         std::unordered_map<long long, std::vector<std::pair<long long, double>>> splitGroups,
+                         std::vector<std::size_t> mirroredIbs, float mirrorBackedReach) {
+            AGRC::VGComponentSpec spec = vgComponentSpecFromPy(name, remap, secondary, negativeIndex, claimShare, overlapRings);
+            spec.splitGroups = std::move(splitGroups);
+            spec.mirroredIbs = std::move(mirroredIbs);
+            spec.mirrorBackedReach = mirrorBackedReach;
+            return spec;
         }), py::arg("name"), py::arg("remap") = py::none(), py::arg("secondary") = py::none(), py::arg("negativeIndex") = false,
-            py::arg("claimShare") = 0.0, py::arg("overlapRings") = 0)
+            py::arg("claimShare") = 0.0, py::arg("overlapRings") = 0,
+            py::arg("splitGroups") = std::unordered_map<long long, std::vector<std::pair<long long, double>>>{},
+            py::arg("mirroredIbs") = std::vector<std::size_t>{}, py::arg("mirrorBackedReach") = 0.0f)
         .def_readwrite("splitGroups", &AGRC::VGComponentSpec::splitGroups, py::doc(R"doc(
 Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]: For a cut component, source groups whose weight is
 SHARED among several of the component's bones, ``{source group: [(bone, share), ...]}``, applied over the vertex's
@@ -309,5 +332,39 @@ Returns
         .def_static("keepLines", [](const py::bytes &src, std::size_t bytesPerLine, const std::vector<std::size_t> &lines) {
             return toBytes(AGRC::VGComponentSplit::keepLines(fromBytes(src), bytesPerLine, lines));
         }, py::arg("src"), py::arg("bytesPerLine"), py::arg("lines"),
-           py::doc("Keeps only the given lines of a fixed-stride buffer, in the order given"));
+           py::doc("Keeps only the given lines of a fixed-stride buffer, in the order given"))
+        .def_static("fromFiles", &AGRC::VGComponentSplit::fromFiles, py::arg("blendPath"), py::arg("ibPaths"), py::arg("specs"),
+                    py::arg("ibBytesPerIndex") = std::unordered_map<std::string, std::size_t>{}, py::arg("positionPath") = "",
+                    py::doc(R"doc(
+The split of a mod's buffers read from its files: its ``Blend.buf`` at ``blendPath`` and the index buffer of every drawn
+object at ``ibPaths`` -- what :class:`VGSplitGroupResource` splits, with no resource group. The mod's positions and normals
+are read from ``positionPath`` when it is given and some component of ``specs`` asks about them. Eg. which objects a
+component keeps triangles of (``split(component).stats.trianglesKept``), before anything is collected for it
+
+Parameters
+----------
+blendPath: :class:`str`
+    The mod's ``Blend.buf``
+
+ibPaths: List[:class:`str`]
+    The index buffer of every drawn object, in draw order
+
+specs: List[:class:`VGComponentSpec`]
+    Every component of the target -- the split is joint
+
+ibBytesPerIndex: Dict[:class:`str`, :class:`int`]
+    The width of an index of the index buffers that are not 4 bytes an index (a 16-bit ``.ib``) :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``{}``
+
+positionPath: :class:`str`
+    The mod's ``Position.buf``, or empty :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+Returns
+-------
+:class:`VGComponentSplit`
+    The split
+)doc"));
 }

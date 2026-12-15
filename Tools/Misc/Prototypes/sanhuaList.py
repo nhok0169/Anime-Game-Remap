@@ -141,14 +141,14 @@ def lists(FROM, TO):
     PARSE = [
         # the rows the fixer reads: every declaration of the file, every key of each component and of each role's overrides
         FRB.GraphCreate(GLOBAL, z3 = Z3, sectionsOf = lambda group: list(ini().getIfTemplates().values()) if group == 0 else []),
-        FRB.GraphCollect({GLOBAL: [K.Filename]}, name = FRB.IniParseRows.Declared),
+        FRB.GraphCollect({GLOBAL: [K.Filename]}, into = FRB.IniParseRows.Declared),
         FRB.GraphRemove([GLOBAL]),
-        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, name = FRB.IniParseRows.Objs),
+        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, into = FRB.IniParseRows.Objs),
 
         # a section that only WATCHES the source's vb0 is the fix's only in a file that draws none of her components (a help
         # overlay's, a skill effect's): there it is carried onto the target's vb0; beside her components it rides along as written
         FRB.GraphFilter([(0, "", "watch")], lambda owner, part, i: not data().collected(FRB.IniParseRows.Objs), removeEmptied = True),
-        FRB.GraphCollect({(0, TEXTURE, role): [K.This] for _, role in ROLES}, name = "this", withConditions = True),
+        FRB.GraphCollect({(0, TEXTURE, role): [K.This] for _, role in ROLES}, into = "this", withConditions = True),
 
         # a component the mod draws nothing of, skipping the game's draw, is none of this fix's: its target slot is hidden
         *[FRB.GraphFilter([(0, "", c)], lambda owner, part, i, c = c: DRAWS(c) or not SKIPS(c) or not any(DRAWS(other) for other in SLOTS),
@@ -184,10 +184,10 @@ def lists(FROM, TO):
     ]
     LINKED_PARSE = [   # what is read of a linked .ini: its declarations, and every key of each component
         FRB.GraphCreate(GLOBAL, z3 = Z3, sectionsOf = lambda group: list(ini().getIfTemplates().values()) if group == 0 else []),
-        FRB.GraphCollect({GLOBAL: [K.Filename]}, name = FRB.IniParseRows.Declared),
+        FRB.GraphCollect({GLOBAL: [K.Filename]}, into = FRB.IniParseRows.Declared),
         FRB.GraphRemove([GLOBAL]),
-        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, name = FRB.IniParseRows.Objs)]
-    parser = lambda ini_, edits = None: FRB.GIMIParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
+        FRB.GraphCollect({(0, "", c): lambda key: True for c in SLOTS}, into = FRB.IniParseRows.Objs)]
+    parser = lambda ini_, edits = None: FRB.MigotoParser(ini_, modObjs = CLASSIFIER.objects, objTargetFuncs = [CLASSIFIER], disjointModObjs = False,
                                                        modTypeId = getattr(FRB.ModTypeId, SOURCE), keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount},
                                                        commandEdits = PARSE if edits is None else edits)
 
@@ -334,7 +334,7 @@ makeParser = lambda ini_, modTypeId: at(ini_).parser(ini_)
 
 
 def makeFixer(parser, toModName, modTypeId):
-    fixer = FRB.GIMIFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
+    fixer = FRB.MigotoFixer(parser, graphGroupEdits = at(parser._iniFile).EDITS, modsToFix = [toModName])
     fixer.copyHiddenSectionNames = {name for name in parser._iniFile.getSectionNames() if name.startswith(K.TextureOverride)}
     fixer.copyPreamble = FRB.IniComments.GIMIObjMergerPreamble
     return fixer

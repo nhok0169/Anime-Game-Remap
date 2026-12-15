@@ -26,6 +26,10 @@
 #include "AGRemapCore/model/iniresources/RemapIniResource.h"
 
 namespace AGRemapCore {
+    class IniFile;
+}
+
+namespace AGRemapCore {
     class BaseLogger;
 
     /**
@@ -249,12 +253,48 @@ namespace AGRemapCore {
     /**
      * @brief
      @rst
-     This class inherits from :cpp:class:`AGRemapCore::RemapIniGroupedResource`
+     The split :cpp:func:`fixVGSplitGroup` makes for the config's component, computed without writing anything: the
+     group's ``Blend.buf`` member over the index buffers it is given (the config's ``ibPaths``, else its ``ib`` members),
+     at their declared widths -- eg. how many vertices the component keeps (``stats.keptVertices``) and which source
+     triangles each of its index buffers keeps (``keptTriangleIds``, for moving a draw range onto the split buffer:
+     :cpp:func:`IbFile::remapDrawRange`). None when the group has no blend member or its file is not on disk yet (eg. a
+     game file downloaded only when the resources are fixed). The config's line edits do not change what it holds
+     @endrst
+     *
+     * @param group The group of resources
+     * @param config What to split and for which component
+     *
+     * @return The component's split buffers, or none
+     */
+    std::optional<VGComponentBuffers> vgSplitOf(const IniGroupedResource& group, const VGSplitGroupConfig& config);
+
+    /**
+     * @brief
+     @rst
+     What makes a group of resources a split group: the config its fix splits with. Every class whose group is fixed by
+     :cpp:func:`fixVGSplitGroup` carries it, so :cpp:func:`VGSplitGroupResource::keptVertices` and
+     :cpp:func:`VGSplitGroupResource::remapDrawRange` find each of a file's split groups, whichever class built it
+     @endrst
+     */
+    class VGSplitGroupMixin {
+        public:
+            virtual ~VGSplitGroupMixin() = default;
+
+            /**
+             * @brief What the group splits and for which component
+             */
+            virtual const VGSplitGroupConfig& splitConfig() const = 0;
+    };
+
+    /**
+     * @brief
+     @rst
+     This class inherits from :cpp:class:`AGRemapCore::RemapIniGroupedResource` and :cpp:class:`AGRemapCore::VGSplitGroupMixin`
 
      A group of one mod's buffers, fixed by :cpp:func:`fixVGSplitGroup` -- see there
      @endrst
      */
-    class VGSplitGroupResource: public RemapIniGroupedResource {
+    class VGSplitGroupResource: public RemapIniGroupedResource, public VGSplitGroupMixin {
         public:
             /**
              * @brief Constructs a new group
@@ -270,6 +310,52 @@ namespace AGRemapCore {
                                   bool isBuilt = true);
 
             VGSplitGroupConfig config;
+
+            const VGSplitGroupConfig& splitConfig() const override;
+
+            /**
+             * @brief
+             @rst
+             The split this group's fix writes, computed without writing it -- see :cpp:func:`vgSplitOf`
+             @endrst
+             */
+            std::optional<VGComponentBuffers> split() const;
+
+            /**
+             * @brief
+             @rst
+             How many vertices a component keeps: the most any of the file's split groups for it keeps
+             (:cpp:func:`IniFile::getGroupedResources`, each a :cpp:class:`VGSplitGroupMixin`, its split computed without
+             writing it -- :cpp:func:`vgSplitOf`). None when the
+             file has no such group, or none of them can be split yet (eg. its blend is a download not fetched yet)
+             @endrst
+             *
+             * @param iniFile The `.ini` file whose groups are read
+             * @param component The component split for
+             *
+             * @return The number of vertices, or none
+             */
+            static std::optional<std::size_t> keptVertices(IniFile& iniFile, const std::string& component);
+
+            /**
+             * @brief
+             @rst
+             A numbered draw of the mod's (``drawindexed = <count>, <first>, ...``, eg. a toggled part) moved onto a
+             component's split index buffer: the first of the file's split groups for the component that splits the
+             index buffer 'ibPath' gives the triangles it keeps (:cpp:func:`IbFile::remapDrawRange`). Every field after
+             the first two is kept as written. Returned unchanged when 'value' is no numbered draw (eg. ``auto``) or no
+             group splits that index buffer
+             @endrst
+             *
+             * @param iniFile The `.ini` file whose groups are read
+             * @param component The component split for
+             * @param ibPath The absolute path of the index buffer the draw reads, eg. from :cpp:func:`IniFile::resourcePath`
+             * @param value The value of the ``drawindexed``
+             *
+             * @return The draw's value on the split index buffer
+             */
+            static std::string remapDrawRange(IniFile& iniFile, const std::string& component, const std::string& ibPath,
+                                              const std::string& value);
 
         protected:
             bool _fix() override;

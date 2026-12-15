@@ -236,10 +236,21 @@ namespace {
         check(states.size() == 1 && !states.front().has_value(), "an unbranched mod is one state with no condition");
         check(Collect::valueUnder(bodies, "", states.front(), &mod.z3) == "ResourceBodyIb", "and it picks the mod's only ib");
     }
+
+
+    void testIntoNamesTheStep() {
+        const Collect named({}, {}, "rows");
+        check(named.into == "rows" && named.name == "rows", "the constructor names the step after into");
+
+        Collect later;
+        later.into = "rows";
+        check(later.into == "rows" && later.name.empty(), "setting into later leaves the step's name");
+    }
 }
 
 
 int main() {
+    testIntoNamesTheStep();
     testSharedBlendPerFrameIb();
     testSameChainEverywhere();
     testIndependentToggles();

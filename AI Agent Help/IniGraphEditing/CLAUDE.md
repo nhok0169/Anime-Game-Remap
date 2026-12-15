@@ -76,7 +76,7 @@ inputs)` names an apply's inputs), they run the algorithm over a scratch `IniPar
 register toggle the role files find through `run =` lives in `RoleFileData::registerToggles`, which `registerToggleOf`
 reads after the resource data's. **A setter writes into the variable without running the deferred steps, and a
 `GraphVarApply` REPLACES the variable** -- a parser that called setters before its deferred steps would lose those
-writes when the step runs (none does: `GIMIComponentParser`'s `addUndrawn` is the only setter outside the readers).
+writes when the step runs (none does: no parser outside `IniParseData`'s own readers calls `addUndrawn` since `GIMIComponentParser` went, 2026-11-25).
 Python: `variables[name]`; a value crosses as the first type both sides know (`str` / `bool` / `int` / `float`, a
 list of `GraphCollect.Row`, an `IniParseData.ResourceData` / `RoleFileData` as a COPY, a `Sections`), anything else
 stays a Python object -- so a Python function returning a `str` into `BlendVersion` is what C++ reads. A copy means a
@@ -109,8 +109,8 @@ closed over what those lines read, each cut to its state -- a key keeps every li
 (`key`, `type`, `back`, ...), a trigger its `hash` / `match_...` / `condition` -- plus the variables no `[Constants]`
 declares. It READS every section first and deep-copies only the ones that keep a line: a deep copy is expensive, and the
 fixer's first version copied every candidate and threw most away. Python takes the copies with `takeSections()`.
-GI's sibling-toggle carrying (`GIMICharParser::carryCondition` / `carrySections`) is the same job built as text, and the
-candidate to move onto it -- left to the GI refactor so the two branches do not collide.
+GI's sibling-toggle carrying (`carrySections` / `CarriedVar`) was the same job built as text; it went on 2026-11-17, inert once
+the classic parser stopped binding recolours (`bindingParser`'s `carryCondition` still renames the condition).
 
 ## `RegNewVals` can write a value computed FROM the old one (2026-09-29)
 

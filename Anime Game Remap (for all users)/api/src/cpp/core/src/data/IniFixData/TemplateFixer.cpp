@@ -15,10 +15,12 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/IniNamingTools.h"
+#include "AGRemapCore/data/IniFixData/RegValChecks.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/iftemplate/IfContentPart.h"
 #include "AGRemapCore/model/iftemplate/IfTemplateRender.h"
-#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h"
+#include "AGRemapCore/model/strategies/iniParsers/IParseResult.h"
 #include "AGRemapCore/tools/StringTools.h"
 
 #include <algorithm>
@@ -91,7 +93,15 @@ namespace AGRemapCore {
         // off its parse data (IniFile::parseDataOf)
         for (GroupEdit* edit : list()) {
             if (edit != nullptr) {
+                edit->runVariables = this->getParser() == nullptr ? nullptr : &this->getParser()->parseData().variables();
+                if (!edit->whenOpen()) {
+                    continue;
+                }
                 edit->editFromIni(*this->graphGroups(), ctx_.getIniFile(), ctx_.modType(), modName);
+                // a step's result (a decision, collected rows) in the parse data, as MigotoFixer files it
+                if (const auto* result = dynamic_cast<const IParseResult*>(edit); result != nullptr && this->getParser() != nullptr) {
+                    result->fileInto(this->getParser()->parseData());
+                }
             }
         }
 
@@ -121,18 +131,9 @@ namespace AGRemapCore {
         return fixVariables_;
     }
 
-    void TemplateFixer::adoptStep(GroupEdit* step) {
-        if (auto* apply = dynamic_cast<GraphVarApply*>(step); apply != nullptr && apply->variables == nullptr) {
-            apply->variables = &fixVariables_;
-        }
-    }
-
     void TemplateFixer::setList(std::vector<GroupEdit*> steps) {
         if (gaveUp_) {
             return;
-        }
-        for (GroupEdit* step : steps) {
-            adoptStep(step);
         }
         this->graphGroupEdits = std::move(steps);
         fixSectionEdits.clear();
@@ -236,16 +237,6 @@ namespace AGRemapCore {
         return std::make_unique<RegAssetRemap<std::string, std::string>>(std::move(specs), toModName_, fromName, ctx_.version(), toVersion);
     }
 
-    bool TemplateFixer::isFixLibraryCall(const std::string& value) {
-        return StringTools::equalsIgnoreCase(StringTools::strip(value), IniKeywords::ORFixPath)
-               || StringTools::equalsIgnoreCase(StringTools::strip(value), IniKeywords::NNFixPath);
-    }
-
-    std::string TemplateFixer::texFxGuardSection(const std::string& name, const std::string& hash, const std::string& firstIndex) {
-        return renderSection(name, {{IniKeywords::Hash, hash}, {IniKeywords::MatchFirstIndex, firstIndex},
-                                    {IniKeywords::TexFxUseDefaultShader, "-1"}});
-    }
-
     std::string TemplateFixer::fixSectionsVariable() {
         return "fixSections";
     }
@@ -323,10 +314,5 @@ namespace AGRemapCore {
     void TemplateFixer::giveUp(const std::string& logLine) {
         ctx_.log(logLine);
         giveUp();
-    }
-
-    bool TemplateFixer::iniCallsTexFx() const {
-        const IniFile* ini = ctx_.getIniFile();
-        return ini != nullptr && StringTools::containsIgnoreCase(ini->getFileTxt(), IniKeywords::TexFxFolder + "\\");
     }
 }

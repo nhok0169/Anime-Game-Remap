@@ -22,7 +22,7 @@ namespace AGRemapCore {
      * @brief
      @rst
      The names the standard row sets of a parser are filed under (:cpp:func:`IniParseData::collected`): the
-     :cpp:class:`GraphCollect`\s a parser puts in its :cpp:member:`GIMIParser::commandEdits` to read the mod
+     :cpp:class:`GraphCollect`\s a parser puts in its :cpp:member:`MigotoParser::commandEdits` to read the mod
      @endrst
      */
     struct IniParseRows {

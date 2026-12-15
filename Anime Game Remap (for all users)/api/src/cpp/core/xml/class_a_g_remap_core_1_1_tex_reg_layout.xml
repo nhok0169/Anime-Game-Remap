@@ -4,6 +4,58 @@
     <compoundname>AGRemapCore::TexRegLayout</compoundname>
     <includes refid="_tex_reg_layout_8h" local="no">TexRegLayout.h</includes>
     <innerclass refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" prot="public">AGRemapCore::TexRegLayout::Roles</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading" prot="public">AGRemapCore::TexRegLayout::Reading</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift" prot="public">AGRemapCore::TexRegLayout::Shift</innerclass>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_reg_layout_1ab10c08bccc7cdea5ab5f7e76fc098c14" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::TexRegLayout::NormalMap</definition>
+        <argsstring></argsstring>
+        <name>NormalMap</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::NormalMap</qualifiedname>
+        <initializer>= &quot;normalmap&quot;</initializer>
+        <briefdescription>
+<para>the role of a normal map </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="57" column="45" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_reg_layout_1a0b37a192123e9c1ecaee0ced919d758c" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::TexRegLayout::Diffuse</definition>
+        <argsstring></argsstring>
+        <name>Diffuse</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::Diffuse</qualifiedname>
+        <initializer>= &quot;diffuse&quot;</initializer>
+        <briefdescription>
+<para>the role of a diffuse </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="58" column="45" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_tex_reg_layout_1aba1ac76a1c80d300f53a1e2f9532ac34" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::TexRegLayout::LightMap</definition>
+        <argsstring></argsstring>
+        <name>LightMap</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::LightMap</qualifiedname>
+        <initializer>= &quot;lightmap&quot;</initializer>
+        <briefdescription>
+<para>the role of a light map </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="59" column="45" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1a23759a5af886a29cc26eb31546a68c9a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -17,7 +69,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="53" column="13"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="55" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -51,7 +103,281 @@ The ``ps-t`` registers a GI character&apos;s shader reads its textures out of, a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="88" column="26" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="41" bodyend="48"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="124" column="26" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="150" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1aa66ff22ef8791628348baf153e6f0e15" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::string &gt; &amp;</type>
+        <definition>const std::vector&lt; std::string &gt; &amp; AGRemapCore::TexRegLayout::registers</definition>
+        <argsstring>()</argsstring>
+        <name>registers</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::registers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The ``ps-t`` registers the fix libraries read textures out of, in order: ``ps-t0``, ``ps-t1``, ``ps-t2`` -- the
+registers of #fixLibraryRoles&apos; normal-map layout
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="133" column="38" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="109" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1ab5989e20ba863c3402e1f5016863bc89" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; AGRemapCore::TexRegLayout::plainFree</definition>
+        <argsstring>()</argsstring>
+        <name>plainFree</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::plainFree</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The one register of #registers the plain layout (#fixLibraryRoles without a normal map) leaves free: ``ps-t2``.
+A slot bound in the plain layout keeps its normal map there, and a shift up onto the normal-map layout
+(#shift, with this as the plain layout&apos;s normal map) is then a rotation that turns it onto ``ps-t0``
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="143" column="38" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="118" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1ae357330482795d88e222c4a63dead066" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift" kindref="compound">Shift</ref></type>
+        <definition>TexRegLayout::Shift AGRemapCore::TexRegLayout::shift</definition>
+        <argsstring>(const Roles &amp;from, const Roles &amp;to)</argsstring>
+        <name>shift</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::shift</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref> &amp;</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_roles" kindref="compound">Roles</ref> &amp;</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+How a draw bound in layout &apos;from&apos; is moved by position onto layout &apos;to&apos;, role by role (diffuse, light map,
+normal map): a role&apos;s register in &apos;from&apos; moves to its register in &apos;to&apos;, and one &apos;to&apos; has no register for is
+removed. Onto a plain layout a normal-map draw loses its normal map and moves down; onto a normal-map layout a
+plain draw moves up, with a &apos;from&apos; that names where the plain draw keeps a normal map, if anywhere
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout the draw is bound in, eg. <computeroutput>fixLibraryRoles(true)</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>to</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout to move it onto, eg. <computeroutput>fixLibraryRoles(false)</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="169" column="26" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="132" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1a649ebc2a9b33c9a3a9066bfc56ffcb5c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::string &gt;</type>
+        <definition>std::optional&lt; std::string &gt; AGRemapCore::TexRegLayout::roleOf</definition>
+        <argsstring>(const std::string &amp;resource)</argsstring>
+        <name>roleOf</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::roleOf</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>resource</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The texture role a resource&apos;s NAME says -- ``&quot;normalmap&quot;``, ``&quot;lightmap&quot;`` or ``&quot;diffuse&quot;``, in that precedence
+(the same tests as #byName) -- or none
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="178" column="34" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="52" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1a3fa17709c63ebd0ca5042026edc7aa4e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading" kindref="compound">Reading</ref></type>
+        <definition>TexRegLayout::Reading AGRemapCore::TexRegLayout::read</definition>
+        <argsstring>(const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;bindings, bool normalMapByDefault)</argsstring>
+        <name>read</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::read</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+          <declname>bindings</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>normalMapByDefault</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+How a draw&apos;s textures are bound, read off its first binding at each register :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The normal-map layout where it binds a register only that layout has (``ps-t2``) or names a role where only that
+layout puts it (a diffuse at ``ps-t1``); the plain one where it names a role where only the plain layout puts it;
+else &apos;normalMapByDefault&apos;. A binding whose name says a texture neither layout reads -- a metal map or a shadow
+ramp, which an older GIMI export binds at ``ps-t2`` / ``ps-t3`` -- says nothing of the layout. The names can be believed (:cpp:member:`Reading::named`) where every binding names
+one role and no two the same. A register is read stripped and without regard to case, as 3DMigoto reads it,
+and :cpp:member:`Reading::regs` holds it so
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bindings</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Each register the draw binds and the resource its first binding there names, eg. <computeroutput>("ps-t0", "ResourceBodyDiffuse")</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>normalMapByDefault</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout where the bindings do not say </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="196" column="28" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="66" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1a4ee9eaea1ab6a11d6bdd35550a9d66fd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_reading" kindref="compound">Reading</ref></type>
+        <definition>TexRegLayout::Reading AGRemapCore::TexRegLayout::readRows</definition>
+        <argsstring>(const std::vector&lt; GraphCollectRow&lt;&gt; &gt; &amp;rows, const std::pair&lt; std::string, std::string &gt; &amp;obj, const std::vector&lt; std::string &gt; &amp;regs, bool normalMapByDefault, const std::unordered_map&lt; std::string, std::string &gt; &amp;placedRoles={}, const std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;donor=std::nullopt, std::optional&lt; bool &gt; donorNormalMapByDefault=std::nullopt)</argsstring>
+        <name>readRows</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::readRows</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt;&gt; &gt; &amp;</type>
+          <declname>rows</declname>
+        </param>
+        <param>
+          <type>const std::pair&lt; std::string, std::string &gt; &amp;</type>
+          <declname>obj</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>regs</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>normalMapByDefault</declname>
+        </param>
+        <param>
+          <type>const std::unordered_map&lt; std::string, std::string &gt; &amp;</type>
+          <declname>placedRoles</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+          <declname>donor</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>std::optional&lt; bool &gt;</type>
+          <declname>donorNormalMapByDefault</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+How mod object &apos;obj&apos; binds its textures, read off collected rows (:cpp:func:`GraphCollect::rowsOf`): its first
+binding at each of &apos;regs&apos;, the resource it names, handed to #read :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+An object that binds none of &apos;regs&apos; (an empty :cpp:member:`Reading::regs`) is read as #read reads no
+bindings -- &apos;normalMapByDefault&apos;, no names to believe; a caller whose object draws with another&apos;s textures
+reads that one instead :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+A binding of a resource in &apos;placedRoles&apos; -- one the fix PLACED on the object, a game file it filled in or a
+recolour by texture hash, rather than one of the mod&apos;s own -- is left out, and read only where the object binds
+nothing of its own: then as the role &apos;placedRoles&apos; gives it (a placed diffuse at ``ps-t1`` says the normal-map
+layout, at ``ps-t0`` the plain one; an empty role says nothing). And an object that calls ``NNFix`` itself and
+no ``ORFix`` is on the plain layout whatever it binds: ``NNFix`` reads only ``ps-t0`` and ``ps-t1`` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+An object that binds none of &apos;regs&apos; and draws with another&apos;s textures names that one as its &apos;donor&apos;: it is
+then read as the donor is, with the donor&apos;s own default layout
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>rows</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rows, eg. a collect&apos;s with conditions </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>obj</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object whose rows are read </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>regs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The texture registers, in order, eg. <computeroutput>{"ps-t0", "ps-t1", "ps-t2"}</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>normalMapByDefault</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout where the bindings do not say </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>placedRoles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The role of each resource placed on the object (<computeroutput>"normalmap"</computeroutput>, <computeroutput>"diffuse"</computeroutput>, <computeroutput>"lightmap"</computeroutput> or empty), by name. <bold>Default</bold>: none </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>donor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object whose textures &apos;obj&apos; draws with when it binds none of its own, or <computeroutput>std::nullopt</computeroutput> for none. <bold>Default</bold>: <computeroutput>std::nullopt</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>donorNormalMapByDefault</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout where the donor&apos;s bindings do not say, or <computeroutput>std::nullopt</computeroutput> for &apos;normalMapByDefault&apos;. <bold>Default</bold>: <computeroutput>std::nullopt</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="228" column="28" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="212" bodyend="256"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1a72213e058da3675acdb4d83a3a01e8b6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, <ref refid="class_a_g_remap_core_1_1_reg_remap" kindref="compound">RegRemap</ref>&lt;&gt;<ref refid="_if_content_part_8h_1a9f9d8e868501c348021935697e8afe16" kindref="member">::KeyRemapValue</ref> &gt; &gt;</type>
@@ -102,7 +428,7 @@ Precedence: normal map, then light map, then diffuse
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="107" column="33" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="51" bodyend="87"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="251" column="33" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="160" bodyend="196"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_reg_layout_1a88d299593fa37974a30eabc6bf819565" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, std::optional&lt; <ref refid="class_a_g_remap_core_1_1_reg_remove" kindref="compound">RegRemove</ref>&lt;&gt;<ref refid="_if_content_part_8h_1abe734236c41b844c230d9d9509a8b120" kindref="member">::RemoveKeyCheck</ref> &gt; &gt; &gt;</type>
@@ -137,7 +463,7 @@ the game&apos;s own order does not keep its normal map at ``ps-t0``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="122" column="33" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="90" bodyend="101"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="266" column="33" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="199" bodyend="210"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -163,11 +489,20 @@ is left where it is, so a mod already written in the fix&apos;s layout is untouc
 subsumes a positional shift rather than running beside it
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="50" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="50" bodyend="124"/>
+    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="52" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="52" bodyend="268"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1a72213e058da3675acdb4d83a3a01e8b6" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>byName</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1a0b37a192123e9c1ecaee0ced919d758c" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>Diffuse</name></member>
       <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1ae7ae3efd467c365d74ba92e5a221a391" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>fixLibraryRoles</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1aba1ac76a1c80d300f53a1e2f9532ac34" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>LightMap</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1ab10c08bccc7cdea5ab5f7e76fc098c14" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>NormalMap</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1ab5989e20ba863c3402e1f5016863bc89" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>plainFree</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1a3fa17709c63ebd0ca5042026edc7aa4e" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>read</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1a4ee9eaea1ab6a11d6bdd35550a9d66fd" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>readRows</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1aa66ff22ef8791628348baf153e6f0e15" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>registers</name></member>
       <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1a88d299593fa37974a30eabc6bf819565" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>removeNormalMap</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1a649ebc2a9b33c9a3a9066bfc56ffcb5c" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>roleOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1ae357330482795d88e222c4a63dead066" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>shift</name></member>
       <member refid="class_a_g_remap_core_1_1_tex_reg_layout_1a23759a5af886a29cc26eb31546a68c9a" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout</scope><name>TexRegLayout</name></member>
     </listofallmembers>
   </compounddef>

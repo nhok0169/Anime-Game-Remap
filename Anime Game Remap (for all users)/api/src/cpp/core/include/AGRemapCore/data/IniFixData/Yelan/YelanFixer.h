@@ -25,9 +25,9 @@ namespace AGRemapCore {
      Yelan's own ``.ini`` fixers -- the first remap onto a skin of SEVERAL COMPONENTS
      :raw-html:`<br />` :raw-html:`<br />`
 
-     YelanTranquil (5.7) is a ``Body``, a ``Bang`` and an ``Eye``, so Yelan is fixed by THREE
-     fixers, one per component, built from one :cpp:class:`GIMIComponentFixerConfig` -- see
-     :cpp:func:`makeGIMIComponentFixer` for the shape and ``data/IniFixData/Yelan/YelanFixer.cpp``
+     YelanTranquil (5.7) is a ``Body``, a ``Bang`` and an ``Eye``, and Yelan is fixed onto all three by
+     ONE fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table with
+     :cpp:member:`GIMIClassicFixer::Table::splitInto` -- see ``data/IniFixData/Yelan/YelanFixer.cpp``
      for Yelan's own choices (which slot each component draws through, the texture recipe, the
      band legend). Pair it with :cpp:class:`YelanParser`
      @endrst
@@ -38,19 +38,9 @@ namespace AGRemapCore {
             YelanFixer() = delete;
 
             /**
-             * @brief The fixer onto YelanTranquil's ``Body`` component -- what :cpp:func:`IniFixBuilderFuncs::yelanTranquilBody6_1` returns
+             * @brief The fixer onto YelanTranquil -- what :cpp:func:`IniFixBuilderFuncs::yelanTranquil6_1` returns
              */
-            static IniFixBuilder::Factory body6_1();
-
-            /**
-             * @brief The fixer onto YelanTranquil's ``Bang`` component -- what :cpp:func:`IniFixBuilderFuncs::yelanTranquilBang6_1` returns
-             */
-            static IniFixBuilder::Factory bang6_1();
-
-            /**
-             * @brief The fixer onto YelanTranquil's ``Eye`` component -- what :cpp:func:`IniFixBuilderFuncs::yelanTranquilEye6_1` returns
-             */
-            static IniFixBuilder::Factory eye6_1();
+            static IniFixBuilder::Factory yelanTranquil6_1();
     };
 }
 

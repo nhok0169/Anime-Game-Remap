@@ -33,12 +33,15 @@
  core class and this one share that one function, so the split is written once
  @endrst
  */
-class PyVGSplitGroupResource: public PyIniGroupedResource, public AGRemapCore::RemapIniResourceMixin {
+class PyVGSplitGroupResource: public PyIniGroupedResource, public AGRemapCore::RemapIniResourceMixin,
+                               public AGRemapCore::VGSplitGroupMixin {
     public:
         PyVGSplitGroupResource(std::string name, pybind11::dict resources, AGRemapCore::VGSplitGroupConfig config,
                                std::function<bool(AGRemapCore::IniGroupedResource&)> fixFunc, bool isBuilt);
 
         AGRemapCore::VGSplitGroupConfig config;
+
+        const AGRemapCore::VGSplitGroupConfig& splitConfig() const override { return config; }
 
         /**
          * @brief The `Python`_ line edits exactly as given, so they round-trip

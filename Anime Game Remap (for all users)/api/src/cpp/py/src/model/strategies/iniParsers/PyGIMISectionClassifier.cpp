@@ -23,6 +23,9 @@
 
 #include "AGRemapCore/data/HashToModObjData.h"
 #include "AGRemapCore/model/files/IniFile.h"
+#include "AGRemapCore/constants/WWMINames.h"
+#include "AGRemapCore/model/strategies/ModType.h"
+#include "../../iftemplate/PyIfContentPart.h"
 
 #include "../../PyVersion.h"
 #include "../PyStrategyFactory.h"  // resolveStrategyModType
@@ -247,6 +250,68 @@ py::list PyGIMISectionClassifier::classifyFromPy(const std::string &sectionName,
         result.append(modObjToPy(modObj));
     }
 
+    return result;
+}
+
+
+PyWWMISectionClassifier::PyWWMISectionClassifier(py::object hashKeyOnlyToModObj, py::object hashes, py::object indexKeyToModObj,
+                                                  py::object indices, py::object version, py::object hashNonVersionVals,
+                                                  py::object indexNonVersionVals):
+    PyGIMISectionClassifier(std::move(hashKeyOnlyToModObj), std::move(hashes), std::move(indexKeyToModObj), std::move(indices),
+                            std::move(version), std::move(hashNonVersionVals), std::move(indexNonVersionVals)) {}
+
+
+std::unique_ptr<PyWWMISectionClassifier> PyWWMISectionClassifier::make(py::object modType, py::object version, std::vector<std::string> components,
+                                                                       std::vector<std::string> roles,
+                                                                       std::vector<std::pair<std::string, std::string>> hashOnly,
+                                                                       std::vector<std::string> remapNames) {
+    const AGRC::ModType &type = modType.cast<const AGRC::ModType&>();
+    WWMICore::Setup setup = WWMICore::setupOf(type, components, roles, hashOnly);
+
+    py::dict hashKeyOnly;
+    for (const auto &entry : setup.hashKeyOnlyToModObj) {
+        hashKeyOnly[py::str(entry.first)] = modObjToPy(entry.second);
+    }
+
+    py::dict indexKey;
+    for (const auto &entry : setup.indexKeyToModObj) {
+        py::dict inner;
+        for (const auto &indexEntry : entry.second) {
+            inner[py::make_tuple(indexEntry.first.first, indexEntry.first.second)] = modObjToPy(indexEntry.second);
+        }
+        indexKey[py::str(entry.first)] = inner;
+    }
+
+    py::list hashNonVersion;
+    hashNonVersion.append(type.name);
+    hashNonVersion.append(py::none());
+    py::list indexNonVersion;
+    indexNonVersion.append(type.name);
+    indexNonVersion.append(py::none());
+    indexNonVersion.append(py::none());
+
+    auto result = std::make_unique<PyWWMISectionClassifier>(std::move(hashKeyOnly), modType.attr("hashes"), std::move(indexKey),
+                                                            modType.attr("indices"), std::move(version), std::move(hashNonVersion),
+                                                            std::move(indexNonVersion));
+    result->objects = std::move(setup.objects);
+    result->vb0s = std::move(setup.vb0s);
+    result->remapNames = std::move(remapNames);
+    return result;
+}
+
+
+py::list PyWWMISectionClassifier::classifyPartFromPy(const std::string &sectionName, const py::object &section, const py::object &part,
+                                                     const py::object &kvps) {
+    refresh();
+
+    py::list result;
+    PyIfTemplate *sectionPtr = section.is_none() ? nullptr : section.cast<PyIfTemplate*>();
+    const PyIfContentPart *partPtr = part.is_none() ? nullptr : part.cast<PyIfContentPart*>();
+    const auto *colouring = kvps.is_none() ? nullptr : kvps.cast<PyIfContentPartColouring*>();
+
+    for (const ModObj &modObj : WWMICore::classifyPart(*this, vb0s, remapNames, sectionName, sectionPtr, partPtr, colouring)) {
+        result.append(modObjToPy(modObj));
+    }
     return result;
 }
 
@@ -537,6 +602,140 @@ Returns
 -------
 :class:`GIMISectionClassifier`
     The built classifier
+        )doc"));
+
+    // The WuWa classifier: a GIMISectionClassifier built from a character's WWMI tables (AGRemapCore::WWMISectionClassifier)
+    py::class_<PyWWMISectionClassifier, PyGIMISectionClassifier>(m, "WWMISectionClassifier", R"doc(
+This class inherits from :class:`GIMISectionClassifier`
+
+Classifies the `sections`_ of a Wuthering Waves (WWMI) mod into the objects of one character, by what each `section`_ matches
+
+* a component: the character's ``vb0`` hash and the component's ``match_first_index`` (her :class:`Indices` rows)
+* an object a hash names alone: her bone data ``cb4``, her shape keys, a mesh of its own (:meth:`hashOnlyObjects`)
+* a texture role (``("texture", <role>)``): an override of any hash the role has had, in any version
+* a WATCHER (``("", "watch")``): a `section`_ of her ``vb0`` with no ``match_first_index``, which watches the character
+  rather than drawing a component
+* any other texture (``("texture", "")``): a ``TextureOverride`` of a hash her tables do not know
+
+A `section`_ a previous fix wrote (:meth:`IniNamingTools.looksRemapped` over :attr:`remapNames`) is never a watcher or an
+unknown texture. Called with a parser's arguments, it classifies one part, so it is an object target function of a
+:class:`MigotoParser`; :attr:`objects` are that parser's objects
+
+Parameters
+----------
+modType: :class:`ModType`
+    The character -- her hash and index tables
+
+version: Optional[:class:`Version`]
+    The game version her mods are read at, or ``None`` for the newest
+
+components: List[:class:`str`]
+    Her components, eg. ``["component0", ...]``
+
+roles: List[:class:`str`]
+    The texture roles to file overrides under
+
+hashOnly: Dict[:class:`str`, :class:`str`]
+    Each hash type an object is named by alone, and the object's name, eg. ``{"cb4": "boneData"}``
+
+remapNames: List[:class:`str`]
+    The names a `section`_ of a previous fix carries, eg. the character's and the mod's she is fixed to
+    )doc")
+        .def(py::init([](py::object modType, py::object version, std::vector<std::string> components, std::vector<std::string> roles,
+                         py::dict hashOnly, std::vector<std::string> remapNames) {
+            std::vector<std::pair<std::string, std::string>> hashOnlyPairs;
+            for (auto item : hashOnly) {
+                hashOnlyPairs.emplace_back(py::cast<std::string>(item.first), py::cast<std::string>(item.second));
+            }
+            return PyWWMISectionClassifier::make(std::move(modType), std::move(version), std::move(components), std::move(roles),
+                                                 std::move(hashOnlyPairs), std::move(remapNames));
+        }), py::arg("modType"), py::arg("version"), py::arg("components"), py::arg("roles"), py::arg("hashOnly"), py::arg("remapNames"))
+        .def_readwrite("objects", &PyWWMISectionClassifier::objects,
+                       py::doc(R"doc(List[Tuple[:class:`str`, :class:`str`]]: Every object the classifier files, components first -- the objects of the parser it classifies for)doc"))
+        .def_readwrite("vb0s", &PyWWMISectionClassifier::vb0s,
+                       py::doc(R"doc(Set[:class:`str`]: Every ``vb0`` hash the character has had, lowercased)doc"))
+        .def_readwrite("remapNames", &PyWWMISectionClassifier::remapNames,
+                       py::doc(R"doc(List[:class:`str`]: The names a `section`_ of a previous fix carries)doc"))
+        .def("__call__", [](PyWWMISectionClassifier &self, const py::object &parser, const std::string &sectionName,
+                             const py::object &section, bool disjoint, const py::object &part, const py::object &kvps) {
+            (void)parser;
+            (void)disjoint;
+            return self.classifyPartFromPy(sectionName, section, part, kvps);
+        }, py::arg("parser"), py::arg("sectionName"), py::arg("section"), py::arg("disjoint"), py::arg("part"), py::arg("kvps"), py::doc(R"doc(
+Classifies one part of a `section`_ -- see the class's own note
+
+Parameters
+----------
+parser: :class:`MigotoParser`
+    The parser classifying (unused)
+
+sectionName: :class:`str`
+    The name of the `section`_
+
+section: :class:`IfTemplate`
+    The `section`_
+
+disjoint: :class:`bool`
+    Whether a `section`_ goes to one object only (unused: a part's objects are what it matches)
+
+part: :class:`IfContentPart`
+    The part
+
+kvps: Optional[:class:`IfContentPartColouring`]
+    The state of the `KVPs`_ at the part, or ``None`` when the walk tracks none
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The objects
+        )doc"))
+        .def_static("hashOnlyObjects", &AGRC::WWMISectionClassifier::hashOnlyObjects, py::doc(R"doc(
+The objects of a WWMI character a hash names alone, by hash type: ``cb4`` her bone data (``boneData``), and
+``shapekey_offsets`` / ``shapekey_scale`` her shape keys (``shapekeyOffsets`` / ``shapekeyScale``)
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    Each hash type and its object's name
+        )doc"))
+        .def_static("buildDefaultClassifier", [](py::object modType, py::object version, std::optional<std::vector<std::string>> roles) {
+            AGRC::ModType &type = modType.cast<AGRC::ModType&>();
+            std::optional<AGRC::Version> parsed = parseVersionArg(version);
+            std::vector<std::string> components;
+            const std::size_t slots = type.getComponentCount(AGRC::WWMINames::SlotPrefix, parsed);
+            for (std::size_t n = 0; n < slots; ++n) {
+                components.push_back(AGRC::WWMINames::SlotPrefix + std::to_string(n));
+            }
+            std::vector<std::string> classified = roles.has_value() ? std::move(*roles) : AGRC::WWMISectionClassifier::defaultRoles(type, parsed);
+            return PyWWMISectionClassifier::make(modType, version, std::move(components), std::move(classified),
+                                                 AGRC::WWMISectionClassifier::defaultHashOnly(type),
+                                                 AGRC::WWMISectionClassifier::defaultRemapNames(type));
+        }, py::arg("modType"), py::arg("version") = py::none(), py::arg("roles") = py::none(), py::doc(R"doc(
+The classifier of one character with her defaults: her slots (:attr:`WWMINames.SlotPrefix` ``0`` ..
+:meth:`ModType.getComponentCount`), 'roles' or else every role of her :class:`TextureKinds` rows, the objects
+:meth:`hashOnlyObjects` names plus each mesh of her own (a hash type ending in ``Mesh``), and her name with each mod she is
+fixed to (:meth:`ModType.getModsToFix`) as :attr:`remapNames`
+
+Parameters
+----------
+modType: :class:`ModType`
+    The character
+
+version: Optional[:class:`Version`]
+    The game version her mods are read at, or ``None`` for the newest :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+roles: Optional[List[:class:`str`]]
+    The texture roles to file overrides under, or ``None`` for every role of her :class:`TextureKinds` rows
+    :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+Returns
+-------
+:class:`WWMISectionClassifier`
+    The classifier
         )doc"));
 }
 

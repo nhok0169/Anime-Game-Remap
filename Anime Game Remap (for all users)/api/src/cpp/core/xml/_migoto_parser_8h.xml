@@ -67,9 +67,6 @@
       <node id="118">
         <label>BiMap.tpp</label>
       </node>
-      <node id="51">
-        <label>CallGraph.tpp</label>
-      </node>
       <node id="14">
         <label>AGRemapCore/constants/DownloadMode.h</label>
         <link refid="_download_mode_8h"/>
@@ -1267,6 +1264,8 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
         <childnode refid="59" relation="include">
         </childnode>
       </node>
@@ -1287,6 +1286,9 @@
         </childnode>
         <childnode refid="85" relation="include">
         </childnode>
+      </node>
+      <node id="51">
+        <label>CallGraph.tpp</label>
       </node>
       <node id="104">
         <label>GIMISectionClassifier.tpp</label>
@@ -1440,20 +1442,48 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
+      <node id="10">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</label>
+        <link refid="_lynae_film_shader_8h"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>include/AGRemapCore/data/IniParseData/Changli/ChangliParser.h</label>
+        <link refid="_changli_parser_8h"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>include/AGRemapCore/data/IniParseData/ChangliNymph/ChangliNymphParser.h</label>
+        <link refid="_changli_nymph_parser_8h"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>include/AGRemapCore/data/IniParseData/Chisa/ChisaParser.h</label>
+        <link refid="_chisa_parser_8h"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>include/AGRemapCore/data/IniParseData/ChisaParfait/ChisaParfaitParser.h</label>
+        <link refid="_chisa_parfait_parser_8h"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
       <node id="3">
         <label>include/AGRemapCore/data/IniParseData/GIMIParser.h</label>
         <link refid="_g_i_m_i_parser_8h"/>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>include/AGRemapCore/data/IniParseData/TemplateParser.h</label>
-        <link refid="_template_parser_8h"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -1462,111 +1492,249 @@
         <childnode refid="8" relation="include">
         </childnode>
       </node>
+      <node id="23">
+        <label>include/AGRemapCore/data/IniParseData/Lynae/LynaeParser.h</label>
+        <link refid="_lynae_parser_8h"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>include/AGRemapCore/data/IniParseData/LynaePeppermint/LynaePeppermintParser.h</label>
+        <link refid="_lynae_peppermint_parser_8h"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>include/AGRemapCore/data/IniParseData/Sanhua/SanhuaParser.h</label>
+        <link refid="_sanhua_parser_8h"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>include/AGRemapCore/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.h</label>
+        <link refid="_sanhua_exorcist_parser_8h"/>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>include/AGRemapCore/data/IniParseData/TemplateParser.h</label>
+        <link refid="_template_parser_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>include/AGRemapCore/data/IniParseData/WWMIParser.h</label>
+        <link refid="_w_w_m_i_parser_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
       <node id="1">
         <label>include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h</label>
         <link refid="_migoto_parser_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="39" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="40" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
-      <node id="9">
+      <node id="36">
         <label>include/AGRemapCore/tools/DownloadTools.h</label>
         <link refid="_download_tools_8h"/>
-        <childnode refid="10" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="11">
+        <label>src/data/GameShaderData.cpp</label>
+        <link refid="_game_shader_data_8cpp"/>
+      </node>
+      <node id="4">
         <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
-      <node id="14">
+      <node id="39">
         <label>src/data/IniFixData/GIMISteps.cpp</label>
         <link refid="_g_i_m_i_steps_8cpp"/>
       </node>
-      <node id="15">
+      <node id="12">
+        <label>src/data/IniFixData/Lynae/LynaeFilmShader.cpp</label>
+        <link refid="_lynae_film_shader_8cpp"/>
+      </node>
+      <node id="13">
+        <label>src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp</label>
+        <link refid="_lynae_props_film_flags_8cpp"/>
+      </node>
+      <node id="5">
+        <label>src/data/IniFixData/Raiden/RaidenFixer.cpp</label>
+        <link refid="_raiden_fixer_8cpp"/>
+      </node>
+      <node id="30">
         <label>src/data/IniFixData/WWMIFixer.cpp</label>
         <link refid="_w_w_m_i_fixer_8cpp"/>
       </node>
-      <node id="10">
+      <node id="31">
         <label>src/data/IniFixData/WWMIFixerConfigs.cpp</label>
         <link refid="_w_w_m_i_fixer_configs_8cpp"/>
       </node>
-      <node id="11">
+      <node id="37">
         <label>src/data/IniFixData/ZZMIFixer.cpp</label>
         <link refid="_z_z_m_i_fixer_8cpp"/>
       </node>
-      <node id="4">
+      <node id="16">
+        <label>src/data/IniParseData/Changli/ChangliParser.cpp</label>
+        <link refid="_changli_parser_8cpp"/>
+      </node>
+      <node id="18">
+        <label>src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp</label>
+        <link refid="_changli_nymph_parser_8cpp"/>
+      </node>
+      <node id="20">
+        <label>src/data/IniParseData/Chisa/ChisaParser.cpp</label>
+        <link refid="_chisa_parser_8cpp"/>
+      </node>
+      <node id="22">
+        <label>src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp</label>
+        <link refid="_chisa_parfait_parser_8cpp"/>
+      </node>
+      <node id="6">
         <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
         <link refid="_g_i_m_i_classic_parser_8cpp"/>
       </node>
-      <node id="5">
+      <node id="7">
         <label>src/data/IniParseData/GIMIParser.cpp</label>
         <link refid="_g_i_m_i_parser_8cpp"/>
       </node>
-      <node id="16">
+      <node id="14">
+        <label>src/data/IniParseData/Lynae/LynaeParser.cpp</label>
+        <link refid="_lynae_parser_8cpp"/>
+      </node>
+      <node id="25">
+        <label>src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp</label>
+        <link refid="_lynae_peppermint_parser_8cpp"/>
+      </node>
+      <node id="8">
         <label>src/data/IniParseData/Raiden/RaidenParser.cpp</label>
         <link refid="_raiden_parser_8cpp"/>
       </node>
-      <node id="6">
+      <node id="27">
+        <label>src/data/IniParseData/Sanhua/SanhuaParser.cpp</label>
+        <link refid="_sanhua_parser_8cpp"/>
+      </node>
+      <node id="29">
+        <label>src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp</label>
+        <link refid="_sanhua_exorcist_parser_8cpp"/>
+      </node>
+      <node id="34">
         <label>src/data/IniParseData/TemplateParser.cpp</label>
         <link refid="_template_parser_8cpp"/>
       </node>
-      <node id="7">
+      <node id="32">
         <label>src/data/IniParseData/WWMIParser.cpp</label>
         <link refid="_w_w_m_i_parser_8cpp"/>
       </node>
-      <node id="8">
+      <node id="33">
+        <label>src/data/IniParseData/WWMIParserConfigs.cpp</label>
+        <link refid="_w_w_m_i_parser_configs_8cpp"/>
+      </node>
+      <node id="35">
         <label>src/data/IniParseData/ZZMIParser.cpp</label>
         <link refid="_z_z_m_i_parser_8cpp"/>
       </node>
-      <node id="17">
+      <node id="40">
         <label>src/model/strategies/iniFixers/IniFileFixContext.cpp</label>
         <link refid="_ini_file_fix_context_8cpp"/>
       </node>
-      <node id="18">
+      <node id="41">
         <label>src/model/strategies/iniParsers/IniFileParseContext.cpp</label>
         <link refid="_ini_file_parse_context_8cpp"/>
       </node>
-      <node id="19">
+      <node id="42">
         <label>src/model/strategies/iniParsers/IniParseBuilder.cpp</label>
         <link refid="_ini_parse_builder_8cpp"/>
       </node>
-      <node id="20">
+      <node id="43">
         <label>src/model/strategies/iniParsers/MigotoParserInstantiation.cpp</label>
         <link refid="_migoto_parser_instantiation_8cpp"/>
       </node>
-      <node id="12">
+      <node id="38">
         <label>src/tools/DownloadTools.cpp</label>
         <link refid="_download_tools_8cpp"/>
       </node>
@@ -1772,71 +1940,76 @@
 <codeline lineno="658"><highlight class="normal"></highlight></codeline>
 <codeline lineno="666" refid="class_a_g_remap_core_1_1_migoto_parser_1acf1c6cb1a45d4bd3be2be19bdfa57db7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1acf1c6cb1a45d4bd3be2be19bdfa57db7" kindref="member">runCommandEdits</ref>();</highlight></codeline>
 <codeline lineno="667"><highlight class="normal"></highlight></codeline>
-<codeline lineno="675" refid="class_a_g_remap_core_1_1_migoto_parser_1ac56b6e6552ebae9521da9826bebfe939" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ac56b6e6552ebae9521da9826bebfe939" kindref="member">readDeclaredResources</ref>();</highlight></codeline>
-<codeline lineno="676"><highlight class="normal"></highlight></codeline>
-<codeline lineno="687" refid="class_a_g_remap_core_1_1_migoto_parser_1a072e84fdafc0d77be9b0925677c16b37" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a072e84fdafc0d77be9b0925677c16b37" kindref="member">fileResult</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_base_ini_part_edit" kindref="compound">BaseIniPartEdit</ref>&amp;<sp/>edit,<sp/><ref refid="class_a_g_remap_core_1_1_ini_parse_data" kindref="compound">IniParseData</ref>&amp;<sp/>data);</highlight></codeline>
-<codeline lineno="688"><highlight class="normal"></highlight></codeline>
-<codeline lineno="725" refid="class_a_g_remap_core_1_1_migoto_parser_1a1ec86c89998c57efe5612f932eac76a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::vector&lt;GraphGroup&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a1ec86c89998c57efe5612f932eac76a3" kindref="member">collectParseResult</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="726"><highlight class="normal"></highlight></codeline>
-<codeline lineno="739" refid="class_a_g_remap_core_1_1_migoto_parser_1a80ecb7403f4648235523ec63f6338ec2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;GraphGroup&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a80ecb7403f4648235523ec63f6338ec2" kindref="member">parse</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="740"><highlight class="normal"></highlight></codeline>
-<codeline lineno="751" refid="class_a_g_remap_core_1_1_migoto_parser_1aef3fa4daa59522736ccdf3e640199b81" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aef3fa4daa59522736ccdf3e640199b81" kindref="member">getSectionTargets</ref>();</highlight></codeline>
-<codeline lineno="752"><highlight class="normal"></highlight></codeline>
-<codeline lineno="753"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="754" refid="class_a_g_remap_core_1_1_migoto_parser_1a0c41d79b75a50ae73031a928f1d7dc58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aa6da481f4007086abe504ef6c190f7a5" kindref="member">Context</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a0c41d79b75a50ae73031a928f1d7dc58" kindref="member">ctx_</ref>;</highlight></codeline>
-<codeline lineno="755" refid="class_a_g_remap_core_1_1_migoto_parser_1a279edc568dd6b14ab605915abe57e1cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;ModObj&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a279edc568dd6b14ab605915abe57e1cf" kindref="member">modObjs_</ref>;</highlight></codeline>
-<codeline lineno="756" refid="class_a_g_remap_core_1_1_migoto_parser_1a6aaf638f4548e18ebc50896030c3f465" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a6aaf638f4548e18ebc50896030c3f465" kindref="member">components_</ref>;</highlight></codeline>
-<codeline lineno="757" refid="class_a_g_remap_core_1_1_migoto_parser_1a58624ae8ef362e789f28435389c3bc7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a85914ba09b83413fdecae0d6ffb56d74" kindref="member">ResourceGraphs</ref><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a58624ae8ef362e789f28435389c3bc7e" kindref="member">downloadResourceGraphs_</ref>;</highlight></codeline>
-<codeline lineno="758" refid="class_a_g_remap_core_1_1_migoto_parser_1a511b50038ec83a64a41457877d3055f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tsl::ordered_map&lt;ModObj,<sp/>std::vector&lt;std::string&gt;,<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref>&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a511b50038ec83a64a41457877d3055f3" kindref="member">sectionTargets_</ref>;</highlight></codeline>
-<codeline lineno="759" refid="class_a_g_remap_core_1_1_migoto_parser_1a55a4b964aaa1bc1cde3557414eb6bef1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a7d47989a9226ada2c7ba5fede75a93d9" kindref="member">Graph</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a55a4b964aaa1bc1cde3557414eb6bef1" kindref="member">globalGraph_</ref>;</highlight></codeline>
-<codeline lineno="760" refid="class_a_g_remap_core_1_1_migoto_parser_1a59974eebda36b4c3fd4e32d8ef69d89d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a59974eebda36b4c3fd4e32d8ef69d89d" kindref="member">downloadsAdded_</ref>;</highlight></codeline>
-<codeline lineno="761"><highlight class="normal"></highlight></codeline>
-<codeline lineno="762"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>resource<sp/>sections<sp/>the<sp/>.ini<sp/>declares,<sp/>for<sp/>#resourceNamed:<sp/>lowercased<sp/>-&gt;<sp/>as<sp/>declared</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="763" refid="class_a_g_remap_core_1_1_migoto_parser_1aafc33d663d3c6c447aad8a4c7dbe326a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unordered_map&lt;std::string,<sp/>std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aafc33d663d3c6c447aad8a4c7dbe326a" kindref="member">declaredResources_</ref>;</highlight></codeline>
-<codeline lineno="764"><highlight class="normal"></highlight></codeline>
-<codeline lineno="765"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Every<sp/>download<sp/>resource<sp/>`section`_<sp/>name<sp/>built<sp/>by<sp/>this<sp/>parse.<sp/>A<sp/>resource<sp/>is<sp/>identified</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="766"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>by<sp/>its<sp/>`section`_<sp/>name<sp/>(which<sp/>is<sp/>what<sp/>a<sp/>.ini<sp/>file<sp/>can<sp/>only<sp/>have<sp/>one<sp/>of),<sp/>not<sp/>by<sp/>the</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="767"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>register<sp/>that<sp/>asked<sp/>for<sp/>it<sp/>--<sp/>see<sp/>createDownloadResource&apos;s<sp/>own<sp/>note.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="768" refid="class_a_g_remap_core_1_1_migoto_parser_1ad3a9e5e2d129bfbb4dc5640b18cb12fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unordered_set&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ad3a9e5e2d129bfbb4dc5640b18cb12fe" kindref="member">createdDownloadResources_</ref>;</highlight></codeline>
-<codeline lineno="769" refid="class_a_g_remap_core_1_1_migoto_parser_1afcc73bf7f814b0ae199cc55aa1a81530" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ParserConfig<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1afcc73bf7f814b0ae199cc55aa1a81530" kindref="member">config_</ref>;</highlight></codeline>
-<codeline lineno="770"><highlight class="normal"></highlight></codeline>
-<codeline lineno="771"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>pure-Python<sp/>original<sp/>stashes<sp/>this<sp/>in<sp/>its<sp/>free-form<sp/>&apos;tempKwargs&apos;<sp/>dict;<sp/>here<sp/>it<sp/>is</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="772"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>a<sp/>real<sp/>member,<sp/>rebuilt<sp/>whenever<sp/>#modObjs<sp/>changes<sp/>(that<sp/>dict<sp/>is<sp/>instead<sp/>cleared</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="773"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>wholesale<sp/>by<sp/>clear(),<sp/>which<sp/>is<sp/>coarser<sp/>than<sp/>it<sp/>needs<sp/>to<sp/>be).</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="774"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="775"><highlight class="normal"></highlight></codeline>
-<codeline lineno="798" refid="class_a_g_remap_core_1_1_migoto_parser_1a0189d61d3899f0044ed3a5fb43cd36ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::function&lt;std::vector&lt;std::pair&lt;K,<sp/>V&gt;&gt;(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>&amp;)&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a0189d61d3899f0044ed3a5fb43cd36ae" kindref="member">objIdentityKVPs</ref>;</highlight></codeline>
-<codeline lineno="799"><highlight class="normal"></highlight></codeline>
-<codeline lineno="800"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="801" refid="class_a_g_remap_core_1_1_migoto_parser_1a677d7145065ebbc9430d681e318691c5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unique_ptr&lt;NameClassifier&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a677d7145065ebbc9430d681e318691c5" kindref="member">nameClassifier_</ref>;</highlight></codeline>
-<codeline lineno="802" refid="class_a_g_remap_core_1_1_migoto_parser_1aabfaea851aa2334ac33929bad291b8a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;ModObj&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aabfaea851aa2334ac33929bad291b8a1" kindref="member">nameClassifierModObjs_</ref>;</highlight></codeline>
-<codeline lineno="803"><highlight class="normal"></highlight></codeline>
-<codeline lineno="804"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Only<sp/>built<sp/>(and<sp/>only<sp/>kept<sp/>alive)<sp/>for<sp/>the<sp/>by-KVP<sp/>strategy&apos;s<sp/>own<sp/>fallback,<sp/>when<sp/>the</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="805"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>caller<sp/>supplied<sp/>no<sp/>objTargetFuncs<sp/>at<sp/>all.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="806" refid="class_a_g_remap_core_1_1_migoto_parser_1acb27fdd71c1407e1e94ff4eaa352949f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unique_ptr&lt;Classifier&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1acb27fdd71c1407e1e94ff4eaa352949f" kindref="member">defaultClassifier_</ref>;</highlight></codeline>
-<codeline lineno="807"><highlight class="normal"></highlight></codeline>
-<codeline lineno="808" refid="class_a_g_remap_core_1_1_migoto_parser_1a29801f545f2f8a9ae2e5f092314a11b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a29801f545f2f8a9ae2e5f092314a11b4" kindref="member">GraphMapEntry</ref><sp/>=<sp/>std::pair&lt;ModObj,<sp/>Graph*&gt;;</highlight></codeline>
-<codeline lineno="809"><highlight class="normal"></highlight></codeline>
-<codeline lineno="810" refid="class_a_g_remap_core_1_1_migoto_parser_1ae04bf380792d09e2e76353679f9dddda" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ae04bf380792d09e2e76353679f9dddda" kindref="member">refreshComponents</ref>();</highlight></codeline>
-<codeline lineno="811" refid="class_a_g_remap_core_1_1_migoto_parser_1aa4aeeda4cb26765aa4d877ac227ba826" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1af534f0e0c63de25ce0f1f2fce53aecd8" kindref="member">NameClassifier</ref>&amp;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aa4aeeda4cb26765aa4d877ac227ba826" kindref="member">nameClassifier</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;ModObj&gt;&amp;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a0ca990a7c9fcd095dc0b0f0b98ec333c" kindref="member">modObjs</ref>);</highlight></codeline>
-<codeline lineno="812" refid="class_a_g_remap_core_1_1_migoto_parser_1a59e57ebab6f53c8ec345a5c5c73fe009" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;ObjTargetFunc&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a59e57ebab6f53c8ec345a5c5c73fe009" kindref="member">resolveObjTargetFuncs</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>byKVPs);</highlight></codeline>
-<codeline lineno="813" refid="class_a_g_remap_core_1_1_migoto_parser_1aed79262fe590dff59430e37a62088c1f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed79262fe590dff59430e37a62088c1f" kindref="member">getSectionTargetsBySectionNames</ref>(tsl::ordered_map&lt;<ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>,<sp/>std::vector&lt;std::string&gt;,<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref>&gt;&amp;<sp/>result);</highlight></codeline>
-<codeline lineno="814" refid="class_a_g_remap_core_1_1_migoto_parser_1a1d59d7f9f6c567c94f0ea06653ca335b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a1d59d7f9f6c567c94f0ea06653ca335b" kindref="member">getSectionTargetsByKVPs</ref>(tsl::ordered_map&lt;<ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>,<sp/>std::vector&lt;std::string&gt;,<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref>&gt;&amp;<sp/>result);</highlight></codeline>
-<codeline lineno="842" refid="class_a_g_remap_core_1_1_migoto_parser_1ad645e2215bf9abed803f636cd488c7ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ad645e2215bf9abed803f636cd488c7ea" kindref="member">createDownloadResource</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modTypeName,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>&amp;<sp/>modObj,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>K&amp;<sp/>reg,</highlight></codeline>
-<codeline lineno="843"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ac9b2f850bb421ade6509dda644d9377f" kindref="member">DownloadData</ref>&amp;<sp/>downloadData,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>iniFolder);</highlight></codeline>
-<codeline lineno="844"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="845"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="846"><highlight class="normal"></highlight></codeline>
-<codeline lineno="847"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;MigotoParser.tpp&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="848"><highlight class="normal"></highlight></codeline>
-<codeline lineno="849"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_a_g_remap_core" kindref="compound">AGRemapCore</ref><sp/>{</highlight></codeline>
-<codeline lineno="850"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>note:<sp/>every<sp/>translation<sp/>unit<sp/>that<sp/>uses<sp/>these<sp/>with<sp/>&lt;std::string,<sp/>std::string&gt;<sp/>would<sp/>otherwise</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="851"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/>instantiate<sp/>all<sp/>of<sp/>their<sp/>member<sp/>bodies<sp/>itself;<sp/>they<sp/>are<sp/>compiled<sp/>once,<sp/>in</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="852"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/>src/model/strategies/iniParsers/MigotoParserInstantiation.cpp,<sp/>instead.<sp/>Any<sp/>other<sp/>instantiation<sp/>still<sp/>happens<sp/>implicitly.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="853"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MigotoParser&lt;std::string,<sp/>std::string&gt;;</highlight></codeline>
-<codeline lineno="854"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="855"><highlight class="normal"></highlight></codeline>
-<codeline lineno="856"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="681" refid="class_a_g_remap_core_1_1_migoto_parser_1a886071794eb7027334049020fc5c63b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" kindref="member">GroupEdit::LinkedGraphs</ref><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a886071794eb7027334049020fc5c63b1" kindref="member">linkedGraphsOf</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>&amp;<sp/>modObj);</highlight></codeline>
+<codeline lineno="682"><highlight class="normal"></highlight></codeline>
+<codeline lineno="690" refid="class_a_g_remap_core_1_1_migoto_parser_1ac56b6e6552ebae9521da9826bebfe939" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ac56b6e6552ebae9521da9826bebfe939" kindref="member">readDeclaredResources</ref>();</highlight></codeline>
+<codeline lineno="691"><highlight class="normal"></highlight></codeline>
+<codeline lineno="702" refid="class_a_g_remap_core_1_1_migoto_parser_1a072e84fdafc0d77be9b0925677c16b37" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a072e84fdafc0d77be9b0925677c16b37" kindref="member">fileResult</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_base_ini_part_edit" kindref="compound">BaseIniPartEdit</ref>&amp;<sp/>edit,<sp/><ref refid="class_a_g_remap_core_1_1_ini_parse_data" kindref="compound">IniParseData</ref>&amp;<sp/>data);</highlight></codeline>
+<codeline lineno="703"><highlight class="normal"></highlight></codeline>
+<codeline lineno="740" refid="class_a_g_remap_core_1_1_migoto_parser_1a1ec86c89998c57efe5612f932eac76a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::vector&lt;GraphGroup&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a1ec86c89998c57efe5612f932eac76a3" kindref="member">collectParseResult</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="741"><highlight class="normal"></highlight></codeline>
+<codeline lineno="754" refid="class_a_g_remap_core_1_1_migoto_parser_1a80ecb7403f4648235523ec63f6338ec2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;GraphGroup&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a80ecb7403f4648235523ec63f6338ec2" kindref="member">parse</ref>()<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="755"><highlight class="normal"></highlight></codeline>
+<codeline lineno="766" refid="class_a_g_remap_core_1_1_migoto_parser_1aef3fa4daa59522736ccdf3e640199b81" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aef3fa4daa59522736ccdf3e640199b81" kindref="member">getSectionTargets</ref>();</highlight></codeline>
+<codeline lineno="767"><highlight class="normal"></highlight></codeline>
+<codeline lineno="768"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="769" refid="class_a_g_remap_core_1_1_migoto_parser_1a0c41d79b75a50ae73031a928f1d7dc58" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aa6da481f4007086abe504ef6c190f7a5" kindref="member">Context</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a0c41d79b75a50ae73031a928f1d7dc58" kindref="member">ctx_</ref>;</highlight></codeline>
+<codeline lineno="770" refid="class_a_g_remap_core_1_1_migoto_parser_1a279edc568dd6b14ab605915abe57e1cf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;ModObj&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a279edc568dd6b14ab605915abe57e1cf" kindref="member">modObjs_</ref>;</highlight></codeline>
+<codeline lineno="771" refid="class_a_g_remap_core_1_1_migoto_parser_1a6aaf638f4548e18ebc50896030c3f465" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a6aaf638f4548e18ebc50896030c3f465" kindref="member">components_</ref>;</highlight></codeline>
+<codeline lineno="772" refid="class_a_g_remap_core_1_1_migoto_parser_1a58624ae8ef362e789f28435389c3bc7e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a85914ba09b83413fdecae0d6ffb56d74" kindref="member">ResourceGraphs</ref><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a58624ae8ef362e789f28435389c3bc7e" kindref="member">downloadResourceGraphs_</ref>;</highlight></codeline>
+<codeline lineno="773" refid="class_a_g_remap_core_1_1_migoto_parser_1a511b50038ec83a64a41457877d3055f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tsl::ordered_map&lt;ModObj,<sp/>std::vector&lt;std::string&gt;,<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref>&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a511b50038ec83a64a41457877d3055f3" kindref="member">sectionTargets_</ref>;</highlight></codeline>
+<codeline lineno="774" refid="class_a_g_remap_core_1_1_migoto_parser_1a55a4b964aaa1bc1cde3557414eb6bef1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a7d47989a9226ada2c7ba5fede75a93d9" kindref="member">Graph</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a55a4b964aaa1bc1cde3557414eb6bef1" kindref="member">globalGraph_</ref>;</highlight></codeline>
+<codeline lineno="775" refid="class_a_g_remap_core_1_1_migoto_parser_1a59974eebda36b4c3fd4e32d8ef69d89d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a59974eebda36b4c3fd4e32d8ef69d89d" kindref="member">downloadsAdded_</ref>;</highlight></codeline>
+<codeline lineno="776"><highlight class="normal"></highlight></codeline>
+<codeline lineno="777"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>resource<sp/>sections<sp/>the<sp/>.ini<sp/>declares,<sp/>for<sp/>#resourceNamed:<sp/>lowercased<sp/>-&gt;<sp/>as<sp/>declared</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="778" refid="class_a_g_remap_core_1_1_migoto_parser_1aafc33d663d3c6c447aad8a4c7dbe326a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unordered_map&lt;std::string,<sp/>std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aafc33d663d3c6c447aad8a4c7dbe326a" kindref="member">declaredResources_</ref>;</highlight></codeline>
+<codeline lineno="779"><highlight class="normal"></highlight></codeline>
+<codeline lineno="780"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Every<sp/>download<sp/>resource<sp/>`section`_<sp/>name<sp/>built<sp/>by<sp/>this<sp/>parse.<sp/>A<sp/>resource<sp/>is<sp/>identified</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="781"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>by<sp/>its<sp/>`section`_<sp/>name<sp/>(which<sp/>is<sp/>what<sp/>a<sp/>.ini<sp/>file<sp/>can<sp/>only<sp/>have<sp/>one<sp/>of),<sp/>not<sp/>by<sp/>the</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="782"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>register<sp/>that<sp/>asked<sp/>for<sp/>it<sp/>--<sp/>see<sp/>createDownloadResource&apos;s<sp/>own<sp/>note.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="783" refid="class_a_g_remap_core_1_1_migoto_parser_1ad3a9e5e2d129bfbb4dc5640b18cb12fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unordered_set&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ad3a9e5e2d129bfbb4dc5640b18cb12fe" kindref="member">createdDownloadResources_</ref>;</highlight></codeline>
+<codeline lineno="784" refid="class_a_g_remap_core_1_1_migoto_parser_1afcc73bf7f814b0ae199cc55aa1a81530" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ParserConfig<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1afcc73bf7f814b0ae199cc55aa1a81530" kindref="member">config_</ref>;</highlight></codeline>
+<codeline lineno="785"><highlight class="normal"></highlight></codeline>
+<codeline lineno="786"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>pure-Python<sp/>original<sp/>stashes<sp/>this<sp/>in<sp/>its<sp/>free-form<sp/>&apos;tempKwargs&apos;<sp/>dict;<sp/>here<sp/>it<sp/>is</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="787"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>a<sp/>real<sp/>member,<sp/>rebuilt<sp/>whenever<sp/>#modObjs<sp/>changes<sp/>(that<sp/>dict<sp/>is<sp/>instead<sp/>cleared</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="788"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>wholesale<sp/>by<sp/>clear(),<sp/>which<sp/>is<sp/>coarser<sp/>than<sp/>it<sp/>needs<sp/>to<sp/>be).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="789"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="790"><highlight class="normal"></highlight></codeline>
+<codeline lineno="813" refid="class_a_g_remap_core_1_1_migoto_parser_1a0189d61d3899f0044ed3a5fb43cd36ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::function&lt;std::vector&lt;std::pair&lt;K,<sp/>V&gt;&gt;(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>&amp;)&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a0189d61d3899f0044ed3a5fb43cd36ae" kindref="member">objIdentityKVPs</ref>;</highlight></codeline>
+<codeline lineno="814"><highlight class="normal"></highlight></codeline>
+<codeline lineno="815"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="816" refid="class_a_g_remap_core_1_1_migoto_parser_1a677d7145065ebbc9430d681e318691c5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unique_ptr&lt;NameClassifier&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a677d7145065ebbc9430d681e318691c5" kindref="member">nameClassifier_</ref>;</highlight></codeline>
+<codeline lineno="817" refid="class_a_g_remap_core_1_1_migoto_parser_1aabfaea851aa2334ac33929bad291b8a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;ModObj&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aabfaea851aa2334ac33929bad291b8a1" kindref="member">nameClassifierModObjs_</ref>;</highlight></codeline>
+<codeline lineno="818"><highlight class="normal"></highlight></codeline>
+<codeline lineno="819"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Only<sp/>built<sp/>(and<sp/>only<sp/>kept<sp/>alive)<sp/>for<sp/>the<sp/>by-KVP<sp/>strategy&apos;s<sp/>own<sp/>fallback,<sp/>when<sp/>the</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="820"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>caller<sp/>supplied<sp/>no<sp/>objTargetFuncs<sp/>at<sp/>all.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="821" refid="class_a_g_remap_core_1_1_migoto_parser_1acb27fdd71c1407e1e94ff4eaa352949f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::unique_ptr&lt;Classifier&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1acb27fdd71c1407e1e94ff4eaa352949f" kindref="member">defaultClassifier_</ref>;</highlight></codeline>
+<codeline lineno="822"><highlight class="normal"></highlight></codeline>
+<codeline lineno="823" refid="class_a_g_remap_core_1_1_migoto_parser_1a29801f545f2f8a9ae2e5f092314a11b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a29801f545f2f8a9ae2e5f092314a11b4" kindref="member">GraphMapEntry</ref><sp/>=<sp/>std::pair&lt;ModObj,<sp/>Graph*&gt;;</highlight></codeline>
+<codeline lineno="824"><highlight class="normal"></highlight></codeline>
+<codeline lineno="825" refid="class_a_g_remap_core_1_1_migoto_parser_1ae04bf380792d09e2e76353679f9dddda" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ae04bf380792d09e2e76353679f9dddda" kindref="member">refreshComponents</ref>();</highlight></codeline>
+<codeline lineno="826" refid="class_a_g_remap_core_1_1_migoto_parser_1aa4aeeda4cb26765aa4d877ac227ba826" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1af534f0e0c63de25ce0f1f2fce53aecd8" kindref="member">NameClassifier</ref>&amp;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aa4aeeda4cb26765aa4d877ac227ba826" kindref="member">nameClassifier</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;ModObj&gt;&amp;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a0ca990a7c9fcd095dc0b0f0b98ec333c" kindref="member">modObjs</ref>);</highlight></codeline>
+<codeline lineno="827" refid="class_a_g_remap_core_1_1_migoto_parser_1a59e57ebab6f53c8ec345a5c5c73fe009" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;ObjTargetFunc&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a59e57ebab6f53c8ec345a5c5c73fe009" kindref="member">resolveObjTargetFuncs</ref>(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>byKVPs);</highlight></codeline>
+<codeline lineno="828" refid="class_a_g_remap_core_1_1_migoto_parser_1aed79262fe590dff59430e37a62088c1f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed79262fe590dff59430e37a62088c1f" kindref="member">getSectionTargetsBySectionNames</ref>(tsl::ordered_map&lt;<ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>,<sp/>std::vector&lt;std::string&gt;,<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref>&gt;&amp;<sp/>result);</highlight></codeline>
+<codeline lineno="829" refid="class_a_g_remap_core_1_1_migoto_parser_1a1d59d7f9f6c567c94f0ea06653ca335b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a1d59d7f9f6c567c94f0ea06653ca335b" kindref="member">getSectionTargetsByKVPs</ref>(tsl::ordered_map&lt;<ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>,<sp/>std::vector&lt;std::string&gt;,<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref>&gt;&amp;<sp/>result);</highlight></codeline>
+<codeline lineno="830" refid="class_a_g_remap_core_1_1_migoto_parser_1a09f126076fae8b7e6bf5713e5b83a0d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a09f126076fae8b7e6bf5713e5b83a0d4" kindref="member">classifyByKVPs</ref>(<ref refid="class_a_g_remap_core_1_1_migoto_parser_1a7d47989a9226ada2c7ba5fede75a93d9" kindref="member">Graph</ref>&amp;<sp/>graph,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;ObjTargetFunc&gt;&amp;<sp/>funcs,</highlight></codeline>
+<codeline lineno="831"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tsl::ordered_map&lt;<ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>,<sp/>std::vector&lt;std::string&gt;,<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref>&gt;&amp;<sp/>result);</highlight></codeline>
+<codeline lineno="832" refid="class_a_g_remap_core_1_1_migoto_parser_1ad093285f70dcd9d2e81c0cf84fbeb874" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::optional&lt;tsl::ordered_map&lt;ModObj,<sp/>typename<sp/>GroupEdit::LinkedGraphs,<sp/>ModObjHash&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ad093285f70dcd9d2e81c0cf84fbeb874" kindref="member">linkedGraphs_</ref>;</highlight></codeline>
+<codeline lineno="860" refid="class_a_g_remap_core_1_1_migoto_parser_1ad645e2215bf9abed803f636cd488c7ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ad645e2215bf9abed803f636cd488c7ea" kindref="member">createDownloadResource</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modTypeName,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>&amp;<sp/>modObj,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>K&amp;<sp/>reg,</highlight></codeline>
+<codeline lineno="861"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_migoto_parser_1ac9b2f850bb421ade6509dda644d9377f" kindref="member">DownloadData</ref>&amp;<sp/>downloadData,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>iniFolder);</highlight></codeline>
+<codeline lineno="862"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="863"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="864"><highlight class="normal"></highlight></codeline>
+<codeline lineno="865"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;MigotoParser.tpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="866"><highlight class="normal"></highlight></codeline>
+<codeline lineno="867"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_a_g_remap_core" kindref="compound">AGRemapCore</ref><sp/>{</highlight></codeline>
+<codeline lineno="868"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>note:<sp/>every<sp/>translation<sp/>unit<sp/>that<sp/>uses<sp/>these<sp/>with<sp/>&lt;std::string,<sp/>std::string&gt;<sp/>would<sp/>otherwise</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="869"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/>instantiate<sp/>all<sp/>of<sp/>their<sp/>member<sp/>bodies<sp/>itself;<sp/>they<sp/>are<sp/>compiled<sp/>once,<sp/>in</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="870"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/>src/model/strategies/iniParsers/MigotoParserInstantiation.cpp,<sp/>instead.<sp/>Any<sp/>other<sp/>instantiation<sp/>still<sp/>happens<sp/>implicitly.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="871"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MigotoParser&lt;std::string,<sp/>std::string&gt;;</highlight></codeline>
+<codeline lineno="872"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="873"><highlight class="normal"></highlight></codeline>
+<codeline lineno="874"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h"/>
   </compounddef>

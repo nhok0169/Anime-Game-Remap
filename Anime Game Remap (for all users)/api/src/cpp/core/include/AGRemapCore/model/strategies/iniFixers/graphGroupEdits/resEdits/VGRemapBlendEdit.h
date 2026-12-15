@@ -25,6 +25,7 @@
 #include "AGRemapCore/model/VGRemap.h"
 #include "AGRemapCore/model/Version.h"
 #include "AGRemapCore/model/buffers/BufElementType.h"
+#include "AGRemapCore/model/buffers/WWMIBlend.h"
 #include "AGRemapCore/model/iniresources/RemapBlendResource.h"
 #include "AGRemapCore/model/strategies/ModType.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/BlendEdit.h"
@@ -186,6 +187,18 @@ namespace AGRemapCore {
              @endrst
              */
             std::function<bool(RemapBlendResource&)> fixFunc;
+
+            /**
+             * @brief
+             @rst
+             A variable of the list this edit runs in (:cpp:member:`BaseResEdit::runVariables`) holding a
+             :cpp:struct:`WWMIBlend::RemapInputs`: the blend is then remapped by :cpp:func:`WWMIBlend::writeRemap` over
+             them, in place of \ref fixFunc -- the WWMI blend remap of a target past 256 bones, its inputs decided by a step
+             of the list for the mod being fixed. A variable that does not exist, or holds something else, leaves \ref
+             fixFunc. **Default**: empty
+             @endrst
+             */
+            std::string remapInputs;
 
             /**
              * @brief

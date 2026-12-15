@@ -13,6 +13,8 @@
 
 #include "AGRemapCore/model/strategies/ModType.h"
 
+#include <algorithm>
+
 #include <set>
 #include <stdexcept>
 #include <utility>
@@ -356,6 +358,53 @@ namespace AGRemapCore {
             words.push_back(static_cast<std::uint32_t>(std::stoul(word, nullptr, 16)));
         }
         return words;
+    }
+
+    std::map<std::string, std::vector<std::uint32_t>> ModType::getGameShaderBuffers(const std::string& shader,
+                                                                                   const std::optional<Version>& version) const {
+        std::map<std::string, std::vector<std::uint32_t>> buffers;
+        for (const std::string& stage : {std::string("ps"), std::string("vs")}) {
+            for (int reg = 0; reg < 16; ++reg) {
+                const std::string buffer = stage + "-cb" + std::to_string(reg);
+                if (std::optional<std::vector<std::uint32_t>> words = getGameShaderBuffer(shader, buffer, version)) {
+                    buffers.emplace(buffer, std::move(*words));
+                }
+            }
+        }
+        return buffers;
+    }
+
+    std::vector<SkeletonNumberingProbe::Numbering> ModType::getSkeletonNumberings(const std::optional<Version>& version) const {
+        std::vector<Version> versions;
+        if (hashes != nullptr) {
+            hashes->getRepo().forEachEntry([this, &versions, &version](const std::vector<std::string>& keys, const Version& at, const std::string& value) {
+                (void)value;
+                if (keys.size() >= 2 && keys.front() == name && keys.back() == IniKeywords::Vb0 && (!version.has_value() || !(*version < at))
+                        && std::find(versions.begin(), versions.end(), at) == versions.end()) {
+                    versions.push_back(at);
+                }
+            });
+        }
+        std::sort(versions.begin(), versions.end());
+
+        std::vector<SkeletonNumberingProbe::Numbering> numberings;
+        for (const Version& at : versions) {
+            SkeletonNumberingProbe::Numbering numbering;
+            numbering.version = at.toString();
+            if (versions.size() > 1) {
+                const std::optional<VGRemap> row = getVGRemap(name, at, versions.back(), std::string(""), std::string(""));
+                if (!row.has_value()) {
+                    return {};            // not a renumbered skeleton: no row from this model onto the newest
+                }
+                for (const auto& [from, to] : row->getRemap()) {
+                    if (from != to) {
+                        numbering.toReference.emplace(from, to);
+                    }
+                }
+            }
+            numberings.push_back(std::move(numbering));
+        }
+        return numberings;
     }
 
     std::optional<std::string> ModType::getGameShader(const std::string& type, const std::optional<Version>& version) const {

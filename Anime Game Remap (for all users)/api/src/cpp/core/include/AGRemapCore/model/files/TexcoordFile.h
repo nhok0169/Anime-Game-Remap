@@ -16,6 +16,7 @@
 
 #include <cstddef>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -124,6 +125,22 @@ namespace AGRemapCore {
              * @return What it changed
              */
             CleanStats clean(const std::vector<bool>& keep = {});
+
+            /**
+             * @brief
+             @rst
+             A texcoord buffer cleaned for another character's passes: the file at 'path' read in #halfElements of 'stride',
+             #clean -ed except at the corners #straddling marks over the index buffer at 'ibPath' -- or ``std::nullopt`` when
+             the clean changes nothing, or either file is missing
+             @endrst
+             *
+             * @param path The texcoord buffer
+             * @param stride The bytes of one of its vertices
+             * @param ibPath The mesh's index buffer, 4 bytes an index
+             *
+             * @return The cleaned bytes
+             */
+            static std::optional<ByteVec> cleanedBytes(const std::string& path, std::size_t stride, const std::string& ibPath);
 
         private:
             std::string uvElement_;

@@ -13,7 +13,12 @@
 # and nothing else: what a fix READS off those graphs is the parser's own list of edits.
 #
 # PROTOTYPE of an API class: it is ported to C++ (with its binding) once its shape is settled.
-import src.py.FixRaidenBoss2 as FRB
+import importlib
+import sys
+
+# the API the list importing this one loaded (a list run by listAB.py imports `FixRaidenBoss2`, an older one
+# `src.py.FixRaidenBoss2`): one copy of the compiled module per process
+FRB = sys.modules.get("FixRaidenBoss2") or importlib.import_module("src.py.FixRaidenBoss2")
 
 K = FRB.IniKeywords
 TEXTURE = FRB.IniGraphModObjKeywords.Texture

@@ -129,6 +129,35 @@ namespace AGRemapCore {
     }
 
 
+    std::vector<IniFileParseContext::LinkedIni> IniFileParseContext::linkedInisOf(IniFile* iniFile) {
+        std::vector<LinkedIni> result;
+        if (iniFile == nullptr) {
+            return result;
+        }
+
+        for (IniFile* linked : iniFile->linkedInis()) {
+            if (linked == nullptr || linked == iniFile) {
+                continue;
+            }
+
+            LinkedIni entry;
+            entry.file = linked;
+            for (const auto& section : linked->getIfTemplates()) {
+                entry.sections[section.first] = section.second.get();
+            }
+            entry.names = linked->getSectionNames();
+            result.push_back(std::move(entry));
+        }
+
+        return result;
+    }
+
+
+    std::vector<IniFileParseContext::LinkedIni> IniFileParseContext::linkedInis() const {
+        return linkedInisOf(iniFile_);
+    }
+
+
     std::vector<std::string> IniFileParseContext::sectionNames() const {
         if (!hasIni()) {
             return {};

@@ -440,6 +440,8 @@ namespace AGRemapCore {
                 continue;
             }
 
+            resEditEntry.second->runVariables = this->runVariables;
+
             typename ResEdit::CollectedSections collectedSections;
             collectResourceNames(resEditEntry.first, *resEditEntry.second, collectedSections, graphGroups, remappedGraphs,
                                   hasIni, modName);

@@ -270,9 +270,9 @@ class GameDataTablesTest(BaseUnitTest):
         config = self.filledConfig("Lynae", "LynaePeppermint")
         upper = config.plan[3].shader
         self.assertEqual((upper.name, upper.game, upper.ps), ("LynaeUpper", "LynaeUpper", lynae.getGameShader("LynaeUpper", self.V36)))
-        self.assertEqual(list(upper.constantBuffers["ps-cb4"]), [int(w, 16) for w in lynae.getGameShader("LynaeUpper.ps-cb4").split(",")])
+        self.assertEqual(list(upper.constantBuffers["ps-cb4"]), [int(w, 16) for w in lynae.getGameShader("LynaeUpper.ps-cb4", self.V36).split(",")])
         jacket = config.plan[5].shader                   # her film shader under another name
-        self.assertEqual((jacket.name, jacket.game, jacket.ps), ("LynaeJacket", "LynaeFilm", lynae.getGameShader("LynaeFilm")))
+        self.assertEqual((jacket.name, jacket.game, jacket.ps), ("LynaeJacket", "LynaeFilm", lynae.getGameShader("LynaeFilm", self.V36)))
 
     def test_withGameData_fillsAPassesOwnShader(self):
         config = self.filledConfig("LynaePeppermint", "Lynae")

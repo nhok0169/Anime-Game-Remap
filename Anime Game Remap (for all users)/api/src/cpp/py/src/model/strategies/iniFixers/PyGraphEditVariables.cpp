@@ -11,9 +11,11 @@
 
 #include <set>
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -22,6 +24,8 @@
 #include <pybind11/stl.h>
 
 #include "AGRemapCore/data/IniFixData/GIMISteps.h"
+#include "AGRemapCore/model/buffers/WWMIBlend.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h"
@@ -168,6 +172,21 @@ List[:class:`IniGraphGroup`]
             return py::cast(*adoptions);
         }
 
+        // the files a FileAddCreate / FileRefAdd makes (filesVariable), and WWMI's blend-remap inputs (remapInputs)
+        if (auto* files = value.as<std::unordered_map<std::string, AGRC::FileAddCreate<>::File>>()) {
+            return py::cast(*files);
+        }
+        if (auto* files = value.as<std::unordered_map<std::string, std::vector<std::uint8_t>>>()) {
+            py::dict result;
+            for (const auto& [file, bytes] : *files) {
+                result[py::str(file)] = py::bytes(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+            }
+            return std::move(result);
+        }
+        if (auto* inputs = value.as<AGRC::WWMIBlend::RemapInputs>()) {
+            return py::cast(*inputs);
+        }
+
         // a list (what a GraphVarFilter filters), each item as Python sees it
         if (auto* items = value.as<std::vector<Value>>()) {
             py::list result;
@@ -236,6 +255,30 @@ List[:class:`IniGraphGroup`]
         }
         if (py::isinstance<AGRC::IniParseData::RoleFileData>(object)) {
             return Value::of<AGRC::IniParseData::RoleFileData>(object.cast<AGRC::IniParseData::RoleFileData>());
+        }
+        if (py::isinstance<AGRC::WWMIBlend::RemapInputs>(object)) {
+            return Value::of<AGRC::WWMIBlend::RemapInputs>(object.cast<AGRC::WWMIBlend::RemapInputs>());
+        }
+        if (py::isinstance<py::dict>(object) && py::len(object) > 0) {
+            // the files a FileAddCreate (name -> FileAddCreate.File) or a FileRefAdd (path -> bytes) makes
+            bool allFiles = true;
+            bool allBytes = true;
+            for (auto item : object.cast<py::dict>()) {
+                allFiles = allFiles && py::isinstance<py::str>(item.first) && py::isinstance<AGRC::FileAddCreate<>::File>(item.second);
+                allBytes = allBytes && py::isinstance<py::str>(item.first) && py::isinstance<py::bytes>(item.second);
+            }
+            if (allFiles) {
+                return Value::of<std::unordered_map<std::string, AGRC::FileAddCreate<>::File>>(
+                    object.cast<std::unordered_map<std::string, AGRC::FileAddCreate<>::File>>());
+            }
+            if (allBytes) {
+                std::unordered_map<std::string, std::vector<std::uint8_t>> files;
+                for (auto item : object.cast<py::dict>()) {
+                    const std::string raw = item.second.cast<py::bytes>();
+                    files.emplace(item.first.cast<std::string>(), std::vector<std::uint8_t>(raw.begin(), raw.end()));
+                }
+                return Value::of<std::unordered_map<std::string, std::vector<std::uint8_t>>>(std::move(files));
+            }
         }
         if (py::isinstance<py::list>(object) && py::len(object) > 0) {
             bool allRows = true;

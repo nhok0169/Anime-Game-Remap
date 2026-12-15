@@ -44,6 +44,7 @@
 #include "AGRemapCore/model/assets/VGCounts.h"
 #include "AGRemapCore/model/assets/VGOffsets.h"
 #include "AGRemapCore/model/assets/VGRemaps.h"
+#include "AGRemapCore/model/buffers/SkeletonNumberingProbe.h"
 #include "AGRemapCore/model/iftemplate/IfContentPartColour.h"
 #include "AGRemapCore/tools/Ranges.h"
 #include "AGRemapCore/model/strategies/iniFixers/BaseIniFixer.h"
@@ -705,6 +706,37 @@ namespace AGRemapCore {
              */
             std::optional<std::vector<std::uint32_t>> getGameShaderBuffer(const std::string& shader, const std::string& reg,
                                                                           const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             Every constant buffer a game shader's draw read (:cpp:func:`getGameShaderBuffer`, for each of ``ps-cb0`` ..
+             ``ps-cb15`` and ``vs-cb0`` .. ``vs-cb15`` the shader has a row of)
+             @endrst
+             *
+             * @param shader The shader's row, eg. ``LynaeUpper``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return Register -> its words; empty when the shader has no buffer rows
+             */
+            std::map<std::string, std::vector<std::uint32_t>> getGameShaderBuffers(const std::string& shader,
+                                                                                   const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The numberings of this character's skeleton, one per model of hers: the versions of her ``vb0`` rows in
+             #hashes (up to 'version', oldest first), each with the bones its :cpp:class:`VGRemaps` row onto the newest of
+             them moves (a self-row: from this mod onto itself, between the two versions). A mod's bone ids are in one of them,
+             which :cpp:class:`SkeletonNumberingProbe` reads off its geometry
+             @endrst
+             *
+             * @param version The newest model to count, or ``std::nullopt`` for all of them
+             *
+             * @return The numberings, oldest first -- one with nothing to move when she has one model; empty when she has
+             *         no ``vb0`` row, or a model has no self-row onto the newest (her skeleton was not renumbered)
+             */
+            std::vector<SkeletonNumberingProbe::Numbering> getSkeletonNumberings(const std::optional<Version>& version = std::nullopt) const;
 
             /**
              * @brief The height WWMI dispatches the mod's shape keys with (#shapeKeyDispatchSizes)

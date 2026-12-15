@@ -30,6 +30,7 @@
 #include "AGRemapCore/constants/WWMINames.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/WWMITextureFacts.h"
+#include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupRemap.h"
@@ -2532,6 +2533,70 @@ namespace AGRemapCore {
      * @param config The pair's config
      */
     IniFixBuilder::Factory makeWWMIFixer(WWMIFixerConfig config);
+
+    /**
+     * @brief
+     @rst
+     This class inherits from :cpp:class:`~AGRemapCore::TemplateFixer`
+
+     The fixer of a Wuthering Waves (WWMI) mod: a :cpp:class:`~AGRemapCore::TemplateFixer` -- its list of edits over the
+     parser's graphs -- with what only WWMI asks of a fix: the ``if`` test that a draw is one of a slot's passes
+     (#passGuard), the hash and tag of every pass shader (#passOverrides) and the lines a remapped section drops
+     (#removedLines). It holds WWMI's facts, read from the versioned asset tables, as :cpp:class:`GIMIFixer` holds GI's;
+     every rule is a step of the list it runs
+     @endrst
+     */
+    class WWMIFixer: public TemplateFixer {
+        public:
+            using TemplateFixer::TemplateFixer;
+
+            /**
+             * @brief
+             @rst
+             The ``if`` test that a draw is one of a slot's passes: ``vs == <tag> || ...`` over the ``filter_index`` tags of
+             the slot's passes of one kind (:cpp:func:`ModType::getDrawPassNames`, :cpp:func:`ModType::getDrawPassTags`),
+             each tag once -- or, 'off', that it is none of them: ``vs != <tag> && ...``
+             @endrst
+             *
+             * @param modType The character
+             * @param slot The slot, eg. ``component0``
+             * @param kind The kind of pass, ``main`` or ``other``
+             * @param version The game version of the tables, or ``std::nullopt`` for the newest
+             * @param off Whether the test is that the draw is NONE of the passes
+             *
+             * @return The test, or empty when the slot has no pass of that kind
+             */
+            static std::string passGuard(const ModType& modType, const std::string& slot, const std::string& kind,
+                                         const std::optional<Version>& version = std::nullopt, bool off = false);
+
+            /**
+             * @brief
+             @rst
+             Every pass shader of a character and its ``filter_index`` tag: the ``main`` passes, then the ``other``, of
+             each slot (:cpp:member:`WWMINames::SlotPrefix` ``0`` .. :cpp:func:`ModType::getComponentCount`), one entry per
+             shader -- the shader's first place, its last tag
+             @endrst
+             *
+             * @param modType The character
+             * @param version The game version of the tables, or ``std::nullopt`` for the newest
+             *
+             * @return The vertex shader hashes and their tags
+             */
+            static std::vector<std::pair<std::string, std::string>> passOverrides(const ModType& modType,
+                                                                                  const std::optional<Version>& version = std::nullopt);
+
+            /**
+             * @brief
+             @rst
+             The lines a remapped section drops: the three ``Resource{BlendBuffer,MergedSkeleton,ExtraMergedSkeleton}Override = ref ...``
+             of a source past 256 bones (:cpp:func:`WWMIFixerConfig::gameRemovedRegs` without RabbitFX's), and the mod's own
+             merge list and merged-skeleton bindings (:cpp:member:`WWMIFixerConfig::remappedSkeletonRemovals`)
+             @endrst
+             *
+             * @return The lines, each a key and the start of the value it is dropped for (empty: every value)
+             */
+            static std::vector<WWMIFixerConfig::RegRemoval> removedLines();
+    };
 
     /**
      * @brief

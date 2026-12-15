@@ -165,6 +165,10 @@ class TestIniParseContext: public IniParseContext<std::string, std::string> {
             return result;
         }
 
+        std::vector<LinkedIni> linkedInis() const override {
+            return {};
+        }
+
         std::vector<std::string> sectionNames() const override {
             std::vector<std::string> result;
             for (const auto& entry : sections_) {

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::IniParseContext::LinkedIni</compoundname>
+    <includes refid="_ini_parse_context_8h" local="no">IniParseContext.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini_1af10cfc22d23cb17f4cdf3639485d4e73" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+        <definition>IniFile* AGRemapCore::IniParseContext&lt; K, V, KeyHash, KeyEqual &gt;::LinkedIni::file</definition>
+        <argsstring></argsstring>
+        <name>file</name>
+        <qualifiedname>AGRemapCore::IniParseContext::LinkedIni::file</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+<para>The linked file. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="287" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="287" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini_1a241b2c4af3cedf1fb045740c0a5d728d" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a2e1b4ada0f5bd8aaf5d1f6167cd6e250" kindref="member">Section</ref> * &gt;</type>
+        <definition>std::unordered_map&lt;std::string, Section*&gt; AGRemapCore::IniParseContext&lt; K, V, KeyHash, KeyEqual &gt;::LinkedIni::sections</definition>
+        <argsstring></argsstring>
+        <name>sections</name>
+        <qualifiedname>AGRemapCore::IniParseContext::LinkedIni::sections</qualifiedname>
+        <briefdescription>
+<para>Its <computeroutput><ref refid="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini_1a241b2c4af3cedf1fb045740c0a5d728d" kindref="member">sections</ref></computeroutput>_ by name, as <ref refid="class_a_g_remap_core_1_1_ini_parse_context_1ab0d4ce77e4311bf8537ac9fc17736d1d" kindref="member">sectionIfTemplates</ref> gives this file&apos;s. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="292" column="36" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="292" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini_1a610230d88680891a34797c81208b6ed5" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::IniParseContext&lt; K, V, KeyHash, KeyEqual &gt;::LinkedIni::names</definition>
+        <argsstring></argsstring>
+        <name>names</name>
+        <qualifiedname>AGRemapCore::IniParseContext::LinkedIni::names</qualifiedname>
+        <briefdescription>
+<para>Its <computeroutput>section</computeroutput>_ names, in the order the file declares them. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="297" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="297" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+One ``.ini`` file linked to this one (:cpp:func:`IniFile::linkedInis`), with its `sections`_ read
+</verbatim> </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AGRemapCore::BaseIniClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_classifier"/>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::IniFile</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>iniClassifier_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>z3Ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::IniParseContext&lt; K, V, KeyHash, KeyEqual &gt;::LinkedIni</label>
+        <link refid="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>file</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::Z3Context</label>
+        <link refid="class_a_g_remap_core_1_1_z3_context"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="283" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="283" bodyend="298"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini_1af10cfc22d23cb17f4cdf3639485d4e73" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseContext::LinkedIni</scope><name>file</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini_1a610230d88680891a34797c81208b6ed5" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseContext::LinkedIni</scope><name>names</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_parse_context_1_1_linked_ini_1a241b2c4af3cedf1fb045740c0a5d728d" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseContext::LinkedIni</scope><name>sections</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

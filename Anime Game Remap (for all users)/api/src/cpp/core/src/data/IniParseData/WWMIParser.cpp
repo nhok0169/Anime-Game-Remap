@@ -1,4 +1,6 @@
 #include "AGRemapCore/data/IniParseData/WWMIParser.h"
+#include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/tools/StringTools.h"
 
 #include "AGRemapCore/data/RabbitFX.h"
 #include "AGRemapCore/model/assets/Hashes.h"
@@ -70,14 +72,14 @@ namespace AGRemapCore {
          * is still empty then, and a parser built with no slot objects classifies every slot section
          * as nothing while the hash-only ones still work -- which is exactly how it failed first.
          */
-        class WWMIParser: public Parser {
+        class WWMIParserImpl: public Parser {
             public:
                 /**
                  * 'onlyThisFile': the parser of ANOTHER .ini of the mod, which one of this character's parsers
                  * reads the rows of (see readOther) -- the same parse, with only the resource data read off its rows:
                  * no skeleton, no draw splits, no textures, and so none of its own linked files
                  */
-                WWMIParser(IniFile* iniFile, std::optional<int> modTypeId, const WWMIParserConfig& config,
+                WWMIParserImpl(IniFile* iniFile, std::optional<int> modTypeId, const WWMIParserConfig& config,
                                std::optional<Version> version, bool onlyThisFile = false):
                     Parser(iniFile, modTypeId), config_(config), version_(version), modTypeId_(modTypeId), onlyThisFile_(onlyThisFile) {
                     this->disjointModObjs = false;
@@ -415,7 +417,7 @@ namespace AGRemapCore {
                     // the files LINKED to this one (IniFile::linkedInis: a namespace one references, a resource file both
                     // name), wherever they are, each parsed by this character's parser in its only-this-file mode
                     std::vector<std::unique_ptr<IniFile>> others;
-                    std::vector<std::unique_ptr<WWMIParser>> readers;
+                    std::vector<std::unique_ptr<WWMIParserImpl>> readers;
                     for (IniFile* linked : rules.objs.empty() || rules.iniPath.empty() ? std::vector<IniFile*>{} : ini->linkedInis()) {
                         others.push_back(otherIni(*linked));
                         readers.push_back(readOther(*others.back()));
@@ -523,8 +525,8 @@ namespace AGRemapCore {
 
                 // Parses 'other' with this character's parser in its only-this-file mode; its rows are read
                 // through IniParseData::roleFilesOf (RoleFileRules::linked), while 'other' lives
-                std::unique_ptr<WWMIParser> readOther(IniFile& other) const {
-                    auto reader = std::make_unique<WWMIParser>(&other, modTypeId_, config_, version_, true);
+                std::unique_ptr<WWMIParserImpl> readOther(IniFile& other) const {
+                    auto reader = std::make_unique<WWMIParserImpl>(&other, modTypeId_, config_, version_, true);
                     reader->parse();
                     return reader;
                 }
@@ -546,8 +548,27 @@ namespace AGRemapCore {
             version = iniFile->fromVersion;
         }
 
-        return std::make_shared<WWMIParser>(iniFile, modTypeId, config, version);
+        return std::make_shared<WWMIParserImpl>(iniFile, modTypeId, config, version);
     }
+
+    bool WWMIParser::isWWMICall(const std::string& value) {
+        // "$\WWMIv1" -> "\wwmiv1\": a command list of WWMI's own namespace
+        static const std::string marker = "\\" + StringTools::toLower(IniKeywords::WWMINamespace.substr(2)) + "\\";
+        return StringTools::toLower(value).find(marker) != std::string::npos;
+    }
+
+
+    const std::vector<std::string>& WWMIParser::bypassableBuffers() {
+        static const std::vector<std::string> buffers = [] {
+            std::vector<std::string> result{IniKeywords::Ib};
+            for (int n = 1; n <= 9; ++n) {
+                result.push_back("vb" + std::to_string(n));
+            }
+            return result;
+        }();
+        return buffers;
+    }
+
 
     IniParseBuilder::Factory makeWWMIParser(WWMIParserConfig config) {
         return WWMIParseFactory{std::move(config)};
@@ -577,35 +598,12 @@ namespace AGRemapCore {
             split.flags = static_cast<int>(*code);
         }
 
-        std::vector<Version> versions;
-        for (const auto& [hash, version] : WWMIFixerConfig::vb0VersionsOf(self)) {
-            (void)hash;
-            const std::optional<Version> parsed = Version::parse(version);
-            if (parsed.has_value() && std::find(versions.begin(), versions.end(), *parsed) == versions.end()) {
-                versions.push_back(*parsed);
-            }
-        }
-        if (versions.size() < 2) {
+        // her skeleton's numberings, one per model of hers (ModType::getSkeletonNumberings): only a renumbered one is probed
+        std::vector<SkeletonNumberingProbe::Numbering> numberings = self.getSkeletonNumberings();
+        if (numberings.size() < 2) {
             return config;
         }
-        std::sort(versions.begin(), versions.end());
-
-        const Version& reference = versions.back();
-        std::vector<SkeletonNumberingProbe::Numbering> numberings;
-        for (const Version& version : versions) {
-            const std::optional<VGRemap> row = self.getVGRemap(self.name, version, reference, std::string(""), std::string(""));
-            if (!row.has_value()) {
-                return config;            // not a renumbered skeleton: no row from this model onto the newest
-            }
-            SkeletonNumberingProbe::Numbering numbering;
-            numbering.version = version.toString();
-            for (const auto& [from, to] : row->getRemap()) {
-                if (from != to) {
-                    numbering.toReference.emplace(from, to);
-                }
-            }
-            numberings.push_back(std::move(numbering));
-        }
+        const Version reference = *Version::parse(numberings.back().version);
         config.skeletonNumberings = std::move(numberings);
 
         const std::map<long long, std::array<double, 3>> centroids = self.getBoneCentroids(reference);

@@ -153,6 +153,11 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp
     src/data/IniFixData/Lynae/LynaeTextures.cpp
     src/data/IniFixData/Lynae/LynaeUpperShader.cpp
+    src/data/IniFixData/Lynae/LynaeBangsShader38.cpp
+    src/data/IniFixData/Lynae/LynaeFilmShader38.cpp
+    src/data/IniFixData/Lynae/LynaeHairShader38.cpp
+    src/data/IniFixData/Lynae/LynaeLowerShader38.cpp
+    src/data/IniFixData/Lynae/LynaeUpperShader38.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp
@@ -355,6 +360,7 @@ add_library(AGRemapCore STATIC
     src/model/strategies/iniParsers/MigotoParserInstantiation.cpp
     src/model/strategies/iniParsers/IniParseDownloadDataInstantiation.cpp
     src/model/strategies/iniParsers/GIMISectionClassifierInstantiation.cpp
+    src/model/strategies/iniParsers/WWMISectionClassifier.cpp
     src/model/strategies/iniFixers/RemapIniFixContextInstantiation.cpp
     src/model/strategies/iniFixers/graphEdits/RegFillMissingInstantiation.cpp
     src/model/strategies/iniFixers/graphEdits/RegSurroundedAddInstantiation.cpp

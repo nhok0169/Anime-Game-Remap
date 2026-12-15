@@ -130,6 +130,15 @@ namespace AGRemapCore {
         /**
          * @brief
          @rst
+         The ``.ini`` file the part is in, when it is not the edited file's own -- a row a
+         :cpp:member:`GraphCollect::linked` collect read in a linked file. ``nullptr`` otherwise
+         @endrst
+         */
+        IniFile* iniFile = nullptr;
+
+        /**
+         * @brief
+         @rst
          A row of only a value, the condition it holds under and, optionally, a key -- for a value derived from a
          collected one (the file a bound resource names, say) that keeps the collected row's condition, or a line to
          write under it (:cpp:func:`GraphCollect::templateOf`)

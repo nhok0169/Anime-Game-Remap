@@ -144,8 +144,9 @@ resModObj: Tuple[:class:`int`, :class:`str`, :class:`str`]
     #. The name of the component
     #. The name of the object
 
-files: Dict[:class:`str`, :class:`FileAddCreate.File`]
-    The files to make, as ``section name -> file``
+files: Union[Dict[:class:`str`, :class:`FileAddCreate.File`], :class:`str`]
+    The files to make, as ``section name -> file`` -- or the name of a variable of the list this edit runs in holding
+    them (:attr:`filesVariable`): the files a step of the list decided for the mod being fixed
 
 resType: :class:`str`
     The name of the type of resource :raw-html:`<br />` :raw-html:`<br />`
@@ -203,11 +204,23 @@ List[Tuple[:class:`str`, :class:`str`]]: The `section`_'s keys before its ``file
 Optional[Callable[[], :class:`bytes`]]: The contents computed when the file is written, in place of :attr:`bytes`
         )doc"));
 
-    addCls.def(py::init([](py::object resModObj, std::unordered_map<std::string, FileAdd::File> files, std::string resType) {
-                   return std::make_unique<PyFileAddCreate>(std::move(resModObj), std::move(files), std::move(resType));
+    addCls.def(py::init([](py::object resModObj, py::object files, std::string resType) {
+                   const bool variable = py::isinstance<py::str>(files);
+                   auto edit = std::make_unique<PyFileAddCreate>(std::move(resModObj),
+                       variable || files.is_none() ? std::unordered_map<std::string, FileAdd::File>{}
+                                                   : files.cast<std::unordered_map<std::string, FileAdd::File>>(), std::move(resType));
+                   if (variable) {
+                       edit->filesVariable = files.cast<std::string>();
+                   }
+                   return edit;
                }),
-               py::arg("resModObj"), py::arg("files") = std::unordered_map<std::string, FileAdd::File>{},
-               py::arg("resType") = "resourceRemapFileAdd");
+               py::arg("resModObj"), py::arg("files") = py::none(), py::arg("resType") = "resourceRemapFileAdd");
+
+    addCls.def_readwrite("filesVariable", &PyFileAddCreate::filesVariable, py::doc(R"doc(
+:class:`str`: A variable of the list this edit runs in holding the files, in place of :attr:`files` -- the files a step of
+the list decided for the mod being fixed. A variable that does not exist, or holds something else, is no files.
+**Default**: ``""``, :attr:`files`
+    )doc"));
 
     addCls.def_readwrite("files", &PyFileAddCreate::files, py::doc(R"doc(
 Dict[:class:`str`, :class:`FileAddCreate.File`]: The files to make, as ``section name -> file`` -- a copy is
@@ -227,8 +240,9 @@ register, which here is the file itself, and this edit builds a :class:`RemapFil
 
 Parameters
 ----------
-files: Dict[:class:`str`, :class:`bytes`]
-    The files to make, as ``file -> contents``, each file as the register names it
+files: Union[Dict[:class:`str`, :class:`bytes`], :class:`str`]
+    The files to make, as ``file -> contents``, each file as the register names it -- or the name of a variable of the
+    list this edit runs in holding them (:attr:`filesVariable`)
 
 resType: :class:`str`
     The name of the type of resource :raw-html:`<br />` :raw-html:`<br />`
@@ -236,10 +250,21 @@ resType: :class:`str`
     **Default**: ``"resourceRemapFileAdd"``
     )doc");
 
-    refCls.def(py::init([](const py::dict &files, std::string resType) {
-                   return std::make_unique<PyFileRefAdd>(toFileBytes(files), std::move(resType));
+    refCls.def(py::init([](py::object files, std::string resType) {
+                   const bool variable = py::isinstance<py::str>(files);
+                   auto edit = std::make_unique<PyFileRefAdd>(variable || files.is_none() ? std::unordered_map<std::string, Bytes>{}
+                                                                                          : toFileBytes(files.cast<py::dict>()), std::move(resType));
+                   if (variable) {
+                       edit->filesVariable = files.cast<std::string>();
+                   }
+                   return edit;
                }),
-               py::arg("files") = py::dict(), py::arg("resType") = "resourceRemapFileAdd");
+               py::arg("files") = py::none(), py::arg("resType") = "resourceRemapFileAdd");
+
+    refCls.def_readwrite("filesVariable", &PyFileRefAdd::filesVariable, py::doc(R"doc(
+:class:`str`: A variable of the list this edit runs in holding the files, in place of :attr:`files` -- see
+:attr:`FileAddCreate.filesVariable`. **Default**: ``""``, :attr:`files`
+    )doc"));
 
     refCls.def_property("files", [](const PyFileRefAdd &self) { return fromFileBytes(self.files); },
                         [](PyFileRefAdd &self, const py::dict &files) { self.files = toFileBytes(files); }, py::doc(R"doc(

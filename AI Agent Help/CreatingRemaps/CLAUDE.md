@@ -1559,6 +1559,19 @@ control moving one plan slot changed both identity mods). The copied game shader
 3.7's (`wwmiShaderData.py` needs a hunting-mode HLSL capture -- the material constant buffers of Lynae's and Changli's
 draws changed in 25% of their words, so their shaders were rebuilt). Checked in game on 2026-11-12, Changli's tattoo and
 feather glow and ChangliNymph's blindfold rendered right on the new build all the same.
+**Lynae's five copied shaders have 3.8 rows since 2026-12-15** (`LynaeBangs` / `Hair` / `Upper` / `Lower` / `Film`, files
+`Lynae*Shader38.cpp`), so a run given no version reads her 3.8 code with her 3.8 registers -- each table's newest row is
+one version again. How they were taken, in one session, with no hand-picking of shaders: a mod-free character-menu dump
+of her base card (`dump --options "dump_cb buf log"`) for each draw's `ps-cb4`, then hunting with `numpad 2` / `numpad 3`
+pressed ~200 times (next pixel shader, mark), which writes EVERY drawn pixel shader's HLSL into `ShaderFixes`; keep the
+ones you need and move every file out at once, before any reload. `export_hlsl` does NOT work on a running game (it
+decompiles only shaders created after it is set). `wwmiRabbitFXSites.py` then gives each shader's RabbitFX sites -- except
+the lower body's two cut-out reads, which only the game's assembly shows; they were carried from 3.7 by the register
+shift (`t8` -> `t9`, the new texture `99527ecc` at `t7`). Comparing each 3.8 shader's sampled registers with its 3.7 code
+also found a 3.8 `TextureRegisters` row the paired-dump method had missed: her upper body's `ramp`, which the menu draw
+INHERITS, moved `t5` -> `t6` with everything after the new texture, and it had kept its 3.6 row -- so it collided with the
+matcap's 3.8 `t5`. **On the next update, compare each copied shader's sample registers old vs new before trusting an
+inherited register.** Changli's and the other characters' copied shaders are still 3.7 code.
 The two live hashes that moved -- Sanhua `skinNormalLive` (`7aee2f16` -> `634e2c1d`) and ChangliNymph `bodyNormalLive`
 (`4caadf2f` -> `1676c989`, both at `ps-t0` of the body draw in the 3.8 menu dumps) -- have 3.8 `HashData` rows and
 texture-facts entries beside the 3.7 ones, and `SanhuaLiveHashes.json` / `ChangliNymphLiveHashes.json` now give the 3.8

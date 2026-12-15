@@ -228,6 +228,17 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Whether the collect reads the LINKED ``.ini`` files rather than the edited one: for each graph named in
+             #keys, the `sections`_ its mod object is classified as in each linked file
+             (:cpp:member:`BaseIniGraphGroupEdit::linkedGraphs`), each row naming its file (\ref GraphCollectRow::iniFile).
+             Reads nothing when the edit runs outside a parser's list. **Default**: ``false``
+             @endrst
+             */
+            bool linked = false;
+
+            /**
+             * @brief
+             @rst
              Whether every setting keyed by a graph applies in EVERY group that holds that graph, rather than
              only in the group its ``iniIndex`` names -- as :cpp:member:`ResRegCollect::everyGroup`.
              **Default**: ``false``
@@ -526,6 +537,15 @@ namespace AGRemapCore {
              * @param key The key
              */
             void collectKey(GraphGroups& graphGroups, const GraphId& graphId, const K& key);
+
+            /**
+             * @brief Collects one key from one graph -- what #collectKey does for each graph it reads
+             *
+             * @param graph The graph, or ``nullptr`` for none
+             * @param graphId The id the rows record
+             * @param key The key
+             */
+            void collectGraph(Graph* graph, const GraphId& graphId, const K& key);
 
             /**
              * @brief

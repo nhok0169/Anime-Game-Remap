@@ -28,6 +28,8 @@
 #include "AGRemapCore/model/strategies/iniParsers/TextureRoles.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseRows.h"
 #include "AGRemapCore/data/RabbitFX.h"
+#include "AGRemapCore/model/strategies/ModType.h"
+#include <algorithm>
 #include "AGRemapCore/model/buffers/WWMIBlend.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/tools/DownloadTools.h"
@@ -1000,6 +1002,65 @@ namespace AGRemapCore {
         }
         return result;
     }
+
+    std::string WWMIFixer::passGuard(const ModType& modType, const std::string& slot, const std::string& kind,
+                                     const std::optional<Version>& version, bool off) {
+        std::vector<std::string> tags;
+        for (const std::string& pass : modType.getDrawPassNames(slot, kind, version)) {
+            for (const std::string& tag : modType.getDrawPassTags(slot, pass, version)) {
+                if (std::find(tags.begin(), tags.end(), tag) == tags.end()) {
+                    tags.push_back(tag);
+                }
+            }
+        }
+
+        std::string result;
+        for (const std::string& tag : tags) {
+            if (!result.empty()) {
+                result += off ? " && " : " || ";
+            }
+            result += (off ? "vs != " : "vs == ") + tag;
+        }
+        return result;
+    }
+
+
+    std::vector<std::pair<std::string, std::string>> WWMIFixer::passOverrides(const ModType& modType, const std::optional<Version>& version) {
+        std::vector<std::pair<std::string, std::string>> result;
+        const std::size_t slots = modType.getComponentCount(WWMINames::SlotPrefix, version);
+        for (const std::string kind : {"main", "other"}) {
+            for (std::size_t n = 0; n < slots; ++n) {
+                const std::string slot = WWMINames::SlotPrefix + std::to_string(n);
+                for (const std::string& pass : modType.getDrawPassNames(slot, kind, version)) {
+                    const std::vector<std::string> shaders = modType.getDrawPassShaders(slot, pass, version);
+                    const std::vector<std::string> tags = modType.getDrawPassTags(slot, pass, version);
+                    for (std::size_t i = 0; i < shaders.size() && i < tags.size(); ++i) {
+                        auto found = std::find_if(result.begin(), result.end(), [&](const auto& entry) { return entry.first == shaders[i]; });
+                        if (found == result.end()) {
+                            result.emplace_back(shaders[i], tags[i]);
+                        } else {
+                            found->second = tags[i];
+                        }
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+
+    std::vector<WWMIFixerConfig::RegRemoval> WWMIFixer::removedLines() {
+        std::vector<WWMIFixerConfig::RegRemoval> lines;
+        for (const WWMIFixerConfig::RegRemoval& line : WWMIFixerConfig::gameRemovedRegs()) {
+            if (!RabbitFX::isOwnKVP(line.reg, line.valuePrefix)) {
+                lines.push_back(line);
+            }
+        }
+        const std::vector<WWMIFixerConfig::RegRemoval> skeleton = WWMIFixerConfig{}.remappedSkeletonRemovals;
+        lines.insert(lines.end(), skeleton.begin(), skeleton.end());
+        return lines;
+    }
+
 
     std::vector<WWMIFixerConfig::RegRemoval> WWMIFixerConfig::gameRemovedRegs() {
         std::vector<RegRemoval> lines = {{IniKeywords::WWMIBlendBufferOverride, IniKeywords::Ref},

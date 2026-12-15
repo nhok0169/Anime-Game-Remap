@@ -31,8 +31,10 @@
 #include "../../iftemplate/PyIfTemplate.h"
 #include "AGRemapCore/model/strategies/iniParsers/IParseResult.h"
 #include "AGRemapCore/data/IniParseData/GIMIParser.h"
+#include "AGRemapCore/data/IniParseData/WWMIParser.h"
 #include "AGRemapCore/data/IniParseData/TemplateParser.h"
 #include "AGRemapCore/model/files/IniFile.h"
+#include "AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h"
 #include "../iniFixers/graphGroupEdits/resEdits/PyResEdit.h"  // reuses pyCoreModule()
 #include "../iniFixers/PyEditScope.h"
 #include "PyDownloadData.h"
@@ -231,6 +233,19 @@ std::unordered_map<std::string, PyIniParseContext::Section*> PyIniParseContext::
     }
 
     return result;
+}
+
+
+std::vector<PyIniParseContext::LinkedIni> PyIniParseContext::linkedInis() const {
+    if (coreCtx != nullptr) {
+        return coreCtx->linkedInis();
+    }
+
+    if (!hasIni() || !py::isinstance<AGRC::IniFile>(ini)) {
+        return {};
+    }
+
+    return AGRC::IniFileParseContext::linkedInisOf(ini.cast<AGRC::IniFile*>());
 }
 
 
@@ -1296,6 +1311,51 @@ mod has to answer: whether a .ini binds some of a character's mesh (:meth:`meshK
         py::arg("downloads") = py::none(), py::arg("commandEdits") = py::none(), py::arg("makeGlobalGraph") = true,
         py::arg("disjointModObjs") = true, py::arg("trackKeys") = true, py::arg("keysToTrack") = py::none(),
         py::arg("modTypeId") = py::none(), py::arg("deferCommandEdits") = false);
+
+    // The WuWa parser: a MigotoParser with the WWMI statics (AGRemapCore::WWMIParser's)
+    auto wwmi = py::class_<PyWWMIParser, PyMigotoParser, py::smart_holder>(m, "WWMIParser", R"doc(
+This class inherits from :class:`MigotoParser`
+
+The parser of a Wuthering Waves (WWMI) mod: a :class:`MigotoParser` -- its objects, classifier and list of edits -- with what
+only a WWMI mod has to answer: whether a ``run =`` calls into WWMI itself (:meth:`isWWMICall`) and which of a component's
+buffers WWMI's shared resources hand it (:meth:`bypassableBuffers`). It holds WWMI's facts, as :class:`GIMIParser` holds
+GI's; every rule is a step of its list. It takes the same arguments as :class:`MigotoParser`
+    )doc");
+    wwmi.def(py::init([](py::object iniFile, py::object modObjs, py::object objTargetFuncs, py::object downloads,
+                         py::object commandEdits, bool makeGlobalGraph, bool disjointModObjs, bool trackKeys,
+                         py::object keysToTrack, std::optional<int> modTypeId, bool deferCommandEdits) {
+        return std::make_unique<PyWWMIParser>(std::move(iniFile), std::move(modObjs), std::move(objTargetFuncs),
+                                                std::move(downloads), std::move(commandEdits), makeGlobalGraph,
+                                                disjointModObjs, trackKeys, std::move(keysToTrack), modTypeId,
+                                                deferCommandEdits);
+    }), py::arg("iniFile"), py::arg("modObjs") = py::none(), py::arg("objTargetFuncs") = py::none(),
+        py::arg("downloads") = py::none(), py::arg("commandEdits") = py::none(), py::arg("makeGlobalGraph") = true,
+        py::arg("disjointModObjs") = true, py::arg("trackKeys") = true, py::arg("keysToTrack") = py::none(),
+        py::arg("modTypeId") = py::none(), py::arg("deferCommandEdits") = false);
+    wwmi
+        .def_static("isWWMICall", &AGRC::WWMIParser::isWWMICall, py::arg("value"), R"doc(
+Whether a ``run =`` value calls a command list of WWMI's own namespace (:attr:`IniKeywords.WWMINamespace`,
+``CommandList\WWMIv1\...``), matched without regard to case, as 3DMigoto matches a command list's path
+
+Parameters
+----------
+value: :class:`str`
+    The ``run =`` value
+
+Returns
+-------
+:class:`bool`
+    Whether it calls WWMI
+        )doc")
+        .def_static("bypassableBuffers", &AGRC::WWMIParser::bypassableBuffers, R"doc(
+The buffers a component's draw reads that WWMI's ``CommandListOverrideSharedResources`` may set for it: the ``ib`` and
+``vb1`` .. ``vb9`` (``vb0`` a mod parks itself)
+
+Returns
+-------
+List[:class:`str`]
+    The registers, in that order
+        )doc");
 }
 
 

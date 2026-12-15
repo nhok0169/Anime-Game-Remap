@@ -232,6 +232,7 @@ namespace AGRemapCore {
         createdDownloadResources_.clear();
         removeAddedIfTemplates();
         globalGraph_ = nullptr;
+        linkedGraphs_.reset();
         defaultClassifier_.reset();
         downloadsAdded_ = false;
     }
@@ -403,10 +404,17 @@ namespace AGRemapCore {
             return;
         }
 
+        classifyByKVPs(*globalGraph_, funcs, result);
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual, typename ParserBase>
+    void MigotoParser<K, V, KeyHash, KeyEqual, ParserBase>::classifyByKVPs(Graph& graph, const std::vector<ObjTargetFunc>& funcs,
+                                                                          tsl::ordered_map<ModObj, std::vector<std::string>, ModObjHash>& result) {
         tsl::ordered_map<std::string, std::vector<ModObj>> sectionResults;
         tsl::ordered_map<std::string, std::unordered_map<ModObj, bool, ModObjHash>> seen;
 
-        auto walk = globalGraph_->iterByContentPart(1, trackKeys, keysToTrack);
+        auto walk = graph.iterByContentPart(1, trackKeys, keysToTrack);
         while (walk.next()) {
             typename Graph::IterData& iterData = walk.value();
             const std::string& sectionName = iterData.sectionName;
@@ -438,6 +446,44 @@ namespace AGRemapCore {
                 }
             }
         }
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual, typename ParserBase>
+    typename MigotoParser<K, V, KeyHash, KeyEqual, ParserBase>::GroupEdit::LinkedGraphs
+    MigotoParser<K, V, KeyHash, KeyEqual, ParserBase>::linkedGraphsOf(const ModObj& modObj) {
+        if (!linkedGraphs_.has_value()) {
+            linkedGraphs_.emplace();
+            if (ctx_ != nullptr) {
+                std::vector<ObjTargetFunc> funcs = resolveObjTargetFuncs(true);
+                for (const auto& linked : ctx_->linkedInis()) {
+                    Graph* global = ctx_->graphGroups().createGraph(linked.sections, linked.names, false, ctx_->z3Ctx());
+                    if (global == nullptr) {
+                        continue;
+                    }
+
+                    tsl::ordered_map<ModObj, std::vector<std::string>, ModObjHash> targets;
+                    for (const ModObj& obj : modObjs_) {
+                        targets[obj] = {};
+                    }
+                    classifyByKVPs(*global, funcs, targets);
+
+                    for (const auto& target : targets) {
+                        if (target.second.empty()) {
+                            continue;
+                        }
+
+                        Graph* objGraph = ctx_->graphGroups().createGraph(linked.sections, target.second, false, ctx_->z3Ctx());
+                        if (objGraph != nullptr) {
+                            (*linkedGraphs_)[target.first].push_back({linked.file, objGraph});
+                        }
+                    }
+                }
+            }
+        }
+
+        auto found = linkedGraphs_->find(modObj);
+        return found == linkedGraphs_->end() ? typename GroupEdit::LinkedGraphs{} : found->second;
     }
 
 
@@ -915,6 +961,7 @@ namespace AGRemapCore {
             for (GroupEdit* edit : edits) {
                 if (edit != nullptr && ctx_ != nullptr) {
                     edit->runVariables = &data.variables();
+                    edit->linkedGraphs = [this](const ModObj& modObj) { return linkedGraphsOf(modObj); };
                     if (!edit->whenOpen()) {
                         continue;
                     }

@@ -93,6 +93,21 @@ namespace AGRemapCore {
             IniFile* getIniFile() const;
 
             /**
+             * @brief
+             @rst
+             The files linked to ``iniFile`` (:cpp:func:`IniFile::linkedInis`), each with its `sections`_ read -- what
+             #linkedInis gives, for any implementation holding an :cpp:class:`IniFile`
+             @endrst
+             *
+             * @param iniFile The file, or ``nullptr`` for none
+             *
+             * @return The linked files
+             */
+            static std::vector<LinkedIni> linkedInisOf(IniFile* iniFile);
+
+            std::vector<LinkedIni> linkedInis() const override;
+
+            /**
              * @brief Which mod type this is parsing for -- see the constructor
              */
             const std::optional<int>& getModTypeId() const;

@@ -568,7 +568,27 @@ namespace AGRemapCore {
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     void GraphCollect<K, V, KeyHash, KeyEqual>::collectKey(GraphGroups& graphGroups, const GraphId& graphId, const K& key) {
-        Graph* graph = Base::getGraph(graphGroups, graphId, false);
+        if (linked) {
+            if (!this->linkedGraphs) {
+                return;
+            }
+
+            for (const auto& entry : this->linkedGraphs(graphId.modObj)) {
+                const std::size_t first = rows_.size();
+                collectGraph(entry.second, graphId, key);
+                for (std::size_t i = first; i < rows_.size(); ++i) {
+                    rows_[i].iniFile = entry.first;
+                }
+            }
+            return;
+        }
+
+        collectGraph(Base::getGraph(graphGroups, graphId, false), graphId, key);
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    void GraphCollect<K, V, KeyHash, KeyEqual>::collectGraph(Graph* graph, const GraphId& graphId, const K& key) {
         if (graph == nullptr) {
             return;
         }

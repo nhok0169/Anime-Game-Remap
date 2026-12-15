@@ -4124,13 +4124,8 @@ namespace AGRemapCore {
                 }
                 shader.ps = *code;
                 shader.constantBuffers.clear();
-                for (const std::string& stage : {IniKeywords::Ps, IniKeywords::Vs}) {
-                    for (int reg = 0; reg < 16; ++reg) {
-                        const std::string buffer = stage + "-cb" + std::to_string(reg);
-                        if (std::optional<std::vector<std::uint32_t>> words = owner->getGameShaderBuffer(shader.game, buffer, version)) {
-                            shader.constantBuffers[buffer] = std::move(*words);
-                        }
-                    }
+                for (auto& [buffer, words] : owner->getGameShaderBuffers(shader.game, version)) {
+                    shader.constantBuffers[buffer] = std::move(words);
                 }
                 return true;
             }

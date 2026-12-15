@@ -14,10 +14,13 @@
 #include "AGRemapCore/model/files/TexcoordFile.h"
 
 #include <cmath>
+#include <filesystem>
 #include <utility>
 #include <variant>
 
 #include "AGRemapCore/model/buffers/BufFloat.h"
+#include "AGRemapCore/model/files/IbFile.h"
+#include "AGRemapCore/tools/files/FileService.h"
 
 
 namespace AGRemapCore {
@@ -107,5 +110,19 @@ namespace AGRemapCore {
             read();
         }
         return stats;
+    }
+
+    std::optional<ByteVec> TexcoordFile::cleanedBytes(const std::string& path, std::size_t stride, const std::string& ibPath) {
+        std::error_code error;
+        if (path.empty() || ibPath.empty() || !std::filesystem::is_regular_file(FileService::strToPath(path), error)
+                || !std::filesystem::is_regular_file(FileService::strToPath(ibPath), error)) {
+            return std::nullopt;
+        }
+        TexcoordFile file(path, halfElements(stride));
+        const CleanStats stats = file.clean(file.straddling(IbFile(ibPath).getIndices()));
+        if (stats.cleared == 0 && stats.folded == 0) {
+            return std::nullopt;
+        }
+        return file.read();
     }
 }

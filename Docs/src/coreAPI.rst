@@ -1898,6 +1898,17 @@ GIMIObjPartFilter
 
 :raw-html:`<br />`
 
+WWMIFixer
+---------
+
+.. cppattributetable:: AGRemapCore::WWMIFixer
+
+.. doxygenclass:: AGRemapCore::WWMIFixer
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 MigotoFixer
 -----------
 
@@ -2082,6 +2093,28 @@ GIMISectionClassifier
 .. cppattributetable:: AGRemapCore::GIMISectionClassifier
 
 .. doxygenclass:: AGRemapCore::GIMISectionClassifier
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMIParser
+----------
+
+.. cppattributetable:: AGRemapCore::WWMIParser
+
+.. doxygenclass:: AGRemapCore::WWMIParser
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMISectionClassifier
+---------------------
+
+.. cppattributetable:: AGRemapCore::WWMISectionClassifier
+
+.. doxygenclass:: AGRemapCore::WWMISectionClassifier
     :members:
     :protected-members:
 

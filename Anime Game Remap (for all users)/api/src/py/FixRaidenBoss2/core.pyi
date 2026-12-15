@@ -7329,8 +7329,9 @@ class FileAddCreate(BaseResEdit):
         #. The name of the component
         #. The name of the object
     
-    files: Dict[:class:`str`, :class:`FileAddCreate.File`]
-        The files to make, as ``section name -> file``
+    files: Union[Dict[:class:`str`, :class:`FileAddCreate.File`], :class:`str`]
+        The files to make, as ``section name -> file`` -- or the name of a variable of the list this edit runs in holding
+        them (:attr:`filesVariable`): the files a step of the list decided for the mod being fixed
     
     resType: :class:`str`
         The name of the type of resource :raw-html:`<br />` :raw-html:`<br />`
@@ -7393,7 +7394,7 @@ class FileAddCreate(BaseResEdit):
         @makeBytes.setter
         def makeBytes(self, arg1: typing.Any) -> None:
             ...
-    def __init__(self, resModObj: typing.Any, files: collections.abc.Mapping[str, FileAddCreate.File] = {}, resType: str = 'resourceRemapFileAdd') -> None:
+    def __init__(self, resModObj: typing.Any, files: typing.Any = None, resType: str = 'resourceRemapFileAdd') -> None:
         ...
     @property
     def files(self) -> dict[str, FileAddCreate.File]:
@@ -7403,6 +7404,16 @@ class FileAddCreate(BaseResEdit):
         """
     @files.setter
     def files(self, arg0: collections.abc.Mapping[str, FileAddCreate.File]) -> None:
+        ...
+    @property
+    def filesVariable(self) -> str:
+        """
+        :class:`str`: A variable of the list this edit runs in holding the files, in place of :attr:`files` -- the files a step of
+        the list decided for the mod being fixed. A variable that does not exist, or holds something else, is no files.
+        **Default**: ``""``, :attr:`files`
+        """
+    @filesVariable.setter
+    def filesVariable(self, arg0: str) -> None:
         ...
 
 class FileDownload:
@@ -7641,8 +7652,9 @@ class FileRefAdd(BaseResEdit):
     
     Parameters
     ----------
-    files: Dict[:class:`str`, :class:`bytes`]
-        The files to make, as ``file -> contents``, each file as the register names it
+    files: Union[Dict[:class:`str`, :class:`bytes`], :class:`str`]
+        The files to make, as ``file -> contents``, each file as the register names it -- or the name of a variable of the
+        list this edit runs in holding them (:attr:`filesVariable`)
     
     resType: :class:`str`
         The name of the type of resource :raw-html:`<br />` :raw-html:`<br />`
@@ -7650,7 +7662,7 @@ class FileRefAdd(BaseResEdit):
         **Default**: ``"resourceRemapFileAdd"``
         
     """
-    def __init__(self, files: dict = {}, resType: str = 'resourceRemapFileAdd') -> None:
+    def __init__(self, files: typing.Any = None, resType: str = 'resourceRemapFileAdd') -> None:
         ...
     @property
     def files(self) -> dict:
@@ -7660,6 +7672,15 @@ class FileRefAdd(BaseResEdit):
         """
     @files.setter
     def files(self, arg1: dict) -> None:
+        ...
+    @property
+    def filesVariable(self) -> str:
+        """
+        :class:`str`: A variable of the list this edit runs in holding the files, in place of :attr:`files` -- see
+        :attr:`FileAddCreate.filesVariable`. **Default**: ``""``, :attr:`files`
+        """
+    @filesVariable.setter
+    def filesVariable(self, arg0: str) -> None:
         ...
 
 
@@ -10970,6 +10991,14 @@ class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
     
         **Default**: ``False``
     
+    linked: :class:`bool`
+        Whether to read the ``.ini`` files LINKED to the edited one (:meth:`IniFile.linkedInis`) rather than the edited
+        one: for each graph named in ``keys``, the `sections`_ its mod object is classified as in each linked file, by
+        the classification of the parser whose list runs the collect. Each row names its file
+        (:attr:`GraphCollect.Row.iniFile`). Reads nothing outside a parser's list :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``False``
+    
     everyGroup: :class:`bool`
         Whether every setting keyed by a graph applies in every group that holds that graph, rather than only in the
         group its index names -- as :attr:`ResRegCollect.everyGroup` :raw-html:`<br />` :raw-html:`<br />`
@@ -11034,6 +11063,11 @@ class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
             List[:class:`str`]: The test of each ``if`` / ``else if`` branch the part sits in within its own `section`_, outermost
             first, as written without its surrounding whitespace (``$swapvar == 1``); an ``else`` branch is recorded as ``else``. Unlike :attr:`condition`, this is
             the text of the section alone -- the conditions of a caller's ``run =`` are not in it -- and it is always filled
+            """
+        @property
+        def iniFile(self) -> ...:
+            """
+            Optional[:class:`IniFile`]: The ``.ini`` file the part is in, for a row a :attr:`GraphCollect.linked` collect read in a linked file; ``None`` for the edited file's own
             """
         @property
         def key(self) -> str:
@@ -11358,7 +11392,7 @@ class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
         List[:class:`GraphCollect.Row`]
             The line, for :meth:`templateOf` -- or no line when 'rows' is empty or no state is left
         """
-    def __init__(self, keys: typing.Any, contextKeys: typing.Any = None, into: str = '', partPredicates: typing.Any = None, valPredicates: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, withConditions: bool = False, everyGroup: bool = False) -> None:
+    def __init__(self, keys: typing.Any, contextKeys: typing.Any = None, into: str = '', partPredicates: typing.Any = None, valPredicates: typing.Any = None, trackKeys: typing.Any = False, keysToTrack: typing.Any = None, withConditions: bool = False, everyGroup: bool = False, linked: bool = False) -> None:
         ...
     def clear(self) -> None:
         """
@@ -11450,6 +11484,14 @@ class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
         """
     @keysToTrack.setter
     def keysToTrack(self, arg1: typing.Any) -> None:
+        ...
+    @property
+    def linked(self) -> bool:
+        """
+        :class:`bool`: Whether the collect reads the ``.ini`` files linked to the edited one rather than the edited one
+        """
+    @linked.setter
+    def linked(self, arg0: bool) -> None:
         ...
     @property
     def partPredicates(self) -> typing.Any:
@@ -23133,7 +23175,7 @@ class ModType:
         :class:`int`
             The count
         """
-    def getDrawPass(self, component: str, type: str, version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getDrawPass(self, component: str, type: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         One of :attr:`drawPasses`' values for a draw slot
         
@@ -23150,6 +23192,12 @@ class ModType:
             The game version wanted -- the newest row at or below it :raw-html:`<br />` :raw-html:`<br />`
         
             **Default**: ``None``, meaning the latest
+        
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
         
         Returns
         -------
@@ -23225,7 +23273,7 @@ class ModType:
         List[:class:`str`]
             The values; empty when the pass has none
         """
-    def getGameShader(self, type: str, version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getGameShader(self, type: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         One of :attr:`gameShaders`' values: a shader's HLSL (``<shader>``) or a constant buffer its draw read
         (``<shader>.<register>``, eg. ``LynaeUpper.ps-cb4``: 32-bit words in hex, comma-separated)
@@ -23240,12 +23288,18 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[:class:`str`]
             The value, or ``None`` when the mod has no such row
         """
-    def getGameShaderBuffer(self, shader: str, reg: str, version: FixRaidenBoss2.core.Version | None = None) -> list[int] | None:
+    def getGameShaderBuffer(self, shader: str, reg: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> list[int] | None:
         """
         A constant buffer a game shader's draw read (:meth:`getGameShader`'s ``<shader>.<register>``), as its 32-bit words
         
@@ -23262,10 +23316,36 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[List[:class:`int`]]
             The words (four to a row), or ``None`` when the mod has no such row
+        """
+    def getGameShaderBuffers(self, shader: str, version: FixRaidenBoss2.core.Version | None = None) -> dict[str, list[int]]:
+        """
+        Every constant buffer a game shader's draw read (:meth:`getGameShaderBuffer`, for each of ``ps-cb0`` .. ``ps-cb15`` and
+        ``vs-cb0`` .. ``vs-cb15`` the shader has a row of)
+        
+        Parameters
+        ----------
+        shader: :class:`str`
+            The shader's row, eg. ``LynaeUpper``
+        
+        version: Optional[:class:`Version`]
+            The game version wanted -- see :meth:`getDrawPass`
+        
+            **Default**: ``None``
+        
+        Returns
+        -------
+        Dict[:class:`str`, List[:class:`int`]]
+            Register -> its words; empty when the shader has no buffer rows
         """
     def getHashRanges(self, partColours: IfContentPartColouring, version: FixRaidenBoss2.core.Version | None = None, nonVersionVals: typing.Any = None) -> Ranges:
         """
@@ -23302,7 +23382,7 @@ class ModType:
         :class:`str`
             The help text
         """
-    def getIndexCount(self, type: str, component: str = '', version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getIndexCount(self, type: str, component: str = '', version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         Retrieves the ``match_index_count`` of one of this mod's draw slots (WuWa)
         
@@ -23326,12 +23406,18 @@ class ModType:
         
             **Default**: ``None``, meaning the latest
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[:class:`str`]
             The value, or ``None`` if this mod type has no row for it
         """
-    def getMaterialCode(self, component: str, type: str, version: FixRaidenBoss2.core.Version | None = None) -> int | None:
+    def getMaterialCode(self, component: str, type: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> int | None:
         """
         A field or a code of one of the mod's code maps (:attr:`materialCodes`): ``<role>.<field>`` the bits the field
         occupies (``propsDetail.flags.film``), ``<role>.<field>.<name>`` one code of it (``pouchDetail.material.plain``)
@@ -23349,12 +23435,18 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[:class:`int`]
             The number, or ``None`` when the mod has no such row
         """
-    def getMaterialColour(self, component: str, type: str, version: FixRaidenBoss2.core.Version | None = None) -> ... | None:
+    def getMaterialColour(self, component: str, type: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> ... | None:
         """
         The colour one of the mod's material masks marks a material with (:attr:`materialColours`), eg. ``torsoMask.skin``
         
@@ -23370,6 +23462,12 @@ class ModType:
             The game version wanted -- see :meth:`getDrawPass`
         
             **Default**: ``None``
+        
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
         
         Returns
         -------
@@ -23408,11 +23506,19 @@ class ModType:
         Set[:class:`str`]
             The names of the mods to fix to
         """
-    def getShapeKeyChecksum(self, type: str = 'shapekeys', component: str = '', version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getShapeKeyChecksum(self, type: str = 'shapekeys', component: str = '', version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         Retrieves the shape-key ``checksum`` of this mod (WuWa) -- see :meth:`getIndexCount`; ``type`` is ``shapekeys`` on every shipped row
+        
+        Parameters
+        ----------
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
         """
-    def getShapeKeyDispatchSize(self, version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getShapeKeyDispatchSize(self, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         The height WWMI dispatches the mod's shape keys with (:attr:`shapeKeyDispatchSizes`)
         
@@ -23423,12 +23529,18 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[:class:`str`]
             The height, or ``None`` when the mod has no row
         """
-    def getShapeKeyRemap(self, modName: str, fromVersion: FixRaidenBoss2.core.Version | None = None, toVersion: FixRaidenBoss2.core.Version | None = None) -> list[int] | None:
+    def getShapeKeyRemap(self, modName: str, fromVersion: FixRaidenBoss2.core.Version | None = None, toVersion: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> list[int] | None:
         """
         The source shape key each of another mod's shape-key slots takes, from this mod (:attr:`shapeKeyRemaps`) -- what
         :meth:`WWMIShapeKeys.reorder` is handed
@@ -23448,12 +23560,38 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[List[:class:`int`]]
             The order (``-1`` for a slot that takes none), or ``None`` when the table has none for the pair
         """
-    def getTextureDesc(self, textureHash: str, version: FixRaidenBoss2.core.Version | None = None) -> tuple[str, int, int, int] | None:
+    def getSkeletonNumberings(self, version: FixRaidenBoss2.core.Version | None = None) -> list[...]:
+        """
+        The numberings of this character's skeleton, one per model of hers: the versions of her ``vb0`` rows in :attr:`hashes`
+        (up to 'version', oldest first), each with the bones its :class:`VGRemaps` row onto the newest of them moves (a self-row:
+        from this mod onto itself, between the two versions). A mod's bone ids are in one of them, which
+        :class:`SkeletonNumberingProbe` reads off its geometry
+        
+        Parameters
+        ----------
+        version: Optional[:class:`Version`]
+            The newest model to count :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``, meaning all of them
+        
+        Returns
+        -------
+        List[:class:`SkeletonNumberingProbe.Numbering`]
+            The numberings, oldest first -- one with nothing to move when she has one model; empty when she has no ``vb0`` row, or
+            a model has no self-row onto the newest (her skeleton was not renumbered)
+        """
+    def getTextureDesc(self, textureHash: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> tuple[str, int, int, int] | None:
         """
         How the game creates one of the mod's game textures (:attr:`textureDescs`) -- what :meth:`RabbitFX.tagOf` takes
         
@@ -23467,12 +23605,18 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[Tuple[:class:`str`, :class:`int`, :class:`int`, :class:`int`]]
             ``(format, width, height, mips)`` -- the format by its name, ``BC7_TYPELESS`` -- or ``None`` when the mod has no such row
         """
-    def getTextureKind(self, component: str, role: str, version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getTextureKind(self, component: str, role: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         The KIND of one of the mod's texture roles (:attr:`textureKinds`), eg. ``Diffuse`` for ``upperDiffuse``: its row on the
         slot, else its row with no slot (``""``)
@@ -23489,6 +23633,12 @@ class ModType:
             The game version wanted -- see :meth:`getDrawPass`
         
             **Default**: ``None``
+        
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
         
         Returns
         -------
@@ -23511,7 +23661,7 @@ class ModType:
         Dict[:class:`str`, :class:`str`]
             Role -> kind (``""`` for a role with no kind); empty when the mod has no rows
         """
-    def getTextureRegister(self, component: str, role: str, version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getTextureRegister(self, component: str, role: str, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         The register the mod's own draw of a slot binds a texture role at (:attr:`textureRegisters`) -- else the game's default
         for the role: the row named after the mod's game, with an empty component
@@ -23531,12 +23681,18 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[:class:`str`]
             The register, or ``None`` when neither the mod nor its game has a row for the role
         """
-    def getTextureRole(self, component: str, reg: str, version: FixRaidenBoss2.core.Version | None = None, drawPass: str = '') -> str | None:
+    def getTextureRole(self, component: str, reg: str, version: FixRaidenBoss2.core.Version | None = None, drawPass: str = '', required: bool = False) -> str | None:
         """
         The texture role the mod's own draw of a slot binds at a register -- :meth:`getTextureRegister` read backwards, with the
         game's default where the mod has no row of the role. A RabbitFX key answers with the role it carries
@@ -23561,6 +23717,12 @@ class ModType:
         
             **Default**: ``""``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[:class:`str`]
@@ -23583,15 +23745,31 @@ class ModType:
         Dict[:class:`str`, List[:class:`int`]]
             Hash -> its thumbprint's bytes (16 x 16, row by row); empty when the mod has no rows
         """
-    def getVGCount(self, type: str, component: str = '', version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getVGCount(self, type: str, component: str = '', version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         Retrieves the ``vg_count`` of one of this mod's draw slots (WuWa) -- see :meth:`getIndexCount`
+        
+        Parameters
+        ----------
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
         """
-    def getVGOffset(self, type: str, component: str = '', version: FixRaidenBoss2.core.Version | None = None) -> str | None:
+    def getVGOffset(self, type: str, component: str = '', version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> str | None:
         """
         Retrieves the ``vg_offset`` of one of this mod's draw slots (WuWa) -- see :meth:`getIndexCount`
+        
+        Parameters
+        ----------
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
         """
-    def getVGRemap(self, modName: str, fromVersion: FixRaidenBoss2.core.Version | None = None, toVersion: FixRaidenBoss2.core.Version | None = None, fromComp: str | None = None, toComp: str | None = None) -> FixRaidenBoss2.core.VGRemap | None:
+    def getVGRemap(self, modName: str, fromVersion: FixRaidenBoss2.core.Version | None = None, toVersion: FixRaidenBoss2.core.Version | None = None, fromComp: str | None = None, toComp: str | None = None, required: bool = False) -> FixRaidenBoss2.core.VGRemap | None:
         """
         Retrieves the vertex group remap for fixing this mod type onto another
         
@@ -23622,12 +23800,18 @@ class ModType:
         
             **Default**: ``None``
         
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         Optional[:class:`VGRemap`]
             The remap, or ``None`` if the table has no matching row
         """
-    def getVertexCount(self, version: FixRaidenBoss2.core.Version | None = None) -> int | None:
+    def getVertexCount(self, version: FixRaidenBoss2.core.Version | None = None, required: bool = False) -> int | None:
         """
         Retrieves the number of vertices for this mod
         
@@ -23637,6 +23821,12 @@ class ModType:
             The game version wanted :raw-html:`<br />` :raw-html:`<br />`
         
             **Default**: ``None``, meaning the latest
+        
+        required: :class:`bool`
+            Whether the row must exist: then a missing one raises a :class:`LookupError` naming it rather than answering
+            ``None`` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
         
         Returns
         -------
@@ -33257,6 +33447,29 @@ class TexcoordFile(CppBufFile):
             ...
     UVKey: typing.ClassVar[str] = 'TEXCOORD'
     @staticmethod
+    def cleanedBytes(path: str | None, stride: typing.SupportsInt | typing.SupportsIndex, ibPath: str | None) -> typing.Any:
+        """
+        A texcoord buffer cleaned for another character's passes: the file at 'path' read in :meth:`halfElements` of 'stride',
+        :meth:`clean` -ed except at the corners :meth:`straddling` marks over the index buffer at 'ibPath' -- or ``None`` when the
+        clean changes nothing, or either file is missing
+        
+        Parameters
+        ----------
+        path: Optional[:class:`str`]
+            The texcoord buffer
+        
+        stride: :class:`int`
+            The bytes of one of its vertices
+        
+        ibPath: Optional[:class:`str`]
+            The mesh's index buffer, 4 bytes an index
+        
+        Returns
+        -------
+        Optional[:class:`bytes`]
+            The cleaned bytes
+        """
+    @staticmethod
     def halfElements(stride: typing.SupportsInt | typing.SupportsIndex) -> list:
         """
         One element, :attr:`UVKey`, of 'stride' / 2 16-bit halves, encoded to the nearest half (ties to even) -- the rounding a
@@ -35955,6 +36168,10 @@ class VGRemapBlendReplace(BaseResEdit):
     
     toComp: Optional[:class:`str`]
         The specific component to remap to. **Default**: ``None``
+    
+    remapInputs: :class:`str`
+        A variable of the list this edit runs in holding a :class:`WWMIBlend.RemapInputs` (:attr:`remapInputs`).
+        **Default**: ``""``
         
     """
     class PairedIds:
@@ -35990,7 +36207,7 @@ class VGRemapBlendReplace(BaseResEdit):
         @path.setter
         def path(self, arg0: str) -> None:
             ...
-    def __init__(self, resModObj: typing.Any, modType: typing.Any, fromVersion: FixRaidenBoss2.core.Version | None = None, toVersion: FixRaidenBoss2.core.Version | None = None, resType: str = 'blend', resSubType: str | None = None, fromComp: str | None = None, toComp: str | None = None, anchorChains: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]] = {}, influences: typing.SupportsInt | typing.SupportsIndex = 0, fixFunc: typing.Any = None, elements: typing.Any = None, pairedIds: typing.Any = None, row: typing.Any = None) -> None:
+    def __init__(self, resModObj: typing.Any, modType: typing.Any, fromVersion: FixRaidenBoss2.core.Version | None = None, toVersion: FixRaidenBoss2.core.Version | None = None, resType: str = 'blend', resSubType: str | None = None, fromComp: str | None = None, toComp: str | None = None, anchorChains: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]] = {}, influences: typing.SupportsInt | typing.SupportsIndex = 0, fixFunc: typing.Any = None, elements: typing.Any = None, pairedIds: typing.Any = None, row: typing.Any = None, remapInputs: str = '') -> None:
         ...
     @property
     def anchorChains(self) -> dict[int, list[int]]:
@@ -36061,6 +36278,17 @@ class VGRemapBlendReplace(BaseResEdit):
         """
     @pairedIds.setter
     def pairedIds(self, arg1: typing.Any) -> None:
+        ...
+    @property
+    def remapInputs(self) -> str:
+        """
+        :class:`str`: A variable of the list this edit runs in holding a :class:`WWMIBlend.RemapInputs`: the blend is then remapped
+        by :meth:`WWMIBlend.writeRemap` over them, in place of :attr:`fixFunc` -- the WWMI blend remap of a target past 256 bones,
+        its inputs decided by a step of the list for the mod being fixed. A variable that does not exist, or holds something else,
+        leaves :attr:`fixFunc`. **Default**: ``""``
+        """
+    @remapInputs.setter
+    def remapInputs(self, arg0: str) -> None:
         ...
     @property
     def resSubType(self) -> str | None:
@@ -37192,6 +37420,72 @@ class WWMIBlend:
         @vertexVG.setter
         def vertexVG(self, arg0: str) -> None:
             ...
+    class RemapInputs:
+        """
+        
+        What :meth:`WWMIBlend.writeRemap` reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the inputs a fix
+        decides for one mod, handed to :attr:`VGRemapBlendReplace.remapInputs`
+        
+        Parameters
+        ----------
+        positionPath: :class:`str`
+            The mod's ``Position.buf``
+        
+        vertexVGPath: :class:`str`
+            The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
+        
+        row: :class:`VGRemap`
+            The vertex group remap
+        
+        files: :class:`WWMIBlend.RemapFiles`
+            The remap's three buffers, each relative to the ``.ini`` file -- as the fix's `sections`_ name them
+        
+        legacy: Optional[:class:`WWMIBlend.LegacyLift`]
+            The mod's legacy lift, for a mod from before WWMI's merged skeleton. **Default**: ``None``
+            
+        """
+        def __init__(self, positionPath: str, vertexVGPath: str, row: VGRemap, files: WWMIBlend.RemapFiles, legacy: FixRaidenBoss2.core.WWMIBlend.LegacyLift | None = None) -> None:
+            ...
+        @property
+        def files(self) -> WWMIBlend.RemapFiles:
+            """
+            :class:`WWMIBlend.RemapFiles`: The remap's three buffers, each relative to the ``.ini`` file
+            """
+        @files.setter
+        def files(self, arg0: WWMIBlend.RemapFiles) -> None:
+            ...
+        @property
+        def legacy(self) -> FixRaidenBoss2.core.WWMIBlend.LegacyLift | None:
+            """
+            Optional[:class:`WWMIBlend.LegacyLift`]: The mod's legacy lift, for a mod from before WWMI's merged skeleton
+            """
+        @legacy.setter
+        def legacy(self, arg0: FixRaidenBoss2.core.WWMIBlend.LegacyLift | None) -> None:
+            ...
+        @property
+        def positionPath(self) -> str:
+            """
+            :class:`str`: The mod's ``Position.buf``
+            """
+        @positionPath.setter
+        def positionPath(self, arg0: str) -> None:
+            ...
+        @property
+        def row(self) -> VGRemap:
+            """
+            :class:`VGRemap`: The vertex group remap
+            """
+        @row.setter
+        def row(self, arg0: VGRemap) -> None:
+            ...
+        @property
+        def vertexVGPath(self) -> str:
+            """
+            :class:`str`: The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
+            """
+        @vertexVGPath.setter
+        def vertexVGPath(self, arg0: str) -> None:
+            ...
     MaxByteBone: typing.ClassVar[int] = 255
     PositionStride: typing.ClassVar[int] = 12
     RemapSize: typing.ClassVar[int] = 512
@@ -37497,6 +37791,86 @@ class WWMIBuilder:
         """
         Creates the :class:`ModType` for SanhuaExorcist (WWMI-Assets' SanhuaSkin1)
         """
+class WWMIFixer(MigotoFixer):
+    """
+    
+    This class inherits from :class:`MigotoFixer`
+    
+    The fixer of a Wuthering Waves (WWMI) mod: a :class:`MigotoFixer` with what only WWMI asks of a fix -- the ``if`` test that a
+    draw is one of a slot's passes (:meth:`passGuard`), the hash and tag of every pass shader (:meth:`passOverrides`) and the
+    lines a remapped section drops (:meth:`removedLines`). It holds WWMI's facts, read from the versioned asset tables, as
+    :class:`GIMIFixer` holds GI's; every rule is a step of its list. It takes the same arguments as :class:`GIMIFixer`
+        
+    """
+    @staticmethod
+    def passGuard(modType: ModType, slot: str, kind: str, version: FixRaidenBoss2.core.Version | None = None, off: bool = False) -> str:
+        """
+        The ``if`` test that a draw is one of a slot's passes: ``vs == <tag> || ...`` over the ``filter_index`` tags of the slot's
+        passes of one kind (:meth:`ModType.getDrawPassNames`, :meth:`ModType.getDrawPassTags`), each tag once -- or, 'off', that it
+        is none of them: ``vs != <tag> && ...``
+        
+        Parameters
+        ----------
+        modType: :class:`ModType`
+            The character
+        
+        slot: :class:`str`
+            The slot, eg. ``component0``
+        
+        kind: :class:`str`
+            The kind of pass, ``main`` or ``other``
+        
+        version: Optional[:class:`Version`]
+            The game version of the tables, or ``None`` for the newest :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        off: :class:`bool`
+            Whether the test is that the draw is NONE of the passes :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
+        Returns
+        -------
+        :class:`str`
+            The test, or empty when the slot has no pass of that kind
+        """
+    @staticmethod
+    def passOverrides(modType: ModType, version: FixRaidenBoss2.core.Version | None = None) -> list[tuple[str, str]]:
+        """
+        Every pass shader of a character and its ``filter_index`` tag: the ``main`` passes, then the ``other``, of each slot
+        (:attr:`WWMINames.SlotPrefix` ``0`` .. :meth:`ModType.getComponentCount`), one entry per shader -- the shader's first place,
+        its last tag
+        
+        Parameters
+        ----------
+        modType: :class:`ModType`
+            The character
+        
+        version: Optional[:class:`Version`]
+            The game version of the tables, or ``None`` for the newest :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            The vertex shader hashes and their tags
+        """
+    @staticmethod
+    def removedLines() -> list:
+        """
+        The lines a remapped section drops: the three ``Resource{BlendBuffer,MergedSkeleton,ExtraMergedSkeleton}Override = ref ...``
+        of a source past 256 bones, and the mod's own merge list and merged-skeleton bindings -- in the form :class:`RegRemove`
+        takes them
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, Optional[Callable[[:class:`int`, :class:`str`], :class:`bool`]]]]
+            Each line's key, and the check of its value (:meth:`RegRemove.valueStartsWith`), or ``None`` for every value
+        """
+    def __init__(self, parser: typing.Any, graphGroupEdits: typing.Any = None, modsToFix: typing.Any = None, prevFixer: typing.Any = None, copyPreamble: str = '', hiddenModObjs: typing.Any = None) -> None:
+        ...
 class WWMIFixerConfig:
     """
     
@@ -39842,6 +40216,46 @@ class WWMINames:
     TextureOverridesRows: typing.ClassVar[str] = 'WWMIParser.textureOverrides'
     TextureRolesRows: typing.ClassVar[str] = 'WWMIParser.textureRoles'
     TextureTogglesRows: typing.ClassVar[str] = 'WWMIParser.textureToggles'
+class WWMIParser(MigotoParser):
+    """
+    
+    This class inherits from :class:`MigotoParser`
+    
+    The parser of a Wuthering Waves (WWMI) mod: a :class:`MigotoParser` -- its objects, classifier and list of edits -- with what
+    only a WWMI mod has to answer: whether a ``run =`` calls into WWMI itself (:meth:`isWWMICall`) and which of a component's
+    buffers WWMI's shared resources hand it (:meth:`bypassableBuffers`). It holds WWMI's facts, as :class:`GIMIParser` holds
+    GI's; every rule is a step of its list. It takes the same arguments as :class:`MigotoParser`
+        
+    """
+    @staticmethod
+    def bypassableBuffers() -> list[str]:
+        """
+        The buffers a component's draw reads that WWMI's ``CommandListOverrideSharedResources`` may set for it: the ``ib`` and
+        ``vb1`` .. ``vb9`` (``vb0`` a mod parks itself)
+        
+        Returns
+        -------
+        List[:class:`str`]
+            The registers, in that order
+        """
+    @staticmethod
+    def isWWMICall(value: str) -> bool:
+        """
+        Whether a ``run =`` value calls a command list of WWMI's own namespace (:attr:`IniKeywords.WWMINamespace`,
+        ``CommandList\\WWMIv1\\...``), matched without regard to case, as 3DMigoto matches a command list's path
+        
+        Parameters
+        ----------
+        value: :class:`str`
+            The ``run =`` value
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether it calls WWMI
+        """
+    def __init__(self, iniFile: typing.Any, modObjs: typing.Any = None, objTargetFuncs: typing.Any = None, downloads: typing.Any = None, commandEdits: typing.Any = None, makeGlobalGraph: bool = True, disjointModObjs: bool = True, trackKeys: bool = True, keysToTrack: typing.Any = None, modTypeId: typing.SupportsInt | typing.SupportsIndex | None = None, deferCommandEdits: bool = False) -> None:
+        ...
 class WWMIParserConfig:
     """
     
@@ -40204,6 +40618,140 @@ class WWMIParserConfig:
     @version.setter
     def version(self, arg0: str) -> None:
         ...
+class WWMISectionClassifier(GIMISectionClassifier):
+    """
+    
+    This class inherits from :class:`GIMISectionClassifier`
+    
+    Classifies the `sections`_ of a Wuthering Waves (WWMI) mod into the objects of one character, by what each `section`_ matches
+    
+    * a component: the character's ``vb0`` hash and the component's ``match_first_index`` (her :class:`Indices` rows)
+    * an object a hash names alone: her bone data ``cb4``, her shape keys, a mesh of its own (:meth:`hashOnlyObjects`)
+    * a texture role (``("texture", <role>)``): an override of any hash the role has had, in any version
+    * a WATCHER (``("", "watch")``): a `section`_ of her ``vb0`` with no ``match_first_index``, which watches the character
+      rather than drawing a component
+    * any other texture (``("texture", "")``): a ``TextureOverride`` of a hash her tables do not know
+    
+    A `section`_ a previous fix wrote (:meth:`IniNamingTools.looksRemapped` over :attr:`remapNames`) is never a watcher or an
+    unknown texture. Called with a parser's arguments, it classifies one part, so it is an object target function of a
+    :class:`MigotoParser`; :attr:`objects` are that parser's objects
+    
+    Parameters
+    ----------
+    modType: :class:`ModType`
+        The character -- her hash and index tables
+    
+    version: Optional[:class:`Version`]
+        The game version her mods are read at, or ``None`` for the newest
+    
+    components: List[:class:`str`]
+        Her components, eg. ``["component0", ...]``
+    
+    roles: List[:class:`str`]
+        The texture roles to file overrides under
+    
+    hashOnly: Dict[:class:`str`, :class:`str`]
+        Each hash type an object is named by alone, and the object's name, eg. ``{"cb4": "boneData"}``
+    
+    remapNames: List[:class:`str`]
+        The names a `section`_ of a previous fix carries, eg. the character's and the mod's she is fixed to
+        
+    """
+    @staticmethod
+    def buildDefaultClassifier(modType: typing.Any, version: typing.Any = None, roles: collections.abc.Sequence[str] | None = None) -> WWMISectionClassifier:
+        """
+        The classifier of one character with her defaults: her slots (:attr:`WWMINames.SlotPrefix` ``0`` ..
+        :meth:`ModType.getComponentCount`), 'roles' or else every role of her :class:`TextureKinds` rows, the objects
+        :meth:`hashOnlyObjects` names plus each mesh of her own (a hash type ending in ``Mesh``), and her name with each mod she is
+        fixed to (:meth:`ModType.getModsToFix`) as :attr:`remapNames`
+        
+        Parameters
+        ----------
+        modType: :class:`ModType`
+            The character
+        
+        version: Optional[:class:`Version`]
+            The game version her mods are read at, or ``None`` for the newest :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        roles: Optional[List[:class:`str`]]
+            The texture roles to file overrides under, or ``None`` for every role of her :class:`TextureKinds` rows
+            :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        Returns
+        -------
+        :class:`WWMISectionClassifier`
+            The classifier
+        """
+    @staticmethod
+    def hashOnlyObjects() -> list[tuple[str, str]]:
+        """
+        The objects of a WWMI character a hash names alone, by hash type: ``cb4`` her bone data (``boneData``), and
+        ``shapekey_offsets`` / ``shapekey_scale`` her shape keys (``shapekeyOffsets`` / ``shapekeyScale``)
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            Each hash type and its object's name
+        """
+    def __call__(self, parser: typing.Any, sectionName: str, section: typing.Any, disjoint: bool, part: typing.Any, kvps: typing.Any) -> list:
+        """
+        Classifies one part of a `section`_ -- see the class's own note
+        
+        Parameters
+        ----------
+        parser: :class:`MigotoParser`
+            The parser classifying (unused)
+        
+        sectionName: :class:`str`
+            The name of the `section`_
+        
+        section: :class:`IfTemplate`
+            The `section`_
+        
+        disjoint: :class:`bool`
+            Whether a `section`_ goes to one object only (unused: a part's objects are what it matches)
+        
+        part: :class:`IfContentPart`
+            The part
+        
+        kvps: Optional[:class:`IfContentPartColouring`]
+            The state of the `KVPs`_ at the part, or ``None`` when the walk tracks none
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            The objects
+        """
+    def __init__(self, modType: typing.Any, version: typing.Any, components: collections.abc.Sequence[str], roles: collections.abc.Sequence[str], hashOnly: dict, remapNames: collections.abc.Sequence[str]) -> None:
+        ...
+    @property
+    def objects(self) -> list[tuple[str, str]]:
+        """
+        List[Tuple[:class:`str`, :class:`str`]]: Every object the classifier files, components first -- the objects of the parser it classifies for
+        """
+    @objects.setter
+    def objects(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+        ...
+    @property
+    def remapNames(self) -> list[str]:
+        """
+        List[:class:`str`]: The names a `section`_ of a previous fix carries
+        """
+    @remapNames.setter
+    def remapNames(self, arg0: collections.abc.Sequence[str]) -> None:
+        ...
+    @property
+    def vb0s(self) -> set[str]:
+        """
+        Set[:class:`str`]: Every ``vb0`` hash the character has had, lowercased
+        """
+    @vb0s.setter
+    def vb0s(self, arg0: collections.abc.Set[str]) -> None:
+        ...
 class WWMISections:
     """
     
@@ -40217,9 +40765,9 @@ class WWMISections:
     """
     class BlendRemap:
         """
-        What :meth:`WWMISections.blendRemapSections` writes
+        What :meth:`WWMISections.blendRemapSections` writes -- each field can be given as a keyword argument
         """
-        def __init__(self) -> None:
+        def __init__(self, **kwargs) -> None:
             ...
         @property
         def blendFile(self) -> str:
@@ -40271,9 +40819,9 @@ class WWMISections:
             ...
     class Hide:
         """
-        What :meth:`WWMISections.hideSection` writes
+        What :meth:`WWMISections.hideSection` writes -- each field can be given as a keyword argument
         """
-        def __init__(self) -> None:
+        def __init__(self, **kwargs) -> None:
             ...
         @property
         def comment(self) -> str:
@@ -40373,9 +40921,9 @@ class WWMISections:
             ...
     class ShaderDraw:
         """
-        What :meth:`WWMISections.shaderDrawSections` writes
+        What :meth:`WWMISections.shaderDrawSections` writes -- each field can be given as a keyword argument
         """
-        def __init__(self) -> None:
+        def __init__(self, **kwargs) -> None:
             ...
         @property
         def afterCarried(self) -> list[str]:
@@ -40467,9 +41015,9 @@ class WWMISections:
             ...
     class Skeleton:
         """
-        What :meth:`WWMISections.skeletonSections` writes
+        What :meth:`WWMISections.skeletonSections` writes -- each field can be given as a keyword argument
         """
-        def __init__(self) -> None:
+        def __init__(self, **kwargs) -> None:
             ...
         @property
         def blendRemapBones(self) -> int:

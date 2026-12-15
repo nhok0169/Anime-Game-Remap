@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="76" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="76" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="78" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_ini_parse_context_1a351a2eba86af3714f5459a227f02bc87" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_ini_section_graph" kindref="compound">IniSectionGraph</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="81" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="81" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="83" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="83" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_ini_parse_context_1a13de3b9da1a42008d48c78348ecb08e7" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_i_ini_graph_groups" kindref="compound">IIniGraphGroups</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="86" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="86" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="88" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_ini_parse_context_1a453697d9ca7af1c04bc999eb02f492a8" prot="public" static="no">
         <type><ref refid="class_a_g_remap_core_1_1_mod_mapped_assets" kindref="compound">ModMappedAssets</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt;, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
@@ -87,7 +87,7 @@ the same type, so one hasher genuinely serves both
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="101" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="101" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="103" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" bodystart="103" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -103,7 +103,7 @@ the same type, so one hasher genuinely serves both
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="140" column="21" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="140" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="155" column="21" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="155" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a68d991c14110e354e51ac2925d5f69c0" prot="private" static="no" mutable="no">
         <type>std::optional&lt; int &gt;</type>
@@ -117,7 +117,7 @@ the same type, so one hasher genuinely serves both
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="141" column="27" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="141" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="156" column="27" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="156" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a6279de584832674d3ebc978787f3f961" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_graph_group" kindref="compound">IniGraphGroup</ref>&lt; std::string, std::string &gt; &gt;</type>
@@ -131,7 +131,7 @@ the same type, so one hasher genuinely serves both
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="145" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="145" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="160" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="160" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a8d8a2ad7dd488c7fc3d13385fd8f94de" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a8144a2c6f550008cdbd0a7b4f606c251" kindref="member">Groups</ref> &gt;</type>
@@ -145,7 +145,7 @@ the same type, so one hasher genuinely serves both
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="146" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="146" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="161" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="161" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -219,6 +219,26 @@ none -- what #modTypeName, #modTypeHashes and #modTypeIndices answer from
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="93" column="21" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="50" bodyend="52"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a8faa6ff2f155f1a18cdcd17a22f1da45" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>std::vector&lt; LinkedIni &gt;</type>
+        <definition>std::vector&lt; IniFileParseContext::LinkedIni &gt; AGRemapCore::IniFileParseContext::linkedInis</definition>
+        <argsstring>() const override</argsstring>
+        <name>linkedInis</name>
+        <qualifiedname>AGRemapCore::IniFileParseContext::linkedInis</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_ini_parse_context_1a964a937636380a581329cfb14a6a65ce">linkedInis</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The ``.ini`` files linked to this one -- each referencing a namespace the other declares, or both naming one
+resource file (:cpp:func:`IniFile::linkedInis`) -- with their `sections`_. Empty when the run hands this file
+no other
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="108" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="156" bodyend="158"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1afcbd034a53856833154cdf02ff419474" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::optional&lt; int &gt; &amp;</type>
         <definition>const std::optional&lt; int &gt; &amp; AGRemapCore::IniFileParseContext::getModTypeId</definition>
@@ -232,7 +252,7 @@ none -- what #modTypeName, #modTypeHashes and #modTypeIndices answer from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="98" column="33" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="55" bodyend="57"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="113" column="33" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="55" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1af9068f46eb11519224371912b78b8413" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -261,7 +281,7 @@ none -- what #modTypeName, #modTypeHashes and #modTypeIndices answer from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="105" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="60" bodyend="62"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="120" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="60" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1ab56f8e655ab3aa3d2ba453e87cba3d69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_graph_group" kindref="compound">IniGraphGroup</ref>&lt; std::string, std::string &gt; &gt;</type>
@@ -281,7 +301,7 @@ The groups own their graphs, so what comes back stays valid after this context g
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="116" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="65" bodyend="71"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="131" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="65" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a3e46dcd39e3dd14e777ed02b0a1017c6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -302,7 +322,7 @@ Whether there is a real ``.ini`` file behind this context :raw-html:`&lt;br /&gt
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="118" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="74" bodyend="76"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="133" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="74" bodyend="76"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1aceddecc7c13839b2f6bdec90e8bddc98" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::string</type>
@@ -321,7 +341,7 @@ is no ``.ini`` file
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="119" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="79" bodyend="86"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="134" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="79" bodyend="86"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1af67ea7f7e261510b817949918cb750bf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
@@ -340,7 +360,7 @@ The game version the ``.ini`` file was written for (``ini.version``), or
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="120" column="27" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="89" bodyend="95"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="135" column="27" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="89" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1ab8fa6ae22665e6cebfea181b09b6096c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="namespace_a_g_remap_core_1ad2ffe451d58071792dc814afbcf37082" kindref="member">DownloadMode</ref></type>
@@ -356,7 +376,7 @@ The game version the ``.ini`` file was written for (``ini.version``), or
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="121" column="26" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="98" bodyend="104"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="136" column="26" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="98" bodyend="104"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a1976ab06871ea3d80ec89ecfc8e9a7a7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> *</type>
@@ -378,7 +398,7 @@ There is deliberately one context per ``.ini`` file, not one per
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="122" column="23" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="107" bodyend="113"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="137" column="23" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="107" bodyend="113"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a78e865c8fc0679154578bf60b59c6b52" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::unordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a2e1b4ada0f5bd8aaf5d1f6167cd6e250" kindref="member">Section</ref> * &gt;</type>
@@ -397,7 +417,7 @@ Every `section`_ parsed out of the ``.ini`` file, keyed by name
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="123" column="32" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="116" bodyend="129"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="138" column="32" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="116" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a5d06f9ec667c0984b524336189bbdf5b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -415,13 +435,13 @@ The names of every `section`_, **in the order the ``.ini`` file declared them**
 
 Separate from #sectionIfTemplates specifically because that one is an
 ``std::unordered_map`` and this order is load-bearing: it is the order used both
-to classify `sections`_ by name and to seed :cpp:func:`GIMIParser::buildGlobalGraph`&apos;s
+to classify `sections`_ by name and to seed :cpp:func:`MigotoParser::buildGlobalGraph`&apos;s
 target list, and the rendered output of every graph built from it inherits that order
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="124" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="132" bodyend="140"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="139" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="161" bodyend="169"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a2b4c1031067a6822716243f699b29978" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a2e1b4ada0f5bd8aaf5d1f6167cd6e250" kindref="member">Section</ref> *</type>
@@ -451,7 +471,7 @@ target list, and the rendered output of every graph built from it inherits that 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="125" column="21" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="143" bodyend="149"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="140" column="21" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="172" bodyend="178"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a3253e0db16b43ce7112787600cb11751" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a2e1b4ada0f5bd8aaf5d1f6167cd6e250" kindref="member">Section</ref> *</type>
@@ -473,7 +493,7 @@ target list, and the rendered output of every graph built from it inherits that 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="126" column="21" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="152" bodyend="161"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="141" column="21" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="181" bodyend="190"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1adb9dc7a146225cd8cf86e6761da104c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -503,7 +523,7 @@ target list, and the rendered output of every graph built from it inherits that 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="127" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="164" bodyend="170"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="142" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="193" bodyend="199"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1ac3adfc1a8a735f247dba16754998a358" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -535,7 +555,7 @@ Records one file the ``.ini`` file needs downloaded (``ini.fileDownloads``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="128" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="173" bodyend="180"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="143" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="202" bodyend="209"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1aaa0d1ad9555cb15c313d7ea9c568c57c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -554,7 +574,7 @@ is not None``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="129" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="201" bodyend="203"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="144" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="230" bodyend="232"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a2ce12d1033f69de0cbe5710af63aca3f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::string</type>
@@ -573,7 +593,7 @@ The name of the mod type the ``.ini`` file was classified as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="130" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="218" bodyend="225"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="145" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="247" bodyend="254"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a13716390422b81bc543c6c1bb97e61fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -610,7 +630,7 @@ whether it was reached from `Python`_ or from a plain C++ caller
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="131" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="206" bodyend="215"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="146" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="235" bodyend="244"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a2be7baa85470498766aa68d5a77b965c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a453697d9ca7af1c04bc999eb02f492a8" kindref="member">Assets</ref> *</type>
@@ -629,7 +649,7 @@ The mod type&apos;s ``hash`` assets (``ini.availableType.hashes``), or ``nullptr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="132" column="20" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="228" bodyend="235"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="147" column="20" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="257" bodyend="264"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1ab123a80a89cc09c638c0a0242bb4ba9f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a453697d9ca7af1c04bc999eb02f492a8" kindref="member">Assets</ref> *</type>
@@ -648,7 +668,7 @@ The mod type&apos;s ``match_first_index`` assets (``ini.availableType.indices``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="133" column="20" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="238" bodyend="245"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="148" column="20" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="267" bodyend="274"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a43682ba1db942be5c28d7321f2d11ae9" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a13de3b9da1a42008d48c78348ecb08e7" kindref="member">GraphGroups</ref> &amp;</type>
@@ -667,7 +687,7 @@ creation is here rather than in the parser
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="134" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="248" bodyend="250"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="149" column="25" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="277" bodyend="279"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_context_1a3d9a15c1ce7e3d914975988767e86573" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_context_1a2e1b4ada0f5bd8aaf5d1f6167cd6e250" kindref="member">Section</ref> *</type>
@@ -716,7 +736,43 @@ until the `section`_ is replaced or removed
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="196" column="29"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseContext.h" line="198" column="29"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a6a467a237b1525ddd654c8cd33f8b40b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; LinkedIni &gt;</type>
+        <definition>std::vector&lt; IniFileParseContext::LinkedIni &gt; AGRemapCore::IniFileParseContext::linkedInisOf</definition>
+        <argsstring>(IniFile *iniFile)</argsstring>
+        <name>linkedInisOf</name>
+        <qualifiedname>AGRemapCore::IniFileParseContext::linkedInisOf</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+          <declname>iniFile</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The files linked to ``iniFile`` (:cpp:func:`IniFile::linkedInis`), each with its `sections`_ read -- what
+#linkedInis gives, for any implementation holding an :cpp:class:`IniFile`
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>iniFile</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The file, or <computeroutput>nullptr</computeroutput> for none</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The linked files </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="106" column="32" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="132" bodyend="153"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -732,7 +788,7 @@ until the `section`_ is replaced or removed
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="138" column="27" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="183" bodyend="198"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="153" column="27" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="212" bodyend="227"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_parse_context_1a8c8508aa17495a02bd7e2a2ea8eab5ed" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -746,7 +802,7 @@ until the `section`_ is replaced or removed
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="148" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="43" bodyend="47"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="163" column="18" bodyfile="src/model/strategies/iniParsers/IniFileParseContext.cpp" bodystart="43" bodyend="47"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -761,7 +817,7 @@ counterpart of :cpp:class:`IniFileRemoveContext`, and built to the same shape
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 This is what lets :cpp:func:`IniParseBuilder::defaultFactory` build a real
-:cpp:class:`GIMIParser` rather than the do-nothing :cpp:class:`BaseIniParser`
+:cpp:class:`MigotoParser` rather than the do-nothing :cpp:class:`BaseIniParser`
 
 :raw-html:`&lt;br /&gt;`
 
@@ -822,7 +878,7 @@ This is what lets :cpp:func:`IniParseBuilder::defaultFactory` build a real
         <link refid="class_a_g_remap_core_1_1_z3_context"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="60" column="5" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="60" bodyend="149"/>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" line="60" column="5" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniFileParseContext.h" bodystart="60" bodyend="164"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1ac3adfc1a8a735f247dba16754998a358" prot="public" virt="virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>addFileDownload</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a3253e0db16b43ce7112787600cb11751" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>addSection</name></member>
@@ -843,6 +899,8 @@ This is what lets :cpp:func:`IniParseBuilder::defaultFactory` build a real
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a5b359f4250d6f95a19b88fbe2f884db2" prot="private" virt="non-virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>iniFile_</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a543ea53fed3bc3126a1eb148b108671a" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>IniFileParseContext</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1aceddecc7c13839b2f6bdec90e8bddc98" prot="public" virt="virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>iniFolder</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a8faa6ff2f155f1a18cdcd17a22f1da45" prot="public" virt="virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>linkedInis</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a6a467a237b1525ddd654c8cd33f8b40b" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>linkedInisOf</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a13716390422b81bc543c6c1bb97e61fd" prot="public" virt="virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>log</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1ac4d23f0eb9fda01284b46dfcb99d24ae" prot="private" virt="non-virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>modType</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_parse_context_1a2be7baa85470498766aa68d5a77b965c" prot="public" virt="virtual"><scope>AGRemapCore::IniFileParseContext</scope><name>modTypeHashes</name></member>

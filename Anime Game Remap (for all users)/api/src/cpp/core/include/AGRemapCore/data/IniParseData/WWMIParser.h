@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "AGRemapCore/constants/ModTypeId.h"
+#include "AGRemapCore/data/IniParseData/TemplateParser.h"
 #include "AGRemapCore/data/WWMITextureFacts.h"
 #include "AGRemapCore/model/buffers/SkeletonNumberingProbe.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h"
@@ -469,6 +470,46 @@ namespace AGRemapCore {
      * @param config The character's config
      */
     IniParseBuilder::Factory makeWWMIParser(WWMIParserConfig config);
+
+    /**
+     * @brief
+     @rst
+     This class inherits from :cpp:class:`~AGRemapCore::TemplateParser`
+
+     The parser of a Wuthering Waves (WWMI) mod: a :cpp:class:`~AGRemapCore::TemplateParser` -- its objects, classifier and
+     list of edits -- with what only a WWMI mod has to answer: whether a ``run =`` calls into WWMI itself (#isWWMICall),
+     and which of a component's buffers WWMI's shared resources hand it (#bypassableBuffers). It holds WWMI's facts, as
+     :cpp:class:`GIMIParser` holds GI's; every rule is a step of the list it runs
+     @endrst
+     */
+    class WWMIParser: public TemplateParser {
+        public:
+            using TemplateParser::TemplateParser;
+
+            /**
+             * @brief
+             @rst
+             Whether a ``run =`` value calls a command list of WWMI's own namespace (:cpp:member:`IniKeywords::WWMINamespace`,
+             ``CommandList\WWMIv1\...``), matched without regard to case, as 3DMigoto matches a command list's path
+             @endrst
+             *
+             * @param value The ``run =`` value
+             *
+             * @return Whether it calls WWMI
+             */
+            static bool isWWMICall(const std::string& value);
+
+            /**
+             * @brief
+             @rst
+             The buffers a component's draw reads that WWMI's ``CommandListOverrideSharedResources`` may set for it: the
+             ``ib`` and ``vb1`` .. ``vb9`` (``vb0`` a mod parks itself)
+             @endrst
+             *
+             * @return The registers, in that order
+             */
+            static const std::vector<std::string>& bypassableBuffers();
+    };
 
     /**
      * @brief

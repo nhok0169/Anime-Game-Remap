@@ -29,7 +29,9 @@ build/test/doc pipelines from scratch when they're already written down.
 **A REFACTOR OR NEW SUBSYSTEM: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE FIRST (2026-12-15).** The GI fixer
 refactor took a month, and its shape ([`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)) was approved
 only three weeks in. Once it was approved, the rest took ten days. Write the hardest case end to end in the target shape
-and get it approved before slicing. Then:
+and get it approved before slicing. **The example must be the WHOLE thing, never a sketch with `...` for the hard parts,
+and never quote its size against real code** (2026-12-15: a "~220-line" WWMI Lynae sketch, compared with the 966-line
+list, came out at 866 once written in full -- the maintainer approved a shape that only looked simple). Then:
 
 * The approved example is the spec, and the compiled code follows it.
 * Measure the existing API in a scratch copy before proposing an addition.
@@ -1597,7 +1599,8 @@ it was the newest `vb0`, which a shader-only update never moves), and a config's
 `TextureRegisters` row. **On the next game update, diff the shaders and the register layout before anything else.** See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A GAME UPDATE THAT REHASHES SHADERS", which lists what is
 still open (the overworld shaders of the outfits no dump wore -- SanhuaExorcist, ChisaParfait, Lynae's and Changli's base -- ChisaParfait's shadow-map pass, the blindfold meshes, the copied
-game shaders' 3.7 code). **`Tools/Misc/Diagnostics/wwmiUpdateRows.py` derives the rows from dumps**, and a log-only dump
+game shaders' 3.7 code -- Lynae's five have 3.8 rows since 2026-12-15, captured by hunting marks, which also found her
+upper body's `ramp` register missing from the 3.8 rows: compare a copied shader's sampled registers old vs new). **`Tools/Misc/Diagnostics/wwmiUpdateRows.py` derives the rows from dumps**, and a log-only dump
 (`dump --options "log"`, ~2 MB) is safe in the OVERWORLD and the TEAM MENU, which draw what a menu dump misses: the face's and Laurel
 Nymph's eyes' overworld vertex shaders were missing from every 3.8 gate until one was taken. **The TEAM MENU (`esc` ->
 Team) is a third scene since 3.8**: it draws the party as 3D models, and Laurel Nymph's body there uses two vertex shaders

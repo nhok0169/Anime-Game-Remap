@@ -6,6 +6,11 @@
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h"
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h"
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader38.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader38.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeHairShader38.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader38.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader38.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h"
@@ -50,6 +55,17 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeLower.ps-cb4"}, constantsOf(lynaeLowerShader(), "ps-cb4")},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeUpper"}, lynaeUpperShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeUpper.ps-cb4"}, constantsOf(lynaeUpperShader(), "ps-cb4")},
+        // ...and at 3.8, which rehashed them and added a texture (99527ecc) before her later registers
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeBangs"}, lynaeBangsShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeBangs.ps-cb4"}, constantsOf(lynaeBangsShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeFilm"}, lynaeFilmShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeFilm.ps-cb4"}, constantsOf(lynaeFilmShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeHair"}, lynaeHairShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeHair.ps-cb4"}, constantsOf(lynaeHairShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeLower"}, lynaeLowerShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeLower.ps-cb4"}, constantsOf(lynaeLowerShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeUpper"}, lynaeUpperShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeUpper.ps-cb4"}, constantsOf(lynaeUpperShader38(), "ps-cb4")},
         // LynaePeppermint's game shaders (decompiled pixel shader, and the constants its draw read)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintLower"}, lynaePeppermintLowerShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintLower.ps-cb4"}, constantsOf(lynaePeppermintLowerShader(), "ps-cb4")},

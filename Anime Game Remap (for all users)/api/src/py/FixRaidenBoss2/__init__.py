@@ -260,14 +260,17 @@ from .core import IniParseBuilder
 from .core import CppIniParseBuilderArgs
 from .core import BaseIniParser
 from .core import GIMISectionClassifier
+from .core import WWMISectionClassifier
 from .core import MigotoParser
 from .core import GIMIParser
+from .core import WWMIParser
 from .core import CppBaseIniFixer
 from .core import IniFixBuilder
 from .core import CppIniFixBuilderArgs
 from .core import BaseIniFixer
 from .core import MigotoFixer
 from .core import GIMIFixer
+from .core import WWMIFixer
 from .core import IniFixingContext
 
 # --- Cython -----
@@ -428,7 +431,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
            "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",
            "BaseResEdit", "ResIdentity", "ResReplace", "ResCreate", "RemapBlendReplace", "TexCreate", "TexReplace", "FileAddCreate", "FileRefAdd", "FileDownloadCreate", "VGRemapBlendReplace", "ResRegCollect", "GraphCollect", "ResGroupCollect", "BaseIniGraphGroupEdit",
-           "TextureRoles", "IniParseData", "IniParseRows", "IParseResult", "GraphEditVariables", "GraphVarTake", "GraphVarApply", "GraphVarFilter", "EditScope", "ShaderFilterTags", "CustomShaderBackups", "CppBaseIniParser", "BaseIniParser", "CppIniParseBuilderArgs", "GIMISectionClassifier", "MigotoParser", "GIMIParser", "CppBaseIniFixer", "BaseIniFixer", "CppIniFixBuilderArgs", "MigotoFixer", "GIMIFixer", "MultiModFixer", "IniFixingContext",
+           "TextureRoles", "IniParseData", "IniParseRows", "IParseResult", "GraphEditVariables", "GraphVarTake", "GraphVarApply", "GraphVarFilter", "EditScope", "ShaderFilterTags", "CustomShaderBackups", "CppBaseIniParser", "BaseIniParser", "CppIniParseBuilderArgs", "GIMISectionClassifier", "WWMISectionClassifier", "MigotoParser", "GIMIParser", "WWMIParser", "CppBaseIniFixer", "BaseIniFixer", "CppIniFixBuilderArgs", "MigotoFixer", "GIMIFixer", "WWMIFixer", "MultiModFixer", "IniFixingContext",
             
            "CyDictTools", "CyListTools", "CyHashTools", "CyAlgo",
 

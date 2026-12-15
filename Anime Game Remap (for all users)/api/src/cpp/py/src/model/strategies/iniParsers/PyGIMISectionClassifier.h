@@ -18,6 +18,7 @@
 
 #include "../../iftemplate/PyIfContentPart.h"  // reuses PyObjectHash/PyObjectEqual
 #include "AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h"
+#include "AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h"
 
 
 namespace py = pybind11;
@@ -137,6 +138,50 @@ class PyGIMISectionClassifier: public PyGIMISectionClassifierCore {
          * @brief The .ini-domain customization points every Python-facing classifier uses
          */
         static Core::ClassifierConfig makeConfig();
+};
+
+
+/**
+ * @brief
+ @rst
+ The `pybind11`_-facing ``WWMISectionClassifier``: a :cpp:class:`PyGIMISectionClassifier` -- its tables kept as `Python`_
+ objects, re-read at every classification -- built from :cpp:func:`AGRemapCore::WWMISectionClassifier::setupOf`, which
+ classifies as :cpp:func:`AGRemapCore::WWMISectionClassifier::classifyPart` does
+ @endrst
+ */
+class PyWWMISectionClassifier: public PyGIMISectionClassifier {
+    public:
+        using WWMICore = AGRC::WWMISectionClassifier;
+
+        /**
+         * @brief Builds the classifier of one character -- see :cpp:class:`AGRemapCore::WWMISectionClassifier`
+         */
+        static std::unique_ptr<PyWWMISectionClassifier> make(py::object modType, py::object version, std::vector<std::string> components,
+                                                             std::vector<std::string> roles, std::vector<std::pair<std::string, std::string>> hashOnly,
+                                                             std::vector<std::string> remapNames);
+
+        PyWWMISectionClassifier(py::object hashKeyOnlyToModObj, py::object hashes, py::object indexKeyToModObj, py::object indices,
+                                py::object version, py::object hashNonVersionVals, py::object indexNonVersionVals);
+
+        /**
+         * @brief Every object the classifier files -- :cpp:member:`AGRemapCore::WWMISectionClassifier::objects`
+         */
+        std::vector<ModObj> objects;
+
+        /**
+         * @brief Every ``vb0`` hash the character has had, lowercased
+         */
+        std::unordered_set<std::string> vb0s;
+
+        /**
+         * @brief The names a `section`_ of a previous fix carries
+         */
+        std::vector<std::string> remapNames;
+
+        /**
+         * @brief :cpp:func:`AGRemapCore::WWMISectionClassifier::classifyPart`, over the tables re-read from `Python`_
+         */
+        py::list classifyPartFromPy(const std::string &sectionName, const py::object &section, const py::object &part, const py::object &kvps);
 };
 
 

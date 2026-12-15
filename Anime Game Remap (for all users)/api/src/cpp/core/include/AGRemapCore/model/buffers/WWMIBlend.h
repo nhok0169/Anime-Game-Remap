@@ -125,6 +125,40 @@ namespace AGRemapCore {
             };
 
             /**
+             * @brief
+             @rst
+             What :cpp:func:`writeRemap` reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the
+             inputs a fix decides for one mod, handed to :cpp:member:`VGRemapBlendReplace::remapInputs`
+             @endrst
+             */
+            struct RemapInputs {
+                /**
+                 * @brief The mod's ``Position.buf``
+                 */
+                std::string positionPath;
+
+                /**
+                 * @brief The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
+                 */
+                std::string vertexVGPath;
+
+                /**
+                 * @brief The vertex group remap
+                 */
+                VGRemap row;
+
+                /**
+                 * @brief The remap's three buffers, each relative to the ``.ini`` file -- as the fix's `sections`_ name them
+                 */
+                RemapFiles files;
+
+                /**
+                 * @brief The mod's legacy lift, for a mod from before WWMI's merged skeleton
+                 */
+                std::optional<LegacyLift> legacy;
+            };
+
+            /**
              * @brief The bytes per vertex of a WWMI ``Position.buf``: three 32-bit floats
              */
             static constexpr std::uintmax_t PositionStride = 12;

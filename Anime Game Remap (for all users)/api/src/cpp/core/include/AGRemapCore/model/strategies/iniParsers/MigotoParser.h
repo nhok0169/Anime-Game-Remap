@@ -667,6 +667,21 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The graphs of a mod object in each ``.ini`` file linked to this one (:cpp:func:`IniParseContext::linkedInis`):
+             the linked file's `sections`_ classified by this parser's own classification (its object target functions
+             over the file's `KVPs`_, as #getSectionTargets classifies this file's), one graph per file that has
+             any. Built on the first ask and kept until #clear; the graphs live in the context's graph groups
+             @endrst
+             *
+             * @param modObj The mod object
+             *
+             * @return Each linked file with the graph of the object's `sections`_ in it
+             */
+            typename GroupEdit::LinkedGraphs linkedGraphsOf(const ModObj& modObj);
+
+            /**
+             * @brief
+             @rst
              Reads the resource `sections`_ the ``.ini`` declares, for #resourceNamed -- what #runCommandEdits does
              before the first edit runs, so a section a download added is among them
              @endrst
@@ -811,6 +826,9 @@ namespace AGRemapCore {
             std::vector<ObjTargetFunc> resolveObjTargetFuncs(bool byKVPs);
             void getSectionTargetsBySectionNames(tsl::ordered_map<ModObj, std::vector<std::string>, ModObjHash>& result);
             void getSectionTargetsByKVPs(tsl::ordered_map<ModObj, std::vector<std::string>, ModObjHash>& result);
+            void classifyByKVPs(Graph& graph, const std::vector<ObjTargetFunc>& funcs,
+                                tsl::ordered_map<ModObj, std::vector<std::string>, ModObjHash>& result);
+            std::optional<tsl::ordered_map<ModObj, typename GroupEdit::LinkedGraphs, ModObjHash>> linkedGraphs_;
             /**
              * @brief
              @rst

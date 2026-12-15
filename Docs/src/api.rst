@@ -1139,6 +1139,39 @@ GIMISectionClassifier
 
 :raw-html:`<br />`
 
+WWMIFixer
+=========
+
+.. attributetable:: FixRaidenBoss2.WWMIFixer
+
+.. autoclass:: FixRaidenBoss2.WWMIFixer
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMIParser
+==========
+
+.. attributetable:: FixRaidenBoss2.WWMIParser
+
+.. autoclass:: FixRaidenBoss2.WWMIParser
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMISectionClassifier
+=====================
+
+.. attributetable:: FixRaidenBoss2.WWMISectionClassifier
+
+.. autoclass:: FixRaidenBoss2.WWMISectionClassifier
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 MigotoFixer
 ===========
 

@@ -203,6 +203,25 @@ namespace AGRemapCore {
              * @param onlyWith Objects one of which must have a graph somewhere; empty for no such gate
              * @param onlyWithout Objects none of which may have a graph anywhere; empty for no such gate
              */
+            /**
+             * @brief
+             @rst
+             The graphs of one mod object in the ``.ini`` files linked to the one being edited: each linked file
+             with the graph of that object's `sections`_ there
+             @endrst
+             */
+            using LinkedGraphs = std::vector<std::pair<IniFile*, Graph*>>;
+
+            /**
+             * @brief
+             @rst
+             The graphs of a mod object in the linked ``.ini`` files, classified as the edited file's own -- set by the
+             parser whose list runs this edit (:cpp:func:`MigotoParser::linkedGraphsOf`), empty otherwise. Read by
+             :cpp:member:`GraphCollect::linked`
+             @endrst
+             */
+            std::function<LinkedGraphs(const ModObj&)> linkedGraphs;
+
             static bool gatesPass(const GraphGroups& graphGroups, const std::vector<ModObj>& onlyWith,
                                   const std::vector<ModObj>& onlyWithout);
 

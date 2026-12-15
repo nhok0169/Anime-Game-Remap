@@ -353,6 +353,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "component0", "ramp"}, "ps-t7"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "component1", "ramp"}, "ps-t7"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "component3", "matcap"}, "ps-t5"},
+        // ...and her ramp after it: her 3.8 upper-body shader reads the new texture at t4, the matcap at t5 and the ramp at
+        // t6 (its 3.7 t5 read, one on) -- the menu dump's draw inherits the ramp, so no paired row moved it
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "component3", "ramp"}, "ps-t6"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "component4", "filmFoil"}, "ps-t8"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "component4", "lowerSheer"}, "ps-t9"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Lynae), "component4", "ramp"}, "ps-t10"},

@@ -177,6 +177,16 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The variables of the list the collect building this edit's resources runs in (handed over by
+             :cpp:class:`ResRegCollect`, :cpp:member:`BaseIniPartEdit::runVariables`), for a field naming a variable -- eg.
+             :cpp:member:`FileAddCreate::filesVariable`. ``nullptr`` outside a list
+             @endrst
+             */
+            const GraphEditVariables* runVariables = nullptr;
+
+            /**
+             * @brief
+             @rst
              The mod object to hold the newly created :cpp:class:`IniSectionGraph` for the resource
              @endrst
              */

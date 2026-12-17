@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader lynaePeppermintSolidShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode lynaePeppermintSolidShader() {
+        GameShaderCode shader;
         shader.name = "LynaePeppermintSolid";
 
         shader.ps += R"hlsl(// LynaePeppermint's solid jacket pass, efc2690a4acd3c11 -- decompiled by 3DMigoto

@@ -97,6 +97,7 @@ pybind11_add_module(core
     src/constants/PyGlobalModTypes.cpp
     src/constants/PyGIBuilder.cpp
     src/constants/PyWWMIBuilder.cpp
+    src/constants/PyWWMINames.cpp
     src/constants/PyZZMIBuilder.cpp
     src/constants/PyStrategyOverrides.cpp
     src/tools/parsing/PyToken.cpp
@@ -125,8 +126,7 @@ pybind11_add_module(core
     src/model/strategies/iniFixers/regEdits/PyRegAdd.cpp
     src/data/PyGIMICharBuilders.cpp
     src/data/PyGIMIFixTools.cpp
-    src/data/PyWWMIBuilders.cpp
-    src/data/PyLynaeData.cpp
+    src/data/PyWWMILists.cpp
     src/data/PyWWMISections.cpp
     src/model/PyIniNamingTools.cpp
     src/model/strategies/iniFixers/PyGIMIObjPartFilter.cpp

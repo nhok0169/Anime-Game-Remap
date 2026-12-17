@@ -131,55 +131,40 @@ add_library(AGRemapCore STATIC
     src/data/IniParseData/KeqingOpulent/KeqingOpulentParser.cpp
     src/data/IniFixData/WWMIFixer.cpp
     src/data/IniFixData/WWMISections.cpp
-    src/data/IniFixData/Chisa/ChisaFixer.cpp
-    src/data/IniFixData/Chisa/ChisaTextures.cpp
-    src/data/IniFixData/Changli/ChangliFixer.cpp
     src/data/IniFixData/Changli/ChangliTattooShader.cpp
     src/data/IniFixData/Changli/ChangliUpperShader.cpp
-    src/data/IniFixData/Changli/ChangliTextures.cpp
-    src/data/IniFixData/ChangliNymph/ChangliNymphFixer.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp
-    src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp
     src/data/IniFixData/Miyabi/MiyabiFixer.cpp
     src/data/IniFixData/ZZMIFixer.cpp
     src/data/IniParseData/ZZMIParser.cpp
     src/data/IniParseData/Miyabi/MiyabiParser.cpp
-    src/data/IniFixData/Lynae/LynaeFixer.cpp
+    src/data/IniFixData/WWMIList.cpp
+    src/data/IniFixData/Lynae/LynaeList.cpp
+    src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp
+    src/data/IniFixData/Sanhua/SanhuaList.cpp
+    src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp
+    src/data/IniFixData/Changli/ChangliSteps.cpp
+    src/data/IniFixData/Changli/ChangliList.cpp
+    src/data/IniFixData/ChangliNymph/ChangliNymphList.cpp
+    src/data/IniFixData/Chisa/ChisaList.cpp
+    src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp
     src/data/IniFixData/Lynae/LynaeBangsShader.cpp
     src/data/IniFixData/Lynae/LynaeFilmShader.cpp
     src/data/IniFixData/Lynae/LynaeHairShader.cpp
     src/data/IniFixData/Lynae/LynaeLowerShader.cpp
-    src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp
-    src/data/IniFixData/Lynae/LynaeTextures.cpp
     src/data/IniFixData/Lynae/LynaeUpperShader.cpp
     src/data/IniFixData/Lynae/LynaeBangsShader38.cpp
     src/data/IniFixData/Lynae/LynaeFilmShader38.cpp
     src/data/IniFixData/Lynae/LynaeHairShader38.cpp
     src/data/IniFixData/Lynae/LynaeLowerShader38.cpp
     src/data/IniFixData/Lynae/LynaeUpperShader38.cpp
-    src/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp
-    src/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.cpp
-    src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp
-    src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp
-    src/data/IniFixData/Sanhua/SanhuaFixer.cpp
-    src/data/IniFixData/Sanhua/SanhuaTextures.cpp
-    src/data/IniFixData/SanhuaExorcist/SanhuaExorcistFixer.cpp
-    src/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.cpp
     src/data/IniParseData/WWMIParser.cpp
-    src/data/IniParseData/Chisa/ChisaParser.cpp
-    src/data/IniParseData/Changli/ChangliParser.cpp
-    src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp
-    src/data/IniParseData/Lynae/LynaeParser.cpp
-    src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp
-    src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp
-    src/data/IniParseData/Sanhua/SanhuaParser.cpp
-    src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp
     src/data/IniFixData/Yelan/YelanFixer.cpp
     src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp
     src/data/IniParseData/Yelan/YelanParser.cpp
@@ -329,9 +314,6 @@ add_library(AGRemapCore STATIC
     src/model/strategies/iniParsers/IniParseData.cpp
     src/model/strategies/iniParsers/TextureRoles.cpp
     src/model/strategies/iniParsers/IniParseDataRoleFiles.cpp
-    src/data/WWMITextureFacts.cpp
-    src/data/IniFixData/WWMIFixerConfigs.cpp
-    src/data/IniParseData/WWMIParserConfigs.cpp
     src/model/strategies/iniFixers/IniFixBuilder.cpp
     src/model/strategies/iniFixers/IniFileFixContext.cpp
     src/data/IniFixData/TemplateFixer.cpp

@@ -25,6 +25,8 @@
 #
 
 import argparse
+import functools
+import operator
 import os
 import posixpath
 import struct
@@ -115,7 +117,7 @@ SOURCE_OBJS = [("", c) for c in SLOTS]
 SLOT_OF = {**SLOTS, **{r: v[1] for r, v in REROUTES.items()}}                        # every target section's slot...
 SOURCE_OF = {c: REROUTES[c][0] if c in REROUTES else c for c in SLOT_OF}              # ...and the component it is drawn from
 REROUTES_OF = {c: [r for r, v in REROUTES.items() if v[0] == c] for c in SLOTS}
-NUMBER = {c: FRB.WWMIParserConfig.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix) for c in SLOT_OF}
+NUMBER = {c: FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix) for c in SLOT_OF}
 TARGET_OBJ = {c: (TARGET, SLOT_OF[c] + "_" + str(NUMBER[c])) if c in SAME_FILE or c in REROUTES else (TARGET, SLOT_OF[c]) for c in SLOT_OF}
 TARGET_OBJS = list(TARGET_OBJ.values())
 
@@ -157,10 +159,20 @@ def makeParser(iniFile, modTypeId):
         #      `if`, here and in each linked .ini; the mod's overrides of her textures' hashes
         named("global", FRB.GraphCreate((0, "global", ""), z3 = z3, sectionsOf = lambda group: list(iniFile.getIfTemplates().values()) if group == 0 else [])),
         named("collect", C({(0, "global", ""): [K.Filename, K.Type, K.Format, K.Stride, "post " + K.WWMIObjectDetected]}, into = DECLARED)),
+        named("collect", C({(0, "global", ""): [K.Hash, K.FilterIndex]}, into = "passTagRows", withConditions = True)),
         named("global", FRB.GraphRemove([(0, "global", "")])),
         named("collect", C({(0, *obj): lambda key: True for obj in SOURCE_OBJS}, into = ROWS, withConditions = True)),
         named("collect", C({(0, *obj): lambda key: True for obj in SOURCE_OBJS}, into = LINKED, linked = True)),
         named("collect", C({(0, TEXTURE, role): [K.Hash, K.This] for _, role in ROLES}, into = THIS, withConditions = True)),
+
+        # ---- the mod's own tags on her passes: a `filter_index` the mod gives one of her pass shaders (any version's
+        #      DrawPasses row), per component: (the stage it tests, `vs` or `ps`; the tag). A binding the mod writes under
+        #      `if vs == <tag>` means that pass of hers, which the fix draws as the target's: its condition is read with the
+        #      stage set to the tag
+        FRB.GraphVarApply(["passTagRows"], lambda rows: {c: [("ps" if key[2].endswith(".ps") else "vs", r.value.strip())
+            for r in C.rowsOf(rows, ("global", ""), K.FilterIndex)
+            for h in C.rowsOf(rows, ("global", ""), K.Hash) if h.section == r.section
+            for key in S.drawPasses.getKeys(h.value.strip().lower()) if key[0] == SOURCE and key[1] == c] for c in SLOTS}, "passTags"),
 
         # ---- facts off the .ini
         #   merged: written for WWMI's merged skeleton (a vg_offset), so its bone ids are her merged skeleton's
@@ -214,7 +226,11 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([LINKED], lambda rows: dict(reversed([((c, role), os.path.relpath(path, iniFile.folder))
             for c, regs in SOURCE_REGS.items() for reg, role in regs.items() if (c, role) in ROLES
             for row in C.rowsOf(rows, ("", c), reg) for path in [row.iniFile.resourcePath(row.value)] if path is not None])), "linkedFiles"),
-        FRB.GraphVarApply([ROWS, THIS, "linkedFiles"], lambda rows, this, linked: {(c, role): [C.Row.conditioned(resource, r.condition)
+        #   a condition is read at $object_detected = 1: the mod's overrides fire from its component's
+        #   TriggerResourceOverrides after the section sets it, while the fix's lists run before
+        FRB.GraphVarApply([ROWS, THIS, "linkedFiles", "passTags"], lambda rows, this, linked, passTags: {(c, role): [C.Row.conditioned(resource,
+            r.condition if r.condition is None else functools.reduce(operator.or_, [r.condition.withValue(K.WWMIObjectDetected, "1").withValue(stage, tag)
+            for stage, tag in passTags[c] or [(K.WWMIObjectDetected, "1")]]))
             for r in C.rowsOf(rows, ("", c), [reg for reg, ro in SOURCE_REGS[c].items() if ro == role]) + C.rowsOf(this, (TEXTURE, role), K.This)
             for resource in [iniFile.resourceNamed(r.value)] if resource and (path := iniFile.resourcePath(resource)) is not None and os.path.isfile(path)
             and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))]
@@ -289,7 +305,7 @@ def makeFixer(parser, toModName, modTypeId):
     # the WWMI runtime's values: her merged skeleton, remapped into the skin's numbering (once a frame on a latch where the mod
     # resets detection); the blend remap; each own-shader draw's list
     SKELETON = WS.Skeleton(name = lambda name: N.getRemapFixName(name, TARGET), cb4Hash = T.hashes.get([TARGET, "cb4"], TO),
-        mergedSkeletonSlots = FRB.WWMIFixerConfig.mergedSkeletonSlotsFor(T.getMergedBoneCount(FRB.WWMINames.SlotPrefix, TO)), remapped = True,
+        mergedSkeletonSlots = FRB.WWMIFixer.mergedSkeletonSlotsFor(T.getMergedBoneCount(FRB.WWMINames.SlotPrefix, TO)), remapped = True,
         latched = found["resets"], blendRemapBones = len(set(S.getVGRemap(TARGET, found["boneNumbering"], TO, required = True).remap.values())),
         blendRemapForward = N.getRemapFixName(K.WWMIBlendRemapForwardBuffer, TARGET),
         slotWindows = [(str(T.vgOffsets.get([TARGET, "", slot], TO)), str(T.vgCounts.get([TARGET, "", slot], TO))) for slot in TARGET_SLOTS])

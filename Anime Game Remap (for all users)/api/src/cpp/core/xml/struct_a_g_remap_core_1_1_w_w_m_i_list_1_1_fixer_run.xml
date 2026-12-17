@@ -1,0 +1,784 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::WWMIList::FixerRun</compoundname>
+    <includes refid="_w_w_m_i_list_8h" local="no">WWMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a716cc71e6611ca9b720e716994a2e8ff" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+        <definition>IniFile* AGRemapCore::WWMIList::FixerRun::iniFile</definition>
+        <argsstring></argsstring>
+        <name>iniFile</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::iniFile</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="217" column="25" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="217" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a3a5ae773eca8ef8a3afc0b8d29085fa5" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref> *</type>
+        <definition>TemplateFixer* AGRemapCore::WWMIList::FixerRun::fixer</definition>
+        <argsstring></argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::fixer</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="218" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="218" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a6e70b3532bb9546033e1078537e6a104" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_template_parser" kindref="compound">TemplateParser</ref> *</type>
+        <definition>const TemplateParser* AGRemapCore::WWMIList::FixerRun::parser</definition>
+        <argsstring></argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::parser</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="219" column="38" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="219" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a29c7239bb78133987f650b5db95a0307" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> *</type>
+        <definition>Z3Context* AGRemapCore::WWMIList::FixerRun::z3</definition>
+        <argsstring></argsstring>
+        <name>z3</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::z3</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="220" column="27" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="220" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a6cd4fb700416d2d0179192c72f1f4a5f" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+        <definition>std::optional&lt;Version&gt; AGRemapCore::WWMIList::FixerRun::from</definition>
+        <argsstring></argsstring>
+        <name>from</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::from</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="221" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="221" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a339d52c934c8b49b1c1c40f735b305ad" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+        <definition>std::optional&lt;Version&gt; AGRemapCore::WWMIList::FixerRun::to</definition>
+        <argsstring></argsstring>
+        <name>to</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::to</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="222" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a9ccd255a4fb3fbd324b982c747ade268" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> *</type>
+        <definition>const ModType* AGRemapCore::WWMIList::FixerRun::source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::source</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="223" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a02099ed7ed38c3a688ce5e09aaee5938" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> *</type>
+        <definition>const ModType* AGRemapCore::WWMIList::FixerRun::target</definition>
+        <argsstring></argsstring>
+        <name>target</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::target</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="224" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ae7e99271262613015874673514a9aa40" prot="public" static="no" mutable="no">
+        <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">Table</ref> *</type>
+        <definition>const Table* AGRemapCore::WWMIList::FixerRun::table</definition>
+        <argsstring></argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::table</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="225" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a9f988f09672957a63080cdb6bfaafa4f" prot="public" static="no" mutable="no">
+        <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names" kindref="compound">Names</ref> *</type>
+        <definition>const Names* AGRemapCore::WWMIList::FixerRun::names</definition>
+        <argsstring></argsstring>
+        <name>names</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::names</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="226" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a125a473c12f71084f921d7b8aa19e22b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIList::FixerRun::toModName</definition>
+        <argsstring></argsstring>
+        <name>toModName</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::toModName</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="227" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aed61743491ae16120d1f2497c2bfc5ae" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::WWMIList::FixerRun::targetSlots</definition>
+        <argsstring></argsstring>
+        <name>targetSlots</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::targetSlots</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="247" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="247" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a5f6e58489c5e44183724b85568978679" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::WWMIList::FixerRun::past256</definition>
+        <argsstring></argsstring>
+        <name>past256</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::past256</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="248" column="22" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="248" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a61ea251d558cca04d7bd9f775b5fccac" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::string &gt;</type>
+        <definition>std::map&lt;std::string, std::string&gt; AGRemapCore::WWMIList::FixerRun::hash</definition>
+        <argsstring></argsstring>
+        <name>hash</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::hash</qualifiedname>
+        <briefdescription>
+<para>each downloaded role&apos;s hash </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="249" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="249" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab3cced73f6b728b1b8daaacca0438a49" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::string &gt;</type>
+        <definition>std::map&lt;std::string, std::string&gt; AGRemapCore::WWMIList::FixerRun::folderOf</definition>
+        <argsstring></argsstring>
+        <name>folderOf</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::folderOf</qualifiedname>
+        <briefdescription>
+<para>...its download folder </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="250" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="250" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa131f930c599bef1abb9c495f3d73b82" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::string &gt;</type>
+        <definition>std::map&lt;std::string, std::string&gt; AGRemapCore::WWMIList::FixerRun::fileOf</definition>
+        <argsstring></argsstring>
+        <name>fileOf</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::fileOf</qualifiedname>
+        <briefdescription>
+<para>...its file </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="251" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a7521a371e657c7ecbc144267e848c080" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::string &gt;</type>
+        <definition>std::map&lt;std::string, std::string&gt; AGRemapCore::WWMIList::FixerRun::standIn</definition>
+        <argsstring></argsstring>
+        <name>standIn</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::standIn</qualifiedname>
+        <briefdescription>
+<para>a role&apos;s stand-in </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="252" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="252" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ad42897064d74d2faac36c9af4657e2d8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIList::FixerRun::blendFile</definition>
+        <argsstring></argsstring>
+        <name>blendFile</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::blendFile</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="253" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a47ae88cd59ddd1f936e802c9268b3b5a" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIList::FixerRun::meshFolder</definition>
+        <argsstring></argsstring>
+        <name>meshFolder</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::meshFolder</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="254" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="254" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aea3f34d17d3f48f012c526dbf71d0ebb" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIList::FixerRun::afterShared</definition>
+        <argsstring></argsstring>
+        <name>afterShared</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::afterShared</qualifiedname>
+        <briefdescription>
+<para>the list after which a section&apos;s own lists run </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="255" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a4a835e317052f8d8a6905e298bf5d390" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, std::string &gt;</type>
+        <definition>std::map&lt;int, std::string&gt; AGRemapCore::WWMIList::FixerRun::mergeList</definition>
+        <argsstring></argsstring>
+        <name>mergeList</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::mergeList</qualifiedname>
+        <briefdescription>
+<para>each target slot&apos;s merge list, by its number </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="256" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab469c357ba9cb86ade0489a96559a8ec" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::map&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::map&lt;std::string, std::map&lt;std::string, std::string&gt; &gt; AGRemapCore::WWMIList::FixerRun::move</definition>
+        <argsstring></argsstring>
+        <name>move</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::move</qualifiedname>
+        <briefdescription>
+<para>a mod line&apos;s register -&gt; the target&apos;s </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="257" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="257" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a78c741f57c4bf71904f47e5d509767da" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a6128893b6281fedea5fac464bac9697c" kindref="member">GraphId</ref> &gt;</type>
+        <definition>std::vector&lt;GraphId&gt; AGRemapCore::WWMIList::FixerRun::fixGraphs</definition>
+        <argsstring></argsstring>
+        <name>fixGraphs</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::fixGraphs</qualifiedname>
+        <briefdescription>
+<para>graphs the remap writes into every file </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="260" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a61ab659c0177221307e3fdcf62e847a9" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a6128893b6281fedea5fac464bac9697c" kindref="member">GraphId</ref> &gt;</type>
+        <definition>std::vector&lt;GraphId&gt; AGRemapCore::WWMIList::FixerRun::boundGraphs</definition>
+        <argsstring></argsstring>
+        <name>boundGraphs</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::boundGraphs</qualifiedname>
+        <briefdescription>
+<para>graphs a game texture or a made one may be bound in </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="261" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1af812f1490e1c21608b77aa6f15cd4cc2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref> &gt;</type>
+        <definition>std::vector&lt;ModObj&gt; AGRemapCore::WWMIList::FixerRun::hashedObjs</definition>
+        <argsstring></argsstring>
+        <name>hashedObjs</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::hashedObjs</qualifiedname>
+        <briefdescription>
+<para>target objects whose hashes are remapped </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="262" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="262" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a4fb10ac05d92b8c9bdcde6b3e34b384f" prot="public" static="no" mutable="no">
+        <type>std::set&lt; std::string &gt;</type>
+        <definition>std::set&lt;std::string&gt; AGRemapCore::WWMIList::FixerRun::keepsRabbitFX</definition>
+        <argsstring></argsstring>
+        <name>keepsRabbitFX</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::keepsRabbitFX</qualifiedname>
+        <briefdescription>
+<para>target sections keeping <ref refid="class_a_g_remap_core_1_1_rabbit_f_x" kindref="compound">RabbitFX</ref> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="263" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="263" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a24e492894b8949d61da5fb77bff9bf88" prot="public" static="no" mutable="no">
+        <type>std::set&lt; std::string &gt;</type>
+        <definition>std::set&lt;std::string&gt; AGRemapCore::WWMIList::FixerRun::ownLists</definition>
+        <argsstring></argsstring>
+        <name>ownLists</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::ownLists</qualifiedname>
+        <briefdescription>
+<para>shared lists not rebound </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="264" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="264" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a6c4c47c804682ece987ffa0cfebed975" prot="public" static="no" mutable="no">
+        <type>std::set&lt; std::string &gt;</type>
+        <definition>std::set&lt;std::string&gt; AGRemapCore::WWMIList::FixerRun::ownBlends</definition>
+        <argsstring></argsstring>
+        <name>ownBlends</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::ownBlends</qualifiedname>
+        <briefdescription>
+<para>blends not remapped </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="265" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="265" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ad874456fe91cab003b8bc492cb59c2e1" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::pair&lt; std::string, std::string &gt;, std::optional&lt; std::string &gt; &gt;</type>
+        <definition>std::map&lt;std::pair&lt;std::string, std::string&gt;, std::optional&lt;std::string&gt; &gt; AGRemapCore::WWMIList::FixerRun::guardOf</definition>
+        <argsstring></argsstring>
+        <name>guardOf</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::guardOf</qualifiedname>
+        <briefdescription>
+<para>a list&apos;s guard (nullopt: none) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="266" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="266" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aafb4bc88776e4086c1928ed5e68b9323" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt;</type>
+        <definition>std::map&lt;std::string, std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; &gt; AGRemapCore::WWMIList::FixerRun::stashedOf</definition>
+        <argsstring></argsstring>
+        <name>stashedOf</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::stashedOf</qualifiedname>
+        <briefdescription>
+<para>what a hidden slot stashes </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="267" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="267" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ae5840e8cab1f0769ecc5ecd28f8f6167" prot="public" static="no" mutable="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref>, std::string &gt;</type>
+        <definition>std::map&lt;ModObj, std::string&gt; AGRemapCore::WWMIList::FixerRun::ownMeshes</definition>
+        <argsstring></argsstring>
+        <name>ownMeshes</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::ownMeshes</qualifiedname>
+        <briefdescription>
+<para>components drawn from a mesh of their own -&gt; its blend </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="268" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="268" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a091956c0f569fbb9146ac497e849ef65" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a6128893b6281fedea5fac464bac9697c" kindref="member">GraphId</ref>, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a6128893b6281fedea5fac464bac9697c" kindref="member">GraphId</ref> &gt; &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;GraphId, std::vector&lt;GraphId&gt; &gt; &gt; AGRemapCore::WWMIList::FixerRun::moreRemaps</definition>
+        <argsstring></argsstring>
+        <name>moreRemaps</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::moreRemaps</qualifiedname>
+        <briefdescription>
+<para>further slot remap entries </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="269" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="269" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a8cb4c5f3724a10c99a1b5656f9a52cec" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>const T &amp;</type>
+        <definition>const T &amp; AGRemapCore::WWMIList::FixerRun::found</definition>
+        <argsstring>(const std::string &amp;name) const</argsstring>
+        <name>found</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::found</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+<para>The parser&apos;s decision &apos;name&apos;, of type T (it throws if the parser filed none). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="233" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab33692f2c6a0c0a1964b77acd78f673e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1ce398dc63ea1f3de4a18bf62a92b8f4" kindref="member">Step</ref> *</type>
+        <definition>WWMIList::Step * AGRemapCore::WWMIList::FixerRun::named</definition>
+        <argsstring>(const std::string &amp;name, std::unique_ptr&lt; Step &gt; step)</argsstring>
+        <name>named</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::named</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1ce398dc63ea1f3de4a18bf62a92b8f4" kindref="member">Step</ref> &gt;</type>
+          <declname>step</declname>
+        </param>
+        <briefdescription>
+<para>&apos;step&apos;, owned by the fixer, named &apos;name&apos; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="238" column="22" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="236" bodyend="241"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa6afddc0b938697a5ad57e4e4b18139b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * AGRemapCore::WWMIList::FixerRun::keep</definition>
+        <argsstring>(std::unique_ptr&lt; T &gt; object)</argsstring>
+        <name>keep</name>
+        <qualifiedname>AGRemapCore::WWMIList::FixerRun::keep</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; T &gt;</type>
+          <declname>object</declname>
+        </param>
+        <briefdescription>
+<para>&apos;object&apos;, owned by the fixer </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="244" column="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>What a step of the fixer list is built from: the run, the tables, the names, the parser&apos;s decisions and the fixer&apos;s registries a pair&apos;s #Own::fixerSetup may change. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AGRemapCore::BaseIniClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_classifier"/>
+      </node>
+      <node id="13">
+        <label>AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>AGRemapCore::BaseIniPartEdit</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
+      </node>
+      <node id="21">
+        <label>AGRemapCore::GIMISectionClassifier&lt; K, V, KeyHash, KeyEqual &gt;::ClassifierConfig</label>
+      </node>
+      <node id="11">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
+      </node>
+      <node id="12">
+        <label>AGRemapCore::GraphGroupRemove&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_group_remove"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::IniFile</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>iniClassifier_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>z3Ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AGRemapCore::IniFileFixContext</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file_fix_context"/>
+        <childnode refid="9" relation="public-inheritance">
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>iniFile_</edgelabel>
+        </childnode>
+      </node>
+      <node id="22">
+        <label>AGRemapCore::IniFileParseContext</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file_parse_context"/>
+        <childnode refid="23" relation="public-inheritance">
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>iniFile_</edgelabel>
+        </childnode>
+      </node>
+      <node id="10">
+        <label>AGRemapCore::IniFixContext&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_fix_context"/>
+      </node>
+      <node id="18">
+        <label>AGRemapCore::IniParseContext&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_parse_context"/>
+      </node>
+      <node id="23">
+        <label>AGRemapCore::IniParseContext&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_parse_context"/>
+      </node>
+      <node id="19">
+        <label>AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_section_graph"/>
+      </node>
+      <node id="6">
+        <label>AGRemapCore::MigotoFixer&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_migoto_fixer"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig</label>
+        <link refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config"/>
+        <childnode refid="21" relation="usage">
+          <edgelabel>classifier</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_migoto_parser"/>
+        <childnode refid="17" relation="public-inheritance">
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>globalGraph_</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>config_</edgelabel>
+        </childnode>
+      </node>
+      <node id="24">
+        <label>AGRemapCore::ModType</label>
+        <link refid="class_a_g_remap_core_1_1_mod_type"/>
+      </node>
+      <node id="9">
+        <label>AGRemapCore::RemapIniFixContext&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_remap_ini_fix_context"/>
+        <childnode refid="10" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AGRemapCore::TemplateFixer</label>
+        <link refid="class_a_g_remap_core_1_1_template_fixer"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>fixSectionsZ3</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>fixVariables_</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>removeEveryGroup_</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>AGRemapCore::TemplateParser</label>
+        <link refid="class_a_g_remap_core_1_1_template_parser"/>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+        <childnode refid="22" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::WWMIList::FixerRun</label>
+        <link refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>iniFile</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>fixer</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>parser</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>z3</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>source</edgelabel>
+          <edgelabel>target</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>table</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>names</edgelabel>
+        </childnode>
+      </node>
+      <node id="26">
+        <label>AGRemapCore::WWMIList::Names</label>
+        <link refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names"/>
+      </node>
+      <node id="25">
+        <label>AGRemapCore::WWMIList::Table</label>
+        <link refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table"/>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::Z3Context</label>
+        <link refid="class_a_g_remap_core_1_1_z3_context"/>
+      </node>
+      <node id="7">
+        <label>BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt;</label>
+      </node>
+      <node id="17">
+        <label>BaseIniParser&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="216" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="216" bodyend="270"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aea3f34d17d3f48f012c526dbf71d0ebb" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>afterShared</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ad42897064d74d2faac36c9af4657e2d8" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>blendFile</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a61ab659c0177221307e3fdcf62e847a9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>boundGraphs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa131f930c599bef1abb9c495f3d73b82" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>fileOf</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a3a5ae773eca8ef8a3afc0b8d29085fa5" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>fixer</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a78c741f57c4bf71904f47e5d509767da" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>fixGraphs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab3cced73f6b728b1b8daaacca0438a49" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>folderOf</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a8cb4c5f3724a10c99a1b5656f9a52cec" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>found</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a6cd4fb700416d2d0179192c72f1f4a5f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>from</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ad874456fe91cab003b8bc492cb59c2e1" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>guardOf</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a61ea251d558cca04d7bd9f775b5fccac" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>hash</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1af812f1490e1c21608b77aa6f15cd4cc2" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>hashedObjs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a716cc71e6611ca9b720e716994a2e8ff" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>iniFile</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa6afddc0b938697a5ad57e4e4b18139b" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>keep</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a4fb10ac05d92b8c9bdcde6b3e34b384f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>keepsRabbitFX</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a4a835e317052f8d8a6905e298bf5d390" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>mergeList</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a47ae88cd59ddd1f936e802c9268b3b5a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>meshFolder</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a091956c0f569fbb9146ac497e849ef65" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>moreRemaps</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab469c357ba9cb86ade0489a96559a8ec" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>move</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab33692f2c6a0c0a1964b77acd78f673e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>named</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a9f988f09672957a63080cdb6bfaafa4f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>names</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a6c4c47c804682ece987ffa0cfebed975" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>ownBlends</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a24e492894b8949d61da5fb77bff9bf88" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>ownLists</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ae5840e8cab1f0769ecc5ecd28f8f6167" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>ownMeshes</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a6e70b3532bb9546033e1078537e6a104" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>parser</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a5f6e58489c5e44183724b85568978679" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>past256</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a9ccd255a4fb3fbd324b982c747ade268" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>source</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a7521a371e657c7ecbc144267e848c080" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>standIn</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aafb4bc88776e4086c1928ed5e68b9323" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>stashedOf</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ae7e99271262613015874673514a9aa40" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>table</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a02099ed7ed38c3a688ce5e09aaee5938" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>target</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aed61743491ae16120d1f2497c2bfc5ae" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>targetSlots</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a339d52c934c8b49b1c1c40f735b305ad" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>to</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a125a473c12f71084f921d7b8aa19e22b" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>toModName</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a29c7239bb78133987f650b5db95a0307" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::FixerRun</scope><name>z3</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

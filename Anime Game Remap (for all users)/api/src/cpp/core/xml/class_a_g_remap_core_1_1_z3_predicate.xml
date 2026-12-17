@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="204" column="29" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="204" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="251" column="29" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="251" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="friend">
@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="209" column="26" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="209" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="256" column="26" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="256" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="class_a_g_remap_core_1_1_z3_predicate_1a9c4638dafe4e75a57dea5623cb5086e4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>class</type>
@@ -53,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="210" column="26" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="210" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="257" column="26" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="257" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="class_a_g_remap_core_1_1_z3_predicate_1a9fde4fa8b28865381ff06b5c28d96f62" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>class</type>
@@ -70,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="215" column="26" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="215" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="262" column="26" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="262" bodyend="-1"/>
       </memberdef>
       <memberdef kind="friend" id="class_a_g_remap_core_1_1_z3_predicate_1a7d5e611625f853698dce78af48904865" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
@@ -88,7 +88,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="222" column="32" bodyfile="src/tools/z3/Z3Internal.h" bodystart="90" bodyend="92"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="269" column="32" bodyfile="src/tools/z3/Z3Internal.h" bodystart="90" bodyend="92"/>
       </memberdef>
       <memberdef kind="friend" id="class_a_g_remap_core_1_1_z3_predicate_1a84c009e673ba25656e3d5d04516cca9b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="class_a_g_remap_core_1_1_z3_predicate_1_1_impl" kindref="compound">Impl</ref> &amp;</type>
@@ -106,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="227" column="31" bodyfile="src/tools/z3/Z3Internal.h" bodystart="100" bodyend="102"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="274" column="31" bodyfile="src/tools/z3/Z3Internal.h" bodystart="100" bodyend="102"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -122,7 +122,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="39" column="13"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="40" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -140,7 +140,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="41" column="13" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="25" bodyend="25"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="42" column="13" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="25" bodyend="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a4c7f5f6c3027ce3acabd366902a483df" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref> &amp;</type>
@@ -158,7 +158,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="42" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="27" bodyend="33"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="43" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="27" bodyend="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a9c1b93d8da97f118eb670561e5a3eaf0" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type></type>
@@ -175,7 +175,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="44" column="13"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="45" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1addfb259a526182fa1c7dd7557a69d106" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref> &amp;</type>
@@ -192,7 +192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="45" column="25"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="46" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a78b6d72b096e355471100d83cdb63713" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -210,7 +210,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="53" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="38" bodyend="40"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="54" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="38" bodyend="40"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a01e89dbda025914f398eb59903697a4f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
@@ -250,7 +250,7 @@ shared context must check #belongsTo/#sameContext first, or reparent one side vi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="74" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="45" bodyend="55"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="75" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="45" bodyend="55"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1aac2547bd2d627eb75f0ed8d8c7c74f86" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
@@ -283,7 +283,7 @@ Logical OR with another predicate -- see #operator&amp; for the same-context pre
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="87" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="57" bodyend="67"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="88" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="57" bodyend="67"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a4c4d63f4a6216be45ac958bdd2d51776" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
@@ -301,7 +301,7 @@ Logical OR with another predicate -- see #operator&amp; for the same-context pre
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="94" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="69" bodyend="71"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="95" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="69" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a04d5c2fd87c2dc983b958d1669fc278c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
@@ -322,7 +322,7 @@ A simplified, logically-equivalent form of this predicate (`Z3`_&apos;s own
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="105" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="73" bodyend="75"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="106" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="73" bodyend="75"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1ae5375665fafca4aa15210cbcdf547f3e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
@@ -361,7 +361,57 @@ rewriting pass, with no solver call and in well under a second at that size.
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="134" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="78" bodyend="106"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="135" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="78" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1acbfa177ed5aff6734a7bb9488f5b2684" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
+        <definition>Z3Predicate AGRemapCore::Z3Predicate::withValue</definition>
+        <argsstring>(const std::string &amp;variable, const std::string &amp;value) const</argsstring>
+        <name>withValue</name>
+        <qualifiedname>AGRemapCore::Z3Predicate::withValue</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>variable</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+* This predicate with &apos;variable&apos; set to &apos;value&apos;, simplified :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+*
+* What a condition says in the one state where the variable holds that value: eg. a mod binds a texture under
+* ``if vs == 1718.3``, its own ``filter_index`` on the shader of a pass, and a fix that draws that part on another
+* character&apos;s pass asks what the binding&apos;s condition is on that pass -- ``vs`` set to ``1718.3``. A predicate that
+* does not read the variable comes back as it is (simplified)
+* </verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>variable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The variable, spelled as a condition spells it (<computeroutput>vs</computeroutput>, <computeroutput>$swapvar</computeroutput>: <computeroutput>Z3</computeroutput>_ names are case-sensitive)</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value, as an <computeroutput>.ini</computeroutput> writes a number (<computeroutput>1718.3</computeroutput>, <computeroutput>2</computeroutput>)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The predicate </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="154" column="25" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="176" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a4ea27b9283fbec2a7004ff9adbb3be4f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -383,7 +433,7 @@ variables makes it evaluate to ``true``, checked via a real ``z3::solver`` :raw-
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="146" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="108" bodyend="112"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="166" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="108" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1ae7a66508e8f15cbe8759987b07d18a31" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -417,7 +467,7 @@ identity check on the underlying ``z3::context``, not a check of logical equival
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="159" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="114" bodyend="116"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="179" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="114" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1ad6dc39590610f5b8b7151c9276a1d32d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -451,7 +501,7 @@ Whether this predicate belongs to &apos;ctx&apos; (a plain identity check on the
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="172" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="118" bodyend="120"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="192" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="118" bodyend="120"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -484,7 +534,7 @@ Whether this predicate belongs to &apos;ctx&apos; (a plain identity check on the
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="181" column="32" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="122" bodyend="125"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="201" column="32" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="122" bodyend="125"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1ad59e0df9c982fbcd73153c23baee82c6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
@@ -515,7 +565,74 @@ Whether this predicate belongs to &apos;ctx&apos; (a plain identity check on the
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="190" column="32" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="127" bodyend="130"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="210" column="32" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="127" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a4d0d19e5b7fb086a7072c537215b1ce9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" kindref="member">Z3Predicate</ref></type>
+        <definition>Z3Predicate AGRemapCore::Z3Predicate::valuesOf</definition>
+        <argsstring>(Z3Context &amp;ctx, const std::string &amp;variable, const Ranges&lt; long long &gt; &amp;values)</argsstring>
+        <name>valuesOf</name>
+        <qualifiedname>AGRemapCore::Z3Predicate::valuesOf</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>variable</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_ranges" kindref="compound">Ranges</ref>&lt; long long &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+That &apos;variable&apos; holds one of &apos;values&apos;, with the fewest comparisons :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+&apos;values&apos; is read as its runs of consecutive integers. A run of three or more values is a range,
+``variable &gt;= a &amp;&amp; variable &lt;= b``; a run of one or two is its equalities (``variable == a``, two
+comparisons either way); the runs are ORed. A `Z3`_ variable of an ``.ini`` condition is a real number,
+so a predicate with any range also says the variable is an integer -- without that, ``0 &lt;= $x &lt;= 11``
+would let ``$x`` be ``0.5``, a value none of the equalities of an ``if`` chain covers. A run unbounded on
+one side is ``variable &gt;= a`` (or ``&lt;= b``).
+
+``{0, 1, 2, 3}`` is ``0 &lt;= $x &lt;= 3``; ``{0, 1, 2, 5, 6, 7}`` is ``(0 &lt;= $x &lt;= 2) || (5 &lt;= $x &lt;= 7)``;
+``{0, 2, 4, 6, 8}`` is five equalities. No values is ``false``; every value is ``true``
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context the returned predicate will belong to</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>variable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The variable, spelled as a condition spells it (<computeroutput>$swapvar</computeroutput>: <computeroutput>Z3</computeroutput>_ names are case-sensitive, so <computeroutput>$SwapVar</computeroutput> is another variable)</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The values</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The predicate </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="237" column="32" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="132" bodyend="174"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -535,7 +652,7 @@ Whether this predicate belongs to &apos;ctx&apos; (a plain identity check on the
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="202" column="22" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="21" bodyend="21"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="249" column="22" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="21" bodyend="21"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1a38e6a051747432b5a6cd8468dfd36026" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_predicate_1_1_impl" kindref="compound">Impl</ref> &amp;</type>
@@ -549,7 +666,7 @@ Whether this predicate belongs to &apos;ctx&apos; (a plain identity check on the
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="206" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="132" bodyend="134"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="253" column="18" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="184" bodyend="186"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_z3_predicate_1aca0cbf7dc6ed6317ebdb06eeb2a0e699" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="class_a_g_remap_core_1_1_z3_predicate_1_1_impl" kindref="compound">Impl</ref> &amp;</type>
@@ -563,7 +680,7 @@ Whether this predicate belongs to &apos;ctx&apos; (a plain identity check on the
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="207" column="24" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="136" bodyend="138"/>
+        <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="254" column="24" bodyfile="src/tools/z3/Z3Predicate.cpp" bodystart="188" bodyend="190"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -578,7 +695,7 @@ never exposes any `Z3`_ type in its own header -- the real ``z3::expr`` lives be
 (:cpp:class:`Impl`, defined only in this class&apos;s own ``.cpp``)
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="36" column="5" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="36" bodyend="228"/>
+    <location file="include/AGRemapCore/tools/z3/Z3Predicate.h" line="37" column="5" bodyfile="include/AGRemapCore/tools/z3/Z3Predicate.h" bodystart="37" bodyend="275"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1ad6dc39590610f5b8b7151c9276a1d32d" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>belongsTo</name></member>
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1ad59e0df9c982fbcd73153c23baee82c6" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>falseValue</name></member>
@@ -600,6 +717,8 @@ never exposes any `Z3`_ type in its own header -- the real ``z3::expr`` lives be
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1ae5375665fafca4aa15210cbcdf547f3e" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>solverSimplify</name></member>
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1a78b6d72b096e355471100d83cdb63713" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>toString</name></member>
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1a6eef7563160bc001647acc7d8de15294" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>trueValue</name></member>
+      <member refid="class_a_g_remap_core_1_1_z3_predicate_1a4d0d19e5b7fb086a7072c537215b1ce9" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>valuesOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_z3_predicate_1acbfa177ed5aff6734a7bb9488f5b2684" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>withValue</name></member>
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1a9c4638dafe4e75a57dea5623cb5086e4" prot="private" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>Z3IfPredGenerator</name></member>
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1a840fb154df5730a89f96949f7bb5d896" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>Z3Predicate</name></member>
       <member refid="class_a_g_remap_core_1_1_z3_predicate_1a9c1b93d8da97f118eb670561e5a3eaf0" prot="public" virt="non-virtual"><scope>AGRemapCore::Z3Predicate</scope><name>Z3Predicate</name></member>

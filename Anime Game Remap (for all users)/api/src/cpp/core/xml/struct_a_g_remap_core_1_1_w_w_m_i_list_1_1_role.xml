@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::WWMIList::Role</compoundname>
+    <includes refid="_w_w_m_i_list_8h" local="no">WWMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1ac250e3d68202dc9b8aacd7f43d0b805c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIList::Role::role</definition>
+        <argsstring></argsstring>
+        <name>role</name>
+        <qualifiedname>AGRemapCore::WWMIList::Role::role</qualifiedname>
+        <briefdescription>
+<para>the mod&apos;s role </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="88" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1a1ada5a45c6f7e092902c65023a67d6c0" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIList::Role::onDraw</definition>
+        <argsstring></argsstring>
+        <name>onDraw</name>
+        <qualifiedname>AGRemapCore::WWMIList::Role::onDraw</qualifiedname>
+        <briefdescription>
+<para>the draw&apos;s name for it </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="89" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1a9175be94d7a35df31f6a3ea48ac7b35f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::WWMIList::Role::Role</definition>
+        <argsstring>(const char *role)</argsstring>
+        <name>Role</name>
+        <qualifiedname>AGRemapCore::WWMIList::Role::Role</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>role</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="84" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="84" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1ad324ac05bc8625cf945e6dc7d8b87d61" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::WWMIList::Role::Role</definition>
+        <argsstring>(std::string role)</argsstring>
+        <name>Role</name>
+        <qualifiedname>AGRemapCore::WWMIList::Role::Role</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>role</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="85" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="85" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1afe36ccfb945b6a95b384d07a40e51fdb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::WWMIList::Role::Role</definition>
+        <argsstring>(std::string role, std::string onDraw)</argsstring>
+        <name>Role</name>
+        <qualifiedname>AGRemapCore::WWMIList::Role::Role</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>role</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>onDraw</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="86" column="17" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="86" bodyend="86"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A role the mod binds on a draw: the mod&apos;s role, and that draw&apos;s name for it (the same by default). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="83" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="83" bodyend="90"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1a1ada5a45c6f7e092902c65023a67d6c0" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Role</scope><name>onDraw</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1a9175be94d7a35df31f6a3ea48ac7b35f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Role</scope><name>Role</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1ad324ac05bc8625cf945e6dc7d8b87d61" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Role</scope><name>Role</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1afe36ccfb945b6a95b384d07a40e51fdb" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Role</scope><name>Role</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role_1ac250e3d68202dc9b8aacd7f43d0b805c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Role</scope><name>role</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

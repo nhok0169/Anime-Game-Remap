@@ -674,7 +674,7 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="585" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="585" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="594" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="594" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1898,6 +1898,59 @@ variables later sections set, carried into a section that sets some of them alre
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="498" column="32"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a56c43b0153fcec3de6a0173f6f5ebda0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; K &gt;</type>
+        <definition>static std::vector&lt; K &gt; AGRemapCore::GraphCollect&lt; K, V, KeyHash, KeyEqual &gt;::matchedKeysOf</definition>
+        <argsstring>(Graph *graph, const KeyMatch &amp;match, KeySet searched)</argsstring>
+        <name>matchedKeysOf</name>
+        <qualifiedname>AGRemapCore::GraphCollect::matchedKeysOf</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1a86a4c4265eca45aff19b0ebc387020f5" kindref="member">Graph</ref> *</type>
+          <declname>graph</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_graph_collect_1ab049a2b6e6c6a9fb7b74aacca893dfc9" kindref="member">KeyMatch</ref> &amp;</type>
+          <declname>match</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1a1f09b56b4e2bd709d6db8bd2a67a9ded" kindref="member">KeySet</ref></type>
+          <declname>searched</declname>
+        </param>
+        <briefdescription>
+<para>The keys of &apos;graph&apos; that &apos;match&apos; accepts, in the order they first appear, leaving out the keys in &apos;searched&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>graph</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The graph searched, or <computeroutput>nullptr</computeroutput> for none </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>match</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The test of a key&apos;s name </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>searched</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The keys to leave out </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="572" column="32"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4140bb6e6cfe7929c6cd7d278af31ac6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1a86a4c4265eca45aff19b0ebc387020f5" kindref="member">Graph</ref> *</type>
         <definition>static Graph * AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::getGraph</definition>
@@ -2164,7 +2217,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="577" column="27"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="586" column="27"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a03ba350ffe5f3d269ea3bd2250d429f5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2182,7 +2235,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="578" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="587" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1aa66eabcb593e2b048fa109990ad8e816" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings" kindref="compound">GraphSettings</ref></type>
@@ -2204,7 +2257,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="579" column="27"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="588" column="27"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a007fa356b26f1960a25156c1b4f6c781" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2222,7 +2275,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="581" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="590" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_collect_1a8f412309ce2a615ee54c04d5e96e9e45" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2256,7 +2309,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="582" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="591" column="18"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2380,7 +2433,7 @@ The rows stay until the next \ref edit or \ref clear. Run in a parser&apos;s or 
         <link refid="class_a_g_remap_core_1_1_i_parse_result"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="76" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="76" bodyend="586"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="76" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="76" bodyend="595"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>addGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1a8f412309ce2a615ee54c04d5e96e9e45" prot="private" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>addRows</name></member>
@@ -2420,6 +2473,7 @@ The rows stay until the next \ref edit or \ref clear. Run in a parser&apos;s or 
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>LinkedGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4d00e70fa9906d54c414628a2de8ae11" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>linkedGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1a3609207dbf45a041f705fd4d4982456b" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>matchedKeys</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_collect_1a56c43b0153fcec3de6a0173f6f5ebda0" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>matchedKeysOf</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_collect_1aa1ee7f5dfdb6c00213f24ab938fd0a6f" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>ModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>name</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1ab10d436ed1d28a7ac0e2ae01552c71d4" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect</scope><name>named</name></member>

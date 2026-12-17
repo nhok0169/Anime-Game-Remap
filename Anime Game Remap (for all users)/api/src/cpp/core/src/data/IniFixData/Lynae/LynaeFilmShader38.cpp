@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader lynaeFilmShader38() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode lynaeFilmShader38() {
+        GameShaderCode shader;
         shader.name = "LynaeFilm";
 
         shader.ps += R"hlsl(// Lynae's jacket pass at 3.8, 6728a67b83b37fcc -- decompiled by 3DMigoto

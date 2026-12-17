@@ -174,7 +174,7 @@ namespace AGRemapCore {
              @rst
              The factory #build builds with for these keys, without building anything: a runtime override
              (:cpp:class:`StrategyOverrides`) first, then the fixed factory or the #getBuilderArgs row, else
-             #defaultFactory. A shipped fix's config is read off it -- eg. :cpp:func:`WWMIFixerConfig::ofFactory`
+             #defaultFactory
              @endrst
              *
              * @param fromModName The name of the mod being fixed **from**

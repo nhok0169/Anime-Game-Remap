@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader lynaeUpperShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode lynaeUpperShader() {
+        GameShaderCode shader;
         shader.name = "LynaeUpper";
 
         shader.ps += R"hlsl(// Lynae's upper-body pass, a175ff3bd01feb29 -- decompiled by 3DMigoto

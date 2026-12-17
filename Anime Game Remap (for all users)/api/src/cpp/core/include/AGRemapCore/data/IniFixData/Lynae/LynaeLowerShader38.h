@@ -15,7 +15,7 @@
 #ifndef LYNAE_LOWER_SHADER_38_H
 #define LYNAE_LOWER_SHADER_38_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -30,7 +30,7 @@ namespace AGRemapCore {
      (her ``TextureRegisters`` rows at 3.8)
      @endrst
      */
-    WWMIFixerConfig::Shader lynaeLowerShader38();
+    GameShaderCode lynaeLowerShader38();
 }
 
 #endif

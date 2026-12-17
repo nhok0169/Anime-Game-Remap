@@ -57,6 +57,211 @@ capability, using only generic, graph-theory or math based edits with no GI-only
   per-group data and stay. The lists' per-group collects are one `ResRegCollect(everyGroup, resourcesPerGroup)` each.
 - The WWMI fixer (`WWMIFixer` / `WWMIFixerConfig`) is still a template with a config; its lists (`lynaeList.py`,
   `changliList.py`, `sanhuaList.py`) are the starting point for the same shape there.
+- **WuWa in this shape, per direction (2026-12-15):** `lynaeListTarget.py` (Lynae -> LynaePeppermint, the approved
+  example), `sanhuaListTarget.py` and `sanhuaExorcistListTarget.py` (both Sanhua directions). Each is checked against the
+  COMPILED fix with `reachBinds.py` (what every remapped override reaches through `run =`, each resource as the md5 of
+  its file -- names and list layout ignored): Sanhua forward 14 of 14 mods equivalent, reverse 6 of 6, the legacy
+  SanhuaExorcist3 (lifted, its merged skeleton supplied) included. The list is RIGHT where they differ by design (Lynae's
+  3.8 shaders). Sanhua needed four API fixes, none of them Sanhua's: `LineUse::Skip` (a `handling = skip` section never
+  lets the game draw, so the shared list's `ib =` is no draw there -- the draw condition of every WWMI component had
+  included every state of its toggles), a linked `GraphCollect` with a key predicate matching the keys of the LINKED
+  graphs, the Python parser runner handing edits their linked graphs at all (`PyMigotoParser::runStepsFromPy`; a
+  Python-built linked collect had always come back empty), and `WWMIBlend::RemapInputs` with no remap files choosing
+  `remapThroughVertexVG` / `liftLegacy` (a target under 256 bones). Sanhua's slot layout is a `TextureRegisters` block
+  (`KEPT BY HAND: Sanhua 2.5 slots`) -- the compiled reverse plan had it as literals.
+  `lynaePeppermintListTarget.py` (LynaePeppermint -> Lynae) matches the compiled fix on all 5 of her mods but for two
+  bindings where the list follows the copied shader's code: the compiled fix carries `ps-t9` into the see-through draws
+  held back until her upper body has drawn (her sheer shaders read `t0`-`t6`), and at 3.8 it moves her lower body's
+  noise / foil to `t8` / `t9` with LYNAE's register rows while her copied 3.7 shader still reads them at `t7` / `t8`. It
+  needed no API change: the held-back draws, the stencil marks and the hidden mesh are `WWMISections.ShaderDraw` facts and
+  generic edits. Its registers are a `TextureRegisters` block (`KEPT BY HAND: LynaePeppermint -> Lynae`: where her copied
+  shaders read noise and foil, and Lynae's own `@other` passes).
+  `changliListTarget.py` (Changli -> ChangliNymph, 2026-12-15) matches the compiled fix on every binding of all 18 of her
+  mod folders, judged by the file each binding resolves to. The one difference is Changli9's two restored copies, which
+  override one hash twice: the list writes every override's line and the last one wins, where the compiled fix writes
+  only that one. It needed no API change. What her mods needed beyond Lynae's list, each a visible step:
+  * a texture override of a hash no table row names, identified by its file's thumbprint (`TexThumbprint.identifyFile`
+    over `TextureThumbprints`), for a role nothing else found;
+  * the skeleton latch in a section that runs a merge list without setting `$object_detected` (set there, before the
+    first `if`);
+  * a component drawn from mesh files of its own (`<shared list>.<name>`), given its own blend through
+    `WWMIBlend.componentBlend`, bound after the merge list and kept out of the main blend's collect;
+  * a LINKED `.ini` (Changli13's `textures.ini`): its file for a role is the one showing at that file's starting values
+    (`IniParseData.startingValues` over a collect of its sections); its glow maps and toggled bindings are carried into a
+    glow list (`templateOf`); and its state is copied (`IniFile.varState`), with variables renamed by `GraphVarRename`;
+  * a file with component sections and no mesh gives up FIRST: given up at the end, its download steps had already run,
+    and the run's download cache then wrote every shared download beside the linked file rather than the mod's.
+  Open in all the WWMI lists: the order of one hash's overrides is the file's, where 3DMigoto's is `match_priority` and
+  then section name. Every mod measured agrees.
+  **ChangliNymph -> Changli (2026-12-16): `Tools/Misc/Prototypes/changliNymphListTarget.py`**, `changliListTarget.py`'s
+  list with the pair's tables. Its sheer dress and shawl are drawn by the skin's own game shaders, and each falls back to a
+  draw kept off Changli's outline pass (`ShaderDraw.fallback` runs the off-pass list). Its blend is narrowed to Changli's 4.
+  It needed six `@other` rows for Changli in `TextureRegisterData.cpp`, read off `ChangliTextureUsage.json`; the WWMI sweep
+  stays 139/139 SAME. Seven of eight folders reach the compiled fix's bindings exactly. ChangliNymph3 differs twice:
+  (1) a COMPILED gap: the mod's toggled `this` on the sheer / shawl diffuse hashes is not carried (the compiled list binds
+  only the game diffuse), where the list carries it; (2) a LIST gap: the mod binds its body textures under
+  `if vs == 1718.3`, its own `filter_index` on the skin's 2.4 body pass shader. The compiled toggle copy drops that gate;
+  the list wrote the condition as it is, which can never hold on Changli's draw. **The rule (the maintainer, 2026-12-16):
+  a mod's own tag on one of the source's pass shaders reads as that pass, which the fix draws as the target's.** Every
+  list now has a `passTags` step (each `filter_index` the mod gives a shader any version's `DrawPasses` row files for the
+  source, per component) and reads each binding's condition with the stage set to the tag, through the new
+  `Z3Predicate::withValue(variable, value)` (bound, tested in `test_PythonParity.py`). After it, ChangliNymph3's body
+  reaches the compiled bindings. Of every `.ini` in the WWMI folder only ChangliNymph3 and its two copies tag a source
+  pass, so no other list's output moves. The compiled `WWMIFixer` follows the lists next (including the sheer / shawl
+  toggle it does not carry).
+  **Chisa -> ChisaParfait (2026-12-16): `Tools/Misc/Prototypes/chisaListTarget.py`.** Its blend is byte-identical to the
+  compiled fix on all 20 Chisa folders (18 mods, the identity mod, the identity on the skin), the legacy Chisa17 included
+  (lifted through `WWMIBlend.RemapInputs`, its merged skeleton supplied as Sanhua's is). It needed, besides the list:
+  * **fresh 3.8 frame dumps of ChisaParfait** (studio, overworld, team menu): her face draws with `6742d55f` in all three
+    (the table's `04b20649` in none), her eyes add `8aaca93a` / `a8ce23a1`, her front hair and hair have no `other` pass
+    at 3.8 (only the `other2` outline, which sets `ps-t0` alone), and slot 5 has a main pass that binds one map and two
+    material passes (`DrawPassData` / `TextureRegisterData` 3.8 rows; ChisaFixer's dead 3.7 `extraPassRegs` went);
+  * **one version's rows are a slot's whole pass list** (the maintainer's choice, "per pass"): `getDrawPass` groups by
+    (character, slot), `getTextureRegister` by (character, slot, pass -- `<role>` and `<role>@rabbitfx` the main one,
+    `<role>@<pass>` another), the newest version at or below the one asked that has any row of the group holding the
+    whole list, the oldest when every row is newer; `getDrawPassNames` lists a gap (`other2` with no `other`). The rows of
+    every other group were restated at 3.8 so no lookup moved (GI 147 / WWMI 139 SAME but the Chisa pair);
+  * **`IniFile::variableBounds` read an empty entry as "unconstrained"**: a cycle's blank step (`$haircolor = 0,1,`) or a
+    bare `$swapvar_eyes` line left the variable unbounded, so a toggle covering every value it cycles through looked
+    partial and got a stand-in first. An empty entry now writes nothing (3DMigoto's reading); test in `test_PythonParity`;
+  * **the table rows the compiled config spelled as literals**: Chisa's mask skin code (`MaterialCodes`, 128) and the
+    flats the fix invents (`MaterialColours`), read by both the list and `ChisaFixer` now.
+  What the list does differently ON PURPOSE (each measured; the compiled fix follows next):
+  * it binds only the registers a 3.8 draw of the pass SETS: no `ps-t1` / `ps-t5` on the outline passes, the outline's
+    diffuse at `ps-t0` (where the dump shows it), nothing but `ps-t0` on slot 5's main pass -- so the accessory sheen
+    download is gone;
+  * the body mask: R >= 128 is skin, from the mask alone (the maintainer's "band is skin"); the compiled fix asks the
+    diffuse for R 128-229, which on ChisaIdentity leaves 24k lower-body texels at R 203 cloth;
+  * one hash's overrides as 3DMigoto runs them all (oldest hash generation first, then `match_priority`, then section
+    name; the last `this` stands). On Chisa18 the compiled fix binds a game normal under `$Gloss == 1` where the mod's
+    other section of the same hash still binds its own;
+  * a toggle through RabbitFX's registers is carried (Chisa3's `$stockings` lower diffuse; the compiled fix binds only
+    the first file);
+  * the hair masks: a FLAT one the mod ships is left to the game, a mod with none gets her game mask (the compiled
+    `flatLeftToGame` / `fallbackTextures` pair, as a parser fact `flatLeft`).
+  Left as they are (no game effect): `GraphCollect::lastWord` writes a shadowed first line where two overrides bind under
+  one condition (Chisa3, 5, 13), a stand-in first where a toggle is computed (`$eyes = $eyes + 1`, Chisa12), and slot 5's
+  flats on a mod that draws nothing through it (Chisa1). Still literal, no table yet: the ribbon grade and its split
+  height, the created textures' 16 x 16 size.
+  **ChisaParfait -> Chisa (2026-12-16): `Tools/Misc/Prototypes/chisaParfaitListTarget.py`**, the Chisa list's parser and
+  texture lists with Changli's skeleton remap and blend remap (Chisa is past 256 bones: the skin's row lands on 186 of her
+  bones up to 418). Its blend, blend remap files and zero shape-key stream are byte-identical to the compiled fix on all
+  five ChisaParfait folders, and the identity and ChisaParfait1 reach exactly its bindings. It needed Chisa's mask rows in
+  `MaterialColours` (2.8 `upperMask` / `lowerMask` `.skin` (255, 26, 0, 255) and `.cloth` (0, 102, 0, 255), off her lower
+  mask `3f0e6f21`; her upper mask is in no download folder and takes the same packing): the repack keeps R and G and writes
+  Chisa's B and A, and the thighs the skin's skirt hides take her skin red. Four rules the earlier lists did not need:
+  * **the mod's own texture lines stay where it wrote them**, moved onto the target's register of their role (`RegRemap`;
+    a register of no role the target reads is dropped), because a section may rebind between its draws (ChisaParfait3's
+    panel binds its own textures, draws, then the upper body's and the lower body's for later draws). The list still runs
+    first with each role's last word; the earlier lists, which leave the mod's lines on the SOURCE's registers, are right
+    only where the two layouts agree -- **to check in the other five with `reachBinds.py`** (passBinds cannot see a
+    section's own lines);
+  * **draws before the first binding take her game textures** (`late`: the registers a component's own sections bind
+    after one of them has drawn, read off the rows' part position and line; none when the mod replaces a texture by hash,
+    `IniParseData::lateBindings`' rule): a "game" list after the blend remap;
+  * **the mod's register layout is the game it was made for**: its own lines are read at its vb0's version (3.5 / 3.7 put
+    her panel's normal / mask / diffuse at `ps-t2` / `t1` / `t3`; at 3.8 the panel's main pass reads only `ps-t0`). A mod
+    made at 3.8 shares 3.7's vb0, so it is read as 3.7: no other signal says which;
+  * **a file known by its pixels**: a texture override of a hash no role is, or a `.dds` the mod declares and no line
+    names (ChisaParfait3's eye `Texture6_4`), identified by `TextureThumbprints` (`RoleFileRules.identify`'s rule); and a
+    flat mask on the mod's own line is replaced by her game mask (`ReplaceIf`), a flat hair mask's line dropped.
+  Differences left, none with an effect in game: the `$xionzhao` (ChisaParfait2 / 4) and `$key2` (ChisaParfait3)
+  diffuse toggles the list carries onto slot 3 / 4's outline pass, which skips its draw (`ib = null`, the compiled
+  `extraPassNoDraw`), where the compiled fix binds the first variant; and the list's main-pass defaults the mod's own
+  moved lines overwrite. Still literal, no table yet: the body diffuse alpha ceiling (119), the thigh hem / margin / growth
+  (72, 2, 4), the blend width (8). **To check in game**: `extraPassNoDraw` was measured at 3.7 against the skin's
+  `f8c96a27` pass; at 3.8 Chisa's slot 3 / 4 `other` pass is the shared outline `099489fc` / `1103e04c`, so skipping it
+  may now remove her body's outline on a remap.
+
+  **The other lists against `reachBinds.py` (2026-12-16)**, 52 mods over the six other directions, read for what
+  ChisaParfait4 had (a mod's own `ps-t` line left on the SOURCE's register): none. Every difference is one of these:
+  the compiled fix binding a file missing from the folder where the list binds the download (Sanhua2, Changli8); a flat
+  mask the list refuses for her game mask (Lynae11's `_original`, `TexThumbprint.channelIsConstant`); Lynae's 3.8
+  register shifts; the ChangliNymph3 sheer / shawl toggle the compiled fix does not carry; a toggle the list nests one
+  level differently (Changli13's `$break`, the same lines); and a shadowed `lastWord` default (Sanhua6, Lynae3), written
+  first and always overwritten by the line after it. **One real list rule came out of it, in all eight lists**: a mod's
+  hash override fires from its component's `CommandListTriggerResourceOverrides` (`checktextureoverride`), AFTER the
+  section sets `$object_detected = 1`, while the fix's texture list runs at the TOP of the remapped section, before it.
+  So the override's usual `if $object_detected` must not be copied as a condition: in the first slot drawn in a frame
+  (the latch's `$object_detected == 0`) the list would bind the default in its place (Lynae3's `$Hairs` hair, written
+  `if !($object_detected == 0) && $Hairs == 1`). Each binding's condition is now read at `$object_detected` = 1
+  (`Z3Predicate::withValue`, before the pass tags). **Open, API**: 3DMigoto variables ignore case and `Z3` names do not,
+  so a mod declaring `$SocksColor` and testing `$sockscolor` (Lynae14) gets no `IniFile::variableBounds` for the
+  variable its conditions read; the list then thinks the toggle misses states and writes her game texture as a default
+  first -- always overwritten, so nothing changes in game, but a condition's variables should be compared without case.
+  Left: the compiled `WWMIFixer` follows the lists.
+
+  **The eight lists CONVERGED onto one shared list (2026-12-16; not yet in `Tools/Misc/Prototypes`)**, the step before the
+  compiled `WWMIFixer` follows them (the maintainer's "shared list + own steps": one list of the shared steps over a
+  small pair table, written out once; each pair adds its own steps by name, and a rule only one pair has is a step in
+  that pair's file, never a switch). Built as a shared parser (~170 lines) and fixer (~285) with hooks where a pair's own
+  steps go, plus one file per direction (36-233 lines: Sanhua 42 / 36, Changli 57 / 54 plus 206 shared between the two
+  Changli directions, Chisa 104 / 123, Lynae 233 / 181). Assembled, each direction is ONE flat list of 554-768 lines,
+  longer than the hand-written lists it replaces (297-637), because every direction now carries every shared step.
+  Checked: all 72 mods of the eight directions run, and against the hand-written lists every fixed `.ini` is identical
+  section by section but for the changes below; `reachBinds.py` against the compiled fix on the mods those changes touch
+  (Sanhua6 / 7, Chisa2, Lynae11, ChisaParfait3, Changli13) shows only those changes and the differences already recorded
+  above. What each pair had decided differently and now shares, each a change of output ON PURPOSE:
+  * **the mod's own texture lines move to the target's register of their role** (ChisaParfait's rule, now shared; a line
+    is dropped only where it collides with a register the fix binds on that slot): Chisa2's `ps-t2 = ResourceBase` goes to
+    `ps-t3`, where the compiled fix already puts it (the old Chisa list left it on ChisaParfait's detail-code register);
+    a mod line on a register of no role (Sanhua2's RabbitFX `ps-t17`) stays, as the compiled fix keeps it;
+  * **the cleaned texcoords for the Sanhua pairs** (`ResourceTexcoordNoNaN`): Sanhua1 / 2 / 7 and SanhuaExorcist1 / 4 have
+    NaN texcoord columns, and the other six compiled configs already clean them (the Sanhua ones do not set it);
+  * **a flat mask is refused wherever a role file is found**, including a texture identified by its pixels: Sanhua6's
+    bodice mask is a flat (203, 0, 0, 255), so her game mask is bound instead (Lynae11's flat jacket mask was already
+    refused through the other path);
+  * the list kinds are named as the compiled fix names them (`...TexturesPass0` / `Pass1`, where the Chisa lists said
+    `Other` / `Other2`);
+  * the mod's three merged-skeleton overrides are removed on a target under 256 bones, and the whole WWMI runtime's lines
+    (`W.removedLines`) only past 256; a file with component sections and no mesh gives up first, for every pair.
+  Left as they are: the order of independent lines (Chisa17's merge call against its list calls, ChisaParfait3's game
+  and pass lists, which sit behind different `vs` guards). **To check in game**: Sanhua6's refused bodice mask and the
+  Sanhua pairs' cleaned texcoords (wrap-equivalent by construction, but not seen).
+
+  **The shared list in C++, with Lynae -> LynaePeppermint as its example (2026-12-16, awaiting approval; nothing
+  registered in the builder tables yet).** `WWMIList` (`data/IniFixData/WWMIList.{h,tpp,cpp}`, 324 + 28 + 1665 lines) is
+  the shared parser and fixer over a `WWMIList::Table`, with a pair's own steps (`WWMIList::Own`: `derive`, three parser
+  places, and per fix its values then `FixerHooks` by place); `LynaeList` (`Lynae/LynaeList.{h,cpp}`, 54 + 828 lines) is
+  her table and her own steps, translated from the converged Python. Bound only as `LynaeList.parser()` /
+  `LynaeList.fixer()` (now in `PyWWMILists.cpp`). Checked: all 13 Lynae mods fixed through it give the same files as
+  her Python list, every `.ini`, buffer, texture and shader identical by md5. Three traps the translation hit, none
+  visible until it ran: the mod-type registry is EMPTY when a builder factory is made (name a character with
+  `ModTypeIdTools::getName`, never `getModType(...)->name`, at factory time); `run.named(made->into, std::move(made))`
+  reads a moved-from pointer under MSVC, which builds the by-value argument first; and `GraphVarApply::of` reads an
+  `std::optional` result as "leave the variable as it was", so a step whose VALUE is an optional (a version that may be
+  none) returns `std::optional<std::optional<T>>`.
+
+  **All eight directions are C++ lists now (2026-12-16, the maintainer approved the shape), and they ARE the shipped
+  rows: the old config path is retired (the maintainer's "Swap and retire it", the same day).** Each is a `<Pair>List` over `WWMIList` (`SanhuaList`, `SanhuaExorcistList`, `ChangliList`,
+  `ChangliNymphList`, `LynaeList`, `LynaePeppermintList`, `ChisaList`, `ChisaParfaitList`), bound in
+  `py/src/data/PyWWMILists.cpp` (`<Pair>List.parser()` / `.fixer()` / `.table()`). The two Changli directions share
+  their own steps through `Changli/ChangliSteps.{h,cpp}` over each direction's data -- the C++ of the Python lists'
+  `changliSteps.txt` include. Per-pair sizes (`.cpp`): Sanhua 87, SanhuaExorcist 65, Changli 93 + ChangliNymph 82 + the
+  shared ChangliSteps 892, Lynae 828, LynaePeppermint 572, Chisa 250, ChisaParfait 391. Checked against the converged
+  Python lists, every file by md5: Sanhua both ways, Lynae 13 / 13, LynaePeppermint 5 / 5, Changli and ChangliNymph
+  19 / 19, Chisa and ChisaParfait 23 / 23 -- all identical. The `optional` trap above bit a second time (Chisa's
+  ribbon island and ChisaParfait's thighs: with nothing to edit the step filed NO variable, and the texture edit threw
+  "the parser filed no 'island'"); a step whose value may be none returns the optional ITSELF. A parallel A/B also
+  showed that Lynae's props code map is fetched into one shared temp folder, so two processes fixing at once can read
+  each other's half-written download (seen once in a parallel test run, never in a single run).
+
+  **The swap and the retirement (2026-12-16).** `IniFixBuilderData.cpp` / `IniParseBuilderData.cpp` hand every WuWa row
+  to `<Source>List::fixer()` / `::parser()` (a character's parse row is the list of the direction she is the source of:
+  its fixer reads its own parser's variables). SanhuaExorcist's parse row, a stub until then, is real. Gone:
+  `WWMIFixerConfig`, `WWMIParserConfig`, `makeWWMIFixer` / `makeWWMIParser` and their factories, `WWMITextureFacts`, the
+  per-pair `<Char>Fixer` / `<Char>Parser` / `<Char>Textures` files, `LynaePropsFilmFlags`, `LynaeData`, and the Python
+  bindings of all of them (`PyWWMIBuilders.cpp` -> `PyWWMINames.cpp`, which keeps `WWMINames`). `WWMIFixer` and `WWMIParser`
+  are back to facts: `passGuard`, `passOverrides`, `removedLines` (with its `RegRemoval`), `mergedSkeletonSlotsFor`;
+  `isWWMICall`, `bypassableBuffers`, `slotWithPrefix` and the thumbprint thresholds (`ThumbprintSize`, `IdentityMin`,
+  `IdentityGap`). A captured game shader is a `GameShaderCode` (name, HLSL, constant buffers), the `GameShaders` table's
+  input. The data tables are kept by hand (`genWWMIAssetData.py` read them off the filled configs), and every Python
+  script built on the configs went with them (`editList.py`, `lynaeList.py`, `sanhuaList.py`, `changliList.py`,
+  `sanhuaExorcistEdits.py`, `changliAcceptance.py`, the old `*Fix.py` prototypes of Changli and Lynae and their port
+  tables, `listCrossRun.py`, `wwmiFlagMask.py`) -- the `<source>ListTarget.py` lists are the Python side now. Checked: the
+  shipped rows through `RemapService` with no override, every output file by md5 against the converged Python lists, 72
+  of 72 mods identical (Changli3 fixes to nothing on both); the Unit Tester (3309, OK) after its config tests were
+  reworked onto the tables and the lists.
 
 ## IMPLEMENTED (2026-12-04, approved the same day): the derived tables of a list come from the API
 

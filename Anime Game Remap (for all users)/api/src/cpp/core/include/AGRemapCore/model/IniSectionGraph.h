@@ -289,7 +289,8 @@ namespace AGRemapCore {
              * @param bindingOf What each line ``(key, value)`` binds: ``std::nullopt`` nothing asked about, ``true`` a
              *     binding that covers, ``false`` one that replaces an earlier binding without covering
              * @param endIfUnused Whether, when no line is a use, the end of the walk is one in every state (eg. a
-             *     ``TextureOverride`` with no draw of its own still draws the game's). **Default**: ``false``
+             *     ``TextureOverride`` with no draw of its own still draws the game's) -- but the states a
+             *     :cpp:enumerator:`LineUse::Skip` line runs in. **Default**: ``false``
              *
              * @return The states, as a predicate of the graph's #z3Ctx -- unsatisfiable when every use is covered
              */
@@ -316,7 +317,8 @@ namespace AGRemapCore {
              What a line reads when the graph's `sections`_ DRAW, as 3DMigoto runs them -- a ``useOf`` for #usedWhere and
              #uncoveredWhere: a draw (:cpp:member:`IniKeywords::DrawCommands`) reads the bindings at its line (:cpp:enumerator:`LineUse::Here`),
              an ``ib =`` reads them once the `section`_ has run, when the game draws with it (:cpp:enumerator:`LineUse::AtEnd`),
-             and every other line, ``ib = null`` included (it hides the draw), reads nothing
+             a ``handling = skip`` stops that draw where it runs (:cpp:enumerator:`LineUse::Skip`), and every other line,
+             ``ib = null`` included (it hides the draw), reads nothing
              @endrst
              *
              * @param key The line's key

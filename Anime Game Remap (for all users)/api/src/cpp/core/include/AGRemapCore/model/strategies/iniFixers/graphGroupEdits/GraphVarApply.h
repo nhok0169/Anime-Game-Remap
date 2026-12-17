@@ -11,7 +11,11 @@
 //   HazrateGolabi#1364 (for being awesome, and improving the code)
 // ##### EndCredits
 
+#include <memory>
+#include <optional>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 #include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
@@ -101,6 +105,53 @@ namespace AGRemapCore {
              * @param data The parser's data
              */
             void fileInto(IniParseData& data) const override;
+
+            /**
+             * @brief
+             @rst
+             The edit for a function of TYPED inputs: each variable of 'inputs' reaches 'fn' as the type of its
+             parameter (``In...``, in order) -- a missing variable, or one of another type, as a default-made one -- and
+             what 'fn' returns is #into's new value; a ``std::optional`` result of ``std::nullopt`` leaves #into as it was.
+             What :cpp:type:`GraphEditVariables::Apply` asks, without unpacking each input by hand
+             @endrst
+             *
+             * @tparam In The inputs' types, in the order of 'inputs'
+             * @param inputs See #inputs
+             * @param fn The function of the inputs
+             * @param into See #into
+             *
+             * @return The edit
+             */
+            template <typename... In, typename Fn>
+            static std::unique_ptr<GraphVarApply> of(std::vector<std::string> inputs, Fn fn, std::string into) {
+                GraphEditVariables::Apply apply = [fn = std::move(fn)](const std::vector<const GraphEditVariables::Value*>& values) {
+                    return result(applied<In...>(fn, values, std::index_sequence_for<In...>{}));
+                };
+                return std::make_unique<GraphVarApply>(std::move(inputs), std::move(apply), std::move(into));
+            }
+
+        private:
+            template <typename T>
+            static const T& input(const std::vector<const GraphEditVariables::Value*>& values, std::size_t i) {
+                static const T none{};
+                const T* found = i < values.size() && values[i] != nullptr ? values[i]->template as<T>() : nullptr;
+                return found == nullptr ? none : *found;
+            }
+
+            template <typename... In, typename Fn, std::size_t... I>
+            static auto applied(const Fn& fn, const std::vector<const GraphEditVariables::Value*>& values, std::index_sequence<I...>) {
+                return fn(input<In>(values, I)...);
+            }
+
+            template <typename T>
+            static std::optional<GraphEditVariables::Value> result(std::optional<T> value) {
+                return value.has_value() ? std::optional<GraphEditVariables::Value>(GraphEditVariables::Value::of<T>(std::move(*value))) : std::nullopt;
+            }
+
+            template <typename T>
+            static std::optional<GraphEditVariables::Value> result(T value) {
+                return GraphEditVariables::Value::of<T>(std::move(value));
+            }
     };
 }
 

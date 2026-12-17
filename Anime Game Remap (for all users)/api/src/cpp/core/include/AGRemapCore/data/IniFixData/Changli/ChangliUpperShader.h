@@ -15,7 +15,7 @@
 #ifndef CHANGLI_UPPER_SHADER_H
 #define CHANGLI_UPPER_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -35,7 +35,7 @@ namespace AGRemapCore {
      ``ps-t4``, a game texture at ``ps-t5`` and the subsurface ramp at ``ps-t6``
      @endrst
      */
-    WWMIFixerConfig::Shader changliUpperShader();
+    GameShaderCode changliUpperShader();
 }
 
 #endif

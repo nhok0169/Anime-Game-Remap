@@ -179,7 +179,7 @@ namespace AGRemapCore {
              @rst
              The factory #build builds with for these keys, without building anything: a runtime override
              (:cpp:class:`StrategyOverrides`) first, then the fixed factory or the #getBuilderArgs row, else
-             #defaultFactory. A shipped parser's config is read off it -- eg. :cpp:func:`WWMIParserConfig::ofFactory`
+             #defaultFactory
              @endrst
              *
              * @param modName The name of the mod the ``.ini`` file is for

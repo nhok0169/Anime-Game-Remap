@@ -1909,6 +1909,126 @@ WWMIFixer
 
 :raw-html:`<br />`
 
+WWMIList
+--------
+
+.. cppattributetable:: AGRemapCore::WWMIList
+
+.. doxygenclass:: AGRemapCore::WWMIList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+SanhuaList
+----------
+
+.. cppattributetable:: AGRemapCore::SanhuaList
+
+.. doxygenclass:: AGRemapCore::SanhuaList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+SanhuaExorcistList
+------------------
+
+.. cppattributetable:: AGRemapCore::SanhuaExorcistList
+
+.. doxygenclass:: AGRemapCore::SanhuaExorcistList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChisaList
+---------
+
+.. cppattributetable:: AGRemapCore::ChisaList
+
+.. doxygenclass:: AGRemapCore::ChisaList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChisaParfaitList
+----------------
+
+.. cppattributetable:: AGRemapCore::ChisaParfaitList
+
+.. doxygenclass:: AGRemapCore::ChisaParfaitList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+LynaeList
+---------
+
+.. cppattributetable:: AGRemapCore::LynaeList
+
+.. doxygenclass:: AGRemapCore::LynaeList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+LynaePeppermintList
+-------------------
+
+.. cppattributetable:: AGRemapCore::LynaePeppermintList
+
+.. doxygenclass:: AGRemapCore::LynaePeppermintList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChangliList
+-----------
+
+.. cppattributetable:: AGRemapCore::ChangliList
+
+.. doxygenclass:: AGRemapCore::ChangliList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChangliNymphList
+----------------
+
+.. cppattributetable:: AGRemapCore::ChangliNymphList
+
+.. doxygenclass:: AGRemapCore::ChangliNymphList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChangliSteps
+------------
+
+.. cppattributetable:: AGRemapCore::ChangliSteps
+
+.. doxygenclass:: AGRemapCore::ChangliSteps
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GameShaderCode
+--------------
+
+.. cppattributetable:: AGRemapCore::GameShaderCode
+
+.. doxygenstruct:: AGRemapCore::GameShaderCode
+    :members:
+
+:raw-html:`<br />`
+
 MigotoFixer
 -----------
 
@@ -1954,13 +2074,6 @@ IniFixingContext
 :raw-html:`<br />`
 
 
-makeWWMIFixer
--------------
-
-.. doxygenfunction:: AGRemapCore::makeWWMIFixer
-
-:raw-html:`<br />`
-
 MultiModFixer
 -------------
 
@@ -1989,27 +2102,6 @@ TemplateFixer
 .. cppattributetable:: AGRemapCore::TemplateFixer
 
 .. doxygenclass:: AGRemapCore::TemplateFixer
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
-WWMIFixFactory
---------------
-
-.. cppattributetable:: AGRemapCore::WWMIFixFactory
-
-.. doxygenstruct:: AGRemapCore::WWMIFixFactory
-    :members:
-
-:raw-html:`<br />`
-
-WWMIFixerConfig
----------------
-
-.. cppattributetable:: AGRemapCore::WWMIFixerConfig
-
-.. doxygenstruct:: AGRemapCore::WWMIFixerConfig
     :members:
     :protected-members:
 
@@ -2214,34 +2306,6 @@ TextureRoles
 .. cppattributetable:: AGRemapCore::TextureRoles
 
 .. doxygenclass:: AGRemapCore::TextureRoles
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
-makeWWMIParser
---------------
-
-.. doxygenfunction:: AGRemapCore::makeWWMIParser
-
-:raw-html:`<br />`
-
-WWMIParseFactory
-----------------
-
-.. cppattributetable:: AGRemapCore::WWMIParseFactory
-
-.. doxygenstruct:: AGRemapCore::WWMIParseFactory
-    :members:
-
-:raw-html:`<br />`
-
-WWMIParserConfig
-----------------
-
-.. cppattributetable:: AGRemapCore::WWMIParserConfig
-
-.. doxygenstruct:: AGRemapCore::WWMIParserConfig
     :members:
     :protected-members:
 

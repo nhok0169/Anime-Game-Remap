@@ -72,8 +72,8 @@ void initCppGlobalModTypes(pybind11::module_ &m);
 void initCppGIMICharBuilders(pybind11::module_ &m);
 void initCppGIMIClassicParserRows(pybind11::module_ &m);
 void initCppGIMIFixTools(pybind11::module_ &m);
-void initCppWWMIBuilders(pybind11::module_ &m);
-void initCppLynaeData(pybind11::module_ &m);
+void initCppWWMINames(pybind11::module_ &m);
+void initCppWWMILists(pybind11::module_ &m);
 void initCppStrategyOverrides(pybind11::module_ &m);
 void initCppGIBuilder(pybind11::module_ &m);
 void initCppWWMIBuilder(pybind11::module_ &m);
@@ -324,8 +324,8 @@ PYBIND11_MODULE(core, m) {
     initCppGlobalModTypes(m); // must come after initCppModType (its all() returns CppModTypes)
     initCppGIMICharBuilders(m); // must come before initCppStrategyOverrides (which recognises its factories); its defs naming a type bound later are in initCppGIMICharBuildersLate
     initCppGIMIFixTools(m);
-    initCppWWMIBuilders(m); // same wrappers, same ordering; must come after initCppModTypeId and initCppColour (its configs hold a ModTypeId and a Colour)
-    initCppLynaeData(m); // must come after initCppWWMIBuilders (hands its configs' types across)
+    initCppWWMINames(m);
+    initCppWWMILists(m); // must come after initCppGIMICharBuilders (hands the factories across)
     initCppStrategyOverrides(m); // takes Python factories; no ordering constraint of its own
     initCppGIBuilder(m); // must come after initCppModType (its methods return ModType) and initCppModTypeId (uses the ModTypeId enum)
     initCppWWMIBuilder(m); // same constraints as initCppGIBuilder

@@ -415,8 +415,9 @@ Returns
         .def_static("drawUse", &AGRC::IniSectionGraph<std::string, std::string>::drawUse, py::arg("key"), py::arg("value"), py::doc(R"doc(
 What a line reads when the graph's `sections`_ DRAW, as 3DMigoto runs them -- a ``useOf`` for :meth:`usedWhere` and
 :meth:`uncoveredWhere`: a draw (:attr:`IniKeywords.DrawCommands`) reads the bindings at its line (:attr:`LineUse.Here`), an ``ib =``
-reads them once the `section`_ has run, when the game draws with it (:attr:`LineUse.AtEnd`), and every other line,
-``ib = null`` included (it hides the draw), reads nothing (:attr:`LineUse.Unused`)
+reads them once the `section`_ has run, when the game draws with it (:attr:`LineUse.AtEnd`), a ``handling = skip`` stops
+that draw where it runs (:attr:`LineUse.Skip`), and every other line, ``ib = null`` included (it hides the draw), reads
+nothing (:attr:`LineUse.Unused`)
 
 Parameters
 ----------

@@ -35,7 +35,7 @@ namespace AGRemapCore {
      The ``component`` is the draw slot the role is bound on (``component3``), or ``""`` for a role no one slot owns;
      the ``type`` is the role (``upperDiffuse``); the value is its KIND (``Diffuse``), or ``""`` for a role with no kind
      (a game texture such as ``ramp``). Two roles of one kind stand in for each other where a fix binds by kind --
-     see :cpp:func:`ModType::getTextureKind` and :cpp:member:`WWMIFixerConfig::roleKinds` :raw-html:`<br />` :raw-html:`<br />`
+     see :cpp:func:`ModType::getTextureKind` :raw-html:`<br />` :raw-html:`<br />`
 
      Kinds are one vocabulary across characters: ``Diffuse`` on one character is the same thing as on another
      @endrst

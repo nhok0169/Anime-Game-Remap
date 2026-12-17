@@ -125,6 +125,23 @@ class PythonParityTest(unittest.TestCase):
         self.assertNotIn("to_int", values([3, 4]).toString())
         self.assertFalse((values([]) & x("$x == 0")).isSatisfiable())
 
+    def test_withValue_theConditionWithTheVariableSet_otherVariablesKept(self):
+        z3 = FRB.Z3Context()
+        x = lambda text: FRB.IfPredPart("if " + text, FRB.IfPredPartType.If, z3).query
+        gated = x("!($mod_enabled == 0) && vs == 1718.3")
+
+        # on the pass the mod tags: what is left is the rest of the condition
+        onPass = gated.withValue("vs", "1718.3")
+        self.assertNotIn("vs", onPass.toString())
+        self.assertTrue((onPass & x("$mod_enabled == 1")).isSatisfiable())
+        self.assertFalse((onPass & x("$mod_enabled == 0")).isSatisfiable())
+
+        # on another pass it never holds; a condition that does not read the variable is unchanged
+        self.assertFalse(gated.withValue("vs", "3381.522").isSatisfiable())
+        plain = x("$swapvar == 2").withValue("vs", "1718.3")
+        self.assertFalse((plain & x("$swapvar == 1")).isSatisfiable())
+        self.assertTrue((plain & x("$swapvar == 2")).isSatisfiable())
+
     def test_variableBounds_keyCycleAndConstants_elseOfAFullChainUnreachable(self):
         ini, _ = self._section(
             "[Constants]\nglobal persist $swapvar = 0\n"
@@ -158,6 +175,20 @@ class PythonParityTest(unittest.TestCase):
 
         ini, _ = self._section("[Present]\nif $\\other\\swapvar == 1\n\tx = 1\nendif\n")
         self.assertIsNone(ini.variableBounds())
+
+    def test_variableBounds_anEmptyEntryWritesNothing(self):
+        # a cycle's blank step leaves the variable as it is, and a line with no value is one 3DMigoto ignores (two real
+        # Chisa mods: `$haircolor = 0,1,` and a stray `$swapvar_eyes` line in another key's section)
+        ini, _ = self._section(
+            "[Constants]\nglobal persist $hair = 0\nglobal persist $eyes = 0\n"
+            "\n[KeyHair]\nkey = VK_F1\ntype = cycle\n$hair = 0,1,\n$eyes\n"
+            "\n[KeyEyes]\nkey = VK_F2\ntype = cycle\n$eyes = -1, 0,1\n")
+        bounds = ini.variableBounds()
+        self.assertIsNotNone(bounds)
+        self.assertTrue(self._sat(ini, bounds, "$hair == 1"))
+        self.assertFalse(self._sat(ini, bounds, "!($hair == 0) && !($hair == 1)"))
+        self.assertTrue(self._sat(ini, bounds, "$eyes == -1"))
+        self.assertFalse(self._sat(ini, bounds, "!($eyes == -1) && !($eyes == 0) && !($eyes == 1)"))
 
     def test_variableBounds_rebuiltAfterClear(self):
         ini, _ = self._section("[KeyA]\nkey = VK_F1\n$a = 0,1\n")
@@ -314,23 +345,6 @@ class PythonParityTest(unittest.TestCase):
         self.assertEqual(FRB.WWMISections.shaderDrawConstants(draw),
                          [("global $XShader5Draw0FrameRemapFix", "-1"), ("global $XShader5Draw0CountRemapFix", "0")])
 
-    def test_wwmiFixerConfig_kindOf_andRegisterOf(self):
-        Config = FRB.WWMIFixerConfig
-        config = Config()
-        config.roleKinds = {"panelDiffuse": "Diffuse", "upperDiffuse": "Diffuse", "irisDiffuse": "Diffuse", "eyeDiffuse": "Diffuse",
-                            "upperNormal": "Normal", "lowerNormal": "Normal", "ramp": ""}
-        self.assertEqual(config.kindOf("panelDiffuse"), "Diffuse")
-        self.assertEqual(config.kindOf("ramp"), "")
-        self.assertEqual(config.kindOf("unknownRole"), "")                          # no row, no kind
-
-        bindings = [Config.Binding("ps-t0", "upperNormal"), Config.Binding("ps-t3", "upperDiffuse"),
-                    Config.Binding("ps-t5", "null"), Config.Binding("ps-t1", "irisDiffuse")]
-        self.assertEqual(config.registerOf(bindings, "upperNormal"), "ps-t0")
-        self.assertEqual(config.registerOf(bindings, "lowerNormal"), "ps-t0")      # by kind
-        self.assertIsNone(config.registerOf(bindings, "eyeDiffuse"))                # two registers bind a Diffuse
-        self.assertIsNone(config.registerOf(bindings, "ramp"))                      # no kind, no role of its own
-        self.assertIsNone(config.registerOf(bindings, "null"))                      # a null binding binds nothing
-
     def test_resRegCollect_skipsKeywords_skipsARef(self):
         skips = FRB.ResRegCollect.skipsKeywords()
         self.assertFalse(skips("vb4", "ref ResourceBlendBufferOverride", None))
@@ -343,29 +357,20 @@ class PythonParityTest(unittest.TestCase):
         self.assertTrue(part.sectionFilter("CommandListCleanup"))
         self.assertFalse(part.sectionFilter("CommandListOverride"))
 
-    def test_wwmiConfigs_ofFactory_theShippedRowsOfTheBuilders(self):
+    def test_wwmiRows_theShippedRowsAreTheLists(self):
         ids, name = FRB.ModTypeId, FRB.ModTypeIdTools.getName
         pairs = [(ids.Sanhua, ids.SanhuaExorcist), (ids.SanhuaExorcist, ids.Sanhua), (ids.Chisa, ids.ChisaParfait),
                  (ids.ChisaParfait, ids.Chisa), (ids.Changli, ids.ChangliNymph), (ids.ChangliNymph, ids.Changli),
                  (ids.Lynae, ids.LynaePeppermint), (ids.LynaePeppermint, ids.Lynae)]
         for source, target in pairs:
             modType = FRB.ModTypes[name(source)].value
-            fix = FRB.WWMIFixerConfig.ofFactory(modType.iniFixBuilder.factoryOf(name(source), name(target)))
-            self.assertIsNotNone(fix, name(source))
-            self.assertEqual(fix.targetId, target)
-            parse = FRB.WWMIParserConfig.ofFactory(modType.iniParseBuilder.factoryOf(name(source)))
-            self.assertIsNotNone(parse, name(source))
-
-        self.assertEqual(FRB.WWMIParserConfig.ofFactory(FRB.ModTypes["Sanhua"].value.iniParseBuilder.factoryOf("Sanhua")).version, "2.5")
-        # another template's factory, and a pair with no fix, hold no WWMI config
-        amber = FRB.ModTypes["Amber"].value
-        self.assertIsNone(FRB.WWMIParserConfig.ofFactory(amber.iniParseBuilder.factoryOf("Amber")))
-        chisa = FRB.ModTypes["Chisa"].value
-        self.assertIsNone(FRB.WWMIFixerConfig.ofFactory(chisa.iniFixBuilder.factoryOf("Chisa", "Sanhua")))
-        # a factory made from a config gives that config back
-        config = FRB.WWMIFixerConfig.ofFactory(chisa.iniFixBuilder.factoryOf("Chisa", "ChisaParfait"))
-        config.sourceVersion = "9.9"
-        self.assertEqual(FRB.WWMIFixerConfig.ofFactory(FRB.makeWWMIFixer(config)).sourceVersion, "9.9")
+            self.assertIsInstance(modType.iniFixBuilder.factoryOf(name(source), name(target)), FRB.CppIniFixFactory, name(source))
+            self.assertIsInstance(modType.iniParseBuilder.factoryOf(name(source)), FRB.CppIniParseFactory, name(source))
+            pairList = getattr(FRB, name(source) + "List")
+            self.assertEqual(pairList.table().target, target)
+        # the shared list over a pair's table, without the pair's own steps, is a factory too
+        self.assertIsInstance(FRB.WWMIList.fixer(FRB.SanhuaList.table()), FRB.CppIniFixFactory)
+        self.assertIsInstance(FRB.WWMIList.parser(FRB.SanhuaList.table()), FRB.CppIniParseFactory)
 
     def test_steps_aGraphVarApplyIsNamedAfterItsVariable_withListTakesOnlyBoundEdits(self):
         apply = FRB.GraphVarApply(["a"], lambda a: a, "b")
@@ -376,19 +381,13 @@ class PythonParityTest(unittest.TestCase):
         factory = FRB.ModTypes["Lynae"].value.iniFixBuilder.factoryOf("Lynae", "LynaePeppermint")
         tweaked = factory.withList(lambda steps: steps)
         self.assertIsInstance(tweaked, FRB.CppIniFixFactory)
-        # a tweaked factory wraps the template's: it is not one of makeWWMIFixer's, so it holds no config to read back
-        self.assertIsNone(FRB.WWMIFixerConfig.ofFactory(tweaked))
 
-    def test_makeWWMIFixer_oneWayToTweak(self):
-        # the WWMI fix is tweaked through withList alone: its list is the edits a fixer built for one .ini
-        lynae = FRB.ModTypes["Lynae"].value
-        config = FRB.WWMIFixerConfig.ofFactory(lynae.iniFixBuilder.factoryOf("Lynae", "LynaePeppermint"))
-        factory = FRB.makeWWMIFixer(config)
-        self.assertEqual(FRB.WWMIFixerConfig.ofFactory(factory).targetId, config.targetId)
+    def test_wwmiList_oneWayToTweak(self):
+        # a WuWa fix is tweaked through withList alone: its list is the edits a fixer built for one .ini
+        factory = FRB.LynaeList.fixer()
         self.assertIsInstance(factory.withList(lambda steps: steps), FRB.CppIniFixFactory)
         self.assertFalse(hasattr(FRB, "wwmiSteps"))
-        with self.assertRaises(TypeError):
-            FRB.makeWWMIFixer(config, [FRB.GraphGroupEdit([])])
+        self.assertFalse(hasattr(FRB, "makeWWMIFixer"))
 
     def test_gimiClassicParser_theTable_inTheOrderTheFixDeclaresIt(self):
         P = FRB.GIMIClassicParser

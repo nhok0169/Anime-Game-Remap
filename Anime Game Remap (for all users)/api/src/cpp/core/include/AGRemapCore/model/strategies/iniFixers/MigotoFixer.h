@@ -472,8 +472,7 @@ namespace AGRemapCore {
 
              Virtual so a fixer can see what its own edits actually produced: a graph edit that
              cannot reach a line adds and rewrites nothing and says nothing about it, and the text
-             is the only place that shows it (:cpp:func:`makeWWMIFixer`'s fixer checks every
-             remapped section against what it meant to write here)
+             is the only place that shows it
              @endrst
              *
              * @param groupInd Which group to render

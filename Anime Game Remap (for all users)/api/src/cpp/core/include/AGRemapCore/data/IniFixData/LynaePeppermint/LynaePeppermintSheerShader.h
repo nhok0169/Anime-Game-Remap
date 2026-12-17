@@ -15,7 +15,7 @@
 #ifndef LYNAE_PEPPERMINT_SHEER_SHADER_H
 #define LYNAE_PEPPERMINT_SHEER_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -34,7 +34,7 @@ namespace AGRemapCore {
      at ``ps-t6``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaePeppermintSheerShader();
+    GameShaderCode lynaePeppermintSheerShader();
 }
 
 #endif

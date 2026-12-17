@@ -597,6 +597,7 @@ namespace AGRemapCore {
 
         Z3Predicate uncovered = never;
         std::vector<std::pair<Z3Predicate, bool>> endUses;            // (condition, compared) of each AtEnd use
+        Z3Predicate skipped = never;                                    // the states a Skip line runs in: no read at the end
         bool used = false;
         std::vector<std::string> calls;                                 // the sections being walked, to cut a cycle
 
@@ -620,6 +621,12 @@ namespace AGRemapCore {
                     notBefore.reset();
                     for (const auto& [key, value] : (*part)->entries()) {
                         const LineUse use = useOf(key, value);
+                        if (use == LineUse::Skip) {
+                            if (!foreign) {
+                                skipped = skipped | when;
+                            }
+                            continue;
+                        }
                         if (use != LineUse::Unused) {
                             used = true;
                         }
@@ -679,10 +686,10 @@ namespace AGRemapCore {
         // the reads at the end, against every binding of the walk
         const Z3Predicate atEnd = covered();
         for (const auto& [when, compared] : endUses) {
-            uncovered = uncovered | (compared ? (when & !atEnd) : when);
+            uncovered = uncovered | ((compared ? (when & !atEnd) : when) & !skipped);
         }
         if (!used && endIfUnused && !roots_.empty()) {
-            uncovered = uncovered | !atEnd;
+            uncovered = uncovered | (!atEnd & !skipped);
         }
         return uncovered;
     }
@@ -701,6 +708,9 @@ namespace AGRemapCore {
                 return LineUse::Here;
             }
             const std::string v = StringTools::toLower(std::string(StringTools::strip(value)));
+            if (k == IniKeywords::Handling && v == IniKeywords::Skip) {
+                return LineUse::Skip;
+            }
             return k == IniKeywords::Ib && v != IniKeywords::Null ? LineUse::AtEnd : LineUse::Unused;
         } else {
             return LineUse::Unused;

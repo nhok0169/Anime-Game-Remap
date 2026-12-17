@@ -57,8 +57,8 @@ to be reminded.
 - **Batch, then check once.** Build several slices, keep each slice's build so a difference can be bisected, and run
   the full check once.
 - **Run only the stages a change can affect.** Sweeps when C++ changed. The Python-mirror A/B when the mirror or
-  the C++ it mirrors changed. Data-only rows need the table check (`genWWMIAssetData.py --check`), the Unit
-  Tester, a sample A/B and a targeted epoch, not the 80-minute check.
+  the C++ it mirrors changed. Data-only rows need the Unit
+  Tester (`test_GameDataTables.py` pins the tables), a sample A/B and a targeted epoch, not the 80-minute check.
 - **Run the sweeps and the A/B in parallel.** They share nothing.
 - **Run the mirror A/B with EVERY batch that touches mirrored C++.** It drifted three ways at once when it was
   skipped for a few batches.

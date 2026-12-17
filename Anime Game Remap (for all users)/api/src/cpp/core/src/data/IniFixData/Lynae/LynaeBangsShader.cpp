@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader lynaeBangsShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode lynaeBangsShader() {
+        GameShaderCode shader;
         shader.name = "LynaeBangs";
 
         shader.ps += R"hlsl(// Lynae's bangs pass, d4252cf5b68968eb -- decompiled by 3DMigoto

@@ -1395,8 +1395,10 @@ source, `config.plan[c].slot`. To prototype a new pair, copy the literal lists (
 **A new pair:**
 
 - Fill the tables FIRST: `HashData`, `DrawPasses`, `TextureRegisters`, `TextureKinds`, `TextureThumbprints`,
-  `MaterialColours`, ... (`genWWMIAssetData.py` generates most from frame dumps; `--check` must pass). Then write a
-  config of choices.
+  `MaterialColours`, ... -- KEPT BY HAND since 2026-12-16 (`wwmiUpdateRows.py` derives most rows from frame dumps;
+  `wwmiTextureThumbs.py` the thumbprints; `genWWMIAssetData.py`, which read them off the retired configs, is gone). Then
+  write the pair's `<Source>List`: a `WWMIList::Table` of choices plus its own steps (`Lynae/LynaeList.cpp` and
+  `Tools/Misc/Prototypes/lynaeListTarget.py` are the shape).
 - A value you want to type into the config is either a choice or a missing table row. If it is not a choice, add
   the row.
 - Then the pipeline as written (RemapDraft, prototype, port, audits, in-game epochs).
@@ -1458,18 +1460,16 @@ fromVersion, toVersion)` once per fix, at the run's versions, as soon as it know
 config's value. A row the config names but the table lacks is an ERROR, never silence: a `Shader::game` with no
 `GameShaders` row, a `CreatedTexture::material` with no colour, a `Shader` role with no register, an `other` pass with
 no `.ps`. **Python that reads a config's fields must fill it first.** `ofFactory` hands back the bare config, whose
-`slotPasses` is empty. `editList.py`, `sanhuaExorcistEdits.py` and `genWWMIAssetData.py` call `withGameData` at the config's
-own versions.
+`slotPasses` is empty. (Historical: `WWMIFixerConfig` / `WWMIParserConfig` and every Python script that read them
+were retired on 2026-12-16, when the builder rows moved to the `<Source>List`s.)
 
 **Moving the eight configs changed no fix.** Filled at their own versions, all eight fix configs and all eight parser
 configs equal the literal configs from before the move, field by field. Checked with a JSON dump of each, before and after.
 The 174-folder WWMI sweep and the 97-folder GI/ZZZ sweep against the build before the move are all SAME.
 
-**`genWWMIAssetData.py` is a fixed point now.** It reads the FILLED configs, so re-running it rewrites the tables as they
-are, and a row added to a data file by hand survives. Proof: a run changed no byte of any table. A new character's
-thumbprints are `wwmiTextureThumbs.py <folder> --name X --version V`, which prints her `TextureThumbprintData.cpp` rows.
-Her other rows go into the generator's literals (`TARGET_ONLY_ROLES`, `DRAW_BINDINGS`, `TEXTURE_DESCS`, `MATERIAL_*`) or
-straight into a data file.
+**The tables are kept by hand since 2026-12-16.** `genWWMIAssetData.py` read the FILLED configs, and went with them. A
+new character's thumbprints are `wwmiTextureThumbs.py <folder> --name X --version V`, which prints her
+`TextureThumbprintData.cpp` rows; her other rows go straight into the data files.
 
 Three traps:
 
@@ -1515,8 +1515,7 @@ LynaePeppermint's face shader was re-laid outright.
   against the 3.7 ones, draw by draw: a draw is paired by (`vb0`, start, count) and the textures it binds, each row's
   shaders mapped to its component's new ones, the tags kept (one per new vertex shader: where two 3.7 eye vertex shaders
   became one, the smaller tag). A role moves only where the draw SETS its texture at a new register; an inherited register
-  is assumed unmoved. `genWWMIAssetData.py` keeps such blocks when it rewrites a file (it fills its configs at their own,
-  older versions, so it cannot regenerate them). **The pairing is a diagnostic:**
+  is assumed unmoved. **The pairing is a diagnostic:**
   `Tools/Misc/Diagnostics/wwmiUpdateRows.py --version <new> --pair <Char>=<new dump>:<old dumps> ... --check | --write`
   derives both blocks from the dumps (every character in one run; its header holds the 3.8 command line), and its
   `--check` reproduces the committed 3.8 block row for row -- run it so on the next update before `--write`.

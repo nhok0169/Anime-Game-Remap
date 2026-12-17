@@ -40,8 +40,15 @@ list, came out at 866 once written in full -- the maintainer approved a shape th
 * Read every folder the old-vs-new effect check changes before any in-game epoch.
 
 See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "A REFACTOR: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE
-FIRST". **The GI refactor is DONE (2026-12-14)**: every GI parser and fixer is one list of edits in that shape, and WWMI
-is the next one.
+FIRST". **The GI refactor is DONE (2026-12-14)**: every GI parser and fixer is one list of edits in that shape. **So is
+WuWa (2026-12-16)**: every WuWa builder row is a `<Source>List` (the shared `WWMIList` over the pair's `Table`, plus the
+pair's own steps), identical by file to the Python `Tools/Misc/Prototypes/<source>ListTarget.py` on all 72 real mods.
+`WWMIFixerConfig`, `WWMIParserConfig`, `makeWWMIFixer` / `makeWWMIParser`, `WWMITextureFacts`, `LynaeData`, the per-pair
+`*Fixer` / `*Parser` / `*Textures` files and `genWWMIAssetData.py` are GONE -- every older note below that names them is
+history. The WWMI data tables are kept by hand, and `WWMIFixer` / `WWMIParser` hold only WWMI's facts. See
+[`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)'s "The swap and the retirement". **A `GraphVarApply`
+step whose value may be none returns `std::optional<std::optional<T>>`** (an outer `nullopt` files nothing, and the
+next step's read throws): it bit twice in the WuWa port.
 
 **BEFORE ANY DESIGN, READ [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'S "DESIGN BEFORE CODE" (2026-11-13).** The
 WWMI fixer refactor took about two weeks, and most of it went on design mistakes the maintainer had to correct one at a

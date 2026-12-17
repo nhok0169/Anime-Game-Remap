@@ -20,6 +20,14 @@
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/model/Version.h"
 #include "AGRemapCore/model/assets/Row.h"
+#include "AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h"
+#include "AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h"
+#include "AGRemapCore/data/IniFixData/Chisa/ChisaList.h"
+#include "AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeList.h"
+#include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h"
+#include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
+#include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 
 
 namespace AGRemapCore {
@@ -316,14 +324,14 @@ namespace AGRemapCore {
 
                 // ===== WuWa: Sanhua -> SanhuaExorcist @ toVersion 2.5 (2026-09-19) =====
                 //
-                // The first Wuthering Waves remap, through makeWWMIFixer: ONE row for the pair,
-                // where a GIMI multi-component target needs one per component -- a WWMI character's
-                // components are draw slots of one mesh, not mod types of their own. The reverse
-                // direction is still a stub.
+                // ONE row for the pair, where a GIMI multi-component target needs one per component --
+                // a WWMI character's components are draw slots of one mesh, not mod types of their own.
+                // Every WuWa row is a list of edits: the shared WWMIList over the pair's table, plus the
+                // pair's own steps (data/IniFixData/<Source>/<Source>List.cpp).
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Sanhua),
-                  "2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist)}, IniFixBuilderFuncs::sanhuaExorcist2_5()},
+                  "2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist)}, SanhuaList::fixer()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist),
-                  "2.5", ModTypeIdTools::getName(ModTypeId::Sanhua)}, IniFixBuilderFuncs::sanhua2_5()},
+                  "2.5", ModTypeIdTools::getName(ModTypeId::Sanhua)}, SanhuaExorcistList::fixer()},
 
                 // ===== Chisa <-> ChisaParfait =====
                 //
@@ -334,28 +342,26 @@ namespace AGRemapCore {
                 // reads a mod exported before the move. The reverse row stays at 2.8 -- Chisa, its
                 // target, did not move at all.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Chisa),
-                  "3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait)}, IniFixBuilderFuncs::chisaParfait3_7()},
+                  "3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait)}, ChisaList::fixer()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::ChisaParfait),
-                  "2.8", ModTypeIdTools::getName(ModTypeId::Chisa)}, IniFixBuilderFuncs::chisa2_8()},
+                  "2.8", ModTypeIdTools::getName(ModTypeId::Chisa)}, ChisaParfaitList::fixer()},
 
                 // ===== Lynae <-> LynaePeppermint (2026-10-05) =====
                 // Both rows sit at toVersion 3.7: LynaePeppermint is a 3.7 skin, and 3.7 moved
                 // Lynae's vb0 (HashData), so a row at her 3.6 would write a hash the live game no
-                // longer binds. Both directions are compiled: data/IniFixData/Lynae/ and
-                // data/IniFixData/LynaePeppermint/.
+                // longer binds.
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Lynae),
-                  "3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint)}, IniFixBuilderFuncs::lynaePeppermint3_7()},
+                  "3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint)}, LynaeList::fixer()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint),
-                  "3.7", ModTypeIdTools::getName(ModTypeId::Lynae)}, IniFixBuilderFuncs::lynae3_7()},
+                  "3.7", ModTypeIdTools::getName(ModTypeId::Lynae)}, LynaePeppermintList::fixer()},
 
                 // ===== Changli <-> ChangliNymph (2026-10-20) =====
-                // Both directions are compiled: data/IniFixData/Changli/ and data/IniFixData/ChangliNymph/.
                 // ChangliNymph is a 2.4 skin; the reverse sits at 1.4, Changli's current mesh (a row
                 // below it would write a hash the live game no longer binds).
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Changli),
-                  "2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, IniFixBuilderFuncs::changliNymph2_4()},
+                  "2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, ChangliList::fixer()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::ChangliNymph),
-                  "1.4", ModTypeIdTools::getName(ModTypeId::Changli)}, IniFixBuilderFuncs::changli1_4()},
+                  "1.4", ModTypeIdTools::getName(ModTypeId::Changli)}, ChangliNymphList::fixer()},
 
                 // ===== Miyabi -> MiyabiBlossom (2026-10-27), the first ZZZ pair =====
                 // One fixer per target COMPONENT, keyed by that component's own mod type, all built by

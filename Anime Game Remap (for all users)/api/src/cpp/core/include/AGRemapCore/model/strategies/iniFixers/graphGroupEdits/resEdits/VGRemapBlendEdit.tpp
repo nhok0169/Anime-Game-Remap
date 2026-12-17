@@ -77,13 +77,25 @@ namespace AGRemapCore {
         std::function<bool(RemapBlendResource&)> remap = fixFunc;
         const WWMIBlend::RemapInputs* inputs = remapInputs.empty() || this->runVariables == nullptr ? nullptr
             : this->runVariables->template find<WWMIBlend::RemapInputs>(remapInputs);
-        if (inputs != nullptr) {
+        if (inputs != nullptr && !inputs->files.vertexVG.empty()) {
             const std::string folder = ctx.iniFolder();
             const WWMIBlend::RemapFiles out{FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.vertexVG), folder),
                                             FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.forward), folder),
                                             FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.reverse), folder)};
             remap = [in = *inputs, out](RemapBlendResource& resource) {
                 WWMIBlend::writeRemap(resource.srcPath, resource.fixedPath, in.vertexVGPath, in.positionPath, in.row, out, in.legacy);
+                return true;
+            };
+        } else if (inputs != nullptr && !inputs->vertexVGPath.empty()) {
+            // no blend remap: the mod's own merged ids, through the vertex group row
+            remap = [in = *inputs](RemapBlendResource& resource) {
+                WWMIBlend::remapThroughVertexVG(resource.srcPath, resource.fixedPath, in.vertexVGPath, in.positionPath, resource.vgRemap);
+                return true;
+            };
+        } else if (inputs != nullptr && inputs->legacy.has_value()) {
+            // no blend remap: a mod from before the merged skeleton, lifted into it
+            remap = [in = *inputs](RemapBlendResource& resource) {
+                WWMIBlend::liftLegacy(resource.srcPath, resource.fixedPath, in.positionPath, *in.legacy, resource.vgRemap);
                 return true;
             };
         }

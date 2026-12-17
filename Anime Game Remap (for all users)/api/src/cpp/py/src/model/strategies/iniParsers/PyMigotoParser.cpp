@@ -607,10 +607,13 @@ void PyMigotoParser::runStepsFromPy(const py::object& steps, AGRC::IniParseData&
             continue;
         }
 
-        // the variables of the list, for an edit that reads one (BaseIniPartEdit::runVariables)
+        // the variables of the list, for an edit that reads one (BaseIniPartEdit::runVariables), and the graphs of the
+        // linked .ini files, for one that reads those (BaseIniGraphGroupEdit::linkedGraphs) -- as the C++ list runs them
         if (py::isinstance<AGRC::BaseIniGraphGroupEdit<std::string, std::string>>(step)) {
-            step.cast<AGRC::BaseIniGraphGroupEdit<std::string, std::string>*>()->runVariables = &data.variables();
-            if (!step.cast<AGRC::BaseIniGraphGroupEdit<std::string, std::string>*>()->whenOpen()) {
+            auto* edit = step.cast<AGRC::BaseIniGraphGroupEdit<std::string, std::string>*>();
+            edit->runVariables = &data.variables();
+            edit->linkedGraphs = [this](const ModObj& modObj) { return linkedGraphsOf(modObj); };
+            if (!edit->whenOpen()) {
                 continue;
             }
         }
@@ -1355,7 +1358,30 @@ Returns
 -------
 List[:class:`str`]
     The registers, in that order
-        )doc");
+        )doc")
+        .def_static("slotWithPrefix", &AGRC::WWMIParser::slotWithPrefix, py::arg("obj"), py::arg("prefix"), R"doc(
+The number a slot's mod object names under 'prefix': ``("", <prefix><n>)`` is ``n``, for digits only -- with
+:attr:`WWMINames.SlotPrefix`, the slot a ``componentN`` object is
+
+Parameters
+----------
+obj: Tuple[:class:`str`, :class:`str`]
+    The mod object
+
+prefix: :class:`str`
+    The slot prefix, eg. ``component``
+
+Returns
+-------
+Optional[:class:`int`]
+    The number, or ``None`` for any other mod object
+        )doc")
+        .def_property_readonly_static("ThumbprintSize", [](py::object) { return AGRC::WWMIParser::ThumbprintSize; },
+            py::doc(":class:`int`: The side, in pixels, of the thumbprint a mod's texture is compared to the game's at (:meth:`TexThumbprint.identifyFile`)"))
+        .def_property_readonly_static("IdentityMin", [](py::object) { return AGRC::WWMIParser::IdentityMin; },
+            py::doc(":class:`float`: The least score a mod's texture needs against a game texture's thumbprint to BE that texture"))
+        .def_property_readonly_static("IdentityGap", [](py::object) { return AGRC::WWMIParser::IdentityGap; },
+            py::doc(":class:`float`: The highest score the runner-up may have for the best match to stand"));
 }
 
 

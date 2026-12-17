@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader changliTattooShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode changliTattooShader() {
+        GameShaderCode shader;
         shader.name = "ChangliTattoo";
 
         shader.ps += R"hlsl(// Changli's chest flame tattoo pass, bb1c5ba6e1be6395 (TEXCOORD4 / 5 inputs added and its two constant buffers' registers exchanged, for the skin's body draw) -- decompiled by 3DMigoto

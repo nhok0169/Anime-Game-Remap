@@ -202,13 +202,16 @@ from .core import GIMIClassicParser
 from .core import GIMISteps
 from .core import SideMeshes
 from .core import TexFxLayout
-from .core import WWMITextureFacts
 from .core import WWMINames
-from .core import LynaeData
-from .core import WWMIParserConfig
-from .core import WWMIFixerConfig
-from .core import makeWWMIParser
-from .core import makeWWMIFixer
+from .core import WWMIList
+from .core import SanhuaList
+from .core import SanhuaExorcistList
+from .core import ChisaList
+from .core import ChisaParfaitList
+from .core import LynaeList
+from .core import LynaePeppermintList
+from .core import ChangliList
+from .core import ChangliNymphList
 from .core import CppIniFixFactory
 from .core import CppIniParseFactory
 from .core import GIMIObjPartFilter
@@ -427,7 +430,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "GIMIObjPartFilter", "IniNamingTools",
            "GIMIClassicFixer", "GIMIClassicParser", "GIMISteps", "TexRegLayout", "RegValChecks",
            "SideMeshes", "TexFxLayout",
-           "WWMITextureFacts", "WWMINames", "LynaeData", "WWMIParserConfig", "WWMIFixerConfig", "makeWWMIParser", "makeWWMIFixer", "CppIniFixFactory", "CppIniParseFactory",
+           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "CppIniFixFactory", "CppIniParseFactory",
            "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
            "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",
            "BaseResEdit", "ResIdentity", "ResReplace", "ResCreate", "RemapBlendReplace", "TexCreate", "TexReplace", "FileAddCreate", "FileRefAdd", "FileDownloadCreate", "VGRemapBlendReplace", "ResRegCollect", "GraphCollect", "ResGroupCollect", "BaseIniGraphGroupEdit",

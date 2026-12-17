@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="138" column="29" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="138" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="141" column="29" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="141" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1afa44d128d30fc9560c41349a6cbfdb4d" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="143" column="29" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="143" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="146" column="29" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="146" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1adfa7d41802eb624b27bbf9ec60624eaa" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_v_g_remap" kindref="compound">VGRemap</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="148" column="25" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="148" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="151" column="25" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="151" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1a1ab14e20a6ed6fb036d8c378c4315fa4" prot="public" static="no" mutable="no">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_files" kindref="compound">RemapFiles</ref></type>
@@ -56,13 +56,13 @@
         <name>files</name>
         <qualifiedname>AGRemapCore::WWMIBlend::RemapInputs::files</qualifiedname>
         <briefdescription>
-<para>The remap&apos;s three buffers, each relative to the <computeroutput>.ini</computeroutput> file <ndash/> as the fix&apos;s <computeroutput>sections</computeroutput>_ name them. </para>
+<para>The remap&apos;s three buffers, each relative to the <computeroutput>.ini</computeroutput> file <ndash/> as the fix&apos;s <computeroutput>sections</computeroutput>_ name them <ndash/> or all <computeroutput>""</computeroutput> for a target the fix writes no blend remap for. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="153" column="28" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="153" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="157" column="28" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="157" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1a4f22df5986d2681b809ed78126816816" prot="public" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_legacy_lift" kindref="compound">LegacyLift</ref> &gt;</type>
@@ -77,15 +77,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="158" column="31" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="158" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="162" column="31" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="162" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
 <para><verbatim>embed:rst 
-What :cpp:func:`writeRemap` reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the
-inputs a fix decides for one mod, handed to :cpp:member:`VGRemapBlendReplace::remapInputs`
+What a WWMI blend remap reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the
+inputs a fix decides for one mod, handed to :cpp:member:`VGRemapBlendReplace::remapInputs`. With remap files
+(a target past 256 bones) the blend is remapped by :cpp:func:`writeRemap`; with none (empty
+:cpp:member:`files`), by :cpp:func:`remapThroughVertexVG` where the mod has its own
+``BlendRemapVertexVG.buf``, else by :cpp:func:`liftLegacy` where it has a :cpp:member:`legacy` lift
 </verbatim> </para>
     </detaileddescription>
     <collaborationgraph>
@@ -108,7 +111,7 @@ inputs a fix decides for one mod, handed to :cpp:member:`VGRemapBlendReplace::re
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="134" column="13" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="134" bodyend="159"/>
+    <location file="include/AGRemapCore/model/buffers/WWMIBlend.h" line="137" column="13" bodyfile="include/AGRemapCore/model/buffers/WWMIBlend.h" bodystart="137" bodyend="163"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1a1ab14e20a6ed6fb036d8c378c4315fa4" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend::RemapInputs</scope><name>files</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_blend_1_1_remap_inputs_1a4f22df5986d2681b809ed78126816816" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIBlend::RemapInputs</scope><name>legacy</name></member>

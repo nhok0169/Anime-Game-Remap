@@ -173,6 +173,14 @@ namespace AGRemapCore {
         return Z3Predicate(std::make_unique<Impl>(result.simplify(), ctxImpl.ctx));
     }
 
+    Z3Predicate Z3Predicate::withValue(const std::string& variable, const std::string& value) const {
+        z3::context& c = impl_->predicate.ctx();
+        z3::expr_vector from(c), to(c);
+        from.push_back(c.real_const(variable.c_str()));
+        to.push_back(c.real_val(value.c_str()));
+        return Z3Predicate(std::make_unique<Impl>(impl_->predicate.substitute(from, to).simplify(), impl_->ctxKeepAlive));
+    }
+
     Z3Predicate::Impl& Z3Predicate::impl() {
         return *impl_;
     }

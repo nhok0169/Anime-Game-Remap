@@ -2463,7 +2463,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerMaskOld"}, "e3466a1e"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketNormalOld"}, "fa1f94a9"},
 
-        // ===== GENERATED: downloaded role hashes (genWWMIAssetData.py) =====
+        // ===== downloaded role hashes (kept by hand) =====
         // Lynae's filmFoil (a game texture the fix downloads)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "filmFoil"}, "74a761f5"},
         // Lynae's ramp (a game texture the fix downloads)
@@ -2484,7 +2484,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerNoise"}, "308e6e5e"},
         // ChangliNymph's sheerRamp (a game texture the fix downloads)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerRamp"}, "5c290276"},
-        // ===== END GENERATED: downloaded role hashes =====
+        // ===== END: downloaded role hashes =====
     };
     return rows;
 }

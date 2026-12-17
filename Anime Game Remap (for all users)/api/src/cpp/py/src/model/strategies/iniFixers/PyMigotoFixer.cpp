@@ -1011,5 +1011,19 @@ Returns
 -------
 List[Tuple[:class:`str`, Optional[Callable[[:class:`int`, :class:`str`], :class:`bool`]]]]
     Each line's key, and the check of its value (:meth:`RegRemove.valueStartsWith`), or ``None`` for every value
+        )doc"))
+       .def_static("mergedSkeletonSlotsFor", &AGRC::WWMIFixer::mergedSkeletonSlotsFor, py::arg("bones"), py::doc(R"doc(
+The size of a merged skeleton for 'bones' bones, in float4 slots: three a bone, rounded up to WWMI Tools' steps
+(:attr:`WWMINames.MergedSkeletonStep`)
+
+Parameters
+----------
+bones: :class:`int`
+    The bones, eg. the target's :meth:`ModType.getMergedBoneCount`
+
+Returns
+-------
+:class:`int`
+    The slots
         )doc"));
 }

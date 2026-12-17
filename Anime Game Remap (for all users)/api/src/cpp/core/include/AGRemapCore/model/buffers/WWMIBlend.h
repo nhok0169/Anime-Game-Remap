@@ -127,8 +127,11 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             What :cpp:func:`writeRemap` reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the
-             inputs a fix decides for one mod, handed to :cpp:member:`VGRemapBlendReplace::remapInputs`
+             What a WWMI blend remap reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the
+             inputs a fix decides for one mod, handed to :cpp:member:`VGRemapBlendReplace::remapInputs`. With remap files
+             (a target past 256 bones) the blend is remapped by :cpp:func:`writeRemap`; with none (empty
+             :cpp:member:`files`), by :cpp:func:`remapThroughVertexVG` where the mod has its own
+             ``BlendRemapVertexVG.buf``, else by :cpp:func:`liftLegacy` where it has a :cpp:member:`legacy` lift
              @endrst
              */
             struct RemapInputs {
@@ -148,7 +151,8 @@ namespace AGRemapCore {
                 VGRemap row;
 
                 /**
-                 * @brief The remap's three buffers, each relative to the ``.ini`` file -- as the fix's `sections`_ name them
+                 * @brief The remap's three buffers, each relative to the ``.ini`` file -- as the fix's `sections`_ name them --
+                 *     or all ``""`` for a target the fix writes no blend remap for
                  */
                 RemapFiles files;
 

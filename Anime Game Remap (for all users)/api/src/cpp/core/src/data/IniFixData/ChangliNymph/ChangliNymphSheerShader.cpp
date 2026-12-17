@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader changliNymphSheerShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode changliNymphSheerShader() {
+        GameShaderCode shader;
         shader.name = "ChangliNymphSheer";
 
         shader.ps += R"hlsl(// ChangliNymph's sheer dress pass, d5572b1cbbba07a4 (its COLOR0 input, 0 on every dress vertex, made a constant: Changli's vertex shader passes none) -- decompiled by 3DMigoto

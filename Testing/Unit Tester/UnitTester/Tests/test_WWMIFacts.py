@@ -1,4 +1,7 @@
+import os
+import shutil
 import sys
+import tempfile
 
 from .baseUnitTest import BaseUnitTest
 from ..src.Config import Configs
@@ -129,6 +132,47 @@ class WWMIFactsTest(BaseUnitTest):
         self.assertTrue(collect.linked)
         collect.linked = False
         self.assertFalse(FRB.GraphCollect({}).linked)
+
+    def test_graphCollect_linked_readsTheKeysOnlyALinkedFileWrites(self):
+        # a Sanhua mod whose component 0 binds one texture, and a linked file (it names the same resource file) that binds
+        # another on the same draw through a key the mod never writes: a linked collect of every key finds that key's row,
+        # from a parser built in Python
+        K, sanhua = FRB.IniKeywords, self.modType("Sanhua")
+        vb0, first = sanhua.hashes.get(["Sanhua", K.Vb0], None, False), str(sanhua.indices.get(["Sanhua", "", "component0"], None, False))
+        root = tempfile.mkdtemp(prefix = "AGRemapLinkedCollect")
+        files = {"mod.ini": f"[TextureOverrideComponent0]\nhash = {vb0}\nmatch_first_index = {first}\n$\\WWMIv1\\vg_offset = 0\n"
+                            "ps-t0 = ResourceA\ndrawindexed = 3, 0, 0\n\n[ResourceA]\nfilename = a.dds\n",
+                 "cloak.ini": f"[TextureOverrideCloak]\nhash = {vb0}\nmatch_first_index = {first}\nrun = CommandListCloak\n\n"
+                              "[CommandListCloak]\nResource\\RabbitFX\\Diffuse = ref ResourceCloak\n\n"
+                              "[ResourceCloak]\nfilename = cloak.dds\n\n[ResourceA]\nfilename = a.dds\n"}
+        rows = {}
+
+        def makeParser(iniFile, modTypeId):
+            classifier = FRB.WWMISectionClassifier.buildDefaultClassifier(sanhua, None, roles = [])
+            parser = FRB.WWMIParser(iniFile, modObjs = classifier.objects, objTargetFuncs = [classifier], disjointModObjs = False,
+                                    modTypeId = modTypeId, keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount}, commandEdits = [
+                FRB.GraphCollect({(0, "", "component0"): lambda key: True}, into = "linked", linked = True)])
+            return parser
+
+        def makeFixer(parser, toModName, modTypeId):
+            if os.path.basename(parser.iniFile.file) == "mod.ini":
+                rows["linked"] = [(r.key, r.value.strip(), os.path.basename(r.iniFile.file)) for r in parser.parseData.collected("linked")]
+            return FRB.MigotoFixer(parser, graphGroupEdits = [], modsToFix = [toModName])
+
+        try:
+            for name, text in files.items():
+                with open(os.path.join(root, name), "w", encoding = "utf-8") as f:
+                    f.write(text)
+            FRB.CppStrategyOverrides.setParser("Sanhua", makeParser)
+            FRB.CppStrategyOverrides.setFixer("Sanhua", "SanhuaExorcist", makeFixer)
+            FRB.RemapService(path = root, keepBackups = False, downloadMode = FRB.DownloadMode.Disabled,
+                             fromModTypeIds = {sanhua.modTypeId}, toModTypeIds = {self.modType("SanhuaExorcist").modTypeId}).fix()
+        finally:
+            FRB.CppStrategyOverrides.clear()
+            shutil.rmtree(root, ignore_errors = True)
+
+        self.assertIn(("Resource\\RabbitFX\\Diffuse", "ref ResourceCloak", "cloak.ini"), rows.get("linked", []))
+        self.assertFalse([row for row in rows.get("linked", []) if row[2] == "mod.ini"])     # the edited file's own rows are not linked rows
 
     def test_fileEdits_filesVariable(self):
         create = FRB.FileAddCreate((0, "", "x"), files = "made")

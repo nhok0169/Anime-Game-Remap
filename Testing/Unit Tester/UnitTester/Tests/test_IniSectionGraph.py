@@ -250,11 +250,11 @@ class IniSectionGraphTest(BaseUnitTest):
 
     # ========= uncoveredWhere / usedWhere ======================================
     # A .ini of no game: `bind = yes` covers, `bind = no` replaces without covering, `use` reads at its line and `mark`
-    # at the end of the walk
+    # at the end of the walk, and `skip` stops the read at the end where it runs
 
     @staticmethod
     def useOf(key, value):
-        return {"use": FRB.LineUse.Here, "mark": FRB.LineUse.AtEnd}.get(key, FRB.LineUse.Unused)
+        return {"use": FRB.LineUse.Here, "mark": FRB.LineUse.AtEnd, "skip": FRB.LineUse.Skip}.get(key, FRB.LineUse.Unused)
 
     @staticmethod
     def bindingOf(key, value):
@@ -311,6 +311,23 @@ class IniSectionGraphTest(BaseUnitTest):
         self.assertTrue(used.isSatisfiable())
         self.assertTrue((~used).isSatisfiable())
 
+    def test_usedWhere_skip_noReadAtTheEndWhereItRuns(self):
+        # a skip anywhere in the walk -- before or after the read it cancels
+        self.assertFalse(self.makeGraph({"a": [{"skip": "", "mark": ""}]}, "a").usedWhere(self.useOf).isSatisfiable())
+        self.assertFalse(self.makeGraph({"a": [{"mark": ""}, {"skip": ""}]}, "a").usedWhere(self.useOf).isSatisfiable())
+
+        # ...and only in the states it runs in
+        used = self.makeGraph({"a": [{"mark": ""}, "if $x == 1", {"skip": ""}, "endif"]}, "a").usedWhere(self.useOf)
+        self.assertTrue(used.isSatisfiable())
+        self.assertTrue((~used).isSatisfiable())
+
+    def test_usedWhere_skip_drawsAtTheLineStillRead(self):
+        self.assertTrue(self.makeGraph({"a": [{"skip": "", "use": ""}]}, "a").usedWhere(self.useOf).isSatisfiable())
+
+    def test_uncoveredWhere_skip_noEndIfUnused(self):
+        sections = {"a": ["if $x == 1", {"bind": "yes"}, "endif", {"skip": ""}]}
+        self.assertTrue(self.covered(sections, endIfUnused = True))
+
     def test_drawUse_aDrawHere_anIbAtTheEnd_anIbNullNothing(self):
         use = FRB.IniSectionGraph.drawUse
         self.assertEqual(use(" DrawIndexed ", "auto"), FRB.LineUse.Here)
@@ -318,6 +335,8 @@ class IniSectionGraphTest(BaseUnitTest):
         self.assertEqual(use("ib", "ResourceBodyIB"), FRB.LineUse.AtEnd)
         self.assertEqual(use("ib", " NULL "), FRB.LineUse.Unused)
         self.assertEqual(use("ps-t0", "ResourceBodyDiffuse"), FRB.LineUse.Unused)
+        self.assertEqual(use(" Handling ", " SKIP "), FRB.LineUse.Skip)
+        self.assertEqual(use("handling", "abort"), FRB.LineUse.Unused)
 
     def test_drawUse_everyDrawCommandIsADraw_andNothingElse(self):
         self.assertEqual(FRB.IniKeywords.DrawCommands, ["draw", "drawauto", "drawindexed", "drawinstanced", "drawindexedinstanced",

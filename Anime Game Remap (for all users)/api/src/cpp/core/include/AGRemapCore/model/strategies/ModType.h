@@ -19,6 +19,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <unordered_set>
@@ -582,7 +583,8 @@ namespace AGRemapCore {
              * @brief
              @rst
              The names of a draw slot's passes of one kind (#drawPasses), in order: ``main``, ``main2``, ... or ``other``,
-             ``other2``, ... -- every pass with a row
+             ``other2``, ... -- every pass of the kind the slot's rows at that version (#getDrawPass) name, a gap
+             included (``other2`` with no ``other``)
              @endrst
              *
              * @param component The draw slot, eg. ``component3``
@@ -632,13 +634,18 @@ namespace AGRemapCore {
              ``<pass>.ps`` (its pixel shader), ``<pass>.tags`` (each vertex shader's ``filter_index``) or
              ``<pass>.<register>`` (the texture its draw binds there) -- #getDrawPassNames, #getDrawPassShaders and
              #getDrawPassTags read the lists typed
+
+             A slot's rows are read as ONE list per version: the newest version at or below the one wanted that has
+             any row of the slot holds the slot's whole pass list. A pass it does not list is gone at that version,
+             even where an older version has it -- so a version that moves one pass restates the others.
              @endrst
              *
              * @param component The draw slot, eg. ``component3``
              * @param type The pass and what is read of it, eg. ``main``, ``other.ps``
-             * @param version The game version wanted -- the newest row at or below it; ``std::nullopt`` for the latest
+             * @param version The game version wanted -- the slot's rows at the newest version at or below it that has
+             *     any (its oldest when every one is newer); ``std::nullopt`` for the latest
              *
-             * @return The value, or ``std::nullopt`` when the mod has no such row
+             * @return The value, or ``std::nullopt`` when the slot's rows at that version have no such row
              */
             std::optional<std::string> getDrawPass(const std::string& component, const std::string& type,
                                                    const std::optional<Version>& version = std::nullopt) const;
@@ -648,6 +655,11 @@ namespace AGRemapCore {
              @rst
              The register the mod's own draw of a slot binds a texture role at (#textureRegisters) -- else the game's
              default for the role, the row named after the mod's game (:cpp:func:`GameTypeIdTools::getName`)
+
+             A slot pass's rows are read as ONE layout per version, as #getDrawPass reads a slot's passes: the newest
+             version at or below the one wanted that has any row of the pass (its ``<role>`` and ``<role>@rabbitfx``
+             rows for the main pass, its ``<role>@<pass>`` rows for another) holds the pass's whole layout, so a role
+             that version does not list is not bound on that pass there
              @endrst
              *
              * @param component The draw slot, eg. ``component3``
@@ -844,6 +856,30 @@ namespace AGRemapCore {
             std::map<std::string, std::string> getTextureKinds(const std::optional<Version>& version = std::nullopt) const;
 
             /**
+             * @brief
+             @rst
+             The row 'getter' answers for 'args', or an error naming the row it lacks (``std::out_of_range``) -- for a table
+             a fix cannot do without. The C++ side of each getter's ``required`` argument in Python
+             @endrst
+             *
+             * @param getter The getter, eg. ``&ModType::getTextureRegister``
+             * @param getterName The getter's name, for the error
+             * @param args The getter's arguments
+             *
+             * @return The row
+             */
+            template <typename R, typename... P, typename... A>
+            R required(std::optional<R> (ModType::*getter)(P...) const, const std::string& getterName, const A&... args) const {
+                std::optional<R> result = (this->*getter)(args...);
+                if (!result.has_value()) {
+                    std::string what;
+                    ((what += (what.empty() ? "" : ", ") + describeArg(args)), ...);
+                    throw std::out_of_range(name + " has no " + getterName + " row for (" + what + ")");
+                }
+                return std::move(*result);
+            }
+
+            /**
              * @brief The help text describing this mod type, as the CLI prints it
              *
              * @return The help text
@@ -886,6 +922,16 @@ namespace AGRemapCore {
             Ranges<long long> getHashRanges(const IfContentPartColouring<std::string, std::string>& partColours,
                                              const std::optional<Version>& version = std::nullopt,
                                              const std::vector<std::optional<std::string>>& nonVersionVals = {}) const;
+
+        private:
+            // what a getter's argument says about the row it looked for, for #required's error
+            static std::string describeArg(const char* value) { return value; }
+            static std::string describeArg(const std::string& value) { return value; }
+            static std::string describeArg(const std::optional<std::string>& value) { return value.value_or(""); }
+            static std::string describeArg(const Version& value) { return value.toString(); }
+            static std::string describeArg(const std::optional<Version>& value) { return value.has_value() ? value->toString() : "the newest version"; }
+            template <typename T>
+            static std::string describeArg(const T&) { return "..."; }
     };
 }
 

@@ -647,6 +647,23 @@ namespace AGRemapCore {
                 searched.insert(named->second.begin(), named->second.end());
             }
 
+            // a linked collect matches the keys each LINKED file writes, which the edited file need not have
+            if (linked) {
+                if (!this->linkedGraphs || !match) {
+                    continue;
+                }
+                for (const auto& entry : this->linkedGraphs(graphId.modObj)) {
+                    for (const K& key : matchedKeysOf(entry.second, match, searched)) {
+                        const std::size_t first = rows_.size();
+                        collectGraph(entry.second, graphId, key);
+                        for (std::size_t i = first; i < rows_.size(); ++i) {
+                            rows_[i].iniFile = entry.first;
+                        }
+                    }
+                }
+                continue;
+            }
+
             for (const K& key : matchedKeys(graphGroups, graphId, match, std::move(searched))) {
                 collectKey(graphGroups, graphId, key);
             }
@@ -657,9 +674,14 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::vector<K> GraphCollect<K, V, KeyHash, KeyEqual>::matchedKeys(GraphGroups& graphGroups, const GraphId& graphId,
                                                                       const KeyMatch& match, KeySet searched) const {
+        return matchedKeysOf(match ? Base::getGraph(graphGroups, graphId, false) : nullptr, match, std::move(searched));
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    std::vector<K> GraphCollect<K, V, KeyHash, KeyEqual>::matchedKeysOf(Graph* graph, const KeyMatch& match, KeySet searched) {
         std::vector<K> matched;
-        Graph* graph = match ? Base::getGraph(graphGroups, graphId, false) : nullptr;
-        if (graph == nullptr) {
+        if (graph == nullptr || !match) {
             return matched;
         }
 

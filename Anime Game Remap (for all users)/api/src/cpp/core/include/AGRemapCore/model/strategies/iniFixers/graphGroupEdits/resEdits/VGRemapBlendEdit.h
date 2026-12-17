@@ -192,10 +192,12 @@ namespace AGRemapCore {
              * @brief
              @rst
              A variable of the list this edit runs in (:cpp:member:`BaseResEdit::runVariables`) holding a
-             :cpp:struct:`WWMIBlend::RemapInputs`: the blend is then remapped by :cpp:func:`WWMIBlend::writeRemap` over
-             them, in place of \ref fixFunc -- the WWMI blend remap of a target past 256 bones, its inputs decided by a step
-             of the list for the mod being fixed. A variable that does not exist, or holds something else, leaves \ref
-             fixFunc. **Default**: empty
+             :cpp:struct:`WWMIBlend::RemapInputs`: the blend is then remapped over them, in place of \ref fixFunc -- by
+             :cpp:func:`WWMIBlend::writeRemap` (the blend remap of a target past 256 bones) where they name remap files, else by
+             :cpp:func:`WWMIBlend::remapThroughVertexVG` where the mod has its own ``BlendRemapVertexVG.buf``, else by
+             :cpp:func:`WWMIBlend::liftLegacy` where they carry a legacy lift -- the inputs decided by a step of the list for
+             the mod being fixed. A variable that does not exist, holds something else, or asks for none of the three leaves
+             \ref fixFunc. **Default**: empty
              @endrst
              */
             std::string remapInputs;

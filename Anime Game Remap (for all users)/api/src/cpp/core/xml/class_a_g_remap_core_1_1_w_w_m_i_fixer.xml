@@ -4,6 +4,7 @@
     <compoundname>AGRemapCore::WWMIFixer</compoundname>
     <basecompoundref refid="class_a_g_remap_core_1_1_template_fixer" prot="public" virt="non-virtual">AGRemapCore::TemplateFixer</basecompoundref>
     <includes refid="_w_w_m_i_fixer_8h" local="no">WWMIFixer.h</includes>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_1_1_reg_removal" prot="public">AGRemapCore::WWMIFixer::RegRemoval</innerclass>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_fixer_1a9d99350b036359f7b5b0483eba0144e2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -88,7 +89,7 @@ each tag once -- or, &apos;off&apos;, that it is none of them: ``vs != &lt;tag&g
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="2569" column="32" bodyfile="src/data/IniFixData/WWMIFixerConfigs.cpp" bodystart="1006" bodyend="1025"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="84" column="32" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="28" bodyend="47"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_fixer_1aaacf63d4cd41b02c56cf92985351b674" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -136,11 +137,11 @@ shader -- the shader&apos;s first place, its last tag
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="2585" column="32" bodyfile="src/data/IniFixData/WWMIFixerConfigs.cpp" bodystart="1028" bodyend="1049"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="100" column="32" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="50" bodyend="71"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_fixer_1a95596dfa4a1882deb2d08ad1d6a4b90e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_reg_removal" kindref="compound">WWMIFixerConfig::RegRemoval</ref> &gt;</type>
-        <definition>std::vector&lt; WWMIFixerConfig::RegRemoval &gt; AGRemapCore::WWMIFixer::removedLines</definition>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_fixer_1abb011458c822b28b7312590689841346" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_1_1_reg_removal" kindref="compound">RegRemoval</ref> &gt;</type>
+        <definition>std::vector&lt; WWMIFixer::RegRemoval &gt; AGRemapCore::WWMIFixer::removedLines</definition>
         <argsstring>()</argsstring>
         <name>removedLines</name>
         <qualifiedname>AGRemapCore::WWMIFixer::removedLines</qualifiedname>
@@ -149,8 +150,9 @@ shader -- the shader&apos;s first place, its last tag
         <detaileddescription>
 <para><verbatim>embed:rst 
 The lines a remapped section drops: the three ``Resource{BlendBuffer,MergedSkeleton,ExtraMergedSkeleton}Override = ref ...``
-of a source past 256 bones (:cpp:func:`WWMIFixerConfig::gameRemovedRegs` without RabbitFX&apos;s), and the mod&apos;s own
-merge list and merged-skeleton bindings (:cpp:member:`WWMIFixerConfig::remappedSkeletonRemovals`)
+of a source past 256 bones -- which point the draw at WWMI&apos;s blend remap of the SOURCE, the inverse of the fix --
+and the mod&apos;s own merge list (:cpp:member:`WWMINames::MergeSkeletonList`) and merged-skeleton bindings, which the
+fix&apos;s merged skeleton replaces
 </verbatim></para>
 <para><simplesect kind="return"><para>The lines, each a key and the start of the value it is dropped for (empty: every value) </para>
 </simplesect>
@@ -158,7 +160,41 @@ merge list and merged-skeleton bindings (:cpp:member:`WWMIFixerConfig::remappedS
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="2598" column="32" bodyfile="src/data/IniFixData/WWMIFixerConfigs.cpp" bodystart="1052" bodyend="1062"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="114" column="32" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="74" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_fixer_1a40512c5cd1dab8df7aa66e18d50c6d4d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int AGRemapCore::WWMIFixer::mergedSkeletonSlotsFor</definition>
+        <argsstring>(long long bones)</argsstring>
+        <name>mergedSkeletonSlotsFor</name>
+        <qualifiedname>AGRemapCore::WWMIFixer::mergedSkeletonSlotsFor</qualifiedname>
+        <param>
+          <type>long long</type>
+          <declname>bones</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The size of a merged skeleton for &apos;bones&apos; bones, in float4 slots: three a bone, rounded up to WWMI Tools&apos; steps
+(:cpp:member:`WWMINames::MergedSkeletonStep`)
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bones</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The bones, eg. the target&apos;s :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_mod_type_1a6258cbc93ea30bb6942f611c47e26be8" kindref="member">ModType::getMergedBoneCount</ref></computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The slots </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="127" column="24" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="92" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a28073233bd25ad257e68b5e8878d9404" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -372,7 +408,7 @@ The parser that read the ``.ini`` file -- **borrowed**, nullable. Its
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="2551" column="13" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="47" bodyend="52"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="43" column="13" bodyfile="src/data/IniFixData/TemplateFixer.cpp" bodystart="47" bodyend="52"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_fixer_1a94dea6ebb916551710b5a02c9ab0e148" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -389,7 +425,7 @@ The parser that read the ``.ini`` file -- **borrowed**, nullable. Its
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="2551" column="13"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="43" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_fixer_1a05aec703fea29a46c471bdd8c9d54905" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -767,8 +803,7 @@ then no way to turn a `section`_ into text at all :raw-html:`&lt;br /&gt;` :raw-
 
 Virtual so a fixer can see what its own edits actually produced: a graph edit that
 cannot reach a line adds and rewrites nothing and says nothing about it, and the text
-is the only place that shows it (:cpp:func:`makeWWMIFixer`&apos;s fixer checks every
-remapped section against what it meant to write here)
+is the only place that shows it
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -783,7 +818,7 @@ remapped section against what it meant to write here)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="481" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="480" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a5bd68b41f642f8c6542a91924fa913fa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::string</type>
@@ -843,7 +878,7 @@ Where that group will be written, or ``std::nullopt`` when there is nowhere -- s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="510" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="509" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a45c153328f19eefcb37fe2e777af2a43" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -882,7 +917,7 @@ more than one target to tell apart. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="529" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="528" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a97c974fb5766766c570c7f9e22d44d91" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -926,7 +961,7 @@ only the remap. Empty until #graphGroups has been built
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="564" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="563" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a3531d8f2f7517bb6ca2bada43499ded1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -951,7 +986,7 @@ been built
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="580" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="579" column="32"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -1435,7 +1470,7 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="626" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="626" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="625" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="625" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1ae3567ebaba5e32cd8e1e8b831dbb1f01" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; tsl::ordered_map&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1aed58693ab27558efde3399d14e991598" kindref="member">ModObjHash</ref> &gt; &gt;</type>
@@ -1461,7 +1496,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="643" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="643" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="642" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="642" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a5eb975921d9c3c346ca0b4db94793ec9" prot="protected" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" kindref="member">FixTargets</ref></type>
@@ -1476,7 +1511,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="648" column="24" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="648" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="647" column="24" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="647" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a85aadd3e37f5dfb785e158dec760ed6f" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1491,7 +1526,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="653" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="653" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="652" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="652" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -1607,7 +1642,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="656" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="656" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="655" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="655" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a679d8d279e4babc9e42cd1e04ce7d230" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
@@ -1621,7 +1656,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="657" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="657" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="656" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="656" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -2165,7 +2200,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="613" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="612" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a4270e49bf6a83fe5c20f20a5fa217161" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a683175c8f8614eb771da90434e562035" kindref="member">FixResult</ref></type>
@@ -2207,7 +2242,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="615" column="23"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="614" column="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-func">
@@ -2671,7 +2706,7 @@ every rule is a step of the list it runs
         <label>BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="2549" column="5" bodyfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" bodystart="2549" bodyend="2599"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="41" column="5" bodyfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" bodystart="41" bodyend="128"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a40840bf4a5084d9627dbc1e3339af2b5" prot="protected" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>addFixSection</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a309f89fb45809aefea88b8e5d0a321dd" prot="protected" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>addFixSection</name></member>
@@ -2738,6 +2773,7 @@ every rule is a step of the list it runs
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a9f433572c198e34e87fc80019f587dcf" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>list</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a32e5c6f80b1f53b4d0f84e0037dfccda" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>listRewritten_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a07c7c4ede1aa254dc6d00f072fcdf254" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>makeSection</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_fixer_1a40512c5cd1dab8df7aa66e18d50c6d4d" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>mergedSkeletonSlotsFor</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a3cd1b75e59fd02aa320b2e0f470e180e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>MigotoFixer</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>ModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_fixer_1aed58693ab27558efde3399d14e991598" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>ModObjHash</name></member>
@@ -2753,7 +2789,7 @@ every rule is a step of the list it runs
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a5176870bd4dda8149672a951d4f43538" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>RemapName</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a0f1b0b58b25332e9604212798c9124c2" prot="protected" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>remapName</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a8f1387e3e521c1000eb9a27ad55b2b23" prot="protected" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>remapRename</name></member>
-      <member refid="class_a_g_remap_core_1_1_w_w_m_i_fixer_1a95596dfa4a1882deb2d08ad1d6a4b90e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>removedLines</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_fixer_1abb011458c822b28b7312590689841346" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>removedLines</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a0be54ceaeea2db488acaacb8276373e9" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>removeEveryGroup_</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1abc519cdfca46f216ac70a29338566804" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>RenameWrap</name></member>
       <member refid="class_a_g_remap_core_1_1_template_fixer_1a30973bbecb9f85387f64cbc42db7329a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer</scope><name>renderSection</name></member>

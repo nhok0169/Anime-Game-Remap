@@ -253,16 +253,22 @@ namespace AGRemapCore {
                     }
                 }
 
+                // an empty entry writes nothing: a cycle's blank step (`0,1,`) leaves the variable as it is, and a line with no
+                // value (`$x` alone, or `$x =`) is one 3DMigoto ignores
                 std::set<long long>& written = values[var];
                 std::size_t start = 0;
                 while (true) {
                     const std::size_t comma = value.find(',', start);
+                    const std::string entry = value.substr(start, comma == std::string::npos ? std::string::npos : comma - start);
                     long long v = 0;
-                    if (!literal(value.substr(start, comma == std::string::npos ? std::string::npos : comma - start), v)) {
+                    if (StringTools::strip(entry).empty()) {
+                        // nothing written at this step
+                    } else if (!literal(entry, v)) {
                         unconstrained.insert(var);
                         return;
+                    } else {
+                        written.insert(v);
                     }
-                    written.insert(v);
                     if (comma == std::string::npos) {
                         break;
                     }

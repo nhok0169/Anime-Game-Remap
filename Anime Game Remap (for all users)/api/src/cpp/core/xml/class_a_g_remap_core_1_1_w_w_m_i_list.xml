@@ -1,0 +1,451 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_w_w_m_i_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::WWMIList</compoundname>
+    <includes refid="_w_w_m_i_list_8h" local="no">WWMIList.h</includes>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_role" prot="public">AGRemapCore::WWMIList::Role</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_main_list" prot="public">AGRemapCore::WWMIList::MainList</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_created" prot="public">AGRemapCore::WWMIList::Created</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_reroute" prot="public">AGRemapCore::WWMIList::Reroute</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" prot="public">AGRemapCore::WWMIList::Table</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names" prot="public">AGRemapCore::WWMIList::Names</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run" prot="public">AGRemapCore::WWMIList::ParserRun</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run" prot="public">AGRemapCore::WWMIList::FixerRun</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_hooks" prot="public">AGRemapCore::WWMIList::FixerHooks</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" prot="public">AGRemapCore::WWMIList::Own</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a1ce398dc63ea1f3de4a18bf62a92b8f4" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit" kindref="compound">BaseIniGraphGroupEdit</ref>&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Step = BaseIniGraphGroupEdit&lt;std::string, std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>Step</name>
+        <qualifiedname>AGRemapCore::WWMIList::Step</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="55" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a1a6013fc3b6efcca6256ec091d5187c9" prot="public" static="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1ce398dc63ea1f3de4a18bf62a92b8f4" kindref="member">Step</ref> * &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Steps = std::vector&lt;Step*&gt;</definition>
+        <argsstring></argsstring>
+        <name>Steps</name>
+        <qualifiedname>AGRemapCore::WWMIList::Steps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="56" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" kindref="member">Step::ModObj</ref></type>
+        <definition>using AGRemapCore::WWMIList::ModObj = Step::ModObj</definition>
+        <argsstring></argsstring>
+        <name>ModObj</name>
+        <qualifiedname>AGRemapCore::WWMIList::ModObj</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="57" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a6128893b6281fedea5fac464bac9697c" prot="public" static="no">
+        <type>Step::GraphId</type>
+        <definition>using AGRemapCore::WWMIList::GraphId = Step::GraphId</definition>
+        <argsstring></argsstring>
+        <name>GraphId</name>
+        <qualifiedname>AGRemapCore::WWMIList::GraphId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="58" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1acf9a0dc5ecdbbbbab8022204c8a0ba20" prot="public" static="no">
+        <type><ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Row = GraphCollectRow&lt;std::string, std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>Row</name>
+        <qualifiedname>AGRemapCore::WWMIList::Row</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="59" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a0c383d36ac4f09c78312909940a70283" prot="public" static="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1acf9a0dc5ecdbbbbab8022204c8a0ba20" kindref="member">Row</ref> &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Rows = std::vector&lt;Row&gt;</definition>
+        <argsstring></argsstring>
+        <name>Rows</name>
+        <qualifiedname>AGRemapCore::WWMIList::Rows</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="60" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" prot="public" static="no">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Pair = std::pair&lt;std::string, std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>Pair</name>
+        <qualifiedname>AGRemapCore::WWMIList::Pair</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="61" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a893008014c691686f2deea72d247741f" prot="public" static="no">
+        <type>std::set&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref> &gt;</type>
+        <definition>using AGRemapCore::WWMIList::ObjSet = std::set&lt;ModObj&gt;</definition>
+        <argsstring></argsstring>
+        <name>ObjSet</name>
+        <qualifiedname>AGRemapCore::WWMIList::ObjSet</qualifiedname>
+        <briefdescription>
+<para>merged&apos;s kin: drawing, undrawn, drawn </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="64" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a26985ba251c07f4f001e92282162d8f2" prot="public" static="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Draws = std::map&lt;ModObj, std::vector&lt;std::string&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Draws</name>
+        <qualifiedname>AGRemapCore::WWMIList::Draws</qualifiedname>
+        <briefdescription>
+<para>each component&apos;s own draws </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="65" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a880b8f25e97cc00add1b922eb81bbdca" prot="public" static="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref>, std::set&lt; std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Roots = std::map&lt;ModObj, std::set&lt;std::string&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Roots</name>
+        <qualifiedname>AGRemapCore::WWMIList::Roots</qualifiedname>
+        <briefdescription>
+<para>each component&apos;s root sections </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="66" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1aac96253f6aa46a1b30669518201ac59e" prot="public" static="no">
+        <type>std::map&lt; std::string, std::vector&lt; std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::ByComponent = std::map&lt;std::string, std::vector&lt;std::string&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>ByComponent</name>
+        <qualifiedname>AGRemapCore::WWMIList::ByComponent</qualifiedname>
+        <briefdescription>
+<para>texKeys, late </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="67" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a444589d48174c653237d91393c07df83" prot="public" static="no">
+        <type>std::map&lt; std::string, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" kindref="member">Pair</ref> &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::SourceRegs = std::map&lt;std::string, std::vector&lt;Pair&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>SourceRegs</name>
+        <qualifiedname>AGRemapCore::WWMIList::SourceRegs</qualifiedname>
+        <briefdescription>
+<para>component -&gt; (register, role), in order </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="68" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a677ef18bb6efc3df51fb1578f9a2f980" prot="public" static="no">
+        <type>std::map&lt; std::string, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" kindref="member">Pair</ref> &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::PassTags = std::map&lt;std::string, std::vector&lt;Pair&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>PassTags</name>
+        <qualifiedname>AGRemapCore::WWMIList::PassTags</qualifiedname>
+        <briefdescription>
+<para>component -&gt; (stage, tag) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="69" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a8b68a64d40f1d85f438f486f2e97caa1" prot="public" static="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref>, std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Where = std::map&lt;ModObj, std::optional&lt;Z3Predicate&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Where</name>
+        <qualifiedname>AGRemapCore::WWMIList::Where</qualifiedname>
+        <briefdescription>
+<para>drawnWhere </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="70" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a2c4f5314ebcacc7afb6da449e4261177" prot="public" static="no">
+        <type>std::map&lt; std::string, std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Starts = std::map&lt;std::string, std::optional&lt;Z3Predicate&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Starts</name>
+        <qualifiedname>AGRemapCore::WWMIList::Starts</qualifiedname>
+        <briefdescription>
+<para>a linked file -&gt; its starting values </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="71" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1aa229ea4e50e2b19ad037697dab25fc88" prot="public" static="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" kindref="member">Pair</ref>, std::string &gt;</type>
+        <definition>using AGRemapCore::WWMIList::LinkedFiles = std::map&lt;Pair, std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>LinkedFiles</name>
+        <qualifiedname>AGRemapCore::WWMIList::LinkedFiles</qualifiedname>
+        <briefdescription>
+<para>(component, role) -&gt; file </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="72" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a0063a5a41d392ca2302a5d110c91ade5" prot="public" static="no">
+        <type>std::vector&lt; std::tuple&lt; std::string, std::string, std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Identified = std::vector&lt;std::tuple&lt;std::string, std::string, std::optional&lt;Z3Predicate&gt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Identified</name>
+        <qualifiedname>AGRemapCore::WWMIList::Identified</qualifiedname>
+        <briefdescription>
+<para>(role, resource, condition) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="73" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a5020e8f09e7e59834818225236d88332" prot="public" static="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" kindref="member">Pair</ref>, <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a0c383d36ac4f09c78312909940a70283" kindref="member">Rows</ref> &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Bindings = std::map&lt;Pair, Rows&gt;</definition>
+        <argsstring></argsstring>
+        <name>Bindings</name>
+        <qualifiedname>AGRemapCore::WWMIList::Bindings</qualifiedname>
+        <briefdescription>
+<para>(component, role) -&gt; rows </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="74" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a4678f5ca7bb986928840ca1e06cf6a57" prot="public" static="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" kindref="member">Pair</ref>, std::set&lt; std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::FlatLines = std::map&lt;Pair, std::set&lt;std::string&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>FlatLines</name>
+        <qualifiedname>AGRemapCore::WWMIList::FlatLines</qualifiedname>
+        <briefdescription>
+<para>(component, register) -&gt; flat values </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="75" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a32b4e2f2b2205569101ccda549bce85c" prot="public" static="no">
+        <type>std::set&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" kindref="member">Pair</ref> &gt;</type>
+        <definition>using AGRemapCore::WWMIList::PairSet = std::set&lt;Pair&gt;</definition>
+        <argsstring></argsstring>
+        <name>PairSet</name>
+        <qualifiedname>AGRemapCore::WWMIList::PairSet</qualifiedname>
+        <briefdescription>
+<para>flatLeft </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="76" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1aaf0cd9a3b107a61a6d3bcc5aeb7c3247" prot="public" static="no">
+        <type>std::vector&lt; std::tuple&lt; std::string, std::string, std::string, std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::LineRegs = std::vector&lt;std::tuple&lt;std::string, std::string, std::string, std::string&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>LineRegs</name>
+        <qualifiedname>AGRemapCore::WWMIList::LineRegs</qualifiedname>
+        <briefdescription>
+<para>(section, kind, register, role) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="77" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a303248afed53db223566ac711742b9a1" prot="public" static="no">
+        <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" kindref="member">Pair</ref>, <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a0c383d36ac4f09c78312909940a70283" kindref="member">Rows</ref> &gt;</type>
+        <definition>using AGRemapCore::WWMIList::ListLines = std::map&lt;Pair, Rows&gt;</definition>
+        <argsstring></argsstring>
+        <name>ListLines</name>
+        <qualifiedname>AGRemapCore::WWMIList::ListLines</qualifiedname>
+        <briefdescription>
+<para>(section, kind) -&gt; its lines </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="78" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename V</type>
+          </param>
+        </templateparamlist>
+        <type>std::vector&lt; std::pair&lt; std::string, V &gt; &gt;</type>
+        <definition>using AGRemapCore::WWMIList::Ordered = std::vector&lt;std::pair&lt;std::string, V&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>Ordered</name>
+        <qualifiedname>AGRemapCore::WWMIList::Ordered</qualifiedname>
+        <briefdescription>
+<para>a table keyed in its written order </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="128" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="128" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_list_1a16a8f9f568c8ee3f7cf7964b21b04b2d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::WWMIList::parser</definition>
+        <argsstring>(Table table, Own own={})</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::WWMIList::parser</qualifiedname>
+        <param>
+          <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">Table</ref></type>
+          <declname>table</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">Own</ref></type>
+          <declname>own</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>The parser factory of &apos;table&apos; with &apos;own&apos;&apos;s steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="313" column="45" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="246" bodyend="867"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_list_1abcb44eada94e26e3642b68b4fda1b663" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::WWMIList::fixer</definition>
+        <argsstring>(Table table, Own own={})</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::WWMIList::fixer</qualifiedname>
+        <param>
+          <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">Table</ref></type>
+          <declname>table</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">Own</ref></type>
+          <declname>own</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>The fixer factory of &apos;table&apos; with &apos;own&apos;&apos;s steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="318" column="43" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="870" bodyend="1662"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+The fix of a Wuthering Waves (WWMI) pair as ONE parser list and ONE fixer list, written out once in
+``WWMIList.cpp``, over the pair&apos;s :cpp:struct:`Table`. Every pair runs the same shared steps; a rule only one
+pair has is a step of that pair&apos;s own (:cpp:struct:`Own`), inserted at one of the list&apos;s named places, never a
+switch in the shared list. Every hash, register, pass, shader and vertex group is read from the versioned asset
+tables at the run&apos;s versions. ``Tools/Misc/Prototypes/*ListTarget.py`` are the same lists in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="53" column="5" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="53" bodyend="319"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a5020e8f09e7e59834818225236d88332" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Bindings</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aac96253f6aa46a1b30669518201ac59e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>ByComponent</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a26985ba251c07f4f001e92282162d8f2" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Draws</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1abcb44eada94e26e3642b68b4fda1b663" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a4678f5ca7bb986928840ca1e06cf6a57" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>FlatLines</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a6128893b6281fedea5fac464bac9697c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>GraphId</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a0063a5a41d392ca2302a5d110c91ade5" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Identified</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aaf0cd9a3b107a61a6d3bcc5aeb7c3247" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>LineRegs</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa229ea4e50e2b19ad037697dab25fc88" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>LinkedFiles</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a303248afed53db223566ac711742b9a1" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>ListLines</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>ModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a893008014c691686f2deea72d247741f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>ObjSet</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Ordered</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa6d1d4d597a0919ba3fc174f77795edd" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Pair</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a32b4e2f2b2205569101ccda549bce85c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>PairSet</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a16a8f9f568c8ee3f7cf7964b21b04b2d" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a677ef18bb6efc3df51fb1578f9a2f980" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>PassTags</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a880b8f25e97cc00add1b922eb81bbdca" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Roots</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1acf9a0dc5ecdbbbbab8022204c8a0ba20" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Row</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a0c383d36ac4f09c78312909940a70283" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Rows</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a444589d48174c653237d91393c07df83" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>SourceRegs</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a2c4f5314ebcacc7afb6da449e4261177" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Starts</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1ce398dc63ea1f3de4a18bf62a92b8f4" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Step</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1a6013fc3b6efcca6256ec091d5187c9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Steps</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a8b68a64d40f1d85f438f486f2e97caa1" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList</scope><name>Where</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

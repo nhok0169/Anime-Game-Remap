@@ -137,8 +137,11 @@ reverse: :class:`str`
         .def_readwrite("reverse", &AGRC::WWMIBlend::RemapFiles::reverse, ":class:`str`: merged bone -> local id");
 
     py::class_<AGRC::WWMIBlend::RemapInputs>(wwmiBlend, "RemapInputs", R"doc(
-What :meth:`WWMIBlend.writeRemap` reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the inputs a fix
-decides for one mod, handed to :attr:`VGRemapBlendReplace.remapInputs`
+What a WWMI blend remap reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the inputs a fix decides
+for one mod, handed to :attr:`VGRemapBlendReplace.remapInputs`. With remap files (a target past 256 bones) the blend is
+remapped by :meth:`WWMIBlend.writeRemap`; with none (every path of :attr:`files` empty), by
+:meth:`WWMIBlend.remapThroughVertexVG` where the mod has its own ``BlendRemapVertexVG.buf``, else by :meth:`WWMIBlend.liftLegacy`
+where it has a :attr:`legacy` lift
 
 Parameters
 ----------
@@ -152,7 +155,8 @@ row: :class:`VGRemap`
     The vertex group remap
 
 files: :class:`WWMIBlend.RemapFiles`
-    The remap's three buffers, each relative to the ``.ini`` file -- as the fix's `sections`_ name them
+    The remap's three buffers, each relative to the ``.ini`` file -- as the fix's `sections`_ name them -- or all ``""`` for a
+    target the fix writes no blend remap for
 
 legacy: Optional[:class:`WWMIBlend.LegacyLift`]
     The mod's legacy lift, for a mod from before WWMI's merged skeleton. **Default**: ``None``

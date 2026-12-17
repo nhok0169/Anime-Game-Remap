@@ -562,6 +562,15 @@ namespace AGRemapCore {
             std::vector<K> matchedKeys(GraphGroups& graphGroups, const GraphId& graphId, const KeyMatch& match,
                                        KeySet searched = {}) const;
 
+            /**
+             * @brief The keys of 'graph' that 'match' accepts, in the order they first appear, leaving out the keys in 'searched'
+             *
+             * @param graph The graph searched, or ``nullptr`` for none
+             * @param match The test of a key's name
+             * @param searched The keys to leave out
+             */
+            static std::vector<K> matchedKeysOf(Graph* graph, const KeyMatch& match, KeySet searched);
+
         private:
             // The settings everyGroup copies per group
             struct GraphSettings {

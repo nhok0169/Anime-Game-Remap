@@ -436,7 +436,8 @@ Returns
 
         .def("getDrawPassNames", &AGRC::ModType::getDrawPassNames, py::arg("component"), py::arg("kind") = "main", py::arg("version") = py::none(), py::doc(R"doc(
 The names of a draw slot's passes of one kind (:attr:`drawPasses`), in order: ``main``, ``main2``, ... or ``other``,
-``other2``, ... -- every pass with a row
+``other2``, ... -- every pass of the kind the slot's rows at that version (:meth:`getDrawPass`) name, a gap included
+(``other2`` with no ``other``)
 
 Parameters
 ----------
@@ -576,6 +577,10 @@ List[:class:`SkeletonNumberingProbe.Numbering`]
              py::doc(R"doc(
 One of :attr:`drawPasses`' values for a draw slot
 
+A slot's rows are read as ONE list per version: the newest version at or below the one wanted that has any row of the
+slot holds the slot's whole pass list. A pass it does not list is gone at that version, even where an older version has
+it -- so a version that moves one pass restates the others.
+
 Parameters
 ----------
 component: :class:`str`
@@ -586,7 +591,9 @@ type: :class:`str`
     shader) or ``<pass>.tags`` (each vertex shader's ``filter_index``) -- eg. ``main``, ``other.ps``
 
 version: Optional[:class:`Version`]
-    The game version wanted -- the newest row at or below it :raw-html:`<br />` :raw-html:`<br />`
+    The game version wanted -- the slot's rows at the newest version at or below it that has any (its oldest when every
+    one is newer)
+    :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``, meaning the latest
 
@@ -599,13 +606,18 @@ required: :class:`bool`
 Returns
 -------
 Optional[:class:`str`]
-    The value, or ``None`` when the mod has no such row
+    The value, or ``None`` when the slot's rows at that version have no such row
         )doc"))
 
         .def("getTextureRegister", requiredGetter(&AGRC::ModType::getTextureRegister, "getTextureRegister"), py::arg("component"), py::arg("role"), py::arg("version") = py::none(), py::arg("required") = false,
              py::doc(R"doc(
 The register the mod's own draw of a slot binds a texture role at (:attr:`textureRegisters`) -- else the game's default
 for the role: the row named after the mod's game, with an empty component
+
+A slot pass's rows are read as ONE layout per version, as :meth:`getDrawPass` reads a slot's passes: the newest version
+at or below the one wanted that has any row of the pass (its ``<role>`` and ``<role>@rabbitfx`` rows for the main pass,
+its ``<role>@<pass>`` rows for another) holds the pass's whole layout, so a role that version does not list is not bound
+on that pass there
 
 Parameters
 ----------
@@ -871,8 +883,8 @@ Dict[:class:`str`, :class:`str`]
         )doc"))
 
         .def("getTextureThumbprints", &AGRC::ModType::getTextureThumbprints, py::arg("version") = py::none(), py::doc(R"doc(
-The thumbprint of each of the mod's game textures (:attr:`textureThumbprints`), by the texture's hash -- what
-:attr:`WWMITextureFacts.textureThumbprints` holds
+The thumbprint of each of the mod's game textures (:attr:`textureThumbprints`), by the texture's hash -- what a mod's
+texture is compared to (:meth:`TexThumbprint.identifyFile`)
 
 Parameters
 ----------

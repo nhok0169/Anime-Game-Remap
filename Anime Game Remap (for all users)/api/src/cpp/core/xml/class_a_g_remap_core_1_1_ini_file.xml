@@ -26,7 +26,7 @@ Move-only, since :cpp:class:`IniGraphGroup` is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="69" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="69" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="70" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="70" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_ini_file_1a58501baa80fb42d0e5d0731c0d9c4233" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -42,7 +42,7 @@ Move-only, since :cpp:class:`IniGraphGroup` is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="688" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="688" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="689" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="689" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_ini_file_1a298d88a1f1876eb5d4fbc6b67ed6b216" prot="public" static="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
@@ -57,7 +57,7 @@ Move-only, since :cpp:class:`IniGraphGroup` is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="693" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="693" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="694" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="694" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_ini_file_1af3d8b60e498f7885672c63c78256ffde" prot="public" static="no">
         <type>std::function&lt; bool(<ref refid="class_a_g_remap_core_1_1_ini_file_1a3583dd3572187d43974dc2b5381ea14f" kindref="member">IniFile</ref> &amp;)&gt;</type>
@@ -72,7 +72,7 @@ Move-only, since :cpp:class:`IniGraphGroup` is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="730" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="730" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="731" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="731" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -106,7 +106,7 @@ A plain, publicly mutable member rather than a getter/setter pair, matching
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="215" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="215" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="216" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="216" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1ad7f70ee38b50cdda81fac9cc94df217e" prot="public" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
@@ -134,7 +134,7 @@ fixers does not rebuild them -- call #clear first :raw-html:`&lt;br /&gt;` :raw-
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="234" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="234" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="235" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="235" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1aa4ebac1b4d44d52a759cdcb1ea787e5d" prot="public" static="no" mutable="no">
         <type>std::optional&lt; std::unordered_set&lt; int &gt; &gt;</type>
@@ -173,7 +173,7 @@ just the listed targets :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="264" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="264" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="265" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="265" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a4f9a9512f74c828dfa90ce11af562b24" prot="public" static="no" mutable="no">
         <type>tsl::ordered_set&lt; int &gt;</type>
@@ -224,7 +224,7 @@ caller fix a file the classifier did not recognise :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="306" column="30" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="306" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="307" column="30" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="307" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a74a853c0d85792e3ca86588df824c828" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_logger" kindref="compound">BaseLogger</ref> &gt;</type>
@@ -257,7 +257,7 @@ the `Python`_ side does with its own reference :raw-html:`&lt;br /&gt;` :raw-htm
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="330" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="330" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="331" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="331" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a66a22057dc0cfd98c50941b05c71f81a" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_shared_state" kindref="compound">IniSharedState</ref> &gt;</type>
@@ -278,7 +278,7 @@ fixers read another file only through it (#linkedInis). Set rather than passed, 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="342" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="342" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="343" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="343" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a743dcf3ad8334721bc72197ef4a79701" prot="public" static="no" mutable="no">
         <type><ref refid="namespace_a_g_remap_core_1ad2ffe451d58071792dc814afbcf37082" kindref="member">DownloadMode</ref></type>
@@ -302,7 +302,7 @@ the same ``.ini`` file :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="356" column="26" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="356" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="357" column="26" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="357" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
@@ -320,7 +320,7 @@ the same ``.ini`` file :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1466" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1466" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1497" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1497" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a29aa39bee6f15ef0d44d0ff7b2c2e9d9" prot="protected" static="no" mutable="no">
         <type>bool</type>
@@ -336,7 +336,7 @@ the same ``.ini`` file :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1471" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1471" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1502" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1502" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a235f0f8de78bb68b2a71207764265b7c" prot="protected" static="no" mutable="no">
         <type>tsl::ordered_map&lt; int, <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &gt;</type>
@@ -361,7 +361,7 @@ This can hold more than one entry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1487" column="30" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1487" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1518" column="30" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1518" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -377,7 +377,7 @@ This can hold more than one entry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1490" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1490" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1521" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1521" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a69d1f50a12d7614c2e55422948f31792" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &gt; &gt;</type>
@@ -391,7 +391,7 @@ This can hold more than one entry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1491" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1491" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1522" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1522" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a2dd1344f33eb02f068f290691b19d3c2" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &gt; &gt;</type>
@@ -405,7 +405,7 @@ This can hold more than one entry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1492" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1492" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1523" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1523" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a7d04782a380354a068a3a965f98af0a9" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -420,7 +420,7 @@ This can hold more than one entry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1494" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1494" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1525" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1525" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1adeaeb08c104a3c7338e6a22f700c1710" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -449,7 +449,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1513" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1513" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1544" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1544" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a59ae43bdee134656d668edd4a4f19476" prot="private" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_ini_file_1a1757b4f51357b1fe8782b38f0d71bd62" kindref="member">ParseData</ref> &gt;</type>
@@ -463,7 +463,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1519" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1519" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1550" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1550" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a7a5c4734a63096bbb6b8f31f7db10117" prot="private" static="no" mutable="no">
         <type>std::unordered_map&lt; int, std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_parser" kindref="compound">BaseIniParser</ref>&lt;&gt; &gt; &gt;</type>
@@ -477,7 +477,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1532" column="32" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1532" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1563" column="32" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1563" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1af114b3d31e6214e9010d0464f934d6f3" prot="private" static="no" mutable="no">
         <type>std::unordered_map&lt; int, std::vector&lt; std::pair&lt; std::string, std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_fixer" kindref="compound">BaseIniFixer</ref>&lt;&gt; &gt; &gt; &gt; &gt;</type>
@@ -491,7 +491,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1539" column="32" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1539" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1570" column="32" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1570" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a82afbbad21fcf57002a8dd3aea40c636" prot="private" static="no" mutable="no">
         <type>std::optional&lt; std::string &gt;</type>
@@ -505,7 +505,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1564" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1564" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1595" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1595" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a13c621b922645b60297a51707931aea3" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -519,7 +519,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1565" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1565" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1596" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1596" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a3651b2257974bc37d03669747e6611ce" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -533,7 +533,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1566" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1566" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1597" column="25" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1597" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1aca9fa159f793b7e3dda8b34d836df2df" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -548,7 +548,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1567" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1567" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1598" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1598" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a26e44ced19cfd6af6e461de6705e26df" prot="private" static="no" mutable="no">
         <type>std::optional&lt; std::unordered_set&lt; int &gt; &gt;</type>
@@ -562,7 +562,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1569" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1569" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1600" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1600" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1ac4feb5a99314584eb5c9476f3c3a769a" prot="private" static="no" mutable="no">
         <type>std::optional&lt; std::unordered_set&lt; int &gt; &gt;</type>
@@ -576,7 +576,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1570" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1570" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1601" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1601" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a8baf727f5dbdf7bafd38a2a39971294b" prot="private" static="no" mutable="no">
         <type>std::optional&lt; std::unordered_set&lt; int &gt; &gt;</type>
@@ -590,7 +590,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1571" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1571" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1602" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1602" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a16af9b0379f6e87df9f4a1e2a232db30" prot="private" static="no" mutable="no">
         <type>std::unordered_map&lt; int, <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &gt;</type>
@@ -604,7 +604,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1572" column="32" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1572" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1603" column="32" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1603" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1ad0ba624d379cc06c117d13e54ce8df05" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_classifier" kindref="compound">BaseIniClassifier</ref> *</type>
@@ -618,7 +618,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1574" column="31" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1574" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1605" column="31" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1605" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a86c034559dc293dcc165fdc291e5ad39" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -633,7 +633,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1576" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1576" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1607" column="18" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1607" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1a6093fa9413b9e2fa95b3c4b90b82ea03" prot="private" static="no" mutable="no">
         <type>tsl::ordered_map&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; &gt; &gt;</type>
@@ -647,7 +647,7 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1577" column="30" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1577" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1608" column="30" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1608" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1aa8a4d1dc331994b2a832036a208e17cf" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref></type>
@@ -661,7 +661,21 @@ alone on Windows and a ``CRLF`` file alone on Linux, where translating on write 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1581" column="23" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1581" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1612" column="23" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1612" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_file_1af13e2da3def8fd33759f0aa4771b1b4c" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &gt;</type>
+        <definition>std::optional&lt;std::optional&lt;Z3Predicate&gt; &gt; AGRemapCore::IniFile::variableBounds_</definition>
+        <argsstring></argsstring>
+        <name>variableBounds_</name>
+        <qualifiedname>AGRemapCore::IniFile::variableBounds_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1615" column="27" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="1615" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -914,7 +928,7 @@ The ids of the target mod types to accept when fixing -- see #filteredToModTypeI
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="177" column="22" bodyfile="src/model/files/IniFile.cpp" bodystart="59" bodyend="86"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="178" column="22" bodyfile="src/model/files/IniFile.cpp" bodystart="60" bodyend="87"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a81852a247fb4ee1e9fe93031ce617ff4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
         <type></type>
@@ -928,7 +942,7 @@ The ids of the target mod types to accept when fixing -- see #filteredToModTypeI
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="190" column="21" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="190" bodyend="192"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="191" column="21" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="191" bodyend="193"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ad849fec82a627fea625992796bca84fc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::optional&lt; std::string &gt; &amp;</type>
@@ -943,7 +957,7 @@ The ids of the target mod types to accept when fixing -- see #filteredToModTypeI
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="362" column="33" bodyfile="src/model/files/IniFile.cpp" bodystart="93" bodyend="95"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="363" column="33" bodyfile="src/model/files/IniFile.cpp" bodystart="94" bodyend="96"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a07aaa737807c855b9326092049cd534e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::string &amp;</type>
@@ -965,7 +979,7 @@ or a ``CRLF`` mod ends up half rewritten as ``LF``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="375" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="88" bodyend="90"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="376" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="89" bodyend="91"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a55fae46efaf6931fb1a1052b097ffc0e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::string &amp;</type>
@@ -983,7 +997,7 @@ constructor&apos;s ``txt`` argument, if #getFile is ``std::nullopt``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="384" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="97" bodyend="99"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="385" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="98" bodyend="100"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a0519a1316f0afbc9191be8c590a0786f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::string &gt; &amp;</type>
@@ -1004,7 +1018,7 @@ Each line ends with a newline character (``\\n``), except possibly the last line
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="396" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="101" bodyend="103"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="397" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="102" bodyend="104"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a785025bc736cd4a894ada90f7a0360c5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1019,7 +1033,7 @@ Each line ends with a newline character (``\\n``), except possibly the last line
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="402" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="105" bodyend="107"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="403" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="106" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a931c4c741d7088e8b2daf42655f09845" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::string &gt; &amp;</type>
@@ -1054,7 +1068,7 @@ returns the existing value of #getFileLines instead :raw-html:`&lt;br /&gt;` :ra
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="420" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="1495" bodyend="1500"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="421" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="1601" bodyend="1606"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aacc060dc69f8324c21a53905d1f2bcf9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1104,7 +1118,7 @@ every resulting line keeps its own trailing newline, except possibly the last on
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="449" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1377" bodyend="1399"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="450" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1483" bodyend="1505"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a54beb446110b9168ba52a6cc95498789" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1158,7 +1172,7 @@ It behaves as follows:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="474" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1401" bodyend="1446"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="475" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1507" bodyend="1552"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a0cb52c8e473362c0cbab1210bfdc07c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1190,7 +1204,7 @@ Classifies the .ini file, determining #isMod, #isFixed, and #modTypes -- reads t
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="559" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1515" bodyend="1606"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="560" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1621" bodyend="1712"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aefcd2f18b6dfe1007240a43494768536" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const tsl::ordered_map&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; &gt; &gt; &amp;</type>
@@ -1244,7 +1258,7 @@ Retrieves all the :cpp:class:`IfTemplate`\\s for the .ini file, keyed by `sectio
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="591" column="36" bodyfile="src/model/files/IniFile.cpp" bodystart="1927" bodyend="1932"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="592" column="36" bodyfile="src/model/files/IniFile.cpp" bodystart="2033" bodyend="2038"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ac058e61a99a2b776d58e5a9ee3809ff3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1271,7 +1285,7 @@ That order is load-bearing rather than cosmetic -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="609" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="749" bodyend="763"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="610" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="855" bodyend="869"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a44f4a480ddca45b7080b9fdb15f55fd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1306,7 +1320,7 @@ file declares no such `section`_
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="622" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="735" bodyend="746"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="623" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="841" bodyend="852"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aafcae9e1d353a0f3f718fb4cefe2e32a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; *</type>
@@ -1335,7 +1349,7 @@ file declares no such `section`_
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="629" column="24" bodyfile="src/model/files/IniFile.cpp" bodystart="766" bodyend="775"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="630" column="24" bodyfile="src/model/files/IniFile.cpp" bodystart="872" bodyend="881"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1af7051cc423ae977adecdab4c74adf6b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_section_graph" kindref="compound">IniSectionGraph</ref>&lt; std::string, std::string &gt;</type>
@@ -1374,7 +1388,7 @@ What a value of a `section`_ is under each branch of a merged mod is a walk of t
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="647" column="29" bodyfile="src/model/files/IniFile.cpp" bodystart="1200" bodyend="1222"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="648" column="29" bodyfile="src/model/files/IniFile.cpp" bodystart="1306" bodyend="1328"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aac19e4196f8eb56300015e19b4b3a3fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy" kindref="compound">GraphCopy</ref></type>
@@ -1428,7 +1442,7 @@ empty copy
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="683" column="23" bodyfile="src/model/files/IniFile.cpp" bodystart="1123" bodyend="1197"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="684" column="23" bodyfile="src/model/files/IniFile.cpp" bodystart="1229" bodyend="1303"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a8cdc78d1e5ea1c64d735db1b1afcb849" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt;</type>
@@ -1477,7 +1491,7 @@ copied in (#adoptions). ``std::nullopt`` when neither has it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="709" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="1042" bodyend="1063"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="710" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="1148" bodyend="1169"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a5229ad21599c653910a46a88922bbf92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1525,7 +1539,7 @@ neither here nor in &apos;elsewhere&apos;, or one with no ``filename``. Whether 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="725" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="1066" bodyend="1082"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="726" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="1172" bodyend="1188"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a375139efb9a8bcfe28ea78957acd22b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_ini_file_1_1_adoption" kindref="compound">Adoption</ref> &gt;</type>
@@ -1577,7 +1591,7 @@ too, nor when another adoption already took one of them. An empty identity match
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="759" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1085" bodyend="1087"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="760" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1191" bodyend="1193"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a8513f7235cfd627620640026e6d51fbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::size_t &gt;</type>
@@ -1623,7 +1637,7 @@ objects this file then leaves alone
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="773" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1090" bodyend="1120"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="774" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1196" bodyend="1226"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a5f3ed1bef8391bd81dade38d4ebc7281" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; *</type>
@@ -1673,7 +1687,7 @@ This file takes ownership; the returned pointer is borrowed and stays valid unti
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="791" column="24" bodyfile="src/model/files/IniFile.cpp" bodystart="778" bodyend="795"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="792" column="24" bodyfile="src/model/files/IniFile.cpp" bodystart="884" bodyend="901"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a6a277a47042b8e51bafe223f308e3ed3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1702,7 +1716,7 @@ This file takes ownership; the returned pointer is borrowed and stays valid unti
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="799" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="798" bodyend="804"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="800" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="904" bodyend="910"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1adbbe15bcf1838fb5a93c0e38a46b9855" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &gt; &gt; &amp;</type>
@@ -1723,7 +1737,7 @@ Filled by a parser through :cpp:func:`IniParseContext::addFileDownload`. Emptied
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="811" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="807" bodyend="809"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="812" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="913" bodyend="915"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a40a0da847b675b06baff60c3161f8007" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &gt; &gt; &amp;</type>
@@ -1744,7 +1758,7 @@ Filled by a parser through :cpp:func:`IniParseContext::addFileDownload`. Emptied
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="816" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="812" bodyend="814"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="817" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="918" bodyend="920"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ab0ad1588f58019d4be2f5a11d7a9c2dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1782,7 +1796,7 @@ no path, or nothing at that path
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="832" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="817" bodyend="849"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="833" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="923" bodyend="955"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ad145adbf02328bd3fbe91c2fcc2f44c2" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>void</type>
@@ -1830,7 +1844,7 @@ would leave the mod with nothing: the rename done, the write never reached
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="859" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="852" bodyend="865"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="860" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="958" bodyend="971"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a8b04134cdef5a86fa7285ad119c967eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const tsl::ordered_map&lt; std::string, std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; &gt; &gt; &amp;</type>
@@ -1854,7 +1868,7 @@ when it does not
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="873" column="36" bodyfile="src/model/files/IniFile.cpp" bodystart="1857" bodyend="1925"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="874" column="36" bodyfile="src/model/files/IniFile.cpp" bodystart="1963" bodyend="2031"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a0e756b77c6b71dcaa5d1e269bd49766c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1874,7 +1888,7 @@ re-classifying afterwards
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="884" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="109" bodyend="111"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="885" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="110" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ad1c23e4f9963274e40a671745eeb76ab" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const tsl::ordered_map&lt; int, <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &gt; &amp;</type>
@@ -1902,7 +1916,7 @@ This can hold more than one :cpp:class:`ModType` (see #modTypes)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="903" column="36" bodyfile="src/model/files/IniFile.cpp" bodystart="113" bodyend="115"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="904" column="36" bodyfile="src/model/files/IniFile.cpp" bodystart="114" bodyend="116"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1afad9b591c13050989ec17c7194c4d96d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_file_1a3583dd3572187d43974dc2b5381ea14f" kindref="member">IniFile</ref> &gt;</type>
@@ -1953,7 +1967,7 @@ textures on the same draws, or a recolour in its own ``.ini``, is read as the sa
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="922" column="29" bodyfile="src/model/files/IniFile.cpp" bodystart="117" bodyend="124"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="923" column="29" bodyfile="src/model/files/IniFile.cpp" bodystart="118" bodyend="125"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a2f4f2576ea9d7dcd680bd3ba9c5b7a61" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_file_1a3583dd3572187d43974dc2b5381ea14f" kindref="member">IniFile</ref> &gt;</type>
@@ -2002,7 +2016,7 @@ For a file of #sharedState: the disk may hold that file with a fix written into 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="940" column="29" bodyfile="src/model/files/IniFile.cpp" bodystart="126" bodyend="134"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="941" column="29" bodyfile="src/model/files/IniFile.cpp" bodystart="127" bodyend="135"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a0e47d4bef6d1a9854404bc8d312ce5f2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_file_1a3583dd3572187d43974dc2b5381ea14f" kindref="member">IniFile</ref> * &gt;</type>
@@ -2021,7 +2035,7 @@ or no path
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="951" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="136" bodyend="147"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="952" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="137" bodyend="148"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aab726451e2d20a3206ee0fad712c14c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_ini_file_1_1_var_state" kindref="compound">VarState</ref></type>
@@ -2060,7 +2074,47 @@ Never a `section`_ that draws (one with ``match_first_index``) nor a ``[Resource
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1013" column="22" bodyfile="src/model/files/IniFile.cpp" bodystart="199" bodyend="324"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1014" column="22" bodyfile="src/model/files/IniFile.cpp" bodystart="304" bodyend="429"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ae9ff4c36f324a1e08cfc43836ee8e01c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::optional&lt; <ref refid="class_a_g_remap_core_1_1_z3_predicate" kindref="compound">Z3Predicate</ref> &gt; &amp;</type>
+        <definition>const std::optional&lt; Z3Predicate &gt; &amp; AGRemapCore::IniFile::variableBounds</definition>
+        <argsstring>()</argsstring>
+        <name>variableBounds</name>
+        <qualifiedname>AGRemapCore::IniFile::variableBounds</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The values this file&apos;s variables can take, as one condition in #getZ3Ctx -- what tells a check that an
+``if`` chain covering every value a key cycles through leaves no state for an ``else``. Built from the
+file&apos;s own lines on the first ask; #clear and #clearParse drop it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Every value written to a variable of this file counts, whatever ``if`` it sits under (a superset of the
+values it takes, which is still sound):
+
+* a ``[Constants]`` declaration, ``global [persist] $x = v`` (a declaration with no value, and a variable
+  no ``[Constants]`` declares, start at ``0``, 3DMigoto&apos;s default);
+* a ``[Key...]`` cycle, ``$x = a, b, c``;
+* any other assignment of a literal integer.
+
+An empty entry writes nothing: a cycle&apos;s blank step (``$x = 0, 1,``) leaves the variable as it is, and a line
+with no value (``$x`` alone, or ``$x =``) is one 3DMigoto ignores.
+
+Each variable is :cpp:func:`Z3Predicate::valuesOf` its values (runs of three or more as a range, the rest as
+equalities), for every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto&apos;s are
+not), and the result is the AND over them. A variable gets NO constraint when any line assigns it
+something other than a literal integer (``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another
+namespace (``$\\ns\\x``) is never one of this file&apos;s. Not a background assumption of #getZ3Ctx: a
+check that wants it ANDs it in
+</verbatim></para>
+<para><simplesect kind="return"><para>The condition, or <computeroutput>std::nullopt</computeroutput> when no variable is constrained </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1044" column="33" bodyfile="src/model/files/IniFile.cpp" bodystart="195" bodyend="297"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a9b96938916050d4a08fafab3071e89de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_data" kindref="compound">IniParseData</ref> *</type>
@@ -2095,7 +2149,7 @@ or ``nullptr`` when it built none -- what a step of a fixer&apos;s list reads th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1027" column="26" bodyfile="src/model/files/IniFile.cpp" bodystart="194" bodyend="197"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1058" column="26" bodyfile="src/model/files/IniFile.cpp" bodystart="299" bodyend="302"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a91c788a4082881b9d98fd9ca425870a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -2113,7 +2167,7 @@ The namespace this file declares -- a ``namespace = X`` line before its first `s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1036" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="326" bodyend="344"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1067" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="431" bodyend="449"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a3c866085ebe536b72cc60833f19ba90e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::optional&lt; <ref refid="class_a_g_remap_core_1_1_ini_file_1a1757b4f51357b1fe8782b38f0d71bd62" kindref="member">ParseData</ref> &gt; &amp;</type>
@@ -2135,7 +2189,7 @@ simply produced nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1065" column="33" bodyfile="src/model/files/IniFile.cpp" bodystart="366" bodyend="368"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1096" column="33" bodyfile="src/model/files/IniFile.cpp" bodystart="471" bodyend="473"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a733d303177cf235033bb38df486d9c4e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_ini_file_1a1757b4f51357b1fe8782b38f0d71bd62" kindref="member">ParseData</ref> &gt; &amp;</type>
@@ -2153,7 +2207,7 @@ to something that edits them in place
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1074" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="370" bodyend="372"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1105" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="475" bodyend="477"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aa46053a44a17440a65114343c5a63e10" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2196,7 +2250,7 @@ writes the file back, so a fix in the same run works from the file without the f
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1095" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="374" bodyend="393"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1126" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="479" bodyend="498"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a129745e67fc6c40bb96d022c8b78db23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2237,7 +2291,7 @@ classification results (#isMod / #isFixed / #modTypes / #isClassified), the pars
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1114" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="424" bodyend="444"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1145" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="530" bodyend="550"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a8724d27f0dcf588154204acff079a3cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_file_1a1757b4f51357b1fe8782b38f0d71bd62" kindref="member">ParseData</ref> &amp;</type>
@@ -2305,7 +2359,7 @@ and missing an entry for any mod type skipped at step 4. Move-only, since
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1170" column="23" bodyfile="src/model/files/IniFile.cpp" bodystart="536" bodyend="583"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1201" column="23" bodyfile="src/model/files/IniFile.cpp" bodystart="642" bodyend="689"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a8116eaeb4f57398f6f64b6634b3a8c78" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_map&lt; std::string, std::string &gt;</type>
@@ -2402,7 +2456,7 @@ a fixer
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1222" column="32" bodyfile="src/model/files/IniFile.cpp" bodystart="585" bodyend="733"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1253" column="32" bodyfile="src/model/files/IniFile.cpp" bodystart="691" bodyend="839"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ab4ca2d66e37c3bfc39a32f6852624fed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2560,7 +2614,7 @@ a :cpp:class:`GlobalRemapIniRemover` when this is set, and by the ordinary
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1313" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1278" bodyend="1375"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1344" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1384" bodyend="1481"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ae353b813d468b62ff13599a4a8fe2add" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &gt; &gt; &amp;</type>
@@ -2588,7 +2642,7 @@ reads them back -- they are for the caller
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1334" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="868" bodyend="870"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1365" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="974" bodyend="976"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1af0db703d52f7cfd68754dfe7ca608ada" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_resource" kindref="compound">IniResource</ref> &gt; &gt; &amp;</type>
@@ -2616,7 +2670,7 @@ reads them back -- they are for the caller
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1339" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="873" bodyend="875"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1370" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="979" bodyend="981"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a1e95e1d110e71571f8ef0613daab1813" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &gt; &gt; &amp;</type>
@@ -2651,7 +2705,7 @@ callback touches. Sharing it keeps both alive
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1365" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="878" bodyend="880"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1396" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="984" bodyend="986"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aad901a9563f2aad711e2a798124cfe6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_grouped_resource" kindref="compound">IniGroupedResource</ref> &gt; &gt; &amp;</type>
@@ -2686,7 +2740,7 @@ callback touches. Sharing it keeps both alive
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1370" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="883" bodyend="885"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1401" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="989" bodyend="991"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a126bcdcfbd7497bceca4a63ed0077382" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2712,7 +2766,7 @@ Empties every resource model this ``.ini`` file has built -- #getResources,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1387" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="888" bodyend="892"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1418" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="994" bodyend="998"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ad55591af3675c6af8da143a51cabba4a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -2742,7 +2796,7 @@ one of those that is an :cpp:class:`IniFixResource` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1407" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="895" bodyend="949"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1438" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1001" bodyend="1055"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a83ee0b101c7ffa527cb5fb6665661c72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> *</type>
@@ -2763,7 +2817,7 @@ stays valid across one (though every predicate built against the old contents do
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1419" column="23" bodyfile="src/model/files/IniFile.cpp" bodystart="952" bodyend="954"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1450" column="23" bodyfile="src/model/files/IniFile.cpp" bodystart="1058" bodyend="1060"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a951918ac617b966056f8aa47b874cd83" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2783,7 +2837,7 @@ Derived from #getFile rather than stored
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1430" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1225" bodyend="1233"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1461" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1331" bodyend="1339"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1aa9750790525a37e40a65479814606b9b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2800,7 +2854,7 @@ Whether the ``.ini`` file belongs to a mod, as of the last #classify (``ini.isMo
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1438" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1236" bodyend="1238"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1469" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1342" bodyend="1344"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a85695fd91b00ad7e4ec3965c4c281044" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2823,7 +2877,7 @@ that reason. #setIsFixed exists only for a caller that drives several fixers by 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1452" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1241" bodyend="1243"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1483" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1347" bodyend="1349"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ab6eb02a677293cb012ee3ffcbe1ab470" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2860,7 +2914,7 @@ that reason. #setIsFixed exists only for a caller that drives several fixers by 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1459" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1246" bodyend="1248"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1490" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1352" bodyend="1354"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -2906,7 +2960,7 @@ being read as one of its keys :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="497" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1792" bodyend="1799"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="498" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1898" bodyend="1905"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ae452cb997094150f4ee0f9035e3d4830" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2946,7 +3000,7 @@ Public for the same reason as #isSectionHeaderLine -- the name this returns is t
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="516" column="32" bodyfile="src/model/files/IniFile.cpp" bodystart="1814" bodyend="1827"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="517" column="32" bodyfile="src/model/files/IniFile.cpp" bodystart="1920" bodyend="1933"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a63e4dd16c580457743cd5adcd8104700" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2987,7 +3041,7 @@ to the first&apos;s. Names are compared without regard to case, as 3DMigoto comp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="536" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1801" bodyend="1812"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="537" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1907" bodyend="1918"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a1893b570f3619ea266653c8d6b0bc9fb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -3035,7 +3089,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1051" column="32" bodyfile="src/model/files/IniFile.cpp" bodystart="346" bodyend="364"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1082" column="32" bodyfile="src/model/files/IniFile.cpp" bodystart="451" bodyend="469"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -3052,7 +3106,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1121" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="395" bodyend="422"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1152" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="500" bodyend="528"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ad38e363848470eb39f27e4d5b406f0c0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_parser" kindref="compound">BaseIniParser</ref> *</type>
@@ -3074,7 +3128,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1548" column="14" bodyfile="src/model/files/IniFile.cpp" bodystart="446" bodyend="475"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1579" column="14" bodyfile="src/model/files/IniFile.cpp" bodystart="552" bodyend="581"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a0cc737d17e5953911397fdb10572492c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::pair&lt; std::string, std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_fixer" kindref="compound">BaseIniFixer</ref>&lt;&gt; &gt; &gt; &gt; &amp;</type>
@@ -3096,7 +3150,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1557" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="477" bodyend="522"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1588" column="31" bodyfile="src/model/files/IniFile.cpp" bodystart="583" bodyend="628"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a7d5e3a376b4a6d6ca5cfe3ad89d0ecdb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_graph_group" kindref="compound">IniGraphGroup</ref>&lt;&gt; &gt;</type>
@@ -3118,7 +3172,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1562" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="524" bodyend="534"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1593" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="630" bodyend="640"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ab80042b7a52dd20e23d1ff5c897b4ecb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3136,7 +3190,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1586" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1449" bodyend="1493"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1620" column="18" bodyfile="src/model/files/IniFile.cpp" bodystart="1555" bodyend="1599"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1ae8ec8a1ea8844909ab91153d81a702c4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &gt;</type>
@@ -3154,7 +3208,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1592" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="1502" bodyend="1513"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1626" column="27" bodyfile="src/model/files/IniFile.cpp" bodystart="1608" bodyend="1619"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -3174,7 +3228,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1597" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1829" bodyend="1851"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1631" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1935" bodyend="1957"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_file_1a26d02514ce0c6d14406cad224201f03a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3192,7 +3246,7 @@ The ``.ini`` files directly in &apos;folder&apos; that the game loads: not one a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="1607" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1853" bodyend="1855"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="1641" column="25" bodyfile="src/model/files/IniFile.cpp" bodystart="1959" bodyend="1961"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -3222,7 +3276,7 @@ Class to handle ``.ini`` files
         <link refid="class_a_g_remap_core_1_1_z3_context"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/files/IniFile.h" line="56" column="5" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="56" bodyend="1608"/>
+    <location file="include/AGRemapCore/model/files/IniFile.h" line="57" column="5" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="57" bodyend="1642"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_file_1a5f3ed1bef8391bd81dade38d4ebc7281" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>addSection</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_1a375139efb9a8bcfe28ea78957acd22b2" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>adoptions</name></member>
@@ -3320,6 +3374,8 @@ Class to handle ``.ini`` files
       <member refid="class_a_g_remap_core_1_1_ini_file_1a2f4f2576ea9d7dcd680bd3ba9c5b7a61" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>sibling</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_1a26d02514ce0c6d14406cad224201f03a" prot="private" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>stripHideOriginalComment</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_1ad7f70ee38b50cdda81fac9cc94df217e" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>toVersion</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_file_1ae9ff4c36f324a1e08cfc43836ee8e01c" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>variableBounds</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_file_1af13e2da3def8fd33759f0aa4771b1b4c" prot="private" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>variableBounds_</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_1aab726451e2d20a3206ee0fad712c14c7" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>varState</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_1a54beb446110b9168ba52a6cc95498789" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>write</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_file_1aa8a4d1dc331994b2a832036a208e17cf" prot="private" virt="non-virtual"><scope>AGRemapCore::IniFile</scope><name>z3Ctx_</name></member>

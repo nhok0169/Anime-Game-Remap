@@ -303,15 +303,17 @@ the fixed file was written :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         <detaileddescription>
 <para><verbatim>embed:rst 
 A variable of the list this edit runs in (:cpp:member:`BaseResEdit::runVariables`) holding a
-:cpp:struct:`WWMIBlend::RemapInputs`: the blend is then remapped by :cpp:func:`WWMIBlend::writeRemap` over
-them, in place of \ref fixFunc -- the WWMI blend remap of a target past 256 bones, its inputs decided by a step
-of the list for the mod being fixed. A variable that does not exist, or holds something else, leaves \ref
-fixFunc. **Default**: empty
+:cpp:struct:`WWMIBlend::RemapInputs`: the blend is then remapped over them, in place of \ref fixFunc -- by
+:cpp:func:`WWMIBlend::writeRemap` (the blend remap of a target past 256 bones) where they name remap files, else by
+:cpp:func:`WWMIBlend::remapThroughVertexVG` where the mod has its own ``BlendRemapVertexVG.buf``, else by
+:cpp:func:`WWMIBlend::liftLegacy` where they carry a legacy lift -- the inputs decided by a step of the list for
+the mod being fixed. A variable that does not exist, holds something else, or asks for none of the three leaves
+\ref fixFunc. **Default**: empty
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="201" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="201" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="203" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="203" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_remap_blend_replace_1a959a49e32da929d604a6c3b3fc57af0e" prot="public" static="no" mutable="no">
         <type>std::map&lt; long long, std::vector&lt; long long &gt; &gt;</type>
@@ -333,7 +335,7 @@ chain as the remap has it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="214" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="214" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="216" column="22" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="216" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_remap_blend_replace_1acc44468ccd64e9b21796a2de3ad228fd" prot="public" static="no" mutable="no">
         <type>std::function&lt; std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_buf_element_type" kindref="compound">BufElementType</ref> &gt; &gt;(const std::string &amp;srcPath)&gt;</type>
@@ -354,7 +356,7 @@ path :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="226" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="226" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="228" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="228" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_remap_blend_replace_1ac444069dbb35bab3a2608ba731931335" prot="public" static="no" mutable="no">
         <type>std::size_t</type>
@@ -381,7 +383,7 @@ source already this wide is left alone, and its section gets no ``stride`` :raw-
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="262" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="262" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="264" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="264" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_v_g_remap_blend_replace_1ad9166ad679a91f17a2be566a9c073c0c" prot="public" static="no" mutable="no">
         <type>std::function&lt; std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_v_g_remap_blend_replace_1_1_paired_ids" kindref="compound">PairedIds</ref> &gt;(const std::string &amp;srcPath)&gt;</type>
@@ -402,7 +404,7 @@ width, given the source file&apos;s path. The first names the bones the blend&ap
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="274" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="274" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="276" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="276" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_remap_blend_replace_1aab14fe0c2f6dad66baafb6c0c075627d" prot="public" static="no" mutable="no">
         <type>std::optional&lt; std::string &gt;</type>
@@ -775,7 +777,7 @@ the same as the `pybind11`_ override
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="295" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="297" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_blend_replace_1a9eabc01e0f430b59c61c5e6c8cd7e4a7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1573,7 +1575,7 @@ the file at &apos;srcPath&apos;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="310" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="312" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_blend_replace_1a0675cf3d6cc30cd95e0d7820d9567358" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1622,7 +1624,7 @@ the file at &apos;srcPath&apos;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="314" column="23"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="316" column="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -1834,7 +1836,7 @@ signal -- the section names, the file on disk, the fix&apos;s own summary line -
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="82" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="82" bodyend="315"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" line="82" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h" bodystart="82" bodyend="317"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_v_g_remap_blend_replace_1a959a49e32da929d604a6c3b3fc57af0e" prot="public" virt="non-virtual"><scope>AGRemapCore::VGRemapBlendReplace</scope><name>anchorChains</name></member>
       <member refid="class_a_g_remap_core_1_1_v_g_remap_blend_replace_1af62b9630363bbef83c2c1ffb6f6ff5b8" prot="public" virt="non-virtual"><scope>AGRemapCore::VGRemapBlendReplace</scope><name>Base</name></member>

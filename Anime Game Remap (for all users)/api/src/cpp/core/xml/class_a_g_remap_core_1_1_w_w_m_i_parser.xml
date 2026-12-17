@@ -4,6 +4,65 @@
     <compoundname>AGRemapCore::WWMIParser</compoundname>
     <basecompoundref refid="class_a_g_remap_core_1_1_template_parser" prot="public" virt="non-virtual">AGRemapCore::TemplateParser</basecompoundref>
     <includes refid="_w_w_m_i_parser_8h" local="no">WWMIParser.h</includes>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_parser_1aec227d712220a27786df1899059c84e8" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::WWMIParser::ThumbprintSize</definition>
+        <argsstring></argsstring>
+        <name>ThumbprintSize</name>
+        <qualifiedname>AGRemapCore::WWMIParser::ThumbprintSize</qualifiedname>
+        <initializer>= 16</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The side of the thumbprint a mod&apos;s texture is compared to the game&apos;s at (:cpp:func:`TexThumbprint::identifyFile`,
+over the character&apos;s :cpp:class:`TextureThumbprints` rows), in pixels
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="86" column="41" bodyfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_parser_1a4fbd0b9dbcbd492245d3a707bc90ad77" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>double</type>
+        <definition>double AGRemapCore::WWMIParser::IdentityMin</definition>
+        <argsstring></argsstring>
+        <name>IdentityMin</name>
+        <qualifiedname>AGRemapCore::WWMIParser::IdentityMin</qualifiedname>
+        <initializer>= 0.97</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The least score a mod&apos;s texture needs against a game texture&apos;s thumbprint to BE that texture
+(:cpp:func:`TexThumbprint::identifyFile`&apos;s ``minScore``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="95" column="44" bodyfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_parser_1aa6fe161183c047ee769849c313af75e7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>double</type>
+        <definition>double AGRemapCore::WWMIParser::IdentityGap</definition>
+        <argsstring></argsstring>
+        <name>IdentityGap</name>
+        <qualifiedname>AGRemapCore::WWMIParser::IdentityGap</qualifiedname>
+        <initializer>= 0.90</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The highest score the runner-up may have for the best match to stand
+(:cpp:func:`TexThumbprint::identifyFile`&apos;s ``maxRunnerUp``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="104" column="44" bodyfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" bodystart="104" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_parser_1a0dafc7fc612d04938f3fa12845770dd9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -37,7 +96,7 @@ Whether a ``run =`` value calls a command list of WWMI&apos;s own namespace (:cp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="500" column="25" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="554" bodyend="558"/>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="52" column="25" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="26" bodyend="30"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_parser_1a803943fd0ffa84082be5a62c580a1c94" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::string &gt; &amp;</type>
@@ -58,7 +117,53 @@ The buffers a component&apos;s draw reads that WWMI&apos;s ``CommandListOverride
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="511" column="38" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="561" bodyend="570"/>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="63" column="38" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="33" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_parser_1adc442bde9bfd2924e52dc5c89c298ae8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; int &gt;</type>
+        <definition>std::optional&lt; int &gt; AGRemapCore::WWMIParser::slotWithPrefix</definition>
+        <argsstring>(const std::pair&lt; std::string, std::string &gt; &amp;obj, const std::string &amp;prefix)</argsstring>
+        <name>slotWithPrefix</name>
+        <qualifiedname>AGRemapCore::WWMIParser::slotWithPrefix</qualifiedname>
+        <param>
+          <type>const std::pair&lt; std::string, std::string &gt; &amp;</type>
+          <declname>obj</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>prefix</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The number a slot&apos;s mod object names under &apos;prefix&apos;: ``(&quot;&quot;, &lt;prefix&gt;&lt;n&gt;)`` is ``n``, for digits only -- with
+:cpp:member:`WWMINames::SlotPrefix`, the slot a ``componentN`` object is
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>obj</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>prefix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The slot prefix, eg. <computeroutput>component</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number, or <computeroutput>std::nullopt</computeroutput> for any other mod object </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="77" column="34" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="45" bodyend="54"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1a54b8e0add1e1cd5fc59f1cbed7fbde85" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, <ref refid="struct_a_g_remap_core_1_1_graph_collect_row" kindref="compound">GraphCollectRow</ref>&lt;&gt; &gt; &gt;</type>
@@ -307,7 +412,7 @@ Files the result of &apos;edit&apos; in &apos;data&apos; when it implements :cpp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="487" column="13" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="27" bodyend="32"/>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="39" column="13" bodyfile="src/data/IniParseData/TemplateParser.cpp" bodystart="27" bodyend="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_parser_1aafd0c7ad2d07f52953ef48725eca4027" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -324,7 +429,7 @@ Files the result of &apos;edit&apos; in &apos;data&apos; when it implements :cpp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="487" column="13"/>
+        <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="39" column="13"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_template_parser_1ae776667cf96a60f5e22cad89b53a002d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a88ba856ecbe21af895e08604112f13f2" kindref="member">Classifier</ref> &amp;</type>
@@ -2262,7 +2367,7 @@ and which of a component&apos;s buffers WWMI&apos;s shared resources hand it (#b
         <label>BaseIniParser&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="485" column="5" bodyfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" bodystart="485" bodyend="512"/>
+    <location file="include/AGRemapCore/data/IniParseData/WWMIParser.h" line="37" column="5" bodyfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" bodystart="37" bodyend="105"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a763ceda5c0a5921ea818dc0178587bff" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>addCommandEdit</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a16f5dd94c712e888e32d38d8bbfc0b29" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>addDownloads</name></member>
@@ -2315,6 +2420,8 @@ and which of a component&apos;s buffers WWMI&apos;s shared resources hand it (#b
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a83b458b92e4b80dc1444623f7498dccf" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>GraphGroup</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a29801f545f2f8a9ae2e5f092314a11b4" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>GraphMapEntry</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a619695a457cce49704ea099390337f8f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>GroupEdit</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_parser_1aa6fe161183c047ee769849c313af75e7" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>IdentityGap</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_parser_1a4fbd0b9dbcbd492245d3a707bc90ad77" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>IdentityMin</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_parser_1a0dafc7fc612d04938f3fa12845770dd9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>isWWMICall</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1ababbc2c26e0f1b93c50aa35a0ace9218" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>keepAlive</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1add36ce816a46357011677f029752ed53" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>kept_</name></member>
@@ -2357,10 +2464,12 @@ and which of a component&apos;s buffers WWMI&apos;s shared resources hand it (#b
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a3d4a33b5e2dad50f6147ab9d99212d19" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>setGlobalGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1af000de12d2edb9f0710ea551e6a020d9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>setModObjs</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a57cc82f84e4635fbdb473f7006a18bcf" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>setupDownloads</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_parser_1adc442bde9bfd2924e52dc5c89c298ae8" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>slotWithPrefix</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1ad4c59de790a96195e567479f915d7489" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>steps_</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_parser_1a58c9f5a2b19d86b25158a40fefda6578" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>TemplateParser</name></member>
       <member refid="class_a_g_remap_core_1_1_w_w_m_i_parser_1aafd0c7ad2d07f52953ef48725eca4027" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>TemplateParser</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a54b8e0add1e1cd5fc59f1cbed7fbde85" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>textureOverrides</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_parser_1aec227d712220a27786df1899059c84e8" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>ThumbprintSize</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a0242a930adbc0663df261105d525b16a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIParser</scope><name>trackKeys</name></member>
     </listofallmembers>
   </compounddef>

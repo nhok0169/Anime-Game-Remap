@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_sanhua_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::SanhuaList</compoundname>
+    <includes refid="_sanhua_list_8h" local="no">SanhuaList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_list_1ab6580e16590bf631e89be1174b4bf00f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">WWMIList::Table</ref></type>
+        <definition>WWMIList::Table AGRemapCore::SanhuaList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::SanhuaList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h" line="33" column="36" bodyfile="src/data/IniFixData/Sanhua/SanhuaList.cpp" bodystart="21" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_list_1a5c57942abea6c98592bb30301317c110" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::SanhuaList::own</definition>
+        <argsstring>()</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::SanhuaList::own</qualifiedname>
+        <briefdescription>
+<para>Her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h" line="38" column="34" bodyfile="src/data/IniFixData/Sanhua/SanhuaList.cpp" bodystart="48" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_list_1af2a21d9c0cd647d8d516b13b8b1bfc6e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::SanhuaList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::SanhuaList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h" line="43" column="45" bodyfile="src/data/IniFixData/Sanhua/SanhuaList.cpp" bodystart="79" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_list_1a9d2776a1fdadf225a7497c1a8eaafc12" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::SanhuaList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::SanhuaList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h" line="48" column="43" bodyfile="src/data/IniFixData/Sanhua/SanhuaList.cpp" bodystart="84" bodyend="86"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+Sanhua -&gt; SanhuaExorcist (WuWa) as the shared :cpp:class:`WWMIList` over her table, with her one own step: a mod from
+before the merged skeleton is none of this fix&apos;s. ``Tools/Misc/Prototypes/sanhuaListTarget.py`` is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h" line="28" column="5" bodyfile="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h" bodystart="28" bodyend="49"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_sanhua_list_1a9d2776a1fdadf225a7497c1a8eaafc12" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_sanhua_list_1a5c57942abea6c98592bb30301317c110" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaList</scope><name>own</name></member>
+      <member refid="class_a_g_remap_core_1_1_sanhua_list_1af2a21d9c0cd647d8d516b13b8b1bfc6e" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_sanhua_list_1ab6580e16590bf631e89be1174b4bf00f" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

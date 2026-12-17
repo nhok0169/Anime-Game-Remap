@@ -3,7 +3,7 @@
 #include "AGRemapCore/constants/ModTypeId.h"
 
 // KEPT BY HAND (see the header): what each of a character's texture roles IS. A role a WWMI config names with no row here
-// is refused by WWMIFixerConfig::withGameData -- add its row, with ModTypeIdTools::getName for the name.
+// has no kind -- add its row, with ModTypeIdTools::getName for the name.
 
 
 namespace AGRemapCore {

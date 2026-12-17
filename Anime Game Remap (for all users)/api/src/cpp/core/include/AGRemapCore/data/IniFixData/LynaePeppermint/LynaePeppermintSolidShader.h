@@ -15,7 +15,7 @@
 #ifndef LYNAE_PEPPERMINT_SOLID_SHADER_H
 #define LYNAE_PEPPERMINT_SOLID_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -31,7 +31,7 @@ namespace AGRemapCore {
      ``constantBuffers`` are empty: the pass it draws in takes the see-through shader's ``ps-cb4``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaePeppermintSolidShader();
+    GameShaderCode lynaePeppermintSolidShader();
 }
 
 #endif

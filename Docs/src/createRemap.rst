@@ -199,8 +199,8 @@ Most fixers are a configuration for one of the shared templates:
       - :cpp:struct:`AGRemapCore::GIMIClassicFixer::Table` (its ``components``)
       - :cpp:func:`AGRemapCore::GIMIClassicFixer::fixer`
     * - A Wuthering Waves character
-      - :cpp:struct:`AGRemapCore::WWMIFixerConfig`
-      - :cpp:func:`AGRemapCore::makeWWMIFixer`
+      - :cpp:struct:`AGRemapCore::WWMIList::Table` (and the pair's own steps, :cpp:struct:`AGRemapCore::WWMIList::Own`)
+      - :cpp:func:`AGRemapCore::WWMIList::fixer`
 
 a. Add the fixer to the character's folder at `core/src/data/IniFixData`_ (and its header in `core/include/AGRemapCore/data/IniFixData`_)
 b. Add a row at `IniFixBuilderData.cpp`_ for each character to remap to

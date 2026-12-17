@@ -21,6 +21,14 @@
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/model/Version.h"
 #include "AGRemapCore/model/assets/Row.h"
+#include "AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h"
+#include "AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h"
+#include "AGRemapCore/data/IniFixData/Chisa/ChisaList.h"
+#include "AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeList.h"
+#include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h"
+#include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
+#include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 
 
 namespace AGRemapCore {
@@ -136,30 +144,25 @@ namespace AGRemapCore {
                 {{"5.7", ModTypeIdTools::getName(ModTypeId::YelanTranquil)}, IniParseBuilderFuncs::yelanTranquil5_7()},
 
                 // ===== WuWa: Sanhua and SanhuaExorcist (2026-09-19) =====
-                // Sanhua's is the first row built by makeWWMIParser; SanhuaExorcist's stays a stub
-                // until the reverse direction has a fixer.
-                {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua)}, IniParseBuilderFuncs::sanhua2_5()},
-                {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist)}, IniParseBuilderFuncs::sanhuaExorcist2_5()},
+                // Each WuWa character is parsed by the list of the direction she is the source of
+                // (data/IniFixData/<Name>/<Name>List.cpp): the fixer of that list reads its own parser's
+                // variables, so a character's parse row and her fix row are the same list.
+                {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua)}, SanhuaList::parser()},
+                {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist)}, SanhuaExorcistList::parser()},
 
-                // ===== Chisa and ChisaParfait (2026-09-20), STUBS =====
-                // Registered for their asset tables (hashes, indices and the four WWMI-only ones);
-                // neither has a parser yet, so a .ini of theirs classifies by vb0 hash and is then
-                // parsed by nothing.
-                {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa)}, IniParseBuilderFuncs::chisa2_8()},
-                {{"3.5", ModTypeIdTools::getName(ModTypeId::ChisaParfait)}, IniParseBuilderFuncs::chisaParfait3_5()},
+                // ===== Chisa and ChisaParfait (2026-09-20) =====
+                {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa)}, ChisaList::parser()},
+                {{"3.5", ModTypeIdTools::getName(ModTypeId::ChisaParfait)}, ChisaParfaitList::parser()},
 
                 // ===== Lynae and LynaePeppermint (2026-10-05) =====
-                // Both parsers are compiled: data/IniParseData/Lynae/ and
-                // data/IniParseData/LynaePeppermint/.
-                {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae)}, IniParseBuilderFuncs::lynae3_6()},
-                {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint)}, IniParseBuilderFuncs::lynaePeppermint3_7()},
+                {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae)}, LynaeList::parser()},
+                {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint)}, LynaePeppermintList::parser()},
 
                 // ===== Changli and ChangliNymph (2026-10-20) =====
-                // Both parsers are compiled: data/IniParseData/Changli/ and data/IniParseData/ChangliNymph/.
                 // Changli sits at 1.1, her oldest mesh generation, so a mod of any of her three classifies
                 // and parses.
-                {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli)}, IniParseBuilderFuncs::changli1_1()},
-                {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, IniParseBuilderFuncs::changliNymph2_4()},
+                {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli)}, ChangliList::parser()},
+                {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, ChangliNymphList::parser()},
 
                 // ===== Miyabi (2026-10-27), the first ZZZ character =====
                 // Built by makeZZMIParser from data/IniFixData/Miyabi/MiyabiFixer.cpp's config.

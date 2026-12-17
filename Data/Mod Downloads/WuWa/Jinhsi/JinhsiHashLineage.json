@@ -1,0 +1,187 @@
+{
+  "_": "Jinhsi's older texture hashes, from WWMI-Assets' git history (PlayerCharacterData/Jinshi; Tools/Misc/Diagnostics/wwmiAssetLineage.py, 2026-10-27): each old hash, the hash git records it renamed to, the rename's similarity and commit, the old hash's register usage in the TextureUsage.json before that commit, and `current`, the asset hash it resolves to today through every later rename. d2715d43 and 7f025346 were renamed into each other (2.2, then back at 2.6): both are her hair outline. d7611a2e is not in the history: the face mask several mods name, placed by its component tag (Components-2) and its look, not by pixels.",
+  "4296f0e8": {
+    "new": "9d12b710",
+    "similarity": "R092",
+    "commit": "bce4fbe",
+    "components": "0",
+    "role": "bangsDiffuse",
+    "oldUsage": [
+      "0:ps-t0:9bc42f5f"
+    ],
+    "current": "9d12b710"
+  },
+  "14ecacf3": {
+    "new": "188f9150",
+    "similarity": "R098",
+    "commit": "bce4fbe",
+    "components": "0",
+    "role": "bangsStrand",
+    "oldUsage": [
+      "0:ps-t1:e5b6a054",
+      "1:ps-t1:98cff9d7",
+      "2:ps-t1:98cff9d7",
+      "3:ps-t1:98cff9d7",
+      "4:ps-t1:98cff9d7"
+    ],
+    "current": "188f9150"
+  },
+  "911dca0f": {
+    "new": "88aafbc0",
+    "similarity": "R096",
+    "commit": "bce4fbe",
+    "components": "3",
+    "role": "bodyDiffuse",
+    "oldUsage": [
+      "3:ps-t0:98cff9d7",
+      "3:ps-t2:095bb430"
+    ],
+    "current": "88aafbc0"
+  },
+  "e51cf6a4": {
+    "new": "81bc8818",
+    "similarity": "R098",
+    "commit": "bce4fbe",
+    "components": "1",
+    "role": "hairStrand",
+    "oldUsage": [
+      "1:ps-t2:f8e2a6e3"
+    ],
+    "current": "81bc8818"
+  },
+  "27f4ef91": {
+    "new": "95034a03",
+    "similarity": "R085",
+    "commit": "bce4fbe",
+    "components": "1",
+    "role": "hairDiffuse",
+    "oldUsage": [
+      "1:ps-t1:f8e2a6e3"
+    ],
+    "current": "95034a03"
+  },
+  "e7191b19": {
+    "new": "d00f99ad",
+    "similarity": "R082",
+    "commit": "bce4fbe",
+    "components": "1",
+    "role": "hairMap",
+    "oldUsage": [
+      "1:ps-t0:f8e2a6e3"
+    ],
+    "current": "d00f99ad"
+  },
+  "7f025346": {
+    "new": "d2715d43",
+    "similarity": "R099",
+    "commit": "bce4fbe",
+    "components": "1",
+    "role": "hairOutline",
+    "oldUsage": [
+      "1:ps-t0:98cff9d7"
+    ],
+    "current": "7f025346"
+  },
+  "3943dca3": {
+    "new": "7031d19e",
+    "similarity": "R088",
+    "commit": "bce4fbe",
+    "components": "2",
+    "role": "faceDiffuse",
+    "oldUsage": [
+      "2:ps-t0:98cff9d7",
+      "2:ps-t1:6041947c"
+    ],
+    "current": "7031d19e"
+  },
+  "27036b65": {
+    "new": "5b14639e",
+    "similarity": "R095",
+    "commit": "bce4fbe",
+    "components": "3",
+    "role": "bodyNormal",
+    "oldUsage": [
+      "3:ps-t0:095bb430"
+    ],
+    "current": "5b14639e"
+  },
+  "70b95d89": {
+    "new": "829180c8",
+    "similarity": "R099",
+    "commit": "bce4fbe",
+    "components": "4",
+    "role": "skirtNormal",
+    "oldUsage": [
+      "4:ps-t0:22fe9fa5"
+    ],
+    "current": "829180c8"
+  },
+  "64bbdb18": {
+    "new": "e51f0115",
+    "similarity": "R096",
+    "commit": "bce4fbe",
+    "components": "4",
+    "role": "skirtDiffuse",
+    "oldUsage": [
+      "0:ps-t0:e5b6a054",
+      "4:ps-t0:98cff9d7",
+      "4:ps-t1:22fe9fa5"
+    ],
+    "current": "e51f0115"
+  },
+  "354569e8": {
+    "new": "439ed7f4",
+    "similarity": "R095",
+    "commit": "bce4fbe",
+    "components": "0-2-5",
+    "role": "eyeDiffuse",
+    "oldUsage": [
+      "5:ps-t2:1a4c83ca"
+    ],
+    "current": "439ed7f4"
+  },
+  "c864a274": {
+    "new": "913631e7",
+    "similarity": "R099",
+    "commit": "c554f95",
+    "components": "0-1-2-3-4-6",
+    "role": "napeGlow",
+    "oldUsage": [
+      "0:ps-t0:ca134b7a",
+      "1:ps-t0:ca134b7a",
+      "2:ps-t0:50f2ed80",
+      "3:ps-t0:50f2ed80",
+      "4:ps-t0:ca134b7a",
+      "6:ps-t0:b6e3a722"
+    ],
+    "current": "913631e7"
+  },
+  "21828bbd": {
+    "new": "27036b65",
+    "similarity": "R095",
+    "commit": "c554f95",
+    "components": "3",
+    "role": null,
+    "oldUsage": [
+      "3:ps-t0:d6635811"
+    ],
+    "current": "5b14639e"
+  },
+  "d2715d43": {
+    "new": "7f025346",
+    "similarity": "R099",
+    "commit": "b41c2b5",
+    "components": "0-1",
+    "role": null,
+    "oldUsage": [
+      "1:ps-t0:0ffc0c44"
+    ],
+    "current": "d2715d43"
+  },
+  "d7611a2e": {
+    "current": "efd704d1",
+    "components": "2",
+    "role": "faceMask",
+    "evidence": "Components-2 file name and look (a 4096 orange face mask), no pixel twin"
+  }
+}

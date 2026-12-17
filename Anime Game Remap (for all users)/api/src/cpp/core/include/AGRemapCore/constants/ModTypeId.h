@@ -676,7 +676,29 @@ namespace AGRemapCore {
         /**
          * @brief MiyabiBlossom's ``HairShadow`` component (the bangs' shadow on the face) -- see :cpp:enumerator:`MiyabiBody`
          */
-        MiyabiBlossomHairShadow
+        MiyabiBlossomHairShadow,
+
+        /**
+         * @brief
+         @rst
+         Jinhsi from WuWa (Wuthering Waves), a WWMI mod type (WWMI-Assets' ``Jinshi``) -- see
+         :cpp:enumerator:`Sanhua` for what a WWMI mod type is
+         @endrst
+         */
+        Jinhsi,
+
+        /**
+         * @brief
+         @rst
+         Jinhsi's Peach Blossom skin from WuWa (WWMI-Assets' ``JinshiSkin1``) -- see :cpp:enumerator:`Jinhsi`
+         :raw-html:`<br />` :raw-html:`<br />`
+
+         Her mesh has three generations a mod may carry: ``493ff3b9`` (2.1, component 3 seven bones
+         and 6999 indices narrower), ``35f167aa`` (2.2) and ``8a382bf1`` (2.3 on). Her merged skeleton
+         passes 256 bones (308), so a mod of hers carries WWMI's blend remap
+         @endrst
+         */
+        JinhsiBlossom
     };
 
     /**

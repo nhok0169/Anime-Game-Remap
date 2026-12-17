@@ -352,6 +352,34 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getIndexDat
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "component5"}, "211971"},
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "component6"}, "241923"},
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "component7"}, "243951"},
+
+        // ===== WuWa: Jinhsi and JinhsiBlossom (2026-10-27) =====
+        // Jinhsi (1.1 on): from Metadata.json; WWMI-Assets' 1.3, 2.2, 2.3 and current files and the 3.7 frame dump all agree
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "component0"}, "0"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "component1"}, "5790"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "component2"}, "33234"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "component3"}, "45324"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "component4"}, "133689"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "component5"}, "167649"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "component6"}, "169197"},
+        // JinhsiBlossom (2.1, vb0 493ff3b9): known from mods only (JinhsiBlossom5 / 6); component 3 is 6999 indices and 7 bones narrower, which moves slots 4-7
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component0"}, "0"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component1"}, "7518"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component2"}, "60972"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component3"}, "73062"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component4"}, "121599"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component5"}, "215265"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component6"}, "216813"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component7"}, "217041"},
+        // JinhsiBlossom (2.2 on, vb0 35f167aa then 8a382bf1): from Metadata.json; unchanged since, and the 3.7 frame dump binds exactly this mesh
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component0"}, "0"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component1"}, "7518"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component2"}, "60972"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component3"}, "73062"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component4"}, "128598"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component5"}, "222492"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component6"}, "224040"},
+        {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "component7"}, "224268"},
     };
     return rows;
 }

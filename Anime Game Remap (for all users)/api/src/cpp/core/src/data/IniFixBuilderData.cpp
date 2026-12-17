@@ -27,6 +27,7 @@
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeList.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h"
 #include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
+#include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 
 
@@ -374,6 +375,15 @@ namespace AGRemapCore {
                   "3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossomHair)}, IniFixBuilderFuncs::miyabiBlossomHair3_2()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Miyabi),
                   "3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossomHairShadow)}, IniFixBuilderFuncs::miyabiBlossomHairShadow3_2()},
+
+                // ===== Jinhsi <-> JinhsiBlossom (2026-10-27) =====
+                // Jinhsi -> JinhsiBlossom is JinhsiList; the reverse is a stub until JinhsiBlossomList lands.
+                // JinhsiBlossom sits at 2.3, her current mesh (a row below it would write a hash the live
+                // game no longer binds); Jinhsi's mesh has not moved since 1.1.
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::Jinhsi),
+                  "2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, JinhsiList::fixer()},
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom),
+                  "1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniFixBuilderFuncs::wwmiStub()},
 
                 // ===== YelanTranquil @ toVersion 6.1 (2026-09-14) =====
                 //

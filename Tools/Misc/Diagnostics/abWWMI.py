@@ -67,10 +67,12 @@ def main():
         if (os.path.isdir(d)):
             shutil.rmtree(d)
         shutil.copytree(src, d)
-        subprocess.run([sys.executable, args.proto, d, "--undo"], capture_output = True, text = True)
+        subprocess.run([sys.executable, args.proto, d, "--undo"], capture_output = True, text = True, encoding = "utf-8", errors = "replace",
+                       env = dict(os.environ, PYTHONIOENCODING = "utf-8"))
 
     print("#### prototype")
-    r = subprocess.run([sys.executable, args.proto, a], capture_output = True, text = True)
+    r = subprocess.run([sys.executable, args.proto, a], capture_output = True, text = True, encoding = "utf-8", errors = "replace",
+                       env = dict(os.environ, PYTHONIOENCODING = "utf-8"))
     print("\n".join("  " + line for line in (r.stdout + r.stderr).splitlines() if line.strip()))
     print("#### compiled")
     runCompiled(b)

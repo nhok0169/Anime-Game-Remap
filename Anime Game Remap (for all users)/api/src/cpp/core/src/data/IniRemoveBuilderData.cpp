@@ -168,6 +168,8 @@ namespace AGRemapCore {
                 // ===== ZZZ (2026-10-27), STUBS =====
                 {{"3.2", ModTypeIdTools::getName(ModTypeId::Miyabi)}, IniRemoveBuilderFuncs::zzmiStub()},
                 {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom)}, IniRemoveBuilderFuncs::zzmiStub()},
+                {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniRemoveBuilderFuncs::wwmiStub()},
+                {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniRemoveBuilderFuncs::wwmiStub()},
             };
         }
     }

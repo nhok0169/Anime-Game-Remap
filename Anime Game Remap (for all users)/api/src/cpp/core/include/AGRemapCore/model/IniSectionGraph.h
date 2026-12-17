@@ -27,7 +27,9 @@
 #include <variant>
 #include <vector>
 
+#include "AGRemapCore/constants/LineUse.h"
 #include "AGRemapCore/model/CallGraph.h"
+#include "AGRemapCore/tools/ObjectLifetime.h"
 #include "AGRemapCore/model/SectionIterData.h"
 #include "AGRemapCore/model/iftemplate/IfContentPart.h"
 #include "AGRemapCore/model/iftemplate/IfContentPartColour.h"
@@ -96,10 +98,32 @@ namespace AGRemapCore {
             IniSectionGraph(IniSectionGraph&&) = default;
             IniSectionGraph& operator=(IniSectionGraph&&) = default;
 
+            // Read through plain pointers by graph groups and by the Python binding -- see ObjectLifetime
+            ~IniSectionGraph() {
+                ObjectLifetime::released(this);
+            }
+
             /**
              * @brief All the `sections`_ of the constructed subgraph
              */
             const std::unordered_map<std::string, Section*>& sections() const;
+
+            /**
+             * @brief
+             @rst
+             'sections' in the order of their parts' ids: each `section`_'s smallest part id, then its name
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             Part ids are handed out in file order as a file is parsed, so this is the order the `sections`_ appear in
+             the file. Walk #sections() in this order wherever the order matters: the map's own order is a standard
+             library's hash order, which differs between platforms
+             @endrst
+             *
+             * @param sections The `sections`_, by name
+             *
+             * @return The `sections`_ with their names, ordered
+             */
+            static std::vector<std::pair<std::string, Section*>> inPartIdOrder(const std::unordered_map<std::string, Section*>& sections);
 
             /**
              * @brief The out-neighbours of the subgraph (the adjacency list)
@@ -223,15 +247,86 @@ namespace AGRemapCore {
              * @brief
              @rst
              Determines whether a key fully covers all the conditional branches of a `section`_, for
-             every `section`_ in #roots()
+             every `section`_ in #roots() -- with 'countMissingElse', every PATH through it, so an
+             ``if`` / ``else if`` chain with no ``else`` also has the path where none of its conditions
+             holds (see :cpp:func:`IfTemplate::isKeyFullyCover`)
              @endrst
+             *
+             * @param key The key
+             * @param countMissingElse Whether a chain's missing ``else`` is a path that lacks 'key'. **Default**: ``false``
              */
-            std::unordered_map<std::string, bool> isKeyFullyCover(const K& key) const;
+            std::unordered_map<std::string, bool> isKeyFullyCover(const K& key, bool countMissingElse = false) const;
 
             /**
              * @brief Convenience over #isKeyFullyCover, filtered to just #roots()
+             *
+             * @param key The key
+             * @param countMissingElse See #isKeyFullyCover. **Default**: ``false``
              */
-            std::unordered_map<std::string, bool> rootsAreFullyCovered(const K& key) const;
+            std::unordered_map<std::string, bool> rootsAreFullyCovered(const K& key, bool countMissingElse = false) const;
+
+            /**
+             * @brief
+             @rst
+             The states in which a line that reads the keys (a USE: 'useOf') runs without a covering BINDING before it --
+             the condition- and order-aware counterpart of #isKeyFullyCover :raw-html:`<br />` :raw-html:`<br />`
+
+             The graph is walked as 3DMigoto runs it: each of #roots() in turn, every line of a `section`_ in its order,
+             and a ``run =`` call followed at its line (a `section`_ called from two places is walked at each; a call
+             cycle is cut). Each line runs under the condition of the ``if`` / ``else if`` / ``else`` branches around it,
+             the callers' included. For each state, the LAST binding before a use that holds in that state decides it:
+             covered when 'bindingOf' said it covers, not when it said it does not, nor when no binding holds there
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             Conditions are compared as `Z3`_ predicates, so two ``if`` blocks testing the same variable go together
+             (a variable is an unbounded integer: a chain over every value a key cycles through still has the state
+             where none holds). A branch whose condition belongs to another :cpp:class:`Z3Context` than the graph's
+             (a `section`_ copied from another file) cannot be compared: its bindings count for nothing and its uses
+             are uncovered in every state its callers run in
+             @endrst
+             *
+             * @param useOf What each line ``(key, value)`` reads (:cpp:enum:`LineUse`)
+             * @param bindingOf What each line ``(key, value)`` binds: ``std::nullopt`` nothing asked about, ``true`` a
+             *     binding that covers, ``false`` one that replaces an earlier binding without covering
+             * @param endIfUnused Whether, when no line is a use, the end of the walk is one in every state (eg. a
+             *     ``TextureOverride`` with no draw of its own still draws the game's) -- but the states a
+             *     :cpp:enumerator:`LineUse::Skip` line runs in. **Default**: ``false``
+             *
+             * @return The states, as a predicate of the graph's #z3Ctx -- unsatisfiable when every use is covered
+             */
+            Z3Predicate uncoveredWhere(const std::function<LineUse(const K&, const V&)>& useOf,
+                                       const std::function<std::optional<bool>(const K&, const V&)>& bindingOf,
+                                       bool endIfUnused = false) const;
+
+            /**
+             * @brief
+             @rst
+             The states in which a line that reads the keys runs: #uncoveredWhere with no line a binding
+             @endrst
+             *
+             * @param useOf What each line ``(key, value)`` reads (:cpp:enum:`LineUse`)
+             * @param endIfUnused See #uncoveredWhere. **Default**: ``false``
+             *
+             * @return The states, as a predicate of the graph's #z3Ctx
+             */
+            Z3Predicate usedWhere(const std::function<LineUse(const K&, const V&)>& useOf, bool endIfUnused = false) const;
+
+            /**
+             * @brief
+             @rst
+             What a line reads when the graph's `sections`_ DRAW, as 3DMigoto runs them -- a ``useOf`` for #usedWhere and
+             #uncoveredWhere: a draw (:cpp:member:`IniKeywords::DrawCommands`) reads the bindings at its line (:cpp:enumerator:`LineUse::Here`),
+             an ``ib =`` reads them once the `section`_ has run, when the game draws with it (:cpp:enumerator:`LineUse::AtEnd`),
+             a ``handling = skip`` stops that draw where it runs (:cpp:enumerator:`LineUse::Skip`), and every other line,
+             ``ib = null`` included (it hides the draw), reads nothing
+             @endrst
+             *
+             * @param key The line's key
+             * @param value The line's value
+             *
+             * @return What the line reads
+             */
+            static LineUse drawUse(const K& key, const V& value);
 
             /**
              * @brief Retrieves the parts in the `sections`_ that are not covered by 'key'
@@ -265,6 +360,42 @@ namespace AGRemapCore {
              @endrst
              */
             static std::unordered_map<ContentPart*, std::vector<ContentPart*>> computeSectionPredecessors(const std::vector<std::unique_ptr<IfTemplatePart>>& parts);
+
+            /**
+             * @brief How control moves through one `section`_ alone: \ref computeSectionPredecessors plus where it starts
+             * and ends
+             */
+            struct SectionFlow {
+                /** @brief Each #ContentPart's predecessors in the `section`_ (\ref computeSectionPredecessors) */
+                std::unordered_map<ContentPart*, std::vector<ContentPart*>> predecessors;
+
+                /**
+                 * @brief
+                 @rst
+                 The parts a path can run FIRST: those with no predecessor, and those reached from the start by
+                 skipping an ``if`` with no ``else`` (the part after a leading ``if``)
+                 @endrst
+                 */
+                std::vector<ContentPart*> entries;
+
+                /**
+                 * @brief
+                 @rst
+                 The parts a path can run LAST: the last part, or, where the `section`_ ends with an ``if``, the last
+                 part of each of its branches -- and, where that ``if`` has no ``else``, the parts it can be skipped
+                 from
+                 @endrst
+                 */
+                std::vector<ContentPart*> ends;
+
+                /** @brief Whether a path can run no #ContentPart at all (the `section`_ is only ``if`` blocks that can all be skipped) */
+                bool passThrough = false;
+            };
+
+            /**
+             * @brief Computes the \ref SectionFlow of 'parts' (a `section`_'s flat, textually-ordered list)
+             */
+            static SectionFlow computeSectionFlow(const std::vector<std::unique_ptr<IfTemplatePart>>& parts);
 
             /**
              * @brief
@@ -362,6 +493,7 @@ namespace AGRemapCore {
             static std::unordered_map<std::string, Section*> deepCopySections(const std::unordered_map<std::string, Section*>& src,
                                                                               std::vector<std::unique_ptr<Section>>& storage,
                                                                               bool newPartIds = true);
+
 
             Z3Predicate trueQuery() const;
             Z3Predicate getQuery(const std::vector<Z3Predicate>& queryPath, bool simplify) const;

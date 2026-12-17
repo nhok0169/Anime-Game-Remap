@@ -54,7 +54,7 @@ namespace AGRemapCore {
 
          The mirror image of #isLastModType, and there for the same reason: several fixers chain over
          one ``.ini`` file, so anything that touches the file itself rather than only the fix has to
-         happen exactly once. :cpp:func:`GIMIFixer::fixImpl` uses this for its ``keepBackup`` pass --
+         happen exactly once. :cpp:func:`MigotoFixer::fixImpl` uses this for its ``keepBackup`` pass --
          disabling the existing ``.ini`` file as a backup is the whole file's business, and doing it
          again on a later mod type would be backing up a file the first pass already moved aside
          :raw-html:`<br />` :raw-html:`<br />`
@@ -76,7 +76,7 @@ namespace AGRemapCore {
          classified as, and one per target mod each of those fixes to (see
          :cpp:func:`IniFile::fix`). They chain over the same file, so anything that rewrites the
          file's own text rather than only adding to the fix has to happen exactly once, at the end.
-         :cpp:func:`GIMIFixer::fixImpl` uses this for its ``hideOrig`` pass for that reason: hiding
+         :cpp:func:`MigotoFixer::fixImpl` uses this for its ``hideOrig`` pass for that reason: hiding
          the original mod's `sections`_ is the whole file's business, not one mod type's
          :raw-html:`<br />` :raw-html:`<br />`
 
@@ -92,7 +92,7 @@ namespace AGRemapCore {
          * @brief
          @rst
          Where the fix blocks already written for this ``.ini`` file live, keyed by
-         :cpp:func:`GIMIFixer::fixKey` -- **borrowed**, ``nullptr`` for "this fixer is on its own"
+         :cpp:func:`MigotoFixer::fixKey` -- **borrowed**, ``nullptr`` for "this fixer is on its own"
          :raw-html:`<br />` :raw-html:`<br />`
 
          **This is what stops one .ini file's second fixer erasing its first.** Every fixer renders

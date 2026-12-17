@@ -38,7 +38,8 @@ namespace AGRemapCore {
 
      Adds a `KVP`_ into some caller/callee graph of :cpp:class:`IniSectionGraph` **exactly once
      per delimiter-free stretch of every execution path** -- or, in
-     :cpp:enumerator:`RegDelimitedAddMode::PerPath`, exactly once per execution path
+     :cpp:enumerator:`RegDelimitedAddMode::PerPath`, at most once per execution path (and once on
+     every path, except the shapes listed at the end)
      :raw-html:`<br />` :raw-html:`<br />`
 
      Read :cpp:enum:`RegDelimitedAddMode` before choosing: an addition whose effect ACCUMULATES
@@ -57,8 +58,9 @@ namespace AGRemapCore {
 
      1. immediately before every accepted delimiter occurence, in every part, and
      2. at the end of every `path-terminal` part -- a part after which nothing more executes on
-        its path (its :cpp:func:`CallGraph::exitNodeOf` node has no successor: the end of a
-        `section`_ that no other section ``run``\\s)
+        its path (its :cpp:func:`CallGraph::exitNodeOf` node has no successor: a part a path through
+        a `section`_ no other section ``run``\\s can end at -- its last part, or one an ``if`` with no
+        ``else`` at its end can be skipped from)
 
      Both are exact by construction. A pre-delimiter insertion is followed on every path by its
      own delimiter, so it can only ever sit in a segment that ends at that delimiter; a path-end
@@ -106,17 +108,59 @@ namespace AGRemapCore {
 
      **The** ``PerPath`` **rule.** Only the FIRST segment of each path is given the addition, so a
      path receives it once however many times it delimits. The position is still as late as
-     possible, which is the frontier of the region no delimiter can have executed before:
+     possible, which is the frontier of the region no delimiter can have executed before. The unit
+     is a STEP of a part: a part that ``run``\\s `section`_\\s IN the graph is split at each such call,
+     its steps run in order with each callee in between (the step before a call leads into the
+     callee, the callee's last parts return into the step after it); a ``run`` to a list outside the
+     graph, or to one no path through which delimits (a list that only binds), splits nothing -- it
+     is a plain line of its part.
 
-     1. a part that can be reached with nothing delimited yet, **on every path that reaches it**, is
+     1. a step that can be reached with nothing delimited yet, **on every path that reaches it**, is
         a candidate -- the candidates form a prefix of the graph, and every path leaves that prefix
         exactly once;
      2. a candidate holding a delimiter takes the addition immediately before its FIRST one;
-     3. a candidate holding none takes it at its END, but only when it has to -- when it is a path
-        end, or when one of its successors is NOT a candidate (some path leaves the prefix there
-        without delimiting, and nothing further along could serve it);
-     4. otherwise it defers to its successors, and once a part has taken the addition everything
-        reachable from it is covered and takes none.
+     3. a candidate holding none takes it at its END (for a step before a call, just before that
+        ``run``), but only when it has to -- when it is a path end, or when a way on is NOT a
+        candidate and either some path through it still delimits or the candidate has no way on that
+        IS one (a way on made dirty only by OTHER paths joining it, with a clean way on beside it,
+        needs nothing here);
+     4. otherwise it defers to what follows, and once a step has taken the addition everything
+        reachable from it is covered: a step that SOME path reaches with the addition already placed
+        takes none, and hands it back to each step leading into it that no path has served yet, which
+        takes it at its end (a list called from inside one root's skippable ``if``, which that root's
+        header serves, and from a second root, which takes it just before its ``run``). A step the
+        part filter refuses takes none, and a path whose only serving position the filter refuses
+        takes none either: the addition is never moved past it.
+
+     Rule 3 places by draws, not bindings: a part before an ``if`` with no ``else`` whose branch
+     binds and draws, followed by a draw after the ``endif``, serves both paths and takes the
+     addition -- before the branch's binding. That holds inline in a `section`_ and in a called list
+     whose first part runs on every path. Only the step before a call into a list a path can run
+     NONE of (the list starts with the ``if``) is refused: there the branches take the addition
+     after their own bindings, which is what every merged master's ``CommandList`` needs, and the
+     path that skips the list is the first limit below.
+
+     So a draw between two calls takes the addition when the list before it drew nothing, the
+     second of two lists that both draw takes none, a list a part calls twice is served once,
+     before the first call (and so before the list's own binding: this mode reads no bindings), and
+     a list that only binds, called before a draw, leaves the addition right before the draw.
+
+     This edit never doubles the addition -- except on a ``run`` cycle through lists that delimit
+     nothing, which recurses without end, so an addition on it runs once a pass -- and these shapes
+     get NONE on some path, each because no single position serves that path without serving
+     another twice or before its binding:
+
+     - a callee a path can run none of (an ``if`` chain with no ``else``), followed by a delimiter in
+       the caller -- or a root `section`_'s leading ``if`` followed by one: the skipping path's only
+       position is before the ``run`` (or the ``if``), which on the branch's path is before the
+       branch's binding and before the addition the branch takes;
+     - a root `section`_ that is also a ``run`` target: on the path that calls it a delimiter has
+       already executed, so its draw is not in the clean region of every path reaching it, and its
+       direct path gets none;
+     - a list that calls itself (or lists that call each other) before it delimits, entered from no
+       step outside the cycle: a position a path reaches twice runs once per pass (a caller outside
+       the cycle takes the addition before its ``run``, by rule 4);
+     - a path whose only serving position the part filter refuses (rule 4).
 
      Rule 3 is what a `section`_ whose draws are all inside INDEPENDENT ``if`` blocks needs -- there
      is no position inside the blocks that serves the paths through the other blocks, so the
@@ -255,7 +299,12 @@ namespace AGRemapCore {
              libraries want: NNFix and ORFix belong immediately before each draw, and a call after
              the last draw is a surplus one that ORFix would use to swap the diffuse and lightmap
              registers back. A graph with no draw call at all still gets its single addition, which
-             is what places NNFix on a character whose fix does not move the draw call
+             is what places NNFix on a character whose fix does not move the draw call.
+             A part's end has delimited when SOME path reaching it delimited: a branch that runs a list
+             which draws has delimited, and the ``else`` beside it that only rebinds has not, so it still
+             takes its addition at its end -- but a part after the two branches rejoin counts as
+             delimited, and takes none. A list called from several paths counts as delimited for all of
+             them once one of them has delimited before calling it :raw-html:`<br />` :raw-html:`<br />`
 
              **Default**: ``false``
              @endrst
@@ -356,7 +405,7 @@ namespace AGRemapCore {
              @endrst
              *
              * @param graph The graph being edited
-             * @param callGraph Its call graph, already built
+             * @param callGraph Its call graph, already built (this mode reads only its roots)
              * @param modType The mod type passed to \ref edit, handed to 'partFilter'
              * @param partFilter The filter passed to \ref edit
              */
@@ -377,12 +426,26 @@ namespace AGRemapCore {
              @endrst
              *
              * @param graph The graph being edited
-             * @param callGraph Its call graph, already built
+             * @param callGraph Its call graph, already built (its roots and edges)
              * @param modType The mod type passed to \ref edit, handed to 'partFilter'
              * @param partFilter The filter passed to \ref edit
+             * @param delimited The parts some path has delimited on by their end (\ref delimitedParts) -- for \ref pathEndOnlyWhenUndelimited
              */
             void editPerGeneration(Graph& graph, const CallGraphType& callGraph, const ModType* modType,
-                                    const PartFilter& partFilter);
+                                    const PartFilter& partFilter, const std::unordered_set<ContentPart*>& delimited);
+
+            /**
+             * @brief
+             @rst
+             The parts at whose end some path through the `call graph`_ has delimited: the part itself, a list one of its
+             `run =` lines calls (directly or through the lists that one calls), or a part before it on the path -- the
+             MAY analysis \ref pathEndOnlyWhenUndelimited reads, per path rather than per section
+             @endrst
+             *
+             * @param graph The graph being edited
+             * @param callGraph Its call graph, already built (its edges)
+             */
+            std::unordered_set<ContentPart*> delimitedParts(Graph& graph, const CallGraphType& callGraph) const;
 
         public:
 
@@ -393,9 +456,11 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Adds \ref additions exactly once into every delimiter-free segment of every execution
-             path through 'graph', as late as possible -- see the class description for the two
-             placement rules :raw-html:`<br />` :raw-html:`<br />`
+             Adds \ref additions into 'graph' by \ref mode's rule: exactly once into every
+             delimiter-free segment of every execution path, as late as possible (``PerSegment``),
+             at most once per path (``PerPath``) or once per binding generation
+             (``PerBindingGeneration``) -- see the class description and
+             :cpp:enum:`RegDelimitedAddMode` :raw-html:`<br />` :raw-html:`<br />`
 
              .. note::
                 'modName'/'trackKeys'/'keysToTrack' are the caller's defaults, handed down by

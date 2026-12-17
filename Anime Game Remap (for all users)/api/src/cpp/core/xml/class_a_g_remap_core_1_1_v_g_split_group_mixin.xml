@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_v_g_split_group_mixin" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>AGRemapCore::VGSplitGroupMixin</compoundname>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_v_g_split_group_resource" prot="public" virt="non-virtual">AGRemapCore::VGSplitGroupResource</derivedcompoundref>
+    <includes refid="_v_g_split_group_resource_8h" local="no">VGSplitGroupResource.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_split_group_mixin_1af423fe1349acc66cfc7ff68880ab2620" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type></type>
+        <definition>virtual AGRemapCore::VGSplitGroupMixin::~VGSplitGroupMixin</definition>
+        <argsstring>()=default</argsstring>
+        <name>~VGSplitGroupMixin</name>
+        <qualifiedname>AGRemapCore::VGSplitGroupMixin::~VGSplitGroupMixin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="281" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_split_group_mixin_1a5fd2d1e326e651b7d243fdca37ff6efe" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const <ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config" kindref="compound">VGSplitGroupConfig</ref> &amp;</type>
+        <definition>virtual const VGSplitGroupConfig &amp; AGRemapCore::VGSplitGroupMixin::splitConfig</definition>
+        <argsstring>() const =0</argsstring>
+        <name>splitConfig</name>
+        <qualifiedname>AGRemapCore::VGSplitGroupMixin::splitConfig</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a83d6c17fce9bdad74de5d680888ba2c7">splitConfig</reimplementedby>
+        <briefdescription>
+<para>What the group splits and for which component. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="286" column="46"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+What makes a group of resources a split group: the config its fix splits with. Every class whose group is fixed by
+:cpp:func:`fixVGSplitGroup` carries it, so :cpp:func:`VGSplitGroupResource::keptVertices` and
+:cpp:func:`VGSplitGroupResource::remapDrawRange` find each of a file&apos;s split groups, whichever class built it
+</verbatim> </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AGRemapCore::VGSplitGroupMixin</label>
+        <link refid="class_a_g_remap_core_1_1_v_g_split_group_mixin"/>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::VGSplitGroupResource</label>
+        <link refid="class_a_g_remap_core_1_1_v_g_split_group_resource"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="279" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="279" bodyend="287"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_v_g_split_group_mixin_1a5fd2d1e326e651b7d243fdca37ff6efe" prot="public" virt="pure-virtual"><scope>AGRemapCore::VGSplitGroupMixin</scope><name>splitConfig</name></member>
+      <member refid="class_a_g_remap_core_1_1_v_g_split_group_mixin_1af423fe1349acc66cfc7ff68880ab2620" prot="public" virt="virtual"><scope>AGRemapCore::VGSplitGroupMixin</scope><name>~VGSplitGroupMixin</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -43,7 +43,7 @@
 YaoyaoBamboo&apos;s own ``.ini`` parsers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A skin of THREE components -- an UNNAMED main mesh (component ``&quot;&quot;``: Head, Body), a ``Bang`` and an
-``Eye`` -- see :cpp:func:`makeGIMIComponentParser`. Pair this with :cpp:class:`YaoyaoBambooFixer`
+``Eye`` -- see :cpp:func:`GIMIClassicParser::componentParser`. Pair this with :cpp:class:`YaoyaoBambooFixer`
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniParseData/YaoyaoBamboo/YaoyaoBambooParser.h" line="31" column="5" bodyfile="include/AGRemapCore/data/IniParseData/YaoyaoBamboo/YaoyaoBambooParser.h" bodystart="31" bodyend="40"/>

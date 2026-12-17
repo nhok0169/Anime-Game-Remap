@@ -4,6 +4,122 @@ What this project is, how the repo is laid out, and the operating norms that don
 under Building/Testing/Documentation/Architecture. Read this one first if you're new to the repo;
 it's the map the other [AI Agent Help](../README.md) files assume you have.
 
+## DESIGN BEFORE CODE: THE QUESTIONS THE WWMI REFACTOR HAD TO BE TAUGHT ONE AT A TIME (2026-11-13)
+
+The WWMI fixer refactor (`add-miyabi`, late October to 2026-11-13) took about two weeks. Most of that time was NOT
+the problem's difficulty: it was design mistakes the maintainer had to catch and correct one by one, each costing a
+build, a doc splice and a sweep to add and again to remove. The full check is about 80 minutes. Every question below
+was taught at least once and usually twice. **Answer all of them in the proposal, BEFORE the first line of code**,
+and show the answers. When you cannot answer one, you do not understand the task yet: read more code, not less.
+
+1. **Which LAYER is this?** An *edit* (it changes the `.ini` graph), a *buffer / texture capability* (math on a
+   `BlendFile`, `TextureFile`, `DrawUVCoverage`, ...), *parser data* (`GraphCollect` rows, `IniParseData`
+   variables), *game data* (a versioned asset table), or *a pair's choice* (a config field). Most wrong designs
+   put something in the wrong one of these, usually a game rule in a library class or buffer math in an "edit".
+2. **Does the API already do it?** Grep `core.pyi` and `core/include` for the primitive (habit 53), and read what
+   you find. Four classes (`IniScan`, `ModBranches`, `TextureOverrides`, the Python `DownloadData`) were each built
+   beside an existing class, bound, and then retired. If something does the core of it, extend that.
+3. **If it is a new edit: what does it do to the GRAPH that no composition of existing edits can?** If the honest
+   answer is "nothing", it is not an edit. `DrawTexelSplit`, `SkeletonNumberingRead` and `ParseDataStep` each read
+   rows and then did buffer math. Each cost a build and a sweep to add and to remove.
+4. **Is it general, or a game rule behind a library name?** A class named after a game or a template whose body is
+   generic moves to a generic class (`BlendFile::byteElements`, `VGRemap::compact`, `Hashes::age`). A game's policy
+   (which component, which flag) stays in that game's config or tables. Ask "would a Python user understand the
+   difference between `WWMISections.X` and `GISections.X`?" If not, it is a black box.
+5. **ONE decision, ONE source.** When a fact is decided in two places, a user's tweak of one silently fails to steer
+   the other. The compiled `slotRemap` step and `config.plan[c].slot` disagreed until `plan` became the only
+   source. Test it the user's way: change the value in ONE place and read the fixed `.ini` (not the log).
+6. **Is the fix VISIBLE?** A user tweaks a fix by reading its list of edits. No second list of proxy steps, no stage
+   built lazily at run time, no "switch" field that branches inside the template: a switch is a step that is
+   present or absent. If a tweak means reading the internals, the design failed (the maintainer's test: "component 0
+   onto slot 3, her body all blue").
+7. **Is any game data hard-coded?** Versions come from the RUN. Hashes, shaders, registers, colours, counts come from
+   the versioned asset tables. A value with no table gets a table, and you propose it to the maintainer first.
+   A literal `3.7`, a shader hash or `cs-t0` in a list or config is the bug the maintainer will find.
+8. **Both languages.** A C++ capability is bound in the same change, and a capability that exists only in a Python
+   override is a C++ gap. One class per job, bound once.
+9. **Is this progress, or relocation?** Moving a loop into a data module or a helper, still doing the same thing, is
+   not progress. A slice is judged by how much fixer LOGIC becomes configured edits plus data.
+10. **Does anything READ it?** Before binding, documenting or keeping a field, grep for a reader. `typeRoles` was
+    bound in one round and found read by nothing in the next.
+11. **Can you MEASURE it instead of arguing?** Take a step out with `withList`, or edit a config in Python, fix
+    copies, and compare md5s. That takes about 30 minutes and settles what a day of design debate does not. On
+    2026-11-09 it showed that 4 of 19 suspect features changed nothing.
+
+**When the maintainer asks "why does X exist" or "what does X do that Y cannot", answer the question literally.** In
+this refactor the honest answer was "nothing" more often than not, and the right move was to remove X, not to
+defend it. And when they state a rule once ("use the API first", "a fixer is a list of edits"), it applies to
+every later design in the session. Check each new proposal against every rule they have stated so far. Do not wait
+to be reminded.
+
+**Testing is the expensive part, so plan it with the design:**
+
+- **Batch, then check once.** Build several slices, keep each slice's build so a difference can be bisected, and run
+  the full check once.
+- **Run only the stages a change can affect.** Sweeps when C++ changed. The Python-mirror A/B when the mirror or
+  the C++ it mirrors changed. Data-only rows need the Unit
+  Tester (`test_GameDataTables.py` pins the tables), a sample A/B and a targeted epoch, not the 80-minute check.
+- **Run the sweeps and the A/B in parallel.** They share nothing.
+- **Run the mirror A/B with EVERY batch that touches mirrored C++.** It drifted three ways at once when it was
+  skipped for a few batches.
+- **A refactor branch compares against a `master` build, not against itself.** Its own sweeps say SAME while it
+  lacks everything `master` gained.
+
+## A REFACTOR: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE FIRST (the GI refactor, 2026-11-13 to 2026-12-14)
+
+The GI fixer refactor took about a month. The maintainer approved the shape it ended in
+([`Design/RemapFixerShape.md`](../Design/RemapFixerShape.md)) on 2026-12-04, three weeks in. Most of the weeks before
+that went into slices that were built, swept and then rejected for not being that shape: step functions hiding several
+rules (`GIMIParseSteps`), rule helpers and local aliases in the lists, convenience classes over tables, lists that copied
+the compiled fix's special cases. Once the shape was written down, the remaining eight skins, five classic lists, Raiden,
+six review epochs and the in-game epoch took about ten days. What would have cut it, for any refactor or new subsystem:
+
+1. **Write ONE literal end-to-end example of the target shape for the HARDEST case, and get it approved, before slicing
+   anything.** Here that was `yelanList.py` (a multi-component skin merged onto one mesh) plus `keqingList.py` (a merge into
+   copy `.ini` files). Name the maintainer's words for the goal in the design doc ("around 190 lines", "4.x style, mistakes
+   found within seconds"). Every slice is then judged against the example, not argued.
+2. **The approved example is the spec, and the compiled code follows it.** Do not port a compiled special case into the
+   example because the A/B needs it. Make the compiled code simpler and have the example mirror it. The merge list turned out
+   to be the classic Keqing merge plus one `ResGroupCollect`. Copying the compiled fixer's per-skin branches had hidden that.
+3. **Before proposing an API addition, try the existing API in a scratch copy of the example and MEASURE it.** Of the last
+   two "still open" items (2026-12-14), one needed no API at all: `GraphGroupRemap`'s every-group flag already existed, built
+   for WWMI. The other needed one option (`ResRegCollect.resourcesPerGroup`), and the measurement showed exactly what the
+   existing `everyGroup` did wrong for GI.
+4. **An A/B is evidence only if the run FIXED something.** Read the harness's `ini fixed N/M` before its `IDENTICAL`, and pick
+   the corpus by the SOURCE's hashes rather than folder names. One Yelan A/B said "18 of 18 identical" over the target's own
+   mods, where both sides fixed nothing.
+5. **Keep the build you are changing FROM.** Copy `core*.pyd` aside before a rebuild, so the sweep can compare before and
+   after. Without it, the fallback is weaker but cheap: the example at `HEAD` against the example now, both on the new
+   build (`git show HEAD:<list> > <scratch>`), plus examples == compiled.
+6. **Prove a new test discriminates without a rebuild.** Subclass the bound class in a scratch script so the new option is
+   forced off, and run only the new tests: they must FAIL. (Import the class through the test module's own `FRB`; a second
+   `import FixRaidenBoss2` registers the pybind types twice and dies.)
+7. **Review epochs are cheap only when scoped.** Hand each reviewer what changed since the last epoch and the design doc's
+   "NOT taken" list, so declined items are not raised again. The maintainer expected epoch 4 to find little and epoch 5 to
+   be clean. Epoch 6 was.
+8. **Judge an in-game epoch against `master`, regressions only, and keep the synthetic shapes in it.** The one regression
+   the GI in-game epoch found was in a SYNTHETIC folder (`NeuvilletteMelusentSynthMerged`: a merged master whose variant 1
+   has no coat). It drew no coat, then a yellow coat, and no real mod on the machine had that shape. Its fix
+   (`FillMissingElse`, `IniFile::variableBounds`) was checked by fixing every corpus folder with the old build and the new
+   one: only that folder changed. Read every folder such a diff lists before calling it intended.
+
+## USE THE API FIRST, EVERYWHERE -- AND ADD TO IT ONLY WHAT IT TRULY LACKS (the maintainer, 2026-11-01)
+
+The maintainer's most repeated rule, now written for the library and not only for prototypes: before writing a
+helper or a class -- in a fixer, a parser, a binding, core code or a tool -- search the whole API (`core.pyi`,
+`core/include`) for what you need. Use it when it is there. When nothing in the API satisfies the problem, add a
+GENERAL capability to the API (core, binding, tests, docs) and use that. Never build a second version beside the
+first.
+
+What breaking it cost, measured on 2026-11-01: a proposal to bind four "unbound helpers" turned out to be four
+duplicates -- `IniScan` of `IniFile`, `ModBranches` of `GraphCollect` rows plus `IniSectionGraph`, `TextureOverrides`
+of rows plus `IniParseData`, and the pure-Python `DownloadData` of the C++ one -- each being retired instead
+(`ModBranches` and `TextureOverrides` last, on 2026-11-02, by giving each of their jobs to the class that owns it --
+see the root CLAUDE.md).
+Before
+proposing anything, audit every item yourself: what bound class already does it, who calls it, whether it is sugar,
+and whether a game rule hides behind a library name. The section below is how to do that audit.
+
 ## AUDITING FOR "DOES THIS REPEAT THE LIBRARY" IS A READ, NOT A GREP (2026-09-30)
 
 `WWMIFixer.cpp` was audited three times in one session and declared clean twice, and the maintainer
@@ -572,7 +688,7 @@ and `py/` and confirm a real consumer exists.
 **3. When a C++ path is inert, suspect the pybind layer took the override.** Whole halves of the
 fixer layer were only ever reached from Python: the core class does the naming and the `Py*`
 subclass does the work. This has now bitten twice in the same way (`RemapBlendReplace` needed
-`VGRemapBlendReplace`; `TexReplace` needed `TexEditorReplace`). Before using any `resEdits/` or
+`VGRemapBlendReplace`; `TexReplace` needed `TexEditorReplace`, since merged back into `TexReplace`). Before using any `resEdits/` or
 `graphGroupEdits/` class from plain C++, check whether its `Py*` counterpart overrides something
 core does not. See [Creating Remaps](../CreatingRemaps/CLAUDE.md)'s "Seams that work from Python and
 do nothing from C++".
@@ -2226,6 +2342,85 @@ ending in a `ps-t2 =` line that names the mod's `.jpg` code map, after the fix's
 Walk the section top to bottom, step into every `run =` where it appears, and write down what each
 register holds at each `drawindexed`. It costs minutes, it is the only check that sees ORDER, and it names
 the line to probe.
+
+**138. A STAGED COPY IS ONLY AS GOOD AS ITS RUN'S ENVIRONMENT: `AGREMAP_DOWNLOAD_FOLDER` IS A `file://` URL
+(2026-11-13).** Epoch 3 of the 3.8 work staged eight mods with the variable set to a plain Windows path. libcurl
+rejects that as a malformed URL, so every download failed, and the run still exited 0. The summary line ("downloaded 0
+files ... skipped 5 downloads") prints only with a logger. A game agent then spent an hour of the epoch on a face
+rendered dark maroon (its face diffuse download was missing). Set
+`file:///C:/.../Data/Mod%20Downloads`, and run `Tools/Misc/Diagnostics/check_dangling.py` on EVERY staged copy before
+a game agent touches it: zero dangling references, or do not start the epoch.
+
+**139. SIZE THE CHECK TO THE CHANGE, AND SAY WHAT IT DID NOT COVER (2026-11-13).** Two `DrawPasses` rows do not need
+the 80-minute check. They need the table check, the Unit Tester, an A/B of a sample (it must differ ONLY where the
+rows say), and an epoch aimed at the scene they gate. The reverse holds too: an epoch aimed at one scene is not a
+full epoch. When reporting "clean", say which mods, toggles, scenes and angles were covered and which were not, so
+the maintainer knows what their final check still has to look at.
+
+**140. READ A GAME AGENT'S NUMBER AGAINST ITS PICTURE BEFORE ACTING ON IT (2026-11-13).** Epoch 4 reported Changli's
+dress as "lilac" (187 189 214) against the original's 238 237 241. One look at the two crops showed a white dress
+under the team screen's blue light. An agent's mean RGB is a measurement of a mask under a light; open the image
+before believing either a finding or a "clean" that hangs on a number.
+
+**141. CLEAN UP AFTER YOURSELF BEFORE YOU CALL THE WORK DONE (the maintainer, 2026-11-23).** Windows flagged
+**~518 GB -- a quarter of the maintainer's SSD --** under `C:\Users\3dark\AGRemapBuild`, left by agent sessions
+between 2026-09-17 and 2026-10-26 and never deleted: about 110 folders of A/B copies, regression sweeps, scratch
+builds and logs. The largest were `mbAB` (166 GB), `texOnlyAB` (124 GB), `reg` (38 GB), `reg5` (35 GB) and
+`aeReg` (27 GB). A fixed copy of a mod folder with its textures is gigabytes, a sweep is that times a corpus, and
+re-running one into a NEW folder name each round is how it reached half a terabyte. Nothing in the repo read any of it.
+Before your final message:
+
+- **Delete every scratch output you made**: A/B and fix-twice copies, sweep `work` folders (`regressBuilds.py`'s
+  second argument -- it clears per mod but leaves the tree), extracted frame dumps, synthetic corpora
+  (`giSynthCorpus.py` / `zzzSynthCorpus.py` output), scratch builds and `.pyd` copies, logs, `.bat` runners, and
+  worktrees you created (habit 100 for how). The `ab<Pair>.py` diagnostics (`abCharlotte.py`, `abLumine.py`,
+  `abYaoyao.py`, `abCitlaliRev.py`, ...) write into a FIXED folder under `AGRemapBuild` and never delete it:
+  remove it when the A/B is settled. `listAB.py` cleans up its temp folder itself unless you pass `--keep`.
+- **Keep scratch in one place you can find again**: your session's scratchpad directory, or ONE folder under
+  `AGRemapBuild` named for your task -- not a dozen sibling folders whose names only you know. Note each path as
+  you create it, so you can list everything to delete at the end.
+- **Keep only what someone still needs**, and say so: a baseline the maintainer's next check compares against,
+  or a staged copy they are about to test. Name its path and size in your report, so the next agent knows whose it is.
+- **Never delete `AGRemapBuild\cbuild`.** `Fix-Raiden-Boss\cbuild` is a junction to it, and it is the live build
+  tree (Building's "Build speed on a small machine"). The same goes for another session's folders while it may
+  still be running: check the folder's modification time and running processes, and ask when you are unsure.
+- **Unlink a junction with `cmd /c rmdir <junction>`, never by deleting it recursively.** A recursive delete
+  (`Remove-Item -Recurse` in Windows PowerShell 5.1 is the known trap) follows the link and deletes the TARGET,
+  which here can be the build tree or another agent's worktree. Find the junctions first:
+  `Get-ChildItem <dir> | Where-Object LinkType`.
+- **Measuring takes longer than deleting.** A size scan of the 518 GB ran over ten minutes. Run it in the
+  background, or skip it and delete what you know you made.
+
+**142. A REGRESSION FIX IS PROVED ON BOTH SIDES OF THE LINE IT DRAWS (2026-12-17).** A fix that changes behaviour at
+one game version and must not at another (ChisaParfait -> Chisa's outlines: a pass blocked at 3.7 had become her outline
+at 3.8) is checked three ways, each a different question:
+
+- **The old version is byte-identical**: an old-build vs new-build A/B with `toVersion` set to the old version
+  (`regressBuilds.py`, or a two-package run, `Version.parse("3.7")` -- `Version` has no constructor).
+- **The new version moves ONLY the intended lines**: the full corpus at the default version, every DIFF read and named
+  (here: 134 SAME, 5 DIFF, each only the removed `ib = null` lines).
+- **The picture moves the intended way**: the same mod fixed by the OLD build and by the NEW one, on the same screen,
+  side by side. "It looks right" on the new build alone does not show the old one was wrong for this reason.
+
+**143. AN OPTION YOU OFFER THE MAINTAINER MUST NAME THE SIGNAL IT READS, AND BE MEASURED FIRST (2026-12-17).** Asked how
+to fix a mod whose clothing shaded as skin, a session listed four rules before measuring anything. Measuring took ten
+minutes and killed two: the mod had no mask to use, and its clothing sat inside the game's skin UV area. A third
+read the diffuse's colour, which the maintainer had already ruled out, and they had to say so again. Before
+listing a rule, write down the data it reads. If that data is the diffuse's colour, or nothing at all, it is not
+an option. Measure the candidate signals on the actual mod, then offer only the rules that survive, with the
+numbers. A limitation documented with its measurement is a real answer.
+
+**144. A FIX THAT CHANGES OUTPUT LEAVES THE MAINTAINER'S INSTALLED MODS STALE (2026-12-17).** Committing a remap fix
+changes nothing in `WWMI\Mods` / `GIMI\Mods`: each installed remap keeps the fix it was made with until it is fixed
+again. Say which installed mods the change reaches, and re-fix them only on the maintainer's word:
+
+1. Back the folder up OUTSIDE `Mods` (a copy inside is loaded by the game too), and `diff -rq` it.
+2. Fix it with the build you mean: `echo | py -3 Mods/FixRaidenBoss7.py -s "Mods/<mod>"` from the WWMI folder. The
+   launcher imports the MAIN checkout's package, not a worktree's (set `AG_REMAP_REPO` for another checkout);
+   `echo |` answers its ENTER prompt.
+3. Check the output for what the change is about (the lines it adds or removes), every `filename =` resolving, and no
+   `...NotFound` token.
+4. Then look in game, in every scene the change reaches (Game View).
 
 ## "MAKE THIS FASTER": the recipe, and what it has cost to skip a step (2026-09-20)
 

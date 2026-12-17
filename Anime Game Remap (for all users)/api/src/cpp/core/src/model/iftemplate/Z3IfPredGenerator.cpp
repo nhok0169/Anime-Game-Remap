@@ -12,9 +12,11 @@
 // ##### EndCredits
 
 #include "AGRemapCore/model/iftemplate/Z3IfPredGenerator.h"
+#include "AGRemapCore/tools/parsing/IfPredTokenizer.h"
 
 #include "tools/z3/Z3Internal.h"
 
+#include <algorithm>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -320,8 +322,9 @@ namespace AGRemapCore {
 
         Fragment renderVariable(const z3::expr& e) {
             std::string name = e.decl().name().str();
-            if (name.empty() || name[0] != '$') {
-                unsupported(e, "a named constant not shaped like a '$name' .ini variable");
+            const std::vector<std::string>& operands = IfPredTokenizer::shaderOperands();
+            if ((name.empty() || name[0] != '$') && std::find(operands.begin(), operands.end(), name) == operands.end()) {
+                unsupported(e, "a named constant not shaped like a '$name' .ini variable or a shader operand");
             }
 
             return Fragment{name, Category::Atom};

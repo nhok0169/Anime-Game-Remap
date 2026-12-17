@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::TexRegLayout::Shift</compoundname>
+    <includes refid="_tex_reg_layout_8h" local="no">TexRegLayout.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift_1aff8e82c10767101c9229392953a15db0" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::TexRegLayout::Shift::removed</definition>
+        <argsstring></argsstring>
+        <name>removed</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::Shift::removed</qualifiedname>
+        <briefdescription>
+<para>the registers of a role the other layout has no register for </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="153" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="153" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift_1a89aa7510529ebfd213cae9fa08d28f43" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::TexRegLayout::Shift::moves</definition>
+        <argsstring></argsstring>
+        <name>moves</name>
+        <qualifiedname>AGRemapCore::TexRegLayout::Shift::moves</qualifiedname>
+        <briefdescription>
+<para>each role&apos;s register in &apos;from&apos; and in &apos;to&apos;, where they differ </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="154" column="29" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+How a draw&apos;s textures move BY POSITION from one layout to another (:cpp:func:`shift`): the registers to drop,
+then the moves -- run as one :cpp:class:`RegRemove` and then one :cpp:class:`RegRemap`
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="152" column="13" bodyfile="include/AGRemapCore/data/IniFixData/TexRegLayout.h" bodystart="152" bodyend="155"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift_1a89aa7510529ebfd213cae9fa08d28f43" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Shift</scope><name>moves</name></member>
+      <member refid="struct_a_g_remap_core_1_1_tex_reg_layout_1_1_shift_1aff8e82c10767101c9229392953a15db0" prot="public" virt="non-virtual"><scope>AGRemapCore::TexRegLayout::Shift</scope><name>removed</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

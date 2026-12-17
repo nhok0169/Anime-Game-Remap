@@ -15,28 +15,28 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::lisa4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what Lisa does differently lives here.
 
         // Lisa has the dress and LisaStudent does not -- the mirror of the Klee pair. Remapping
         // off Lisa MERGES her dress into LisaStudent's body; remapping onto her SPLITS
         // LisaStudent's body in two.
 
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Lisa;
-        config.downloadCharFolder = "Lisa";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Lisa";
+        config.folder = "Lisa";
+        config.version = "4_0";
+        config.prefix = "Lisa";
         config.drawnObjs = {"head", "body", "dress"};
         config.texcoordStride = 20;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

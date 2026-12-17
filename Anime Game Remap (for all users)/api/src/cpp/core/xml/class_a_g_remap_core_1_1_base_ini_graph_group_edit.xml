@@ -3,13 +3,21 @@
   <compounddef id="class_a_g_remap_core_1_1_base_ini_graph_group_edit" kind="class" language="C++" prot="public">
     <compoundname>AGRemapCore::BaseIniGraphGroupEdit</compoundname>
     <basecompoundref refid="class_a_g_remap_core_1_1_base_ini_part_edit" prot="public" virt="non-virtual">AGRemapCore::BaseIniPartEdit</basecompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_create" prot="public" virt="non-virtual">AGRemapCore::Section</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_group_remove" prot="public" virt="non-virtual">AGRemapCore::GraphGroupRemove&lt; std::string, std::string &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_res_group_collect" prot="public" virt="non-virtual">AGRemapCore::GraphId</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_collect" prot="public" virt="non-virtual">AGRemapCore::GraphCollect&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_copy" prot="public" virt="non-virtual">AGRemapCore::GraphCopy&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_create" prot="public" virt="non-virtual">AGRemapCore::GraphCreate&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_filter" prot="public" virt="non-virtual">AGRemapCore::GraphFilter&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_group_edit" prot="public" virt="non-virtual">AGRemapCore::GraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_group_remap" prot="public" virt="non-virtual">AGRemapCore::GraphGroupRemap&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_group_remove" prot="public" virt="non-virtual">AGRemapCore::GraphGroupRemove&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_inherit" prot="public" virt="non-virtual">AGRemapCore::GraphInherit&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_remove" prot="public" virt="non-virtual">AGRemapCore::GraphRemove&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_var_apply" prot="public" virt="non-virtual">AGRemapCore::GraphVarApply</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_graph_var_take" prot="public" virt="non-virtual">AGRemapCore::GraphVarTake</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_iter_graph_group_edit" prot="public" virt="non-virtual">AGRemapCore::IterGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_res_group_collect" prot="public" virt="non-virtual">AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_res_reg_collect" prot="public" virt="non-virtual">AGRemapCore::ResRegCollect&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <includes refid="_base_ini_graph_group_edit_8h" local="no">BaseIniGraphGroupEdit.h</includes>
@@ -47,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="61" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="61" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="62" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a30be5f49718b8a5146e3441f32d7dac5" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_i_ini_graph_groups_1a203fb61274c4d636d55c0bde00e96b36" kindref="member">GraphGroups::Graph</ref></type>
@@ -62,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="66" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="66" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="67" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" prot="public" static="no">
         <type>typename <ref refid="class_a_g_remap_core_1_1_i_ini_graph_groups_1a0bd843e3d08cecb791d5098afa1a787b" kindref="member">GraphGroups::ModObj</ref></type>
@@ -80,7 +88,172 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="71" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="71" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="72" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" prot="public" static="no">
+        <type>std::vector&lt; std::pair&lt; <ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *, <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a30be5f49718b8a5146e3441f32d7dac5" kindref="member">Graph</ref> * &gt; &gt;</type>
+        <definition>using AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::LinkedGraphs = std::vector&lt;std::pair&lt;IniFile*, Graph*&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>LinkedGraphs</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::LinkedGraphs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+An edit&apos;s gates on what the groups hold: whether &apos;onlyWith&apos; is empty or a graph of one of its objects is in a
+group, and no graph of an object of &apos;onlyWithout&apos; is -- see :cpp:member:`GraphCreate::onlyWith`
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>graphGroups</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The groups of graphs </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>onlyWith</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Objects one of which must have a graph somewhere; empty for no such gate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>onlyWithout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Objects none of which may have a graph anywhere; empty for no such gate<verbatim>embed:rst 
+The graphs of one mod object in the ``.ini`` files linked to the one being edited: each linked file
+with the graph of that object&apos;s `sections`_ there
+</verbatim> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="213" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4d00e70fa9906d54c414628a2de8ae11" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" kindref="member">LinkedGraphs</ref>(const <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" kindref="member">ModObj</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;LinkedGraphs(const ModObj&amp;)&gt; AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::linkedGraphs</definition>
+        <argsstring></argsstring>
+        <name>linkedGraphs</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::linkedGraphs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The graphs of a mod object in the linked ``.ini`` files, classified as the edited file&apos;s own -- set by the
+parser whose list runs this edit (:cpp:func:`MigotoParser::linkedGraphsOf`), empty otherwise. Read by
+:cpp:member:`GraphCollect::linked`
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="223" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The edit&apos;s name as a step of a fixer&apos;s list -- what a step of a user&apos;s own is put after
+(:cpp:func:`TemplateFixer::insertStep`). Empty (the default) for an unnamed step; a
+:cpp:class:`GraphVarApply` is named after the variable it makes
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="255" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;void&gt; &gt; AGRemapCore::BaseIniPartEdit::owned</definition>
+        <argsstring></argsstring>
+        <name>owned</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::owned</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What the edit borrows that nothing else keeps alive -- eg. the `Python`_ objects an edit built in `Python`_
+holds (its tables, its adapters) -- kept as long as the edit
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="58" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables" kindref="compound">GraphEditVariables</ref> *</type>
+        <definition>const GraphEditVariables* AGRemapCore::BaseIniPartEdit::runVariables</definition>
+        <argsstring></argsstring>
+        <name>runVariables</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::runVariables</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The variables of the list the edit runs in -- a parser&apos;s or a fixer&apos;s parse data
+(:cpp:func:`IniParseData::variables`) -- set by the parser or fixer before each run, for an edit that takes a
+value by a variable&apos;s name (eg. :cpp:member:`RegNewVals::fromVariables`). ``nullptr`` outside a list
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="68" column="38" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::BaseIniPartEdit::onlyWhen</definition>
+        <argsstring></argsstring>
+        <name>onlyWhen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The decision of the list that runs this edit: the name of a variable in #runVariables -- a ``bool``, true to
+run, or a set of objects that #onlyWhenKey must be in: ``std::set&lt;std::pair&lt;std::string, std::string&gt;&gt;``, or
+one per .ini group (``std::set&lt;std::tuple&lt;long long, std::string, std::string&gt;&gt;``, in it in any group).
+A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per
+row of a pair&apos;s table, run only for the rows a decision kept. The parser or fixer running the list skips an
+edit whose gate is closed (#whenOpen). **Default**: empty, always runs
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="81" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::optional&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::BaseIniPartEdit::onlyWhenKey</definition>
+        <argsstring></argsstring>
+        <name>onlyWhenKey</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhenKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What must be in the set #onlyWhen names for the edit to run; unused when #onlyWhen names a ``bool``.
+**Default**: none
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="90" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="90" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -93,6 +266,7 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_group_edit_1ab33bdc2d5a64a124d00f5025ac637f57">editFromIni</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_group_edit_1ab33bdc2d5a64a124d00f5025ac637f57">editFromIni</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_inherit_1a821135adeb849d731113e1a0e518546c">editFromIni</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_iter_graph_group_edit_1a7b6095857043caf379a9c0ba7e30a30d">editFromIni</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1ad4e28d301802e5740252e27d317672e0">editFromIni</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_reg_collect_1a49a20da6ec9db9f9d763c6d941632f9e">editFromIni</reimplementedby>
         <param>
@@ -162,7 +336,7 @@ Edits a group of caller/callee graphs with state info from &apos;ini&apos; :raw-
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="143" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="144" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a59f31133ebce97ea9fce0fec632adf2f" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7d77d61110a9b5be4ec9b1a4ff800c7a" kindref="member">GraphGroups</ref> &amp;</type>
@@ -170,7 +344,11 @@ Edits a group of caller/callee graphs with state info from &apos;ini&apos; :raw-
         <argsstring>(GraphGroups &amp;graphGroups, const ModType *modType, const std::string &amp;modName=&quot;&quot;)</argsstring>
         <name>edit</name>
         <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::edit</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_collect_1a33afb60765a088f303fd40d196cd5065">edit</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_copy_1a34a6877390d7e15fee19dcd9dbb18f53">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_create_1af65184484b4cc8bc8f84d71c01c7f0c6">edit</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_filter_1aa97307f3959ceccb373e8c1def486995">edit</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_filter_1aa97307f3959ceccb373e8c1def486995">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_group_edit_1a7b75a38f5c1b0c15f127a01e2d6849c2">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_group_edit_1a7b75a38f5c1b0c15f127a01e2d6849c2">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_group_remap_1a9a367cbccdb7e492237aa1fe7c893074">edit</reimplementedby>
@@ -178,6 +356,10 @@ Edits a group of caller/callee graphs with state info from &apos;ini&apos; :raw-
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_group_remove_1a07382ac437579793d2ba60926535b237">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_inherit_1a7dee68f4166fcc35813e215871413ecf">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_remove_1a8e80fbe4db7c2babb6fef1dea3238f95">edit</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_var_apply_1a30f0a93ee7e1c8cda617da0f88fda11e">edit</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_var_filter_1a3e880784eadb866018409691fa9dd9a1">edit</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_var_take_1a02bbbbaee237e2a488dd9b61b7c90f06">edit</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_iter_graph_group_edit_1a8b8340380fa4ec0a0cf5a3ca61871be7">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1a60ce4caa90f325f788bb322f52851fca">edit</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_reg_collect_1ab53e60e186ad53fbc495ac4d8b1392bf">edit</reimplementedby>
         <param>
@@ -231,7 +413,7 @@ untouched)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="159" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="160" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a419698944996a3f19b7f9be96ae1e049" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -239,6 +421,7 @@ untouched)
         <argsstring>()</argsstring>
         <name>clear</name>
         <qualifiedname>AGRemapCore::BaseIniPartEdit::clear</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_collect_1a3c713562e17061d3032679949225e575">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_reg_collect_1a6dd26f6a26ecbeb5de1bb1bc70b572ed">clear</reimplementedby>
@@ -250,7 +433,28 @@ untouched)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="42" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="18" bodyend="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="49" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::BaseIniPartEdit::whenOpen</definition>
+        <argsstring>() const</argsstring>
+        <name>whenOpen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::whenOpen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the edit runs, by #onlyWhen and #onlyWhenKey against #runVariables: always with no #onlyWhen, never
+when its variable is missing or of another type
+</verbatim></para>
+<para><simplesect kind="return"><para>Whether the edit runs </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="101" column="18" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="26" bodyend="52"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -328,7 +532,74 @@ Non-owning -- the graph stays owned by &apos;graphGroups&apos;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="185" column="26"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="186" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa5499f268d94ce57b6f04be6e74a868f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::heldAnywhere</definition>
+        <argsstring>(const GraphGroups &amp;graphGroups, const std::vector&lt; ModObj &gt; &amp;objs)</argsstring>
+        <name>heldAnywhere</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::heldAnywhere</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7d77d61110a9b5be4ec9b1a4ff800c7a" kindref="member">GraphGroups</ref> &amp;</type>
+          <declname>graphGroups</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" kindref="member">ModObj</ref> &gt; &amp;</type>
+          <declname>objs</declname>
+        </param>
+        <briefdescription>
+<para>Whether a graph of any of &apos;objs&apos; is in any group of &apos;graphGroups&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>graphGroups</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The groups of graphs </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>objs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The objects </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="193" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a403b21e06ef6988af927f931e5d4e855" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::gatesPass</definition>
+        <argsstring>(const GraphGroups &amp;graphGroups, const std::vector&lt; ModObj &gt; &amp;onlyWith, const std::vector&lt; ModObj &gt; &amp;onlyWithout)</argsstring>
+        <name>gatesPass</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::gatesPass</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7d77d61110a9b5be4ec9b1a4ff800c7a" kindref="member">GraphGroups</ref> &amp;</type>
+          <declname>graphGroups</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" kindref="member">ModObj</ref> &gt; &amp;</type>
+          <declname>onlyWith</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" kindref="member">ModObj</ref> &gt; &amp;</type>
+          <declname>onlyWithout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="225" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -389,7 +660,55 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="204" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="245" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1ab10d436ed1d28a7ac0e2ae01552c71d4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Edit</type>
+          </param>
+        </templateparamlist>
+        <type>Edit *</type>
+        <definition>static Edit * AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::named</definition>
+        <argsstring>(const std::string &amp;name, Edit *edit)</argsstring>
+        <name>named</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::named</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>Edit *</type>
+          <declname>edit</declname>
+        </param>
+        <briefdescription>
+<para>Names &apos;edit&apos; &apos;name&apos; (<ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" kindref="member">name</ref>), as a step of a list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The step&apos;s name </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>edit</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The edit to name</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>&apos;edit&apos; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="266" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="266" bodyend="269"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -456,55 +775,109 @@ Note that this derives from :cpp:class:`BaseIniPartEdit` **directly**, not from
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
       </node>
-      <node id="4">
+      <node id="6">
+        <label>AGRemapCore::GraphCollect&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_collect"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>AGRemapCore::GraphCopy&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_copy"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="8">
         <label>AGRemapCore::GraphCreate&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_create"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="5">
+      <node id="3">
+        <label>AGRemapCore::Section&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_create"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AGRemapCore::GraphFilter&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_filter"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
         <label>AGRemapCore::GraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_group_edit"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="6">
+      <node id="11">
         <label>AGRemapCore::GraphGroupRemap&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_group_remap"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="7">
+      <node id="4">
+        <label>AGRemapCore::GraphGroupRemove&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_group_remove"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="12">
         <label>AGRemapCore::GraphGroupRemove&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_group_remove"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="8">
+      <node id="13">
         <label>AGRemapCore::GraphInherit&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_inherit"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
+      <node id="14">
         <label>AGRemapCore::GraphRemove&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_remove"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="15">
+        <label>AGRemapCore::GraphVarApply&lt;&gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_var_apply"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>AGRemapCore::GraphVarFilter</label>
+        <link refid="class_a_g_remap_core_1_1_graph_var_filter"/>
+        <childnode refid="15" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>AGRemapCore::GraphVarTake&lt;&gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_var_take"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>AGRemapCore::IterGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_iter_graph_group_edit"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="19">
         <label>AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_res_group_collect"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="3">
+      <node id="5">
         <label>AGRemapCore::GraphId&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
         <link refid="class_a_g_remap_core_1_1_res_group_collect"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
+      <node id="20">
         <label>AGRemapCore::ResRegCollect&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_res_reg_collect"/>
         <childnode refid="1" relation="public-inheritance">
@@ -521,18 +894,36 @@ Note that this derives from :cpp:class:`BaseIniPartEdit` **directly**, not from
       <node id="2">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="55" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="55" bodyend="205"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="56" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="56" bodyend="270"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>addGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a419698944996a3f19b7f9be96ae1e049" prot="public" virt="virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>clear</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a59f31133ebce97ea9fce0fec632adf2f" prot="public" virt="virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>edit</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aeb78a73665d2349b841ff4eb54791591" prot="public" virt="virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>editFromIni</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a403b21e06ef6988af927f931e5d4e855" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>gatesPass</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4140bb6e6cfe7929c6cd7d278af31ac6" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>getGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a30be5f49718b8a5146e3441f32d7dac5" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>Graph</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7d77d61110a9b5be4ec9b1a4ff800c7a" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>GraphGroups</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa5499f268d94ce57b6f04be6e74a868f" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>heldAnywhere</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>LinkedGraphs</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4d00e70fa9906d54c414628a2de8ae11" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>linkedGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>ModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>name</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1ab10d436ed1d28a7ac0e2ae01552c71d4" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>named</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>onlyWhen</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>onlyWhenKey</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>owned</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>runVariables</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>whenOpen</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a6fe99a2a8c85c210afea84e182d00b44" prot="public" virt="virtual"><scope>AGRemapCore::BaseIniGraphGroupEdit</scope><name>~BaseIniPartEdit</name></member>
     </listofallmembers>
   </compounddef>

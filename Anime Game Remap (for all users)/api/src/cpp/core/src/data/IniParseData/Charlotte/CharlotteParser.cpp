@@ -17,13 +17,13 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::charlotte4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser. Only what Charlotte does
+        // The standard GIMI character shape -- see GIMIClassicParser. Only what Charlotte does
         // differently lives here.
         //
         // TWO drawn objects, head and body, BOTH on the normal-map texture layout: ps-t0 normal map,
@@ -36,23 +36,25 @@ namespace AGRemapCore {
         //
         // Her CAMERA is a separate mesh (ib deb75778) her hash.json does not list, and an accessory
         // rather than part of her (the maintainer, 2026-09-23): nothing here classifies it.
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Charlotte;
-        config.downloadCharFolder = "Charlotte";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Charlotte";
+        config.folder = "Charlotte";
+        config.version = "4_0";
+        config.prefix = "Charlotte";
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
-        config.objDownloadRegs = {{"head", "ps-t1", "ps-t2", "ps-t0"},
+        config.objRegs = {{"head", "ps-t1", "ps-t2", "ps-t0"},
                                   {"body", "ps-t1", "ps-t2", "ps-t0"}};
 
         // No face download. The skin's face and base Charlotte's are the SAME mesh by the same hashes
         // and the same diffuse (58d9859b), both read at ps-t1 (GI 6.x), so a face section only exists
         // because a mod overrides the face, and the ps-t0-only download could only ever fire wrongly.
-        // See GIMICharParserConfig::faceDownload.
-        config.faceDownload = false;
+        // See GIMIClassicParser::Table::face.
+        config.face = false;
+        // a recolour by texture hash is bound on the object: the skin has no counterpart of the texture's hash
+        config.bindRecolours = true;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

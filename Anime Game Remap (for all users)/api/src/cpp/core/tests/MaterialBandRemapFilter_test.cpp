@@ -85,11 +85,11 @@ namespace {
 
     std::vector<std::uint8_t> run(const std::vector<MaterialBandRemapFilter::Band>& bands,
                                    const std::vector<std::uint8_t>& alphas,
-                                   const std::string& diffusePath = "") {
+                                   const std::string& diffusePath = "", bool passUnguided = true) {
         TextureFile texFile("");
         texFile.setPixels(strip(alphas), static_cast<int>(alphas.size()), 1);
 
-        MaterialBandRemapFilter filter(bands, diffusePath);
+        MaterialBandRemapFilter filter(bands, diffusePath, 3, passUnguided);
         filter.transform(texFile);
 
         std::vector<std::uint8_t> out;
@@ -175,6 +175,17 @@ int main() {
               "a gated band still moves when NO diffuse path is given");
         check(run(gated, {255}, "no-such-file-anywhere.dds") == std::vector<std::uint8_t>{121},
               "and when the diffuse path names a file that cannot be read");
+
+        // passUnguided off: a gated move with nothing to check against keeps the mod's band, and a
+        // move with no gate still applies
+        const std::vector<MaterialBandRemapFilter::Band> mixed = {
+            {255, 121, &MaterialBandRemapFilter::skinColoured},
+            {10, 20},
+        };
+        check(run(mixed, {255, 10}, "", false) == (std::vector<std::uint8_t>{255, 20}),
+              "passUnguided off: no diffuse keeps the gated band, the ungated one moves");
+        check(run(mixed, {255}, "no-such-file-anywhere.dds", false) == std::vector<std::uint8_t>{255},
+              "passUnguided off: an unreadable diffuse keeps the gated band");
     }
 
     // ---- 6. an empty table is a no-op, and a negated gate is still a gate ----

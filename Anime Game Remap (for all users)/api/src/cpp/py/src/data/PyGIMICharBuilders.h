@@ -16,6 +16,7 @@
 
 #include <pybind11/pybind11.h>
 
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 #include "AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h"
 
@@ -48,6 +49,16 @@ struct PyIniFixFactory {
 };
 
 
+/**
+ * @brief
+ @rst
+ A parser's rewrite from a `Python`_ callable: the parser's list handed to it, its result as the list to run --
+ ``nullptr`` for ``None``. 'who' names the caller in the error a step that is a `Python`_ class raises
+ @endrst
+ */
+AGRC::GIMIClassicParser::Rewrite pyParseRewrite(py::object rewrite, const char* who);
+
 void initCppGIMICharBuilders(pybind11::module_ &m);
+void initCppGIMIClassicParserRows(pybind11::module_ &m);
 
 #endif

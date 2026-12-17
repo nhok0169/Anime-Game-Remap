@@ -10,6 +10,85 @@
     <derivedcompoundref refid="class_a_g_remap_core_1_1_base_ini_graph_edit" prot="public" virt="non-virtual">AGRemapCore::BaseIniGraphEdit&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_base_reg_edit" prot="public" virt="non-virtual">AGRemapCore::BaseRegEdit&lt; K, V, KeyHash, KeyEqual &gt;</derivedcompoundref>
     <includes refid="_base_ini_graph_part_edit_8h" local="no">BaseIniGraphPartEdit.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;void&gt; &gt; AGRemapCore::BaseIniPartEdit::owned</definition>
+        <argsstring></argsstring>
+        <name>owned</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::owned</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What the edit borrows that nothing else keeps alive -- eg. the `Python`_ objects an edit built in `Python`_
+holds (its tables, its adapters) -- kept as long as the edit
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="58" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables" kindref="compound">GraphEditVariables</ref> *</type>
+        <definition>const GraphEditVariables* AGRemapCore::BaseIniPartEdit::runVariables</definition>
+        <argsstring></argsstring>
+        <name>runVariables</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::runVariables</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The variables of the list the edit runs in -- a parser&apos;s or a fixer&apos;s parse data
+(:cpp:func:`IniParseData::variables`) -- set by the parser or fixer before each run, for an edit that takes a
+value by a variable&apos;s name (eg. :cpp:member:`RegNewVals::fromVariables`). ``nullptr`` outside a list
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="68" column="38" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::BaseIniPartEdit::onlyWhen</definition>
+        <argsstring></argsstring>
+        <name>onlyWhen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The decision of the list that runs this edit: the name of a variable in #runVariables -- a ``bool``, true to
+run, or a set of objects (``std::set&lt;std::pair&lt;std::string, std::string&gt;&gt;``) that #onlyWhenKey must be in.
+A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per
+row of a pair&apos;s table, run only for the rows a decision kept. The parser or fixer running the list skips an
+edit whose gate is closed (#whenOpen). **Default**: empty, always runs
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="80" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::optional&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::BaseIniPartEdit::onlyWhenKey</definition>
+        <argsstring></argsstring>
+        <name>onlyWhenKey</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhenKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What must be in the set #onlyWhen names for the edit to run; unused when #onlyWhen names a ``bool``.
+**Default**: none
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="89" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a419698944996a3f19b7f9be96ae1e049" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -17,6 +96,7 @@
         <argsstring>()</argsstring>
         <name>clear</name>
         <qualifiedname>AGRemapCore::BaseIniPartEdit::clear</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_collect_1a3c713562e17061d3032679949225e575">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_reg_collect_1a6dd26f6a26ecbeb5de1bb1bc70b572ed">clear</reimplementedby>
@@ -28,7 +108,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="42" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="18" bodyend="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="49" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="22" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::BaseIniPartEdit::whenOpen</definition>
+        <argsstring>() const</argsstring>
+        <name>whenOpen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::whenOpen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the edit runs, by #onlyWhen and #onlyWhenKey against #runVariables: always with no #onlyWhen, never
+when its variable is missing or of another type
+</verbatim></para>
+<para><simplesect kind="return"><para>Whether the edit runs </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="100" column="18" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="24" bodyend="39"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -72,7 +173,7 @@ the rest (:cpp:class:`BaseIniGraphGroupEdit`, for instance, deliberately derives
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
       </node>
-      <node id="14">
+      <node id="16">
         <label>AGRemapCore::BaseRegEdit&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_base_reg_edit"/>
         <childnode refid="1" relation="public-inheritance">
@@ -96,67 +197,85 @@ the rest (:cpp:class:`BaseIniGraphGroupEdit`, for instance, deliberately derives
         <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="15">
+      <node id="9">
+        <label>AGRemapCore::GraphVarRename&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_var_rename"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="17">
         <label>AGRemapCore::RegAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_reg_add"/>
-        <childnode refid="14" relation="public-inheritance">
+        <childnode refid="16" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="16">
+      <node id="18">
+        <label>AGRemapCore::RegAnchorAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_reg_anchor_add"/>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="19">
         <label>AGRemapCore::RegAssetRemap&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_reg_asset_remap"/>
-        <childnode refid="14" relation="public-inheritance">
+        <childnode refid="16" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
+      <node id="10">
         <label>AGRemapCore::RegBottomAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_reg_bottom_add"/>
         <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="11">
         <label>AGRemapCore::RegBranchAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_reg_branch_add"/>
         <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
+      <node id="12">
         <label>AGRemapCore::RegDelimitedAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_reg_delimited_add"/>
         <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="12">
+      <node id="13">
         <label>AGRemapCore::RegFillMissing&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_reg_fill_missing"/>
         <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="17">
-        <label>AGRemapCore::RegNewVals&lt; K, V, KeyHash, KeyEqual &gt;</label>
-        <link refid="class_a_g_remap_core_1_1_reg_new_vals"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="18">
-        <label>AGRemapCore::RegRemap&lt; K, V, KeyHash, KeyEqual &gt;</label>
-        <link refid="class_a_g_remap_core_1_1_reg_remap"/>
-        <childnode refid="14" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="19">
-        <label>AGRemapCore::RegRemove&lt; K, V, KeyHash, KeyEqual &gt;</label>
-        <link refid="class_a_g_remap_core_1_1_reg_remove"/>
-        <childnode refid="14" relation="public-inheritance">
+      <node id="14">
+        <label>AGRemapCore::RegIfTemplateAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_reg_if_template_add"/>
+        <childnode refid="7" relation="public-inheritance">
         </childnode>
       </node>
       <node id="20">
-        <label>AGRemapCore::RegRestrict&lt; K, V, KeyHash, KeyEqual &gt;</label>
-        <link refid="class_a_g_remap_core_1_1_reg_restrict"/>
-        <childnode refid="14" relation="public-inheritance">
+        <label>AGRemapCore::RegNewVals&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_reg_new_vals"/>
+        <childnode refid="16" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="13">
+      <node id="21">
+        <label>AGRemapCore::RegRemap&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_reg_remap"/>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>AGRemapCore::RegRemove&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_reg_remove"/>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>AGRemapCore::RegRestrict&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_reg_restrict"/>
+        <childnode refid="16" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="15">
         <label>AGRemapCore::RegSurroundedAdd&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_reg_surrounded_add"/>
         <childnode refid="7" relation="public-inheritance">
@@ -173,11 +292,23 @@ the rest (:cpp:class:`BaseIniGraphGroupEdit`, for instance, deliberately derives
       <node id="2">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
       </node>
     </collaborationgraph>
     <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniGraphPartEdit.h" line="33" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniGraphPartEdit.h" bodystart="33" bodyend="34"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a419698944996a3f19b7f9be96ae1e049" prot="public" virt="virtual"><scope>AGRemapCore::BaseIniGraphPartEdit</scope><name>clear</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphPartEdit</scope><name>onlyWhen</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphPartEdit</scope><name>onlyWhenKey</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphPartEdit</scope><name>owned</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphPartEdit</scope><name>runVariables</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" virt="non-virtual"><scope>AGRemapCore::BaseIniGraphPartEdit</scope><name>whenOpen</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a6fe99a2a8c85c210afea84e182d00b44" prot="public" virt="virtual"><scope>AGRemapCore::BaseIniGraphPartEdit</scope><name>~BaseIniPartEdit</name></member>
     </listofallmembers>
   </compounddef>

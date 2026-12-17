@@ -54,6 +54,9 @@ AGRC::RegFillMissingMode toRegFillMissingMode(const py::object &mode) {
     if (name == "bottomCover") {
         return AGRC::RegFillMissingMode::BottomCover;
     }
+    if (name == "fillMissingElse") {
+        return AGRC::RegFillMissingMode::FillMissingElse;
+    }
     return AGRC::RegFillMissingMode::FillMissing;
 }
 
@@ -156,7 +159,9 @@ Different modes for handling :class:`IfContentPart`\s with missing registers
         .value("TopdownCover", AGRC::RegFillMissingMode::TopdownCover,
                R"doc(If any part of the graph misses the register, adds it at the top of each root of the graph)doc")
         .value("BottomCover", AGRC::RegFillMissingMode::BottomCover,
-               R"doc(Like TopdownCover, but adds the register at the bottom of each root, after everything the root sets up)doc");
+               R"doc(Like TopdownCover, but adds the register at the bottom of each root, after everything the root sets up)doc")
+        .value("FillMissingElse", AGRC::RegFillMissingMode::FillMissingElse,
+               R"doc(Like FillMissing, after giving an else to every if chain that has none and sets the register in a branch)doc");
 
     py::enum_<AGRC::IniGraphReplaceMode>(m, "IniGraphReplaceMode", R"doc(
 Different replacement modes if the :class:`IniSectionGraph` already exists when :class:`BaseResEdit`
@@ -177,6 +182,16 @@ The possible types for an :class:`IfPredPart`
         .value("Elif", AGRC::IfPredPartType::Elif,
                R"doc(The part starts with the keyword 'elif', or with 'else if')doc")
         .value("EndIf", AGRC::IfPredPartType::EndIf, R"doc(The part starts with the keyword 'endif')doc");
+
+    py::enum_<AGRC::LineUse>(m, "LineUse", R"doc(
+What a line of a `section`_ is to :meth:`IniSectionGraph.uncoveredWhere`: where the state of the keys before it is read
+    )doc")
+        .value("Unused", AGRC::LineUse::Unused, R"doc(The line reads nothing)doc")
+        .value("Here", AGRC::LineUse::Here, R"doc(The line reads the state of the keys at the line itself, as a ``drawindexed`` does)doc")
+        .value("AtEnd", AGRC::LineUse::AtEnd,
+               R"doc(The line marks a read when the walk is over, in the states the line runs in, as an ``ib =`` in a ``TextureOverride`` does)doc")
+        .value("Skip", AGRC::LineUse::Skip,
+               R"doc(The line stops the game's own draw, as a ``handling = skip`` does: in the states the line runs in, the read at the end of the walk (an :attr:`LineUse.AtEnd` line's, and the one ``endIfUnused`` makes) does not happen)doc");
 
     py::class_<AGRC::IfPredPartTypeTools>(m, "IfPredPartTypeTools", R"doc(
 Tools for handling :class:`IfPredPartType`

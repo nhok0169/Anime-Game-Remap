@@ -133,12 +133,108 @@ Whether to add new `KVPs`_ if the register keys do not exist in the
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="173" column="18" bodyfile="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" bodystart="173" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_reg_new_vals_1a35ad5902a430f78ed55b07bb9698c103" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; K, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;K, std::string&gt; &gt; AGRemapCore::RegNewVals&lt; K, V, KeyHash, KeyEqual &gt;::fromVariables</definition>
+        <argsstring></argsstring>
+        <name>fromVariables</name>
+        <qualifiedname>AGRemapCore::RegNewVals::fromVariables</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Keys whose new value is the variable of the given name, as text (:cpp:func:`GraphEditVariables::text`), read
+from the list the edit runs in (:cpp:member:`BaseIniPartEdit::runVariables`) -- in place of, or besides, the
+key&apos;s entry in \ref vals. A variable that does not exist leaves its key to \ref vals. **Default**: empty
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="183" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
+        <definition>std::vector&lt;std::shared_ptr&lt;void&gt; &gt; AGRemapCore::BaseIniPartEdit::owned</definition>
+        <argsstring></argsstring>
+        <name>owned</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::owned</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What the edit borrows that nothing else keeps alive -- eg. the `Python`_ objects an edit built in `Python`_
+holds (its tables, its adapters) -- kept as long as the edit
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="58" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables" kindref="compound">GraphEditVariables</ref> *</type>
+        <definition>const GraphEditVariables* AGRemapCore::BaseIniPartEdit::runVariables</definition>
+        <argsstring></argsstring>
+        <name>runVariables</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::runVariables</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The variables of the list the edit runs in -- a parser&apos;s or a fixer&apos;s parse data
+(:cpp:func:`IniParseData::variables`) -- set by the parser or fixer before each run, for an edit that takes a
+value by a variable&apos;s name (eg. :cpp:member:`RegNewVals::fromVariables`). ``nullptr`` outside a list
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="68" column="38" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::BaseIniPartEdit::onlyWhen</definition>
+        <argsstring></argsstring>
+        <name>onlyWhen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The decision of the list that runs this edit: the name of a variable in #runVariables -- a ``bool``, true to
+run, or a set of objects (``std::set&lt;std::pair&lt;std::string, std::string&gt;&gt;``) that #onlyWhenKey must be in.
+A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per
+row of a pair&apos;s table, run only for the rows a decision kept. The parser or fixer running the list skips an
+edit whose gate is closed (#whenOpen). **Default**: empty, always runs
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="80" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::optional&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::BaseIniPartEdit::onlyWhenKey</definition>
+        <argsstring></argsstring>
+        <name>onlyWhenKey</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::onlyWhenKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What must be in the set #onlyWhen names for the edit to run; unused when #onlyWhen names a ``bool``.
+**Default**: none
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="89" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_new_vals_1aa8cba7ba6e98da454b012a46a91179fe" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_new_vals_1a7aaf370c54071933f815aa64c1aa6b91" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>AGRemapCore::RegNewVals&lt; K, V, KeyHash, KeyEqual &gt;::RegNewVals</definition>
-        <argsstring>(std::vector&lt; std::pair&lt; K, std::variant&lt; std::variant&lt; V, std::function&lt; V(const ModType *)&gt;, std::function&lt; V(const V &amp;, const ModType *)&gt; &gt;, std::vector&lt; std::variant&lt; V, std::function&lt; V(const ModType *)&gt;, std::function&lt; V(const V &amp;, const ModType *)&gt; &gt; &gt;, std::pair&lt; std::variant&lt; V, std::function&lt; V(const ModType *)&gt;, std::function&lt; V(const V &amp;, const ModType *)&gt; &gt;, std::function&lt; bool(const V &amp;, const ModType *)&gt; &gt; &gt; &gt; &gt; vals={}, bool addNewKVPs=false)</argsstring>
+        <argsstring>(std::vector&lt; std::pair&lt; K, std::variant&lt; std::variant&lt; V, std::function&lt; V(const ModType *)&gt;, std::function&lt; V(const V &amp;, const ModType *)&gt; &gt;, std::vector&lt; std::variant&lt; V, std::function&lt; V(const ModType *)&gt;, std::function&lt; V(const V &amp;, const ModType *)&gt; &gt; &gt;, std::pair&lt; std::variant&lt; V, std::function&lt; V(const ModType *)&gt;, std::function&lt; V(const V &amp;, const ModType *)&gt; &gt;, std::function&lt; bool(const V &amp;, const ModType *)&gt; &gt; &gt; &gt; &gt; vals={}, bool addNewKVPs=false, std::vector&lt; std::pair&lt; K, std::string &gt; &gt; fromVariables={})</argsstring>
         <name>RegNewVals</name>
         <qualifiedname>AGRemapCore::RegNewVals::RegNewVals</qualifiedname>
         <param>
@@ -150,6 +246,11 @@ Whether to add new `KVPs`_ if the register keys do not exist in the
           <type>bool</type>
           <declname>addNewKVPs</declname>
           <defval>false</defval>
+        </param>
+        <param>
+          <type>std::vector&lt; std::pair&lt; K, std::string &gt; &gt;</type>
+          <declname>fromVariables</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
 <para>Constructs a new value-assigning register edit. </para>
@@ -181,7 +282,7 @@ Whether to add new `KVPs`_ if the register keys do not exist in the
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="187" column="22"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="197" column="22"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_reg_new_vals_1ad0c4b4fc3e91c025500cd1834da4075b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_reg_new_vals_1af9c6435fabe9350f3b1739579e9b2c16" kindref="member">ContentPart</ref> &amp;</type>
@@ -281,7 +382,7 @@ end, and a conditional writes the occurrences its predicate accepts
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="218" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="229" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_reg_edit_1a6abe7383ceb199aa774a8afcab9090e1" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="class_a_g_remap_core_1_1_reg_new_vals_1af9c6435fabe9350f3b1739579e9b2c16" kindref="member">ContentPart</ref> &amp;</type>
@@ -408,6 +509,7 @@ The ranges that indicate the valid order indices to process for &apos;part&apos;
         <argsstring>()</argsstring>
         <name>clear</name>
         <qualifiedname>AGRemapCore::BaseIniPartEdit::clear</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_collect_1a3c713562e17061d3032679949225e575">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_group_collect_1af11791adf52768a6f49d5c5d074f1a20">clear</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_res_reg_collect_1a6dd26f6a26ecbeb5de1bb1bc70b572ed">clear</reimplementedby>
@@ -419,7 +521,28 @@ The ranges that indicate the valid order indices to process for &apos;part&apos;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="42" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="18" bodyend="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="49" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="22" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::BaseIniPartEdit::whenOpen</definition>
+        <argsstring>() const</argsstring>
+        <name>whenOpen</name>
+        <qualifiedname>AGRemapCore::BaseIniPartEdit::whenOpen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the edit runs, by #onlyWhen and #onlyWhenKey against #runVariables: always with no #onlyWhen, never
+when its variable is missing or of another type
+</verbatim></para>
+<para><simplesect kind="return"><para>Whether the edit runs </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="100" column="18" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="24" bodyend="39"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-func">
@@ -536,12 +659,19 @@ Assigns new values to specific registers for some :cpp:class:`IfContentPart`
       <node id="4">
         <label>AGRemapCore::BaseIniPartEdit</label>
         <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>runVariables</edgelabel>
+        </childnode>
       </node>
       <node id="2">
         <label>AGRemapCore::BaseRegEdit&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_base_reg_edit"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
+      </node>
+      <node id="5">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
       </node>
       <node id="1">
         <label>AGRemapCore::RegNewVals&lt; K, V, KeyHash, KeyEqual &gt;</label>
@@ -550,7 +680,7 @@ Assigns new values to specific registers for some :cpp:class:`IfContentPart`
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="44" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" bodystart="44" bodyend="220"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" line="44" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h" bodystart="44" bodyend="231"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_reg_new_vals_1a1c255c5497d8eb890fe3d9b6877f37d1" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>addNewKVPs</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_new_vals_1a92d584900e886b2fef91d6f7a18488f2" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>Base</name></member>
@@ -558,11 +688,17 @@ Assigns new values to specific registers for some :cpp:class:`IfContentPart`
       <member refid="class_a_g_remap_core_1_1_reg_new_vals_1af9c6435fabe9350f3b1739579e9b2c16" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>ContentPart</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_new_vals_1ad0c4b4fc3e91c025500cd1834da4075b" prot="public" virt="virtual"><scope>AGRemapCore::RegNewVals</scope><name>edit</name></member>
       <member refid="class_a_g_remap_core_1_1_base_reg_edit_1a6abe7383ceb199aa774a8afcab9090e1" prot="public" virt="virtual"><scope>AGRemapCore::RegNewVals</scope><name>editFromIni</name></member>
+      <member refid="class_a_g_remap_core_1_1_reg_new_vals_1a35ad5902a430f78ed55b07bb9698c103" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>fromVariables</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>onlyWhen</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>onlyWhenKey</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_new_vals_1a2d401c7ecdf49ce739b149b9df614cec" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>OrderRanges</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>owned</name></member>
       <member refid="class_a_g_remap_core_1_1_base_reg_edit_1ae5d1c6a6be300c91788ed43aedae5481" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>RangeSpec</name></member>
-      <member refid="class_a_g_remap_core_1_1_reg_new_vals_1aa8cba7ba6e98da454b012a46a91179fe" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>RegNewVals</name></member>
+      <member refid="class_a_g_remap_core_1_1_reg_new_vals_1a7aaf370c54071933f815aa64c1aa6b91" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>RegNewVals</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>runVariables</name></member>
       <member refid="class_a_g_remap_core_1_1_base_reg_edit_1a8a91f054bda96df86a050433d03c992d" prot="protected" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>toRangeSpec</name></member>
       <member refid="class_a_g_remap_core_1_1_reg_new_vals_1a212af37ca1fb88f7b42de2996627709e" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>vals</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" virt="non-virtual"><scope>AGRemapCore::RegNewVals</scope><name>whenOpen</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a6fe99a2a8c85c210afea84e182d00b44" prot="public" virt="virtual"><scope>AGRemapCore::RegNewVals</scope><name>~BaseIniPartEdit</name></member>
     </listofallmembers>
   </compounddef>

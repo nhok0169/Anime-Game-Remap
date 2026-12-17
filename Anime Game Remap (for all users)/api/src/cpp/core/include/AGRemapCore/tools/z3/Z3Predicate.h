@@ -17,6 +17,7 @@
 #include <memory>
 #include <string>
 
+#include "AGRemapCore/tools/Ranges.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
 
 
@@ -67,7 +68,9 @@ namespace AGRemapCore {
              *
              * @param other The predicate to combine with
              *
-             * @return The combined predicate, in this predicate's own context
+             * @return The combined predicate, in this predicate's own context. A side that is literally ``true``
+             *      is left out, and a side that is literally ``false`` is the result -- so an ``else`` branch's
+             *      condition, the earlier branches negated AND the ``else``'s own ``true``, is the negation alone
              */
             Z3Predicate operator&(const Z3Predicate& other) const;
 
@@ -79,7 +82,8 @@ namespace AGRemapCore {
              *
              * @param other The predicate to combine with
              *
-             * @return The combined predicate, in this predicate's own context
+             * @return The combined predicate, in this predicate's own context. A side that is literally ``false``
+             *      is left out, and a side that is literally ``true`` is the result
              */
             Z3Predicate operator|(const Z3Predicate& other) const;
 
@@ -129,6 +133,25 @@ namespace AGRemapCore {
              * @return The simplified predicate
              */
             Z3Predicate solverSimplify() const;
+
+            /**
+             * @rst
+             * This predicate with 'variable' set to 'value', simplified :raw-html:`<br />` :raw-html:`<br />`
+             *
+             * What a condition says in the one state where the variable holds that value: eg. a mod binds a texture under
+             * ``if vs == 1718.3``, its own ``filter_index`` on the shader of a pass, and a fix that draws that part on another
+             * character's pass asks what the binding's condition is on that pass -- ``vs`` set to ``1718.3``. A predicate that
+             * does not read the variable comes back as it is (simplified)
+             * @endrst
+             *
+             * @param variable The variable, spelled as a condition spells it (``vs``, ``$swapvar``: `Z3`_ names are
+             *      case-sensitive)
+             *
+             * @param value The value, as an ``.ini`` writes a number (``1718.3``, ``2``)
+             *
+             * @return The predicate
+             */
+            Z3Predicate withValue(const std::string& variable, const std::string& value) const;
 
             /**
              * @brief
@@ -185,6 +208,33 @@ namespace AGRemapCore {
              * @return The literal ``false`` predicate
              */
             static Z3Predicate falseValue(Z3Context& ctx);
+
+            /**
+             * @brief
+             @rst
+             That 'variable' holds one of 'values', with the fewest comparisons :raw-html:`<br />` :raw-html:`<br />`
+
+             'values' is read as its runs of consecutive integers. A run of three or more values is a range,
+             ``variable >= a && variable <= b``; a run of one or two is its equalities (``variable == a``, two
+             comparisons either way); the runs are ORed. A `Z3`_ variable of an ``.ini`` condition is a real number,
+             so a predicate with any range also says the variable is an integer -- without that, ``0 <= $x <= 11``
+             would let ``$x`` be ``0.5``, a value none of the equalities of an ``if`` chain covers. A run unbounded on
+             one side is ``variable >= a`` (or ``<= b``).
+
+             ``{0, 1, 2, 3}`` is ``0 <= $x <= 3``; ``{0, 1, 2, 5, 6, 7}`` is ``(0 <= $x <= 2) || (5 <= $x <= 7)``;
+             ``{0, 2, 4, 6, 8}`` is five equalities. No values is ``false``; every value is ``true``
+             @endrst
+             *
+             * @param ctx The context the returned predicate will belong to
+             *
+             * @param variable The variable, spelled as a condition spells it (``$swapvar``: `Z3`_ names are
+             *      case-sensitive, so ``$SwapVar`` is another variable)
+             *
+             * @param values The values
+             *
+             * @return The predicate
+             */
+            static Z3Predicate valuesOf(Z3Context& ctx, const std::string& variable, const Ranges<long long>& values);
 
             /**
              * @brief The real, hidden implementation for this class (holds the actual, boolean-sorted

@@ -23,8 +23,8 @@ class GraphGroupRemapTest(BaseIniFileTest):
                                                                       "vb1": FRB.DownloadData("testTexture", FRB.FileDownload("someURL", "someBaseFile"))},
                                                    ("", "blend"): {"ps-t0": FRB.DownloadData("testDiffuse", FRB.FileDownload("unknownURL", "unknownBaseFile"), refToSection = True),
                                                                    "ps-t1": FRB.DownloadData("testLightMap", FRB.FileDownload("uniqueURL", "uniqueBaseFile"), refToSection = False)}},
-                                      commandEdits = FRB.GraphGroupEdit(edits = [{("", "blend"): [FRB.RegFillMissing("handling2", [("handling2", "skip"), ("drawindexed2", "auto")], fillMode = FRB.RegFillMissingMode.TopdownCover, dependOnDownload = True),
-                                                                                                  FRB.RegFillMissing("ib", "null", dependOnDownload = True)]}]))
+                                      commandEdits = [FRB.GraphGroupEdit(edits = [{("", "blend"): [FRB.RegFillMissing("handling2", [("handling2", "skip"), ("drawindexed2", "auto")], fillMode = FRB.RegFillMissingMode.TopdownCover, dependOnDownload = True),
+                                                                                                  FRB.RegFillMissing("ib", "null", dependOnDownload = True)]}])])
         
     def createFixer(self):
         self._fixer = FRB.GIMIFixer(self._parser,
@@ -84,5 +84,33 @@ class GraphGroupRemapTest(BaseIniFileTest):
                 expectedIniModObjs = expectedModObjs[i]
 
                 self.compareSet(resultIniModObjs, expectedIniModObjs)
+
+    # ====================== copies =====================================
+
+    def test_copies_oneToOne_everyTargetInTheIniItself(self):
+        self.assertEqual(FRB.GraphGroupRemap.copies([(("", "head"), ("", "body")), (("", "body"), ("", "head"))]),
+                         {(0, "", "head"): [(0, "", "body")], (0, "", "body"): [(0, "", "head")]})
+
+    def test_copies_severalOntoOne_eachLaterClaimInACopy(self):
+        # a skin's slots merged onto one mesh: the 2nd and 3rd slot onto "head" are drawn from copies 1 and 2
+        result = FRB.GraphGroupRemap.copies([(("Body", "A"), ("", "body")), (("Bang", "A"), ("", "head")),
+                                             (("Eye", "A"), ("", "head")), (("Body", "B"), ("", "head"))])
+        self.assertEqual(result, {(0, "Body", "A"): [(0, "", "body")], (0, "Bang", "A"): [(0, "", "head")],
+                                  (0, "Eye", "A"): [(1, "", "head")], (0, "Body", "B"): [(2, "", "head")]})
+        self.compareList(list(result), [(0, "Body", "A"), (0, "Bang", "A"), (0, "Eye", "A"), (0, "Body", "B")])
+
+    def test_copies_oneOntoSeveral_aTargetPerClaimInOrder(self):
+        # a split, and Keqing's merge: her dress and head both onto "head"
+        result = FRB.GraphGroupRemap.copies([(("", "dress"), ("", "head")), (("", "head"), ("", "head")),
+                                             (("", "body"), ("", "body")), (("", "body"), ("", "dress"))])
+        self.assertEqual(result, {(0, "", "dress"): [(0, "", "head")], (0, "", "head"): [(1, "", "head")],
+                                  (0, "", "body"): [(0, "", "body"), (0, "", "dress")]})
+
+    def test_copies_none_anEmptyRemap(self):
+        self.assertEqual(FRB.GraphGroupRemap.copies([]), {})
+
+    def test_copies_isTheRemapTheEditTakes(self):
+        remap = FRB.GraphGroupRemap.copies([(("", "head"), ("", "head")), (("", "dress"), ("", "head"))])
+        self.assertEqual(FRB.GraphGroupRemap(remap).remap, remap)
 
     # ===================================================================

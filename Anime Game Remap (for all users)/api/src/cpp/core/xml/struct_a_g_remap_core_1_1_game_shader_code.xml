@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_game_shader_code" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GameShaderCode</compoundname>
+    <includes refid="_game_shader_code_8h" local="no">GameShaderCode.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_game_shader_code_1ae9ae37a8ec51a67eed6fbcc0a184cf90" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GameShaderCode::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::GameShaderCode::name</qualifiedname>
+        <briefdescription>
+<para>The shader&apos;s name in the table, eg. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><computeroutput>LynaeBangs</computeroutput> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/GameShaderCode.h" line="34" column="21" bodyfile="include/AGRemapCore/data/GameShaderCode.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_game_shader_code_1acdb11c095822b83b4f76816d1612e113" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GameShaderCode::ps</definition>
+        <argsstring></argsstring>
+        <name>ps</name>
+        <qualifiedname>AGRemapCore::GameShaderCode::ps</qualifiedname>
+        <briefdescription>
+<para>The decompiled pixel shader (3DMigoto&apos;s HLSL). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/GameShaderCode.h" line="39" column="21" bodyfile="include/AGRemapCore/data/GameShaderCode.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_game_shader_code_1a7aab7378e9d1412197a7193d4a76275e" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::vector&lt; std::uint32_t &gt; &gt;</type>
+        <definition>std::map&lt;std::string, std::vector&lt;std::uint32_t&gt; &gt; AGRemapCore::GameShaderCode::constantBuffers</definition>
+        <argsstring></argsstring>
+        <name>constantBuffers</name>
+        <qualifiedname>AGRemapCore::GameShaderCode::constantBuffers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Each constant buffer the draw read, by register (eg. ``ps-cb4``): its 32-bit words
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/GameShaderCode.h" line="47" column="18" bodyfile="include/AGRemapCore/data/GameShaderCode.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+A pixel shader captured from the game: its decompiled HLSL and the constant buffers its draw read -- what the
+:cpp:class:`GameShaders` table holds for one shader (``&lt;name&gt;`` and ``&lt;name&gt;.ps-cbN`` rows)
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/GameShaderCode.h" line="30" column="5" bodyfile="include/AGRemapCore/data/GameShaderCode.h" bodystart="30" bodyend="48"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_game_shader_code_1a7aab7378e9d1412197a7193d4a76275e" prot="public" virt="non-virtual"><scope>AGRemapCore::GameShaderCode</scope><name>constantBuffers</name></member>
+      <member refid="struct_a_g_remap_core_1_1_game_shader_code_1ae9ae37a8ec51a67eed6fbcc0a184cf90" prot="public" virt="non-virtual"><scope>AGRemapCore::GameShaderCode</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_game_shader_code_1acdb11c095822b83b4f76816d1612e113" prot="public" virt="non-virtual"><scope>AGRemapCore::GameShaderCode</scope><name>ps</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

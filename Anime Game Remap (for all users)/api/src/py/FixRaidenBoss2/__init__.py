@@ -32,12 +32,16 @@ from .core import IfTemplatePart
 from .core import IfPredPart
 from .core import Z3Context
 from .core import Z3Predicate
+from .core import LogicTools
+from .core import GraphVarFilter
 from .core import IfContentPart
 from .core import IfContentPartColourChange
 from .core import IfContentPartColouring
 from .core import IfTemplateNode
 from .core import IfTemplateTree
 from .core import IfTemplate
+from .core import ListValue
+from .core import SectionText
 from .core import CallGraph
 from .core import SectionIterData
 from .core import SectionIterQueryData
@@ -64,6 +68,7 @@ from .core import RegFillMissingMode
 from .core import IniGraphReplaceMode
 from .core import IfPredPartType
 from .core import IfPredPartTypeTools
+from .core import LineUse
 from .core import IniKeywords
 from .core import IniGraphModObjKeywords
 from .core import FileExt
@@ -74,13 +79,16 @@ from .core import ModTypeIdTools
 from .core import ModTypeIdData
 from .core import ModType
 from .core import CppGlobalModTypes
+from .core import GlobalIniClassifiers
 from .core import CppStrategyOverrides
 from .core import GIBuilder
 from .core import WWMIBuilder
+from .core import ZZMIBuilder
 from .core import IniClassifyStats
 from .core import BaseIniClassifier
 from .core import IniClassifier
 from .core import IniFile
+from .core import IniSharedState
 from .core import BaseLogger
 from .core import Logger
 from .core import MultiModFixer
@@ -96,6 +104,13 @@ from .core import IndexCounts
 from .core import VGOffsets
 from .core import VGCounts
 from .core import ShapeKeyChecksums
+from .core import DrawPasses
+from .core import TextureRegisters
+from .core import GameShaders
+from .core import ShapeKeyDispatchSizes
+from .core import BoneCentroids
+from .core import ShapeKeyRemaps
+from .core import MaterialCodes, MaterialColours, TextureDescs, TextureThumbprints, TextureKinds
 from .core import VGRemaps
 from .core import BufType
 from .core import BufDataType
@@ -112,12 +127,23 @@ from .core import CppBufFile
 from .core import VGRemap
 from .core import BlendFile
 from .core import PositionFile
+from .core import TexcoordFile
 from .core import IbFile
+from .core import WWMIBlend
+from .core import WWMISections
+from .core import WWMIShapeKeys
+from .core import SkeletonNumberingProbe
+from .core import RabbitFX
+from .core import TexThumbprint
+from .core import DownloadTools
+from .core import IniComments
+from .core import DrawUVCoverage
 from .core import VbFile
 from .core import BaseBufEditor
 from .core import BufEditor
 from .core import CppColour
 from .core import CppColourRange
+from .core import Colours, ColourRanges
 from .core import CppTextureFile
 from .core import CppBasePixelTransform
 from .core import CppCorrectGamma
@@ -133,6 +159,10 @@ from .core import CppColourReplaceFilter
 from .core import CppTransparencyAdjustFilter
 from .core import CppInvertAlphaFilter
 from .core import CppMaterialBandRemapFilter
+from .core import ChannelMapFilter
+from .core import CoolGlowFilter
+from .core import GuidedScaleFilter
+from .core import RegionFilter
 from .core import CppHueAdjust
 from .core import CppPixelFilter
 from .core import CppBaseTexEditor
@@ -165,20 +195,25 @@ from .core import BaseIniGraphPartEdit
 from .core import BaseRegEdit
 from .core import RegAdd
 from .core import IniNamingTools
-from .core import GIMICharParserConfig
-from .core import GIMICharFixerConfig
-from .core import makeGIMICharParser
-from .core import makeGIMICharFixer
-from .core import GIMIComponentParserConfig
-from .core import GIMIMergeFixerConfig
-from .core import makeGIMIComponentParser
-from .core import makeGIMIMergeFixer
+from .core import GIMIClassicFixer
+from .core import TexRegLayout
+from .core import RegValChecks
+from .core import GIMIClassicParser
+from .core import GIMISteps
 from .core import SideMeshes
-from .core import WWMITextureFacts
-from .core import WWMIParserConfig
-from .core import WWMIFixerConfig
-from .core import makeWWMIParser
-from .core import makeWWMIFixer
+from .core import TexFxLayout
+from .core import WWMINames
+from .core import WWMIList
+from .core import SanhuaList
+from .core import SanhuaExorcistList
+from .core import ChisaList
+from .core import ChisaParfaitList
+from .core import LynaeList
+from .core import LynaePeppermintList
+from .core import ChangliList
+from .core import ChangliNymphList
+from .core import CppIniFixFactory
+from .core import CppIniParseFactory
 from .core import GIMIObjPartFilter
 from .core import RegAssetRemap
 from .core import RegNewVals
@@ -186,15 +221,18 @@ from .core import RegRemap
 from .core import RegRemove
 from .core import BaseIniGraphEdit
 from .core import GraphRename
+from .core import GraphVarRename
 from .core import RegFillMissing
 from .core import RegSurroundedAdd
 from .core import RegBottomAdd
 from .core import RegDelimitedAdd
 from .core import RegDelimitedAddMode
 from .core import GraphRemove
+from .core import IterGraphGroupEdit
 from .core import GraphInherit
 from .core import GraphGroupRemap
 from .core import GraphGroupEdit
+from .core import RegPartEdit
 from .core import BaseResEdit
 from .core import ResIdentity
 from .core import ResReplace
@@ -202,20 +240,40 @@ from .core import ResCreate
 from .core import RemapBlendReplace
 from .core import TexCreate
 from .core import TexReplace
+from .core import FileAddCreate
+from .core import FileRefAdd
+from .core import FileDownloadCreate
+from .core import VGRemapBlendReplace
 from .core import ResRegCollect
+from .core import GraphCollect
 from .core import ResGroupCollect
 from .core import BaseIniGraphGroupEdit
+from .core import TextureRoles
+from .core import IniParseData
+from .core import IniParseRows
+from .core import IParseResult
+from .core import GraphEditVariables
+from .core import GraphVarTake
+from .core import GraphVarApply
+from .core import EditScope
+from .core import ShaderFilterTags
+from .core import CustomShaderBackups
 from .core import CppBaseIniParser
 from .core import IniParseBuilder
 from .core import CppIniParseBuilderArgs
 from .core import BaseIniParser
 from .core import GIMISectionClassifier
+from .core import WWMISectionClassifier
+from .core import MigotoParser
 from .core import GIMIParser
+from .core import WWMIParser
 from .core import CppBaseIniFixer
 from .core import IniFixBuilder
 from .core import CppIniFixBuilderArgs
 from .core import BaseIniFixer
+from .core import MigotoFixer
 from .core import GIMIFixer
+from .core import WWMIFixer
 from .core import IniFixingContext
 
 # --- Cython -----
@@ -314,7 +372,8 @@ from .model.iniresources.IniGroupedResBuilder import IniGroupedResBuilder
 from .model.textures.Colour import Colour
 from .model.textures.ColourRange import ColourRange
 
-from .model.DownloadData import DownloadData, BlendDownloadData
+from .core import IniParseDownloadData
+from .core import DownloadData
 from .model.Model import Model
 
 from .tools.caches.Cache import Cache
@@ -360,26 +419,26 @@ from .main import remapMain
 ##### EndLocalImports
 
 __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA", "CppAlgo",
-           "OrderedMultiMap", "OrderedMultiMapSqrt", "RemappedKeyData", "KeyRemapData", "ReplaceList", "ReplaceIf", "FromOldVal", "OrderedMultiMapIterator", "OrderedMultiMapSqrtIterator", "IOrderedMultiMap", "appendAllToOrderedMultiMap", "IfTemplatePart", "IfPredPart", "Z3Context", "Z3Predicate", "IfContentPart", "IfContentPartColourChange", "IfContentPartColouring", "Hash64", "Hash128", "CppHashTools", "Token", "ParseContext", "BaseTokenizer", "FilteredTokenizer", "IfPredTokenizer", "SympyTokenizer", "GameTypeId", "GameTypeIdTools", "DownloadMode", "DownloadModeTools", "RegFillMissingMode", "IniGraphReplaceMode", "IfPredPartType", "IfPredPartTypeTools", "IniKeywords", "IniGraphModObjKeywords", "FileExt", "FilePrefixes", "FileTypes", "ModTypeId", "ModTypeIdTools", "ModTypeIdData", "CppGlobalModTypes", "CppStrategyOverrides", "IniClassifyStats", "BaseIniClassifier", "IniClassifier", "IniFile", "BaseLogger", "Logger", "Version", "VersionSet", "ModDictAssets", "ModMappedAssets", "ModAssets", "Hashes", "Indices", "VertexCounts", "VGRemaps", "IndexCounts", "VGOffsets", "VGCounts", "ShapeKeyChecksums",
-           "CppBufFile", "BlendFile", "PositionFile", "IbFile", "VbFile", "BaseBufEditor", "BufEditor",
-           "CppColour", "CppColourRange", "CppTextureFile",
+           "OrderedMultiMap", "OrderedMultiMapSqrt", "RemappedKeyData", "KeyRemapData", "ReplaceList", "ReplaceIf", "FromOldVal", "OrderedMultiMapIterator", "OrderedMultiMapSqrtIterator", "IOrderedMultiMap", "appendAllToOrderedMultiMap", "IfTemplatePart", "IfPredPart", "Z3Context", "Z3Predicate", "LogicTools", "IfContentPart", "IfContentPartColourChange", "IfContentPartColouring", "Hash64", "Hash128", "CppHashTools", "Token", "ParseContext", "BaseTokenizer", "FilteredTokenizer", "IfPredTokenizer", "SympyTokenizer", "GameTypeId", "GameTypeIdTools", "DownloadMode", "DownloadModeTools", "RegFillMissingMode", "IniGraphReplaceMode", "IfPredPartType", "IfPredPartTypeTools", "LineUse", "IniKeywords", "IniGraphModObjKeywords", "FileExt", "FilePrefixes", "FileTypes", "ModTypeId", "ModTypeIdTools", "ModTypeIdData", "CppGlobalModTypes", "GlobalIniClassifiers", "CppStrategyOverrides", "IniClassifyStats", "BaseIniClassifier", "IniClassifier", "IniFile", "IniSharedState", "BaseLogger", "Logger", "Version", "VersionSet", "ModDictAssets", "ModMappedAssets", "ModAssets", "Hashes", "Indices", "VertexCounts", "VGRemaps", "IndexCounts", "VGOffsets", "VGCounts", "ShapeKeyChecksums", "DrawPasses", "TextureRegisters", "GameShaders", "ShapeKeyDispatchSizes", "BoneCentroids", "ShapeKeyRemaps", "MaterialCodes", "MaterialColours", "TextureDescs", "TextureThumbprints", "TextureKinds",
+           "CppBufFile", "BlendFile", "PositionFile", "TexcoordFile", "IbFile", "WWMIBlend", "WWMISections", "WWMIShapeKeys", "SkeletonNumberingProbe", "RabbitFX", "TexThumbprint", "DownloadTools", "IniComments", "DrawUVCoverage", "VbFile", "BaseBufEditor", "BufEditor",
+           "CppColour", "CppColourRange", "Colours", "ColourRanges", "CppTextureFile",
            "CppBasePixelTransform", "CppCorrectGamma", "CppColourReplace", "CppHighlightShadow", "CppInvertAlpha", "CppTempControl", "CppTintTransform", "CppTransparency",
-           "CppBaseTexFilter", "CppGammaFilter", "CppColourReplaceFilter", "CppTransparencyAdjustFilter", "CppInvertAlphaFilter", "CppMaterialBandRemapFilter", "CppHueAdjust", "CppPixelFilter",
+           "CppBaseTexFilter", "CppGammaFilter", "CppColourReplaceFilter", "CppTransparencyAdjustFilter", "CppInvertAlphaFilter", "CppMaterialBandRemapFilter", "ChannelMapFilter", "CoolGlowFilter", "GuidedScaleFilter", "RegionFilter", "CppHueAdjust", "CppPixelFilter",
            "CppBaseTexEditor", "CppTexEditor", "CppTexCreator",
-           "IfTemplateNode", "IfTemplateTree", "IfTemplate", "CallGraph", "SectionIterData", "SectionIterQueryData", "IniSectionGraph",
+           "IfTemplateNode", "IfTemplateTree", "IfTemplate", "ListValue", "SectionText", "CallGraph", "SectionIterData", "SectionIterQueryData", "IniSectionGraph",
            "BaseIniPartEdit", "BaseIniGraphPartEdit", "BaseRegEdit", "RegAdd", "RegAssetRemap", "RegNewVals", "RegRemap", "RegRemove",
            "GIMIObjPartFilter", "IniNamingTools",
-           "GIMICharParserConfig", "GIMICharFixerConfig", "makeGIMICharParser", "makeGIMICharFixer",
-           "GIMIComponentParserConfig", "GIMIMergeFixerConfig", "makeGIMIComponentParser", "makeGIMIMergeFixer", "SideMeshes",
-           "WWMITextureFacts", "WWMIParserConfig", "WWMIFixerConfig", "makeWWMIParser", "makeWWMIFixer",
-           "BaseIniGraphEdit", "GraphRename", "RegFillMissing",
-           "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit",
-           "BaseResEdit", "ResIdentity", "ResReplace", "ResCreate", "RemapBlendReplace", "TexCreate", "TexReplace", "ResRegCollect", "ResGroupCollect", "BaseIniGraphGroupEdit",
-           "CppBaseIniParser", "BaseIniParser", "CppIniParseBuilderArgs", "GIMISectionClassifier", "GIMIParser", "CppBaseIniFixer", "BaseIniFixer", "CppIniFixBuilderArgs", "GIMIFixer", "MultiModFixer", "IniFixingContext",
+           "GIMIClassicFixer", "GIMIClassicParser", "GIMISteps", "TexRegLayout", "RegValChecks",
+           "SideMeshes", "TexFxLayout",
+           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "CppIniFixFactory", "CppIniParseFactory",
+           "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
+           "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",
+           "BaseResEdit", "ResIdentity", "ResReplace", "ResCreate", "RemapBlendReplace", "TexCreate", "TexReplace", "FileAddCreate", "FileRefAdd", "FileDownloadCreate", "VGRemapBlendReplace", "ResRegCollect", "GraphCollect", "ResGroupCollect", "BaseIniGraphGroupEdit",
+           "TextureRoles", "IniParseData", "IniParseRows", "IParseResult", "GraphEditVariables", "GraphVarTake", "GraphVarApply", "GraphVarFilter", "EditScope", "ShaderFilterTags", "CustomShaderBackups", "CppBaseIniParser", "BaseIniParser", "CppIniParseBuilderArgs", "GIMISectionClassifier", "WWMISectionClassifier", "MigotoParser", "GIMIParser", "WWMIParser", "CppBaseIniFixer", "BaseIniFixer", "CppIniFixBuilderArgs", "MigotoFixer", "GIMIFixer", "WWMIFixer", "MultiModFixer", "IniFixingContext",
             
            "CyDictTools", "CyListTools", "CyHashTools", "CyAlgo",
 
-           "BufDataTypes", "BufElementTypes", "BufFormatNames", "BufDataTypeNames", "BufElementNames", "ByteSize", "ColourConsts", "FileEncodings", "FilePathConsts", "ImgFormats", "GameTypes", "GIBuilder", "WWMIBuilder", "GlobalClassifiers", "GlobalPackageManager", "BaseModTypeBuilder", "ModTypes", "ModTypeBuilder", "TexMetadataNames", "TexEngine",
+           "BufDataTypes", "BufElementTypes", "BufFormatNames", "BufDataTypeNames", "BufElementNames", "ByteSize", "ColourConsts", "FileEncodings", "FilePathConsts", "ImgFormats", "GameTypes", "GIBuilder", "WWMIBuilder", "ZZMIBuilder", "GlobalClassifiers", "GlobalPackageManager", "BaseModTypeBuilder", "ModTypes", "ModTypeBuilder", "TexMetadataNames", "TexEngine",
            "ShortCommandOpts", "CommandOpts",
            "HashData", "IndexData", "ModData", "ModDataAssets", "VGRemapDataBuilder", "vgRemapDataBuilder",
            "BadBufData", "BufFileNotRecognized", "ConflictingOptions", "DuplicateFileException", "Error", "FileException", "InvalidDownloadMode", "InvalidGameType",
@@ -400,7 +459,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "IniGroupedResBuilder", "IniResource", "IniFixResource", "IniGroupedResource", "RemapIniResourceMixin", "RemapIniResource", "RemapIniFixResource", "RemapIniGroupedResource", "RemapIniDownload", "RemapBlendResource", "RemapTexAddResource", "RemapFileAddResource", "RemapTexEditResource",
            "Colour", "ColourRange",
            "FileStats", "CachedFileStats", "RemapStats",
-           "DownloadData", "BlendDownloadData", "IniGraphGroup", "Model", "VGRemap",
+           "IniParseDownloadData", "DownloadData", "IniGraphGroup", "Model", "VGRemap",
            "Cache", "LruCache",
            "ConcurrentManager", "ProcessManager", "ThreadManager",
            "DeferredEnum", "StrEnum",
@@ -425,11 +484,17 @@ except ImportError:
 # components, onto a target of one). Guarded for the same reason as the block above.
 try:
     from .core import (VGMergeComponentSpec, VGComponentMergeStats, VGMergeComponent, VGComponentMerge,
-                       VGMergeComponentFiles, VGMergeObject, VGMergeGroupResource)
+                       VGMergeComponentFiles, VGMergeObject, VGMergeDraw, VGMergeGroupResource)
     __all__ += ["VGMergeComponentSpec", "VGComponentMergeStats", "VGMergeComponent", "VGComponentMerge",
-                "VGMergeComponentFiles", "VGMergeObject", "VGMergeGroupResource"]
+                "VGMergeComponentFiles", "VGMergeObject", "VGMergeDraw", "VGMergeGroupResource"]
 except ImportError:
     pass
+
+# the textures one member of a collected group guides the edit of (a light map's bands gated by the diffuse beside it)
+from .core import TexGuideGroupResource
+__all__ += ["TexGuideGroupResource"]
+from .core import IbSplitConfig, IbSplitGroupResource
+__all__ += ["IbSplitConfig", "IbSplitGroupResource"]
 
 # ----- Added 2026-09-16: ini graph edits promoted out of the multi-component fixers -- a register
 # restriction, a per-branch addition and a whole-group removal. Linux-built only so far, so guarded
@@ -451,15 +516,6 @@ try:
 except ImportError:
     pass
 
-# ----- Added 2026-09-23: the forward multi-component fixer template (GIMIComponentFixerConfig /
-# makeGIMIComponentFixer), bound so a remap onto a skin of several components can be prototyped as a
-# config. Windows-built only so far, so guarded for the same reason as the blocks above.
-try:
-    from .core import GIMIComponentFixerConfig, makeGIMIComponentFixer
-    __all__ += ["GIMIComponentFixerConfig", "makeGIMIComponentFixer"]
-except ImportError:
-    pass
-
 # ----- Added 2026-09-28: GraphCreate, the graph group edit that ADDS a graph to a group -- the
 # counterpart of GraphRemove. Guarded for the same reason as the blocks above: an unguarded name here
 # does not merely go missing on a platform whose .pyd is older, it makes the whole package fail to
@@ -467,5 +523,27 @@ except ImportError:
 try:
     from .core import GraphCreate
     __all__ += ["GraphCreate"]
+except ImportError:
+    pass
+
+# ----- Added 2026-10-27: GraphFilter (keep only the KVPs a predicate accepts, in place) and GraphCopy
+# (the same selection on a copy, stored under another graph id). Guarded like the blocks above.
+try:
+    from .core import GraphFilter, GraphCopy
+    __all__ += ["GraphFilter", "GraphCopy"]
+except ImportError:
+    pass
+
+# ----- Added 2026-10-27: RegIfTemplateAdd (insert an IfTemplate's parts, if blocks included, at a position).
+try:
+    from .core import RegIfTemplateAdd
+    __all__ += ["RegIfTemplateAdd"]
+except ImportError:
+    pass
+
+# RegAnchorAdd (lines added before, after or in place of every line whose key is an anchor).
+try:
+    from .core import RegAnchorAdd
+    __all__ += ["RegAnchorAdd"]
 except ImportError:
     pass

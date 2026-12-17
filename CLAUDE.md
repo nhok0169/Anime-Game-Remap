@@ -26,6 +26,39 @@ build/test/doc pipelines from scratch when they're already written down.
 | Vertex Group Remaps | [`AI Agent Help/VGRemaps/CLAUDE.md`](AI%20Agent%20Help/VGRemaps/CLAUDE.md) | touching `data/VGRemapData.cpp`, `Data/RemapDrafts/`, `Tools/VGRemapFinder`, or a **"the model is warped / kinked in game"** bug -- where the blend-weight table sits in the maintainer's 8-step remap process, the rule that **every source vertex group must map somewhere** (an unmapped one becomes a *negative* bone index, not nothing), which geometry copy matches the library's versions, and the two recipes: a new character's remap end to end, and diagnosing a deformed model in minutes |
 | Game View | [`AI Agent Help/GameView/CLAUDE.md`](AI%20Agent%20Help/GameView/CLAUDE.md) | about to **ask the maintainer for an in-game screenshot, a frame dump, or "does it look right now?"** -- don't; `Tools/GameView` takes screenshots, drives keyboard and mouse, reloads 3DMigoto and reports the reload's warnings per mod, takes labelled frame dumps, and parks / restores mod folders. Covers the elevated helper the USER starts (Genshin runs as admin, and Windows silently drops input from anything that is not), the per-mod verification loop, how to get a character on screen, and the rules: **never click anything that spends or sends, and never press Enter in the overworld (it opens chat)**. Also read it before **changing how GameView reads `d3d11_log.txt`** (a bug report against `reload` / `log`): the log is buffered, 3DMigoto goes silent while it loads Resource files, and `Tools/GameView/tests/` has the replay and parser tests |
 
+**A REFACTOR OR NEW SUBSYSTEM: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE FIRST (2026-12-15).** The GI fixer
+refactor took a month, and its shape ([`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)) was approved
+only three weeks in. Once it was approved, the rest took ten days. Write the hardest case end to end in the target shape
+and get it approved before slicing. **The example must be the WHOLE thing, never a sketch with `...` for the hard parts,
+and never quote its size against real code** (2026-12-15: a "~220-line" WWMI Lynae sketch, compared with the 966-line
+list, came out at 866 once written in full -- the maintainer approved a shape that only looked simple). Then:
+
+* The approved example is the spec, and the compiled code follows it.
+* Measure the existing API in a scratch copy before proposing an addition.
+* Keep the `.pyd` you are changing from.
+* Read `ini fixed N/M` before an A/B's `IDENTICAL`.
+* Read every folder the old-vs-new effect check changes before any in-game epoch.
+
+See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "A REFACTOR: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE
+FIRST". **The GI refactor is DONE (2026-12-14)**: every GI parser and fixer is one list of edits in that shape. **So is
+WuWa (2026-12-16)**: every WuWa builder row is a `<Source>List` (the shared `WWMIList` over the pair's `Table`, plus the
+pair's own steps), identical by file to the Python `Tools/Misc/Prototypes/<source>ListTarget.py` on all 72 real mods.
+`WWMIFixerConfig`, `WWMIParserConfig`, `makeWWMIFixer` / `makeWWMIParser`, `WWMITextureFacts`, `LynaeData`, the per-pair
+`*Fixer` / `*Parser` / `*Textures` files and `genWWMIAssetData.py` are GONE -- every older note below that names them is
+history. The WWMI data tables are kept by hand, and `WWMIFixer` / `WWMIParser` hold only WWMI's facts. See
+[`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)'s "The swap and the retirement". **A `GraphVarApply`
+step whose value may be none returns `std::optional<std::optional<T>>`** (an outer `nullopt` files nothing, and the
+next step's read throws): it bit twice in the WuWa port.
+
+**BEFORE ANY DESIGN, READ [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'S "DESIGN BEFORE CODE" (2026-11-13).** The
+WWMI fixer refactor took about two weeks, and most of it went on design mistakes the maintainer had to correct one at a
+time, each costing a build and an ~80-minute check to add and again to remove. They are now eleven questions to answer
+in the proposal before writing code: which layer it is, whether the API already does it, what a new edit does to the
+graph, one decision / one source, visible list steps, no hard-coded game data, both languages, does anything read it,
+and measure instead of arguing. Plus how to size a check to a change. **For any WuWa remap, read
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A WUWA REMAP NOW" first**: config = choices, game data
+= versioned tables, three scenes per epoch (studio, overworld, TEAM MENU), and staging with a `file://` download URL.
+
 **AGENTS CAN LOOK AT THE GAME THEMSELVES NOW (2026-09-23).** Every in-game check used to be a
 round trip through the maintainer, and they asked for that to stop: an agent given a remap and the
 mod / asset folders should be able to run the whole pipeline alone. `Tools/GameView` is the game
@@ -160,7 +193,7 @@ checker's "checked N" before its zero, hand-edit then code, sub-agent audits, jo
 TEMPLATE NOW (2026-10-07); BEFORE, ONLY THE MERGE CARRIED IT.** A synthetic recolour lost its texture on all
 48 classic and component directions, and one with its section named after nothing classified as nothing
 (0 of 48 found). Texture hashes one character alone claims now vote in the classifier, both parsers bind the
-override in place of the download (`TextureOverrides`), and the component fixer fetches a recolour's downloads
+override in place of the download (`GIMITemplateParser::textureOverrides`), and the component fixer fetches a recolour's downloads
 before it splits. Which files draw the source's model is a table: an icon file, a position watcher, a
 face-only or shared-texture recolour, and a tweak whose sibling `.ini` draws the mesh each keep only their own
 sections (each used to draw a second vanilla model over the real mod). A recolour's binding follows the
@@ -188,7 +221,7 @@ DIFFERENT pixel shaders, and her body had been routed through the skin's hair-sh
 (`GIMIComponentFixerConfig::Component::objSlotIndices` gives each source object its own slot now).
 *Skirt triangles up to the chest*: the merge downloaded index buffers for slots the MOD never draws
 (it skips the component and declares no section for them) and drew them over the mod's own vertices;
-such a slot is now left undrawn (`GIMIComponentParseFacts::isSlotUndrawn`). *Turquoise turned red*:
+such a slot is now left undrawn (`IniParseData::isUndrawn`). *Turquoise turned red*:
 the fix was right -- the mod's textures ARE red, and the maintainer's old-loader GIMI rejects the
 newer-API lines that bind them on its own character. Each was settled by ONE hand edit of the fixed
 `.ini` or one look at the mod's texture, before any code changed (Overview habits 79-80). And
@@ -219,7 +252,7 @@ downloads). The two characters draw DIFFERENT face meshes, so a face atlas canno
 either way (the lashes vanished when it was). Yaoyao's head fix was half right here: the diffuse alpha (orange hair
 without it) yes, the band move (it gilded her hair) no. Older mods' metal map at `ps-t2` needs `SourceLayout::Plain`. And a
 skin mod written in the game's register order got a doubled role from a per-register download (dark eyes on Lumine):
-`GIMIComponentParserConfig::downloadsByName`, new and off by default. **The maintainer's first check (2026-09-30) found
+`GIMIComponentParser::Table::downloadsByName`, new and off by default. **The maintainer's first check (2026-09-30) found
 two more, both general:** a mirrored inner layer pokes through a coat that models its own lining (grey polygons;
 `Component::mirrorBackedReach` gives a triangle with a layer facing the other way right behind it no twin), and a skin
 slot holding cloth beside hair went to her head draw, which shades everything as hair (white sleeves yellow in shade;
@@ -240,7 +273,8 @@ COMPONENTS ONTO ONE SLOT.** Lynae's props slot renders through a glass / foil la
 reaches (137 pixels for her own props in a vanilla frame dump), so the skin's coat and jacket both go through her
 jacket slot, the second in a copy `.ini`. On a target past 256 bones that copy needs
 `WWMIFixerConfig::copiesShareSkeleton`: without it the copy's skeleton was zero for the other slots, and its repeated
-bone-data marker and shape-key overrides drew the whole model as giant polygons. `Binding.srcComponent` had never been
+bone-data marker and shape-key overrides drew the whole model as giant polygons. (Superseded: both now draw from the mod's
+own `.ini` on her lower-body slot, and the flag and its `copyMerges` step went on 2026-11-09, inert on all 107 mods.) `Binding.srcComponent` had never been
 bound to Python. And two black bands down the backs of her thighs were her lower body's OUTLINE pass (`30ab50e7`,
 which an earlier note had called her sheer pass) drawing with a flat white outline mask. **And a "second shadow body, only when she moves" was the fix's own
 skeleton remap running at the top of every slot's merge list** -- windows of different ages, so the parts of one body
@@ -250,7 +284,7 @@ to RUN: turning her in a menu moves no bones. **And legs tapering to spikes at h
 component the MOD hides -- its section draws nothing, so none of the fix's additions landed and that slot's bone window
 was never merged; such a section is now treated as an undrawn slot and gets the merging hide section. **A face warmer
 than the body (Lynae5)** was the body's `ps-t2` MATERIAL-CODE map: skin is code 0 on Lynae and 4 on the skin, so it is
-swapped both ways now (`lynaeSkinCodeSwap`), and `TextureFile` reads single-channel 8-bit `.dds` it used to call empty.
+swapped both ways (`lynaeSkinCodeSwap`, gone since 2026-11-09: her own shaders draw those parts now), and `TextureFile` reads single-channel 8-bit `.dds` it used to call empty.
 **Eyes flickering to the skin's colour** were one pass drawn with either of two vertex shaders frame to frame, the
 texture lists gated on only one -- union every skin's and dump's vertex shaders per pixel shader. **A mouth twitching
 open on a blink** was the shape keys: the game drives them by SLOT and the two skins number them differently (2 of 105
@@ -264,7 +298,7 @@ the blend through the TARGET's layout: `WWMIFixerConfig::targetInfluences` widen
 bone merged). Her older mods name texture hashes from before her 2.6 rehash, and WWMI-Assets' own git history records
 each rehash as a rename (`Tools/Misc/Diagnostics/wwmiAssetLineage.py`; the rows go into `HashData` typed by role). A file
 two resource sections declare is named by the one a section USES (and a re-fix must skip its own previous sections, which
-only a fix-twice comparison catches); `readInisBelow` reads an `.ini` in a mod's subfolder. And alpha MEANS different
+only a fix-twice comparison catches); an `.ini` in a mod's subfolder is read when it is LINKED (see below). And alpha MEANS different
 things per shader: on the skin's see-through shaders it is opacity (up to 255), on Changli's opaque ones a scalar that
 lights the part above ~117 -- so the reverse clamps it, and pads the texels the skin's shader cuts away, or her fine gold
 chains draw as dark cords. **Since 2026-10-25 every one of its four shader-shaped limits is FIXED with a game shader**
@@ -276,6 +310,15 @@ carry the overworld's camera-near fade: each character reads it from a different
 while the body dithered out (fixed 2026-10-26; forward epoch 7 and reverse epoch 8 both clean after it). A mod
 component drawn from its OWN mesh files (Changli13's coat) is remapped since 2026-10-24 (`WWMIFixer::readOwnMeshes`). See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "CHANGLI <-> CHANGLINYMPH".
+**A REFACTOR BRANCH MUST TAKE `master` IN, AND ITS OWN SWEEPS CANNOT TELL YOU WHEN (2026-11-06).** `add-miyabi` refactored
+`WWMIFixer` for 88 commits without merging `master`, which meanwhile gained ~900 old-style lines there (Changli's game
+shaders, overlays, own meshes, linked-.ini glow; ChisaParfait4's carried-code-map rule). Every sweep compared the branch
+with itself, so all said SAME while the branch lacked all of it; Changli13's "pre-existing" errors were that gap. The
+merge re-expressed each feature as API (`WWMIBlend::componentBlend`, `IniParseData::linkedLines`, `GraphVarRename`,
+`IfTemplate::removeEmptyBlocks`, `ShaderDraw::before`) and was checked AGAINST A `master` BUILD, normalised for the
+refactor's deliberate changes (texture names, placement beside the `.ini`) -- which also showed three master defects
+(unbound declarations, an undeclared list, a toggle group paired with the wrong panel texture). Build the other side and
+compare to it; see Creating Remaps' Changli section for what moved where.
 
 **AETHER <-> AETHERHEAVEN IS COMPILED BOTH WAYS (2026-10-25), LUMINE'S TWIN, AND ITS DRAPES TOOK MOST OF THE EPOCHS.**
 Four shared-code findings: a slot section that only says `handling = skip` is a hidden slot (the merge drew the skin's
@@ -377,12 +420,34 @@ summary counters do not mean the same thing**, so compare hashed artifacts, neve
 counts.
 
 **Whatever your task is, read [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "Working a
-feature or bug request here: the habits that pay" first.** It is over a hundred short habits (137 as of 2026-10-27), none of
+feature or bug request here: the habits that pay" first.** It is over a hundred short habits (144 as of 2026-12-17), none of
 them about the domain, all of them about how *this* codebase fails --- and the failure mode it opens with
 is the one that has cost the most time by far: **code that runs, logs success, and does nothing.**
 "The run was clean" is never evidence here. It also covers the two test trees (grep both, or you
 will conclude there is no coverage when there is), when a divergence from the old script is *not*
 a bug, and how to prove a refactor changed nothing.
+
+**CLEAN UP AFTER YOURSELF BEFORE YOU CALL ANY TASK DONE (the maintainer, 2026-11-23).** Agent sessions had left
+**~518 GB** of A/B copies, regression sweeps, scratch builds and logs in `C:\Users\3dark\AGRemapBuild`, a quarter
+of the maintainer's SSD, and none of it was ever deleted. Keep your scratch output in your session's scratchpad or
+ONE task-named folder, and delete everything you made before your final message: copies of fixed mods, sweep
+`work` folders, frame-dump extracts, synthetic corpora, scratch builds, `.bat` runners, logs and your own
+worktrees. Keep something only if the maintainer still needs it, and give its path and size in your report.
+**Never delete `AGRemapBuild\cbuild`** (the live build tree, which `Fix-Raiden-Boss\cbuild` links to), and
+unlink a junction with `cmd /c rmdir`, never with a recursive delete, which follows it into the target. See
+[Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s habit 141.
+
+**AFTER A GAME UPDATE, A PAIR'S LITERAL ABOUT A GAME PASS IS A BUG WAITING; AND MEASURE BEFORE YOU OFFER A RULE
+(2026-12-17).** ChisaParfait -> Chisa lost Chisa's dark outlines at WuWa 3.8 because a version-blind pair switch
+(`noDraw`) blocked a pass that was a ghost-limb fix at 3.7 and is her OUTLINE at 3.8. It is a versioned
+`DrawPasses` row now (`<pass>.draw = none`). Grep a pair's list for any literal naming a pass, register or slot:
+each is version data. Prove such a fix on both sides (old version byte-identical, new version moving only the
+intended lines, the picture old build against new). And a fix you commit leaves the maintainer's INSTALLED mods
+on the old fix until they are re-fixed, which happens only on their word and after a backup outside `Mods`. Separately: when
+a mod needs a classification rule, measure the candidate signals on the mod BEFORE listing options, and never list
+one that reads the diffuse's colour (Sanhua7's clothing-as-skin had no signal left and is a documented limitation).
+See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s habits 142-144 and
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A PART THE SOURCE HAS NO MATERIAL DATA FOR".
 
 **Three of the newest habits are about not damaging other people's work, and apply before your first
 git command (2026-10-26).** The maintainer's checkout is worked on by several agent sessions at once.
@@ -439,6 +504,628 @@ as well make you write the prototype without any library." **Before writing any 
 `core.pyi` for the primitive; when the request names library classes, use them; where the library
 truly lacks something, say so in a comment and keep the custom part minimal.** Creating Remaps'
 "A prototype is built FROM the library" has the need -> class table.
+
+**AND THE SAME RULE HOLDS FOR THE LIBRARY ITSELF: USE THE API FIRST, EVERYWHERE (the maintainer, 2026-11-01 --
+"as I already told you many times").** Fixers, parsers and core code are held to it as much as prototypes. Search
+the WHOLE API (`core.pyi`, `core/include`) for the functionality before writing any helper or class; only when
+nothing in it satisfies the problem do you add a general capability to the API -- and then use it. Four classes were
+retired for breaking this: `IniScan` (a second `.ini` reader beside `IniFile`), `ModBranches` (values
+with their branch condition, which `GraphCollect` rows already carry, over its own graph walk beside
+`IniSectionGraph`), `TextureOverrides` (texture overrides and their `if` headers, which rows and `IniParseData`
+already file) and the pure-Python `DownloadData` (a second class beside the C++ one). Each cost a binding proposal
+the maintainer had to question, and then its own retirement. **`ModBranches` is gone (2026-11-02)**, every job to the
+class that owns it: a value with its condition is `IniFile::sectionGraph` + `GraphCollect::rowsOf`; choosing among them
+is `GraphCollect::valueUnder` / `onlyUnder` / `anyUnder` / `states`; a per-branch `draw` is
+`RegBranchAdd::perBranchReplacements` / `perBranchRemovals`; `firstVal` is `IfTemplate::firstVal`; a key as an author
+spells it is `IniNamingTools::sameKey`. "If there is no purpose, then it does not need to exist" (the maintainer).
+**`TextureOverrides` went the same way (2026-11-02):** an override is `GIMITemplateParser::textureOverrides` (the
+first `this =` row of each hashed section), whether one character alone draws a texture is the classifier's own count
+`GlobalIniClassifiers::claims` (it had been computed twice), the objects a texture is filed under are
+`ModMappedAssets::getKeys` (`getKey` returning every match), and adopting a sibling's section is
+`GIMITemplateParser::adoptSection` -- `sectionGraph`, `IfTemplate::deepcopy` and a `RegNewVals` rename, where it had
+re-read the sibling's raw lines and string-replaced the text. A toggled recolour is carried under ONE
+`if <IfPredPart::getIfPredStr(row.condition)>` rather than a rebuilt copy of the author's `if` / `else` chain (the
+maintainer's choice): a `this =` in an `else if` now reads `if !($c == 0) && $c == 1`. Still open, and old: only a
+section's FIRST `this =` is read, so the `else` branch of a toggled recolour is not carried.
+
+**A GI SWEEP CORPUS NOW EXISTS ON EVERY MACHINE (2026-11-02):** `Tools/Misc/Diagnostics/giSynthCorpus.py <out> --list
+<corpus.txt>` builds 503 folders from `Data/Mod Downloads/GI` -- every GI character's identity mod plus a merged master,
+a master with an `ib = null` branch, toggled draw ranges, 16-bit index buffers, a missing part, a toggled recolour by
+texture hash (in a sibling `.ini` and in the mesh's own) and an object's section in a sibling `.ini` -- for
+`regressBuilds.py`. **The recolour shapes reach the conditional binding only with downloads ON**
+(`--download normal`): the recolour is bound over the object's download, and `disabled` registers none. It covers the templates' STRUCTURAL axes on all 57 characters, not what real mods do; the
+maintainer's 245 real GI mods (on the other machine) are still the sweep that settles a GI change.
+**ZZZ has one too (2026-11-02):** `Tools/Misc/Diagnostics/zzzSynthCorpus.py <identity mod> <out> --list <corpus.txt>`
+adds to a character's identity mod the shapes a ZZMI fix reads it for -- a recolour by texture hash in a sibling, a
+subfolder and a `DISABLED` folder, the extra objects skipped behind a toggle (in an `if` and in an `else`), a Body
+pre-skinned and drawn from the Legs section, the same with toggled halves. This machine has no other ZZZ input: only
+the two identity mods, and the Integration Tester has no ZZZ fixture.
+**AGRemap is folder agnostic (the maintainer):** it does not care where `.ini` files or resources live -- `Mods`, a
+downloads folder, another drive. So "the same mod" is never a guess from folder layout (two folders up, the folder
+below) or from the game hashes two files share: it is what an `.ini` NAMES.
+**ONE `.ini` READS ANOTHER ONLY THROUGH THE RUN'S `IniSharedState`, AND ONLY A LINKED ONE (2026-11-02).** A fixing
+`RemapService::fix` reads every `.ini` it reaches -- `DISABLED` ones too, since the fix fixes them and re-enabling one
+must work -- undone, before it fixes any (`undoIni` in the walk, `fixIni` after), finds the folders to walk from what
+each undone file names (its resource files, on any drive), and hands every file it fixes the state
+(`IniFile::sharedState`, `IniFile::linkedInis`). Two files are LINKED when one references a namespace the other
+declares (`$\X\var`, `CommandList\X\...`, `Resource\X\...`) or both name one resource file -- the maintainer: "I
+don't really like heuristics unless you have no other choices". So the parsers' and fixers' folder walks went
+(`IniFile::loadedSiblings`, `GIMITemplateParser::siblingInis`, WWMI's "beside and two folders up",
+`WWMITextureFacts::readInisBelow`, ZZMI's walk below), and nothing re-reads another file from disk, where it may
+already hold a fix. Measured before building, with those walks switched off: of the real mods here only Sanhua2,
+Sanhua3 and Changli13 used another file, and all three are linked (copies sharing 22-35 resource files; LOD files
+referencing `sanhuacloak`; `textures.ini` referencing `entei`). What is lost: a split mod whose side file names
+nothing of the main file, and a recolour that shares no file and no namespace with its mesh -- each is fixed on its
+own. `IniFile::loadedInis` stays for one PHYSICAL question: WWMI's `editFileTag`, two files writing edits into one
+folder, now asked of the state's files there.
+
+**EVERY C++ CLASS IS FOR PYTHON TOO (the maintainer, 2026-10-31).** "Ideally we want all classes from C++ to be
+exposed to Python. A Python API User should have the same capability of using the API compared to a C++ API User."
+So a change that adds or moves capability into a C++ class -- a base class, a helper, a config field, a row-name
+constant -- binds it in the same change (a trampoline when the class is meant to be derived from), with `core.pyi`
+and the docs refreshed. **A capability a C++ SUBCLASS adds belongs on the shared template, not on a second binding
+(2026-11-02):** `TemplateParser` / `TemplateFixer` sit beside the Python `GIMIParser` / `GIMIFixer` (both derive the
+same core templates, with a different context), so binding them would make two Python classes for one job; their
+`RowSteps` / `addRowSteps` / `resourceNamed` moved down into `GIMIParser` instead. `TemplateFixer`'s fix sections,
+give-up and renames needed no move -- `GraphEditVariables`, `GraphVarTake` / `GraphCreate::sectionsOf`,
+`GraphGroupRemove`, `GraphRename` and `RegAssetRemap` are bound, and a Python fixer lists them as edits. **And an edit
+BUILT in C++ whose class has no Python class of its own reaches Python as `BaseIniGraphGroupEdit`, whose `edit` was a
+no-op** -- it now runs the C++ edit (and `GIMIParser` files its `IParseResult`), so a C++-built step works in a Python
+step list. Before choosing where a helper goes, grep `core.pyi` for its class: on 2026-10-31
+`TemplateFixer`, the base of all four fixer templates, had no binding at all (its own doc said "C++ only"), and a
+rough header-vs-stub count found ~180 non-character classes and structs with no Python class of the same name. The
+acceptance test of the fixer refactor is rewriting a template fixer in Python from the API alone, which only works
+once what it needs is reachable. **And it is an IF AND ONLY IF (the maintainer, 2026-11-01): the C++ side must be as
+powerful as the Python side too** -- a capability that exists only in a binding's Python override (a `fixFunc`, a
+Python `buildResModel` doing the real work) is a C++ gap, and one class doing a job is bound ONCE rather than as two
+Python classes for the same thing. See [Architecture](AI%20Agent%20Help/Architecture/CLAUDE.md)'s "EVERY C++ CLASS IS
+FOR PYTHON TOO".
+
+**EDITS PASS DATA THROUGH NAMED VARIABLES: `GraphEditVariables` (2026-10-31).** When one edit hands data to a later
+one, keep it in a variable of a `GraphEditVariables` (`GraphVarTake` saves sections into one, `GraphCreate::sectionsOf`
+writes them out as a graph in each group -- `VarSectionsCreate` until it was folded in, 2026-11-02) rather than writing a
+new holder class. **Since 2026-11-06 a variable holds ANY value (`GraphEditVariables::Value`) and the parser owns
+variables too** (`IniParseData::variables()`: every `GraphCollect` files its rows there, `collected(name)` reads them),
+both at the maintainer's question of why it was restricted to sections and to the fixer. `GraphEditVariables::apply`
+makes a variable from others (value in, value out, `into` replaced) and **`GraphVarApply`** runs it in a parser's step
+list -- it replaced the parser's `parseReaders`, which are gone (2026-11-06): WWMIParser's skeleton numbering, resource
+data (`IniParseData::ResourceData` in `ResourceDataVar`), role files (`RoleFileData` in `RoleFilesVar`) and draw splits
+are four `GraphVarApply` steps, and the getters read those variables, so a parser is ONE list of edits --
+`GIMIParser::commandEdits` (with `deferCommandEdits` to run it on the first ask of the parse data), which replaced
+the old single `commandEdits` edit AND the `parseSteps` / `deferredParseSteps` lists the same day. **A character's
+texture edit is a general filter with its table** (`ChannelMapFilter`, `GuidedScaleFilter`, 2026-11-06; Texture
+Editing's first section): sixteen pixel loops in character files had kept a Python fixer from making the same edits.
+And the names a WWMI fix writes (`WWMINames`) and the readings it shares (`IniParseData::drawRangeOf`,
+`WWMITextureFacts::roleOfHashType`, `WWMIParserConfig::slotOf`) are bound, so a
+Python parser or fixer spells and reads them as the compiled ones do. See
+[Ini Graph Editing](AI%20Agent%20Help/IniGraphEditing/CLAUDE.md)'s variables section.
+**THE PYTHON ACCEPTANCE TEST MIRRORS THE C++ (the maintainer, 2026-11-02; and 2026-11-04: it is a test OF THE REFACTOR,
+not kept after it -- so never make the Python shorter or cleverer than the C++, simplify the C++ and mirror it):** the explicit Python parser and fixer
+(`Tools/Misc/Prototypes/sanhuaExorcistEdits.py`, Sanhua -> SanhuaExorcist) only show the C++ is simple if they follow
+it step for step -- so a step is simplified IN C++ first, onto API both sides share, and the Python then mirrors it.
+Step 5 (the texture lists) is split into four layers: the parser's reading (`IniParseData::resourceOfFile`, the
+resource the mod USES for a file), the character's data, one stand-in rule in `WWMIFixer` (`standIn`: the invented
+texture, else the source's game texture downloaded; `planGameDefaults`: the source's game texture as the default where
+the mod's file reaches only some draws), and existing edits that write it. **Which file a texture role takes is `IniParseData::roleFilesOf` (2026-11-04)**, read
+off what the `.ini` states -- `TextureRoleChooser` ranked its last ties by file-name length and spelling, which
+decided 19 choices in 8 WuWa mods (one a hair diffuse repacked as the normal map); one hash in two sections now takes
+the one 3DMigoto applies last (`match_priority`, then section name). See Creating Remaps' "WHICH FILE A ROLE TAKES".
+**A linked `.ini` is read by the same parse
+with only the resource-data reader** (`WWMIParser`'s only-this-file mode, mirrored as `makeParser(..., onlyThisFile = True)`):
+its recolours are `GIMITemplateParser::textureOverrides` (bound as `GIMIParser.textureOverrides`) and its files
+`IniParseData::resourceFile`. Sanhua3's RabbitFX cloak needed no RabbitFX code at all -- check which config fields a
+character's row actually SETS before planning a step around one. **The sections a WWMI fix writes to drive WWMI
+itself** (a hidden slot, the merged skeleton, the blend remap) are fixed templates in `WWMISections` (bound; it was
+a file-local class misnamed `Runtime`), and a register edit meant for only some sections of a graph is a
+`RegPartEdit` (an edit plus a section filter) in both languages -- `GraphGroupEdit.keyFilters` picks LINES, which a
+line-adding edit ignores. **A Python fixer must keep its `Z3Context` alive as long as its sections** (hand it to
+`GraphCreate.z3`) -- but that only made the next bug rarer.
+**A PYTHON WRAPPER COULD OUTLIVE ITS C++ OBJECT AND BE HANDED BACK FOR THE NEXT ONE AT THAT ADDRESS; IT CANNOT NOW
+(2026-11-03).** The Python mirror lost one mod's texture lists (one `[]` section) in 2-4 of 8 whole-folder runs: a
+graph BORROWS sections it does not own, the owner (a per-call graph view, the previous file's fixer, an `IniFile`)
+freed first, and pybind11 -- which finds a wrapper by address -- gave the dead wrappers to new sections. Now
+`IfTemplate` / `IfTemplatePart` / `IniSectionGraph` report their destruction (`AGRemapCore::ObjectLifetime`), the
+binding invalidates every non-owning wrapper at that address (any use raises `... Python instance was disowned`),
+those classes are `py::smart_holder` (the default holder would read raw memory instead), and graphs an edit takes
+over live as long as the parser or fixer running it (`PyIniGraphGroups::KeepScope`). ASan saw nothing in 29 runs
+(the address holds a live object, and its quarantine never reuses one); a destructor hook over pybind11's instance
+map found it in one. **The same mechanism made the mirror SEGFAULT in about 1 run in 10, and on an owning return it
+is worse:** `IniFile::siblingOf` returns a new file by `unique_ptr`, and pybind11's default holder, finding the
+freed wrapper of an earlier file RemapService had lent the parser factory at that address, returned THAT wrapper and
+deleted the new file (500 of 2000 calls, measured). `IniFile` is watched and `py::smart_holder` now. Any class C++
+both lends by reference and creates by owning return is exposed the same way. See
+[Architecture](AI%20Agent%20Help/Architecture/CLAUDE.md)'s "A pybind11 wrapper for a raw, non-owning pointer".
+
+**THE APPROVED SHAPE OF A FIX, AND THE MIGOTO / GI SPLIT (2026-12-04).** The maintainer approved
+[`AI Agent Help/Design/RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md) as the end goal: a parser is a
+`GIMIParser` with a classifier and ONE list, a fixer a `GIMIFixer` with ONE list around one explicit `GraphGroupRemap`,
+every rule written out where it runs (`GraphVarFilter`, list `GraphCollect.rowsOf`, `LogicTools.conditionOf` /
+`sometimes` / `always` / `never` where a rule reasons over conditions), no helper functions hiding a rule and no local
+aliases -- `keqingList.py` and `yelanList.py` are written in it. **A rule that asks whether a line EXISTS must not be
+rewritten as `sometimes(conditionOf(...))`**: on a variant whose lines can never run, the two disagree, and the list then
+stops matching the compiled fix (the design file has the measured case). The generic graph classes are now **`MigotoParser` / `MigotoFixer`** (the old template `GIMIParser` /
+`GIMIFixer`, used by WuWa and ZZZ too); **`GIMIParser` / `GIMIFixer` are the GI classes** under `TemplateParser` /
+`TemplateFixer`, holding the GI statics (`isFixLibraryCall`, `reflectionKeys`, `faceMoves`, ..., `meshKeys`,
+`bindsMesh`). `GIMITemplateParser` is that `GIMIParser` now, and `textureOverrides` moved to `TemplateParser` (older
+notes below still say `GIMITemplateParser::textureOverrides`).
+
+**THE CLASSIC GI FIXER IS ONE LIST OVER A TABLE (2026-11-17): `GIMIClassicFixer`.** `makeGIMICharFixer` /
+`GIMICharFixerConfig` went on 2026-11-15 and `GIMISteps`' step functions on 2026-11-17. Every classic row is its
+`GIMIClassicFixer::Table` (splits, register removals and remaps, texture edits, fix calls, ...) and `S::fixer(t)` runs ONE
+list written out once (`declareDownloads`, `split`, `blendRemap`, ..., `remapHashes`, `newVals`, `faceSwap`, `texAdd`); a
+row that leaves a step out uses the generic `TemplateFixer::withList(S::fixer(t), S::without({...}))`. `GIMISteps` keeps
+only the parser -> fixer contract (records, variables, `declareDownloads`); `carryToggles` / `CarriedVar` are gone (inert).
+Bound to Python (`FixRaidenBoss2.GIMIClassicFixer.fixer(table)`, `.withList` to change the list). The literal acceptance
+lists are `Tools/Misc/Prototypes/amberList.py`, `monaList.py` and `ayakaList.py`; **the maintainer kept the two classes
+as CONVENIENCE classes on the condition that each has an acceptance test USING it** -- `amberTable.py` / `monaTable.py`,
+compared with the literal ones (all identical to the compiled fix, 2026-11-18). See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A CLASSIC GI FIXER IS ONE LIST OVER A TABLE", which also
+maps every old config field and step to its table field for reading older notes.
+**AND THE SKIN PARSER (2026-11-18): `GIMIComponentParser`, one list over a table, for the eight multi-component GI
+sources.** `makeGIMIComponentParser` / `GIMIComponentParserConfig` are gone; the merge fixer now declares the parser's
+downloads itself (`GIMISteps::declareDownloads`) and reads the roots the parser's graphs hold, so no parser writes into the
+`.ini`. `declareDownloads` declares a resource ONCE over every object naming it (a donor slot's download is the borrowing
+slots' too), and `RegFillMissing::bindBefore` replaced the parser's draw-before-bind rule. Its convenience-class test is
+`Tools/Misc/Prototypes/yelanTable.py` (compiled fixer after it), compared with `listAB.py --processes`. See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "THE SKIN PARSER IS ONE LIST TOO".
+**AND THE MERGE FIX FROM THE RAW API (2026-11-18): `yelanList.py` writes YelanTranquil -> Yelan's parser AND fixer as
+lists of generic edits** -- the maintainer: an acceptance list builds the fix "using the raw API without using GIMI/WWMI
+specific fixers/parsers", which the parser-only version (feeding the compiled fixer `GIMISteps` records) did not. It
+needed five general bindings (`beginGroup` reaching a Python grouped builder, `ResGroupCollect.combineQueries`,
+`BaseResEdit.extraKVPs` / `filePerSection`, `VGMergeGroupResource.ibBytesPerIndex`, `TexFxLayout`), and it is the shape
+the C++ merge fixer is reshaped to next. The fixer reads the mod AFTER the parser's fills (they edit the `.ini`'s own
+sections). **Its fixer is Keqing's merge plus one `ResGroupCollect`** (the maintainer, 2026-11-19: "the only thing
+complicated is remapping objects ... GraphGroupRemap ... Other than that, you just do grouped resource collection"):
+`keqingList.py` / `keqingOpulentList.py` (the classic merge and split, identical to the compiled fix on all 29 Keqing
+folders) came first, and Yelan's list is that list with one layout decision and the buffer merge -- 169 lines, the Eye
+drawn from a copy `.ini` (`GraphGroupRemap`) where the compiled fixer still appends it to the Bang. It needed
+`ResGroupCollect.optionalResTypes` (a slot `null` in one variant dropped the whole variant) and a `GIMIObjPartFilter`
+binding that keeps its filter alive and calls the C++ filter (the namespace-merged fallback was missing). Its parser is
+Ayaka's too (327 -> 158 lines). **And slice A compiled it (2026-11-19):** `GIMIClassicParser` / `GIMIClassicFixer` take a
+skin's `components`, and the Yelan and Bennett rows run them -- equal to the lists on all 46 runs. **Slice B (2026-11-20)
+moved CharlotteHurlock -> Charlotte** (`charlotteHurlockList.py`; a target that reads a normal map, bindings by name,
+`TexRegLayout` bound) and found four gaps slice A had, all fixed: a copy `.ini` bound a resource only the mod's own
+`.ini` declared (3DMigoto namespaces resources per file -- `check_sections.py` is per file now), downloads-off borrowing
+slots bound nothing, a recolour-only file drew nothing, and a slot that draws got a second `drawindexed = auto`. Compare
+two fix layouts by what they DRAW (`Tools/Misc/Diagnostics/fixDrawTable.py`). **Since 2026-11-25 all eight skins run the
+classic classes** (Citlali's outline gate through `vs` as a predicate variable, Lumine's and Aether's hair split by
+`IbSplitGroupResource`), and `makeGIMIMergeFixer` / `GIMIComponentParser` are deleted (2026-11-25). **Since 2026-12-04 so
+are the eight forward splits onto a skin** (`GIMIClassicFixer::Table::splitInto`; `makeGIMIComponentFixer` and
+`bindingParser` deleted), and a section's layout is one reader, `TexRegLayout::readRows(..., placedRoles)`. See Creating
+Remaps' "THE MERGE FIX AS A LIST", "CITLALI, LUMINE AND AETHER ARE ON THE CLASSIC CLASSES TOO" and "SLICE 5".
+**AND SO IS THE CLASSIC GI PARSER (2026-11-16): ONE LIST, `GIMIClassicParser`.** `makeGIMICharParser`,
+`GIMICharParserConfig` and the short-lived `GIMIParseSteps` (eight step functions, each hiding several rules -- the
+maintainer: "a parser and fixer are a list of edits, simple") are gone. All 57 classic parse rows are now a
+`GIMIClassicParser::Table` and `return GIMIClassicParser::parser(config);`, and the parser's constructor writes ONE list
+of twenty named steps, one rule each (`readRecolours`, `readAdoptions`, `adopt`, `everyFile`, `notRecoloured`,
+`notUndrawn`, `notSiblingSupplied`, `notUnneeded`, `noFiles`, `noRecolours`, `noCarried`, `recolourOnly`, `invent`,
+`fill`, `toggledBound`, `bindPlain`, `bindToggled`, `declareRefs`, `skipGameDraw`, `raiseVertexLimit`). A DECISION is a
+`GraphVarApply` (its inputs, the rule, the variable it files); an EDIT builds library edits from those variables; steps
+hand each other data only through `IniParseData::variables()`. `parser(table, rewrite)` hands the list to a rewrite
+(bound: `FixRaidenBoss2.GIMIClassicParser.parser(table, lambda steps: ...)`). SAME on 552 synthetic and 132 real
+folders with downloads ON. The two multi-component templates are still templates. **Since 2026-11-17 `parser` is
+`amberList.py`'s shape** -- a plain `TemplateParser`, texture overrides classified as objects of their own, NO recolour
+bound (the fixer remaps the override's hash) -- and that twenty-step list is `bindingParser`, kept for the eight
+multi-component sources, whose component fixer reads the bound recolours. See Creating Remaps' "A CLASSIC GI
+PARSER IS ONE LIST NOW".
+
+**A FIXER IS A LIST OF EDITS, NOT A PROGRAM (the maintainer, 2026-10-27 -- the SECOND time they have had to say
+it, after the Chisa remap).** The intended shape of every fixer, template or not, is a composition of the
+library's `BaseIniPartEdit`s -- `GraphGroupEdit`s, `GraphEdit`s and `RegEdit`s -- as simple as the Kirara example
+in `Docs/src/apiExamples.rst` (a config of edits handed to `makeGIMICharFixer`) or the old pure-Python fixers in
+`data/IniFixBuilderData.py.txt` (each a list of edits). "I don't expect agents to blow it up to 9600 lines of code
+for a fixer." When a fix needs behaviour the API does not have, **add it to the API as a general edit (or a
+`BufFile` / `TexFilter` / `IniResource` capability) with its full surface -- core, binding, tests, Sphinx -- and
+make the fixer use it**; never an ad-hoc helper, a raw-text pass over the rendered `.ini`, raw-byte buffer code or
+a hand-written `[Section]` string inside the fixer. The templates grew the opposite way -- `WWMIFixer.cpp` 9636
+lines, `GIMIMergeFixer.cpp` 3421, `GIMIComponentFixer.cpp` 2578, `ZZMIFixer.cpp` 1294 with its own section parser,
+texcoord byte cutter, band filter and `groupToStr` text passes -- and are being moved back onto edits (ZZMI reads
+the mod through the parser's rows since 2026-11-02, `IniParseRows::Sections` / `TemplateFixer::parseData`, as WWMI
+does; a skip gate is written as one `if <IfPredPart::getIfPredStr(condition)>`). Before any
+new fixer code: name the edit each step is, grep the edit families for it (Overview habit 53), and if it is
+missing, the work item is the EDIT, not the fixer. **And the refactor is not moving code (the maintainer,
+2026-10-31):** a slice is judged by how much of the fixer's logic BECOMES configured edits plus data -- a loop
+relocated into a data module or a helper, doing the same thing, is no progress.
+
+**A LIST OF EDITS NAMES NO GAME: A GAME IS JUST A CONTEXT (the maintainer, 2026-11-08).** "Will a Python API user
+understand the difference between a `WWMISections.RemapFiles`, a `GISections.RemapFiles` and a `ZZZSections.RemapFiles`?"
+No -- each is a black box. So the Python acceptance test is `Tools/Misc/Prototypes/editList.py`: generic edits only,
+every parameter READ FROM THE API -- the mod types' asset tables and the pair's configs off its builder rows -- with no
+helper redoing an API capability (the maintainer, 2026-11-08: "most of your changes were lazy instead of considering good
+design"; a first version copied the data into a `pairData/` file and the WWMI math into helpers, both gone). A capability
+filed under a game class but generic MOVES to a generic class: `BlendFile::byteElements` / `idElements` / `influencesOf`,
+`BufFile::linesOf`, `VGRemap::compact`, `Hashes::age` (WWMIBlend and WWMIParser call them). Its test: the same list, run on
+a mod of another character of ANY game (`Tools/Misc/Diagnostics/listCrossRun.py`: GI, ZZZ, another WuWa character) or on
+a fuzzed `.ini` (`iniFuzz.py` + `fuzzRun.py`), never crashes and writes nothing when nothing of its source is found -- a
+FOUND / NOTHING marker pair and `GraphGroupRemove(onlyWith = NOTHING)`, not a game rule's give-up. A setting an edit
+takes is a CONSTRUCTOR argument (`GraphCreate(sectionsOf, z3, onlyWith, onlyWithout)`, `VGRemapBlendReplace(row, ...)`),
+never a helper that sets properties. The sections the WWMI runtime needs (hide, bypass, merged skeleton, merge lists,
+blend remap) are written IN the list with `SectionText`, line by line from the pair's values -- not through
+`WWMISections`, whose one call per section kind hid what the fix writes.
+**THE PARSER CLASSIFIES; THE FIXER'S LIST READS AND FIXES (the maintainer, 2026-11-08: "get all the required graphs you
+need through classification, then do whatever fix you need in the fixer").** `editList.py`'s parser is one `GIMIParser`
+with its objects and a classifier (`GIMISectionClassifier` over the source's hash and index tables, plus a predicate for
+the watcher and the catch-all texture), and nothing else. Reading the mod (the `GraphCollect` rows, `IniParseData.
+resourceDataOf` / `roleFilesOf`, `WWMIFixerConfig.roleResources`) is the first part of the FIXER's list (`READ`), because
+**a fixer files a step's result (`IParseResult`) into the `.ini`'s parse data exactly as a parser does** (both
+`GIMIFixer`s, 2026-11-08), so one edit means the same in either list. A callable of a list reads the `.ini` it runs on
+through **`EditScope`** (`EditScope.ini()` / `parseData()` / `modType()`, open while a Python parser's or fixer's list
+runs), and `IniFile.resourceNamed` answers which resource a value names without the parser. The list scope is its own
+stack (`PyListScope`), never `PyEditScope`'s, whose presence tells an edit it runs from Python (a build with both on one
+stack crashed on Sanhua3; with them apart it runs clean). **A callable that runs AFTER the list sees no scope**: a
+resource's `fixFunc` runs when `RemapService` fixes resources, so it reads only the resource (`createBlend()`, its paths)
+-- Lynae's blend remap wrote nothing until it did. A linked `.ini` no fixer runs on is read by a parser running
+`READ_LINKED`. A whole-file graph is made IN the list (`GraphCreate(sectionsOf = the scope's sections)`), never
+classified: the fixer snapshots its classified graphs as the mod's sections to hide. Checked: all 14 Sanhua mods and
+LynaeIdentity A/B as before (only the download cache's `*RemapDL.dds` vary), the cross-game mods write nothing, 60 fuzzed
+mods neither crash nor hang.
+**THE TEST OF A LIST IS A TWEAK BY AN API USER (the maintainer, 2026-11-08: "component 0 onto slot 3, her body all
+blue", and the Changli list without WWMIFixer / WWMIParser).** `editList.py` failed it at first: the plan was read by ten
+comprehensions at import. Now `SLOT_REMAP` is the ONLY step that knows which slot a source object goes to -- every step
+after it addresses TARGET objects (and must match names as the remap left them: the shared list is
+`<name><Target>RemapFix` by then, which cost a round), and a texture list's guard is read off `SLOT_REMAP.remap` when the
+list is written. `Tools/Misc/Prototypes/editListTweaks.py` is the tweak: one remap entry changed, one `ResRegCollect` +
+`TexReplace` added. The list uses no `WWMIFixerConfig` FUNCTION (its fields stay as the pair's data): role resolution is
+one `GraphVarApply` over `IniParseData.roleFile` / `resourceOfFile`, downloads are `DownloadTools.url` /
+`fixedFileName`, the blend width is read off the row. `onlyWith` / `onlyWithout` take any-of LISTS (on `GraphCreate`,
+`GraphGroupEdit`, `GraphGroupRemove`, sharing `BaseIniGraphGroupEdit::gatesPass`), which retired the FOUND / NOTHING
+marker graphs. The WWMI runtime's registers and formats are `IniKeywords` now (`WWMIRemapperForwardReg`, `RWBuffer`,
+`FormatR16UInt`, ...), in C++ `WWMISections` too. **`Tools/Misc/Docs/genConstantStrings.py` is stale**: it rewrites
+`PyConstantStrings.cpp` WITHOUT the hand-bound `IniComments` (the module then fails to import) -- splice its new blocks
+into the committed file instead. And a callable a resource runs AFTER the list (`VGRemapBlendReplace`'s widening calls
+`elements` again) sees no scope: a list's `elements` must not read it. Do not swap that call for the resource's stored
+`blendElements` -- those were built from the `.ini`'s RELATIVE path, so the compiled fix's width probe read no file and
+every ChangliNymph -> Changli blend changed in the sweep.
+**THE PARSER CLASSIFIES TEXTURE ROLES TOO: `WWMISectionClassifier` (2026-11-08, prototype in
+`Tools/Misc/Prototypes/wwmiSectionClassifier.py`, the maintainer's suggestion).** A hash table alone binds the wrong file
+when an author's overrides mislabel a texture (Sanhua2's skin diffuse), so which file plays which role is read off the
+whole mod (`IniParseData.roleFilesOf`) by the classifier's own parser edits, filed as graphs per (component, role):
+the resource the mod uses, the override that toggles it, or a `RemapRef` to write. `sanhuaList.py` -- literal tables,
+existing edits, no helpers -- then binds a role with one `GraphInherit`. Two crashes on the way, both intermittent and
+both invisible in review: a Python subclass of a bound C++ class must call `super().__init__` BEFORE setting any
+attribute (2 runs in 3 died at import), and a `Z3Context()` made inside a callable dies with it while the sections built
+in it live on -- keep one context the object owns. An empty graph an edit leaves behind still counts for
+`onlyWith` / `onlyWithout`: drop it (`GraphFilter(..., removeEmptied = True)`) where absence means "none".
+**LYNAE IS A LITERAL LIST TOO (2026-11-08): `Tools/Misc/Prototypes/lynaeList.py`, and the maintainer's tweak of it is THREE
+TABLE LINES** (`lynaeListTweak.py`: component 0 onto slot 3, slot 0 in `HIDDEN`, a blue `TEX_EDITS` entry). On
+LynaeIdentity it matches the compiled fix byte for byte -- blend, blend-remap tables, her five shaders and constants, the
+reordered shape keys, the props code edit -- except two `*GameRemapDL` guide downloads the COMPILED fix declares and binds
+nowhere (edits it then skips, her own shaders drawing those parts). Its bulk data comes from the bound `LynaeData` (shaders,
+code tables, shape-key order, texture facts), so it uses no `WWMIFixerConfig` at all; past-256 runtime, shader draws
+(`RegAnchorAdd` Replace on `drawindexed` + `SectionText` per draw), `FileAddCreate` / `FileRefAdd` and
+`WWMIShapeKeys.reordered` / `WWMIBlend.writeRemap` cover everything else. Three traps: **a resource edit finds the section it
+copies BY NAME IN ANY GRAPH, first match** (`BaseResEdit::sourceSections`), so an empty stand-in graph of the same name made
+`TexReplace` copy an empty section -- drop helper graphs once used; **gate a step after the remap on TARGET objects** (the
+sources are gone); and a fix's graph a copy `.ini` binds from must be in the remap's every-file list. **API gap:**
+`FileAddCreate.files` / `FileRefAdd.files` are fixed when the edit is built, while their place (beside the mod's mesh) and
+contents (the mod's shape keys) are per mod, so the list sets them in a step (`fixFiles`); a per-`.ini` `files` is the
+general fix. **Open for real Lynae mods** (13 A/B'd): the 3.6 vb0 / bone row and pre-merge `LegacyLift` (Lynae5 and the
+blend bytes of 9 mods), `cleanTexcoords`, the draw reroutes and `LynaeFilm` (Lynae8/9/11), RabbitFX pins / `offPasses`,
+watcher files, game defaults for toggled roles. Not yet `IniKeywords`: `CustomShader`, `o3`, `ps`, `blend`, `cull`,
+`rasterizer_state_merge`.
+**AND THE PARSER IS IN THE LIST TOO: `WWMISectionClassifier` only classifies (hash / index, like `GIMISectionClassifier`),
+and each list's `PARSE` reads every role with plain collects (2026-11-08, the maintainer: "a ResRegCollect cannot collect the
+resource that you want so you go with roleFiles?").** Per role: a `ResRegCollect` of the `this` of the mod's override of the
+role's hash, else of what the component binds at the role's register (a literal `SOURCE_REGISTERS` table), and a `GraphCopy`
+of a toggling override. A/B'd on 14 Sanhua and 14 Lynae mods against the compiled fix (`roleFilesOf`), compared by the FILE
+a binding resolves to: the RANKING was never needed (every conflict was one file under two resource names, or one hash
+overridden twice, where 3DMigoto's last line wins the same way). What real mods DO need is now its own visible step of
+`PARSE`: a mask role REFUSES a flat file (`TexThumbprint.channelIsConstant`; most Lynae mods and her identity -- her game
+mask is bound instead), a file missing from the folder is no candidate (Sanhua3's `disabled` copy), a LINKED `.ini`'s files
+on the component's draw are declared as `RemapRef`s (Sanhua3's LOD0: a second parser with a small `LINKED_PARSE`), and an
+UNDRAWN component (draws nothing, skips the game's draw) is dropped -- and the fixer hides EVERY target slot nothing lands
+on (`onlyWithout`), which also made the Lynae tweak two table lines. A toggle copy is per (role, register, raw): one per
+(component, role) bound at two registers (a main list and a pass's) was renamed twice and bound the wrong register. After
+it: every Sanhua mod matches the compiled fix by file, and every Lynae mod differs only in the seven features still open.
+**Then six of Lynae's seven open features went into her list (2026-11-08), each a visible step or table, each A/B'd:** her bone
+NUMBERING read off the mod's geometry (`SkeletonNumberingProbe`, her 3.6 -> 3.7 renumbering) choosing the vertex group row;
+a mod from before the merged skeleton lifted (`WWMIBlend.LegacyLift` + `LynaeData.vgMaps36`) and its hidden slot skipped
+outright (it declares no `ResourceMergedSkeleton`); the cleaned texcoords (`TexcoordFile.straddling` / `clean`); WATCHER
+files (a new classifier object, `("", "watch")`); a toggle of one `this` gets her game texture first; RabbitFX pinned on a
+part her shader draws (`RabbitFX.textureTag` / `routingFlags`); the bypass, the stash, the shader backups and the draw
+numbering read off what the mod has. 11 of 14 Lynae mods now match by file; only the DRAW REROUTES (Lynae8 / 9 / 11) are
+open. Two lessons: **a set-of-lines A/B hides a section that lost its lines** when the same lines appear elsewhere in the
+file -- look at the section itself; and **a `sed '/^$/q'` print stops at a blank line inside a section**, which made a
+healthy toggle copy look empty for an hour.
+**And the reroutes are in too: every Lynae mod matches the compiled fix by file (2026-11-08)**, except three known
+differences: the two guide downloads the compiled fix declares and binds nowhere; one game texture under another download
+name (Lynae11); and Lynae9's bangs / hair, whose toggle the compiled fix reads only on the main pass (her game texture, then
+the first variant on the outline pass) where the list copies the toggle for both -- the list is right there, the compiled
+fix is the one to correct. A reroute is the source component's section copied again by the remap, into the same file, with
+a few edits after the remap (its lists and merge in place of the component's, only the draws it takes); which draws it takes
+is one parser step over `DrawUVCoverage`. Draws in a list a section CALLS are not the component's (they stay as the mod drew
+them); a row's `rootSection` is set only by a `withConditions` collect. And Python's `next(gen, default)` evaluates the
+default EAGERLY -- one such default looked a split draw up in the wrong list.
+**THE MAINTAINER (2026-11-08): NO HARDCODED GAME DATA IN A LIST -- "what if the game version changes ... what if a user wants
+to apply a fix based on a previous version of the game?"** The lists hardcode `FROM, TO = 3.7` and the `3_7` download
+folder, copy `HashData` (`VB0_VERSIONS`, the version-blind `fallbackTextures`), and carry game data no asset table holds yet
+(her shader passes' hashes and tags, the shape-key dispatch height, her shader code and constants, the shape-key order, the
+RabbitFX tags, the film mask) -- as do the compiled `WWMIFixerConfig`s. Versions come from the RUN, hashes and indices from
+the versioned asset tables, and what has no table gets one (proposed first: an API change); a list keeps only the pair's
+version-free choices.
+**SIX TABLES NOW HOLD IT, AND BOTH LISTS READ THEM PER RUN (2026-11-08).** `ModType`'s `DrawPasses`, `TextureRegisters`,
+`GameShaders`, `ShapeKeyDispatchSizes`, `BoneCentroids` and `ShapeKeyRemaps`, plus skeleton numberings as `VGRemaps` self-rows,
+generated from the WWMI configs by `Tools/Misc/Diagnostics/genWWMIAssetData.py` (`--check` reads them back). `lynaeList.py` and
+`sanhuaList.py` build their lists in `lists(FROM, TO)`, at the run's versions (`--fromVersion` / `--version`, else the newest vb0),
+and keep only CHOICES at the top: which component goes where, which source role lands on which layout role (`MAIN` /
+`ROLES_ON_TARGET`), which part her own shader draws, which roles are left to the game (`GAME_LEFT`). Four conventions to know:
+**`<role>@<pass>`** is where another pass of a slot binds a role (`upperDiffuse@other`; `getTextureRole(..., drawPass = "other")`
+reads them, the default reads only the main pass); **a self-numbering needs its reference row** (`Lynae 3.7 -> 3.7` identity) or
+the newest-at-or-below lookup hands a 3.7 mod the 3.6 renumbering; **a download's folder is its hash row's version**
+(`DownloadTools::versionFolder`); and a generator block that writes "what the table lacks" must judge that by the SOURCE text
+outside its own block -- judged by the built module, the second run wrote it empty. Checked: both table-reading lists are
+byte-identical to the literal ones on all 14 Lynae and 14 Sanhua mods, the 174-folder WWMI sweep is SAME, and moving a
+component to another slot is now THREE table lines (its slot, its role on the new slot's other pass, the edit) -- the list
+refuses (`need`) rather than bind a register the table has no row for. A new `test_*.py` must also be registered in
+`UnitTester/Tests/__init__.py`: `main.py` runs only what it imports, and an unregistered file passes by never running.
+**Then the rest of it (same day):** `MaterialCodes` (what a code map's bits mean: `propsDetail.flags.film` = `0x10`,
+`pouchDetail.material.plain` = `15` -- Lynae's props code table is now one line built from them, and the reroute flags are
+read too) and `MaterialColours` (a mask's material colour, a real `Colour`: Sanhua's invented skin mask); a character's
+`vg_map`s are `VGRemaps` rows from each component onto her merged skeleton (`""`), not a new table; the three textures
+stashed off the skin's lower body are the game's shared effect textures (`glow` / `flow` / `noise`, read off the frame dumps)
+as ordinary `TextureRegisters` rows. And **the shared colours are C++ constants again** (`Colours` / `ColourRanges`, bound):
+the 2026-10-01 commit that deleted the Python `Colours` enum "as repeating the C++ core" had in fact copied it into a dozen
+fixers as locals. **And the last two (the maintainer's choices):** her RabbitFX tags come from what her own draws bind
+(`DrawPasses`' `main.ps-t0`..`t3`, a hash each) and how the game CREATES that texture (`TextureDescs`: format, size, mips, from
+a frame dump's `.dsc` -- a saved `.dds` copy has dropped its mips, and then the rule answers 4 where the game's is 3), through
+`RabbitFX::tagOf`; and her props film stand-in is her game code map, fetched "like a download" (`FileDownload`, into a
+temp folder, none when downloads are disabled) and read as a mod's own code map is. `lynaeList.py` no longer reads
+`LynaeData` at all. Her bangs and hair share BOTH shaders: a dump's draws of a slot are told apart by the textures of its
+own roles, never by shader hashes alone.
+**AND THE COMPILED WWMI FIXES READ THE TABLES TOO (2026-11-08): `WWMIFixerConfig::withGameData` and
+`WWMIParserConfig::withGameData`.** The eight pair configs keep only the pair's CHOICES. The fixer fills each config at the
+run's versions, as soon as it knows both characters; the parser fills its own when it is built. They fill:
+
+* passes, `filter_index` tags and shape keys;
+* game shaders, by name (`Shader::ofGame`, `Shader::passGame`);
+* an invented colour (`CreatedTexture::material`);
+* vertex group maps, vb0 versions (`sourceVersionFromVb0`);
+* a copied game shader's registers, left empty in the config: where the draw it was read from binds each role
+  (`Shader::component`, default the plan entry's), and the target slot's for a capture (`Shader::stashed`, which
+  also fills `stashRegs`) or a `ref` (`Shader::refRoles`) -- 2026-11-09, `stashRoles` is gone;
+* skeleton numberings and centroids;
+* texture thumbprints, from a new `TextureThumbprints` table.
+
+A config names an other pass `other` / `other2`, and the table gives its shader. The per-character `<Char>Skeleton` and
+`<Char>Thumbprints` files are deleted, and so are `LynaeData`'s four copies of that data. Moving them changed no fix:
+
+* filled at their own versions, all eight fix configs and all eight parser configs equal the literal configs from before,
+  field by field;
+* the 174-folder WWMI sweep and the 97-folder GI/ZZZ sweep against the build before the move are all SAME.
+
+`genWWMIAssetData.py` reads the FILLED configs now, so it is a fixed point: a re-run rewrote no table byte.
+`wwmiTextureThumbs.py --name X --version V` prints a character's thumbprint rows. **Python that reads a config's fields calls
+`withGameData` first** -- `ofFactory` returns the bare config, whose `slotPasses` is empty. **Still literal**, with no table
+yet: `sharedMeshes` / `hiddenMeshes` / `meshCounterparts`, the
+register ids in `plan`, `removedRegs`, the texture role tables, reroutes, the code tables, and the other invented colours.
+(The literal `passVertexShaders` / `filterIndices` the Chisa, ChisaParfait and Changli configs kept went on 2026-11-12:
+emptied, all 41 of their mods fixed byte-identically at 3.7 and 3.8.) See [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A WWMI PAIR'S GAME DATA IS IN VERSIONED TABLES".
+**CHANGLI HAS BOTH ACCEPTANCE TESTS NOW (2026-11-08), AND BOTH MATCH THE COMPILED FIX ON ALL 27 OF HER MODS.**
+`Tools/Misc/Prototypes/changliAcceptance.py` builds the Changli -> ChangliNymph `WWMIParserConfig` / `WWMIFixerConfig` in
+Python from the API alone (every register, pass, shader, mesh and colour read off the tables, `need()` refusing a missing
+row) and runs `makeWWMIParser` / `makeWWMIFixer`: 27 of 27 byte-identical. `Tools/Misc/Prototypes/changliList.py` is the
+literal list (no `WWMIParser` / `WWMIFixer`), in `lynaeList.py`'s shape: 27 of 27 identical by file and binding, its one
+deliberate difference the overlay's textures in a list of their own (`...TexturesOverlay`, the same files on the same
+draws, so toggles reach them). The maintainer's complaint that got it there: **an acceptance test that hardcodes a shader
+hash, an index or a register (`cs-t0`!) is not one** -- they are tables (`TextureRegisters`, `DrawPasses`, `GameShaders`,
+`MaterialColours`, `Hashes`) or `IniKeywords` / `RabbitFX` constants (nine new ones: the WWMI runtime's `cs-t33` / `cs-t0`
+/ `cs-t1` / `vb2` / `vb4` / `o3` and the two merged-skeleton overrides; `RabbitFX.Registers`). **It found a COMPILED bug,
+not yet seen in game:** a shader's constant buffers were collected one register per `ResRegCollect` into ONE shared
+`FileAddCreate`, so the second register's file was never built -- the overlay's `ps-cb4` was bound to an undeclared
+resource on every mod that draws her tattoo (fixed: one collect, `extraSrcRegs` for the rest). **Still literal in both**,
+with no table yet: the skin's blend width (8) and the bangs-outline gain (1.4035). Four list traps are in Creating Remaps'
+"CHANGLI'S TWO ACCEPTANCE TESTS".
+**THE COMPILED WWMI FIX HAS ONE WAY TO BE TWEAKED NOW: `withList` (2026-11-09, the maintainer's choice).** `wwmiSteps` /
+`wwmiSlotRemapStep` -- a second list of empty proxy steps a fixer filled at run time, beside `withList`'s real one -- are
+gone, with the two run-time hooks only they used (`GraphGroupRemap::remapAtRun`, `IterGraphGroupEdit::makeRunEdits`), so
+`makeWWMIFixer(config)` takes the config alone. Which slot a component goes to has ONE source, `config.plan[c].slot`: the
+fixer builds its `slotRemap` step from it, and every later step reads the same plan (`Tools/Misc/Prototypes/lynaeTweaks.py`:
+`plan[0].slot, plan[1].slot = 1, 2` moves both, guards, numbers and texture lists included -- checked in the fixed `.ini`).
+The fix's own sections are one named step per KIND after `fixSections` (`textureLists`, `hideSections`, `shaderDraws`, ...:
+`TemplateFixer::addFixSection(kind, ...)`, `declareFixSectionKinds`, `GraphCreate::append`), so a user removes or
+replaces one kind as one step. A `CustomShader`'s bindings are typed (`Shader::stashed`, `Shader::gameRoles`) where they
+were `"stash ..."` / `"role ..."` strings in `lines`; the merged skeleton's size is derived from the target's vg tables
+(`768 * ceil(3 * bones / 768)`, `WWMINames::MergedSkeletonStep`) -- which corrected legacy ChisaParfait mods from 768 to
+1536 -- and a config's RabbitFX tags are filled by `withGameData`. The WWMI runtime's and `CustomShader`'s keys are
+`IniKeywords` (`CustomShader`, `Ps`, `BlendState` -- `Blend` was already the section-name word --, `Cull`, the stencil and
+depth keys, three formats). Removed as dead: the back-face mirror twin (`mirroredComponents`, empty since 2026-10-03).
+Checked: the 174-folder WWMI and 97-folder GI/ZZZ sweeps (only line ORDER inside two `CustomShader`s and Chisa17's skeleton
+size moved), every literal list and both Changli tests against the compiled fix, the Unit Tester.
+**Then three more literals went to the tables (same day), byte-identical on both sweeps:** a config's target `version`
+defaults to the target's newest `vb0` (the eight literal ones each equalled it, and each would go stale at its next model);
+`offPasses` name a pass (`"other"`) and `sharedMeshes` a `HashData` mesh type (`blindfoldMesh`; ChisaParfait's `hairRibbon` went on 2026-11-10),
+both resolved by `withGameData` -- a shared mesh's later passes bind as `<role>@main2`; and a texture edit reads the run's
+tables through `TexEditContext::source` / `target` / `fromVersion` / `toVersion`, so Lynae's props code table is built from
+`MaterialCodes` as `lynaeList.py` builds it (`LynaeData.propsPlainCodeTable` is gone). **Still literal and why:** the
+per-character texture facts (`*Textures.cpp`) -- roles bound only on other passes have no `TextureRegisters` row, and a download folder (Chisa's `2_8` holds 3.6
+hashes) is not its hash rows' version; until those are settled the compiled fix misses mod files the lists find (the
+identity mod's own film foil, a downloaded copy bound instead). **A mesh type and a texture role never share a name**
+(the maintainer, 2026-11-09): Changli's and the skin's blindfold MESH is the `HashData` / `DrawPasses` /
+`TextureRegisters` type `blindfoldMesh`, and `blindfold` is only the texture role it binds -- with one name for both, the
+classifier needed `hashOnlyObjs` to keep the mesh's vb0 from being read as a texture hash.
+**And what audit epoch 3 found (2026-11-09), every step SAME on the 174-folder WWMI sweep:** a copied game shader's
+registers are where the draw it was read from binds each role (`Shader::component`, filled from `TextureRegisters` --
+see the list above); NO `filter_index` is made up any more (`filterBase` / `filterStep` are gone, and
+`ShaderFilterTags::addGiven` refuses a pass shader the tables give no tag -- measured first: no pair derived one); the
+game's shape-key stream is `IniKeywords::WWMIShapeKeyStreamReg` / `WWMINames::ShapeKeyStreamStride`, not two config
+fields; the lines every remapped section drops are a DEFAULT (`WWMIFixerConfig::gameRemovedRegs`: the source's three
+skeleton overrides and RabbitFX's routing -- six configs had copied the block; Sanhua's pair sets none), and
+`hiddenObjs` / `zeroShapeKeyStream` default to what the pairs set; a draw split names its flag
+(`DrawSplit::flag`, `<codeRole>.flags.<flag>` in `MaterialCodes`); and `WWMIParserConfig::withGameData` reads at the
+RUN's version. **Open from that audit:** Chisa's three pixel loops (`maskFilter` gates on the DIFFUSE's colour,
+`islandMask` reads buffers and rasterises by hand where `DrawUVCoverage` / `IbFile` / `TexcoordFile` exist), the
+target-mask colours with no `MaterialColours` row, and literal `passVertexShaders` that are one-shader SUBSETS of a
+`DrawPasses` row (ChisaParfait `259b766b` / `32414b55`, Changli `705575a2`).
+**A TEXTURE ROLE'S KIND IS A TABLE NOW, `TextureKinds` (the maintainer's go-ahead, 2026-11-09).** Where a fix binds one
+role in another's place by KIND (`upperDiffuse` for `lowerDiffuse`), the kind used to be the role name from its first
+capital letter. It is a versioned table now (`core/src/data/TextureKindData.cpp`: version, character, slot, role ->
+kind; `ModType::getTextureKind` / `getTextureKinds`), `withGameData` fills `WWMIFixerConfig::roleKinds` from both
+characters' rows, `kindOf` / `registerOf` read it, and **a role a config names with no row is REFUSED** -- so a new role
+is a new row, never a silently kindless one. The table is KEPT BY HAND (`genWWMIAssetData.py --check` fails on a missing
+row, since it fills every config). Its first 244 rows were written from the old spelling rule, so nothing moved, and they
+carry the rule's quirks for a later pass to correct ON PURPOSE (each changes output): Sanhua's invented `SkinMask` is kind
+`SkinMask`, not `Mask`; `ClothMask` / `flatClothMask` are `ClothMask`; Chisa's flat stand-ins are kinds of their own
+(`DetailZero000000FF`, `Flat050000FF`); `hairTipRamp` is `TipRamp`.
+**And the table getters are typed:** `getDrawPassNames` (a slot's `main`, `main2`, ... or `other`, ...),
+`getDrawPassShaders` / `getDrawPassTags` (lists) and `getGameShaderBuffer` (32-bit words) -- no caller splits commas,
+parses hex or loops `main` / `main2` itself any more (`withGameData`, `lynaeList.py`, `sanhuaList.py`, `changliList.py`,
+`changliAcceptance.py`).
+**Audit epoch 4 (2026-11-09), every step SAME on the 174-folder WWMI sweep and the lists against this morning's run:**
+`typeRoles` (config and texture facts) was read by NOTHING and is gone -- the previous round had just bound it, so grep
+for a READER before binding a field; "which slot does this object name" is one function,
+`WWMIParserConfig::slotWithPrefix` (four hand copies called it); a reroute's source component is
+`WWMIFixerConfig::componentOf`; a character's component count and merged-bone count are `ModType::getComponentCount` /
+`getMergedBoneCount` with `WWMIFixerConfig::mergedSkeletonSlotsFor` (the lists had counted components by a different
+table); the colours Changli, ChangliNymph and SanhuaExorcist invent are `MaterialColours` rows; and the WWMI-tool
+conventions no pair set are CONSTANTS, not config fields -- `WWMINames::SlotPrefix` / `OverrideSharedResourcesList` /
+`CleanupSharedResourcesList`, `IniKeywords::TexRegPrefix` / `Vb0` / `WWMIBlendReg` / `WWMITexcoordReg`,
+`WWMINames::BoneDataFilter` (the fixer's and the parser's own copies of the slot prefix could drift apart). **Open from it,
+each changing output or needing the maintainer:** `currentPoseInCb3Only` (character data as a switch), the copied shaders' stencil / cull / blend state (no table holds pipeline state), and Lynae's props edit naming its components literally.
+**Audit epoch 5 (same day), SAME everywhere:** `bindPrevPoseAlways` (a switch no pair set, whose other side "is never
+right") is gone -- the fix always binds the remapped previous pose; the lists read a `drawindexed` value with
+`IniParseData.drawRangeOf` and a slot name with `WWMINames.SlotPrefix` / `WWMIParserConfig.slotWithPrefix`, and
+`sanhuaList.py` / `lynaeListTweak.py` count slots with `getComponentCount`. Left for the maintainer: `copyPreamble`'s
+default (every GIMI template shares the field), per-character `sourceLabels` / `targetLabels` as a table, and `hiddenObjs`
+(no compiled pair sets it; an older Changli prototype's `hideShapeKeys` option does). **A removal script that cuts "up to
+the next binding" must assert how much it cut**: one such cut, after an earlier batch had moved the end of the chain, took
+180 lines of `PyWWMIBuilders.cpp` with it, and the stub diff against the spliced `core.pyi` is what proved the rebuild exact.
+**Audit epoch 6 (same day), SAME everywhere:** the section templates' `Skeleton::bindPrevPoseAlways` (always set) and
+`Skeleton::boneDataFilter` (always the WWMI constant) are gone too; a character's download game folder, folder and prefix
+are her `ModType`'s game and name, filled by `withGameData` (the eight `*Textures.cpp` no longer spell them; the version
+folder is still literal); `WWMITextureFacts::identifyTexture`, a hook nobody set, is gone; `WWMISections.cpp` spells its
+names with the constants; and the parser's slot test is `slotOf`. **Open from it, changing output:** Lynae's compiled parser
+reads her props film mask from a generated, unversioned 256-block bitmask (`lynaePropsFilmFlags`), where `lynaeList.py`
+downloads her game code map at the run's version and reads it at full resolution.
+**COMPLEXITY EPOCH 1 (2026-11-09): MEASURE WHAT A STEP OR A FEATURE DOES BEFORE ARGUING ABOUT IT.** Every named step of the
+compiled fix can be taken out without a rebuild (`factory.withList(lambda steps: [s for s in steps if s.name != X])` on
+`CppStrategyOverrides.setFixer`), and every config feature by editing the config in Python (`WWMIFixerConfig.ofFactory` ->
+change -> `makeWWMIFixer`); fix copies of the mods and compare md5s. Of the 39 step names, 38 change output on 31 real
+mods (16 on more than half); only `copyMerges` changed nothing, on all 107 mods of the eight characters, and a reading of
+when it could fire found no config that reaches it -- it went, with `copiesShareSkeleton`. Of 19 features graded C / D /
+superseded by a provenance read of the configs and guides, four changed nothing and went: Lynae -> LynaePeppermint's
+SkinCode / Red / Sheer / Film edits (her own shaders draw those parts, and an edit never reaches a component its own
+shader draws -- their one effect was two `*GameRemapDL` downloads declared and bound by nothing), LynaePeppermint ->
+Lynae's Repack / SkinCode edits, and her literal props-pass shaders; `LynaeSkinCodes` went with them. **"No file is
+written and bound by nothing" is not the same check as "nothing is declared and bound by nothing"**: a declared,
+unreferenced resource passes the first. The rest change output and went to the game (2026-11-10), each built twice
+(shipped and without it, `factoryOf` -> config edit -> `makeWWMIFixer`, ONE PROCESS PER FIX or the edit leaks into the
+next) and A/B'd on the same live camera: **four went** -- Changli's made `noGlow` texture and her bangs' outline gain,
+ChisaParfait -> Chisa's hair-normal repack (the binding stays: that map is UV-mapped), and Chisa's `hairRibbon` shared
+mesh -- and **two stay**, each worse without it: ChangliNymph's `offPasses` and Chisa's slot-5 flats (Chisa6's knit
+sweater went maroon again, Chisa18's shirt panel white). **Pick the test mod by what the feature touches**: the slot-5
+round on Chisa13 said "identical" because that mod draws a 92-triangle bead through slot 5. **And a table row can be
+dead while its label says current**: the `hairRibbon` passes, labelled 3.7, were 3.5 vertex shaders found in none of
+the 66 dumps since 3.7 (the mesh is still drawn, by other shaders), so the feature had silently not fired since the
+update -- list every `DrawPasses` hash no dump since the version has drawn before trusting a gate. A few other
+ChisaParfait 3.7 rows carry a stale 3.5 shader beside live ones and are left alone (a menu dump does not prove a
+shader absent from the overworld). **Complexity epoch 2 (2026-11-10) kept both features it tested:** without
+`cleanTexcoords` (it zeroes NaN second UVs, mostly), Chisa15 / Chisa5 / Lynae7 draw only a floating head, Lynae3 loses its
+jacket, dress and wings, and Chisa13 its skirt -- on Changli -> ChangliNymph it changed nothing visible. Without
+`carryByRegisterRole`, Lynae3's `$Wish` toggle (U, default 0, behind `if $Wish == 1`) does nothing on the skin. A
+feature whose effect sits behind a non-default toggle needs a copy with the toggle forced on, or the A/B proves nothing.
+**Audit epoch 7 (2026-11-10), after the cuts:** `TexEdit::sourceGameRoles` had outlived its last user by a month, and
+with it went `TexEditTargets::references`, `TexEditContext::gameFileOfRole` / `fileOrGame` and `texEditTargets`'
+`sourceName`; the sweep stayed SAME on 174 folders. **The Python mirror had drifted in three ways that no check had
+caught, because its A/B had not been run since the table batches:** it wrote the fix's sections in the old order rather
+than one step per kind (it uses `GraphCreate(..., append = True)` per kind now), it had the overlay `ps-cb4` bug the
+compiled fix lost on 2026-11-08 (a `ResRegCollect` takes a LIST of registers), and it skipped every Lynae mod, because
+`TexEditContext.source` / `target` were read-only from Python (now settable). Its 68-mod A/B is line-identical again.
+**Run the mirror A/B with every batch that touches the C++ it mirrors**, not only when the mirror itself changes; and
+compare by section (`secDiff.py`-style) before reading a line count, which mixes order with content.
+**Audit epoch 8 (same day), mirror against compiled:** the mirror filled its configs once at import, at their literal
+versions, and ignored the `.ini`'s `toVersion`. It now refills both per mod at the run's versions (`fillParse` /
+`fillFix`), as `WWMIParser` and `WWMIFixer::readGameData` do. It also asks the bound `Hashes.getKey` / `Hashes.age`
+where it had hand-rolled them, and finds `BlendRemapVertexVG` by its `IniKeywords` name rather than a substring. The
+fixer's last two literal names are `WWMINames::OwnMeshBlend` / `RabbitFXPin`, and `GIMIParser.sectionTargets` is bound
+under its own name (it was `_sectionTargets`). SAME on 174 folders, mirror 68 of 68, Changli 27 of 27. **Then the
+three structural items, each SAME on the sweep and line-identical on the mirror A/B:** the mirror's steps are the
+compiled list's (the 16 per-object kinds, `fixSections` and its kinds, `fixFiles`), so a tweak by step name works on
+both; the fixer's drawn reading is ONE bound decision, `WWMIFixerConfig::drawnOf` (`Drawn`: present / silent / draw
+ranges / reroutes / own meshes / shaders / overlays / marks / legacy / the give-up text; `readReroutes`, `readShaders`,
+`readOwnMeshes` and `presentResetsObjectDetected` are gone); and the parser's four step bodies are `WWMIParserConfig`
+functions (`resourceDataRules`, `replacesTexturesByHash`, `roleFileRules`, `drawnSlots`, `skeletonNumbering`,
+`splitDraws`), whose `std::function`s capture by value. The mirror went from 1765 to 1567 lines and now follows the
+C++ where it had quietly differed (a slot past the source's count, a legacy mod with no `sourceVgMaps` trying the
+watcher, the textures gate, the `vg_offset` test). Still private: `settleOwnMeshes` (it writes fix files) and a linked
+`.ini`'s parser (it needs a parser instance).
+**Audit epoch 9 (same day) cleaned up after those slices, every check unchanged:** the fixer keeps one `Drawn` and no
+copies of its fields; `SectionTargets` is `IniParseData::SectionTargets` (with `sectionTargetsOf`), re-exported by both
+configs; the parser's `drawnSlots` is `slotSections` (it lists undrawn slots too); "is this a merged-skeleton mod" is
+ONE bound function, `WWMIParserConfig::mergedSkeleton`, which `drawnOf`'s `legacy` and `skeletonNumbering` both call;
+every slot count is `ModType::getComponentCount` (measured equal to the `Indices` count for all eight characters at every
+version first); and a linked `.ini`'s parser no longer refills game data its parent filled. Open, the maintainer's call:
+the `rerouteShaders` step names every component drawn by its own shader, not only reroutes, and renaming a step changes
+what a user's list edit matches.
+**Audit epoch 10 (same day) found nothing beyond the known-open list but what the moves left behind in `WWMIFixer.cpp`,
+now gone:** nine methods nothing called, five members written and never read, the two `AGREMAP_WWMI_ROLES` /
+`AGREMAP_WWMI_PICK` debug dumps (the migration they compared is finished), ~17 includes, orphaned comments, and
+`WWMISections::Hide::mergeOnly` (set by nothing since the copy merge went). 4916 -> 4608 lines; every check unchanged.
+**An "unused include" grep by the header's NAME misses what it declares under another name**: dropping `BufInt.h`
+broke the build on `BufUnSignedInt`. Step 4's refactor loop ends here. Also open for the maintainer: `LynaeData`, a
+per-character class whose shader getters repeat the `GameShaders` table (one test uses it).
+
+**THE LIST IS FOR TRANSPARENCY: AN API USER TWEAKS A FIX BY READING ITS LIST (the maintainer, 2026-11-06).** Their test:
+take the Lynae fix and send component 0 through another slot. A hidden class or an implicit rule makes them read all the
+internals and hack the API; a list of generic edits shows what to change. So a fix's DECISIONS are bound functions of
+the config (`WWMIFixerConfig.roleResources` / `gameDefaults` / `texEditTargets` / `rabbitFXFlags` / `linkedLines` /
+`textureLists` / `toggleLists` / `modTexLines` / `fileGroups`, which file each component goes in), and the list is the
+edits built from them (a first version ran each decision as a lazy `GraphVarApply` step with stages built when the list
+reached them; it was replaced by the eager list below, which a user reads and rewrites directly). The mirror
+(`sanhuaExorcistEdits.py`) does the same in Python. **Every texture list is
+DATA now (2026-11-07)**: `textureLists` gives each list's lines (`<reg> = <value>` with the role it binds), `toggleLists`
+turns a line binding a mod-toggled texture into a `run =` of a copy of that toggle, and the writers only print lines --
+so a user changes a list's lines in a step of their own. `bindLine` (a memo of toggle copies built while writing) is gone.
+`modTexLines` is the same for the mod's OWN `ps-t` lines: each one the fix moves to another register or drops, listed. The tweak found a coupling no rule should paper over: `extraPassRegs` is
+keyed by TARGET slot but names SOURCE roles, so moving a component means editing it (`Tools/Misc/Prototypes/lynaeBangsOnHair.py`);
+a kind-swapping `passBindingsOf` was built and reverted the same day.
+**The Lynae tweak was ONE example (the maintainer, 2026-11-07): "there are like thousands of examples an API user can
+make"** -- "make Lynae's body all blue" is another. So the requirement is structural, not a list of scenarios: every
+part of the output is data before anything writes it, and the writers decide nothing. **The compiled `WWMIFixer` builds
+its list EAGERLY (2026-11-07, the maintainer's go-ahead):** its constructor decides (the `WWMIFixerConfig` functions --
+`fileGroups`, `roleResources`, `withReroutes`, `gameDefaults`, `texEditTargets`, `linkedLines`, `rabbitFXFlags`,
+`textureLists`, `modTexLines`, `blendWidth`, `removedLines`) and builds a list of GENERIC edits keyed by target object
+(`(target mod, "component<slot>")`), each named: `copies`, `toggles`, `slotRemap`, `textureListCalls`, ..., `slotValues`,
+`hashes`, ..., `blend`, `rebind`, then **`fixSections`** (the fix's own sections into graph `(0, "", "fixSections")`) and the
+edits on those (`shaderFiles`, `fixFiles`, `latch`, `texEdits`). **`CppIniFixFactory.withList(fn)` hands `fn` that WHOLE
+list** (`TemplateFixer::list()`; until 2026-11-07 the `fixSections` half was a hidden second list, `fixSectionEdits`,
+so the texture lists could not be touched) and runs what it returns -- edited, reordered, or replaced outright.
+**An edit built in Python IS the C++ class** (one-class bindings: arguments parsed into the C++ members when built or set,
+callables kept in functors that read back as themselves, `PyEditScope` handing them the call's own Python `modType` /
+`ini` / graphs), so it runs in a compiled list. The resource edits were the last gap: their `buildResModel` cast the
+context to the Python one and SEGFAULTED in a compiled list; on the C++ context they now run their own C++ side.
+`Tools/Misc/Prototypes/lynaeTweaks.py` is the demonstration: component 0 onto slot 1 (the `slotRemap` step's `remap`
+edited), the upper body's diffuse all blue (a `ResRegCollect` + `TexReplace` over the texture lists), an ORFix call
+(`RegDelimitedAdd`, once per path) and the lower body without its diffuse (`RegRemove` with a key filter), each a few
+lines. **And a config "hides your own complexity" (the
+maintainer, same day)**: its behaviour switches are branches in the template and its game data is version-blind (a
+3.x config on a 4.x row breaks silently) -- a switch belongs in the list as a step present or absent, version data in
+the versioned asset tables. **A shipped config is read off its builder row**: `WWMIFixerConfig::ofFactory(
+modType.iniFixBuilder.factoryOf(from, to, fromVersion, toVersion))` (and `WWMIParserConfig::ofFactory` /
+`IniParseBuilder::factoryOf`); the hand-kept `of()` registries are gone.
+
+**BUT A NEW EDIT MUST EDIT THE GRAPH (the maintainer, 2026-10-31).** Asked what a proposed `DrawTexelSplit` parse
+step, and the then-existing `SkeletonNumberingRead` (retired the same day), offered that the other edits could not express, the honest answer
+for both was NOTHING: each reads rows `GraphCollect` already files (resource filenames, keys, draw ranges) and then
+does BUFFER math. "You are making way too many design mistakes by putting modules that are too specific as new
+edits, when they are more game specific functionalities ... we don't want to fall into the same mistake of the old
+API where modules were too specific to GI." So before proposing an edit, say what it does to the GRAPH that no
+composition of existing edits can. Reading the files a `.ini` names is `GraphCollect` rows plus a `GraphVarApply` over them
+(`ParseDataStep` -- functions INSTEAD of edits -- was the mistake, and is gone) calling a bound capability of the buffer or texture class (`BlendFile`, `TextureFile`, `DrawUVCoverage`, ...); the
+game's policy -- which component, which flag -- stays in that game's parser or fixer config. See
+[Ini Graph Editing](AI%20Agent%20Help/IniGraphEditing/CLAUDE.md)'s first section.
+
+**A DESIGN MISTAKE COSTS EXPONENTIALLY, AND HERE EVERY ONE COSTS A SWEEP (the maintainer, 2026-10-31).** One session
+built `DrawTexelSplit`'s proposal, `SkeletonNumberingRead` and `ParseDataStep`, each an "edit" that edited nothing,
+and each cost a build, a doc splice and a ~30-minute sweep to add and again to remove; the fixer refactor itself is the
+same cost at scale. So, BEFORE any code: read the code a slice touches (two slices were estimated unread and turned
+out to be fixer policy, not moves); write in the proposal which layer it is (edit, buffer / texture capability,
+parser data, game data, fixer policy), what an edit does to the graph that existing edits cannot, why an existing
+class (`IniParseData::defer`, `GraphCollect`, ...) does not already cover it, and that no game rule hides behind a
+library name; then build several slices and sweep them ONCE, keeping each slice's build to bisect a difference.
+**And testing is the expensive part (the maintainer, 2026-11-06):** the WWMI refactor's full check is ~80 minutes -- the
+ZZZ/GI sweep 2, the 174-folder WWMI sweep 37, the Unit Tester 1, the Python mirror's A/B over 68 mods 38. So batch
+changes before testing, run only the stages a batch can affect (the sweeps when C++ changed, the A/B when the mirror
+or the C++ it mirrors changed), and run the sweeps and the A/B in parallel -- they share nothing.
 
 If you're unsure which applies, start with **Overview** — it's the map the rest assume you have.
 These files were authored from hands-on, verified work in five subsystems: the C++ core / pybind11
@@ -790,9 +1477,10 @@ different KINDS.
 `res/` folder of UI art) declares `[Constants]` **three times in one file**, and a
 `{section: lines}` dict keeps one of them -- so `global $mesh_vertex_count` sat at line 208 and the
 run skipped the whole `.ini` saying it was missing. **When a run names a key it cannot find, grep
-the file for that key before believing it.** What a repeat MEANS is per section, so only
-`[Constants]` is concatenated: a repeated `TextureOverride` is a mod-authoring error whose runtime
-meaning is not ours to guess, and one confirmed-working mod has two of them naming DIFFERENT hashes.
+the file for that key before believing it.** What a repeat MEANS is 3DMigoto's rule, which
+`IniFile` follows since 2026-10-29 (`IniFile::mergesRepeatedSection`): a repeat of a prefixed section
+(`TextureOverride...`, `Resource...`, `CommandList...`) is rejected and the first runs, a repeat of any
+other name (`[Constants]`, `[Present]`) is appended to the first.
 **A mod may also UV half a part into the [1, 2) TILE and rely on the sampler wrapping** -- one side
 of the body then renders flat and pale where the other has its detail (reported as a nipple, a
 fishnet and a tonal step, all one defect), and NEITHER character's own model ever leaves [0, 1), so
@@ -920,6 +1608,28 @@ by `Tools/Misc/Diagnostics/wwmiCheckDownload.py`, against the dump's own bytes r
 that built it. See [Game View](AI%20Agent%20Help/GameView/CLAUDE.md)'s dump rules and
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "Proving a NEW download folder".
 
+**WUTHERING WAVES 3.8 (2026-11-11) MOVED NO MODEL AND BROKE EVERY REMAP'S TEXTURES: IT REHASHED THE SHADERS (2026-11-12).**
+Every pass shader of the eight characters has a new hash, so every `if vs == <tag>` gate a fix writes matched nothing; and
+six characters' material shaders gained one texture (`99527ecc`), which moved every register after it one on. The fix is
+data: 3.8 rows in `DrawPasses` and `TextureRegisters` (blocks `KEPT BY HAND`, which `genWWMIAssetData.py` keeps), read off
+mod-free menu dumps against the 3.7 ones -- 3.7's rows stay for a fix made for 3.7. A default run reaches them because the
+target version now defaults to `WWMIFixerConfig::newestVersionOf` (her newest model OR her newest `DrawPasses` row --
+it was the newest `vb0`, which a shader-only update never moves), and a config's literal registers move with their role's
+`TextureRegisters` row. **On the next game update, diff the shaders and the register layout before anything else.** See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A GAME UPDATE THAT REHASHES SHADERS", which lists what is
+still open (the overworld shaders of the outfits no dump wore -- SanhuaExorcist, ChisaParfait, Lynae's and Changli's base -- ChisaParfait's shadow-map pass, the blindfold meshes, the copied
+game shaders' 3.7 code -- Lynae's five have 3.8 rows since 2026-12-15, captured by hunting marks, which also found her
+upper body's `ramp` register missing from the 3.8 rows: compare a copied shader's sampled registers old vs new). **`Tools/Misc/Diagnostics/wwmiUpdateRows.py` derives the rows from dumps**, and a log-only dump
+(`dump --options "log"`, ~2 MB) is safe in the OVERWORLD and the TEAM MENU, which draw what a menu dump misses: the face's and Laurel
+Nymph's eyes' overworld vertex shaders were missing from every 3.8 gate until one was taken. **The TEAM MENU (`esc` ->
+Team) is a third scene since 3.8**: it draws the party as 3D models, and Laurel Nymph's body there uses two vertex shaders
+(`db32afc6`, `4dbd830e`) no other scene does -- the maintainer's remapped Changli rendered orange until team-menu log dumps
+added them (2026-11-13). Every WuWa remap is checked in the studio, the overworld AND the team menu. **And every remap a
+player already INSTALLED is stale until it is fixed again**: the maintainer's live Changli2, fixed in October, drew her
+skin and dress orange-pink at 3.8 while the same mod fixed by the new build matched the original -- so a report about
+scratch copies must say they are NOT what F10 reloads, and an "original" to judge against must itself render after the
+update (their `Changli2Restored` was a 1.2 mod and drew vanilla).
+
 **A WUWA REMAP TO DEBUG OR A NEW WUWA PAIR: three sections of [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)
 carry everything the in-game rounds taught (2026-09-19).** "WuWa triage" maps every report's WORDS
 so far to its cause (a hue over body and clothes is the MASK; one part in another's texture is a
@@ -991,7 +1701,7 @@ binding -- `parseIniReplaceVals` walked a reference into a temporary, silent on 
 under GCC 13 -- fixed; see Architecture's pybind gotchas. **Confirmed in game on 2026-09-13.**
 **AND SO IS THE REVERSE (2026-09-14): `YelanTranquil -> Yelan` IS THE THIRD FIXER TEMPLATE.**
 `makeGIMIMergeFixer` is to a multi-component SOURCE on a one-mesh target what
-`makeGIMIComponentFixer` is to the other direction, with `makeGIMIComponentParser` beside it and
+`makeGIMIComponentFixer` is to the other direction, with `GIMIComponentParser::parser` beside it and
 `VGComponentMerge` / `VGMergeGroupResource` / `VGMergeGroupResBuilder` mirroring the split trio
 in core. Always ONE `.ini` group out. Four findings are written up in Creating Remaps' "The
 reverse direction is COMPILED TOO", and the first is the one to read before any of it:
@@ -1298,8 +2008,9 @@ either an old hash or WWMI-Assets' current one, and with texture quality on Ultr
 neither: it binds the "live" hash 3DMigoto computes once a texture's mips have streamed in. A frame
 dump of the BASE outfit in the character menu says which in minutes. `wwmiTextureFix.py --live
 <Name>LiveHashes.json` adds a live twin to every override (undo the remap first, fix again after),
-and each fix config's `roles` holds the live hashes too. Older generations go in `HashData`, never the
-current or live ones. The same session found the fix had stopped seeing textures that ANOTHER `.ini`
+and each fix config's `roles` holds the live hashes too. Every generation goes in `HashData` too --
+current as `<role>`, live as `<role>Live`, undated older ones as `<role>Old`, `<role>Old2` (since
+2026-10-28, so the parser classifies a texture override by its hash; nothing remaps them). The same session found the fix had stopped seeing textures that ANOTHER `.ini`
 of the mod binds on the same draw (a RabbitFX cloak's namespaced file one folder up), fixed by
 `WWMIFixer::readSameDrawInis`. And a "still broken" report afterwards was the released
 `AGRemap-5-0-0.py` (the pip-installed API) re-fixing the mod: **diff the live folder against your

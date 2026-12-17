@@ -20,7 +20,10 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIComponentFixer.h"
+#include "AGRemapCore/constants/IniComments.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h"
+#include "AGRemapCore/model/buffers/VGComponentSplit.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 
@@ -43,7 +46,7 @@ namespace AGRemapCore {
         const int HeadDiffuseAlpha = 1;
 
 
-        // ---- a GLOW painted in a COOL colour (2026-09-30) ----
+        // ---- a GLOW painted in a COOL colour: CoolGlowFilter, at its defaults ----
         //
         // Her shader glows a diffuse-alpha-255 pixel in its own colour; the skin's body shader multiplies every glow by a
         // warm gold of its own. Lumine10's blue arm guards, gems and boots came out green / dark red on the skin, TexFx or
@@ -57,35 +60,6 @@ namespace AGRemapCore {
         // nearly black on the skin. The gain is whole on a dark texel and tapers to none on a bright one, where a blue
         // multiplied clips to cyan (her glowing emblem and boots went cyan-white at a flat gain). Measured on the lining's
         // own render against hers: mean blue 128 on her, 102 cleared, 136 with the gain.
-        const int CoolGlowBrightness = 60;
-        const int CoolGlowDarkFloor = 10;           // a darker texel is black, whatever its hue
-        const int CoolGlowDarkMargin = 12;          // a dark texel this much bluer than red AND green is a cool glow
-        const double CoolGlowGain = 2.2;           // in double, as the prototype computes it (float moved 40 texels by one)
-        const double CoolGlowGainFull = 64.0;       // texels this dark (max RGB) take the whole gain...
-        const double CoolGlowGainTop = 192.0;       // ...and this bright, none of it
-
-        void clearCoolGlow(TextureFile& texFile) {
-            std::vector<std::uint8_t> pixels = texFile.getPixels();
-            for (std::size_t i = 0; i + 3 < pixels.size(); i += 4) {
-                const int red = pixels[i], green = pixels[i + 1], blue = pixels[i + 2];
-                const int peak = std::max({red, green, blue});
-                const bool bright = peak > CoolGlowBrightness && blue > red;
-                const bool darkBlue = peak > CoolGlowDarkFloor && blue >= red + CoolGlowDarkMargin && blue >= green + CoolGlowDarkMargin;
-                if (pixels[i + 3] <= 200 || !(bright || darkBlue)) {
-                    continue;
-                }
-
-                pixels[i + 3] = 0;
-                const double taper = std::clamp((CoolGlowGainTop - peak) / (CoolGlowGainTop - CoolGlowGainFull), 0.0, 1.0);
-                const double gain = 1.0 + (CoolGlowGain - 1.0) * taper;
-                for (std::size_t c = 0; c < 3; ++c) {
-                    pixels[i + c] = static_cast<std::uint8_t>(std::min(255.0, pixels[i + c] * gain + 0.5));
-                }
-            }
-            const int width = texFile.getWidth();
-            const int height = texFile.getHeight();
-            texFile.setPixels(std::move(pixels), width, height);
-        }
 
 
         void alphaOne(TextureFile& texFile) {
@@ -93,48 +67,34 @@ namespace AGRemapCore {
         }
 
 
-        GIMIComponentFixerConfig lumineHeavenConfig() {
+        GIMIClassicFixer::Table lumineHeavenTable() {
             // Remapped onto LumineHeaven ("As Heaven and Earth Are Made Anew", 6.3) -- a skin of THREE components, the
             // YaoyaoBamboo shape. Every value was read off the prototype (Tools/Misc/Prototypes/lumineHeavenFix.py),
             // confirmed in game on her identity mod and all ten of her mods, and off the two frame dumps
             // (Tools/Misc/Diagnostics/giDrawTable.py).
-            GIMIComponentFixerConfig config{};
-            config.targetSkin = ModTypeIdTools::getName(ModTypeId::LumineHeaven);
-            config.drawnObjs = {"head", "body", "dress"};
+            GIMIClassicFixer::Table table{};
+            table.splitObjs = {"head", "body", "dress"};
 
-            // PLAIN, always: she has no normal map on any object, and every one of her mods binds diffuse / light
+            // Her sections are plain (she has no normal map on any object): every one of her mods binds diffuse / light
             // map at ps-t0 / ps-t1 -- while two of them (Lumine4, Lumine6's variants) are the older GIMI shape with a
-            // MetalMap / ShadowRamp at ps-t2 / ps-t3 and no fix call. Detect read that ps-t2 as a normal-map layout and
-            // put the kimono's light map in the diffuse slot: vivid green (2026-09-29). Bennett's is Plain for the same
-            // reason (SourceLayout's own warning).
-            config.sourceLayout = GIMIComponentFixerConfig::SourceLayout::Plain;
-
-            // ...and each binding read by its resource NAME, where the names can be believed.
-            config.texRegsByName = true;
-
-            // Both characters read the face diffuse at ps-t1 (GI 6.x). Only a copy of the face would be swapped, and
-            // there is none -- see Component::face below.
-            config.faceSwapOnlyFromDiffuseReg = true;
-
-            // A mod toggling variants of one object on an if / else if chain with no else draws EVERY variant at once
-            // under the template's drawindexed = auto (Yaoyao2's lesson).
-            config.fillDrawOnlyWhenUndrawn = true;
+            // MetalMap / ShadowRamp at ps-t2 / ps-t3 and no fix call, which says nothing of the layout
+            // (TexRegLayout::read): read as a normal-map layout, the kimono's light map went in the diffuse slot.
 
             // The main mesh. Its component name is EMPTY -- its files are LumineHeavenHead.ib,
             // LumineHeavenPosition.buf -- and only its fix-target id carries a name. Her head (hair, the face skin it
             // holds, her flower) through the Head slot; her body AND her dress through the Body slot -- the skin has
             // no dress slot, and both are the body's cloth and skin.
-            GIMIComponentFixerConfig::Component main{};
-            main.name = "";
+            GIMIClassicFixer::SplitComponent main{};
+            main.name = "Main";
+            main.vgComponent = "";
             main.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenMain);
             main.slot = "Head";
-            main.slotIndex = HeadSlot;
-            main.objSlotIndices = {{"body", BodySlot}, {"dress", BodySlot}};
-            main.slotIndices = {HeadSlot, BodySlot};
+            main.index = HeadSlot;
+            main.objSlots = {{"body", {"Head", BodySlot}}, {"dress", {"Head", BodySlot}}};
             main.negativeIndex = false;
             main.normalMap = true;
             main.texcoordStride = 12;       // LumineHeavenTexcoord.buf: 374148 / 31179
-            main.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            main.registers = {"ps-t0", "ps-t1", "ps-t2"};
 
             // NO component carries the face. The skin draws its OWN face meshes (15825079 / 82d9b411; hers are
             // 3049e662 / 92af2d49), and her face diffuse carried onto the skin's face hash lands on a different mesh:
@@ -170,77 +130,60 @@ namespace AGRemapCore {
 
             // The Bang: one slot, on the normal-map layout with the Head's textures. Her two front bangs and her
             // flower land here.
-            GIMIComponentFixerConfig::Component bang{};
+            GIMIClassicFixer::SplitComponent bang{};
             bang.name = "Bang";
             bang.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenBang);
             bang.slot = "A";
-            bang.slotIndex = "0";
-            bang.slotIndices = {"0"};
+            bang.index = "0";
             bang.negativeIndex = false;
             bang.normalMap = true;
             bang.face = false;
             bang.texcoordStride = 12;       // LumineHeavenBangTexcoord.buf: 32880 / 2740
-            bang.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            bang.registers = {"ps-t0", "ps-t1", "ps-t2"};
 
             // Her eyes (vertex groups 5 / 6) are in her HEAD object. The skin draws its Eye on the PLAIN shader
             // 95aa6cdb with a diffuse / light map at ps-t0 / ps-t1 under NNFix. Her eyes and the skin's coincide within
             // 0.15 mm (vertex-group centroids): no position offset, unlike Neuvillette's.
-            GIMIComponentFixerConfig::Component eye = bang;
+            GIMIClassicFixer::SplitComponent eye = bang;
             eye.name = "Eye";
             eye.modTypeName = ModTypeIdTools::getName(ModTypeId::LumineHeavenEye);
             eye.normalMap = false;
             eye.texcoordStride = 12;        // LumineHeavenEyeTexcoord.buf: 2952 / 246
-            eye.slotRegisters = {"ps-t0", "ps-t1"};
-            eye.offsetOnlyWithGameFace = true;
-
-            // The Eye LAST: it owns the hidden components and the TexFx guards, so it has to be the last fixer to
-            // run -- the same order as the rows in IniFixBuilderData.
-            config.components = {main, bang, eye};
-
-            // Every component receives a forward vertex-group row, so none is hidden by request; a mod can still put
-            // nothing on a component's bones, and the template hides such a component by the result.
-            config.hiddenComponents = {};
-            config.unremappedSlots = {};
+            eye.registers = {"ps-t0", "ps-t1"};
 
             // The skin draws its OWN face and head-upper meshes: a mod hiding hers by hash (a mask, a custom face)
             // hides the skin's too.
-            config.sideMeshes = {"ib_face", "ib_headupper"};
+            table.sideMeshes = {"ib_face", "ib_headupper"};
 
-            config.diffuseEdits = {{"head", &alphaOne}, {"body", &clearCoolGlow}, {"dress", &clearCoolGlow}};
-            config.lightMapEdit = nullptr;
-            config.compressTextures = false;
+            // saved uncompressed: the alpha an edit writes is read as a code (a glow on her body shader), which BC7 moves
+            table.diffuseEditsCompressed = false;
 
-            return config;
+            // A mod toggling variants of one object on an if / else if chain with no else would draw EVERY variant at once
+            // under a drawindexed = auto added wherever a path lacks one (Yaoyao2's lesson), and a section drawing through a
+            // called CustomShader would draw twice
+            table.splitDrawOnlyWhenUndrawn = true;
+            table.diffuseEdits = {{"head", {&alphaOne}}, {"body", {CoolGlowFilter{}}}, {"dress", {CoolGlowFilter{}}}};
+
+            // Master read every section of this source as the PLAIN layout (GIMIComponentFixerConfig::SourceLayout::Plain):
+            // an older export binds a metal map or a shadow ramp at ps-t2 / ps-t3, which says nothing of the layout
+            table.splitUnreadSaysNothing = true;
+            table.splitInto = {main, bang, eye};
+            table.splitTexcoordLine = [](const ByteVec& line) {
+                return VGComponentSplit::fitTexcoordLine(line, 0, true, true);
+            };
+            table.hiddenObjs = {};
+            table.copyPreamble = IniComments::GIMIObjMergerPreamble;
+            return table;
         }
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::lumineHeavenMain6_3() {
-        return makeGIMIComponentFixer(lumineHeavenConfig(), "");
+    IniFixBuilder::Factory IniFixBuilderFuncs::lumineHeaven6_3() {
+        return GIMIClassicFixer::fixer(lumineHeavenTable());
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::lumineHeavenBang6_3() {
-        return makeGIMIComponentFixer(lumineHeavenConfig(), "Bang");
-    }
-
-
-    IniFixBuilder::Factory IniFixBuilderFuncs::lumineHeavenEye6_3() {
-        return makeGIMIComponentFixer(lumineHeavenConfig(), "Eye");
-    }
-
-
-    IniFixBuilder::Factory LumineFixer::main6_3() {
-        return IniFixBuilderFuncs::lumineHeavenMain6_3();
-    }
-
-
-    IniFixBuilder::Factory LumineFixer::bang6_3() {
-        return IniFixBuilderFuncs::lumineHeavenBang6_3();
-    }
-
-
-    IniFixBuilder::Factory LumineFixer::eye6_3() {
-        return IniFixBuilderFuncs::lumineHeavenEye6_3();
+    IniFixBuilder::Factory LumineFixer::lumineHeaven6_3() {
+        return IniFixBuilderFuncs::lumineHeaven6_3();
     }
 }

@@ -21,7 +21,34 @@
 
 
 namespace AGRemapCore {
-    RemapTexAddResource::RemapTexAddResource(const std::string& iniFolderPath, const std::string& srcPath, TexCreator texCreator,
+    namespace {
+        // Runs 'fix' with a TexEditor's or TexCreator's compression off for its duration when
+        // 'compressAllowed' is false, and puts the editor's own setting back however 'fix' ends
+        template <typename Fn>
+        void withCompression(BaseTexEditor* editor, bool compressAllowed, Fn&& fix) {
+            TexEditor* texEditor = compressAllowed ? nullptr : dynamic_cast<TexEditor*>(editor);
+            TexCreator* texCreator = compressAllowed ? nullptr : dynamic_cast<TexCreator*>(editor);
+            const bool was = texEditor != nullptr ? texEditor->getCompress() : (texCreator != nullptr && texCreator->compress);
+            const auto set = [&](bool compress) {
+                if (texEditor != nullptr) {
+                    texEditor->setCompress(compress);
+                } else if (texCreator != nullptr) {
+                    texCreator->compress = compress;
+                }
+            };
+
+            set(false);
+            try {
+                fix();
+            } catch (...) {
+                set(was);
+                throw;
+            }
+            set(was);
+        }
+    }
+
+    RemapTexAddResource::RemapTexAddResource(const std::string& iniFolderPath, const std::string& srcPath, std::shared_ptr<BaseTexEditor> texCreator,
                                               std::string type, std::function<bool(RemapTexAddResource&)> fixFunc):
         RemapIniResource(std::move(type), iniFolderPath, srcPath), texCreator(std::move(texCreator)), fixFunc(std::move(fixFunc)) {}
 
@@ -47,9 +74,13 @@ namespace AGRemapCore {
     }
 
     bool RemapTexAddResource::_fix() {
+        if (texCreator == nullptr) {
+            return true;
+        }
+
         TextureFile texture(srcPath);
         texture.setCache(texCache);
-        texCreator.fix(texture, srcPath);
+        withCompression(texCreator.get(), compressAllowed, [&] { texCreator->fix(texture, srcPath); });
         return true;
     }
 
@@ -69,7 +100,7 @@ namespace AGRemapCore {
     }
 
     RemapTexEditResource::RemapTexEditResource(const std::string& iniFolderPath, const std::string& srcPath,
-                                                const std::string& fixedPath, TexEditor texEditor, std::string type,
+                                                const std::string& fixedPath, std::shared_ptr<BaseTexEditor> texEditor, std::string type,
                                                 std::function<bool(RemapTexEditResource&)> fixFunc):
         RemapIniFixResource(std::move(type), iniFolderPath, srcPath, fixedPath), texEditor(std::move(texEditor)),
         fixFunc(std::move(fixFunc)) {}
@@ -91,9 +122,13 @@ namespace AGRemapCore {
     }
 
     bool RemapTexEditResource::_fix() {
+        if (texEditor == nullptr) {
+            return true;
+        }
+
         TextureFile texture(srcPath);
         texture.setCache(texCache);
-        texEditor.fix(texture, fixedPath);
+        withCompression(texEditor.get(), compressAllowed, [&] { texEditor->fix(texture, fixedPath); });
         return true;
     }
 
@@ -108,5 +143,82 @@ namespace AGRemapCore {
         }
 
         return _fix();
+    }
+
+
+    TexGuideGroupResource::TexGuideGroupResource(std::string name, std::string guideType,
+                                                 std::vector<std::shared_ptr<BaseTexFilter>> filters, bool isBuilt):
+        RemapIniGroupedResource(std::move(name), std::unordered_map<std::string, std::unique_ptr<IniResource>>{}, nullptr,
+                                isBuilt),
+        guideType(std::move(guideType)), filters(std::move(filters)) {}
+
+
+    bool TexGuideGroupResource::fixGuided(const std::vector<IniResource*>& members, const std::string& guideType,
+                                          const std::vector<BaseTexFilter*>& filters) {
+        std::string guide;
+        for (const IniResource* member : members) {
+            if (member != nullptr && member->type == guideType) {
+                guide = member->srcPath;
+                break;
+            }
+        }
+        for (BaseTexFilter* filter : filters) {
+            if (filter != nullptr) {
+                filter->setGuide(guide);
+            }
+        }
+
+        bool fixed = true;
+        for (IniResource* member : members) {
+            if (RemapTexEditResource* edit = dynamic_cast<RemapTexEditResource*>(member)) {
+                fixed = edit->fix() && fixed;
+            }
+        }
+        return fixed;
+    }
+
+
+    bool TexGuideGroupResource::editsFixed(const std::vector<IniResource*>& members, const RemapStats& stats) {
+        bool anyEdit = false;
+        for (const IniResource* member : members) {
+            if (const RemapTexEditResource* edit = dynamic_cast<const RemapTexEditResource*>(member)) {
+                anyEdit = true;
+                if (!edit->fixIsFixed(stats)) {
+                    return false;
+                }
+            }
+        }
+        return anyEdit;
+    }
+
+
+    bool TexGuideGroupResource::fixIsFixed(const RemapStats& stats) const {
+        return editsFixed(memberResources(), stats);
+    }
+
+
+    bool TexGuideGroupResource::editsExist(const std::vector<IniResource*>& members, const RemapStats& stats) {
+        for (const IniResource* member : members) {
+            if (const RemapTexEditResource* edit = dynamic_cast<const RemapTexEditResource*>(member)) {
+                if (!edit->fixExists(stats)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+
+    bool TexGuideGroupResource::fixExists(const RemapStats& stats) const {
+        return editsExist(memberResources(), stats);
+    }
+
+
+    bool TexGuideGroupResource::_fix() {
+        std::vector<BaseTexFilter*> raw;
+        for (const std::shared_ptr<BaseTexFilter>& filter : filters) {
+            raw.push_back(filter.get());
+        }
+        return fixGuided(memberResources(), guideType, raw);
     }
 }

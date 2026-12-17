@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="57" column="38" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="57" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="58" column="38" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="58" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ib_file_1ac4ed5afbc45d6968463a3b7b7474af30" prot="public" static="yes" mutable="no">
         <type>const std::size_t</type>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="62" column="38" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="62" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="63" column="38" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="63" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -66,12 +66,20 @@
 <para>The source file or bytes for the <computeroutput>.ib</computeroutput> file </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bytesPerIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The width of one index: <computeroutput>4</computeroutput> (<computeroutput>R32_UINT</computeroutput>) or <computeroutput>2</computeroutput> (<computeroutput>R16_UINT</computeroutput>, a 16-bit index buffer) </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="69" column="22" bodyfile="src/model/files/IbFile.cpp" bodystart="43" bodyend="44"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="71" column="22" bodyfile="src/model/files/IbFile.cpp" bodystart="48" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a3b8a7a130cc408af68512e34a20eaa13" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -86,7 +94,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="86" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="50" bodyend="57"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="89" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="55" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1afb7190fd3ca2553cf53578f028a63d3f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -104,7 +112,88 @@ The number of vertex indices in the file -- #VerticesPerTriangle times
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="95" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="59" bodyend="61"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="98" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="64" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1ab4a6017550fa30ba1a6d4e552ae5d384" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; long long &gt;</type>
+        <definition>std::vector&lt; long long &gt; AGRemapCore::IbFile::getIndices</definition>
+        <argsstring>() const</argsstring>
+        <name>getIndices</name>
+        <qualifiedname>AGRemapCore::IbFile::getIndices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Every vertex index in the file, in order -- the list a ``drawindexed = &lt;count&gt;, &lt;first&gt;, 0``
+addresses, with ``first`` counted in indices rather than triangles
+</verbatim></para>
+<para><simplesect kind="return"><para><ref refid="class_a_g_remap_core_1_1_ib_file_1afb7190fd3ca2553cf53578f028a63d3f" kindref="member">getIndexCount</ref> indices </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="109" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="68" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a25cd872c33f311a9f33a309a6d430c60" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
+        <definition>ByteVec AGRemapCore::IbFile::windingReversed</definition>
+        <argsstring>(std::size_t firstIndex, std::size_t indexCount) const</argsstring>
+        <name>windingReversed</name>
+        <qualifiedname>AGRemapCore::IbFile::windingReversed</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>firstIndex</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>indexCount</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The bytes of an index buffer holding one span of this file&apos;s indices with every
+triangle wound the other way -- the same vertices, presented to the rasterizer as their
+back faces :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Each triangle ``(a, b, c)`` of the span becomes ``(a, c, b)``. The span is laid out from
+index 0, so a draw of ``count, first`` into this file is ``count, first - firstIndex``
+into the result. Written at this file&apos;s own index width
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>firstIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index the span starts at </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>indexCount</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How many indices the span holds. A trailing part-triangle is left zero</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The bytes, &apos;indexCount&apos; indices long</para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the span runs past the end of the file </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="130" column="21" bodyfile="src/model/files/IbFile.cpp" bodystart="100" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a3d50a736fbdc1e8d7b3e7ed610801244" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -136,7 +225,7 @@ The number of vertex indices in the file -- #VerticesPerTriangle times
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="107" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="63" bodyend="74"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="182" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="122" bodyend="133"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1abec1ed566b1f76501edbbca6c8d4af15" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -176,7 +265,7 @@ vertex buffer&apos;s data uses
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="125" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="76" bodyend="82"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="200" column="25" bodyfile="src/model/files/IbFile.cpp" bodystart="135" bodyend="141"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a5827d7fff2e968a22ac8635162a198dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -219,7 +308,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="140" column="18" bodyfile="src/model/files/IbFile.cpp" bodystart="84" bodyend="86"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="215" column="18" bodyfile="src/model/files/IbFile.cpp" bodystart="143" bodyend="145"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a7dc30accc968ab52b7b9c5fd95889a47" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::string &amp;</type>
@@ -234,7 +323,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="152" column="31" bodyfile="src/model/files/BufFile.cpp" bodystart="47" bodyend="49"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="168" column="31" bodyfile="src/model/files/BufFile.cpp" bodystart="55" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a5f48e74d673d26f075b768f9b170f3c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -263,7 +352,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="159" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="51" bodyend="53"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="175" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="59" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ad9bca5bb68fedc9a5c0da63fed143187" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_buf_element_type" kindref="compound">BufElementType</ref> &gt; &gt; &amp;</type>
@@ -278,7 +367,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="164" column="31" bodyfile="src/model/files/BufFile.cpp" bodystart="55" bodyend="57"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="180" column="31" bodyfile="src/model/files/BufFile.cpp" bodystart="63" bodyend="65"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a47a4a59c3d6023e28723c0f01e7b7bcf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -307,7 +396,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="172" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="59" bodyend="81"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="188" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="67" bodyend="89"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ae241dd34e5b0f7458b49a593db5bceb2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -322,7 +411,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="177" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="83" bodyend="85"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="193" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="91" bodyend="93"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a9eca1f6a567736f0875fc8a095e49b5b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -337,7 +426,7 @@ handed straight in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="182" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="87" bodyend="97"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="198" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="95" bodyend="105"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a25f596e48fdb1a7dafa7cf6625ed60aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -375,7 +464,7 @@ Reads the bytes in the ``.buf`` file
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="196" column="21" bodyfile="src/model/files/BufFile.cpp" bodystart="99" bodyend="110"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="212" column="21" bodyfile="src/model/files/BufFile.cpp" bodystart="107" bodyend="118"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a2239d3c4b85012a406b295e5d05eafb2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1ac306cdc1e3702903f5c6f111b3c4ad8e" kindref="member">BufLineData</ref></type>
@@ -406,7 +495,7 @@ Reads the bytes in the ``.buf`` file
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="205" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="112" bodyend="135"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="221" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="120" bodyend="143"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a7d5816d7b34ae61edfad62a9e8517b51" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -437,7 +526,7 @@ Reads the bytes in the ``.buf`` file
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="214" column="21" bodyfile="src/model/files/BufFile.cpp" bodystart="137" bodyend="151"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="230" column="21" bodyfile="src/model/files/BufFile.cpp" bodystart="145" bodyend="159"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ae9bbb16291d8d66fb2a539e7bdc91665" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_buf_file_1aca11c4be23b51735a656669ad44da757" kindref="member">FixResult</ref></type>
@@ -482,7 +571,7 @@ Reads the bytes in the ``.buf`` file
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="225" column="23" bodyfile="src/model/files/BufFile.cpp" bodystart="153" bodyend="187"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="241" column="23" bodyfile="src/model/files/BufFile.cpp" bodystart="161" bodyend="195"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1aaa38226575e9cd1aaeb472c629804357" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::size_t &gt;</type>
@@ -544,7 +633,7 @@ until every line has been decided
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="262" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="189" bodyend="232"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="278" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="197" bodyend="240"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1aa857f880bf4351c25d06b90c119e69da" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_buf_file_1_1_buf_column_data" kindref="compound">BufColumnData</ref> &gt;</type>
@@ -576,7 +665,99 @@ sorts what it gets back
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="285" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="325" bodyend="392"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="301" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="333" bodyend="400"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ab0dd977ffd6cbf4acd8cc55954e747a4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::vector&lt; long long &gt; &gt;</type>
+        <definition>std::vector&lt; std::vector&lt; long long &gt; &gt; AGRemapCore::BufFile::rows</definition>
+        <argsstring>(const std::string &amp;elementKey, std::size_t width) const</argsstring>
+        <name>rows</name>
+        <qualifiedname>AGRemapCore::BufFile::rows</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>elementKey</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>width</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Every line&apos;s values for one element, as integers in line order -- ``out[line][i]`` is
+the element&apos;s ``i``-th data type :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The row-shaped counterpart to :cpp:func:`decodeAll`, for a caller that works a vertex
+at a time: a `blend`_ buffer&apos;s ids or weights, or an index buffer&apos;s triangles
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elementKey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The element to take, eg. :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_blend_file_1a16768dc301ccee51e87d8ed238802217" kindref="member">BlendFile::BlendIndicesKey</ref></computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How many data types of the element to keep per line. A line whose element has fewer is padded with zeros, and one with more is cut at &apos;width&apos;</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>One row of &apos;width&apos; values per line. Empty when the file has no such element </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="319" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="402" bodyend="426"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a39f716e111d0b19980c55395cca03dc6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt; double &gt; AGRemapCore::BufFile::column</definition>
+        <argsstring>(const std::string &amp;elementKey, std::size_t valueInd) const</argsstring>
+        <name>column</name>
+        <qualifiedname>AGRemapCore::BufFile::column</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>elementKey</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>valueInd</declname>
+        </param>
+        <briefdescription>
+<para>One data type of one element, as numbers in line order <ndash/> see <ref refid="class_a_g_remap_core_1_1_buf_file_1ab0dd977ffd6cbf4acd8cc55954e747a4" kindref="member">rows</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elementKey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The element to take </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>valueInd</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Which of the element&apos;s data types</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>One value per line. Empty when the file has no such column </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="329" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="428" bodyend="446"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ace8dc63cc1c9c8914be6c38a2488d47f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -628,7 +809,7 @@ source is skipped
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="311" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="394" bodyend="442"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="355" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="448" bodyend="496"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a7c915ab0ed85cd3e85087a0efe8437f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -704,7 +885,76 @@ appended to. A null source is skipped, and a source is allowed to be this file i
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="356" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="534" bodyend="599"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="400" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="642" bodyend="707"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a957bfb4ef4c7cd7d2a4ce62ef6425f63" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
+        <definition>ByteVec AGRemapCore::BufFile::restride</definition>
+        <argsstring>(const std::vector&lt; std::unique_ptr&lt; BufElementType &gt; &gt; &amp;toElements, const std::unordered_map&lt; std::string, std::string &gt; &amp;fillFrom={}) const</argsstring>
+        <name>restride</name>
+        <qualifiedname>AGRemapCore::BufFile::restride</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_buf_element_type" kindref="compound">BufElementType</ref> &gt; &gt; &amp;</type>
+          <declname>toElements</declname>
+        </param>
+        <param>
+          <type>const std::unordered_map&lt; std::string, std::string &gt; &amp;</type>
+          <declname>fillFrom</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+This file&apos;s lines rewritten in another layout -- another stride -- element by element
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Two skins of a character can read one buffer in different layouts: Miyabi&apos;s Body
+``Texcoord.buf`` is 24 bytes a vertex (``COLOR``, ``TEXCOORD0`` to ``TEXCOORD3``) where her
+skin&apos;s Dress reads 20 (no ``TEXCOORD3``). Each element of &apos;toElements&apos; is filled, line by
+line, from:
+
+#. this file&apos;s element of the same name, byte for byte;
+#. otherwise this file&apos;s element named by &apos;fillFrom&apos; for it (``TEXCOORD3`` from
+   ``TEXCOORD0``), byte for byte;
+#. otherwise zeros.
+
+An element of this file that &apos;toElements&apos; does not name is dropped. Nothing is decoded,
+so no value can be perturbed on the way
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>toElements</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout to write, in byte order </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fillFrom</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>For an element of &apos;toElements&apos; this file does not have, the name of this file&apos;s element to copy into it. <bold>Default</bold>: none</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The rewritten bytes, one line of &apos;toElements&apos; per line of this file</para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>BadBufData</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if an element copied across is not the same size on both sides </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="430" column="21" bodyfile="src/model/files/BufFile.cpp" bodystart="588" bodyend="639"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a7932596085360312bfd789ca6084105a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -751,7 +1001,7 @@ differs by the kind of buffer being dumped :raw-html:`&lt;br /&gt;` :raw-html:`&
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="382" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="601" bodyend="669"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="457" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="709" bodyend="777"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a73af1870c0837ad41b65100886559056" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -790,7 +1040,7 @@ opposed to the per-element form :cpp:func:`getDumpStr` produces for a vertex buf
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="399" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="671" bodyend="715"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="474" column="25" bodyfile="src/model/files/BufFile.cpp" bodystart="779" bodyend="823"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1a8f19682d8f4323ec5b363c4ef073eb2d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -848,7 +1098,7 @@ file works too: a header line is recognised by containing a ``:`` (every line of
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="443" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="928" bodyend="1000"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="518" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="1036" bodyend="1108"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ad4933bfa4601410cdbc01286655b5d31" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -899,7 +1149,7 @@ and re-reads from it, so the usual :cpp:func:`read` validation applies
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="467" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="1002" bodyend="1050"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="542" column="18" bodyfile="src/model/files/BufFile.cpp" bodystart="1110" bodyend="1158"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_binary_file_1a5a11fc978b1651a88646a252d122fdd8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="namespace_a_g_remap_core_1a3bb9610be39e6ccb1137d7935538a5a7" kindref="member">BinarySrc</ref> &amp;</type>
@@ -977,8 +1227,9 @@ and re-reads from it, so the usual :cpp:func:`read` validation applies
         <detaileddescription>
 <para><verbatim>embed:rst 
 How many bytes one index takes in a buffer declared with this ``format`` -- 2 for
-``DXGI_FORMAT_R16_UINT``, and 4 for ``DXGI_FORMAT_R32_UINT``, an absent format, or
-anything else, which is what every mod not saying otherwise uses
+``DXGI_FORMAT_R16_UINT`` (any 16-bit format, without regard to case), and 4 for
+``DXGI_FORMAT_R32_UINT``, an absent format, or anything else, which is what every mod not
+saying otherwise uses
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -993,7 +1244,204 @@ anything else, which is what every mod not saying otherwise uses
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="81" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="46" bodyend="48"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="84" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="51" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1aec4e259d08e92db91796d2feb9fa2838" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::pair&lt; std::size_t, std::size_t &gt;</type>
+        <definition>std::pair&lt; std::size_t, std::size_t &gt; AGRemapCore::IbFile::remapDrawRange</definition>
+        <argsstring>(std::size_t indexCount, std::size_t firstIndex, const std::vector&lt; std::size_t &gt; &amp;keptTriangleIds)</argsstring>
+        <name>remapDrawRange</name>
+        <qualifiedname>AGRemapCore::IbFile::remapDrawRange</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>indexCount</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>firstIndex</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::size_t &gt; &amp;</type>
+          <declname>keptTriangleIds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A draw range of an index buffer, moved onto a copy of it that keeps only some of its triangles
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+&apos;keptTriangleIds&apos; lists, ascending, the triangle of the ORIGINAL buffer at each place of the copy. The
+range&apos;s new first index is the number of kept triangles before it and its new count the number inside
+it, both times 3 -- so a range over removed triangles draws only what is left of it, and every range
+after a removed triangle moves down
+
+.. code-block:: ini
+
+   ; keptTriangleIds = [0, 1, 2, 5, 6, 7]: triangles 3 and 4 were removed
+   9, 0   ; -&gt; 9, 0
+   9, 9   ; -&gt; 3, 9   (only triangle 5 of 3..5 is kept)
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>indexCount</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How many indices the range holds </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>firstIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index the range starts at </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>keptTriangleIds</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The original triangle at each place of the copy, ascending</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The range in the copy, as <computeroutput>(index count, first index)</computeroutput> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="156" column="30" bodyfile="src/model/files/IbFile.cpp" bodystart="78" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ib_file_1a6c065722a25cccb0277d735f924af368" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::IbFile::bytesPerIndexOf</definition>
+        <argsstring>(const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;resourceKVPs)</argsstring>
+        <name>bytesPerIndexOf</name>
+        <qualifiedname>AGRemapCore::IbFile::bytesPerIndexOf</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+          <declname>resourceKVPs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+How many bytes each index of an index buffer takes, as its resource `section`_ declares it: its first
+``format``, as #bytesPerIndexOf(const std::string&amp;) reads it; 4 for a resource with no ``format``
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>resourceKVPs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>KVPs</computeroutput>_ of the index buffer&apos;s resource <computeroutput>section</computeroutput>_, eg. from :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_file_1a8cdc78d1e5ea1c64d735db1b1afcb849" kindref="member">IniFile::resourceKVPs</ref></computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The width of one index, in bytes </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="170" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="90" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_buf_file_1ac4a67dbaadac8fe6cc4f8003b11d3471" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::size_t &gt;</type>
+        <definition>std::optional&lt; std::size_t &gt; AGRemapCore::BufFile::linesOf</definition>
+        <argsstring>(const std::string &amp;path, std::size_t stride)</argsstring>
+        <name>linesOf</name>
+        <qualifiedname>AGRemapCore::BufFile::linesOf</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>stride</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+How many whole lines of &apos;stride&apos; bytes the file at &apos;path&apos; holds -- eg. a mesh&apos;s vertices, off its position
+buffer and the stride its resource section declares. ``std::nullopt`` when the file cannot be read or holds
+less than one line
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The file </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>stride</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The bytes of one line</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of lines </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="59" column="34" bodyfile="src/model/files/BufFile.cpp" bodystart="34" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_binary_file_1a9639b0dc9f148291422fbceec90fdd6b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::BinaryFile::write</definition>
+        <argsstring>(const std::string &amp;path, const ByteVec &amp;bytes)</argsstring>
+        <name>write</name>
+        <qualifiedname>AGRemapCore::BinaryFile::write</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref> &amp;</type>
+          <declname>bytes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Writes &apos;bytes&apos; to the file at &apos;path&apos;, replacing whatever the file held :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The folder the file goes in must already exist
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The file to write </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The bytes to write</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether every byte was written </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/BinaryFile.h" line="95" column="25" bodyfile="src/model/files/BinaryFile.cpp" bodystart="59" bodyend="67"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -1014,7 +1462,7 @@ anything else, which is what every mod not saying otherwise uses
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IbFile.h" line="143" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="26" bodyend="41"/>
+        <location file="include/AGRemapCore/model/files/IbFile.h" line="218" column="32" bodyfile="src/model/files/IbFile.cpp" bodystart="31" bodyend="46"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -1044,7 +1492,7 @@ and returns the (possibly modified) decoded data for the line
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="62" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="62" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="78" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_buf_file_1ab3cdfe8ef496dd44e0882e4fb1a2a7a2" prot="public" static="no">
         <type>std::function&lt; bool(const <ref refid="namespace_a_g_remap_core_1ac306cdc1e3702903f5c6f111b3c4ad8e" kindref="member">BufLineData</ref> &amp;)&gt;</type>
@@ -1066,7 +1514,7 @@ and returns whether that line survives
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="75" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="75" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="91" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="91" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_buf_file_1aca11c4be23b51735a656669ad44da757" prot="public" static="no">
         <type>std::variant&lt; std::string, <ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref> &gt;</type>
@@ -1084,7 +1532,7 @@ output file path was given) or the output file path that was written to (echoed 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="84" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="84" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="100" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="100" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_buf_file_1aaf2af92e66c98e4c78c57642d42487ea" prot="public" static="no">
         <type>std::variant&lt; std::vector&lt; long long &gt;, std::vector&lt; unsigned long long &gt;, std::vector&lt; double &gt; &gt;</type>
@@ -1109,7 +1557,7 @@ always yields ``long long``, an unsigned one ``unsigned long long`` and a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="100" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="100" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="116" column="13" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="116" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -1125,7 +1573,7 @@ always yields ``long long``, an unsigned one ``unsigned long long`` and a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="470" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="470" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="545" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="545" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_buf_file_1adf1c0236185dd52140d2844ba1bcff9e" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_buf_element_type" kindref="compound">BufElementType</ref> &gt; &gt;</type>
@@ -1139,7 +1587,7 @@ always yields ``long long``, an unsigned one ``unsigned long long`` and a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="471" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="471" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="546" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="546" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_buf_file_1a90cc6195110d6415184e903263fceab5" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1153,7 +1601,7 @@ always yields ``long long``, an unsigned one ``unsigned long long`` and a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="472" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="472" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="547" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="547" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_buf_file_1ae472031fa1c8c311b573659f0dd6f86b" prot="private" static="no" mutable="no">
         <type>std::size_t</type>
@@ -1168,7 +1616,7 @@ always yields ``long long``, an unsigned one ``unsigned long long`` and a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BufFile.h" line="473" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="473" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BufFile.h" line="548" column="25" bodyfile="include/AGRemapCore/model/files/BufFile.h" bodystart="548" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
@@ -1184,7 +1632,7 @@ always yields ``long long``, an unsigned one ``unsigned long long`` and a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BinaryFile.h" line="83" column="23" bodyfile="include/AGRemapCore/model/files/BinaryFile.h" bodystart="83" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BinaryFile.h" line="98" column="23" bodyfile="include/AGRemapCore/model/files/BinaryFile.h" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_binary_file_1a70d6840d6ff225a4fd844cc23ca595f5" prot="protected" static="no" mutable="no">
         <type><ref refid="namespace_a_g_remap_core_1a0c15e09be0f01e81c14b311179ab4b53" kindref="member">ByteVec</ref></type>
@@ -1198,7 +1646,7 @@ always yields ``long long``, an unsigned one ``unsigned long long`` and a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/BinaryFile.h" line="84" column="21" bodyfile="include/AGRemapCore/model/files/BinaryFile.h" bodystart="84" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/BinaryFile.h" line="99" column="21" bodyfile="include/AGRemapCore/model/files/BinaryFile.h" bodystart="99" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1260,7 +1708,7 @@ Used for handling ``.ib`` (index buffer) files :raw-html:`&lt;br /&gt;` :raw-htm
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/files/IbFile.h" line="51" column="5" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="51" bodyend="144"/>
+    <location file="include/AGRemapCore/model/files/IbFile.h" line="52" column="5" bodyfile="include/AGRemapCore/model/files/IbFile.h" bodystart="52" bodyend="219"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a7c915ab0ed85cd3e85087a0efe8437f3" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>append</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1a2bd5a0dea0d3721e3924febb7e916ed9" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>BinaryFile</name></member>
@@ -1269,7 +1717,9 @@ Used for handling ``.ib`` (index buffer) files :raw-html:`&lt;br /&gt;` :raw-htm
       <member refid="class_a_g_remap_core_1_1_buf_file_1a6c826bd22020a9cbef086086b9985583" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>BufFile</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1afaa7e4eb2d165e4bf26d5f9a7962b212" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>BufFile</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1ac15d40fa72b7aa4ca5907b582b032377" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>bytesPerIndexOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_ib_file_1a6c065722a25cccb0277d735f924af368" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>bytesPerIndexOf</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1ae472031fa1c8c311b573659f0dd6f86b" prot="private" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>bytesPerLine_</name></member>
+      <member refid="class_a_g_remap_core_1_1_buf_file_1a39f716e111d0b19980c55395cca03dc6" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>column</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1a70d6840d6ff225a4fd844cc23ca595f5" prot="protected" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>data_</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1aa857f880bf4351c25d06b90c119e69da" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>decodeAll</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a2239d3c4b85012a406b295e5d05eafb2" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>decodeLine</name></member>
@@ -1291,10 +1741,12 @@ Used for handling ``.ib`` (index buffer) files :raw-html:`&lt;br /&gt;` :raw-htm
       <member refid="class_a_g_remap_core_1_1_buf_file_1a7dc30accc968ab52b7b9c5fd95889a47" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>getFileType</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a73af1870c0837ad41b65100886559056" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>getFlatDumpStr</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1afb7190fd3ca2553cf53578f028a63d3f" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>getIndexCount</name></member>
+      <member refid="class_a_g_remap_core_1_1_ib_file_1ab4a6017550fa30ba1a6d4e552ae5d384" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>getIndices</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1a5a11fc978b1651a88646a252d122fdd8" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>getSrc</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1a3b8a7a130cc408af68512e34a20eaa13" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>getTriangleCount</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1a29d5e145961ea9cfa70833c5167d1e1b" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>IbFile</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a9eca1f6a567736f0875fc8a095e49b5b" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>isValid</name></member>
+      <member refid="class_a_g_remap_core_1_1_buf_file_1ac4a67dbaadac8fe6cc4f8003b11d3471" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>linesOf</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1a3d50a736fbdc1e8d7b3e7ed610801244" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>makeDumpHeader</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1ace8dc63cc1c9c8914be6c38a2488d47f" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>merge</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a214645b05957609578ef21adadad7489" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>operator=</name></member>
@@ -1303,12 +1755,17 @@ Used for handling ``.ib`` (index buffer) files :raw-html:`&lt;br /&gt;` :raw-htm
       <member refid="class_a_g_remap_core_1_1_buf_file_1a25f596e48fdb1a7dafa7cf6625ed60aa" prot="public" virt="virtual"><scope>AGRemapCore::IbFile</scope><name>read</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1a5827d7fff2e968a22ac8635162a198dd" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>readDumpStr</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a8f19682d8f4323ec5b363c4ef073eb2d" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>readFlatDumpStr</name></member>
+      <member refid="class_a_g_remap_core_1_1_ib_file_1aec4e259d08e92db91796d2feb9fa2838" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>remapDrawRange</name></member>
+      <member refid="class_a_g_remap_core_1_1_buf_file_1a957bfb4ef4c7cd7d2a4ce62ef6425f63" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>restride</name></member>
+      <member refid="class_a_g_remap_core_1_1_buf_file_1ab0dd977ffd6cbf4acd8cc55954e747a4" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>rows</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a47a4a59c3d6023e28723c0f01e7b7bcf" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>setElements</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a5f48e74d673d26f075b768f9b170f3c7" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>setFileType</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1aa02ddd15f95514374873a5fa2a41cca2" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>setSrc</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1a443bf8bb2ae564fc382a079ce73caac5" prot="protected" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>src_</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1a037aa612e0eb074f7e142ecaa753321c" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>TriangleBufElementKey</name></member>
       <member refid="class_a_g_remap_core_1_1_ib_file_1ac4ed5afbc45d6968463a3b7b7474af30" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>VerticesPerTriangle</name></member>
+      <member refid="class_a_g_remap_core_1_1_ib_file_1a25cd872c33f311a9f33a309a6d430c60" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>windingReversed</name></member>
+      <member refid="class_a_g_remap_core_1_1_binary_file_1a9639b0dc9f148291422fbceec90fdd6b" prot="public" virt="non-virtual"><scope>AGRemapCore::IbFile</scope><name>write</name></member>
       <member refid="class_a_g_remap_core_1_1_binary_file_1a403d1d7ed483dd886a78b36ee109dd6d" prot="public" virt="virtual"><scope>AGRemapCore::IbFile</scope><name>~BinaryFile</name></member>
       <member refid="class_a_g_remap_core_1_1_buf_file_1a47366cf42a59cadf7554c2360567e329" prot="public" virt="virtual"><scope>AGRemapCore::IbFile</scope><name>~BufFile</name></member>
     </listofallmembers>

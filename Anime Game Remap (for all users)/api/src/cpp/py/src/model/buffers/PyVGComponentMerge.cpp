@@ -60,13 +60,27 @@ name: :class:`str`
 remap: Union[:class:`VGRemap`, Dict[:class:`int`, :class:`int`]]
     This component's vertex group (source index) to the target's bone. Each component has a row of
     its OWN, which is the whole reason the components cannot be remapped together
+
+splitGroups: Optional[Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]]
+    See :attr:`splitGroups`. If ``None``, no group is shared :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
     )doc")
-        .def(py::init([](const std::string &name, const py::object &remap) {
-            return vgMergeComponentSpecFromPy(name, remap);
-        }), py::arg("name"), py::arg("remap") = py::none())
+        .def(py::init([](const std::string &name, const py::object &remap, const py::object &splitGroups) {
+            AGRC::VGMergeComponentSpec spec = vgMergeComponentSpecFromPy(name, remap);
+            if (!splitGroups.is_none()) {
+                spec.splitGroups = splitGroups.cast<decltype(spec.splitGroups)>();
+            }
+            return spec;
+        }), py::arg("name"), py::arg("remap") = py::none(), py::arg("splitGroups") = py::none())
         .def_readwrite("name", &AGRC::VGMergeComponentSpec::name, py::doc(":class:`str`: The component's name"))
         .def_readwrite("remap", &AGRC::VGMergeComponentSpec::remap,
-                       py::doc(":class:`VGRemap`: This component's vertex group to the target's bone"));
+                       py::doc(":class:`VGRemap`: This component's vertex group to the target's bone"))
+        .def_readwrite("splitGroups", &AGRC::VGMergeComponentSpec::splitGroups, py::doc(
+            "Dict[:class:`int`, List[Tuple[:class:`int`, :class:`float`]]]: SHARED groups: a source group of this component whose "
+            "weight is spread over several TARGET bones, ``{source group: [(target bone, share), ...]}``, in place of :attr:`remap`'s "
+            "one bone -- the merge counterpart of :attr:`VGComponentSpec.splitGroups`. Each influence on such a group becomes one per "
+            "bone of the share, equal bones merged and the 4 largest kept, renormalised. Empty by default"));
 
     py::class_<AGRC::VGComponentMergeStats>(m, "VGComponentMergeStats", R"doc(
 Counts worth reporting about a merge

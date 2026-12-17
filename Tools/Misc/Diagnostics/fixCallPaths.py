@@ -55,58 +55,87 @@ Marker = "Remap ---"
 worst = []
 sections = 0
 files = 0
+RunCall = re.compile(r"^run\s*=\s*(.+)$", re.IGNORECASE)
+MaxDepth = 16
 
 
-def worstPath(block):
-    """Yields (section name, calls on the worst path since the last rebinding)."""
-    name, top, chains, chain, high = None, 0, [], None, 0
-
-    def closeChain():
-        nonlocal chain
-        if (chain is not None):
-            chains.append(max(chain))
-            chain = None
-
-    def mark():
-        """The running worst, kept because a rebinding clears the counters after it."""
-        nonlocal high
-        high = max(high, top + sum(chains) + (max(chain) if chain else 0))
-
-    # The sentinel must MATCH Section -- "[]" does not (the pattern needs a name), which silently
-    # dropped the last section of every file and so passed a single-section test case outright.
-    for line in block.splitlines() + ["[end of block]"]:
-        s = line.strip()
+def sectionsOf(text):
+    """Every section of a file, by its name in lower case (3DMigoto's lookup): its lines"""
+    found, name = {}, None
+    for line in text.splitlines():
+        s = line.split(";", 1)[0].strip() if not line.strip().startswith(";") else ""
         match = Section.match(s)
         if (match is not None):
-            closeChain()
-            mark()
-            if (name is not None and name.lower().startswith("textureoverride")):
-                yield name, high
-            name, top, chains, chain, high = match.group(1), 0, [], None, 0
-            continue
+            name = match.group(1).strip().lower()
+            found.setdefault(name, [])
+        elif (name is not None and s):
+            found[name].append(s)
+    return found
 
-        low = s.lower()
-        if (low.startswith("if ")):
-            closeChain()
-            chain = [0]                                # a new independent block
-        elif (low.startswith("else if ") or low.startswith("elif ") or low == "else"):
-            if (chain is not None):
-                chain.append(0)                        # another BRANCH of the same chain
-        elif (low == "endif"):
-            closeChain()
-        elif (Binding.match(s)):
-            # A new binding generation: everything before it can no longer be undone by a later
-            # call, so bank the worst so far and start counting again.
-            mark()
-            if (chain is not None):
-                chain[-1] = 0
+
+def worstOf(lines, known, depth = 0, seen = ()):
+    """The most fix-library calls any path through 'lines' makes over one set of bindings, FOLLOWING ``run =`` into the
+    command lists of the same file -- a call inside a list the section runs counts on the section's path. Each path is
+    a count since its last ``ps-t`` binding; an ``if`` / ``else if`` / ``else`` chain is exclusive, independent blocks
+    stack, and a chain with no ``else`` may also run none of its branches"""
+    high = 0
+
+    def run(lines, states, depth, seen):
+        nonlocal high
+        i = 0
+        while i < len(lines):
+            s = lines[i]
+            low = s.lower()
+            if low.startswith("if "):
+                # the chain: its branches up to the matching endif
+                branches, current, nest, j, hasElse = [], [], 0, i + 1, False
+                while j < len(lines):
+                    l = lines[j].lower()
+                    if l.startswith("if "):
+                        nest += 1
+                    elif l == "endif":
+                        if nest == 0:
+                            break
+                        nest -= 1
+                    elif nest == 0 and (l.startswith("else if ") or l.startswith("elif ") or l == "else"):
+                        branches.append(current)
+                        current = []
+                        hasElse = hasElse or l == "else"
+                        j += 1
+                        continue
+                    current.append(lines[j])
+                    j += 1
+                branches.append(current)
+                after = set() if hasElse else set(states)
+                for branch in branches:
+                    after |= run(branch, set(states), depth, seen)
+                states, i = after, j + 1
+                continue
+            if low == "endif" or low.startswith("else"):
+                i += 1                                   # a stray one: 3DMigoto ignores it
+                continue
+            if Binding.match(s):
+                states = {0}
+            elif FixCall.match(s):
+                states = {n + 1 for n in states}
+                high = max([high] + list(states))
             else:
-                top, chains = 0, []
-        elif (FixCall.match(s)):
-            if (chain is not None):
-                chain[-1] += 1
-            else:
-                top += 1
+                called = RunCall.match(s)
+                name = called.group(1).strip().lower() if called else None
+                if name is not None and name in known and name not in seen and depth < MaxDepth:
+                    states = run(known[name], states, depth + 1, seen + (name,))
+            i += 1
+        return states
+
+    run(lines, {0}, depth, seen)
+    return high
+
+
+def worstPath(block, known):
+    """Yields (section name, calls on the worst path since the last rebinding) for each remapped TextureOverride"""
+    for name, lines in sectionsOf(block).items():
+        if name.startswith("textureoverride"):
+            yield name, worstOf(lines, known)
 
 
 for target in sys.argv[1:]:
@@ -126,7 +155,8 @@ for target in sys.argv[1:]:
                 continue
             files += 1
 
-            for name, calls in worstPath(text.replace("\r\n", "\n").split(Marker, 1)[1]):
+            text = text.replace("\r\n", "\n")
+            for name, calls in worstPath(text.split(Marker, 1)[1], sectionsOf(text)):
                 sections += 1
                 if (calls > 1):
                     worst.append((os.path.relpath(path, target), name, calls))

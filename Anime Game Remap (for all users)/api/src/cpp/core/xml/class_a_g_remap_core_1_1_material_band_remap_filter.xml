@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="68" column="13" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="68" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="71" column="13" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="71" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -36,7 +36,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="146" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="146" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="153" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="153" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_material_band_remap_filter_1a26c9608f7ff0fe72fcf743ee1550df10" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -51,14 +51,56 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="151" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="151" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="158" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_material_band_remap_filter_1abfed13bd6aa3f065bacf606b1e1ead02" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::MaterialBandRemapFilter::channel</definition>
+        <argsstring></argsstring>
+        <name>channel</name>
+        <qualifiedname>AGRemapCore::MaterialBandRemapFilter::channel</qualifiedname>
+        <initializer>= 3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The channel of the light map that holds the band, ``0`` (red) to ``3`` (alpha). GI keeps
+its band in the alpha, ZZZ in the red. The other three channels are never touched, and
+a channel past ``3`` makes the filter a no-op
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="173" column="25" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="173" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_material_band_remap_filter_1ada6d4945a0f787cf66ec3476bc390a22" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::MaterialBandRemapFilter::passUnguided</definition>
+        <argsstring></argsstring>
+        <name>passUnguided</name>
+        <qualifiedname>AGRemapCore::MaterialBandRemapFilter::passUnguided</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether a GATED move applies where there is no diffuse to read -- no #diffusePath, a file that
+cannot be read, or a pixel past its edge. ``true``: the gate passes, the band legend being the
+better guess. ``false``: the move does not apply there and the pixel keeps the mod&apos;s band, so a
+light map whose guide did not land (a failed download, or downloads off) is never edited
+blind. A move with no gate applies either way
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="185" column="18" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="185" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_material_band_remap_filter_1aca63e1bc2ecd93df9a1dca7fbf9f553a" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_material_band_remap_filter_1a7f8024121a3497c007246e17b192a742" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>AGRemapCore::MaterialBandRemapFilter::MaterialBandRemapFilter</definition>
-        <argsstring>(std::vector&lt; Band &gt; bands={}, std::string diffusePath=&quot;&quot;)</argsstring>
+        <argsstring>(std::vector&lt; Band &gt; bands={}, std::string diffusePath=&quot;&quot;, std::size_t channel=3, bool passUnguided=true)</argsstring>
         <name>MaterialBandRemapFilter</name>
         <qualifiedname>AGRemapCore::MaterialBandRemapFilter::MaterialBandRemapFilter</qualifiedname>
         <param>
@@ -70,6 +112,16 @@
           <type>std::string</type>
           <declname>diffusePath</declname>
           <defval>&quot;&quot;</defval>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>channel</declname>
+          <defval>3</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>passUnguided</declname>
+          <defval>true</defval>
         </param>
         <briefdescription>
 <para>Constructs a new material band remap filter. </para>
@@ -91,12 +143,48 @@
 <para>The diffuse to read the gates against. If this names no readable file, every gate passes </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The channel holding the band <ndash/> see <ref refid="class_a_g_remap_core_1_1_material_band_remap_filter_1abfed13bd6aa3f065bacf606b1e1ead02" kindref="member">channel</ref>. <bold>Default</bold>: <computeroutput>3</computeroutput> (alpha) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>passUnguided</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether a gated move applies where there is no diffuse to read <ndash/> see <ref refid="class_a_g_remap_core_1_1_material_band_remap_filter_1ada6d4945a0f787cf66ec3476bc390a22" kindref="member">passUnguided</ref>. <bold>Default</bold>: <computeroutput>true</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="141" column="22" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="31" bodyend="32"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="147" column="22" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="31" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_material_band_remap_filter_1a8d636a0775a290025d79fce3cdc05d7a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::MaterialBandRemapFilter::setGuide</definition>
+        <argsstring>(const std::string &amp;path) override</argsstring>
+        <name>setGuide</name>
+        <qualifiedname>AGRemapCore::MaterialBandRemapFilter::setGuide</qualifiedname>
+        <reimplements refid="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1">setGuide</reimplements>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>The guide is the diffuse the bands are gated by: sets <ref refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a26c9608f7ff0fe72fcf743ee1550df10" kindref="member">diffusePath</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="163" column="18" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="163" bodyend="163"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_material_band_remap_filter_1a90ba658b7f2e6fd5f24ecc0f60925f20" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -127,7 +215,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="153" column="18" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="47" bodyend="126"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="187" column="18" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="48" bodyend="127"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -156,7 +244,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="36" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="38" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -217,7 +305,7 @@ eye sclera are the same colour, so this deliberately does not try to separate th
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="169" column="25" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="35" bodyend="37"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="203" column="25" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="36" bodyend="38"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_material_band_remap_filter_1abe25107d45ae8fb599c0206157e83c16" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -272,17 +360,22 @@ Whether a colour looks like WHITE FUR -- bright, and close to grey
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="181" column="25" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="40" bodyend="44"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="215" column="25" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="41" bodyend="45"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_material_band_remap_filter_1ace0098cad5445b882f530134e0da4806" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_material_band_remap_filter_1a57d136d2cf1cb754bd5554d12bc79ccc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_tex_editor_1a81755987b8dddf6b962bc89ede342f01" kindref="member">TexEditor::Filter</ref>(const std::string &amp;)&gt;</type>
         <definition>std::function&lt; TexEditor::Filter(const std::string &amp;)&gt; AGRemapCore::MaterialBandRemapFilter::lightMapEdit</definition>
-        <argsstring>(std::vector&lt; Band &gt; bands)</argsstring>
+        <argsstring>(std::vector&lt; Band &gt; bands, std::size_t channel=3)</argsstring>
         <name>lightMapEdit</name>
         <qualifiedname>AGRemapCore::MaterialBandRemapFilter::lightMapEdit</qualifiedname>
         <param>
           <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band" kindref="compound">Band</ref> &gt;</type>
           <declname>bands</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>channel</declname>
+          <defval>3</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -303,12 +396,20 @@ hand-written closure per direction
 <para>The moves to apply </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The channel holding the band <ndash/> see <ref refid="class_a_g_remap_core_1_1_material_band_remap_filter_1abfed13bd6aa3f065bacf606b1e1ead02" kindref="member">channel</ref>. <bold>Default</bold>: <computeroutput>3</computeroutput> (alpha) </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="196" column="34" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="129" bodyend="135"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="231" column="34" bodyfile="src/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.cpp" bodystart="130" bodyend="136"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -343,7 +444,9 @@ conditioned on the DIFFUSE underneath each pixel :raw-html:`&lt;br /&gt;` :raw-h
 
 Where the light map and the diffuse differ in size the diffuse is sampled nearest-neighbour,
 and **a diffuse that is absent or cannot be read makes every gate PASS** -- the band legend is
-the better of the two guesses when there is nothing to check against
+the better of the two guesses when there is nothing to check against -- unless #passUnguided is
+off, when a gated move applies only where its diffuse is read, and the rest of the light map stays
+as the mod ships it
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
@@ -370,14 +473,17 @@ the better of the two guesses when there is nothing to check against
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="61" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="61" bodyend="197"/>
+    <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" line="64" column="5" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h" bodystart="64" bodyend="232"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1aabff524bb62e40de3acc8bd84bed5bdc" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>bands</name></member>
+      <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1abfed13bd6aa3f065bacf606b1e1ead02" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>channel</name></member>
       <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1ab298bcc5ff66159283b3f5b362b715a5" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>ColourPredicate</name></member>
       <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a26c9608f7ff0fe72fcf743ee1550df10" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>diffusePath</name></member>
-      <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1ace0098cad5445b882f530134e0da4806" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>lightMapEdit</name></member>
-      <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1aca63e1bc2ecd93df9a1dca7fbf9f553a" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>MaterialBandRemapFilter</name></member>
+      <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a57d136d2cf1cb754bd5554d12bc79ccc" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>lightMapEdit</name></member>
+      <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a7f8024121a3497c007246e17b192a742" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>MaterialBandRemapFilter</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>operator()</name></member>
+      <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1ada6d4945a0f787cf66ec3476bc390a22" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>passUnguided</name></member>
+      <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a8d636a0775a290025d79fce3cdc05d7a" prot="public" virt="virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>setGuide</name></member>
       <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1aefba7cbb83a817741c885edabf4f82f5" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>skinColoured</name></member>
       <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a90ba658b7f2e6fd5f24ecc0f60925f20" prot="public" virt="virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>transform</name></member>
       <member refid="class_a_g_remap_core_1_1_material_band_remap_filter_1abe25107d45ae8fb599c0206157e83c16" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialBandRemapFilter</scope><name>whiteFurColoured</name></member>

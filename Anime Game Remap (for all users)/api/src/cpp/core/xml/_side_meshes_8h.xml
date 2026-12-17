@@ -7,8 +7,6 @@
     <includes local="no">vector</includes>
     <includes refid="_hashes_8h" local="yes">AGRemapCore/model/assets/Hashes.h</includes>
     <includes refid="_version_8h" local="yes">AGRemapCore/model/Version.h</includes>
-    <includedby refid="_g_i_m_i_component_fixer_8cpp" local="yes">src/data/IniFixData/GIMIComponentFixer.cpp</includedby>
-    <includedby refid="_g_i_m_i_merge_fixer_8cpp" local="yes">src/data/IniFixData/GIMIMergeFixer.cpp</includedby>
     <includedby refid="_side_meshes_8cpp" local="yes">src/data/IniFixData/SideMeshes.cpp</includedby>
     <incdepgraph>
       <node id="1">
@@ -28,17 +26,17 @@
       <node id="12">
         <label>AGRemapCore/model/Version.h</label>
         <link refid="_version_8h"/>
-        <childnode refid="8" relation="include">
+        <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="9" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
@@ -50,21 +48,23 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
       <node id="14">
         <label>AGRemapCore/model/assets/ModDictAssets.h</label>
         <link refid="_mod_dict_assets_8h"/>
-        <childnode refid="8" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -77,22 +77,22 @@
         <childnode refid="16" relation="include">
         </childnode>
       </node>
-      <node id="7">
+      <node id="8">
         <label>AGRemapCore/model/assets/ModMappedAssets.h</label>
         <link refid="_mod_mapped_assets_8h"/>
-        <childnode refid="8" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="10" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
@@ -117,19 +117,19 @@
       <node id="17">
         <label>ModMappedAssets.tpp</label>
       </node>
-      <node id="8">
+      <node id="9">
         <label>cstddef</label>
       </node>
       <node id="13">
         <label>cstdint</label>
       </node>
-      <node id="9">
+      <node id="10">
         <label>functional</label>
       </node>
       <node id="2">
         <label>optional</label>
       </node>
-      <node id="10">
+      <node id="11">
         <label>stdexcept</label>
       </node>
       <node id="3">
@@ -138,7 +138,7 @@
       <node id="6">
         <label>unordered_map</label>
       </node>
-      <node id="11">
+      <node id="7">
         <label>utility</label>
       </node>
       <node id="4">
@@ -151,20 +151,8 @@
         <link refid="_side_meshes_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/GIMIComponentFixer.cpp</label>
-        <link refid="_g_i_m_i_component_fixer_8cpp"/>
-      </node>
-      <node id="3">
-        <label>src/data/IniFixData/GIMIMergeFixer.cpp</label>
-        <link refid="_g_i_m_i_merge_fixer_8cpp"/>
-      </node>
-      <node id="4">
         <label>src/data/IniFixData/SideMeshes.cpp</label>
         <link refid="_side_meshes_8cpp"/>
       </node>

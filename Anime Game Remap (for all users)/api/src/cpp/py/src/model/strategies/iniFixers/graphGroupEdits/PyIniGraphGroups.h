@@ -40,7 +40,7 @@ namespace AGRC = AGRemapCore;
  :cpp:class:`AGRemapCore::IIniGraphGroups`; this is the implementation that lets those algorithms
  run directly against real `Python`_ objects, with **no conversion at the boundary**. That matters:
  ``IniGraphGroup.graphs`` is a genuine `Python`_ ``dict`` whose *reference* semantics real call
- sites depend on (``GIMIParser.py`` reads ``graphGroups[0].graphs`` back out expecting the same
+ sites depend on (``MigotoParser.py`` reads ``graphGroups[0].graphs`` back out expecting the same
  object), and the graphs inside it are real ``IniSectionGraph`` `Python`_ objects carrying their own
  keep-alive bookkeeping. Copying either into a C++ container and back would silently break both.
  @endrst
@@ -58,6 +58,45 @@ class PyIniGraphGroups: public AGRC::IIniGraphGroups<std::string, std::string> {
          * @param graphGroups The list to operate on -- **borrowed**, and mutated in place
          */
         explicit PyIniGraphGroups(py::list graphGroups);
+
+        /**
+         * @brief
+         @rst
+         Hands the graphs in this view's keeping to the keeper of the current #KeepScope, if there is one
+         @endrst
+         */
+        ~PyIniGraphGroups() override;
+
+        /**
+         * @brief
+         @rst
+         While one is alive, a view that ends hands the graphs left in its keeping -- the ones #removeGraph,
+         #deepcopyGraph, #createGraph and #adopt took over -- to 'keeper' rather than dropping them
+         :raw-html:`<br />` :raw-html:`<br />`
+
+         A view lasts one call of one edit, but :cpp:class:`AGRemapCore::IIniGraphGroups` promises that the graphs it
+         hands out stay valid as long as the groups do: a later edit, or a graph that borrows their `sections`_, may
+         still point into one. A parser or a fixer holds a scope over a keeper of its own while it runs its edits and
+         empties it when it is cleared, so those graphs live as long as they do on the C++ path. Scopes nest: the
+         innermost keeper is the current one
+         @endrst
+         */
+        class KeepScope {
+            public:
+                /**
+                 * @brief Makes 'keeper' the current keeper, until this scope ends
+                 *
+                 * @param keeper The list the graphs are handed to. It must outlive this scope
+                 */
+                explicit KeepScope(py::list& keeper);
+                ~KeepScope();
+
+                KeepScope(const KeepScope&) = delete;
+                KeepScope& operator=(const KeepScope&) = delete;
+
+            private:
+                py::list* previous_;
+        };
 
         /**
          * @brief The list this view operates on -- the same object the caller passed in
@@ -112,7 +151,7 @@ class PyIniGraphGroups: public AGRC::IIniGraphGroups<std::string, std::string> {
 
          Breaks :cpp:class:`AGRemapCore::IIniGraphGroups`'s "every pointer stays valid" promise for
          exactly those graphs, so call it only once nothing holds a ``Graph*`` from this view any
-         more (``PyGIMIParser::clear`` is the one caller). A graph `Python`_ still references
+         more (``PyMigotoParser::clear`` is the one caller). A graph `Python`_ still references
          elsewhere lives on through that reference
 
          .. warning::
@@ -141,6 +180,18 @@ class PyIniGraphGroups: public AGRC::IIniGraphGroups<std::string, std::string> {
          */
         static ModObj modObjFromPy(const py::handle& key);
 
+        /**
+         * @brief Several mod objects from Python: ``None`` (none), one ``(component, object)`` tuple, or a list of them
+         * @param objs The Python value
+         */
+        static std::vector<ModObj> modObjsFromPy(const py::handle& objs);
+
+        /**
+         * @brief The inverse of #modObjsFromPy: ``None`` for none, else a list of tuples
+         * @param objs The mod objects
+         */
+        static py::object modObjsToPy(const std::vector<ModObj>& objs);
+
     private:
         py::list graphGroups_;
 
@@ -155,6 +206,9 @@ class PyIniGraphGroups: public AGRC::IIniGraphGroups<std::string, std::string> {
         // deepcopyGraph/createGraph result, or one taken back out by removeGraph. Keeps
         // IIniGraphGroups's "every pointer stays valid for this object's lifetime" promise.
         py::list ownedGraphs_;
+
+        // The keeper of the innermost KeepScope alive, or nullptr
+        static inline thread_local py::list* keeper_ = nullptr;
 
         py::object group(std::size_t groupInd) const;
         py::dict groupGraphs(std::size_t groupInd) const;

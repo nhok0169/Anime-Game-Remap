@@ -1,4 +1,7 @@
+import os
+import shutil
 import sys
+import tempfile
 
 from .baseUnitTest import BaseUnitTest
 from ..src.Config import Configs
@@ -126,6 +129,98 @@ class GIMISectionClassifierTest(BaseUnitTest):
                                      self._colouring({"hash": [(0, self._IB_HASH)],
                                                       "match_first_index": [(1, self._HEAD_INDEX)]}))
         self.compareList(result, [("", "head")])
+
+    # =========================== a literal match_first_index ===========================
+
+    def test_classify_literalIndex_matchedToItsModObj(self):
+        classifier = FRB.GIMISectionClassifier({"ib": ("Body", "ib")}, self._makeHashes(),
+                                               literalIndexToModObj = {("Body", "ib"): {"0": ("Body", "A"), "53631": ("Body", "B")}})
+        result = classifier.classify("SomeSection", None,
+                                     self._colouring({"hash": [(0, self._IB_HASH)], "match_first_index": [(1, "53631")]}))
+        self.compareList(result, [("Body", "B")])
+
+    def test_classify_literalIndexUnknown_fallsBackToTheHashOnlyModObj(self):
+        classifier = FRB.GIMISectionClassifier({"ib": ("Body", "ib")}, self._makeHashes(),
+                                               literalIndexToModObj = {("Body", "ib"): {"0": ("Body", "A")}})
+        result = classifier.classify("SomeSection", None,
+                                     self._colouring({"hash": [(0, self._IB_HASH)], "match_first_index": [(1, "999")]}))
+        self.compareList(result, [("Body", "ib")])
+
+    def test_identityOf_literalIndex_isTheHashAndThatIndex(self):
+        classifier = FRB.GIMISectionClassifier({"ib": ("Body", "ib")}, self._makeHashes(), version = self._VERSION,
+                                               literalIndexToModObj = {("Body", "ib"): {"53631": ("Body", "B")}})
+        self.compareList(classifier.identityOf(("Body", "B"), self._NAME), [("hash", self._IB_HASH), ("match_first_index", "53631")])
+
+    # =========================== objects per mod type ===========================
+
+    def _makeTwoTypeHashes(self):
+        hashes = FRB.Hashes()
+        hashes.addRepoRows({self._VERSION: {"skinBody": {"ib": "body-ib", "position_vb": "body-pos"},
+                                            "skinEye": {"ib": "eye-ib"}}})
+        return hashes
+
+    def _makeTwoTypeClassifier(self):
+        return FRB.GIMISectionClassifier({}, self._makeTwoTypeHashes(), version = self._VERSION,
+                                         modTypeHashKeyToModObj = {"skinBody": {"ib": ("Body", "ib"), "position_vb": ("Body", "position")},
+                                                                   "skinEye": {"ib": ("Eye", "ib")}},
+                                         literalIndexToModObj = {("Body", "ib"): {"0": ("Body", "A")}, ("Eye", "ib"): {"0": ("Eye", "A")}})
+
+    def test_classify_perModType_eachTypesIbIsItsOwnObject(self):
+        classifier = self._makeTwoTypeClassifier()
+        result = lambda h: classifier.classify("S", None, self._colouring({"hash": [(0, h)], "match_first_index": [(1, "0")]}))
+        self.compareList(result("body-ib"), [("Body", "A")])
+        self.compareList(result("eye-ib"), [("Eye", "A")])
+
+    def test_identityOf_perModType_readsTheObjectsOwnRows(self):
+        classifier = self._makeTwoTypeClassifier()
+        self.compareList(classifier.identityOf(("Eye", "A")), [("hash", "eye-ib"), ("match_first_index", "0")])
+        self.compareList(classifier.identityOf(("Body", "position")), [("hash", "body-pos")])
+
+    def test_hashOnlyModObj_theObjectAHashIdentifiesAlone(self):
+        classifier = self._makeTwoTypeClassifier()
+        self.assertEqual(tuple(classifier.hashOnlyModObj("body-pos")), ("Body", "position"))
+        self.assertIsNone(classifier.hashOnlyModObj("unknown"))
+
+    def test_bindsBuffer_aSectionOfTheObjectsHashBindingTheRegister(self):
+        classifier = self._makeTwoTypeClassifier()
+        binds = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\nrun = CommandListPosition\n\n"
+                                  "[CommandListPosition]\nvb0 = ResourcePosition\n")
+        watches = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\n$active = 1\n")
+        other = FRB.IniFile(txt = "[TextureOverrideEye]\nhash = eye-ib\nvb0 = ResourcePosition\n")
+        self.assertTrue(classifier.bindsBuffer(binds, "position", "vb0"))
+        self.assertFalse(classifier.bindsBuffer(watches, "position", "vb0"))
+        self.assertFalse(classifier.bindsBuffer(other, "position", "vb0"))
+
+    def test_bindsPosition_isBindsBufferOfThePositionAtVb0(self):
+        classifier = self._makeTwoTypeClassifier()
+        binds = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\nvb0 = ResourcePosition\n")
+        other = FRB.IniFile(txt = "[TextureOverrideBodyPosition]\nhash = body-pos\nvb1 = ResourcePosition\n")
+        self.assertTrue(classifier.bindsPosition(binds))
+        self.assertFalse(classifier.bindsPosition(other))
+
+    def test_linkedBindsPosition_aLinkedFileBindsThePosition(self):
+        classifier = self._makeTwoTypeClassifier()
+        root = tempfile.mkdtemp(prefix = "AGRemapLinkedPosition")
+        try:
+            # linked: both name Position.buf; only the mesh file binds it
+            files = {"mesh.ini": "[TextureOverrideBodyPosition]\nhash = body-pos\nvb0 = ResourcePosition\n\n"
+                                 "[ResourcePosition]\nfilename = Position.buf\n",
+                     "side.ini": "[ResourcePosition]\nfilename = Position.buf\n"}
+            state = FRB.IniSharedState()
+            for name, text in files.items():
+                with open(os.path.join(root, name), "w", encoding = "utf-8") as f:
+                    f.write(text)
+                state.add(os.path.join(root, name))
+
+            side = FRB.IniFile(os.path.join(root, "side.ini"))
+            mesh = FRB.IniFile(os.path.join(root, "mesh.ini"))
+            self.assertFalse(classifier.linkedBindsPosition(side))      # no shared state: no linked files
+            side.sharedState = state
+            mesh.sharedState = state
+            self.assertTrue(classifier.linkedBindsPosition(side))
+            self.assertFalse(classifier.linkedBindsPosition(mesh))      # its one linked file binds nothing
+        finally:
+            shutil.rmtree(root, ignore_errors = True)
 
     def test_classify_indexOutOfTheHashsWindow_isIgnored(self):
         # The match_first_index sits *before* the hash it would otherwise qualify, so it belongs to

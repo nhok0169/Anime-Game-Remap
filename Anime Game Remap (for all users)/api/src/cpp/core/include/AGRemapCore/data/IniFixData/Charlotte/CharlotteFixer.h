@@ -26,9 +26,8 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      CharlotteHurlock (6.7) is a ``Body``, a ``Bangs``, an ``Eyes`` and a ``Camera``. Charlotte is
-     fixed by TWO fixers, onto the ``Body`` and the ``Eyes``, built from one
-     :cpp:class:`GIMIComponentFixerConfig` -- see :cpp:func:`makeGIMIComponentFixer` for the shape
-     and ``data/IniFixData/Charlotte/CharlotteFixer.cpp`` for Charlotte's own choices. Pair it with
+     fixed onto the ``Body`` and the ``Eyes`` by ONE fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table
+     with :cpp:member:`GIMIClassicFixer::Table::splitInto` -- see ``data/IniFixData/Charlotte/CharlotteFixer.cpp`` for Charlotte's own choices. Pair it with
      :cpp:class:`CharlotteParser`
      @endrst
      */
@@ -38,14 +37,9 @@ namespace AGRemapCore {
             CharlotteFixer() = delete;
 
             /**
-             * @brief The fixer onto CharlotteHurlock's ``Body`` -- what :cpp:func:`IniFixBuilderFuncs::charlotteHurlockBody6_7` returns
+             * @brief The fixer onto CharlotteHurlock -- what :cpp:func:`IniFixBuilderFuncs::charlotteHurlock6_7` returns
              */
-            static IniFixBuilder::Factory body6_7();
-
-            /**
-             * @brief The fixer onto CharlotteHurlock's ``Eyes`` -- what :cpp:func:`IniFixBuilderFuncs::charlotteHurlockEyes6_7` returns
-             */
-            static IniFixBuilder::Factory eyes6_7();
+            static IniFixBuilder::Factory charlotteHurlock6_7();
     };
 }
 

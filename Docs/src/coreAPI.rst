@@ -27,8 +27,8 @@ Where to start
 - **How a character's mods are read and remapped**: a parser (:cpp:class:`AGRemapCore::BaseIniParser`, see
   `Ini Parsers`_), a fixer (:cpp:class:`AGRemapCore::BaseIniFixer`, see `Ini Fixers`_) and a remover
   (:cpp:class:`AGRemapCore::BaseIniRemover`, see `Ini Removers`_), chosen per mod type by the builders under
-  `Ini Builders`_. Most characters' fixers are made by one of the ``make...Fixer`` factories from a config
-  struct such as :cpp:struct:`AGRemapCore::GIMICharFixerConfig`, and :cpp:class:`AGRemapCore::StrategyOverrides`
+  `Ini Builders`_. A classic GI character's fixer is :cpp:class:`AGRemapCore::GIMIClassicFixer`'s one list over its data table and
+  its parser :cpp:class:`AGRemapCore::GIMIClassicParser`'s; the others are made by one of the ``make...Fixer`` factories from a config struct, and :cpp:class:`AGRemapCore::StrategyOverrides`
   replaces a mod type's parser or fixer at runtime.
 - **The edits a fixer is made of**: `Reg Edits`_ (the keys of one section), `Graph Edits`_ (one graph of
   sections linked by ``run =``) and `Graph Group Edits`_ (several graphs at once, and the files they reference).
@@ -123,6 +123,127 @@ ShapeKeyChecksums
 .. cppattributetable:: AGRemapCore::ShapeKeyChecksums
 
 .. doxygenclass:: AGRemapCore::ShapeKeyChecksums
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+BoneCentroids
+-------------
+
+.. cppattributetable:: AGRemapCore::BoneCentroids
+
+.. doxygenclass:: AGRemapCore::BoneCentroids
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+DrawPasses
+----------
+
+.. cppattributetable:: AGRemapCore::DrawPasses
+
+.. doxygenclass:: AGRemapCore::DrawPasses
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GameShaders
+-----------
+
+.. cppattributetable:: AGRemapCore::GameShaders
+
+.. doxygenclass:: AGRemapCore::GameShaders
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ShapeKeyDispatchSizes
+---------------------
+
+.. cppattributetable:: AGRemapCore::ShapeKeyDispatchSizes
+
+.. doxygenclass:: AGRemapCore::ShapeKeyDispatchSizes
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ShapeKeyRemaps
+--------------
+
+.. cppattributetable:: AGRemapCore::ShapeKeyRemaps
+
+.. doxygenclass:: AGRemapCore::ShapeKeyRemaps
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+MaterialCodes
+-------------
+
+.. cppattributetable:: AGRemapCore::MaterialCodes
+
+.. doxygenclass:: AGRemapCore::MaterialCodes
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+MaterialColours
+---------------
+
+.. cppattributetable:: AGRemapCore::MaterialColours
+
+.. doxygenclass:: AGRemapCore::MaterialColours
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+TextureDescs
+------------
+
+.. cppattributetable:: AGRemapCore::TextureDescs
+
+.. doxygenclass:: AGRemapCore::TextureDescs
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+TextureThumbprints
+------------------
+
+.. cppattributetable:: AGRemapCore::TextureThumbprints
+
+.. doxygenclass:: AGRemapCore::TextureThumbprints
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+TextureKinds
+------------
+
+.. cppattributetable:: AGRemapCore::TextureKinds
+
+.. doxygenclass:: AGRemapCore::TextureKinds
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+TextureRegisters
+----------------
+
+.. cppattributetable:: AGRemapCore::TextureRegisters
+
+.. doxygenclass:: AGRemapCore::TextureRegisters
     :members:
     :protected-members:
 
@@ -365,6 +486,17 @@ BufUnSignedInt
 
 :raw-html:`<br />`
 
+DrawUVCoverage
+--------------
+
+.. cppattributetable:: AGRemapCore::DrawUVCoverage
+
+.. doxygenclass:: AGRemapCore::DrawUVCoverage
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 IbFile
 ------
 
@@ -393,6 +525,17 @@ PositionFile
 .. cppattributetable:: AGRemapCore::PositionFile
 
 .. doxygenclass:: AGRemapCore::PositionFile
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+TexcoordFile
+------------
+
+.. cppattributetable:: AGRemapCore::TexcoordFile
+
+.. doxygenclass:: AGRemapCore::TexcoordFile
     :members:
     :protected-members:
 
@@ -492,6 +635,39 @@ VGRemap
 .. cppattributetable:: AGRemapCore::VGRemap
 
 .. doxygenclass:: AGRemapCore::VGRemap
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMIBlend
+---------
+
+.. cppattributetable:: AGRemapCore::WWMIBlend
+
+.. doxygenclass:: AGRemapCore::WWMIBlend
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMIShapeKeys
+-------------
+
+.. cppattributetable:: AGRemapCore::WWMIShapeKeys
+
+.. doxygenclass:: AGRemapCore::WWMIShapeKeys
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+SkeletonNumberingProbe
+----------------------
+
+.. cppattributetable:: AGRemapCore::SkeletonNumberingProbe
+
+.. doxygenclass:: AGRemapCore::SkeletonNumberingProbe
     :members:
     :protected-members:
 
@@ -605,6 +781,17 @@ GIBuilder
 
 :raw-html:`<br />`
 
+GlobalIniClassifiers
+--------------------
+
+.. cppattributetable:: AGRemapCore::GlobalIniClassifiers
+
+.. doxygenclass:: AGRemapCore::GlobalIniClassifiers
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 GlobalIniRemoveBuilders
 -----------------------
 
@@ -664,6 +851,13 @@ IniGraphReplaceMode
 -------------------
 
 .. doxygenenum:: AGRemapCore::IniGraphReplaceMode
+
+:raw-html:`<br />`
+
+LineUse
+-------
+
+.. doxygenenum:: AGRemapCore::LineUse
 
 :raw-html:`<br />`
 
@@ -770,6 +964,17 @@ ModDataAssets
     :protected-members:
 
 :raw-html:`<br />`
+
+RabbitFX
+--------
+
+.. cppattributetable:: AGRemapCore::RabbitFX
+
+.. doxygenclass:: AGRemapCore::RabbitFX
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
 :raw-html:`<br />`
 
 Graph Edits
@@ -794,6 +999,17 @@ GraphRename
 .. cppattributetable:: AGRemapCore::GraphRename
 
 .. doxygenclass:: AGRemapCore::GraphRename
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GraphVarRename
+--------------
+
+.. cppattributetable:: AGRemapCore::GraphVarRename
+
+.. doxygenclass:: AGRemapCore::GraphVarRename
     :members:
     :protected-members:
 
@@ -838,6 +1054,17 @@ RegFillMissing
 .. cppattributetable:: AGRemapCore::RegFillMissing
 
 .. doxygenclass:: AGRemapCore::RegFillMissing
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+RegIfTemplateAdd
+----------------
+
+.. cppattributetable:: AGRemapCore::RegIfTemplateAdd
+
+.. doxygenclass:: AGRemapCore::RegIfTemplateAdd
     :members:
     :protected-members:
 
@@ -904,12 +1131,111 @@ FileAddCreate
 
 :raw-html:`<br />`
 
+FileDownloadCreate
+------------------
+
+.. cppattributetable:: AGRemapCore::FileDownloadCreate
+
+.. doxygenclass:: AGRemapCore::FileDownloadCreate
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 FileRefAdd
 ----------
 
 .. cppattributetable:: AGRemapCore::FileRefAdd
 
 .. doxygenclass:: AGRemapCore::FileRefAdd
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GraphCollect
+------------
+
+.. cppattributetable:: AGRemapCore::GraphCollect
+
+.. doxygenclass:: AGRemapCore::GraphCollect
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GraphEditVariables
+------------------
+
+.. cppattributetable:: AGRemapCore::GraphEditVariables
+
+.. doxygenclass:: AGRemapCore::GraphEditVariables
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GraphVarApply
+-------------
+
+.. cppattributetable:: AGRemapCore::GraphVarApply
+
+.. doxygenclass:: AGRemapCore::GraphVarApply
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GraphVarFilter
+--------------
+
+.. cppattributetable:: AGRemapCore::GraphVarFilter
+
+.. doxygenclass:: AGRemapCore::GraphVarFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GraphVarTake
+---------------
+
+.. cppattributetable:: AGRemapCore::GraphVarTake
+
+.. doxygenclass:: AGRemapCore::GraphVarTake
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ShaderFilterTags
+----------------
+
+.. cppattributetable:: AGRemapCore::ShaderFilterTags
+
+.. doxygenclass:: AGRemapCore::ShaderFilterTags
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+CustomShaderBackups
+-------------------
+
+.. cppattributetable:: AGRemapCore::CustomShaderBackups
+
+.. doxygenclass:: AGRemapCore::CustomShaderBackups
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GraphCollectRow
+---------------
+
+.. cppattributetable:: AGRemapCore::GraphCollectRow
+
+.. doxygenstruct:: AGRemapCore::GraphCollectRow
     :members:
     :protected-members:
 
@@ -1025,6 +1351,17 @@ IniResEditContext
 
 :raw-html:`<br />`
 
+IterGraphGroupEdit
+------------------
+
+.. cppattributetable:: AGRemapCore::IterGraphGroupEdit
+
+.. doxygenclass:: AGRemapCore::IterGraphGroupEdit
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 RemapBlendReplace
 -----------------
 
@@ -1102,6 +1439,28 @@ TexCreate
 
 :raw-html:`<br />`
 
+TexGuideGroupResBuilder
+-----------------------
+
+.. cppattributetable:: AGRemapCore::TexGuideGroupResBuilder
+
+.. doxygenclass:: AGRemapCore::TexGuideGroupResBuilder
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+IbSplitGroupResBuilder
+----------------------
+
+.. cppattributetable:: AGRemapCore::IbSplitGroupResBuilder
+
+.. doxygenclass:: AGRemapCore::IbSplitGroupResBuilder
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 TexReplace
 ----------
 
@@ -1119,6 +1478,17 @@ VGMergeGroupResBuilder
 .. cppattributetable:: AGRemapCore::VGMergeGroupResBuilder
 
 .. doxygenclass:: AGRemapCore::VGMergeGroupResBuilder
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+VGRemapBlendReplace
+-------------------
+
+.. cppattributetable:: AGRemapCore::VGRemapBlendReplace
+
+.. doxygenclass:: AGRemapCore::VGRemapBlendReplace
     :members:
     :protected-members:
 
@@ -1257,6 +1627,28 @@ IfTemplateTree
 .. cppattributetable:: AGRemapCore::IfTemplateTree
 
 .. doxygenclass:: AGRemapCore::IfTemplateTree
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ListValue
+---------
+
+.. cppattributetable:: AGRemapCore::ListValue
+
+.. doxygenclass:: AGRemapCore::ListValue
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+SectionText
+-----------
+
+.. cppattributetable:: AGRemapCore::SectionText
+
+.. doxygenclass:: AGRemapCore::SectionText
     :members:
     :protected-members:
 
@@ -1462,23 +1854,23 @@ BaseIniFixer
 
 :raw-html:`<br />`
 
-GIMICharFixerConfig
--------------------
+GIMIClassicFixer
+----------------
 
-.. cppattributetable:: AGRemapCore::GIMICharFixerConfig
+.. cppattributetable:: AGRemapCore::GIMIClassicFixer
 
-.. doxygenstruct:: AGRemapCore::GIMICharFixerConfig
+.. doxygenclass:: AGRemapCore::GIMIClassicFixer
     :members:
     :protected-members:
 
 :raw-html:`<br />`
 
-GIMIComponentFixerConfig
-------------------------
+GIMISteps
+---------
 
-.. cppattributetable:: AGRemapCore::GIMIComponentFixerConfig
+.. cppattributetable:: AGRemapCore::GIMISteps
 
-.. doxygenstruct:: AGRemapCore::GIMIComponentFixerConfig
+.. doxygenclass:: AGRemapCore::GIMISteps
     :members:
     :protected-members:
 
@@ -1495,23 +1887,154 @@ GIMIFixer
 
 :raw-html:`<br />`
 
-GIMIMergeFixerConfig
---------------------
-
-.. cppattributetable:: AGRemapCore::GIMIMergeFixerConfig
-
-.. doxygenstruct:: AGRemapCore::GIMIMergeFixerConfig
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
 GIMIObjPartFilter
 -----------------
 
 .. cppattributetable:: AGRemapCore::GIMIObjPartFilter
 
 .. doxygenclass:: AGRemapCore::GIMIObjPartFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMIFixer
+---------
+
+.. cppattributetable:: AGRemapCore::WWMIFixer
+
+.. doxygenclass:: AGRemapCore::WWMIFixer
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMIList
+--------
+
+.. cppattributetable:: AGRemapCore::WWMIList
+
+.. doxygenclass:: AGRemapCore::WWMIList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+SanhuaList
+----------
+
+.. cppattributetable:: AGRemapCore::SanhuaList
+
+.. doxygenclass:: AGRemapCore::SanhuaList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+SanhuaExorcistList
+------------------
+
+.. cppattributetable:: AGRemapCore::SanhuaExorcistList
+
+.. doxygenclass:: AGRemapCore::SanhuaExorcistList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChisaList
+---------
+
+.. cppattributetable:: AGRemapCore::ChisaList
+
+.. doxygenclass:: AGRemapCore::ChisaList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChisaParfaitList
+----------------
+
+.. cppattributetable:: AGRemapCore::ChisaParfaitList
+
+.. doxygenclass:: AGRemapCore::ChisaParfaitList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+LynaeList
+---------
+
+.. cppattributetable:: AGRemapCore::LynaeList
+
+.. doxygenclass:: AGRemapCore::LynaeList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+LynaePeppermintList
+-------------------
+
+.. cppattributetable:: AGRemapCore::LynaePeppermintList
+
+.. doxygenclass:: AGRemapCore::LynaePeppermintList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChangliList
+-----------
+
+.. cppattributetable:: AGRemapCore::ChangliList
+
+.. doxygenclass:: AGRemapCore::ChangliList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChangliNymphList
+----------------
+
+.. cppattributetable:: AGRemapCore::ChangliNymphList
+
+.. doxygenclass:: AGRemapCore::ChangliNymphList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChangliSteps
+------------
+
+.. cppattributetable:: AGRemapCore::ChangliSteps
+
+.. doxygenclass:: AGRemapCore::ChangliSteps
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GameShaderCode
+--------------
+
+.. cppattributetable:: AGRemapCore::GameShaderCode
+
+.. doxygenstruct:: AGRemapCore::GameShaderCode
+    :members:
+
+:raw-html:`<br />`
+
+MigotoFixer
+-----------
+
+.. cppattributetable:: AGRemapCore::MigotoFixer
+
+.. doxygenclass:: AGRemapCore::MigotoFixer
     :members:
     :protected-members:
 
@@ -1550,33 +2073,6 @@ IniFixingContext
 
 :raw-html:`<br />`
 
-makeGIMICharFixer
------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMICharFixer
-
-:raw-html:`<br />`
-
-makeGIMIComponentFixer
-----------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMIComponentFixer
-
-:raw-html:`<br />`
-
-makeGIMIMergeFixer
-------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMIMergeFixer
-
-:raw-html:`<br />`
-
-makeWWMIFixer
--------------
-
-.. doxygenfunction:: AGRemapCore::makeWWMIFixer
-
-:raw-html:`<br />`
 
 MultiModFixer
 -------------
@@ -1600,12 +2096,34 @@ RemapIniFixContext
 
 :raw-html:`<br />`
 
-WWMIFixerConfig
----------------
+TemplateFixer
+-------------
 
-.. cppattributetable:: AGRemapCore::WWMIFixerConfig
+.. cppattributetable:: AGRemapCore::TemplateFixer
 
-.. doxygenstruct:: AGRemapCore::WWMIFixerConfig
+.. doxygenclass:: AGRemapCore::TemplateFixer
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMINames
+---------
+
+.. cppattributetable:: AGRemapCore::WWMINames
+
+.. doxygenstruct:: AGRemapCore::WWMINames
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMISections
+------------
+
+.. cppattributetable:: AGRemapCore::WWMISections
+
+.. doxygenclass:: AGRemapCore::WWMISections
     :members:
     :protected-members:
 
@@ -1639,23 +2157,12 @@ DownloadData
 
 :raw-html:`<br />`
 
-GIMICharParserConfig
---------------------
+GIMIClassicParser
+-----------------
 
-.. cppattributetable:: AGRemapCore::GIMICharParserConfig
+.. cppattributetable:: AGRemapCore::GIMIClassicParser
 
-.. doxygenstruct:: AGRemapCore::GIMICharParserConfig
-    :members:
-    :protected-members:
-
-:raw-html:`<br />`
-
-GIMIComponentParserConfig
--------------------------
-
-.. cppattributetable:: AGRemapCore::GIMIComponentParserConfig
-
-.. doxygenstruct:: AGRemapCore::GIMIComponentParserConfig
+.. doxygenclass:: AGRemapCore::GIMIClassicParser
     :members:
     :protected-members:
 
@@ -1683,6 +2190,50 @@ GIMISectionClassifier
 
 :raw-html:`<br />`
 
+WWMIParser
+----------
+
+.. cppattributetable:: AGRemapCore::WWMIParser
+
+.. doxygenclass:: AGRemapCore::WWMIParser
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+WWMISectionClassifier
+---------------------
+
+.. cppattributetable:: AGRemapCore::WWMISectionClassifier
+
+.. doxygenclass:: AGRemapCore::WWMISectionClassifier
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+MigotoParser
+------------
+
+.. cppattributetable:: AGRemapCore::MigotoParser
+
+.. doxygenclass:: AGRemapCore::MigotoParser
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+IParseResult
+------------
+
+.. cppattributetable:: AGRemapCore::IParseResult
+
+.. doxygenclass:: AGRemapCore::IParseResult
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 IniFileParseContext
 -------------------
 
@@ -1705,6 +2256,28 @@ IniParseContext
 
 :raw-html:`<br />`
 
+IniParseData
+------------
+
+.. cppattributetable:: AGRemapCore::IniParseData
+
+.. doxygenclass:: AGRemapCore::IniParseData
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+IniParseRows
+------------
+
+.. cppattributetable:: AGRemapCore::IniParseRows
+
+.. doxygenstruct:: AGRemapCore::IniParseRows
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 IniParseDownloadData
 --------------------
 
@@ -1716,35 +2289,43 @@ IniParseDownloadData
 
 :raw-html:`<br />`
 
-makeGIMICharParser
-------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMICharParser
-
-:raw-html:`<br />`
-
-makeGIMIComponentParser
------------------------
-
-.. doxygenfunction:: AGRemapCore::makeGIMIComponentParser
-
-:raw-html:`<br />`
-
-makeWWMIParser
+TemplateParser
 --------------
 
-.. doxygenfunction:: AGRemapCore::makeWWMIParser
+.. cppattributetable:: AGRemapCore::TemplateParser
+
+.. doxygenclass:: AGRemapCore::TemplateParser
+    :members:
+    :protected-members:
 
 :raw-html:`<br />`
 
-WWMIParserConfig
-----------------
+TextureRoles
+------------
 
-.. cppattributetable:: AGRemapCore::WWMIParserConfig
+.. cppattributetable:: AGRemapCore::TextureRoles
 
-.. doxygenstruct:: AGRemapCore::WWMIParserConfig
+.. doxygenclass:: AGRemapCore::TextureRoles
     :members:
     :protected-members:
+
+:raw-html:`<br />`
+
+WWMIParseObjs
+-------------
+
+.. cppattributetable:: AGRemapCore::WWMIParseObjs
+
+.. doxygenstruct:: AGRemapCore::WWMIParseObjs
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+makeZZMIParser
+--------------
+
+.. doxygenfunction:: AGRemapCore::makeZZMIParser
 
 :raw-html:`<br />`
 :raw-html:`<br />`
@@ -1892,6 +2473,17 @@ IniResourceModel
 
 :raw-html:`<br />`
 
+IniSharedState
+--------------
+
+.. cppattributetable:: AGRemapCore::IniSharedState
+
+.. doxygenclass:: AGRemapCore::IniSharedState
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 IniSrcResourceModel
 -------------------
 
@@ -2013,12 +2605,53 @@ RemapTexEditResource
 
 :raw-html:`<br />`
 
+TexGuideGroupResource
+---------------------
+
+.. cppattributetable:: AGRemapCore::TexGuideGroupResource
+
+.. doxygenclass:: AGRemapCore::TexGuideGroupResource
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+IbSplitConfig
+-------------
+
+.. doxygenstruct:: AGRemapCore::IbSplitConfig
+    :members:
+
+:raw-html:`<br />`
+
+IbSplitGroupResource
+--------------------
+
+.. cppattributetable:: AGRemapCore::IbSplitGroupResource
+
+.. doxygenclass:: AGRemapCore::IbSplitGroupResource
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 VGMergeGroupResource
 --------------------
 
 .. cppattributetable:: AGRemapCore::VGMergeGroupResource
 
 .. doxygenclass:: AGRemapCore::VGMergeGroupResource
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+VGSplitGroupMixin
+-----------------
+
+.. cppattributetable:: AGRemapCore::VGSplitGroupMixin
+
+.. doxygenclass:: AGRemapCore::VGSplitGroupMixin
     :members:
     :protected-members:
 
@@ -2032,6 +2665,10 @@ VGSplitGroupResource
 .. doxygenclass:: AGRemapCore::VGSplitGroupResource
     :members:
     :protected-members:
+
+.. doxygenfunction:: AGRemapCore::fixVGSplitGroup
+
+.. doxygenfunction:: AGRemapCore::vgSplitOf
 
 :raw-html:`<br />`
 :raw-html:`<br />`
@@ -2197,6 +2834,17 @@ RegRemove
 .. cppattributetable:: AGRemapCore::RegRemove
 
 .. doxygenclass:: AGRemapCore::RegRemove
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+RegAnchorAdd
+------------
+
+.. cppattributetable:: AGRemapCore::RegAnchorAdd
+
+.. doxygenclass:: AGRemapCore::RegAnchorAdd
     :members:
     :protected-members:
 
@@ -2385,6 +3033,28 @@ ColourRange
 
 :raw-html:`<br />`
 
+ColourRanges
+------------
+
+.. cppattributetable:: AGRemapCore::ColourRanges
+
+.. doxygenstruct:: AGRemapCore::ColourRanges
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+Colours
+-------
+
+.. cppattributetable:: AGRemapCore::Colours
+
+.. doxygenstruct:: AGRemapCore::Colours
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 ColourReplace
 -------------
 
@@ -2479,6 +3149,50 @@ MaterialBandRemapFilter
 .. cppattributetable:: AGRemapCore::MaterialBandRemapFilter
 
 .. doxygenclass:: AGRemapCore::MaterialBandRemapFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+ChannelMapFilter
+----------------
+
+.. cppattributetable:: AGRemapCore::ChannelMapFilter
+
+.. doxygenclass:: AGRemapCore::ChannelMapFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+CoolGlowFilter
+--------------
+
+.. cppattributetable:: AGRemapCore::CoolGlowFilter
+
+.. doxygenclass:: AGRemapCore::CoolGlowFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+GuidedScaleFilter
+-----------------
+
+.. cppattributetable:: AGRemapCore::GuidedScaleFilter
+
+.. doxygenclass:: AGRemapCore::GuidedScaleFilter
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+RegionFilter
+------------
+
+.. cppattributetable:: AGRemapCore::RegionFilter
+
+.. doxygenclass:: AGRemapCore::RegionFilter
     :members:
     :protected-members:
 
@@ -2927,6 +3641,17 @@ NumTools
 
 :raw-html:`<br />`
 
+ObjectLifetime
+==============
+
+.. cppattributetable:: AGRemapCore::ObjectLifetime
+
+.. doxygenclass:: AGRemapCore::ObjectLifetime
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 Ordered MultiMaps
 ==================
 
@@ -3166,6 +3891,17 @@ UuidIdGenerator
 
 Z3
 ==
+
+:raw-html:`<br />`
+
+LogicTools
+----------
+
+.. cppattributetable:: AGRemapCore::LogicTools
+
+.. doxygenclass:: AGRemapCore::LogicTools
+    :members:
+    :protected-members:
 
 :raw-html:`<br />`
 

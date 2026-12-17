@@ -18,99 +18,47 @@
 #include "AGRemapCore/constants/IniComments.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIMergeFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 
 
 namespace AGRemapCore {
-    namespace {
-        GIMIMergeFixerConfig neuvilletteConfig() {
-            // NeuvilletteMelusent -> Neuvillette: the fifth remap of a skin of SEVERAL components onto a target of
-            // one, and the inverse of the Neuvillette -> NeuvilletteMelusent rows. Every value here was read off the
-            // prototype (Tools/Misc/Prototypes/neuvilletteFromMelusentFix.py), which stays the oracle, confirmed in
-            // game on the identity mod, the one real mod of the skin and four synthetic ones (a merged master, a
-            // texture-only recolour, a mod without its Eye, a 16-bit one).
-            //
-            // WHERE EACH SLOT LANDS: on the object whose TEXTURES it draws with, so a merged object keeps one set
-            // as far as it can -- the Head set (main Head, main Dress, Bang, Eye) onto his head, the Body set (main
-            // Body, Coat) onto his body. His dress (his cravat and ruffles) receives nothing, and the whole-ib skip
-            // keeps his own hidden. The trailing numbers are the GAME model's index count per slot, off the
-            // download folder's index buffers.
-            //
-            // The main mesh is the UNNAMED component; its hashes are filed under NeuvilletteMelusentMain
-            // (Component::modTypeName). Merge order: the biggest first.
-            GIMIMergeFixerConfig config{};
-
-            GIMIMergeFixerConfig::Component main{};
-            main.name = "";
-            main.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentMain);
-            main.slots = {{"Head", "0", "head", true, "", 46620, true},
-                          {"Body", "46620", "body", true, "", 24405, true},
-                          {"Dress", "71025", "head", true, ";Head", 3567, true}};
-            main.vertexCount = 22503;
-
-            GIMIMergeFixerConfig::Component coat{};
-            coat.name = "Coat";
-            coat.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentCoat);
-            coat.slots = {{"A", "0", "body", true, ";Body", 26532, true}};
-            coat.vertexCount = 8670;
-
-            GIMIMergeFixerConfig::Component bang{};
-            bang.name = "Bang";
-            bang.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentBang);
-            bang.slots = {{"A", "0", "head", true, ";Head", 9336, true}};
-            bang.vertexCount = 2644;
-
-            GIMIMergeFixerConfig::Component eye{};
-            eye.name = "Eye";
-            eye.modTypeName = ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentEye);
-            eye.slots = {{"A", "0", "head", false, ";Head", 528, true}};
-            eye.vertexCount = 168;
-
-            // The skin's eyes are HIS 168 eye vertices 1.24 cm lower (the forward rows move his eyes down by
-            // (0, -0.01237, -0.00021)), so merged as they are they sat low in his face and looked down --
-            // NeuvilletteMelusent1, in game 2026-09-26. Moved back up, unless the mod hides the game's face and
-            // brings its own, whose eyes sit where its own face has them (the forward rule, Neuvillette2).
-            eye.positionOffset = {0.0f, 0.01237f, 0.00021f};
-            eye.offsetOnlyWithGameFace = true;
-
-            config.components = {std::move(main), std::move(coat), std::move(bang), std::move(eye)};
-            config.targetObjs = {"head", "body", "dress"};
-
-            // ONE layout for all three of his objects, the normal-map one under ORFix, although his head and
-            // dress draw on a plain shader: his own mods say ORFix serves that shader from the normal-map layout
-            // too (one writes its head that way and renders right on his card).
-            config.targetLayout = GIMIMergeFixerConfig::TargetLayout::NormalMap;
-
-            // Every carried binding onto the register its resource NAME says.
-            config.texRegsByName = true;
-
-            // A mod carrying none of a component (the one real mod ships no Coat) merges it from its downloads.
-            config.downloadPrefix = "NeuvilletteMelusent";
-
-            // His Texcoord is 20 bytes a vertex (a second UV set); every one of the skin's components carries 12.
-            config.texcoordStride = 20;
-
-            // Neuvillette binds his face diffuse at ps-t1, the GI 6.x layout.
-            config.faceReg = "ps-t1";
-            config.compressTextures = false;
-
-            // A mod hiding the skin's face or head-upper by hash (a mask over the face) hides his too: they are
-            // other hashes on him (the forward direction's Neuvillette9). The eyebrows are shared.
-            config.sideMeshes = {"ib_face", "ib_headupper"};
-
-            // His dress receives nothing, and its outline draw would serve a TexFx request the mod's last draw
-            // left pending by drawing his whole ib over the merged buffers.
-            config.texFxGuardUnreached = true;
-
-            config.copyPreamble = IniComments::GIMIObjMergerPreamble;
-
-            return config;
-        }
-    }
-
 
     IniFixBuilder::Factory IniFixBuilderFuncs::neuvilletteMelusentToNeuvillette6_3() {
-        return makeGIMIMergeFixer(neuvilletteConfig());
+        // A skin of several components onto Neuvillette's one mesh, each slot on the object whose TEXTURES it draws with: the
+        // Head set (main Head, main Dress, Bang, Eye) onto his head, the Body set (main Body, Coat) onto his body. His dress
+        // (his cravat and ruffles) receives nothing, and the skipped ib keeps his own hidden. That he reads a normal map and
+        // that a slot's bindings go where their NAMES say are the parser's table (NeuvilletteMelusentParser.cpp), which the
+        // fix reads. Tools/Misc/Prototypes/neuvilletteMelusentList.py is this list in Python
+        using F = GIMIClassicFixer;
+        F::Table t{};
+        F::Component main{"", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentMain), 22503,
+                          {{"Head", "head"}, {"Body", "body"}, {.name = "Dress", .target = "head", .donor = {"", "Head"}}}};
+        F::Component coat{"Coat", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentCoat), 8670, {{.name = "A", .target = "body", .donor = {"", "Body"}}}};
+        F::Component bang{"Bang", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentBang), 2644, {{.name = "A", .target = "head", .donor = {"", "Head"}}}};
+        F::Component eye{"Eye", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusentEye), 168, {{.name = "A", .target = "head", .donor = {"", "Head"}}}};
+
+        // The skin's eyes are HIS 168 eye vertices 1.24 cm lower (the forward rows move his eyes down by
+        // (0, -0.01237, -0.00021)), so merged as they are they sat low in his face and looked down -- NeuvilletteMelusent1,
+        // in game 2026-09-26. Moved back up, unless the mod hides the game's face and brings its own, whose eyes sit where
+        // its own face has them (the forward rule, Neuvillette2)
+        eye.offset = F::Offset{{0.0f, 0.01237f, 0.00021f}, {0.0f, 0.0f}, true};
+        t.components = {std::move(main), std::move(coat), std::move(bang), std::move(eye)};
+
+        // His Texcoord is 20 bytes a vertex (a second UV set); every one of the skin's components carries 12, so the merged
+        // one is widened to his, its padding zeros
+        t.texcoordStride = 20;
+
+        // A mod hiding the skin's face or head-upper by hash (a mask over the face) hides his too: they are other hashes on
+        // him (the forward direction's Neuvillette9). The eyebrows are shared
+        t.sideMeshes = {"ib_face", "ib_headupper"};
+
+        // His dress receives nothing, and its outline draw would serve a TexFx request the mod's last draw left pending by
+        // drawing his whole ib over the merged buffers
+
+        // Neuvillette binds his face diffuse at ps-t1, the GI 6.x layout: the default faceReg
+        t.hiddenObjs = {};
+        t.copyPreamble = IniComments::GIMIObjMergerPreamble;
+        return F::fixer(std::move(t));
     }
 
 

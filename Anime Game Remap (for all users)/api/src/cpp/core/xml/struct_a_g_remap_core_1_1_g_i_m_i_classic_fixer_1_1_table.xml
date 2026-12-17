@@ -1,0 +1,586 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicFixer::Table</compoundname>
+    <includes refid="_g_i_m_i_classic_fixer_8h" local="no">GIMIClassicFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aac78cac56f58c8d3f3b3b10dbb4ef2f3" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref></type>
+        <definition>Splits AGRemapCore::GIMIClassicFixer::Table::splits</definition>
+        <argsstring></argsstring>
+        <name>splits</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::splits</qualifiedname>
+        <briefdescription>
+<para>the source&apos;s drawn objects onto the target&apos;s (:cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a60c9780e4b96bb1386ccbdb111864eaf" kindref="member">oneToOne</ref></computeroutput> when each stays itself) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="253" column="24" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cfc5ff2e6be92e54417a58054d3914b" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicFixer::Table::hiddenObjs</definition>
+        <argsstring></argsstring>
+        <name>hiddenObjs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::hiddenObjs</qualifiedname>
+        <initializer>= {<ref refid="class_a_g_remap_core_1_1_g_i_m_i_steps_1acddc01693fc7d5b81680d24e34e68f23" kindref="member">GIMISteps::FaceObj</ref>}</initializer>
+        <briefdescription>
+<para>the objects whose own <computeroutput>sections</computeroutput>_ the fix comments out, its copy replacing them (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1aca8d406492a7585fbb8aadc435921264" kindref="member">MigotoFixer::hiddenModObjs</ref></computeroutput>) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="254" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="254" bodyend="254"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1f64fe7caab8ecac6a24b5fba3349517" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::Table::copyPreamble</definition>
+        <argsstring></argsstring>
+        <name>copyPreamble</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::copyPreamble</qualifiedname>
+        <briefdescription>
+<para>what a generated copy of the <computeroutput>.ini</computeroutput> opens with (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1ac61185921a788bc150acaae6401bd01d" kindref="member">MigotoFixer::copyPreamble</ref></computeroutput>) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="255" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="255" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_buf_file_1adbaba98ac1cd226a2f05090a64291afd" kindref="member">BufFile::Filter</ref></type>
+        <definition>BufFile::Filter AGRemapCore::GIMIClassicFixer::Table::positionEdit</definition>
+        <argsstring></argsstring>
+        <name>positionEdit</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::positionEdit</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" kindref="member">positionEdit</ref></computeroutput>: each line of the position buffer edited, or empty for none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="256" column="33" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="256" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit" kindref="compound">TexEdit</ref> &gt;</type>
+        <definition>std::vector&lt;TexEdit&gt; AGRemapCore::GIMIClassicFixer::Table::texEdits</definition>
+        <argsstring></argsstring>
+        <name>texEdits</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::texEdits</qualifiedname>
+        <briefdescription>
+<para><computeroutput>texEdit</computeroutput>: the textures edited, in order </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="257" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="257" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" kindref="member">ObjRegs</ref></type>
+        <definition>ObjRegs AGRemapCore::GIMIClassicFixer::Table::removeRegs</definition>
+        <argsstring></argsstring>
+        <name>removeRegs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::removeRegs</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" kindref="member">removeRegs</ref></computeroutput>: the registers each TARGET object loses </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="258" column="25" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="258" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1af028f8af327a09efc897dc66adf151c5" kindref="member">ObjRegs</ref></type>
+        <definition>ObjRegs AGRemapCore::GIMIClassicFixer::Table::srcRemoveRegs</definition>
+        <argsstring></argsstring>
+        <name>srcRemoveRegs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::srcRemoveRegs</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" kindref="member">srcRemoveRegs</ref></computeroutput>: the registers each target loses, by the SOURCE object it came from </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="259" column="25" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="259" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5c0c59d730ff6fea1574280942aff5d1" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicFixer::Table::removeFixCallPaths</definition>
+        <argsstring></argsstring>
+        <name>removeFixCallPaths</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::removeFixCallPaths</qualifiedname>
+        <briefdescription>
+<para><computeroutput>removeFixCalls</computeroutput>: the <computeroutput>run =</computeroutput> paths removed besides <computeroutput>ORFix</computeroutput> / <computeroutput>NNFix</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="260" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" kindref="member">ObjRemaps</ref></type>
+        <definition>ObjRemaps AGRemapCore::GIMIClassicFixer::Table::remapRegs</definition>
+        <argsstring></argsstring>
+        <name>remapRegs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::remapRegs</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" kindref="member">remapRegs</ref></computeroutput>: each TARGET object&apos;s registers renamed </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="261" column="27" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="261" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abeacbb9e0e8c874d0e90d2b48654ffe7" kindref="member">ObjRemaps</ref></type>
+        <definition>ObjRemaps AGRemapCore::GIMIClassicFixer::Table::srcRemapRegs</definition>
+        <argsstring></argsstring>
+        <name>srcRemapRegs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::srcRemapRegs</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" kindref="member">srcRemapRegs</ref></computeroutput>: each target&apos;s registers renamed, by the SOURCE object it came from </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="262" column="27" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="262" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1aad3cfbd5cac8d64daaad66d33c23be38" kindref="member">ObjPaths</ref></type>
+        <definition>ObjPaths AGRemapCore::GIMIClassicFixer::Table::fixCalls</definition>
+        <argsstring></argsstring>
+        <name>fixCalls</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::fixCalls</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" kindref="member">fixCalls</ref></computeroutput>: a drawn object&apos;s library calls; one it does not name calls <computeroutput>NNFix</computeroutput>, an empty list none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="263" column="26" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="263" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1abfabbf376550a26be551be3e233994f2" kindref="member">ObjVals</ref></type>
+        <definition>ObjVals AGRemapCore::GIMIClassicFixer::Table::newVals</definition>
+        <argsstring></argsstring>
+        <name>newVals</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::newVals</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" kindref="member">newVals</ref></computeroutput>: registers forced onto each target object&apos;s parts </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="264" column="25" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="264" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_add" kindref="compound">TexAdd</ref> &gt;</type>
+        <definition>std::vector&lt;TexAdd&gt; AGRemapCore::GIMIClassicFixer::Table::texAdds</definition>
+        <argsstring></argsstring>
+        <name>texAdds</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::texAdds</qualifiedname>
+        <briefdescription>
+<para><computeroutput>texAdd</computeroutput>: the textures made, in order </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="265" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="265" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_component" kindref="compound">Component</ref> &gt;</type>
+        <definition>std::vector&lt;Component&gt; AGRemapCore::GIMIClassicFixer::Table::components</definition>
+        <argsstring></argsstring>
+        <name>components</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::components</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A SKIN OF SEVERAL COMPONENTS onto the target&apos;s one mesh, in merge order (the first takes vertex offset
+0) -- in place of #splits. Its list carries every step a skin&apos;s pair may need, each switched by the table; the skin
+lists in ``Tools/Misc/Prototypes`` (``yelanList.py`` ...) each carry the steps their own pair needs, under
+the same names and in this order: the
+decisions off the mod&apos;s lines beside the parser&apos;s (:cpp:class:`GIMIClassicParser`&apos;s ``targetNormalMap``,
+``normalLayout``, ``byName``, ``fetched`` ...), the game files it fetched declared, every slot onto the
+target&apos;s layout, the light map bands (#bands), the components&apos; buffers MERGED into one set
+(``bufferMerge``: :cpp:class:`ResGroupCollect` + :cpp:class:`VGMergeGroupResource`), the hashes and
+indices, each slot onto its target object by :cpp:class:`GraphGroupRemap` (a second slot on one object in
+a copy of the ``.ini``), the draws and the fix library. Empty for a classic character
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="282" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="282" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_split_component" kindref="compound">SplitComponent</ref> &gt;</type>
+        <definition>std::vector&lt;SplitComponent&gt; AGRemapCore::GIMIClassicFixer::Table::splitInto</definition>
+        <argsstring></argsstring>
+        <name>splitInto</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::splitInto</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The skin of several components the source is SPLIT onto, one fixer for the whole skin -- in place of
+#splits. Each of #splitObjs goes in an ``.ini`` of its own (the first the mod&apos;s file, each later one a copy),
+moved onto the slot of every component drawing it; the mod&apos;s buffers are split per component and per state
+of its toggles (:cpp:class:`ResGroupCollect` + :cpp:class:`VGSplitGroupResource`). The list&apos;s steps, in order:
+the decisions (``fixRows``, ``faceMoves``, ``skipsGameFace``, ``noBuffers``, ``undrawn``, ``unkept`` and ``unkept &lt;component&gt;``
+-- the objects each component keeps no triangle of, read off the split of the mod&apos;s files --, ``hidden``,
+``normalLayout``, ``plainLayout``, ``ownCallPlain``, ``callsLibrary``, ``byName`` -- the objects whose bindings&apos; resource names
+each say one distinct role --, ``seeThrough`` -- the draws a component&apos;s #SplitComponent::seeThrough blends --),
+``overrides`` (each recolour by texture hash&apos;s own section:
+the parser bound it on its object), ``writeNothing``, ``declareDownloads``, ``split``,
+``unkept`` (each component&apos;s graphs out of the files of the objects it keeps nothing of), ``byName`` (each binding
+a resource name places onto its register), ``texEdits`` (#bands, then #diffuseEdits), ``ownCallPlain``, ``shift``, ``normalMap``,
+``texFxLayout``, ``dropTexFx``, ``bufferSplit``, ``kept`` / ``draw``, ``seeThrough``, ``drawRanges``,
+``seeThroughShaders``, ``trim``, ``firstIndex``, ``draws``, ``reflectionKeys``, ``removeFixCalls``, ``fixCalls``,
+``remapHashes`` and ``renames`` (#sideMeshes among them), ``faceSwap``, ``hide`` and ``undrawnCopies``. The
+`Python`_ lists ``Tools/Misc/Prototypes/yelanTranquilList.py``, ``bennettToAdventureList.py``,
+``charlotteToHurlockList.py``, ``citlaliToWhisperList.py``, ``neuvilletteToMelusentList.py``,
+``lumineToHeavenList.py``, ``aetherToHeavenList.py`` and ``yaoyaoToBambooList.py`` are this list
+for eight skins. Empty for any other fix
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="307" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="307" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8339466ad365ecd16803c02ba05f3f40" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicFixer::Table::splitObjs</definition>
+        <argsstring></argsstring>
+        <name>splitObjs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::splitObjs</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: the source&apos;s drawn objects, in draw order </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="308" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="308" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a45542bd72c94c6d224768840ffeab44e" prot="public" static="no" mutable="no">
+        <type><ref refid="struct_a_g_remap_core_1_1_v_g_split_group_config_1a3e9174cf0f745d58259601f8e4b5c6f4" kindref="member">VGSplitGroupConfig::LineEdit</ref></type>
+        <definition>VGSplitGroupConfig::LineEdit AGRemapCore::GIMIClassicFixer::Table::splitTexcoordLine</definition>
+        <argsstring></argsstring>
+        <name>splitTexcoordLine</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::splitTexcoordLine</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: each line of a component&apos;s split texcoord edited (:cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_v_g_component_split_1a36e66f0e4d2433b5c1a868ba30cc8ef3" kindref="member">VGComponentSplit::fitTexcoordLine</ref></computeroutput>), or empty for none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="309" column="46" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="309" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7cd0e548a7abd5a87e032fa07c593319" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_colour" kindref="compound">Colour</ref></type>
+        <definition>Colour AGRemapCore::GIMIClassicFixer::Table::flatNormalMap</definition>
+        <argsstring></argsstring>
+        <name>flatNormalMap</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::flatNormalMap</qualifiedname>
+        <initializer>= <ref refid="class_a_g_remap_core_1_1_colour" kindref="compound">Colour</ref>(55, 55, 255, 255)</initializer>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: the flat normal map made for a component whose slot reads one </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="310" column="24" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="310" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7b3fc382c3652367c1f9f06e155f619a" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMIClassicFixer::Table::splitDrawOnlyWhenUndrawn</definition>
+        <argsstring></argsstring>
+        <name>splitDrawOnlyWhenUndrawn</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::splitDrawOnlyWhenUndrawn</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: a slot section gets <computeroutput>drawindexed = auto</computeroutput> only when the mod&apos;s own section draws on NO path (:cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_reg_fill_missing_1ae4aafad7963384ce054d92f09f142e5b" kindref="member">RegFillMissing::onlyWhenAbsent</ref></computeroutput>) <ndash/> off, wherever some path lacks a draw, which draws every variant of an <computeroutput>if</computeroutput> / <computeroutput>else if</computeroutput> chain with no <computeroutput>else</computeroutput> at once, and a section drawing through a called <computeroutput>CustomShader</computeroutput> twice </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="311" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="311" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad328eb3b383b0d0ae5445d297a2ba06" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicFixer::Table::bandObjs</definition>
+        <argsstring></argsstring>
+        <name>bandObjs</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::bandObjs</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: the source objects whose light map takes <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" kindref="member">bands</ref>; empty, every one </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="312" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="312" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab44e39c8dccbd1cde79a84cbdd13826e" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicFixer::Table::splitHidden</definition>
+        <argsstring></argsstring>
+        <name>splitHidden</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::splitHidden</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: the skin&apos;s components (mod type names) whose own draw is hidden whatever the mod draws <ndash/> components no vertex of the source reaches </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="313" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="313" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a415275a81573a8eaac349591a06599cf" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::vector&lt; std::string &gt; &gt;</type>
+        <definition>std::map&lt;std::string, std::vector&lt;std::string&gt; &gt; AGRemapCore::GIMIClassicFixer::Table::splitGuards</definition>
+        <argsstring></argsstring>
+        <name>splitGuards</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::splitGuards</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: per skin component (mod type name), its slots (<computeroutput>match_first_index</computeroutput>) nothing lands on: where the mod calls <computeroutput>TexFx</computeroutput>_, each withdraws the request the mod&apos;s draw made, which that slot&apos;s own outline draw would serve </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="314" column="26" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="314" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_material_band_remap_filter_1_1_band" kindref="compound">MaterialBandRemapFilter::Band</ref> &gt;</type>
+        <definition>std::vector&lt;MaterialBandRemapFilter::Band&gt; AGRemapCore::GIMIClassicFixer::Table::bands</definition>
+        <argsstring></argsstring>
+        <name>bands</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::bands</qualifiedname>
+        <briefdescription>
+<para><computeroutput>lightMaps</computeroutput> (with <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref>, <computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" kindref="member">texEdits</ref></computeroutput>): the skin&apos;s light map bands onto the target&apos;s; empty for none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="315" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="315" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" prot="public" static="no" mutable="no">
+        <type>std::map&lt; std::string, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_tex_editor_1a81755987b8dddf6b962bc89ede342f01" kindref="member">TexEditor::Filter</ref> &gt; &gt;</type>
+        <definition>std::map&lt;std::string, std::vector&lt;TexEditor::Filter&gt; &gt; AGRemapCore::GIMIClassicFixer::Table::diffuseEdits</definition>
+        <argsstring></argsstring>
+        <name>diffuseEdits</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::diffuseEdits</qualifiedname>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" kindref="member">diffuseEdits</ref></computeroutput> (with <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref>, <computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" kindref="member">texEdits</ref></computeroutput>): a skin&apos;s diffuse edited, per TARGET object it is drawn through (with <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref>, per SOURCE object), by these filters in order; empty for none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="316" column="26" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="316" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae8f728c161f1b5d6570afb06212843fa" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMIClassicFixer::Table::diffuseEditsCompressed</definition>
+        <argsstring></argsstring>
+        <name>diffuseEditsCompressed</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::diffuseEditsCompressed</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para><computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" kindref="member">splitInto</ref></computeroutput>: whether each diffuse <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" kindref="member">diffuseEdits</ref> writes is saved block-compressed (BC7); off, uncompressed <ndash/> an alpha a target shader reads as a code (a glow, a cut-out) is exact only uncompressed </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="317" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="317" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::Table::faceReg</definition>
+        <argsstring></argsstring>
+        <name>faceReg</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::faceReg</qualifiedname>
+        <initializer>= <ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer_1af9c4692369a179c5710ad65010eec76f" kindref="member">GIMIFixer::faceDiffuseReg</ref>()</initializer>
+        <briefdescription>
+<para>where the target reads the face diffuse </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="318" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="318" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::GIMIClassicFixer::Table::positionStride</definition>
+        <argsstring></argsstring>
+        <name>positionStride</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::positionStride</qualifiedname>
+        <initializer>= 40</initializer>
+        <briefdescription>
+<para>the byte size of one position vertex </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="319" column="21" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="319" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::GIMIClassicFixer::Table::blendStride</definition>
+        <argsstring></argsstring>
+        <name>blendStride</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::blendStride</qualifiedname>
+        <initializer>= 32</initializer>
+        <briefdescription>
+<para>the byte size of one blend vertex </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="320" column="21" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="320" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1dec4c45584e41dabe0963a8aaf53427" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int AGRemapCore::GIMIClassicFixer::Table::texcoordStride</definition>
+        <argsstring></argsstring>
+        <name>texcoordStride</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::texcoordStride</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para><computeroutput>bufferMerge</computeroutput>: the TARGET&apos;s texcoord stride, the merged texcoord&apos;s; 0, the widest component&apos;s </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="321" column="21" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="321" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cf1d2c1b8a0ad482a020d7d570b5ead" prot="public" static="no" mutable="no">
+        <type>long long</type>
+        <definition>long long AGRemapCore::GIMIClassicFixer::Table::texcoordPadFrom</definition>
+        <argsstring></argsstring>
+        <name>texcoordPadFrom</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::texcoordPadFrom</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+<para><computeroutput>bufferMerge</computeroutput>: where a widened texcoord line&apos;s padding is copied from (a byte offset into it); -1, zeros </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="322" column="27" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="322" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3759309ff0ab67318d11b78d19410537" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::GIMIClassicFixer::Table::sideMeshes</definition>
+        <argsstring></argsstring>
+        <name>sideMeshes</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::sideMeshes</qualifiedname>
+        <briefdescription>
+<para>a skin&apos;s side meshes (unskinned draws of no mod object), by hash type: a mod&apos;s section on one is carried onto the target&apos;s hash, under the fix&apos;s name (the parser&apos;s table names them too) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="323" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="323" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d770d28f91ccca15286ec6c71c15dbc" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::GIMIClassicFixer::Table::notOutlined</definition>
+        <argsstring></argsstring>
+        <name>notOutlined</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Table::notOutlined</qualifiedname>
+        <briefdescription>
+<para><computeroutput>outlineGate</computeroutput>: the slots, as (component, slot), drawn only outside the target&apos;s outline pass (<computeroutput>if vs != </computeroutput> :cpp:member:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_keywords_1aa317184f2fb62fab5d2c5e64cde5f165" kindref="member">IniKeywords::ORFixOutlineFilter</ref></computeroutput>) <ndash/> a skin slot its own outline shaders draw, which the target&apos;s would draw wrong </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="324" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="324" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+A classic fix&apos;s data table: where the source&apos;s drawn objects go, and the registers and textures that
+change on the way. Each field is what one step of the list reads; an empty field makes its step change
+nothing
+</verbatim> </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>AGRemapCore::Colour</label>
+        <link refid="class_a_g_remap_core_1_1_colour"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::GIMIClassicFixer::Table</label>
+        <link refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>flatNormalMap</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="252" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="252" bodyend="325"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad328eb3b383b0d0ae5445d297a2ba06" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>bandObjs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aa8f8be4e33f5d599410eee806709370b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>bands</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5ec69748e5766c86e2ee2d64353017c7" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>blendStride</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d493a640809e2aa1465dee12308926d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>components</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1f64fe7caab8ecac6a24b5fba3349517" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>copyPreamble</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1929547911403a8414b04d4df1ead360" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>diffuseEdits</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae8f728c161f1b5d6570afb06212843fa" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>diffuseEditsCompressed</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aab7ab0a4d063b3f731367c4a543e40df" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>faceReg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af670f057786b7c3258767ecf22efc50f" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>fixCalls</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7cd0e548a7abd5a87e032fa07c593319" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>flatNormalMap</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cfc5ff2e6be92e54417a58054d3914b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>hiddenObjs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ae58783a0a688c29aaf5faf598288e547" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>newVals</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8d770d28f91ccca15286ec6c71c15dbc" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>notOutlined</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab3f7464258756374a943dbe909371c7d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>positionEdit</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7fd835b1715feb97b48dd315091bffec" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>positionStride</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a9379a49d2d225d4e691e18a0b6f494e5" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>remapRegs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5c0c59d730ff6fea1574280942aff5d1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>removeFixCallPaths</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1af4f38088c8697dd60525334925dedb97" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>removeRegs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3759309ff0ab67318d11b78d19410537" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>sideMeshes</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a7b3fc382c3652367c1f9f06e155f619a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>splitDrawOnlyWhenUndrawn</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a415275a81573a8eaac349591a06599cf" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>splitGuards</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1ab44e39c8dccbd1cde79a84cbdd13826e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>splitHidden</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aad9c598c3dad583a3e95b89e8fdf1458" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>splitInto</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a8339466ad365ecd16803c02ba05f3f40" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>splitObjs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1aac78cac56f58c8d3f3b3b10dbb4ef2f3" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>splits</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a45542bd72c94c6d224768840ffeab44e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>splitTexcoordLine</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a759ac8dd10a71207dadb8e9779a2b346" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>srcRemapRegs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a5cc122fa3514f2c02089836e30ccbe31" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>srcRemoveRegs</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a3a6bb920268e89bd3f64b8df65bc151d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>texAdds</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a4cf1d2c1b8a0ad482a020d7d570b5ead" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>texcoordPadFrom</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a1dec4c45584e41dabe0963a8aaf53427" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>texcoordStride</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_table_1a082852fa355a0fe3a188a337393ddc23" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Table</scope><name>texEdits</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

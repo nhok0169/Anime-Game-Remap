@@ -23,6 +23,7 @@
 
 #include "PyBaseIniParser.h"
 #include "../PyStrategyFactory.h"
+#include "../../../data/PyGIMICharBuilders.h"
 #include "AGRemapCore/model/Version.h"
 #include "AGRemapCore/model/files/IniFile.h"
 
@@ -107,7 +108,7 @@ factory: Optional[Callable[[:class:`IniFile`, Optional[:class:`int`]], Optional[
                             py::arg("iniFile"), py::arg("modTypeId") = py::none());
                     },
                     R"doc(
-The factory used when none is supplied -- builds a :class:`GIMIParser` owning its own parse context
+The factory used when none is supplied -- builds a :class:`MigotoParser` owning its own parse context
 
 Returns
 -------
@@ -129,6 +130,29 @@ The lookup table this builder resolves factories from, or ``None`` if it is a fi
 Whether :meth:`build` raises rather than falling back when the mod name has no row
 
 :class:`bool`
+        )doc"))
+
+        .def("factoryOf", [](const AGRC::IniParseBuilder& self, const std::string& modName,
+                             const std::optional<AGRC::Version>& version) {
+                 return PyIniParseFactory{self.factoryOf(modName, version)};
+             },
+             py::arg("modName"), py::arg("version") = py::none(),
+             py::doc(R"doc(
+The factory :meth:`build` builds with for these keys, without building anything: a runtime override
+(:class:`CppStrategyOverrides`) first, then the fixed factory or the :attr:`builderArgs` row, else :meth:`defaultFactory`
+
+Parameters
+----------
+modName: :class:`str`
+    The name of the mod the .ini file is for
+
+version: Optional[:class:`Version`]
+    The game version the .ini file originates from; ``None`` means the latest listed
+
+Returns
+-------
+:class:`CppIniParseFactory`
+    The factory
         )doc"))
 
         .def("build", &AGRC::IniParseBuilder::build,

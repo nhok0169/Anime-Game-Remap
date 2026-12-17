@@ -25,9 +25,10 @@ You rarely need more than a handful of the classes on this page. Depending on wh
 - **Fix a single Blend.buf file**: :class:`BlendFile`.
 - **Choose which characters are fixed, and onto what**: the supported mod types are :class:`ModTypes`
   (one :class:`ModType` per character), named by :class:`ModTypeId`.
-- **Change how a character is remapped without rebuilding the library**: build a fixer with
-  :func:`makeGIMICharFixer` from a :class:`GIMICharFixerConfig` (or one of the other ``make...Fixer`` /
-  ``make...Parser`` functions) and register it with :class:`CppStrategyOverrides`.
+- **Change how a character is remapped without rebuilding the library**: build a classic character's fixer from a table
+  with :meth:`GIMIClassicFixer.fixer` and its parser with :meth:`GIMIClassicParser.parser` (or one of the ``make...Fixer`` /
+  ``make...Parser`` functions) and register it with
+  :class:`CppStrategyOverrides`.
 - **Edit textures**: :class:`TextureFile` together with :class:`TexEditor` / :class:`TexCreator` and the texture
   filters (:class:`GammaFilter`, :class:`HueAdjust`, ...).
 
@@ -239,23 +240,23 @@ BinaryFile
 
 :raw-html:`<br />`
 
-BlendDownloadData
-=================
-
-.. attributetable:: FixRaidenBoss2.BlendDownloadData
-
-.. autoclass:: FixRaidenBoss2.BlendDownloadData
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
 BlendFile
 =========
 
 .. attributetable:: FixRaidenBoss2.BlendFile
 
 .. autoclass:: FixRaidenBoss2.BlendFile
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+BoneCentroids
+=============
+
+.. attributetable:: FixRaidenBoss2.BoneCentroids
+
+.. autoclass:: FixRaidenBoss2.BoneCentroids
     :members:
     :private-members:
 
@@ -734,6 +735,50 @@ CppMaterialBandRemapFilter
 
 :raw-html:`<br />`
 
+ChannelMapFilter
+================
+
+.. attributetable:: FixRaidenBoss2.ChannelMapFilter
+
+.. autoclass:: FixRaidenBoss2.ChannelMapFilter
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+CoolGlowFilter
+==============
+
+.. attributetable:: FixRaidenBoss2.CoolGlowFilter
+
+.. autoclass:: FixRaidenBoss2.CoolGlowFilter
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GuidedScaleFilter
+=================
+
+.. attributetable:: FixRaidenBoss2.GuidedScaleFilter
+
+.. autoclass:: FixRaidenBoss2.GuidedScaleFilter
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+RegionFilter
+============
+
+.. attributetable:: FixRaidenBoss2.RegionFilter
+
+.. autoclass:: FixRaidenBoss2.RegionFilter
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 CppPixelFilter
 ==============
 
@@ -844,12 +889,45 @@ CppTransparencyAdjustFilter
 
 :raw-html:`<br />`
 
+DownloadTools
+=============
+
+.. attributetable:: FixRaidenBoss2.DownloadTools
+
+.. autoclass:: FixRaidenBoss2.DownloadTools
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 DownloadData
 ============
 
 .. attributetable:: FixRaidenBoss2.DownloadData
 
 .. autoclass:: FixRaidenBoss2.DownloadData
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+DrawPasses
+==========
+
+.. attributetable:: FixRaidenBoss2.DrawPasses
+
+.. autoclass:: FixRaidenBoss2.DrawPasses
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+DrawUVCoverage
+==============
+
+.. attributetable:: FixRaidenBoss2.DrawUVCoverage
+
+.. autoclass:: FixRaidenBoss2.DrawUVCoverage
     :members:
     :private-members:
 
@@ -866,12 +944,45 @@ File
 
 :raw-html:`<br />`
 
+FileAddCreate
+=============
+
+.. attributetable:: FixRaidenBoss2.FileAddCreate
+
+.. autoclass:: FixRaidenBoss2.FileAddCreate
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 FileDownload
 ============
 
 .. attributetable:: FixRaidenBoss2.FileDownload
 
 .. autoclass:: FixRaidenBoss2.FileDownload
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+FileDownloadCreate
+==================
+
+.. attributetable:: FixRaidenBoss2.FileDownloadCreate
+
+.. autoclass:: FixRaidenBoss2.FileDownloadCreate
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+FileRefAdd
+==========
+
+.. attributetable:: FixRaidenBoss2.FileRefAdd
+
+.. autoclass:: FixRaidenBoss2.FileRefAdd
     :members:
     :private-members:
 
@@ -894,6 +1005,17 @@ FromOldVal
 .. attributetable:: FixRaidenBoss2.FromOldVal
 
 .. autoclass:: FixRaidenBoss2.FromOldVal
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GameShaders
+===========
+
+.. attributetable:: FixRaidenBoss2.GameShaders
+
+.. autoclass:: FixRaidenBoss2.GameShaders
     :members:
     :private-members:
 
@@ -940,45 +1062,34 @@ GIBuilder
 
 :raw-html:`<br />`
 
-GIMICharFixerConfig
-===================
+GIMIClassicFixer
+================
 
-.. attributetable:: FixRaidenBoss2.GIMICharFixerConfig
+.. attributetable:: FixRaidenBoss2.GIMIClassicFixer
 
-.. autoclass:: FixRaidenBoss2.GIMICharFixerConfig
+.. autoclass:: FixRaidenBoss2.GIMIClassicFixer
     :members:
     :private-members:
 
 :raw-html:`<br />`
 
-GIMICharParserConfig
-====================
+GIMISteps
+=========
 
-.. attributetable:: FixRaidenBoss2.GIMICharParserConfig
+.. attributetable:: FixRaidenBoss2.GIMISteps
 
-.. autoclass:: FixRaidenBoss2.GIMICharParserConfig
+.. autoclass:: FixRaidenBoss2.GIMISteps
     :members:
     :private-members:
 
 :raw-html:`<br />`
 
-GIMIComponentFixerConfig
-========================
+GIMIClassicParser
+=================
 
-.. attributetable:: FixRaidenBoss2.GIMIComponentFixerConfig
+.. attributetable:: FixRaidenBoss2.GIMIClassicParser
 
-.. autoclass:: FixRaidenBoss2.GIMIComponentFixerConfig
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
-GIMIComponentParserConfig
-=========================
-
-.. attributetable:: FixRaidenBoss2.GIMIComponentParserConfig
-
-.. autoclass:: FixRaidenBoss2.GIMIComponentParserConfig
+.. autoclass:: FixRaidenBoss2.GIMIClassicParser
     :members:
     :private-members:
 
@@ -990,17 +1101,6 @@ GIMIFixer
 .. attributetable:: FixRaidenBoss2.GIMIFixer
 
 .. autoclass:: FixRaidenBoss2.GIMIFixer
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
-GIMIMergeFixerConfig
-====================
-
-.. attributetable:: FixRaidenBoss2.GIMIMergeFixerConfig
-
-.. autoclass:: FixRaidenBoss2.GIMIMergeFixerConfig
     :members:
     :private-members:
 
@@ -1039,12 +1139,264 @@ GIMISectionClassifier
 
 :raw-html:`<br />`
 
+WWMIFixer
+=========
+
+.. attributetable:: FixRaidenBoss2.WWMIFixer
+
+.. autoclass:: FixRaidenBoss2.WWMIFixer
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMIParser
+==========
+
+.. attributetable:: FixRaidenBoss2.WWMIParser
+
+.. autoclass:: FixRaidenBoss2.WWMIParser
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMIList
+========
+
+.. attributetable:: FixRaidenBoss2.WWMIList
+
+.. autoclass:: FixRaidenBoss2.WWMIList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+SanhuaList
+==========
+
+.. attributetable:: FixRaidenBoss2.SanhuaList
+
+.. autoclass:: FixRaidenBoss2.SanhuaList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+SanhuaExorcistList
+==================
+
+.. attributetable:: FixRaidenBoss2.SanhuaExorcistList
+
+.. autoclass:: FixRaidenBoss2.SanhuaExorcistList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChisaList
+=========
+
+.. attributetable:: FixRaidenBoss2.ChisaList
+
+.. autoclass:: FixRaidenBoss2.ChisaList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChisaParfaitList
+================
+
+.. attributetable:: FixRaidenBoss2.ChisaParfaitList
+
+.. autoclass:: FixRaidenBoss2.ChisaParfaitList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+LynaeList
+=========
+
+.. attributetable:: FixRaidenBoss2.LynaeList
+
+.. autoclass:: FixRaidenBoss2.LynaeList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+LynaePeppermintList
+===================
+
+.. attributetable:: FixRaidenBoss2.LynaePeppermintList
+
+.. autoclass:: FixRaidenBoss2.LynaePeppermintList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChangliList
+===========
+
+.. attributetable:: FixRaidenBoss2.ChangliList
+
+.. autoclass:: FixRaidenBoss2.ChangliList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChangliNymphList
+================
+
+.. attributetable:: FixRaidenBoss2.ChangliNymphList
+
+.. autoclass:: FixRaidenBoss2.ChangliNymphList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMISectionClassifier
+=====================
+
+.. attributetable:: FixRaidenBoss2.WWMISectionClassifier
+
+.. autoclass:: FixRaidenBoss2.WWMISectionClassifier
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MigotoFixer
+===========
+
+.. attributetable:: FixRaidenBoss2.MigotoFixer
+
+.. autoclass:: FixRaidenBoss2.MigotoFixer
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MigotoParser
+============
+
+.. attributetable:: FixRaidenBoss2.MigotoParser
+
+.. autoclass:: FixRaidenBoss2.MigotoParser
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GlobalIniClassifiers
+====================
+
+.. attributetable:: FixRaidenBoss2.GlobalIniClassifiers
+
+.. autoclass:: FixRaidenBoss2.GlobalIniClassifiers
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 GlobalRemapIniRemover
 =====================
 
 .. attributetable:: FixRaidenBoss2.GlobalRemapIniRemover
 
 .. autoclass:: FixRaidenBoss2.GlobalRemapIniRemover
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GraphCollect
+============
+
+.. attributetable:: FixRaidenBoss2.GraphCollect
+
+.. autoclass:: FixRaidenBoss2.GraphCollect
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GraphEditVariables
+==================
+
+.. attributetable:: FixRaidenBoss2.GraphEditVariables
+
+.. autoclass:: FixRaidenBoss2.GraphEditVariables
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+EditScope
+=========
+
+.. attributetable:: FixRaidenBoss2.EditScope
+
+.. autoclass:: FixRaidenBoss2.EditScope
+    :members:
+
+:raw-html:`<br />`
+
+GraphVarApply
+=============
+
+.. attributetable:: FixRaidenBoss2.GraphVarApply
+
+.. autoclass:: FixRaidenBoss2.GraphVarApply
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GraphVarFilter
+==============
+
+.. attributetable:: FixRaidenBoss2.GraphVarFilter
+
+.. autoclass:: FixRaidenBoss2.GraphVarFilter
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GraphVarTake
+===============
+
+.. attributetable:: FixRaidenBoss2.GraphVarTake
+
+.. autoclass:: FixRaidenBoss2.GraphVarTake
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ShaderFilterTags
+================
+
+.. attributetable:: FixRaidenBoss2.ShaderFilterTags
+
+.. autoclass:: FixRaidenBoss2.ShaderFilterTags
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+CustomShaderBackups
+===================
+
+.. attributetable:: FixRaidenBoss2.CustomShaderBackups
+
+.. autoclass:: FixRaidenBoss2.CustomShaderBackups
     :members:
     :private-members:
 
@@ -1067,6 +1419,17 @@ GraphGroupEdit
 .. attributetable:: FixRaidenBoss2.GraphGroupEdit
 
 .. autoclass:: FixRaidenBoss2.GraphGroupEdit
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+RegPartEdit
+===========
+
+.. attributetable:: FixRaidenBoss2.RegPartEdit
+
+.. autoclass:: FixRaidenBoss2.RegPartEdit
     :members:
     :private-members:
 
@@ -1122,6 +1485,17 @@ GraphRename
 .. attributetable:: FixRaidenBoss2.GraphRename
 
 .. autoclass:: FixRaidenBoss2.GraphRename
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+GraphVarRename
+==============
+
+.. attributetable:: FixRaidenBoss2.GraphVarRename
+
+.. autoclass:: FixRaidenBoss2.GraphVarRename
     :members:
     :private-members:
 
@@ -1292,6 +1666,28 @@ IfTemplateTree
 
 :raw-html:`<br />`
 
+ListValue
+=========
+
+.. attributetable:: FixRaidenBoss2.ListValue
+
+.. autoclass:: FixRaidenBoss2.ListValue
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+SectionText
+===========
+
+.. attributetable:: FixRaidenBoss2.SectionText
+
+.. autoclass:: FixRaidenBoss2.SectionText
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 IndexCounts
 ===========
 
@@ -1457,6 +1853,39 @@ IniParseBuilder
 
 :raw-html:`<br />`
 
+IniParseData
+============
+
+.. attributetable:: FixRaidenBoss2.IniParseData
+
+.. autoclass:: FixRaidenBoss2.IniParseData
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IniParseDownloadData
+====================
+
+.. attributetable:: FixRaidenBoss2.IniParseDownloadData
+
+.. autoclass:: FixRaidenBoss2.IniParseDownloadData
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IniParseRows
+============
+
+.. attributetable:: FixRaidenBoss2.IniParseRows
+
+.. autoclass:: FixRaidenBoss2.IniParseRows
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 IniRemovalContext
 =================
 
@@ -1507,6 +1936,17 @@ IniSectionGraph
 .. attributetable:: FixRaidenBoss2.IniSectionGraph
 
 .. autoclass:: FixRaidenBoss2.IniSectionGraph
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IniSharedState
+==============
+
+.. attributetable:: FixRaidenBoss2.IniSharedState
+
+.. autoclass:: FixRaidenBoss2.IniSharedState
     :members:
     :private-members:
 
@@ -1567,54 +2007,28 @@ InvertAlphaFilter
 
 :raw-html:`<br />`
 
-makeGIMICharFixer
-=================
+IParseResult
+============
 
-.. autofunction:: FixRaidenBoss2.makeGIMICharFixer
+.. attributetable:: FixRaidenBoss2.IParseResult
+
+.. autoclass:: FixRaidenBoss2.IParseResult
+    :members:
+    :private-members:
 
 :raw-html:`<br />`
 
-makeGIMICharParser
+IterGraphGroupEdit
 ==================
 
-.. autofunction:: FixRaidenBoss2.makeGIMICharParser
+.. attributetable:: FixRaidenBoss2.IterGraphGroupEdit
+
+.. autoclass:: FixRaidenBoss2.IterGraphGroupEdit
+    :members:
+    :private-members:
 
 :raw-html:`<br />`
 
-makeGIMIComponentFixer
-======================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIComponentFixer
-
-:raw-html:`<br />`
-
-makeGIMIComponentParser
-=======================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIComponentParser
-
-:raw-html:`<br />`
-
-makeGIMIMergeFixer
-==================
-
-.. autofunction:: FixRaidenBoss2.makeGIMIMergeFixer
-
-:raw-html:`<br />`
-
-makeWWMIFixer
-=============
-
-.. autofunction:: FixRaidenBoss2.makeWWMIFixer
-
-:raw-html:`<br />`
-
-makeWWMIParser
-==============
-
-.. autofunction:: FixRaidenBoss2.makeWWMIParser
-
-:raw-html:`<br />`
 
 MaterialBandRemapFilter
 =======================
@@ -1757,6 +2171,17 @@ PositionFile
 
 :raw-html:`<br />`
 
+RabbitFX
+========
+
+.. attributetable:: FixRaidenBoss2.RabbitFX
+
+.. autoclass:: FixRaidenBoss2.RabbitFX
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 RegAdd
 ======
 
@@ -1831,6 +2256,17 @@ RegFillMissing
 
 :raw-html:`<br />`
 
+RegIfTemplateAdd
+================
+
+.. attributetable:: FixRaidenBoss2.RegIfTemplateAdd
+
+.. autoclass:: FixRaidenBoss2.RegIfTemplateAdd
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 RegNewVals
 ==========
 
@@ -1859,6 +2295,17 @@ RegRemove
 .. attributetable:: FixRaidenBoss2.RegRemove
 
 .. autoclass:: FixRaidenBoss2.RegRemove
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+RegAnchorAdd
+============
+
+.. attributetable:: FixRaidenBoss2.RegAnchorAdd
+
+.. autoclass:: FixRaidenBoss2.RegAnchorAdd
     :members:
     :private-members:
 
@@ -2047,6 +2494,39 @@ RemapTexEditResource
 
 :raw-html:`<br />`
 
+TexGuideGroupResource
+=====================
+
+.. attributetable:: FixRaidenBoss2.TexGuideGroupResource
+
+.. autoclass:: FixRaidenBoss2.TexGuideGroupResource
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IbSplitConfig
+=============
+
+.. attributetable:: FixRaidenBoss2.IbSplitConfig
+
+.. autoclass:: FixRaidenBoss2.IbSplitConfig
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+IbSplitGroupResource
+====================
+
+.. attributetable:: FixRaidenBoss2.IbSplitGroupResource
+
+.. autoclass:: FixRaidenBoss2.IbSplitGroupResource
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 ResCreate
 =========
 
@@ -2135,12 +2615,122 @@ ShapeKeyChecksums
 
 :raw-html:`<br />`
 
+ShapeKeyDispatchSizes
+=====================
+
+.. attributetable:: FixRaidenBoss2.ShapeKeyDispatchSizes
+
+.. autoclass:: FixRaidenBoss2.ShapeKeyDispatchSizes
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ShapeKeyRemaps
+==============
+
+.. attributetable:: FixRaidenBoss2.ShapeKeyRemaps
+
+.. autoclass:: FixRaidenBoss2.ShapeKeyRemaps
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MaterialCodes
+=============
+
+.. attributetable:: FixRaidenBoss2.MaterialCodes
+
+.. autoclass:: FixRaidenBoss2.MaterialCodes
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MaterialColours
+===============
+
+.. attributetable:: FixRaidenBoss2.MaterialColours
+
+.. autoclass:: FixRaidenBoss2.MaterialColours
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TextureDescs
+============
+
+.. attributetable:: FixRaidenBoss2.TextureDescs
+
+.. autoclass:: FixRaidenBoss2.TextureDescs
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TextureThumbprints
+==================
+
+.. attributetable:: FixRaidenBoss2.TextureThumbprints
+
+.. autoclass:: FixRaidenBoss2.TextureThumbprints
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TextureKinds
+============
+
+.. attributetable:: FixRaidenBoss2.TextureKinds
+
+.. autoclass:: FixRaidenBoss2.TextureKinds
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 SideMeshes
 ==========
 
 .. attributetable:: FixRaidenBoss2.SideMeshes
 
 .. autoclass:: FixRaidenBoss2.SideMeshes
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TexFxLayout
+===========
+
+.. attributetable:: FixRaidenBoss2.TexFxLayout
+
+.. autoclass:: FixRaidenBoss2.TexFxLayout
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TexRegLayout
+============
+
+.. attributetable:: FixRaidenBoss2.TexRegLayout
+
+.. autoclass:: FixRaidenBoss2.TexRegLayout
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+RegValChecks
+============
+
+.. attributetable:: FixRaidenBoss2.RegValChecks
+
+.. autoclass:: FixRaidenBoss2.RegValChecks
     :members:
     :private-members:
 
@@ -2196,6 +2786,28 @@ TexCache
 .. attributetable:: FixRaidenBoss2.TexCache
 
 .. autoclass:: FixRaidenBoss2.TexCache
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TexThumbprint
+=============
+
+.. attributetable:: FixRaidenBoss2.TexThumbprint
+
+.. autoclass:: FixRaidenBoss2.TexThumbprint
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TexcoordFile
+============
+
+.. attributetable:: FixRaidenBoss2.TexcoordFile
+
+.. autoclass:: FixRaidenBoss2.TexcoordFile
     :members:
     :private-members:
 
@@ -2262,6 +2874,28 @@ TextureFile
 .. attributetable:: FixRaidenBoss2.TextureFile
 
 .. autoclass:: FixRaidenBoss2.TextureFile
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TextureRegisters
+================
+
+.. attributetable:: FixRaidenBoss2.TextureRegisters
+
+.. autoclass:: FixRaidenBoss2.TextureRegisters
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+TextureRoles
+============
+
+.. attributetable:: FixRaidenBoss2.TextureRoles
+
+.. autoclass:: FixRaidenBoss2.TextureRoles
     :members:
     :private-members:
 
@@ -2454,6 +3088,17 @@ VGMergeComponentSpec
 
 :raw-html:`<br />`
 
+VGMergeDraw
+===========
+
+.. attributetable:: FixRaidenBoss2.VGMergeDraw
+
+.. autoclass:: FixRaidenBoss2.VGMergeDraw
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 VGMergeGroupResource
 ====================
 
@@ -2509,6 +3154,17 @@ VGRemap
 
 :raw-html:`<br />`
 
+VGRemapBlendReplace
+===================
+
+.. attributetable:: FixRaidenBoss2.VGRemapBlendReplace
+
+.. autoclass:: FixRaidenBoss2.VGRemapBlendReplace
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 VGRemaps
 ========
 
@@ -2531,6 +3187,28 @@ VGSplitGroupResource
 
 :raw-html:`<br />`
 
+WWMIBlend
+=========
+
+.. attributetable:: FixRaidenBoss2.WWMIBlend
+
+.. autoclass:: FixRaidenBoss2.WWMIBlend
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMISections
+============
+
+.. attributetable:: FixRaidenBoss2.WWMISections
+
+.. autoclass:: FixRaidenBoss2.WWMISections
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 WWMIBuilder
 ===========
 
@@ -2542,39 +3220,38 @@ WWMIBuilder
 
 :raw-html:`<br />`
 
-WWMIFixerConfig
-===============
+WWMIShapeKeys
+=============
 
-.. attributetable:: FixRaidenBoss2.WWMIFixerConfig
+.. attributetable:: FixRaidenBoss2.WWMIShapeKeys
 
-.. autoclass:: FixRaidenBoss2.WWMIFixerConfig
+.. autoclass:: FixRaidenBoss2.WWMIShapeKeys
     :members:
     :private-members:
 
 :raw-html:`<br />`
 
-WWMIParserConfig
-================
+SkeletonNumberingProbe
+======================
 
-.. attributetable:: FixRaidenBoss2.WWMIParserConfig
+.. attributetable:: FixRaidenBoss2.SkeletonNumberingProbe
 
-.. autoclass:: FixRaidenBoss2.WWMIParserConfig
+.. autoclass:: FixRaidenBoss2.SkeletonNumberingProbe
     :members:
     :private-members:
 
 :raw-html:`<br />`
 
-WWMITextureFacts
-================
+WWMINames
+=========
 
-.. attributetable:: FixRaidenBoss2.WWMITextureFacts
+.. attributetable:: FixRaidenBoss2.WWMINames
 
-.. autoclass:: FixRaidenBoss2.WWMITextureFacts
+.. autoclass:: FixRaidenBoss2.WWMINames
     :members:
     :private-members:
 
 :raw-html:`<br />`
-
 
 :raw-html:`<br />`
 :raw-html:`<br />`
@@ -2673,6 +3350,22 @@ ColourConsts
 ============
 
 .. autoclass:: FixRaidenBoss2.ColourConsts
+    :members:
+
+:raw-html:`<br />`
+
+ColourRanges
+============
+
+.. autoclass:: FixRaidenBoss2.ColourRanges
+    :members:
+
+:raw-html:`<br />`
+
+Colours
+=======
+
+.. autoclass:: FixRaidenBoss2.Colours
     :members:
 
 :raw-html:`<br />`
@@ -2819,6 +3512,22 @@ IniKeywords
 ===========
 
 .. autoclass:: FixRaidenBoss2.IniKeywords
+    :members:
+
+:raw-html:`<br />`
+
+LineUse
+=======
+
+.. autoclass:: FixRaidenBoss2.LineUse
+    :members:
+
+:raw-html:`<br />`
+
+IniComments
+===========
+
+.. autoclass:: FixRaidenBoss2.IniComments
     :members:
 
 :raw-html:`<br />`
@@ -3697,6 +4406,17 @@ Trie
 .. attributetable:: FixRaidenBoss2.Trie
 
 .. autoclass:: FixRaidenBoss2.Trie
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+LogicTools
+==========
+
+.. attributetable:: FixRaidenBoss2.LogicTools
+
+.. autoclass:: FixRaidenBoss2.LogicTools
     :members:
     :private-members:
 

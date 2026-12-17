@@ -52,8 +52,12 @@ def iniFiles(folder):
 
 
 def scan(folder):
-    # Defined names are pooled PER FOLDER, not per file: a merged mod splits its resources across
-    # <name>.ini and <name>RemapFix1.ini and the importer loads all of them together.
+    # Defined names are PER FILE (2026-11-20; they were pooled per folder, on the reasoning that a merge splits its
+    # resources across <name>.ini and <name>RemapFix1.ini and the importer loads them together). 3DMigoto loads every mod
+    # .ini as an included file with a namespace -- its path, when it declares none -- and a Resource / CommandList section
+    # is namespaced with it (DirectX11/IniHandler.cpp; Creating Remaps' "THE CASE IS PROVED NOW"), so a bare name resolves
+    # only within its own file. Pooled, this passed a skin's RemapFix1.ini binding a merged index buffer that only the
+    # mod's own .ini declared -- in game, the Eye drawn with the game's ib.
     defined = {}
     referenced = []
     external = []
@@ -64,7 +68,7 @@ def scan(folder):
         except OSError:
             continue
 
-        folderKey = os.path.dirname(path)
+        folderKey = path
         for line in text.splitlines():
             section = SECTION.match(line)
             if section is not None:

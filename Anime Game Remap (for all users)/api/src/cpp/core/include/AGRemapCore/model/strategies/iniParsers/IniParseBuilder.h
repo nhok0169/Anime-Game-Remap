@@ -96,7 +96,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              The #Factory used when nothing else supplies one -- constructs a default-configured
-             :cpp:class:`GIMIParser` reading the given file through its own
+             :cpp:class:`MigotoParser` reading the given file through its own
              :cpp:class:`IniFileParseContext` :raw-html:`<br />` :raw-html:`<br />`
 
              Every fallback path in this class goes through this one function
@@ -105,7 +105,7 @@ namespace AGRemapCore {
             static Factory defaultFactory();
 
             /**
-             * @brief Constructs a builder that always builds a default :cpp:class:`GIMIParser` --
+             * @brief Constructs a builder that always builds a default :cpp:class:`MigotoParser` --
              *      see #defaultFactory
              */
             IniParseBuilder();
@@ -173,6 +173,21 @@ namespace AGRemapCore {
              *      see the constructor's 'errorOnNotFound' argument
              */
             bool getErrorOnNotFound() const;
+
+            /**
+             * @brief
+             @rst
+             The factory #build builds with for these keys, without building anything: a runtime override
+             (:cpp:class:`StrategyOverrides`) first, then the fixed factory or the #getBuilderArgs row, else
+             #defaultFactory
+             @endrst
+             *
+             * @param modName The name of the mod the ``.ini`` file is for
+             * @param version The game version the ``.ini`` file originates from; ``std::nullopt`` means the latest listed
+             *
+             * @return The factory
+             */
+            Factory factoryOf(const std::string& modName, const std::optional<Version>& version = std::nullopt) const;
 
             /**
              * @brief

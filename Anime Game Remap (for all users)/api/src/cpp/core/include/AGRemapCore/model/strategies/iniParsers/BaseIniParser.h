@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "AGRemapCore/model/IniGraphGroup.h"
+#include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
 
 
 namespace AGRemapCore {
@@ -47,7 +48,7 @@ namespace AGRemapCore {
         :cpp:class:`BaseRegEdit`/:cpp:class:`BaseIniGraphEdit` do: the `pybind11`_ layer's
         `sections`_ are ``IfTemplate<py::object, py::object, ...>``, so a parser pinned to
         ``<std::string, std::string>`` would be unreachable from any binding -- and
-        :cpp:class:`GIMIParser`, the one concrete parser this base has, is reached from exactly
+        :cpp:class:`MigotoParser`, the one concrete parser this base has, is reached from exactly
         there.
 
      .. note::
@@ -91,7 +92,7 @@ namespace AGRemapCore {
                 instance across every file of that mod type
 
              .. note::
-                :cpp:class:`GIMIParser` -- the one concrete parser in this hierarchy -- does **not**
+                :cpp:class:`MigotoParser` -- the one concrete parser in this hierarchy -- does **not**
                 read the ``.ini`` file through this pointer at all; it goes through a
                 :cpp:class:`IniParseContext` instead, so the same parser can read a C++
                 :cpp:class:`AGRemapCore::IniFile` or an ``.ini`` file reached from `Python`_. See
@@ -147,6 +148,33 @@ namespace AGRemapCore {
              */
             virtual std::vector<GraphGroup> parse();
 
+            /**
+             * @brief
+             @rst
+             The graph of each mod object the parser sorted the ``.ini`` into, with the `sections`_ its steps made or
+             adopted that the ``.ini`` itself does not hold -- a borrowed view, for a fixer reading what the parser left.
+             None by default; :cpp:func:`MigotoParser::commandGraphs` gives a GIMI parser's, whether it was built in C++ or
+             in `Python`_
+             @endrst
+             */
+            virtual std::vector<std::pair<typename GraphGroup::ModObj, typename GraphGroup::Graph*>> commandGraphs() const {
+                return {};
+            }
+
+            /**
+             * @brief
+             @rst
+             What this parser learned about its ``.ini`` file that a fixer needs -- see
+             :cpp:class:`IniParseData`. A parser that records nothing leaves its defaults
+             @endrst
+             */
+            const IniParseData& parseData() const;
+
+            /**
+             * @brief #parseData, to fill
+             */
+            IniParseData& parseData();
+
         protected:
 
             /**
@@ -156,6 +184,11 @@ namespace AGRemapCore {
              @endrst
              */
             IniFile* iniFile_;
+
+            /**
+             * @brief See #parseData
+             */
+            IniParseData parseData_;
     };
 }
 

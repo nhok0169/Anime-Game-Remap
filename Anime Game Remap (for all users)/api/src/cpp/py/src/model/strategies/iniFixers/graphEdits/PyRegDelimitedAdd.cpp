@@ -189,12 +189,16 @@ pass, and under :attr:`PerSegment` every second one renders with its light map a
 :class:`bool`: Whether a path that already contains a delimiter is left without a trailing
 addition after its last one :raw-html:`<br />` :raw-html:`<br />`
 
-``False`` (the default, and the older behaviour) adds once at the end of **every** path as well
+``False`` (the default) adds once at the end of **every** path as well
 as before each delimiter. ``True`` restricts that trailing addition to paths carrying no
 delimiter at all -- which is what a mandatory fix call like ``NNFix`` wants: one immediately
 before every ``drawindexed``, and a single one at the end only for a graph that never draws. The
 surplus call the ``False`` behaviour leaves after a path's last draw is not harmless, since
-``ORFix`` swaps the diffuse and lightmap registers on every call
+``ORFix`` swaps the diffuse and lightmap registers on every call. A part's end has delimited when
+SOME path reaching it delimited: a branch that runs a list which draws has delimited, and the ``else``
+beside it that only rebinds has not, so it still takes its addition at its end -- but a part after the
+two branches rejoin counts as delimited, and takes none. A list called from several paths counts as
+delimited for all of them once one of them has delimited before calling it
 
 **Default**: ``False``
         )doc"));

@@ -14,6 +14,12 @@
 #ifndef AGRemapCore_GraphGroupEdit_TPP
 #define AGRemapCore_GraphGroupEdit_TPP
 
+#include <set>
+#include <string>
+#include <tuple>
+#include <type_traits>
+
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include <algorithm>
 #include <utility>
 
@@ -150,17 +156,63 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename GraphGroupEdit<K, V, KeyHash, KeyEqual>::GraphGroups& GraphGroupEdit<K, V, KeyHash, KeyEqual>::editImpl(GraphGroups& graphGroups, IniFile* ini,
                                                                                                                      const ModType* modType, const std::string& modName) {
-        std::size_t minIniFileLen = std::min(graphGroups.size(), edits.size());
+        // onlyWith / onlyWithout: whether a graph of an object is in any group decides whether the edit runs at all
+        if (!Base::gatesPass(graphGroups, onlyWith, onlyWithout)) {
+            return graphGroups;
+        }
+
+        // onlyObjsIn: the objects a decision of the list picked -- in any group, or each in one group
+        const std::set<ModObj>* picked = nullptr;
+        const std::set<std::tuple<long long, std::string, std::string>>* pickedIn = nullptr;
+        if (!onlyObjsIn.empty()) {
+            if (this->runVariables != nullptr) {
+                picked = this->runVariables->template find<std::set<ModObj>>(onlyObjsIn);
+                pickedIn = this->runVariables->template find<std::set<std::tuple<long long, std::string, std::string>>>(onlyObjsIn);
+            }
+            if (picked == nullptr && pickedIn == nullptr) {
+                return graphGroups;
+            }
+        }
+        const auto isPicked = [picked, pickedIn](std::size_t group, const ModObj& modObj) {
+            if (picked != nullptr) {
+                return picked->count(modObj) > 0;
+            }
+            if (pickedIn != nullptr) {
+                if constexpr (std::is_convertible_v<decltype(modObj.first), std::string>) {
+                    return pickedIn->count(std::make_tuple(static_cast<long long>(group), std::string(modObj.first),
+                                                           std::string(modObj.second))) > 0;
+                }
+            }
+            return true;
+        };
+
+        // the variables of the list, for a part edit that reads one
+        for (const IniEdits& iniEdits : edits) {
+            for (const auto& [modObj, objEdits] : iniEdits.edits) {
+                for (PartEdit* partEdit : objEdits) {
+                    if (partEdit != nullptr) {
+                        partEdit->setRunVariables(this->runVariables);
+                    }
+                }
+            }
+        }
+
+        // everyGroup: the first entry in each group there is; group: the first entry in that group alone
+        const bool firstOnly = everyGroup || group.has_value();
+        const std::size_t minIniFileLen = edits.empty() ? 0 : firstOnly ? graphGroups.size() : std::min(graphGroups.size(), edits.size());
 
         for (std::size_t i = 0; i < minIniFileLen; ++i) {
-            const IniEdits& iniEdits = edits[i];
+            if (!everyGroup && group.has_value() && static_cast<long long>(i) != *group) {
+                continue;
+            }
+            const IniEdits& iniEdits = edits[firstOnly ? 0 : i];
 
             // Iterates the *graphs*, skipping any without edits -- matching the pure-Python
             // original's "for modObj in iniGraphs: if (modObj not in iniEdits): continue", rather
             // than iterating the edits. The two differ in order whenever both are non-empty.
             for (const ModObj& modObj : graphGroups.modObjs(i)) {
                 auto editsIt = iniEdits.edits.find(modObj);
-                if (editsIt == iniEdits.edits.end()) {
+                if (editsIt == iniEdits.edits.end() || !isPicked(i, modObj)) {
                     continue;
                 }
 

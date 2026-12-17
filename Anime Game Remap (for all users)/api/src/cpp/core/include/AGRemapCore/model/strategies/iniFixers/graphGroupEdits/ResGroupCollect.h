@@ -20,6 +20,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <type_traits>
 #include <string>
 #include <unordered_set>
 #include <utility>
@@ -69,6 +70,12 @@ namespace AGRemapCore {
         come from different ``.ini`` files, each owning its own context. Every combination therefore
         goes through #combineQueries, which reparents whichever operand does not already belong to
         the target context. Combining raw would not reliably throw; it would silently misbehave
+
+     .. warning::
+        The references, groups and replicas are worked out once, from the graphs as they are when this edit
+        runs. Nothing updates them afterwards: a later edit that renames, copies, moves or removes a section
+        holding one of the references leaves them describing where the references used to be. Order it after
+        the edits that reshape the graphs it reads
      @endrst
      *
      * @tparam K The type of the keys stored in a referenced :cpp:class:`IfContentPart`
@@ -325,6 +332,11 @@ namespace AGRemapCore {
                  @endrst
                  */
                 IniResource* resource = nullptr;
+
+                /**
+                 * @brief The `KVPs`_ of the part the resource's file was found in -- handed to :cpp:member:`IniResource::keys`
+                 */
+                std::vector<std::pair<K, V>> keys;
             };
 
             /**
@@ -455,6 +467,49 @@ namespace AGRemapCore {
              @endrst
              */
             bool resGroupTypesSameTopology = false;
+
+            /**
+             * @brief
+             @rst
+             The resource types a group may lack -- a member some states of the mod do not have (its register is
+             ``null`` there, or not bound). Every other type is required: a group missing one is no group :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             A group that takes a resource of an optional type keeps the rest of its states as a group of its own -- its
+             query AND NOT the resource's -- so a member drawn in only some states does not drop the others. A merge of a
+             multi-component mod is the case: a slot ``null`` in one variant of a merged master leaves that variant's
+             other slots and buffers to merge without it :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: empty, every type required
+             @endrst
+             */
+            std::unordered_set<GraphId, GraphIdHash> optionalResTypes;
+
+            /**
+             * @brief
+             @rst
+             The resource types a group READS and does not write: each member is collected and paired with the others of
+             its state like any member, and handed to the builder as the file the mod names, but no copy of its `section`_
+             is declared and no reference to it is rewritten. A merge's other components are the case: their buffers are
+             read into the merged ones, which only the first component's references take :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: empty
+             @endrst
+             */
+            std::unordered_set<GraphId, GraphIdHash> inputResTypes;
+
+            /**
+             * @brief
+             @rst
+             The resource types written ONCE per file the mod names: every group naming the file takes the same copy,
+             named without a replica id, rather than a copy each. A light map edited against the diffuse beside it is the
+             case: one edited file per source light map, whichever states pair it. Its references are rewritten in place,
+             with no ``if`` around them: the copy is the same wherever a reference is reached :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: empty
+             @endrst
+             */
+            std::unordered_set<GraphId, GraphIdHash> perFileResTypes;
 
             /**
              * @brief
@@ -678,7 +733,7 @@ namespace AGRemapCore {
             std::map<ResRootLocation, ResCallConnData> connectResGroups(ResGroups& resGroups, CollectedResources& collectedResources,
                                                                          const ByGraph<CollectedSections>& resCallNewNames,
                                                                          const std::string& resGroupType);
-            std::vector<std::unique_ptr<IfTemplatePart>> buildResIfCalls(
+            std::vector<std::unique_ptr<IfTemplatePart>> buildResIfCalls(bool unconditional,
                 const std::vector<std::pair<std::string, std::optional<Z3Predicate>>>& resCallers, const K& srcReg,
                 int depth, Z3Context* targetZ3Ctx) const;
             static std::vector<std::unique_ptr<IfTemplatePart>> splitIfContentPart(

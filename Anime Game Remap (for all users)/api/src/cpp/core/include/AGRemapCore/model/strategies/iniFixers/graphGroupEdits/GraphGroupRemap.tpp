@@ -14,7 +14,10 @@
 #ifndef AGRemapCore_GraphGroupRemap_TPP
 #define AGRemapCore_GraphGroupRemap_TPP
 
+#include <algorithm>
 #include <cstddef>
+#include <iterator>
+#include <map>
 #include <utility>
 
 #include "AGRemapCore/model/IniNamingTools.h"
@@ -23,6 +26,23 @@
 namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     GraphGroupRemap<K, V, KeyHash, KeyEqual>::GraphGroupRemap(RemapList remap): remap(std::move(remap)) {}
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    typename GraphGroupRemap<K, V, KeyHash, KeyEqual>::RemapList GraphGroupRemap<K, V, KeyHash, KeyEqual>::copies(
+            const std::vector<std::pair<ModObj, ModObj>>& claims) {
+        RemapList result;
+        std::map<ModObj, std::size_t> counts;           // how many claims each target object has had so far
+        for (const auto& [src, tgt] : claims) {
+            const GraphId from(0, src.first, src.second);
+            auto found = std::find_if(result.begin(), result.end(), [&from](const auto& entry) { return entry.first == from; });
+            if (found == result.end()) {
+                result.emplace_back(from, std::vector<RemapTarget>{});
+                found = std::prev(result.end());
+            }
+            found->second.emplace_back(GraphId(counts[tgt]++, tgt.first, tgt.second));
+        }
+        return result;
+    }
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename GraphGroupRemap<K, V, KeyHash, KeyEqual>::Graph* GraphGroupRemap<K, V, KeyHash, KeyEqual>::copyGraph(GraphGroups& graphGroups, Graph& fromGraph,
@@ -116,6 +136,9 @@ namespace AGRemapCore {
             const GraphId& srcModObj = remap[i].first;
 
             for (const RemapTarget& target : remap[i].second) {
+                if (target.everyGroup) {
+                    continue;                       // below, once every group is made
+                }
                 std::size_t bucket = target.id.iniIndex;
                 if (bucket > graphGroupLen) {
                     bucket = graphGroupLen;
@@ -143,6 +166,32 @@ namespace AGRemapCore {
                 }
 
                 graphGroups.addGraph(bucketStart[bucket] + groupInd, target.id.modObj, toGraph);
+            }
+        }
+
+        // ----- the targets in every group: a copy in each group there is, the groups now all made -----
+        for (std::size_t i = 0; i < remap.size(); ++i) {
+            Graph* fromGraph = removedGraphs[i];
+            if (fromGraph == nullptr) {
+                continue;
+            }
+
+            for (const RemapTarget& target : remap[i].second) {
+                if (!target.everyGroup) {
+                    continue;
+                }
+                if (graphGroups.size() == 0) {
+                    appendToBucket(0);
+                }
+                for (std::size_t group = 0; group < graphGroups.size(); ++group) {
+                    if (graphGroups.getGraph(group, target.id.modObj) != nullptr) {
+                        continue;
+                    }
+                    Graph* toGraph = createToGraph(graphGroups, *fromGraph, remap[i].first, target.id, target.renameFunc);
+                    if (toGraph != nullptr) {
+                        graphGroups.addGraph(group, target.id.modObj, toGraph);
+                    }
+                }
             }
         }
 
@@ -177,6 +226,7 @@ namespace AGRemapCore {
             return copyGraph(groups, fromGraph, fromId, toId, renameFunc, modName);
         });
     }
+
 }
 
 #endif

@@ -56,7 +56,7 @@
 //     what IniFileResEditContext::logger() hands to every resource it
 //     registers, and createIni passes the service's own view down to each
 //     .ini file. Absent at any step means nullptr, never a crash
-//   * GIMIParser says which mod type it is parsing for, and GIMIFixer says
+//   * MigotoParser says which mod type it is parsing for, and MigotoFixer says
 //     which mod type it is fixing from and to (falling back to "for X" when
 //     it has no target to name). Both narrate via their context rather than a
 //     view of their own, and both stay silent when there is no logger. The

@@ -73,7 +73,7 @@ namespace {
 
     // 'raw' is UnHashableNone (FixRaidenBoss2.tools.DictTools.UnHashableNone), the pure-Python
     // codebase's own alternative "no value given" sentinel -- still the documented default for
-    // GIMIParser.py's hashNonVersionVals/indexNonVersionVals and ModType.py's getHashRanges, both
+    // MigotoParser.py's hashNonVersionVals/indexNonVersionVals and ModType.py's getHashRanges, both
     // of which flow straight into toWildcardList below. Resolved lazily (first real call, well
     // after FixRaidenBoss2/__init__.py has finished importing this very module -- no circular
     // import risk) and cached, rather than importing FixRaidenBoss2.tools.DictTools eagerly at

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_lynae_peppermint_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::LynaePeppermintList</compoundname>
+    <includes refid="_lynae_peppermint_list_8h" local="no">LynaePeppermintList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_peppermint_list_1af73152d03e4afb7aa93354c877c124f2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">WWMIList::Table</ref></type>
+        <definition>WWMIList::Table AGRemapCore::LynaePeppermintList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::LynaePeppermintList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="35" column="36" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="135" bodyend="171"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_peppermint_list_1a34fb63bfa997ec59524ec923856e7906" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::LynaePeppermintList::own</definition>
+        <argsstring>()</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::LynaePeppermintList::own</qualifiedname>
+        <briefdescription>
+<para>Her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="40" column="34" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="176" bodyend="561"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_peppermint_list_1ad10a724bb6f6171f66ab2f5688d977ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::LynaePeppermintList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::LynaePeppermintList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="45" column="45" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="564" bodyend="566"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_peppermint_list_1a042e1bab5f2a774736cefaf60b35b84c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::LynaePeppermintList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::LynaePeppermintList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="50" column="43" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="569" bodyend="571"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+LynaePeppermint -&gt; Lynae (WuWa) as the shared :cpp:class:`WWMIList` over her table, with her own steps: her parts
+drawn with her OWN game shaders (her see-through coat and shirt held back until the body they show is drawn, the
+body marking where it is the visible surface), Lynae&apos;s meshes the mod replaces skipped, and the shape keys in
+Lynae&apos;s order. ``Tools/Misc/Prototypes/lynaePeppermintListTarget.py`` is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="30" column="5" bodyfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" bodystart="30" bodyend="51"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_lynae_peppermint_list_1a042e1bab5f2a774736cefaf60b35b84c" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaePeppermintList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_lynae_peppermint_list_1a34fb63bfa997ec59524ec923856e7906" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaePeppermintList</scope><name>own</name></member>
+      <member refid="class_a_g_remap_core_1_1_lynae_peppermint_list_1ad10a724bb6f6171f66ab2f5688d977ad" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaePeppermintList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_lynae_peppermint_list_1af73152d03e4afb7aa93354c877c124f2" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaePeppermintList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

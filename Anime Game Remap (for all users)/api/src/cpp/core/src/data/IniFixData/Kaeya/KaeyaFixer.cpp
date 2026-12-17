@@ -15,8 +15,9 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
+#include "AGRemapCore/constants/Colours.h"
 #include "AGRemapCore/model/textures/Colour.h"
 
 
@@ -26,39 +27,29 @@ namespace AGRemapCore {
         // Colours.NormalMapYellow -- the flat yellow Ganyu and KiraraBoots are given too, at the
         // 1024x1024 every RegTexAdd in the pure-Python tables uses.
         const int NormalMapSize = 1024;
-        const Colour NormalMapYellow(128, 128, 0);
     }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeya4_0() {
+        using S = GIMIClassicFixer;
         // THE 4.0 FIX for Kaeya -> KaeyaSailwind, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body"});
 
-        config.objRegRemaps = {{"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                         {"ps-t1", {{"ps-t2"}}, true},
-                                         {"ps-t2", {{"ps-t3"}}, true}}}};
-
-        config.texAdds = {{"body", "ps-t0", "NormMap",
-                            TexCreator(NormalMapSize, NormalMapSize, NormalMapYellow)}};
-
-        // ---- what this row does with the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
         //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
-        config.removeSrcTexFxCalls = true;   // its TexFxRemove is a FOLDER match
-
-        // The external libraries this row re-issues, keyed by TARGET. An empty list means
-        // none, and REPLACES the template's default NNFix.
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", {IniKeywords::ORFixPath, IniKeywords::TexFxTransparency1Pre5_0}},
-                              {"dress", std::vector<std::string>{}},
-                              {"extra", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // (the mod's own fix calls are kept)
+        t.remapRegs = {{"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                      {"ps-t1", {{"ps-t2"}}, true},
+                      {"ps-t2", {{"ps-t3"}}, true}}}};
+        // ---- what this row does with the 6.1-era defaults ----
+        // (no face swap)
+        t.texAdds.push_back({"body", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeya5_0() {
+        using S = GIMIClassicFixer;
         // THE 5.0 FIX, and it is kaeya4_0 with ONE change: TexFx renamed its
         // transparency sub-commands at 5.0, T.0/T.1 becoming the Natlan TN.0/TN.1. That
         // rename is the entire difference between the pure-Python rows' ...4_0 and ...5_0
@@ -70,36 +61,27 @@ namespace AGRemapCore {
         //
         // Originally for Kaeya -> KaeyaSailwind, verified only against the old script at
         // --version 4.0 --fromVersion 4.0 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body"});
 
-        config.objRegRemaps = {{"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
-                                         {"ps-t1", {{"ps-t2"}}, true},
-                                         {"ps-t2", {{"ps-t3"}}, true}}}};
-
-        config.texAdds = {{"body", "ps-t0", "NormMap",
-                            TexCreator(NormalMapSize, NormalMapSize, NormalMapYellow)}};
-
-        // ---- what this row does with the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
         //   ^ no ORFix/NNFix entry in its removal set, so the mod's own survive.
-        config.removeSrcTexFxCalls = true;   // its TexFxRemove is a FOLDER match
-
-        // The external libraries this row re-issues, keyed by TARGET. An empty list means
-        // none, and REPLACES the template's default NNFix.
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", {IniKeywords::ORFixPath, IniKeywords::TexFxTransparency1}},
-                              {"dress", std::vector<std::string>{}},
-                              {"extra", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // (the mod's own fix calls are kept)
+        t.remapRegs = {{"body", {{"ps-t0", {{"ps-t0"}, {"ps-t1"}}, true},
+                      {"ps-t1", {{"ps-t2"}}, true},
+                      {"ps-t2", {{"ps-t3"}}, true}}}};
+        // ---- what this row does with the 6.1-era defaults ----
+        // (no face swap)
+        t.texAdds.push_back({"body", "ps-t0", "NormMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::kaeya6_1ToKaeyaSailwind() {
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body", "dress"};
+        using S = GIMIClassicFixer;
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body", "dress"});
 
+        t.removeFixCallPaths = {IniKeywords::TexFxTransparency1};
         // NO objSplits: this direction is one-to-one, the only pair in this batch that is.
         // kaeya6_1 is a GIMIObjRegEditFixer, not a split or a merge.
 
@@ -115,19 +97,16 @@ namespace AGRemapCore {
         // object in ONE entry, so ps-t0 -> ps-t1 is not re-read as the input to ps-t1 -> ps-t2.
         //
         // head and dress are not listed: only the body has a normal map to gain.
-        config.objRegRemaps = {{"body", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}},
-                                         {"ps-t2", {"ps-t3"}}}}};
-
-        config.texAdds = {{"body", "ps-t0", "NormalMap",
-                            TexCreator(NormalMapSize, NormalMapSize, NormalMapYellow)}};
-
+        t.remapRegs = {{"body", {{"ps-t0", {"ps-t0", "ps-t1"}}, {"ps-t1", {"ps-t2"}},
+                      {"ps-t2", {"ps-t3"}}}}};
         // ORFix on the body because it now HAS a normal map -- ORFix is the normal-map library --
         // and TexFx alongside, naming ps-t1 as the diffuse's home now that the shift has put it
         // there (TN.1, which is what IniKeywords::TexFxTransparency1 spells). head and dress take
         // the default, NNFix alone.
-        config.objFixCalls = {{"body", {IniKeywords::ORFixPath, IniKeywords::TexFxTransparency1}}};
-
-        return makeGIMICharFixer(std::move(config));
+        t.fixCalls = {{"body", {IniKeywords::ORFixPath, IniKeywords::TexFxTransparency1}}};
+        t.texAdds.push_back({"body", "ps-t0", "NormalMap",
+                            TexCreator(NormalMapSize, NormalMapSize, Colours::NormalMapYellow)});
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

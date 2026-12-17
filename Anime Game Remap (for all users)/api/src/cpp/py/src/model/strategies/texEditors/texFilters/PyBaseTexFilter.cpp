@@ -56,5 +56,15 @@ Parameters
 ----------
 texFile: :class:`CppTextureFile`
     The texture to be edited
+        )doc"))
+
+        .def("setGuide", &AGRC::BaseTexFilter::setGuide, py::arg("path"), py::doc(R"doc(
+Takes the file of the texture this filter is guided by -- eg. the diffuse a light map's bands are gated by
+(:attr:`CppMaterialBandRemapFilter.diffusePath`). Does nothing for a filter guided by nothing
+
+Parameters
+----------
+path: :class:`str`
+    The guide's file
         )doc"));
 }

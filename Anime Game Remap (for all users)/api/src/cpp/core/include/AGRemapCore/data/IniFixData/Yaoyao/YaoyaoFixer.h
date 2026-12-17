@@ -26,10 +26,9 @@ namespace AGRemapCore {
      Yaoyao's own ``.ini`` fixers -- onto YaoyaoBamboo, a skin of THREE components whose main mesh is unnamed
      :raw-html:`<br />` :raw-html:`<br />`
 
-     YaoyaoBamboo (6.3) is a main mesh (component ``""``, two draw slots), a ``Bang`` and an ``Eye``, so Yaoyao is
-     fixed by THREE fixers, one per component, built from one :cpp:class:`GIMIComponentFixerConfig` -- see
-     :cpp:func:`makeGIMIComponentFixer` for the shape and ``data/IniFixData/Yaoyao/YaoyaoFixer.cpp`` for her own
-     choices. Pair it with :cpp:class:`YaoyaoParser`
+     YaoyaoBamboo (6.3) is a main mesh (component ``""``), a ``Bang`` and an ``Eye``, and Yaoyao is fixed onto them by ONE
+     fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto` --
+     see ``data/IniFixData/Yaoyao/YaoyaoFixer.cpp`` for the choices of the pair. Pair it with :cpp:class:`YaoyaoParser`
      @endrst
      */
     class YaoyaoFixer {
@@ -38,19 +37,9 @@ namespace AGRemapCore {
             YaoyaoFixer() = delete;
 
             /**
-             * @brief The fixer onto YaoyaoBamboo's main mesh -- what :cpp:func:`IniFixBuilderFuncs::yaoyaoBambooMain6_3` returns
+             * @brief The fixer onto YaoyaoBamboo -- what :cpp:func:`IniFixBuilderFuncs::yaoyaoBamboo6_3` returns
              */
-            static IniFixBuilder::Factory main6_3();
-
-            /**
-             * @brief The fixer onto YaoyaoBamboo's ``Bang`` -- what :cpp:func:`IniFixBuilderFuncs::yaoyaoBambooBang6_3` returns
-             */
-            static IniFixBuilder::Factory bang6_3();
-
-            /**
-             * @brief The fixer onto YaoyaoBamboo's ``Eye`` -- what :cpp:func:`IniFixBuilderFuncs::yaoyaoBambooEye6_3` returns
-             */
-            static IniFixBuilder::Factory eye6_3();
+            static IniFixBuilder::Factory yaoyaoBamboo6_3();
     };
 }
 

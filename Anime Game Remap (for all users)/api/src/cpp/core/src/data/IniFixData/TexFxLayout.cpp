@@ -14,9 +14,12 @@
 
 #include "AGRemapCore/data/IniFixData/TexFxLayout.h"
 
+#include <algorithm>
+#include <string_view>
 #include <utility>
 
 #include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/tools/StringTools.h"
 
 
@@ -40,11 +43,11 @@ namespace AGRemapCore {
 
         // The family a call names and the layout it asks for, or nullptr
         const Family* parse(const std::string& value, bool& normalMap) {
-            const std::string path = StringTools::toLower(std::string(StringTools::strip(value)));
-            const std::string folder = StringTools::toLower(IniKeywords::TexFxFolder + "\\");
-            if (path.size() <= folder.size() || path.compare(0, folder.size(), folder) != 0) {
+            if (!TexFxLayout::isCall(value)) {
                 return nullptr;
             }
+            const std::string path = StringTools::toLower(std::string(StringTools::strip(value)));
+            const std::string folder = IniKeywords::TexFxFolder + "\\";
 
             std::string name = path.substr(folder.size());
             std::optional<bool> suffix;
@@ -64,6 +67,31 @@ namespace AGRemapCore {
     }
 
 
+    bool TexFxLayout::isCall(const std::string& value) {
+        const std::string prefix = IniKeywords::TexFxFolder + "\\";
+        const std::string_view path = StringTools::strip(value);
+        return path.size() > prefix.size() && StringTools::equalsIgnoreCase(path.substr(0, prefix.size()), prefix);
+    }
+
+
+    bool TexFxLayout::calledIn(const IniFile& ini) {
+        const std::string& txt = ini.getFileTxt();
+        std::size_t start = 0;
+        while (start <= txt.size()) {
+            const std::size_t end = std::min(txt.find('\n', start), txt.size());
+            const std::string_view line = StringTools::strip(std::string_view(txt).substr(start, end - start));
+            const std::size_t equals = line.find('=');
+            if (equals != std::string_view::npos
+                    && StringTools::equalsIgnoreCase(StringTools::strip(line.substr(0, equals)), IniKeywords::Run)
+                    && isCall(std::string(line.substr(equals + 1)))) {
+                return true;
+            }
+            start = end + 1;
+        }
+        return false;
+    }
+
+
     std::optional<std::string> TexFxLayout::retarget(const std::string& value, bool normalMap) {
         bool asked = false;
         const Family* family = parse(value, asked);
@@ -74,10 +102,18 @@ namespace AGRemapCore {
     }
 
 
+    std::vector<std::string> TexFxLayout::calls(bool normalMap) {
+        std::vector<std::string> result;
+        for (const Family& family : Families) {
+            result.push_back(callOf(family.name, normalMap));
+        }
+        return result;
+    }
+
+
     std::vector<std::unique_ptr<RegNewVals<>>> TexFxLayout::switches(bool normalMap) {
         std::vector<std::unique_ptr<RegNewVals<>>> edits;
-        for (const Family& family : Families) {
-            const std::string target = callOf(family.name, normalMap);
+        for (const std::string& target : calls(normalMap)) {
             RegNewVals<>::ModTypePredicate matches = [target, normalMap](const std::string& value, const ModType*) {
                 const std::optional<std::string> retargeted = TexFxLayout::retarget(value, normalMap);
                 return retargeted.has_value() && *retargeted == target;

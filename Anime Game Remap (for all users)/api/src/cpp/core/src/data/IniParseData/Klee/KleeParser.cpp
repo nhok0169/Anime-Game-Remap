@@ -15,13 +15,13 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::klee4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what Klee does differently lives here.
 
         // NO DRESS: Klee draws head and body only, which is what makes her half of the
@@ -29,15 +29,15 @@ namespace AGRemapCore {
         // body AND dress. Her texcoord stride is 12 rather than the 20 the rest of this
         // batch uses.
 
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Klee;
-        config.downloadCharFolder = "Klee";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Klee";
+        config.folder = "Klee";
+        config.version = "4_0";
+        config.prefix = "Klee";
         config.drawnObjs = {"head", "body"};
         config.texcoordStride = 12;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

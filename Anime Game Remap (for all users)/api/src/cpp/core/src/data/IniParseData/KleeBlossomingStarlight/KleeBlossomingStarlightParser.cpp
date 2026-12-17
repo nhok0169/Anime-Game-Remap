@@ -15,13 +15,13 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::kleeBlossomingStarlight4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what KleeBlossomingStarlight does differently lives here.
 
         // SHE HAS A DRESS AND KLEE DOES NOT, which is the whole shape of this pair: remapping
@@ -31,15 +31,15 @@ namespace AGRemapCore {
         // NOTE: she has no Face component in GI-Model-Importer-Assets at all, so unlike Klee
         // there is no tex_face_diffuse row for her in HashData -- see the note there.
 
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::KleeBlossomingStarlight;
-        config.downloadCharFolder = "KleeBlossomingStarlight";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "KleeBlossomingStarlight";
+        config.folder = "KleeBlossomingStarlight";
+        config.version = "4_0";
+        config.prefix = "KleeBlossomingStarlight";
         config.drawnObjs = {"head", "body", "dress"};
         config.texcoordStride = 20;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

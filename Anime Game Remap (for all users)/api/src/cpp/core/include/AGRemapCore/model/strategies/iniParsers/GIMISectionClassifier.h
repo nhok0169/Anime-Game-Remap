@@ -14,6 +14,7 @@
 
 // ##### EndCredits
 
+#include <map>
 #include <cstddef>
 #include <functional>
 #include <memory>
@@ -34,6 +35,7 @@
 
 
 namespace AGRemapCore {
+    class IniFile;
 
     /**
      * @brief
@@ -41,10 +43,10 @@ namespace AGRemapCore {
      Classifies a `section`_ into the mod object(s) it belongs to, by its ``hash`` and
      ``match_first_index`` `KVP`_ values :raw-html:`<br />` :raw-html:`<br />`
 
-     This is the default :cpp:type:`GIMIParser::ObjTargetFunc` whenever a ``.ini`` file was
+     This is the default :cpp:type:`MigotoParser::ObjTargetFunc` whenever a ``.ini`` file was
      actually classified as some mod type and the parser is tracking `KVPs`_ -- ie. the "look at
-     what the `section`_ *does*" half of the two ways :cpp:class:`GIMIParser` finds its mod
-     objects. The other half (:cpp:func:`GIMIParser::classifyByTextureOverrideName`, "look at what
+     what the `section`_ *does*" half of the two ways :cpp:class:`MigotoParser` finds its mod
+     objects. The other half (:cpp:func:`MigotoParser::classifyByTextureOverrideName`, "look at what
      the `section`_ is *called*") is the fallback used when there's nothing to match against.
 
      :raw-html:`<br />`
@@ -182,13 +184,19 @@ namespace AGRemapCore {
              * @param indices The ``match_first_index`` assets. **Nullable**, same as 'hashes'. **Default**: ``nullptr``
              * @param version The version of the .ini file, or ``std::nullopt`` for "the latest". **Default**: ``std::nullopt``
              * @param config The .ini-domain customization points to use. **Default**: #defaultConfig
+             * @param modTypeHashKeyToModObj The mod objects identified by a ``hash`` value alone, per mod type -- see
+             *     #modTypeHashKeyToModObj. **Default**: empty
+             * @param literalIndexToModObj The objects a ``match_first_index`` LITERAL refines an object into -- see
+             *     #literalIndexToModObj. **Default**: empty
              */
             explicit GIMISectionClassifier(std::unordered_map<K, ModObj, KeyHash, KeyEqual> hashKeyOnlyToModObj,
                                             Assets* hashes,
                                             std::unordered_map<K, IndexModObjs, KeyHash, KeyEqual> indexKeyToModObj = {},
                                             Assets* indices = nullptr,
                                             std::optional<Version> version = std::nullopt,
-                                            ClassifierConfig config = defaultConfig());
+                                            ClassifierConfig config = defaultConfig(),
+                                            std::vector<std::pair<K, std::unordered_map<K, ModObj, KeyHash, KeyEqual>>> modTypeHashKeyToModObj = {},
+                                            std::unordered_map<ModObj, std::map<V, ModObj>, ModObjHash> literalIndexToModObj = {});
 
             /**
              * @brief The mod objects identified by a ``hash`` value alone -- see the constructor
@@ -199,6 +207,35 @@ namespace AGRemapCore {
              * @brief The mod objects that need a ``match_first_index`` value too -- see the constructor
              */
             std::unordered_map<K, IndexModObjs, KeyHash, KeyEqual> indexKeyToModObj;
+
+            /**
+             * @brief
+             @rst
+             The mod objects identified by a ``hash`` value alone, PER MOD TYPE: a mod type name, then the type of hash
+             (as #hashKeyOnlyToModObj's keys), then the object -- for a mod of several mod types at once, eg. a skin whose
+             components each file their hashes under a name of their own (``YelanTranquilBody``, ``YelanTranquilEye``):
+             each one's ``ib`` is a different object. A hash is looked up among each mod type's rows on its own, when
+             #hashNonVersionVals' own lookup finds no object, and #identityOf reads each object's hash from its own mod
+             type's rows. The mod types are asked in order: a hash two of them file goes to the first. **Default**: empty
+             @endrst
+             */
+            std::vector<std::pair<K, std::unordered_map<K, ModObj, KeyHash, KeyEqual>>> modTypeHashKeyToModObj;
+
+            /**
+             * @brief
+             @rst
+             Objects told apart by a LITERAL ``match_first_index`` value rather than by an :cpp:class:`Indices` row: the
+             object a ``hash`` identifies alone (#hashKeyOnlyToModObj, #modTypeHashKeyToModObj), then the value, then the
+             object it refines into :raw-html:`<br />` :raw-html:`<br />`
+
+             For the slots of a skin of several components, eg. YelanTranquil's Body ``A`` / ``B`` / ``C``: draws of the
+             Body's index buffer at index ``0``, ``53631`` and ``67374``. Those cannot be :cpp:class:`Indices` rows -- a
+             version bucket holding ``"0"`` would become THE bucket for ``"0"``, and every classic character's head would
+             reverse-resolve to a slot. An index the object has no entry for leaves the object itself. Asked before
+             #indexKeyToModObj, and by #identityOf. **Default**: empty
+             @endrst
+             */
+            std::unordered_map<ModObj, std::map<V, ModObj>, ModObjHash> literalIndexToModObj;
 
             /**
              * @brief The version of the .ini file, or ``std::nullopt`` for "the latest"
@@ -267,6 +304,80 @@ namespace AGRemapCore {
              * @return The classified mod objects, in first-found order
              */
             std::vector<ModObj> classify(const std::string& sectionName, Section* section, const Colouring& partKeys) const;
+
+            /**
+             * @brief
+             @rst
+             What a `section`_ of 'modObj' carries for this classifier to find it: the ``hash`` of its type and, for an
+             object #indexKeyToModObj tells apart by index, its ``match_first_index`` -- each read from #hashes /
+             #indices at #version for the mod type 'modName' :raw-html:`<br />` :raw-html:`<br />`
+
+             The `KVPs`_ of a `section`_ made for an object a mod does not have, so it matches the game's own draw
+             @endrst
+             *
+             * @param modObj The mod object
+             * @param modName The name of the mod type whose rows to read, eg. ``"Amber"``
+             *
+             * @return The ``hash`` and ``match_first_index`` `KVPs`_, each left out when its table has no row; empty for an
+             *    object this classifier does not find
+             */
+            std::vector<std::pair<K, V>> identityOf(const ModObj& modObj, const K& modName) const;
+
+            /**
+             * @brief
+             @rst
+             The mod object a ``hash`` value identifies ALONE -- #hashKeyOnlyToModObj's, or #modTypeHashKeyToModObj's --
+             with no ``match_first_index`` to refine it, eg. a skin component's ``position`` object for its position
+             hash. ``std::nullopt`` for a hash this classifier does not identify alone
+             @endrst
+             *
+             * @param hash The ``hash`` value
+             *
+             * @return The mod object
+             */
+            std::optional<ModObj> hashOnlyModObj(const V& hash) const;
+
+            /**
+             * @brief
+             @rst
+             Whether the ``.ini`` file 'ini' binds a buffer itself: a `section`_ whose ``hash`` identifies ALONE
+             (#hashOnlyModObj) an object named 'obj' -- eg. a component's ``position`` -- reaching a 'reg' binding (eg.
+             ``vb0``) through its `sections`_
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             * @param obj The object's name, the second half of a mod object, eg. ``"position"``
+             * @param reg The register the buffer is bound at, eg. ``"vb0"``
+             *
+             * @return Whether it binds it
+             */
+            bool bindsBuffer(IniFile& ini, const std::string& obj, const K& reg) const;
+
+            /**
+             * @brief
+             @rst
+             Whether the ``.ini`` file 'ini' binds the character's position buffer itself: #bindsBuffer of a ``position``
+             object at ``vb0``
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             *
+             * @return Whether it binds it
+             */
+            bool bindsPosition(IniFile& ini) const;
+
+            /**
+             * @brief
+             @rst
+             Whether a file linked to the ``.ini`` file 'ini' (:cpp:func:`IniFile::linkedInis`) binds the character's
+             position buffer (#bindsPosition)
+             @endrst
+             *
+             * @param ini The ``.ini`` file
+             *
+             * @return Whether a linked file binds it; ``false`` for a file with no linked files
+             */
+            bool linkedBindsPosition(IniFile& ini) const;
 
             /**
              * @brief

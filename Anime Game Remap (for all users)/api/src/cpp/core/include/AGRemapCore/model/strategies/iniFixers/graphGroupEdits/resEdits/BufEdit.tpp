@@ -59,7 +59,13 @@ namespace AGRemapCore {
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::optional<std::string> BufReplace<K, V, KeyHash, KeyEqual>::getFixResourceName(const std::string& resource,
                                                                                         const std::string& modName) const {
-        return IniNamingTools::getResourceName(IniNamingTools::getRemapElementName(resource, elementName(kind), subTypedModName(modName)));
+        // less a trailing RemapRef (a source declared here as a reference to a linked .ini's file): the buffer written is
+        // the fix's own file, and an undo keeps the file of a resource named as a reference
+        std::string source = resource;
+        if (source.ends_with(IniKeywords::RemapRef)) {
+            source.resize(source.size() - IniKeywords::RemapRef.size());
+        }
+        return IniNamingTools::getResourceName(IniNamingTools::getRemapElementName(source, elementName(kind), subTypedModName(modName)));
     }
 
 

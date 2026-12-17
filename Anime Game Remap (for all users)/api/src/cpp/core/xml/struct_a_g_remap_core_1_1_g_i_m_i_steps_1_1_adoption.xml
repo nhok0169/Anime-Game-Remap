@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMISteps::Adoption</compoundname>
+    <includes refid="_g_i_m_i_steps_8h" local="no">GIMISteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1aefbce274106244447efaea190810988c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Adoption::obj</definition>
+        <argsstring></argsstring>
+        <name>obj</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Adoption::obj</qualifiedname>
+        <briefdescription>
+<para>the object, eg. <computeroutput>"dress"</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="121" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1a429a553c7afb3ce0d3c89da69e4d86ac" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Adoption::root</definition>
+        <argsstring></argsstring>
+        <name>root</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Adoption::root</qualifiedname>
+        <briefdescription>
+<para>the sibling&apos;s <computeroutput>section</computeroutput>_ for it </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="122" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1a7d7a61fdabf362cca2916e4a45d905bb" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Adoption::sibling</definition>
+        <argsstring></argsstring>
+        <name>sibling</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Adoption::sibling</qualifiedname>
+        <briefdescription>
+<para>the sibling <computeroutput>.ini</computeroutput>&apos;s path </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="123" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1aa78620703d0fddf49b2c32f473b46045" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Adoption::component</definition>
+        <argsstring></argsstring>
+        <name>component</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Adoption::component</qualifiedname>
+        <briefdescription>
+<para>the object&apos;s component, for a skin of several (:cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_parser_1a227175e7174bcc5055d4736212066baf" kindref="member">GIMIClassicParser::componentParser</ref></computeroutput>); empty for a classic character </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="124" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+An object a mod draws from a sibling ``.ini`` of its folder, which the file binding the character&apos;s
+buffers adopts: the sibling&apos;s `section`_ for it, and every `section`_ that reaches through ``run =``,
+copied into the object&apos;s graph after the ``.ini`` is classified
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="120" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="120" bodyend="125"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1aa78620703d0fddf49b2c32f473b46045" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Adoption</scope><name>component</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1aefbce274106244447efaea190810988c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Adoption</scope><name>obj</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1a429a553c7afb3ce0d3c89da69e4d86ac" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Adoption</scope><name>root</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_adoption_1a7d7a61fdabf362cca2916e4a45d905bb" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Adoption</scope><name>sibling</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

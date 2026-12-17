@@ -34,7 +34,7 @@ namespace {
 
 // The .ini-domain customization points every Python-facing remover uses -- the py::object
 // equivalents of the plain-string defaults AGRC::RemapIniRemover::defaultConfig builds. Same shape as
-// PyGIMIParser's own makeParserConfig.
+// PyMigotoParser's own makeParserConfig.
 PyRemapIniRemoverCore::RemoverConfig buildConfig() {
     PyRemapIniRemoverCore::RemoverConfig result{};
     result.hashKey = AGRC::IniKeywords::Hash;

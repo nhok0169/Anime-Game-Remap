@@ -212,6 +212,140 @@ class IniSectionGraphTest(BaseUnitTest):
         graph = FRB.IniSectionGraph(sections, ["main"])
         self.assertEqual(graph.rootsAreFullyCovered("z"), {"main": True})
 
+    # an `if` with one branch binding 'x' and no else -- and a second chain after it, with or without an else
+    def makeChainSections(self, secondChainElse = None):
+        z3Ctx = FRB.Z3Context()
+        parts = [FRB.IfPredPart("if $i == 0", FRB.IfPredPartType.If, z3Ctx),
+                 FRB.IfContentPart({"x": [(0, "1")]}, 1),
+                 FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)]
+        if (secondChainElse is not None):
+            parts = [FRB.IfPredPart("if $j == 0", FRB.IfPredPartType.If, z3Ctx),
+                     FRB.IfContentPart({"x": [(0, "1")]}, 1),
+                     FRB.IfPredPart("else", FRB.IfPredPartType.Else, z3Ctx),
+                     FRB.IfContentPart({"x": [(0, "2")]}, 1),
+                     FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)]
+            if (not secondChainElse):
+                parts += [FRB.IfPredPart("if $k == 0", FRB.IfPredPartType.If, z3Ctx),
+                          FRB.IfContentPart({"x": [(0, "3")]}, 1),
+                          FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)]
+        return {"a": FRB.IfTemplate(parts, name = "a")}
+
+    def test_isKeyFullyCover_chainWithoutElse_coveredOnlyByDefault(self):
+        # by default only the branches the section writes are asked; counting the missing else, the path where
+        # $i != 0 sets nothing
+        graph = FRB.IniSectionGraph(self.makeChainSections(), ["a"])
+        self.assertEqual(graph.isKeyFullyCover("x"), {"a": True})
+        self.assertEqual(graph.isKeyFullyCover("x", countMissingElse = True), {"a": False})
+        self.assertEqual(graph.rootsAreFullyCovered("x", countMissingElse = True), {"a": False})
+
+    def test_isKeyFullyCover_countMissingElse_chainWithElse_covered(self):
+        graph = FRB.IniSectionGraph(self.makeChainSections(secondChainElse = True), ["a"])
+        self.assertEqual(graph.isKeyFullyCover("x", countMissingElse = True), {"a": True})
+
+    def test_isKeyFullyCover_countMissingElse_anyOpenChain_notCovered(self):
+        # a closed chain followed by an open one: the second chain's missing else is still a path
+        graph = FRB.IniSectionGraph(self.makeChainSections(secondChainElse = False), ["a"])
+        self.assertEqual(graph.isKeyFullyCover("x"), {"a": True})
+        self.assertEqual(graph.isKeyFullyCover("x", countMissingElse = True), {"a": False})
+
+    # ========= uncoveredWhere / usedWhere ======================================
+    # A .ini of no game: `bind = yes` covers, `bind = no` replaces without covering, `use` reads at its line and `mark`
+    # at the end of the walk, and `skip` stops the read at the end where it runs
+
+    @staticmethod
+    def useOf(key, value):
+        return {"use": FRB.LineUse.Here, "mark": FRB.LineUse.AtEnd, "skip": FRB.LineUse.Skip}.get(key, FRB.LineUse.Unused)
+
+    @staticmethod
+    def bindingOf(key, value):
+        return (value == "yes") if key == "bind" else None
+
+    # each section a list of parts: a dict {key: value} (its lines in order) or the text of an if / else / endif
+    def makeGraph(self, sections, root):
+        z3Ctx = FRB.Z3Context()
+        def part(raw):
+            if isinstance(raw, dict):
+                return FRB.IfContentPart({key: [(i, value)] for i, (key, value) in enumerate(raw.items())}, 1)
+            kind = FRB.IfPredPartTypeTools.getType(raw)
+            return FRB.IfPredPart(raw, kind, z3Ctx)
+        templates = {name: FRB.IfTemplate([part(raw) for raw in parts], name = name) for name, parts in sections.items()}
+        return FRB.IniSectionGraph(templates, [root], z3Ctx = z3Ctx)
+
+    def covered(self, sections, root = "a", endIfUnused = False):
+        graph = self.makeGraph(sections, root)
+        return not graph.uncoveredWhere(self.useOf, self.bindingOf, endIfUnused = endIfUnused).isSatisfiable()
+
+    def test_uncoveredWhere_bindingBeforeUse_covered(self):
+        self.assertTrue(self.covered({"a": [{"bind": "yes", "use": ""}]}))
+
+    def test_uncoveredWhere_bindingAfterUse_uncovered(self):
+        self.assertFalse(self.covered({"a": [{"use": "", "bind": "yes"}]}))
+
+    def test_uncoveredWhere_ifElseBothBind_covered(self):
+        # the colouring forgets both branches' bindings once the block ends; this does not
+        self.assertTrue(self.covered({"a": ["if $x == 0", {"bind": "yes"}, "else", {"bind": "yes"}, "endif", {"use": ""}]}))
+
+    def test_uncoveredWhere_ifWithoutElse_uncovered(self):
+        self.assertFalse(self.covered({"a": ["if $x == 0", {"bind": "yes"}, "endif", {"use": ""}]}))
+
+    def test_uncoveredWhere_twoIfsOnOneVariable_covered(self):
+        self.assertTrue(self.covered({"a": ["if $x == 1", {"bind": "yes"}, "endif", "if $x == 1", {"use": ""}, "endif"]}))
+
+    def test_uncoveredWhere_lastBindingDoesNotCover_uncovered(self):
+        self.assertFalse(self.covered({"a": [{"bind": "yes"}, {"bind": "no"}, {"use": ""}]}))
+
+    def test_uncoveredWhere_callBindsAtItsLine(self):
+        self.assertTrue(self.covered({"a": [{"run": "b", "use": ""}], "b": [{"bind": "yes"}]}))
+        self.assertFalse(self.covered({"a": [{"use": "", "run": "b"}], "b": [{"bind": "yes"}]}))
+
+    def test_uncoveredWhere_readAtEnd_seesLaterBinding(self):
+        self.assertTrue(self.covered({"a": [{"mark": "", "bind": "yes"}]}))
+
+    def test_uncoveredWhere_endIfUnused(self):
+        sections = {"a": ["if $x == 1", {"bind": "yes"}, "endif"]}
+        self.assertTrue(self.covered(sections))
+        self.assertFalse(self.covered(sections, endIfUnused = True))
+
+    def test_usedWhere_onlyWhereTheUseRuns(self):
+        used = self.makeGraph({"a": ["if $x == 1", {"use": ""}, "endif"]}, "a").usedWhere(self.useOf)
+        self.assertTrue(used.isSatisfiable())
+        self.assertTrue((~used).isSatisfiable())
+
+    def test_usedWhere_skip_noReadAtTheEndWhereItRuns(self):
+        # a skip anywhere in the walk -- before or after the read it cancels
+        self.assertFalse(self.makeGraph({"a": [{"skip": "", "mark": ""}]}, "a").usedWhere(self.useOf).isSatisfiable())
+        self.assertFalse(self.makeGraph({"a": [{"mark": ""}, {"skip": ""}]}, "a").usedWhere(self.useOf).isSatisfiable())
+
+        # ...and only in the states it runs in
+        used = self.makeGraph({"a": [{"mark": ""}, "if $x == 1", {"skip": ""}, "endif"]}, "a").usedWhere(self.useOf)
+        self.assertTrue(used.isSatisfiable())
+        self.assertTrue((~used).isSatisfiable())
+
+    def test_usedWhere_skip_drawsAtTheLineStillRead(self):
+        self.assertTrue(self.makeGraph({"a": [{"skip": "", "use": ""}]}, "a").usedWhere(self.useOf).isSatisfiable())
+
+    def test_uncoveredWhere_skip_noEndIfUnused(self):
+        sections = {"a": ["if $x == 1", {"bind": "yes"}, "endif", {"skip": ""}]}
+        self.assertTrue(self.covered(sections, endIfUnused = True))
+
+    def test_drawUse_aDrawHere_anIbAtTheEnd_anIbNullNothing(self):
+        use = FRB.IniSectionGraph.drawUse
+        self.assertEqual(use(" DrawIndexed ", "auto"), FRB.LineUse.Here)
+        self.assertEqual(use("draw", "100,0"), FRB.LineUse.Here)
+        self.assertEqual(use("ib", "ResourceBodyIB"), FRB.LineUse.AtEnd)
+        self.assertEqual(use("ib", " NULL "), FRB.LineUse.Unused)
+        self.assertEqual(use("ps-t0", "ResourceBodyDiffuse"), FRB.LineUse.Unused)
+        self.assertEqual(use(" Handling ", " SKIP "), FRB.LineUse.Skip)
+        self.assertEqual(use("handling", "abort"), FRB.LineUse.Unused)
+
+    def test_drawUse_everyDrawCommandIsADraw_andNothingElse(self):
+        self.assertEqual(FRB.IniKeywords.DrawCommands, ["draw", "drawauto", "drawindexed", "drawinstanced", "drawindexedinstanced",
+                                                        "drawinstancedindirect", "drawindexedinstancedindirect"])
+        for command in FRB.IniKeywords.DrawCommands:
+            self.assertEqual(FRB.IniSectionGraph.drawUse(command.upper(), "1"), FRB.LineUse.Here, command)
+        for key in ("dispatch", "handling", "drawindexedx", "run"):
+            self.assertEqual(FRB.IniSectionGraph.drawUse(key, "1"), FRB.LineUse.Unused, key)
+
     def test_getKeyMissingParts_keyMissingFromSection_partReturnedForThatSection(self):
         sections = {"a": FRB.IfTemplate([FRB.IfContentPart({"x": [(0, "1")]}, 0)], name = "a")}
         graph = FRB.IniSectionGraph(sections, ["a"])
@@ -466,8 +600,85 @@ class IniSectionGraphTest(BaseUnitTest):
         self.assertEqual(len(graph.buildPartPredecessorGraph()), 1)
         self.assertEqual(len(graph.buildCallGraph().partsById), 1)
 
+    def test_buildCallGraph_anIfAtTheEndOfACallee_thePartBeforeItReturns(self):
+        # the path that skips the `if` ends at the part before it, which returns to the caller
+        z3Ctx = FRB.Z3Context()
+        sections = {
+            "parent": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "child")]}, 0)]),
+            "child": FRB.IfTemplate([FRB.IfContentPart({"x": [(0, "1")]}, 0),
+                                     FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, z3Ctx),
+                                     FRB.IfContentPart({"x": [(0, "2")]}, 0),
+                                     FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, z3Ctx)])}
+        parent, before, inside = sections["parent"].parts[0], sections["child"].parts[0], sections["child"].parts[2]
+        callGraph = FRB.IniSectionGraph(sections, ["parent"]).buildCallGraph()
+
+        self.assertIn(("exit", id(parent)), callGraph.forwardEdges[id(before)])
+        self.assertIn(("exit", id(parent)), callGraph.forwardEdges[id(inside)])
+
+    def test_buildCallGraph_anIfAtTheStartOfARoot_thePartAfterItIsARoot(self):
+        z3Ctx = FRB.Z3Context()
+        sections = {"root": FRB.IfTemplate([FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, z3Ctx),
+                                            FRB.IfContentPart({"x": [(0, "1")]}, 0),
+                                            FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, z3Ctx),
+                                            FRB.IfContentPart({"x": [(0, "2")]}, 0)])}
+        first, after = sections["root"].parts[1], sections["root"].parts[3]
+        callGraph = FRB.IniSectionGraph(sections, ["root"]).buildCallGraph()
+
+        self.assertEqual(callGraph.rootNodeIds, {id(first), id(after)})
+
+    def test_buildCallGraph_aCalleeAPathCanRunNoneOf_theCallReturnsAtOnce(self):
+        z3Ctx = FRB.Z3Context()
+        sections = {
+            "parent": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "child")]}, 0)]),
+            "child": FRB.IfTemplate([FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, z3Ctx),
+                                     FRB.IfContentPart({"x": [(0, "1")]}, 0),
+                                     FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, z3Ctx)])}
+        parent, inside = sections["parent"].parts[0], sections["child"].parts[1]
+        callGraph = FRB.IniSectionGraph(sections, ["parent"]).buildCallGraph()
+
+        self.assertEqual(sorted(callGraph.forwardEdges[id(parent)], key = str), sorted([id(inside), ("exit", id(parent))], key = str))
+
+    def test_computeSectionFlow_entriesEndsAndPassThrough(self):
+        z3Ctx = FRB.Z3Context()
+        section = FRB.IfTemplate([FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, z3Ctx),
+                                  FRB.IfContentPart({"x": [(0, "1")]}, 0),
+                                  FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, z3Ctx),
+                                  FRB.IfContentPart({"x": [(0, "2")]}, 0),
+                                  FRB.IfPredPart("if $z == 1", FRB.IfPredPartType.If, z3Ctx),
+                                  FRB.IfContentPart({"x": [(0, "3")]}, 0),
+                                  FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, z3Ctx)])
+        a, b, c = section.parts[1], section.parts[3], section.parts[5]
+        flow = FRB.IniSectionGraph.computeSectionFlow(section)
+
+        self.assertEqual(flow.predecessors, FRB.IniSectionGraph.computeSectionPredecessors(section))
+        self.assertEqual(flow.predecessors[id(b)], [id(a)])
+        self.assertEqual(sorted(flow.entries), sorted([id(a), id(b)]))
+        self.assertEqual(sorted(flow.ends), sorted([id(b), id(c)]))
+        self.assertFalse(flow.passThrough)
+
+        empty = FRB.IfTemplate([FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, z3Ctx),
+                                FRB.IfContentPart({"x": [(0, "1")]}, 0),
+                                FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, z3Ctx)])
+        self.assertTrue(FRB.IniSectionGraph.computeSectionFlow(empty).passThrough)
+
     # ========================================================
     # ========= buildPartPredecessorGraph ====================
+
+    def test_buildPartPredecessorGraph_calleeAfterALeadingIf_hasTheCallerAsPredecessor(self):
+        # a callee whose first part is skippable: a call can run the part after the `endif` first, as the call graph
+        # says (SectionFlow.entries), so the calling part is its predecessor too
+        z3Ctx = FRB.Z3Context()
+        sections = {
+            "parent": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "child")]}, 0)]),
+            "child": FRB.IfTemplate([FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, z3Ctx),
+                                     FRB.IfContentPart({"x": [(0, "1")]}, 0),
+                                     FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, z3Ctx),
+                                     FRB.IfContentPart({"x": [(0, "2")]}, 0)])}
+        parent, inside, after = sections["parent"].parts[0], sections["child"].parts[1], sections["child"].parts[3]
+        predecessors = FRB.IniSectionGraph(sections, ["parent"]).buildPartPredecessorGraph()
+
+        self.assertEqual(predecessors[id(inside)], [id(parent)])
+        self.assertEqual(sorted(predecessors[id(after)]), sorted([id(inside), id(parent)]))
 
     def test_buildPartPredecessorGraph_runCall_calleeEntryDependsOnCallingPart(self):
         sections = self.makeParentChildSections()

@@ -14,9 +14,14 @@
 
 // ##### EndCredits
 
+#include <array>
+#include <cstdint>
+#include <map>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
+#include <tuple>
 #include <unordered_set>
 #include <vector>
 
@@ -24,10 +29,23 @@
 #include "AGRemapCore/model/assets/Indices.h"
 #include "AGRemapCore/model/assets/IndexCounts.h"
 #include "AGRemapCore/model/assets/ShapeKeyChecksums.h"
+#include "AGRemapCore/model/assets/DrawPasses.h"
+#include "AGRemapCore/model/assets/TextureRegisters.h"
+#include "AGRemapCore/model/assets/GameShaders.h"
+#include "AGRemapCore/model/assets/ShapeKeyDispatchSizes.h"
+#include "AGRemapCore/model/assets/BoneCentroids.h"
+#include "AGRemapCore/model/assets/ShapeKeyRemaps.h"
+#include "AGRemapCore/model/assets/MaterialCodes.h"
+#include "AGRemapCore/model/assets/MaterialColours.h"
+#include "AGRemapCore/model/assets/TextureDescs.h"
+#include "AGRemapCore/model/assets/TextureThumbprints.h"
+#include "AGRemapCore/model/assets/TextureKinds.h"
+#include "AGRemapCore/model/textures/Colour.h"
 #include "AGRemapCore/model/assets/VertexCounts.h"
 #include "AGRemapCore/model/assets/VGCounts.h"
 #include "AGRemapCore/model/assets/VGOffsets.h"
 #include "AGRemapCore/model/assets/VGRemaps.h"
+#include "AGRemapCore/model/buffers/SkeletonNumberingProbe.h"
 #include "AGRemapCore/model/iftemplate/IfContentPartColour.h"
 #include "AGRemapCore/tools/Ranges.h"
 #include "AGRemapCore/model/strategies/iniFixers/BaseIniFixer.h"
@@ -160,7 +178,18 @@ namespace AGRemapCore {
                               std::shared_ptr<IndexCounts> indexCounts = nullptr,
                               std::shared_ptr<VGOffsets> vgOffsets = nullptr,
                               std::shared_ptr<VGCounts> vgCounts = nullptr,
-                              std::shared_ptr<ShapeKeyChecksums> shapeKeyChecksums = nullptr);
+                              std::shared_ptr<ShapeKeyChecksums> shapeKeyChecksums = nullptr,
+                              std::shared_ptr<DrawPasses> drawPasses = nullptr,
+                              std::shared_ptr<TextureRegisters> textureRegisters = nullptr,
+                              std::shared_ptr<GameShaders> gameShaders = nullptr,
+                              std::shared_ptr<ShapeKeyDispatchSizes> shapeKeyDispatchSizes = nullptr,
+                              std::shared_ptr<BoneCentroids> boneCentroids = nullptr,
+                              std::shared_ptr<ShapeKeyRemaps> shapeKeyRemaps = nullptr,
+                              std::shared_ptr<MaterialCodes> materialCodes = nullptr,
+                              std::shared_ptr<MaterialColours> materialColours = nullptr,
+                              std::shared_ptr<TextureDescs> textureDescs = nullptr,
+                              std::shared_ptr<TextureThumbprints> textureThumbprints = nullptr,
+                              std::shared_ptr<TextureKinds> textureKinds = nullptr);
 
             /**
              * @brief The id for the game this type of mod belongs to
@@ -290,6 +319,70 @@ namespace AGRemapCore {
              * @brief The shape-key ``checksum`` of the mod (WuWa) -- see #indexCounts
              */
             std::shared_ptr<ShapeKeyChecksums> shapeKeyChecksums;
+
+            /**
+             * @brief
+             @rst
+             The draw passes of each of the mod's draw slots (WuWa) -- see :cpp:class:`DrawPasses` and #getDrawPass
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             The first of six versioned tables of a character's GAME data that a fix reads at the run's version rather
+             than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes, #boneCentroids and
+             #shapeKeyRemaps. They default as #hashes does: a fresh, fully-populated table each
+             @endrst
+             */
+            std::shared_ptr<DrawPasses> drawPasses;
+
+            /**
+             * @brief Where the mod's own draws bind each texture role -- see :cpp:class:`TextureRegisters` and #getTextureRegister
+             */
+            std::shared_ptr<TextureRegisters> textureRegisters;
+
+            /**
+             * @brief The game pixel shaders a fix draws the mod's parts with -- see :cpp:class:`GameShaders` and #getGameShader
+             */
+            std::shared_ptr<GameShaders> gameShaders;
+
+            /**
+             * @brief The height WWMI dispatches the mod's shape keys with -- see :cpp:class:`ShapeKeyDispatchSizes`
+             */
+            std::shared_ptr<ShapeKeyDispatchSizes> shapeKeyDispatchSizes;
+
+            /**
+             * @brief Each bone's rest-pose centroid on the mod's own model -- see :cpp:class:`BoneCentroids` and #getBoneCentroids
+             */
+            std::shared_ptr<BoneCentroids> boneCentroids;
+
+            /**
+             * @brief The order the mod's shape keys are put in on another character -- see :cpp:class:`ShapeKeyRemaps` and #getShapeKeyRemap
+             */
+            std::shared_ptr<ShapeKeyRemaps> shapeKeyRemaps;
+
+            /**
+             * @brief What the codes of the mod's single-channel code maps mean -- see :cpp:class:`MaterialCodes` and #getMaterialCode
+             */
+            std::shared_ptr<MaterialCodes> materialCodes;
+
+            /**
+             * @brief The colours the mod's material masks mark each material with -- see :cpp:class:`MaterialColours` and #getMaterialColour
+             */
+            std::shared_ptr<MaterialColours> materialColours;
+
+            /**
+             * @brief How the game creates the mod's game textures -- see :cpp:class:`TextureDescs` and #getTextureDesc
+             */
+            std::shared_ptr<TextureDescs> textureDescs;
+
+            /**
+             * @brief What the mod's game textures look like, as thumbprints -- see :cpp:class:`TextureThumbprints` and
+             *     #getTextureThumbprints
+             */
+            std::shared_ptr<TextureThumbprints> textureThumbprints;
+
+            /**
+             * @brief What each of the mod's texture roles IS -- see :cpp:class:`TextureKinds`, #getTextureKind and #getTextureKinds
+             */
+            std::shared_ptr<TextureKinds> textureKinds;
 
             /**
              * @brief
@@ -460,6 +553,333 @@ namespace AGRemapCore {
                                                            const std::optional<Version>& version = std::nullopt) const;
 
             /**
+             * @brief
+             @rst
+             How many components the mod has (WuWa): ``<prefix>0``, ``<prefix>1``, ... while :cpp:class:`VGOffsets` has a row
+             @endrst
+             *
+             * @param prefix The prefix of the components' names
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The count
+             */
+            std::size_t getComponentCount(const std::string& prefix = "component", const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             How many bones the mod's merged skeleton holds: the furthest any of its components reaches into it
+             (:cpp:class:`VGOffsets` + :cpp:class:`VGCounts`, WuWa)
+             @endrst
+             *
+             * @param prefix The prefix of the components' names
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The bones; ``0`` when the mod has no rows
+             */
+            long long getMergedBoneCount(const std::string& prefix = "component", const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The names of a draw slot's passes of one kind (#drawPasses), in order: ``main``, ``main2``, ... or ``other``,
+             ``other2``, ... -- every pass of the kind the slot's rows at that version (#getDrawPass) name, a gap
+             included (``other2`` with no ``other``)
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param kind ``main`` or ``other``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The names; empty when the slot has no such pass
+             */
+            std::vector<std::string> getDrawPassNames(const std::string& component, const std::string& kind = "main",
+                                                      const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             A pass's vertex shaders (:cpp:func:`getDrawPass`'s ``<pass>``), as a list
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param pass The pass, eg. ``main``, ``other2``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The shaders' hashes; empty when the pass has none
+             */
+            std::vector<std::string> getDrawPassShaders(const std::string& component, const std::string& pass,
+                                                        const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             Each of a pass's vertex shaders' ``filter_index`` (:cpp:func:`getDrawPass`'s ``<pass>.tags``), in
+             :cpp:func:`getDrawPassShaders`' order
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param pass The pass, eg. ``main``, ``other2``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The values; empty when the pass has none
+             */
+            std::vector<std::string> getDrawPassTags(const std::string& component, const std::string& pass,
+                                                     const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             One of #drawPasses' values for a draw slot: ``<pass>`` (its vertex shaders, comma-separated),
+             ``<pass>.ps`` (its pixel shader), ``<pass>.tags`` (each vertex shader's ``filter_index``) or
+             ``<pass>.<register>`` (the texture its draw binds there) -- #getDrawPassNames, #getDrawPassShaders and
+             #getDrawPassTags read the lists typed
+
+             A slot's rows are read as ONE list per version: the newest version at or below the one wanted that has
+             any row of the slot holds the slot's whole pass list. A pass it does not list is gone at that version,
+             even where an older version has it -- so a version that moves one pass restates the others.
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param type The pass and what is read of it, eg. ``main``, ``other.ps``
+             * @param version The game version wanted -- the slot's rows at the newest version at or below it that has
+             *     any (its oldest when every one is newer); ``std::nullopt`` for the latest
+             *
+             * @return The value, or ``std::nullopt`` when the slot's rows at that version have no such row
+             */
+            std::optional<std::string> getDrawPass(const std::string& component, const std::string& type,
+                                                   const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The register the mod's own draw of a slot binds a texture role at (#textureRegisters) -- else the game's
+             default for the role, the row named after the mod's game (:cpp:func:`GameTypeIdTools::getName`)
+
+             A slot pass's rows are read as ONE layout per version, as #getDrawPass reads a slot's passes: the newest
+             version at or below the one wanted that has any row of the pass (its ``<role>`` and ``<role>@rabbitfx``
+             rows for the main pass, its ``<role>@<pass>`` rows for another) holds the pass's whole layout, so a role
+             that version does not list is not bound on that pass there
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param role The role, eg. ``upperDiffuse``; ``<role>@rabbitfx`` for the key it is handed to RabbitFX under;
+             *     ``<role>@<pass>``, eg. ``upperDiffuse@other``, for where another pass of the slot (#getDrawPass's
+             *     ``other``) binds it
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The register, or ``std::nullopt`` when neither the mod nor its game has a row for the role
+             */
+            std::optional<std::string> getTextureRegister(const std::string& component, const std::string& role,
+                                                          const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The texture role the mod's own draw of a slot binds at a register -- #getTextureRegister read backwards,
+             with the game's default where the mod has no row of the role. A RabbitFX key answers with the role
+             it carries (no ``@rabbitfx``)
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param reg The register, eg. ``ps-t3``, or a RabbitFX key
+             * @param version The game version wanted -- see #getDrawPass
+             * @param drawPass The pass of the slot, as #getDrawPass names it (``other``, ``other2``, ...): its
+             *     ``<role>@<pass>`` rows are read, and the role answered without the suffix. Empty for the slot's main
+             *     pass (its plain rows and RabbitFX keys)
+             *
+             * @return The role, or ``std::nullopt`` when no role is bound there
+             */
+            std::optional<std::string> getTextureRole(const std::string& component, const std::string& reg,
+                                                      const std::optional<Version>& version = std::nullopt,
+                                                      const std::string& drawPass = "") const;
+
+            /**
+             * @brief One of #gameShaders' values: a shader's HLSL (under its name, eg. ``LynaeUpper``) or a constant buffer it read (under the name, a dot and the register, eg. ``LynaeUpper.ps-cb4``)
+             *
+             * @param type The shader, eg. ``LynaeUpper``, or one of its constant buffers, eg. ``LynaeUpper.ps-cb4``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The value, or ``std::nullopt`` when the mod has no such row
+             */
+            std::optional<std::string> getGameShader(const std::string& type, const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             A constant buffer a game shader's draw read (:cpp:func:`getGameShader`'s ``<shader>.<register>``), as its 32-bit words
+             @endrst
+             *
+             * @param shader The shader's row, eg. ``LynaeUpper``
+             * @param reg The register, eg. ``ps-cb4``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The words (four to a row), or ``std::nullopt`` when the mod has no such row
+             */
+            std::optional<std::vector<std::uint32_t>> getGameShaderBuffer(const std::string& shader, const std::string& reg,
+                                                                          const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             Every constant buffer a game shader's draw read (:cpp:func:`getGameShaderBuffer`, for each of ``ps-cb0`` ..
+             ``ps-cb15`` and ``vs-cb0`` .. ``vs-cb15`` the shader has a row of)
+             @endrst
+             *
+             * @param shader The shader's row, eg. ``LynaeUpper``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return Register -> its words; empty when the shader has no buffer rows
+             */
+            std::map<std::string, std::vector<std::uint32_t>> getGameShaderBuffers(const std::string& shader,
+                                                                                   const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The numberings of this character's skeleton, one per model of hers: the versions of her ``vb0`` rows in
+             #hashes (up to 'version', oldest first), each with the bones its :cpp:class:`VGRemaps` row onto the newest of
+             them moves (a self-row: from this mod onto itself, between the two versions). A mod's bone ids are in one of them,
+             which :cpp:class:`SkeletonNumberingProbe` reads off its geometry
+             @endrst
+             *
+             * @param version The newest model to count, or ``std::nullopt`` for all of them
+             *
+             * @return The numberings, oldest first -- one with nothing to move when she has one model; empty when she has
+             *         no ``vb0`` row, or a model has no self-row onto the newest (her skeleton was not renumbered)
+             */
+            std::vector<SkeletonNumberingProbe::Numbering> getSkeletonNumberings(const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief The height WWMI dispatches the mod's shape keys with (#shapeKeyDispatchSizes)
+             *
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The height, or ``std::nullopt`` when the mod has no row
+             */
+            std::optional<std::string> getShapeKeyDispatchSize(const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief Each bone's rest-pose centroid on the mod's own model (#boneCentroids), at a version
+             *
+             * @param version The game version wanted -- for each bone, the newest row at or below it
+             *
+             * @return Bone id -> centroid; empty when the mod has none
+             */
+            std::map<long long, std::array<double, 3>> getBoneCentroids(const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief The source shape key each of another mod's shape-key slots takes, from this mod (#shapeKeyRemaps)
+             *
+             * @param modName The mod remapped to
+             * @param fromVersion This mod's version -- the newest row at or below it
+             * @param toVersion The other mod's version -- likewise
+             *
+             * @return The order (``-1`` for a slot that takes none), or ``std::nullopt`` when the table has none for the pair
+             */
+            std::optional<std::vector<long long>> getShapeKeyRemap(const std::string& modName, const std::optional<Version>& fromVersion = std::nullopt,
+                                                                   const std::optional<Version>& toVersion = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             A field or a code of one of the mod's code maps (#materialCodes): ``<role>.<field>`` the bits the field
+             occupies (``propsDetail.flags.film``), ``<role>.<field>.<name>`` one code of it (``pouchDetail.material.plain``)
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component6``
+             * @param type The row's type
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The number, or ``std::nullopt`` when the mod has no such row
+             */
+            std::optional<long long> getMaterialCode(const std::string& component, const std::string& type,
+                                                     const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief The colour one of the mod's material masks marks a material with (#materialColours), eg. ``torsoMask.skin``
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param type The row's type, ``<role>.<material>``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The colour, or ``std::nullopt`` when the mod has no such row
+             */
+            std::optional<Colour> getMaterialColour(const std::string& component, const std::string& type,
+                                                    const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief How the game creates one of the mod's game textures (#textureDescs)
+             *
+             * @param textureHash The texture's hash
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return ``(format, width, height, mips)`` -- the format by its name, ``BC7_TYPELESS`` -- or ``std::nullopt``
+             *     when the mod has no such row
+             */
+            std::optional<std::tuple<std::string, std::uint32_t, std::uint32_t, std::uint32_t>> getTextureDesc(
+                const std::string& textureHash, const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief The thumbprint of each of the mod's game textures (#textureThumbprints), by the texture's hash
+             *
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return Hash -> its thumbprint's bytes (16 x 16, row by row); empty when the mod has no rows
+             */
+            std::unordered_map<std::string, std::vector<std::uint8_t>> getTextureThumbprints(
+                const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The KIND of one of the mod's texture roles (#textureKinds), eg. ``Diffuse`` for ``upperDiffuse``: its row on
+             the slot, else its row with no slot (``""``)
+             @endrst
+             *
+             * @param component The draw slot, eg. ``component3``
+             * @param role The role, eg. ``upperDiffuse``
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return The kind (``""`` for a role with no kind), or ``std::nullopt`` when the mod has no row of the role
+             */
+            std::optional<std::string> getTextureKind(const std::string& component, const std::string& role,
+                                                      const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief Every texture role the mod has a row of (#textureKinds), on any slot, -> its kind
+             *
+             * @param version The game version wanted -- see #getDrawPass
+             *
+             * @return Role -> kind (``""`` for a role with no kind); empty when the mod has no rows
+             */
+            std::map<std::string, std::string> getTextureKinds(const std::optional<Version>& version = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The row 'getter' answers for 'args', or an error naming the row it lacks (``std::out_of_range``) -- for a table
+             a fix cannot do without. The C++ side of each getter's ``required`` argument in Python
+             @endrst
+             *
+             * @param getter The getter, eg. ``&ModType::getTextureRegister``
+             * @param getterName The getter's name, for the error
+             * @param args The getter's arguments
+             *
+             * @return The row
+             */
+            template <typename R, typename... P, typename... A>
+            R required(std::optional<R> (ModType::*getter)(P...) const, const std::string& getterName, const A&... args) const {
+                std::optional<R> result = (this->*getter)(args...);
+                if (!result.has_value()) {
+                    std::string what;
+                    ((what += (what.empty() ? "" : ", ") + describeArg(args)), ...);
+                    throw std::out_of_range(name + " has no " + getterName + " row for (" + what + ")");
+                }
+                return std::move(*result);
+            }
+
+            /**
              * @brief The help text describing this mod type, as the CLI prints it
              *
              * @return The help text
@@ -502,6 +922,16 @@ namespace AGRemapCore {
             Ranges<long long> getHashRanges(const IfContentPartColouring<std::string, std::string>& partColours,
                                              const std::optional<Version>& version = std::nullopt,
                                              const std::vector<std::optional<std::string>>& nonVersionVals = {}) const;
+
+        private:
+            // what a getter's argument says about the row it looked for, for #required's error
+            static std::string describeArg(const char* value) { return value; }
+            static std::string describeArg(const std::string& value) { return value; }
+            static std::string describeArg(const std::optional<std::string>& value) { return value.value_or(""); }
+            static std::string describeArg(const Version& value) { return value.toString(); }
+            static std::string describeArg(const std::optional<Version>& value) { return value.has_value() ? value->toString() : "the newest version"; }
+            template <typename T>
+            static std::string describeArg(const T&) { return "..."; }
     };
 }
 

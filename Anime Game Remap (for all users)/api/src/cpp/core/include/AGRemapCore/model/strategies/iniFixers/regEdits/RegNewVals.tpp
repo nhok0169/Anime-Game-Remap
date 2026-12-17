@@ -14,13 +14,18 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h"
 
 #include <algorithm>
+#include <optional>
+#include <type_traits>
+
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 
 
 namespace AGRemapCore {
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
-    RegNewVals<K, V, KeyHash, KeyEqual>::RegNewVals(std::vector<std::pair<K, NewValSpec>> vals, bool addNewKVPs):
-        vals(std::move(vals)), addNewKVPs(addNewKVPs) {}
+    RegNewVals<K, V, KeyHash, KeyEqual>::RegNewVals(std::vector<std::pair<K, NewValSpec>> vals, bool addNewKVPs,
+                                                    std::vector<std::pair<K, std::string>> fromVariables):
+        vals(std::move(vals)), addNewKVPs(addNewKVPs), fromVariables(std::move(fromVariables)) {}
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     typename RegNewVals<K, V, KeyHash, KeyEqual>::ContentPart& RegNewVals<K, V, KeyHash, KeyEqual>::edit(
@@ -28,6 +33,37 @@ namespace AGRemapCore {
             const OrderRanges* partRanges) {
         (void)sectionName;
         (void)modName;
+
+        // fromVariables: the values of this run, put in place of the given ones for this edit only
+        if constexpr (std::is_constructible_v<V, std::string>) {
+            if (!fromVariables.empty() && this->runVariables != nullptr) {
+                std::vector<std::pair<K, NewValSpec>> given = vals;
+                for (const auto& [key, name] : fromVariables) {
+                    std::optional<std::string> text = this->runVariables->text(name);
+                    if (!text.has_value()) {
+                        continue;
+                    }
+                    auto at = std::find_if(vals.begin(), vals.end(), [&key = key](const auto& entry) { return entry.first == key; });
+                    if (at == vals.end()) {
+                        vals.emplace_back(key, NewValSpec(NewVal(V(*text))));
+                    } else {
+                        at->second = NewValSpec(NewVal(V(*text)));
+                    }
+                }
+                std::vector<std::pair<K, std::string>> taken = std::move(fromVariables);
+                fromVariables.clear();
+                try {
+                    edit(part, sectionName, modType, modName, partRanges);
+                } catch (...) {
+                    vals = std::move(given);
+                    fromVariables = std::move(taken);
+                    throw;
+                }
+                vals = std::move(given);
+                fromVariables = std::move(taken);
+                return part;
+            }
+        }
 
         using ReplaceSpec = typename ContentPart::ReplaceSpec;
         using Predicate = typename ContentPart::Predicate;

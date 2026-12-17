@@ -203,7 +203,10 @@ that changes.
   full-resolution shot.
 - **Dump only when the picture cannot answer.** A GIMI dump is ~4 GB and 90 s. `--options "dump_ib
   txt"` (or any `analyse_options`) makes a small one for a narrow question, and the tool restores
-  `d3dx.ini` byte-for-byte. Label every dump the maintainer's way (`FrameAnalysis-<What>-<time>`),
+  `d3dx.ini` byte-for-byte. **`--options "log"` writes only `log.txt` (every draw's shaders, buffers and texture
+  hashes) and small `.dsc` files: ~1-2.5 MB, which is what makes an OVERWORLD dump safe on WuWa** (2026-11-12: four
+  such dumps of Changli standing in the field, no hang; it is enough for `wwmiUpdateRows.py` and any draw table, not
+  for asset extraction). Label every dump the maintainer's way (`FrameAnalysis-<What>-<time>`),
   and **never dump a character with a mod of that character installed** when the dump is for asset
   extraction: see [Vertex Group Remaps](../VGRemaps/CLAUDE.md). `mods ... only` with an empty
   selection is how you get there, and `mods ... restore` is how you come back.
@@ -472,6 +475,7 @@ whether the account owns the character**:
 | an OWNED character, base or skin | overworld -> `key c` (character menu, verified; the first frame after it is a black fade, so `wait 5`). The roster is down the right. The shirt button at the bottom right opens **Resonator Outfits** (verified): the outfit cards are on the left, **Wear Outfit** equips one, and the eye icon hides the UI. **The SELECTED card is the model drawn**, worn or not: a dump taken with the skin's card selected caught SanhuaExorcist when base Sanhua was wanted (2026-10-05), so click the card you need and check the dump's `vb0`. Same switch-back rule as Genshin |
 | an UNOWNED character's base look | Gallery -> Crossing Stars -> the character |
 | an UNOWNED character's skin | `esc` -> **Shop** -> **Outfit Store**. **View only**: the rules below apply in full |
+| the TEAM MENU (since 3.8 it draws the party's **3D models** with shaders of its own -- a remap can look right in the studio and the overworld and wrong here: the maintainer's Changli2 on Laurel Nymph rendered orange, 2026-11-13) | `esc` -> **Team**. Check every remap here too. The ESC menu shows the UID (masked by GameView). Restore the team, order and active character after any change |
 
 **The roster down the right is not the whole roster --- the SQUARES icon at the bottom right of the
 character screen opens the full `Resonators` grid** (the maintainer's tip, 2026-10-13). That is how
@@ -556,6 +560,15 @@ This is the maintainer's real account, and the tool presses real keys.
   tool did not capture, such as one of the maintainer's own screenshots or a Windows Snipping Tool
   file, without cropping its bottom yourself first. If a kept image ever shows an id, crop and
   re-save it before committing.
+  **The menus print it somewhere else per game, so the black box follows the GAME (2026-10-27).**
+  Every capture also blacks out `uidRects` for the game being driven (`-g/--game`, an alias of
+  `-i/--importer`, and auto-detected from the running game): WuWa's Terminal box (x 0.20-0.39,
+  y 0.35-0.43) for WWMI and GIMI, and ZZZ's top-left corner (x 0-0.20, y 0-0.18) for ZZMI, where the
+  profile header prints it (measured at x 0.071-0.155, y 0.131-0.147 on 3440x1440). The WuWa box had
+  covered the middle of ZZZ's character previews. `uidRects` in the config overrides it, as a list
+  for every game or a `{importer: [...]}` mapping. To measure a new game's position, grab the window
+  IN MEMORY with `uidRects=[]` and print where its bright text runs lie -- never save or view the
+  unmasked image.
 - **Look before every click.** Take a screenshot after each navigation step and click only
   coordinates read off the newest view. `view` coordinates are refused if the window was resized,
   but not if the screen merely changed underneath them.
@@ -621,7 +634,10 @@ Each fact below was measured on the GIMI log on 2026-09-23, and each one broke a
 | `could not bring ... to the foreground` | a UAC prompt or another elevated window is on top, or the game is minimised. `screenshot --screen` shows the desktop |
 | `no frame dump started` | hunting off (`status`), a menu of the OS on top, or F8 pressed during a reload. The tool waits the reload out and re-presses twice, so the first two are the usual cause |
 | `no frame dump started` on every try, hunting toggled both ways, `--vk` too, while `c` / `esc` work | **the game is running WITHOUT 3DMigoto** (2026-10-04: WuWa started outside XXMI). The tell: a loaded mod of the on-screen character does not apply (Chisa wore a game outfit with her sweater mod in `Mods`, and wore the mod after a relaunch). `close`, then `launch WWMI`; the account was still logged in, so it went straight to "Tap to land" |
-| `reload` warns the log never said `Reloading d3dx.ini` | the key did not arrive (focus), or the importer logs nothing |
+| `reload` warns the log never said `Reloading d3dx.ini` | the key did not arrive (focus), or the importer logs nothing. On the maintainer's WWMI the log is OFF (`status`: `log: 0.0 MB`), so the warning appears on every reload, including ones that worked (2026-12-17): judge the reload from the picture, never from the warning alone |
+| `compare`'s "original (F9)" half shows the mod too | F9 needs hunting **1**, and WWMI ships `2` (soft-off; step 3 of the start-up checks). The two halves then differ only by the idle animation, which reads as "the remap matches the original". `toggle` first, and `toggle` back when done |
+| a `crop` cuts the wrong part of a shot | `crop`'s X Y W H are in `view` space by default (the down-scaled view image, `1 view px = 1.633 full px` on a 2560-wide client). For pixel coordinates of the full capture, pass `--space client` |
+| after the TEAM menu, `esc esc` leaves the game in the **Terminal** (the ESC menu), not the overworld | close it with its X at the top right (`click` on it), then switch back the active character (number keys `1`-`3` switch the party member in the overworld; they change no team) |
 | two screenshots minutes apart are pixel-identical, and a reload or a file swap "changed nothing" (WuWa, Claude desktop app) | **the game stopped rendering when the Claude window took the focus back, and the screenshot is a FROZEN frame** from before the change (2026-10-27). It made a fresh load of a FIXED `.ini` look broken and an old one look fixed. Foreground the game (ALT tap + `SetForegroundWindow`), wait a couple of seconds, and judge only a frame proven LIVE: keep capturing until two consecutive captures differ (the idle animation moves), and read that one. Two identical captures are no evidence about the current state |
 | `crop` shows the same picture after a change | `crop` cuts from the LAST screenshot; it takes no new one. Take a `screenshot` first, every time |
 | a black screenshot | exclusive fullscreen, HDR, or a loading screen. Try `--method print`, or set the game to borderless |

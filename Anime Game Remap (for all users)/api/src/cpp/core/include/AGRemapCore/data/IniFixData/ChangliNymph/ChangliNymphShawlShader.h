@@ -15,7 +15,7 @@
 #ifndef CHANGLI_NYMPH_SHAWL_SHADER_H
 #define CHANGLI_NYMPH_SHAWL_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -33,7 +33,7 @@ namespace AGRemapCore {
      coat slot's vertex shader it runs on
      @endrst
      */
-    WWMIFixerConfig::Shader changliNymphShawlShader();
+    GameShaderCode changliNymphShawlShader();
 }
 
 #endif

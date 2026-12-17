@@ -15,7 +15,7 @@
 #ifndef LYNAE_PEPPERMINT_UPPER_SHADER_H
 #define LYNAE_PEPPERMINT_UPPER_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -33,7 +33,7 @@ namespace AGRemapCore {
      character's subsurface ramp at ``ps-t6``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaePeppermintUpperShader();
+    GameShaderCode lynaePeppermintUpperShader();
 }
 
 #endif

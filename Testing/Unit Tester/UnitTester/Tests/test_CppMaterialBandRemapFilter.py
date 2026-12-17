@@ -64,6 +64,26 @@ class CppMaterialBandRemapFilterTest(BaseUnitTest):
 
         self.assertEqual(alphasOf(tf), [255])
 
+    def test_passUnguided_off_noDiffuse_gatedMoveKeepsTheModsBand_ungatedStillMoves(self):
+        tf = texOf([(0, 0, 0, 128), (0, 0, 0, 10)])
+        bands = [Band(128, 255, FRB.CppMaterialBandRemapFilter.skinColoured), Band(10, 20)]
+        FRB.CppMaterialBandRemapFilter(bands, "", passUnguided = False).transform(tf)
+
+        self.assertEqual(alphasOf(tf), [128, 20])
+
+    def test_passUnguided_off_unreadableDiffuse_gatedMoveKeepsTheModsBand(self):
+        tf = texOf([(0, 0, 0, 128)])
+        missing = os.path.join(tempfile.gettempdir(), "agremapNoSuchDiffuse.dds")
+        FRB.CppMaterialBandRemapFilter([Band(128, 255, FRB.CppMaterialBandRemapFilter.skinColoured)], missing, passUnguided = False).transform(tf)
+
+        self.assertEqual(alphasOf(tf), [128])
+
+    def test_passUnguided_defaultsOn_andRoundTrips(self):
+        filter = FRB.CppMaterialBandRemapFilter()
+        self.assertTrue(filter.passUnguided)
+        filter.passUnguided = False
+        self.assertFalse(filter.passUnguided)
+
     def test_gate_readsTheDiffuseUnderThePixel(self):
         folder = tempfile.mkdtemp()
         try:
@@ -128,3 +148,18 @@ class CppMaterialBandRemapFilterTest(BaseUnitTest):
         tf = texOf([(0, 0, 0, 128)])
         FRB.MaterialBandRemapFilter([Band(128, 255)]).transform(tf)
         self.assertEqual(alphasOf(tf), [255])
+
+    def test_channel_defaultsToAlpha(self):
+        self.assertEqual(FRB.CppMaterialBandRemapFilter([Band(128, 255)]).channel, 3)
+
+    def test_channel_red_movesTheRedBand_andNothingElse(self):
+        tf = texOf([(128, 20, 30, 128), (77, 20, 30, 128)])
+        FRB.CppMaterialBandRemapFilter([Band(120, 136, 0)], channel = 0).transform(tf)
+        px = tf.getPixels()
+        self.assertEqual([px[0], px[4]], [0, 77])
+        self.assertEqual([px[3], px[7]], [128, 128])  # the alpha holds no band here, and is untouched
+
+    def test_channel_pastAlpha_isANoOp(self):
+        tf = texOf([(128, 128, 128, 128)])
+        FRB.CppMaterialBandRemapFilter([Band(128, 0)], channel = 4).transform(tf)
+        self.assertEqual(tf.getPixels(), bytes([128, 128, 128, 128]))

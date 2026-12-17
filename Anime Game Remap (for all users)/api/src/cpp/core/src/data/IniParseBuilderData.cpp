@@ -21,6 +21,14 @@
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/model/Version.h"
 #include "AGRemapCore/model/assets/Row.h"
+#include "AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h"
+#include "AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h"
+#include "AGRemapCore/data/IniFixData/Chisa/ChisaList.h"
+#include "AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h"
+#include "AGRemapCore/data/IniFixData/Lynae/LynaeList.h"
+#include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h"
+#include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
+#include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 
 
 namespace AGRemapCore {
@@ -31,7 +39,7 @@ namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::giDefault() {
         // THE FALLBACK PARSE ROW, and like its fix-side twin it needs no config: its
-        // pure-Python body is (GIMIParser, [], {}) -- a plain GIMI parser with no object
+        // pure-Python body is (MigotoParser, [], {}) -- a plain GIMI parser with no object
         // awareness -- and IniParseBuilder::defaultFactory already builds exactly that.
         //
         // So this was never a stub either. It is the last line in either table that LOOKS
@@ -130,42 +138,41 @@ namespace AGRemapCore {
                 {{"4.0", ModTypeIdTools::getName(ModTypeId::Yelan)}, IniParseBuilderFuncs::yelan4_0()},
 
                 // ===== YelanTranquil (2026-09-14) =====
-                // The first row built by makeGIMIComponentParser rather than makeGIMICharParser: a
+                // The first row built by GIMIClassicParser::componentParser rather than GIMIClassicParser::parser: a
                 // mod OF a skin that is several components. Her components' hashes are filed under
                 // their own mod type names, which is why that parser builds one classifier each.
                 {{"5.7", ModTypeIdTools::getName(ModTypeId::YelanTranquil)}, IniParseBuilderFuncs::yelanTranquil5_7()},
 
                 // ===== WuWa: Sanhua and SanhuaExorcist (2026-09-19) =====
-                // Sanhua's is the first row built by makeWWMIParser; SanhuaExorcist's stays a stub
-                // until the reverse direction has a fixer.
-                {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua)}, IniParseBuilderFuncs::sanhua2_5()},
-                {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist)}, IniParseBuilderFuncs::sanhuaExorcist2_5()},
+                // Each WuWa character is parsed by the list of the direction she is the source of
+                // (data/IniFixData/<Name>/<Name>List.cpp): the fixer of that list reads its own parser's
+                // variables, so a character's parse row and her fix row are the same list.
+                {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua)}, SanhuaList::parser()},
+                {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist)}, SanhuaExorcistList::parser()},
 
-                // ===== Chisa and ChisaParfait (2026-09-20), STUBS =====
-                // Registered for their asset tables (hashes, indices and the four WWMI-only ones);
-                // neither has a parser yet, so a .ini of theirs classifies by vb0 hash and is then
-                // parsed by nothing.
-                {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa)}, IniParseBuilderFuncs::chisa2_8()},
-                {{"3.5", ModTypeIdTools::getName(ModTypeId::ChisaParfait)}, IniParseBuilderFuncs::chisaParfait3_5()},
+                // ===== Chisa and ChisaParfait (2026-09-20) =====
+                {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa)}, ChisaList::parser()},
+                {{"3.5", ModTypeIdTools::getName(ModTypeId::ChisaParfait)}, ChisaParfaitList::parser()},
 
                 // ===== Lynae and LynaePeppermint (2026-10-05) =====
-                // Both parsers are compiled: data/IniParseData/Lynae/ and
-                // data/IniParseData/LynaePeppermint/.
-                {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae)}, IniParseBuilderFuncs::lynae3_6()},
-                {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint)}, IniParseBuilderFuncs::lynaePeppermint3_7()},
+                {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae)}, LynaeList::parser()},
+                {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint)}, LynaePeppermintList::parser()},
 
                 // ===== Changli and ChangliNymph (2026-10-20) =====
-                // Both parsers are compiled: data/IniParseData/Changli/ and data/IniParseData/ChangliNymph/.
                 // Changli sits at 1.1, her oldest mesh generation, so a mod of any of her three classifies
                 // and parses.
-                {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli)}, IniParseBuilderFuncs::changli1_1()},
-                {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, IniParseBuilderFuncs::changliNymph2_4()},
+                {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli)}, ChangliList::parser()},
+                {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, ChangliNymphList::parser()},
+
+                // ===== Miyabi (2026-10-27), the first ZZZ character =====
+                // Built by makeZZMIParser from data/IniFixData/Miyabi/MiyabiFixer.cpp's config.
+                {{"3.2", ModTypeIdTools::getName(ModTypeId::Miyabi)}, IniParseBuilderFuncs::miyabi3_2()},
 
                 // ===== Jinhsi and JinhsiBlossom (2026-10-27) =====
-                // Jinhsi's parser is compiled: data/IniParseData/Jinhsi/; JinhsiBlossom's is still a stub.
+                // Both are stubs until her WWMIList pair (JinhsiList) lands.
                 // JinhsiBlossom sits at 2.1, her oldest mesh generation, so a mod of any of her three
                 // classifies and parses.
-                {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniParseBuilderFuncs::jinhsi1_1()},
+                {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniParseBuilderFuncs::wwmiStub()},
                 {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniParseBuilderFuncs::wwmiStub()},
 
                 // ===== Bennett (2026-09-15) =====
@@ -174,7 +181,7 @@ namespace AGRemapCore {
                 {{"4.0", ModTypeIdTools::getName(ModTypeId::Bennett)}, IniParseBuilderFuncs::bennett4_0()},
 
                 // ===== BennettAdventure (2026-09-15) =====
-                // The second row built by makeGIMIComponentParser: a Body of two draw slots, a
+                // The second row built by GIMIClassicParser::componentParser: a Body of two draw slots, a
                 // Bang and an Eye. Her Bang and Eye have no textures of their own and borrow
                 // Body slot A's, which is what their parse-row donors say.
                 {{"5.7", ModTypeIdTools::getName(ModTypeId::BennettAdventure)}, IniParseBuilderFuncs::bennettAdventure5_7()},
@@ -188,7 +195,7 @@ namespace AGRemapCore {
                 {{"4.0", ModTypeIdTools::getName(ModTypeId::Charlotte)}, IniParseBuilderFuncs::charlotte4_0()},
 
                 // ===== CitlaliWhisperofStars (2026-09-22) =====
-                // The third row built by makeGIMIComponentParser, and the reverse of the three
+                // The third row built by GIMIClassicParser::componentParser, and the reverse of the three
                 // Citlali rows. Filed at 6.7, where her assets are -- not at Citlali's own 5.3.
                 {{"6.7", ModTypeIdTools::getName(ModTypeId::CitlaliWhisperofStars)},
                  IniParseBuilderFuncs::citlaliWhisperofStars6_7()},
@@ -208,13 +215,13 @@ namespace AGRemapCore {
                 {{"4.0", ModTypeIdTools::getName(ModTypeId::Yaoyao)}, IniParseBuilderFuncs::yaoyao4_0()},
 
                 // ===== NeuvilletteMelusent (2026-09-25) =====
-                // The fifth row built by makeGIMIComponentParser, the reverse of the four Neuvillette rows. At 6.3,
+                // The fifth row built by GIMIClassicParser::componentParser, the reverse of the four Neuvillette rows. At 6.3,
                 // where the skin's assets are.
                 {{"6.3", ModTypeIdTools::getName(ModTypeId::NeuvilletteMelusent)},
                  IniParseBuilderFuncs::neuvilletteMelusent6_3()},
 
                 // ===== YaoyaoBamboo (2026-09-27) =====
-                // The sixth row built by makeGIMIComponentParser, the reverse of the three Yaoyao rows. At 6.3,
+                // The sixth row built by GIMIClassicParser::componentParser, the reverse of the three Yaoyao rows. At 6.3,
                 // where the skin's assets are.
                 {{"6.3", ModTypeIdTools::getName(ModTypeId::YaoyaoBamboo)},
                  IniParseBuilderFuncs::yaoyaoBamboo6_3()},
@@ -228,13 +235,13 @@ namespace AGRemapCore {
                 {{"4.0", ModTypeIdTools::getName(ModTypeId::Aether)}, IniParseBuilderFuncs::aether4_0()},
 
                 // ===== LumineHeaven (2026-09-29) =====
-                // The seventh row built by makeGIMIComponentParser, the reverse of the three Lumine rows. At 6.3,
+                // The seventh row built by GIMIClassicParser::componentParser, the reverse of the three Lumine rows. At 6.3,
                 // where the skin's assets are.
                 {{"6.3", ModTypeIdTools::getName(ModTypeId::LumineHeaven)},
                  IniParseBuilderFuncs::lumineHeaven6_3()},
 
                 // ===== AetherHeaven (2026-10-24) =====
-                // Built by makeGIMIComponentParser, the reverse of the three Aether rows. At 6.3, where the skin's
+                // Built by GIMIClassicParser::componentParser, the reverse of the three Aether rows. At 6.3, where the skin's
                 // assets are.
                 {{"6.3", ModTypeIdTools::getName(ModTypeId::AetherHeaven)},
                  IniParseBuilderFuncs::aetherHeaven6_3()},

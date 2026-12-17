@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicParser::Slot</compoundname>
+    <includes refid="_g_i_m_i_classic_parser_8h" local="no">GIMIClassicParser.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1afe296fe2a0c6614b819b13ec33e217c4" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::name</qualifiedname>
+        <briefdescription>
+<para>the slot, eg. <computeroutput>"A"</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="198" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a10ba61cec11d77d8242b24367b310d65" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicParser::Slot::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::index</qualifiedname>
+        <briefdescription>
+<para>its <computeroutput>match_first_index</computeroutput> on the source, a literal </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="199" column="29" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1acb586795660e9ca91c9562b5c37b9729" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMIClassicParser::Slot::normalMap</definition>
+        <argsstring></argsstring>
+        <name>normalMap</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::normalMap</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>whether its shader reads a normal map </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="200" column="22" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a64d01f33cb292f42f29c96fedc2b1a15" prot="public" static="no" mutable="no">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>std::pair&lt;std::string, std::string&gt; AGRemapCore::GIMIClassicParser::Slot::donor</definition>
+        <argsstring></argsstring>
+        <name>donor</name>
+        <qualifiedname>AGRemapCore::GIMIClassicParser::Slot::donor</qualifiedname>
+        <briefdescription>
+<para><computeroutput>(component, slot)</computeroutput> whose textures it draws with <ndash/> every one of them <ndash/> when it has none of its own </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="201" column="27" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="201" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+One slot of a component: one draw of the component&apos;s index buffer, told apart by its ``match_first_index``, whose
+shader reads a normal map or not -- the normal-map layout (normal map / diffuse / light map at ``ps-t0`` /
+``ps-t1`` / ``ps-t2``) or the plain one (diffuse / light map at ``ps-t0`` / ``ps-t1``,
+:cpp:func:`TexRegLayout::fixLibraryRoles`)
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="197" column="13" bodyfile="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" bodystart="197" bodyend="202"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a64d01f33cb292f42f29c96fedc2b1a15" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>donor</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a10ba61cec11d77d8242b24367b310d65" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>index</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1afe296fe2a0c6614b819b13ec33e217c4" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1acb586795660e9ca91c9562b5c37b9729" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicParser::Slot</scope><name>normalMap</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

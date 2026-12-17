@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMISteps::Run</compoundname>
+    <includes refid="_g_i_m_i_steps_8h" local="no">GIMISteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a3c85dd599d1cd2bb6f73d74b446356fd" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref> &amp;</type>
+        <definition>TemplateFixer&amp; AGRemapCore::GIMISteps::Run::fixer</definition>
+        <argsstring></argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::fixer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="287" column="31" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="287" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a8630f34de8b1f20bec5d4148da0ff47b" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_file_fix_context" kindref="compound">IniFileFixContext</ref></type>
+        <definition>IniFileFixContext AGRemapCore::GIMISteps::Run::ctx</definition>
+        <argsstring></argsstring>
+        <name>ctx</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::ctx</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="288" column="35" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="288" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1ad4a4b9240394cbb26830fd3c8a01fcdd" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Run::toModName</definition>
+        <argsstring></argsstring>
+        <name>toModName</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::toModName</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="289" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="289" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1aecbeac6c91694a61054d99ad85d7ed4a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::GIMISteps::Run::Run</definition>
+        <argsstring>(TemplateFixer &amp;fixer, IniFileFixContext ctx, std::string toModName)</argsstring>
+        <name>Run</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::Run</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref> &amp;</type>
+          <declname>fixer</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_file_fix_context" kindref="compound">IniFileFixContext</ref></type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>toModName</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="280" column="17" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="280" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a5d7dd7b4484582f0a3685081a40e12b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::GIMISteps::Run::Run</definition>
+        <argsstring>(const Run &amp;)=delete</argsstring>
+        <name>Run</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::Run</qualifiedname>
+        <param>
+          <type>const Run &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="284" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a378261cf8bd62a48c52af17fe6e5a8a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1aecbeac6c91694a61054d99ad85d7ed4a" kindref="member">Run</ref> &amp;</type>
+        <definition>Run &amp; AGRemapCore::GIMISteps::Run::operator=</definition>
+        <argsstring>(const Run &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1aecbeac6c91694a61054d99ad85d7ed4a" kindref="member">Run</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="285" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a57a3c674b50d399272a57e0e09e87e2a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMISteps::Run::fromModName</definition>
+        <argsstring>() const</argsstring>
+        <name>fromModName</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::fromModName</qualifiedname>
+        <briefdescription>
+<para>The name of the mod type being fixed (the source), or <computeroutput>""</computeroutput> when it is not known. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="294" column="29" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="154" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a57387fcafd3fe5b5320d8cc941a6b588" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+        <definition>std::optional&lt; Version &gt; AGRemapCore::GIMISteps::Run::toVersion</definition>
+        <argsstring>() const</argsstring>
+        <name>toVersion</name>
+        <qualifiedname>AGRemapCore::GIMISteps::Run::toVersion</qualifiedname>
+        <briefdescription>
+<para>The game version the fix is made for: the <computeroutput>.ini</computeroutput> file&apos;s <computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a57387fcafd3fe5b5320d8cc941a6b588" kindref="member">toVersion</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="299" column="31" bodyfile="src/data/IniFixData/GIMISteps.cpp" bodystart="159" bodyend="162"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+What the steps of one fix are built for: the fixer they run in, the ``.ini`` file and source mod type it
+fixes (:cpp:class:`IniFileFixContext`), and the mod it fixes to
+</verbatim> </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="10">
+        <label>AGRemapCore::BaseIniClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_classifier"/>
+      </node>
+      <node id="13">
+        <label>AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit"/>
+        <childnode refid="14" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>AGRemapCore::BaseIniPartEdit</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_part_edit"/>
+      </node>
+      <node id="3">
+        <label>AGRemapCore::GIMIFixer&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_g_i_m_i_fixer"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::GIMISteps::Run</label>
+        <link refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>fixer</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>ctx</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>AGRemapCore::GraphEditVariables</label>
+        <link refid="class_a_g_remap_core_1_1_graph_edit_variables"/>
+      </node>
+      <node id="12">
+        <label>AGRemapCore::GraphGroupRemove&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_graph_group_remove"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AGRemapCore::IniFile</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file"/>
+        <childnode refid="10" relation="usage">
+          <edgelabel>iniClassifier_</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>z3Ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AGRemapCore::IniFileFixContext</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file_fix_context"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>iniFile_</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AGRemapCore::IniFixContext&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_fix_context"/>
+      </node>
+      <node id="7">
+        <label>AGRemapCore::RemapIniFixContext&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_remap_ini_fix_context"/>
+        <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::TemplateFixer</label>
+        <link refid="class_a_g_remap_core_1_1_template_fixer"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>fixSectionsZ3</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>fixVariables_</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>removeEveryGroup_</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AGRemapCore::Z3Context</label>
+        <link refid="class_a_g_remap_core_1_1_z3_context"/>
+      </node>
+      <node id="4">
+        <label>BaseIniFixer&lt;std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/data/IniFixData/GIMISteps.h" line="279" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMISteps.h" bodystart="279" bodyend="300"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a8630f34de8b1f20bec5d4148da0ff47b" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>ctx</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a3c85dd599d1cd2bb6f73d74b446356fd" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>fixer</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a57a3c674b50d399272a57e0e09e87e2a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>fromModName</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a378261cf8bd62a48c52af17fe6e5a8a2" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>operator=</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1aecbeac6c91694a61054d99ad85d7ed4a" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>Run</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a5d7dd7b4484582f0a3685081a40e12b3" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>Run</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1ad4a4b9240394cbb26830fd3c8a01fcdd" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>toModName</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_steps_1_1_run_1a57387fcafd3fe5b5320d8cc941a6b588" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMISteps::Run</scope><name>toVersion</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

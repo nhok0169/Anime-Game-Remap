@@ -1,6 +1,8 @@
 #ifndef AGRemapCore_BaseTexFilter_H
 #define AGRemapCore_BaseTexFilter_H
 
+#include <string>
+
 // ##### Credits
 
 // ===== Anime Game Remap (AG Remap) =====
@@ -41,6 +43,17 @@ namespace AGRemapCore {
              * @param texFile The texture to be edited
              */
             virtual void transform(TextureFile &texFile);
+
+            /**
+             * @brief
+             @rst
+             Takes the file of the texture this filter is guided by -- eg. the diffuse a light map's bands are gated by
+             (:cpp:member:`MaterialBandRemapFilter::diffusePath`). No-op by default, for a filter guided by nothing
+             @endrst
+             *
+             * @param path The guide's file
+             */
+            virtual void setGuide(const std::string& path) { (void)path; }
     };
 }
 

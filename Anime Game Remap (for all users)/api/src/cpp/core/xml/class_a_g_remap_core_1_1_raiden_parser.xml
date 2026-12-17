@@ -36,7 +36,7 @@ The parser for a 6.1-era Raiden ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/Raiden/RaidenParser.h" line="47" column="45" bodyfile="src/data/IniParseData/Raiden/RaidenParser.cpp" bodystart="145" bodyend="147"/>
+        <location file="include/AGRemapCore/data/IniParseData/Raiden/RaidenParser.h" line="47" column="45" bodyfile="src/data/IniParseData/Raiden/RaidenParser.cpp" bodystart="78" bodyend="80"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -48,7 +48,7 @@ Raiden&apos;s own ``.ini`` parsers, one per game version she needed a new one at
 
 Split out of :cpp:class:`IniParseBuilderData`&apos;s own translation unit because a real generator
 is an order of magnitude larger than the stub it replaces -- a stub is one line, and
-\ref v6_1 is a parser subclass, a classifier configuration and the mapping tables behind it.
+\ref v6_1 is a parser, a classifier configuration and the mapping tables behind it.
 :cpp:class:`IniParseBuilderFuncs` still declares the entry point (the table refers to it by
 that name); only the *definition* lives here
 </verbatim> </para>

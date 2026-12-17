@@ -22,6 +22,7 @@
 #include <utility>
 
 #include "AGRemapCore/model/buffers/InnerLayerOutline.h"
+#include "AGRemapCore/model/files/BinaryFile.h"
 #include "AGRemapCore/model/files/BlendFile.h"
 #include "AGRemapCore/model/files/IbFile.h"
 
@@ -130,6 +131,29 @@ namespace AGRemapCore {
         }
 
         return triangles;
+    }
+
+
+    VGComponentSplit VGComponentSplit::fromFiles(const std::string& blendPath, const std::vector<std::string>& ibPaths,
+                                                 std::vector<VGComponentSpec> specs,
+                                                 const std::unordered_map<std::string, std::size_t>& ibBytesPerIndex,
+                                                 const std::string& positionPath) {
+        BlendFile blendFile(blendPath);
+        auto [weights, indices] = readBlend(blendFile);
+        std::vector<Triangles> triangles;
+        for (const std::string& path : ibPaths) {
+            const auto width = ibBytesPerIndex.find(path);
+            IbFile ibFile(path, width == ibBytesPerIndex.end() ? 4 : width->second);
+            triangles.push_back(readIb(ibFile));
+        }
+
+        VGComponentSplit split(std::move(weights), std::move(indices), std::move(triangles), specs);
+        if (!positionPath.empty() && std::any_of(specs.begin(), specs.end(), [&split](const VGComponentSpec& spec) {
+                return split.needsGeometry(spec.name); })) {
+            BinaryFile positions(positionPath);
+            split.readGeometry(positions.read());
+        }
+        return split;
     }
 
 
@@ -448,6 +472,53 @@ namespace AGRemapCore {
     }
 
 
+    ByteVec VGComponentSplit::offsetPositionLine(const ByteVec& line, const std::array<float, 3>& offset,
+                                                 const std::array<float, 2>& fade) {
+        ByteVec out = line;
+        if (out.size() < 3 * sizeof(float)) {
+            return out;
+        }
+
+        // Scaled by the ORIGINAL height, read before any axis is written back.
+        float scale = 1.0f;
+        if (fade[1] > fade[0]) {
+            float y = 0.0f;
+            std::memcpy(&y, out.data() + sizeof(float), sizeof(float));
+            scale = (fade[1] - y) / (fade[1] - fade[0]);
+            scale = std::min(1.0f, std::max(0.0f, scale));
+        }
+
+        for (std::size_t axis = 0; axis < 3; ++axis) {
+            float value = 0.0f;
+            std::memcpy(&value, out.data() + axis * sizeof(float), sizeof(float));
+            value += offset[axis] * scale;
+            std::memcpy(out.data() + axis * sizeof(float), &value, sizeof(float));
+        }
+        return out;
+    }
+
+
+    ByteVec VGComponentSplit::fitTexcoordLine(const ByteVec& line, std::size_t width, bool neutralColour, bool zeroSecondUV) {
+        ByteVec out = line;
+
+        // The width FIRST, so the edits below see the final line.
+        if (width != 0 && out.size() != width) {
+            out.resize(width, static_cast<std::uint8_t>(0));
+        }
+
+        if (neutralColour && out.size() >= 3) {
+            out[1] = 128;
+            out[2] = 128;
+        }
+
+        if (zeroSecondUV && out.size() >= 20) {
+            std::fill(out.begin() + 12, out.begin() + 20, static_cast<std::uint8_t>(0));
+        }
+
+        return out;
+    }
+
+
     VGComponentBuffers VGComponentSplit::splitNegative(const VGComponentSpec& spec) const {
         Membership member = membership(spec, true);
         VGComponentBuffers result;
@@ -683,7 +754,10 @@ namespace AGRemapCore {
             std::vector<std::size_t> keptIds;
             std::size_t dropped = 0;
             for (std::size_t t = 0; t < ibs_[i].size(); ++t) {
-                if (keepMask[i][t]) {
+                // a triangle naming a vertex past the blend (an index buffer of another mesh) is no triangle of it
+                const bool inBlend = std::all_of(ibs_[i][t].begin(), ibs_[i][t].end(),
+                                                 [n](unsigned long long corner) { return corner < n; });
+                if (keepMask[i][t] && inBlend) {
                     kept.push_back(ibs_[i][t]);
                     keptIds.push_back(t);
                 } else {

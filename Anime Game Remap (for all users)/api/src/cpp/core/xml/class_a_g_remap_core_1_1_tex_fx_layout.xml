@@ -4,6 +4,71 @@
     <compoundname>AGRemapCore::TexFxLayout</compoundname>
     <includes refid="_tex_fx_layout_8h" local="no">TexFxLayout.h</includes>
     <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_fx_layout_1aae366fbdd5dbf4d88766666df1c6b9d6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::TexFxLayout::isCall</definition>
+        <argsstring>(const std::string &amp;value)</argsstring>
+        <name>isCall</name>
+        <qualifiedname>AGRemapCore::TexFxLayout::isCall</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether a ``run =`` value calls one of TexFx&apos;s command lists: the value, stripped, is
+:cpp:member:`IniKeywords::TexFxFolder`, a ``\`` and a command list&apos;s name, matched case-insensitively, as
+3DMigoto matches a command list&apos;s path
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>run =</computeroutput> value </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="58" column="25" bodyfile="src/data/IniFixData/TexFxLayout.cpp" bodystart="70" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_fx_layout_1a75f0ceadb8b4b0aaff34d648a2ee92cb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::TexFxLayout::calledIn</definition>
+        <argsstring>(const IniFile &amp;ini)</argsstring>
+        <name>calledIn</name>
+        <qualifiedname>AGRemapCore::TexFxLayout::calledIn</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> &amp;</type>
+          <declname>ini</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the ``.ini`` file &apos;ini&apos; calls `TexFx`_ anywhere: any ``run =`` line of the file&apos;s text that
+#isCall. The whole file, not only what its objects reach: a pending TexFx request is left by any draw
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ini</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>.ini</computeroutput> file </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="69" column="25" bodyfile="src/data/IniFixData/TexFxLayout.cpp" bodystart="77" bodyend="92"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_fx_layout_1a57881d901fbdd3d33af12ae1f44761f5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
         <definition>std::optional&lt; std::string &gt; AGRemapCore::TexFxLayout::retarget</definition>
@@ -46,7 +111,29 @@ per-layout sub-commands or already names that layout. Case-insensitive, as 3DMig
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="56" column="34" bodyfile="src/data/IniFixData/TexFxLayout.cpp" bodystart="67" bodyend="74"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="81" column="34" bodyfile="src/data/IniFixData/TexFxLayout.cpp" bodystart="95" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_fx_layout_1a6b6a2a44583b21d69c9391cc1b8959c9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; AGRemapCore::TexFxLayout::calls</definition>
+        <argsstring>(bool normalMap)</argsstring>
+        <name>calls</name>
+        <qualifiedname>AGRemapCore::TexFxLayout::calls</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>normalMap</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Every family&apos;s call for ``normalMap``&apos;s layout, in TexFx&apos;s order: ``T.0``, ``Transparency.0``, ... for a part
+with no normal map, ``T.1``, ``Transparency.1``, ... for one with it at ``ps-t0``
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="90" column="32" bodyfile="src/data/IniFixData/TexFxLayout.cpp" bodystart="105" bodyend="111"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_tex_fx_layout_1aa3a037eb5d90f7512f5a936d0ec77f08" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_reg_new_vals" kindref="compound">RegNewVals</ref>&lt;&gt; &gt; &gt;</type>
@@ -68,7 +155,7 @@ each rewriting only the calls :cpp:func:`retarget` would
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="65" column="32" bodyfile="src/data/IniFixData/TexFxLayout.cpp" bodystart="77" bodyend="89"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="99" column="32" bodyfile="src/data/IniFixData/TexFxLayout.cpp" bodystart="114" bodyend="125"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -89,8 +176,11 @@ A call already naming the target&apos;s layout is never touched, so a part whose
 whatever its author chose
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="44" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TexFxLayout.h" bodystart="44" bodyend="66"/>
+    <location file="include/AGRemapCore/data/IniFixData/TexFxLayout.h" line="46" column="5" bodyfile="include/AGRemapCore/data/IniFixData/TexFxLayout.h" bodystart="46" bodyend="100"/>
     <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_tex_fx_layout_1a75f0ceadb8b4b0aaff34d648a2ee92cb" prot="public" virt="non-virtual"><scope>AGRemapCore::TexFxLayout</scope><name>calledIn</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_fx_layout_1a6b6a2a44583b21d69c9391cc1b8959c9" prot="public" virt="non-virtual"><scope>AGRemapCore::TexFxLayout</scope><name>calls</name></member>
+      <member refid="class_a_g_remap_core_1_1_tex_fx_layout_1aae366fbdd5dbf4d88766666df1c6b9d6" prot="public" virt="non-virtual"><scope>AGRemapCore::TexFxLayout</scope><name>isCall</name></member>
       <member refid="class_a_g_remap_core_1_1_tex_fx_layout_1a57881d901fbdd3d33af12ae1f44761f5" prot="public" virt="non-virtual"><scope>AGRemapCore::TexFxLayout</scope><name>retarget</name></member>
       <member refid="class_a_g_remap_core_1_1_tex_fx_layout_1aa3a037eb5d90f7512f5a936d0ec77f08" prot="public" virt="non-virtual"><scope>AGRemapCore::TexFxLayout</scope><name>switches</name></member>
     </listofallmembers>

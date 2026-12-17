@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.h" line="42" column="43" bodyfile="src/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp" bodystart="100" bodyend="102"/>
+        <location file="include/AGRemapCore/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.h" line="42" column="43" bodyfile="src/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp" bodystart="42" bodyend="44"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,10 +43,10 @@
 CharlotteHurlock&apos;s own fixers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 The FOURTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-:cpp:class:`CharlotteFixer`&apos;s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
-:cpp:class:`CharlotteHurlockParser`. The same two template options CitlaliWhisperofStars
-needs -- ``targetLayout`` and ``texRegsByName`` -- and nothing of Charlotte&apos;s own beyond the
-config
+:cpp:class:`CharlotteFixer`&apos;s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
+:cpp:class:`CharlotteHurlockParser`. Like CitlaliWhisperofStars&apos;, her target reads a normal map
+(:cpp:member:`GIMIClassicParser::Table::targetNormalMap`), and nothing of Charlotte&apos;s own goes
+beyond the tables
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.h" line="34" column="5" bodyfile="include/AGRemapCore/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.h" bodystart="34" bodyend="43"/>

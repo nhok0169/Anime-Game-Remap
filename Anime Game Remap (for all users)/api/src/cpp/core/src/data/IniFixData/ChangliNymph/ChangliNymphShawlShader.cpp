@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader changliNymphShawlShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode changliNymphShawlShader() {
+        GameShaderCode shader;
         shader.name = "ChangliNymphShawl";
 
         shader.ps += R"hlsl(// ChangliNymph's shawl pass, 43b4972776737988 -- decompiled by 3DMigoto

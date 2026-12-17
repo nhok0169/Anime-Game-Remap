@@ -14,7 +14,7 @@
 // -----------------------------------------------------------------------------
 // Standalone regression test for AGRemapCore::IniFile::parse() actually parsing.
 //
-// Until IniParseBuilder::defaultFactory was wired to a real GIMIParser it returned
+// Until IniParseBuilder::defaultFactory was wired to a real MigotoParser it returned
 // a do-nothing BaseIniParser, so parse() completed and produced NOTHING for every
 // .ini file. This pins that it now produces graph groups.
 //
@@ -73,8 +73,8 @@ static std::string raidenIni() {
 static void testDefaultParserIsARealOne() {
     std::printf("testDefaultParserIsARealOne\n");
 
-    // The default used to be a bare BaseIniParser whose parse produced nothing. It is a GIMIParser
-    // now, matching the pure-Python ModType.__init__'s own IniParseBuilder(GIMIParser) default.
+    // The default used to be a bare BaseIniParser whose parse produced nothing. It is a MigotoParser
+    // now, matching the pure-Python ModType.__init__'s own IniParseBuilder(MigotoParser) default.
     AGRC::IniFile ini(std::nullopt, raidenIni());
     ini.classify();
 

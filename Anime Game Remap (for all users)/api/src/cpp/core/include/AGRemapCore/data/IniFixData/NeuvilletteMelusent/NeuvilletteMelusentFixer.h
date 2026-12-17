@@ -25,7 +25,7 @@ namespace AGRemapCore {
      NeuvilletteMelusent's own fixers :raw-html:`<br />` :raw-html:`<br />`
 
      The FIFTH remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-     :cpp:class:`NeuvilletteFixer`'s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
+     :cpp:class:`NeuvilletteFixer`'s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
      :cpp:class:`NeuvilletteMelusentParser`. Three template options came out of it: a component with a mod type
      name of its own (the unnamed main mesh), the target's texcoord stride, and a 16-bit mod's index counts
      @endrst

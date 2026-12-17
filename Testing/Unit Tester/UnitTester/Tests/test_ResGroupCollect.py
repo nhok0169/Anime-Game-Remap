@@ -42,6 +42,165 @@ class ResGroupCollectTest(BaseIniFileTest):
     # were pinned as expected failures while that bug was open.
     # ---------------------------------------------------------------------------------------------
 
+    # ---------------------------------------------------------------------------------------------
+    # A builder that defines beginGroup(query) is handed the query of each group before it builds it -- one
+    # per state of the mod's toggles -- and combineQueries tests a condition against it across contexts
+    # ---------------------------------------------------------------------------------------------
+
+    def test_combineQueries_differentContexts_isTheirAnd(self):
+        a, b = FRB.Z3Context(), FRB.Z3Context()
+        combined = FRB.ResGroupCollect.combineQueries(FRB.Z3Predicate.trueValue(a), FRB.Z3Predicate.falseValue(b), a)
+        self.assertTrue(combined.belongsTo(a))
+        self.assertFalse(combined.isSatisfiable())
+        self.assertTrue(FRB.ResGroupCollect.combineQueries(FRB.Z3Predicate.trueValue(a), FRB.Z3Predicate.trueValue(b), b).isSatisfiable())
+
+    def test_edit_builderWithBeginGroup_handedEachGroupsQuery(self):
+        queries = []
+
+        class Builder(FRB.IniGroupedResBuilder):
+            def __init__(self):
+                super().__init__(FRB.RemapIniGroupedResource, args = ["testResGroup"])
+
+            def beginGroup(self, query):
+                queries.append(query)
+
+        self.create()
+        self._fixer.graphGroupEdits = [FRB.ResGroupCollect(["OG"], {(0, "", "remapBlend"): {(0, "", "blend"): "vb1"}},
+                                                           {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))}},
+                                                           {"OG": Builder()}, id = 0)]
+        self.clearHashStates()
+        self.writeIniTxt("""
+[Constants]
+global $swapvar = 0
+
+[TextureOverrideRaidenBlend]
+if $swapvar == 0
+    vb1 = Resource1
+else
+    vb1 = Resource2
+endif
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = someBlend2.buf
+""")
+        self._iniFile.clear()
+        self._iniFile.parse()
+        self._iniFile.fix()
+
+        self.assertEqual(len(queries), 2)
+        self.assertTrue(all(query is not None and query.isSatisfiable() for query in queries))
+        z3 = FRB.Z3Context()
+        self.assertFalse(FRB.ResGroupCollect.combineQueries(queries[0], queries[1], z3).isSatisfiable())
+
+    def test_edit_callableBuilder_handedEachGroupsQueryAndBuilds(self):
+        calls = []
+
+        def builder(query, isBuilt):
+            calls.append((query, isBuilt))
+            return FRB.RemapIniGroupedResource("testResGroup", isBuilt = isBuilt)
+
+        self.create()
+        self._fixer.graphGroupEdits = [FRB.ResGroupCollect(["OG"], {(0, "", "remapBlend"): {(0, "", "blend"): "vb1"}},
+                                                           {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))}},
+                                                           {"OG": builder}, id = 0)]
+        self.clearHashStates()
+        self.writeIniTxt("""
+[Constants]
+global $swapvar = 0
+
+[TextureOverrideRaidenBlend]
+if $swapvar == 0
+    vb1 = Resource1
+else
+    vb1 = Resource2
+endif
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = someBlend2.buf
+""")
+        self._iniFile.clear()
+        self._iniFile.parse()
+        self._iniFile.fix()
+
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(query is not None and query.isSatisfiable() and isBuilt is False for query, isBuilt in calls))
+        z3 = FRB.Z3Context()
+        self.assertFalse(FRB.ResGroupCollect.combineQueries(calls[0][0], calls[1][0], z3).isSatisfiable())
+
+    # An optional resource type: a state of the mod without it still forms a group -- the merge of a skin whose slot is
+    # `ib = null` in one variant of a merged master
+    _OptionalIni = """
+[Constants]
+global $swapvar = 0
+
+[TextureOverrideRaidenBlend]
+if $swapvar == 0
+    vb1 = Resource1
+else
+    vb1 = Resource2
+endif
+
+[TextureOverrideRaidenHead]
+if $swapvar == 0
+    headPs0 = Resource3
+else
+    headPs0 = null
+endif
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = someBlend2.buf
+
+[Resource3]
+filename = someTex.dds
+"""
+
+    def _groupsBuilt(self, optionalResTypes):
+        built = []
+
+        def builder(query, isBuilt):
+            built.append(query)
+            return FRB.RemapIniGroupedResource("testResGroup", isBuilt = isBuilt)
+
+        self.create()
+        self._fixer.graphGroupEdits = [FRB.ResGroupCollect(
+            ["OG"], {(0, "", "remapBlend"): {(0, "", "blend"): "vb1"}, (0, "", "remapTex"): {(0, "head", ""): "headPs0"}},
+            {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))},
+             (0, "", "remapTex"): {"OG": FRB.RemapBlendReplace((0, "", "remapTex"))}},
+            {"OG": builder}, id = 0, optionalResTypes = optionalResTypes)]
+        self.clearHashStates()
+        self.writeIniTxt(self._OptionalIni)
+        self._iniFile.clear()
+        self._iniFile.parse()
+        self._iniFile.fix()
+        return built
+
+    def test_optionalResTypes_default_everyTypeRequired(self):
+        self.assertEqual(FRB.ResGroupCollect(["OG"], {}, {}, {}).optionalResTypes, set())
+        # the state without the texture is no group
+        self.assertEqual(len(self._groupsBuilt(None)), 1)
+
+    def test_optionalResTypes_stateWithoutTheType_stillAGroup(self):
+        built = self._groupsBuilt({(0, "", "remapTex")})
+        self.assertEqual(len(built), 2)
+        # one group per state, and the two states exclude each other
+        z3 = FRB.Z3Context()
+        self.assertFalse(FRB.ResGroupCollect.combineQueries(built[0], built[1], z3).isSatisfiable())
+
+    def test_optionalResTypes_property_roundTrips(self):
+        collect = FRB.ResGroupCollect(["OG"], {}, {}, {}, optionalResTypes = [(0, "", "remapTex")])
+        self.assertEqual(collect.optionalResTypes, {(0, "", "remapTex")})
+        collect.optionalResTypes = None
+        self.assertEqual(collect.optionalResTypes, set())
+
     TexCreateSharedCases = {3, 4}
     TexCreateSharedCasesWithRemaps = {4, 5, 6}
 
@@ -133,6 +292,78 @@ filename = somefileRikaRemapBlend_HHn.buf
 ; --------------------------------------------"""]]
 ])
 
+    # perFileResTypes: a resource type of one replica per FILE -- every group that reaches it shares it, so it is named
+    # with no replica id and its references are rewritten in place, with no condition of their own
+    def test_perFileResTypes_oneReplicaPerFile_referencesRewrittenInPlace(self):
+        self._checkEditBuffersOnly([
+["""
+[TextureOverrideRaidenBlend]
+if $x == 1
+    vb1 = Resource1
+else
+    vb1 = Resource1
+endif
+
+[TextureOverrideRaidenHead]
+headPs0 = Resource2
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = somefile.buf
+""", 2, ["""
+[TextureOverrideRaidenBlend]
+if $x == 1
+    vb1 = Resource1
+else
+    vb1 = Resource1
+endif
+
+[TextureOverrideRaidenHead]
+headPs0 = Resource2
+
+[Resource1]
+filename = someBlend.buf
+
+[Resource2]
+filename = somefile.buf
+
+; --------------- Raiden Remap ---------------
+; Raiden remapped by Albert Gold#2696 and NK#1321. If you used it to remap your Raiden mods pls give credit for "Albert Gold#2696" and "Nhok0169"
+; Thank nguen#2011 SilentNightSound#7430 HazrateGolabi#1364 for support
+
+[TextureOverrideRaidenBlend]
+if $x == 1
+	vb1 = Resource1RikaRemapBlend
+else
+	vb1 = Resource1RikaRemapBlend
+endif
+
+[TextureOverrideRaidenHead]
+if $x == 1
+	headPs0 = Resource2RikaRemapBlend0_0_1_0
+endif
+if !($x == 1)
+	headPs0 = Resource2RikaRemapBlend0_0_1_1
+endif
+
+[Resource1RikaRemapBlend]
+filename = someRikaRemapBlend.buf
+
+[Resource2RikaRemapBlend0_0_1_0]
+filename = somefileRikaRemapBlend_Fz6.buf
+
+[Resource2RikaRemapBlend0_0_1_1]
+filename = somefileRikaRemapBlend_HHn.buf
+
+; --------------------------------------------"""]]], perFileResTypes = {(0, "", "remapBlend")})
+
+    def test_perFileResTypes_property_roundTrips(self):
+        collect = FRB.ResGroupCollect(["OG"], {}, {}, {}, perFileResTypes = [(0, "", "remapBlend")])
+        self.assertEqual(collect.perFileResTypes, {(0, "", "remapBlend")})
+        self.assertEqual(FRB.ResGroupCollect(["OG"], {}, {}, {}).perFileResTypes, set())
+
     def test_editResourceInSeveralGroups_everyReplicaWritten(self):
         self._checkEditBuffersOnly([
 ["""
@@ -203,7 +434,7 @@ filename = somefile2RikaRemapBlend_Fz6.buf
 ; --------------------------------------------"""]]
 ])
 
-    def _checkEditBuffersOnly(self, tests):
+    def _checkEditBuffersOnly(self, tests, perFileResTypes = None):
         self.create()
         self._fixer.graphGroupEdits = [FRB.ResGroupCollect(["OG"],
                                                            {(0, "", "remapBlend"): {(0, "head", ""): "headVb1", (0, "body", ""): "bodyVb1", (0, "", "blend"): "vb1"},
@@ -211,7 +442,7 @@ filename = somefile2RikaRemapBlend_Fz6.buf
                                                            {(0, "", "remapBlend"): {"OG": FRB.RemapBlendReplace((0, "", "remapBlend"))},
                                                             (0, "", "remapNormalTex"): {"OG": FRB.RemapBlendReplace((0, "", "remapNormalTex"))}},
                                                            {"OG": FRB.IniGroupedResBuilder(FRB.RemapIniGroupedResource, args = ["testResGroup"])},
-                                                           id = 0)]
+                                                           id = 0, perFileResTypes = perFileResTypes)]
 
         for iniTxt, expectedResourceCount, expectedIniTxt in tests:
             self.clearHashStates()

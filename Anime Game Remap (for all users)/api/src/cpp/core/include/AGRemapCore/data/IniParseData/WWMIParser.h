@@ -14,133 +14,114 @@
 
 // ##### EndCredits
 
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
-#include "AGRemapCore/constants/ModTypeId.h"
-#include "AGRemapCore/data/WWMITextureFacts.h"
-#include "AGRemapCore/data/WWMITextureRoles.h"
-#include "AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h"
+#include "AGRemapCore/data/IniParseData/TemplateParser.h"
 
 
 namespace AGRemapCore {
     /**
      * @brief
      @rst
-     What :cpp:func:`makeWWMIParser` needs to read a mod of one Wuthering Waves character -- the
-     parser counterpart of :cpp:struct:`WWMIFixerConfig` :raw-html:`<br />` :raw-html:`<br />`
+     This class inherits from :cpp:class:`~AGRemapCore::TemplateParser`
 
-     A WWMI mod is ONE mesh drawn in several ranges: every ``[TextureOverrideComponentN]`` matches
-     the character's ``vb0`` hash and one draw slot's ``match_first_index``, and the buffers, the
-     bone data and the shape keys are matched by hashes of their own. Nothing is named after the
-     character, so a section is classified by hash and index alone -- the same
-     :cpp:class:`GIMISectionClassifier` a GIMI parser uses, over the rows :cpp:class:`WWMIBuilder`
-     files the character under. Every draw slot the library knows for the character (its
-     :cpp:class:`Indices` rows typed ``component0``, ``component1``, ...) becomes the mod object
-     ``("", "componentN")``, and each entry of :cpp:member:`hashOnlyObjs` becomes ``("", <obj>)``
-     :raw-html:`<br />` :raw-html:`<br />`
-
-     The version matters more than it does for a GIMI parser: a reverse lookup with no version
-     resolves through the NEWEST bucket holding the value, and ``0`` -- component 0's index -- is
-     every GI head's index too, filed at 6.1. That bucket holds no WuWa row, so without
-     :cpp:member:`version` component 0 would classify as nothing
+     The parser of a Wuthering Waves (WWMI) mod: a :cpp:class:`~AGRemapCore::TemplateParser` -- its objects, classifier and
+     list of edits -- with what only a WWMI mod has to answer: whether a ``run =`` calls into WWMI itself (#isWWMICall),
+     and which of a component's buffers WWMI's shared resources hand it (#bypassableBuffers). It holds WWMI's facts, as
+     :cpp:class:`GIMIParser` holds GI's; every rule is a step of the list it runs
      @endrst
      */
-    struct WWMIParserConfig {
-        /**
-         * @brief
-         @rst
-         The game version the library files the character's rows under, used when the ``.ini``
-         carries no ``fromVersion`` of its own. **Default**: ``"2.5"``
-         @endrst
-         */
-        std::string version = "2.5";
-
-        /**
-         * @brief The hash type every draw slot section matches. **Default**: ``"vb0"``
-         */
-        std::string slotHashType = "vb0";
-
-        /**
-         * @brief The ``type`` the library files a draw slot's index rows under, followed by the slot number. **Default**: ``"component"``
-         */
-        std::string slotPrefix = "component";
-
-        /**
-         * @brief
-         @rst
-         The sections identified by a hash alone, as ``(hash type in HashData, mod object name)``
-         :raw-html:`<br />` :raw-html:`<br />`
-         **Default**: the bone-data override (``cb4`` -> ``boneData``) and the two shape-key
-         overrides (``shapekey_offsets`` -> ``shapekeyOffsets``, ``shapekey_scale`` ->
-         ``shapekeyScale``). The shape-key ones are classified so the fixer can decide what to do
-         with them -- hide them, as the shipped fix does, or retarget them -- rather than because
-         the fix copies them
-         @endrst
-         */
-        std::vector<std::pair<std::string, std::string>> hashOnlyObjs = {
-            {"cb4", "boneData"}, {"shapekey_offsets", "shapekeyOffsets"}, {"shapekey_scale", "shapekeyScale"}};
-
-        /**
-         * @brief
-         @rst
-         What this character's own textures look like, so the mod's texture files can be sorted into
-         ROLES :raw-html:`<br />` :raw-html:`<br />`
-
-         Left empty, the parser builds no index and :cpp:class:`WWMIParseFacts` answers ``nullptr``;
-         the fixer then builds its own.
-
-         .. note::
-            The intended end state for :cpp:member:`WWMITextureFacts::roles` is that it is EMPTY and
-            :cpp:class:`GIMISectionClassifier` places every texture from the library's own
-            :cpp:class:`Hashes` rows, which is where a character's hashes belong. Of the WuWa
-            characters only Chisa's texture hashes are filed there so far; for the others the roles
-            listed here are the only record, and many of their roles have SEVERAL hashes, which
-            :cpp:class:`Hashes` can only tell apart by version
-         @endrst
-         */
-        WWMITextureFacts textures;
-    };
-
-
-    /**
-     * @brief
-     @rst
-     What a parser from :cpp:func:`makeWWMIParser` learned about a ``.ini`` file that its fixer needs
-     :raw-html:`<br />` :raw-html:`<br />`
-
-     The fixer reaches it by ``dynamic_cast`` from the parser it is handed. Absent (another parser,
-     or a config with no :cpp:member:`WWMIParserConfig::textures`), the fixer falls back to building
-     its own index :raw-html:`<br />` :raw-html:`<br />`
-
-     The same shape as :cpp:class:`GIMIComponentParseFacts`, for the same reason: deciding what a
-     mod's files ARE is the parser's job, and the fixer only needs the answer
-     @endrst
-     */
-    class WWMIParseFacts {
+    class WWMIParser: public TemplateParser {
         public:
-            virtual ~WWMIParseFacts() = default;
+            using TemplateParser::TemplateParser;
 
             /**
              * @brief
              @rst
-             Every texture the ``.ini`` names with the role it plays, or ``nullptr`` when the parser
-             was given no :cpp:member:`WWMIParserConfig::textures` to sort them by
+             Whether a ``run =`` value calls a command list of WWMI's own namespace (:cpp:member:`IniKeywords::WWMINamespace`,
+             ``CommandList\WWMIv1\...``), matched without regard to case, as 3DMigoto matches a command list's path
+             @endrst
+             *
+             * @param value The ``run =`` value
+             *
+             * @return Whether it calls WWMI
+             */
+            static bool isWWMICall(const std::string& value);
+
+            /**
+             * @brief
+             @rst
+             The buffers a component's draw reads that WWMI's ``CommandListOverrideSharedResources`` may set for it: the
+             ``ib`` and ``vb1`` .. ``vb9`` (``vb0`` a mod parks itself)
+             @endrst
+             *
+             * @return The registers, in that order
+             */
+            static const std::vector<std::string>& bypassableBuffers();
+
+            /**
+             * @brief
+             @rst
+             The number a slot's mod object names under 'prefix': ``("", <prefix><n>)`` is ``n``, for digits only -- with
+             :cpp:member:`WWMINames::SlotPrefix`, the slot a ``componentN`` object is
+             @endrst
+             *
+             * @param obj The mod object
+             * @param prefix The slot prefix, eg. ``component``
+             *
+             * @return The number, or ``std::nullopt`` for any other mod object
+             */
+            static std::optional<int> slotWithPrefix(const std::pair<std::string, std::string>& obj, const std::string& prefix);
+
+            /**
+             * @brief
+             @rst
+             The side of the thumbprint a mod's texture is compared to the game's at (:cpp:func:`TexThumbprint::identifyFile`,
+             over the character's :cpp:class:`TextureThumbprints` rows), in pixels
              @endrst
              */
-            virtual const WWMITextureRoles* textureRoles() const = 0;
-    };
+            static inline constexpr int ThumbprintSize = 16;
 
+            /**
+             * @brief
+             @rst
+             The least score a mod's texture needs against a game texture's thumbprint to BE that texture
+             (:cpp:func:`TexThumbprint::identifyFile`'s ``minScore``)
+             @endrst
+             */
+            static inline constexpr double IdentityMin = 0.97;
+
+            /**
+             * @brief
+             @rst
+             The highest score the runner-up may have for the best match to stand
+             (:cpp:func:`TexThumbprint::identifyFile`'s ``maxRunnerUp``)
+             @endrst
+             */
+            static inline constexpr double IdentityGap = 0.90;
+    };
 
     /**
      * @brief
      @rst
-     Builds the parser for a mod of one Wuthering Waves character -- see :cpp:struct:`WWMIParserConfig`
+     The mod objects a WWMI parser (:cpp:class:`WWMISectionClassifier`) places sections in besides the draw slots, the
+     hash-only objects and the texture roles
      @endrst
-     * @param config The character's config
      */
-    IniParseBuilder::Factory makeWWMIParser(WWMIParserConfig config);
+    struct WWMIParseObjs {
+        /**
+         * @brief
+         @rst
+         ``("", "watch")``: a `section`_ that only WATCHES the character -- it matches her
+         :cpp:member:`IniKeywords::Vb0` hash at any version, and has no ``match_first_index``, so it
+         draws nothing and is there to set a variable while she is on screen (a help overlay, a key menu)
+         @endrst
+         */
+        static inline const std::string Watch = "watch";
+    };
 }
 
 #endif

@@ -71,6 +71,11 @@ namespace AGRemapCore {
             using Graph = typename Base::Graph;
 
             /**
+             * @copydoc BaseIniGraphGroupEdit::ModObj
+             */
+            using ModObj = typename Base::ModObj;
+
+            /**
              * @brief
              @rst
              Renames one `section`_ -- takes the old name, returns the new one. An empty
@@ -109,6 +114,16 @@ namespace AGRemapCore {
                  * @param renameFunc The optional rename function. **Default**: empty
                  */
                 explicit RemapTarget(GraphId id, RenameFunc renameFunc = {}): id(std::move(id)), renameFunc(std::move(renameFunc)) {}
+
+                /**
+                 * @brief
+                 @rst
+                 Whether the target is a copy in EVERY group there is, once every other target has made the groups it
+                 makes -- eg. a section each file a remap writes must carry, when how many files
+                 there will be depends on the mod. **Default**: ``false``
+                 @endrst
+                 */
+                bool everyGroup = false;
             };
 
             /**
@@ -203,6 +218,24 @@ namespace AGRemapCore {
                                      const RenameFunc& renameFunc = {}, const std::string& modName = "");
 
             /**
+             * @brief
+             @rst
+             The #RemapList of a map of mod objects onto other mod objects, where several sources onto ONE target are
+             drawn from copies of the ``.ini``: the k-th claim of a target object (counting from 0, in the order of
+             'claims') goes to ``.ini`` group k -- the first the ``.ini`` file itself, each later one a copy (see
+             \ref remapGraphs on a target past the last group) :raw-html:`<br />` :raw-html:`<br />`
+
+             Every source is read from group 0. A source with several claims (one object split onto several) gets one
+             target per claim, in the order of 'claims', and the sources are in the order of their first claim
+             @endrst
+             *
+             * @param claims The ``(source mod object, target mod object)`` claims, in order
+             *
+             * @return The remap: each source's ``GraphId(0, source)`` -> its ``GraphId(k, target)``\ s
+             */
+            static RemapList copies(const std::vector<std::pair<ModObj, ModObj>>& claims);
+
+            /**
              * @brief Remaps the graphs, building each new graph with \ref copyGraph
              *
              * @param graphGroups The group of graphs to remap, modified in place
@@ -212,6 +245,7 @@ namespace AGRemapCore {
              * @return The same groups that were passed in, after remapping
              */
             GraphGroups& edit(GraphGroups& graphGroups, const ModType* modType, const std::string& modName = "") override;
+
     };
 }
 

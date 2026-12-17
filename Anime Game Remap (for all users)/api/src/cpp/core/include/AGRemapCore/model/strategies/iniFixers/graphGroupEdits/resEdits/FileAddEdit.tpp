@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 
 #include "FileAddEdit.h"
 
@@ -31,6 +32,19 @@ namespace AGRemapCore {
     FileAddCreate<K, V, KeyHash, KeyEqual>::FileAddCreate(GraphId resModObj, std::unordered_map<std::string, File> files,
                                                           ResEditConfig config, std::string resType):
         Base(std::move(resType), std::move(resModObj), std::move(config)), files(std::move(files)) {}
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    const std::unordered_map<std::string, typename FileAddCreate<K, V, KeyHash, KeyEqual>::File>&
+            FileAddCreate<K, V, KeyHash, KeyEqual>::runFiles() const {
+        static const std::unordered_map<std::string, File> none;
+        if (filesVariable.empty()) {
+            return files;
+        }
+        const auto* found = this->runVariables == nullptr ? nullptr
+            : this->runVariables->template find<std::unordered_map<std::string, File>>(filesVariable);
+        return found == nullptr ? none : *found;
+    }
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
@@ -47,8 +61,9 @@ namespace AGRemapCore {
             FileAddCreate<K, V, KeyHash, KeyEqual>::buildSection(const std::string& sectionName, const std::string& modName) {
         (void)modName;
 
-        auto found = files.find(sectionName);
-        if (found == files.end()) {
+        const auto& made = runFiles();
+        auto found = made.find(sectionName);
+        if (found == made.end()) {
             return nullptr;
         }
 
@@ -76,12 +91,13 @@ namespace AGRemapCore {
         (void)fixedPath;
         (void)modName;
 
-        for (const auto& entry : files) {
+        for (const auto& entry : runFiles()) {
             if (entry.second.file != srcPath) {
                 continue;
             }
 
             auto resource = std::make_unique<RemapFileAddResource>(ctx.iniFolder(), srcPath, entry.second.bytes, resType);
+            resource->makeBytes = entry.second.makeBytes;
             resource->logger = ctx.logger();
             ctx.storeResource(fileKey, std::move(resource));
             return;
@@ -107,6 +123,18 @@ namespace AGRemapCore {
 
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
+    const std::unordered_map<std::string, std::vector<std::uint8_t>>& FileRefAdd<K, V, KeyHash, KeyEqual>::runFiles() const {
+        static const std::unordered_map<std::string, std::vector<std::uint8_t>> none;
+        if (filesVariable.empty()) {
+            return files;
+        }
+        const auto* found = this->runVariables == nullptr ? nullptr
+            : this->runVariables->template find<std::unordered_map<std::string, std::vector<std::uint8_t>>>(filesVariable);
+        return found == nullptr ? none : *found;
+    }
+
+
+    template <typename K, typename V, typename KeyHash, typename KeyEqual>
     std::optional<std::string> FileRefAdd<K, V, KeyHash, KeyEqual>::getFixResourceName(const std::string& resource,
                                                                                         const std::string& modName) const {
         (void)resource;
@@ -124,8 +152,9 @@ namespace AGRemapCore {
 
         for (const auto& entry : collectedSections) {
             const std::string& file = entry.second;
-            auto found = files.find(file);
-            if (found == files.end() || (resourceFilter && !resourceFilter(file, file))) {
+            const auto& made = runFiles();
+            auto found = made.find(file);
+            if (found == made.end() || (resourceFilter && !resourceFilter(file, file))) {
                 continue;
             }
 

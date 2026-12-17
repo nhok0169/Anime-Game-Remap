@@ -57,7 +57,22 @@ namespace AGRemapCore {
          the textures it depends on
          @endrst
          */
-        BottomCover
+        BottomCover,
+
+        /**
+         * @brief
+         @rst
+         Like :cpp:enumerator:`FillMissing`, after first giving an ``else`` to every ``if`` chain that has none and
+         sets the register in one of its branches -- so the path through none of the branches gets the register too
+         :raw-html:`<br />` :raw-html:`<br />`
+
+         The mode for a default that holds only where the `section`_'s own bindings do not: a merged master whose
+         variant has no copy of a component (``if $swapvar == 0 ... endif``, no ``else``) gets the default in that
+         variant alone. A cover cannot do it -- it puts the register at the top of the root, under no condition, where
+         a :cpp:class:`ResGroupCollect` sees it beside every branch's own binding
+         @endrst
+         */
+        FillMissingElse
     };
 }
 

@@ -18,9 +18,14 @@
 
 namespace AGRemapCore {
 
+    const std::vector<std::string>& IfPredTokenizer::shaderOperands() {
+        static const std::vector<std::string> operands = {"vs", "ps", "cs", "ds", "gs", "hs"};
+        return operands;
+    }
+
     namespace {
         std::unordered_map<std::string, std::string> buildTokens() {
-            return {
+            std::unordered_map<std::string, std::string> tokens = {
                 {"id", "ID"},
                 {"integer", "INT"},
                 {"float", "FLOAT"},
@@ -43,10 +48,16 @@ namespace AGRemapCore {
                 {" ", "SPACE"},
                 {"\t", "TAB"},
             };
+            for (const std::string& operand : IfPredTokenizer::shaderOperands()) {
+                tokens[operand] = "ID";
+            }
+            return tokens;
         }
 
         std::unordered_set<std::string> buildKeywordTokenIds() {
-            return {"null", "+", "-", "*", "/", "(", ")", "==", "!=", "<", ">", "<=", ">=", "&&", "||", "!", " ", "\t"};
+            std::unordered_set<std::string> ids = {"null", "+", "-", "*", "/", "(", ")", "==", "!=", "<", ">", "<=", ">=", "&&", "||", "!", " ", "\t"};
+            ids.insert(IfPredTokenizer::shaderOperands().begin(), IfPredTokenizer::shaderOperands().end());
+            return ids;
         }
 
         std::unordered_set<std::string> buildFilteredTokenIds() {

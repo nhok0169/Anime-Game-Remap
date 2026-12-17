@@ -41,7 +41,7 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      This is what lets :cpp:func:`IniParseBuilder::defaultFactory` build a real
-     :cpp:class:`GIMIParser` rather than the do-nothing :cpp:class:`BaseIniParser`
+     :cpp:class:`MigotoParser` rather than the do-nothing :cpp:class:`BaseIniParser`
 
      :raw-html:`<br />`
 
@@ -91,6 +91,21 @@ namespace AGRemapCore {
              * @brief The .ini file this wraps, or ``nullptr``
              */
             IniFile* getIniFile() const;
+
+            /**
+             * @brief
+             @rst
+             The files linked to ``iniFile`` (:cpp:func:`IniFile::linkedInis`), each with its `sections`_ read -- what
+             #linkedInis gives, for any implementation holding an :cpp:class:`IniFile`
+             @endrst
+             *
+             * @param iniFile The file, or ``nullptr`` for none
+             *
+             * @return The linked files
+             */
+            static std::vector<LinkedIni> linkedInisOf(IniFile* iniFile);
+
+            std::vector<LinkedIni> linkedInis() const override;
 
             /**
              * @brief Which mod type this is parsing for -- see the constructor

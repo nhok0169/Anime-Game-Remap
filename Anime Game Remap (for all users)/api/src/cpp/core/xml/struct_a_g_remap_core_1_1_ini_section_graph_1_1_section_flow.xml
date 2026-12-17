@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::IniSectionGraph::SectionFlow</compoundname>
+    <includes refid="_ini_section_graph_8h" local="no">IniSectionGraph.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a172e644bae2c8861a27b3653e6eca505" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> *, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt; &gt;</type>
+        <definition>std::unordered_map&lt;ContentPart*, std::vector&lt;ContentPart*&gt; &gt; AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;::SectionFlow::predecessors</definition>
+        <argsstring></argsstring>
+        <name>predecessors</name>
+        <qualifiedname>AGRemapCore::IniSectionGraph::SectionFlow::predecessors</qualifiedname>
+        <briefdescription>
+<para>Each <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref>&apos;s predecessors in the <computeroutput>section</computeroutput>_ (<ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ae318ad46a646363dccba06a8c0e26044" kindref="member">computeSectionPredecessors</ref>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="368" column="36" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="368" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a2ef42e6394f9a63ab18b69dc6fdc7d02" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt;</type>
+        <definition>std::vector&lt;ContentPart*&gt; AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;::SectionFlow::entries</definition>
+        <argsstring></argsstring>
+        <name>entries</name>
+        <qualifiedname>AGRemapCore::IniSectionGraph::SectionFlow::entries</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The parts a path can run FIRST: those with no predecessor, and those reached from the start by
+skipping an ``if`` with no ``else`` (the part after a leading ``if``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="377" column="29" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="377" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a95e49d6b5620181119b2b20f532c8528" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt;</type>
+        <definition>std::vector&lt;ContentPart*&gt; AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;::SectionFlow::ends</definition>
+        <argsstring></argsstring>
+        <name>ends</name>
+        <qualifiedname>AGRemapCore::IniSectionGraph::SectionFlow::ends</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The parts a path can run LAST: the last part, or, where the `section`_ ends with an ``if``, the last
+part of each of its branches -- and, where that ``if`` has no ``else``, the parts it can be skipped
+from
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="387" column="29" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="387" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a7f7ea51e34fbcd928b279af96619f331" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;::SectionFlow::passThrough</definition>
+        <argsstring></argsstring>
+        <name>passThrough</name>
+        <qualifiedname>AGRemapCore::IniSectionGraph::SectionFlow::passThrough</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Whether a path can run no <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> at all (the <computeroutput>section</computeroutput>_ is only <computeroutput>if</computeroutput> blocks that can all be skipped). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="390" column="22" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="390" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>How control moves through one <computeroutput>section</computeroutput>_ alone: <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ae318ad46a646363dccba06a8c0e26044" kindref="member">computeSectionPredecessors</ref> plus where it starts and ends. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/IniSectionGraph.h" line="366" column="13" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="366" bodyend="391"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a95e49d6b5620181119b2b20f532c8528" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph::SectionFlow</scope><name>ends</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a2ef42e6394f9a63ab18b69dc6fdc7d02" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph::SectionFlow</scope><name>entries</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a7f7ea51e34fbcd928b279af96619f331" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph::SectionFlow</scope><name>passThrough</name></member>
+      <member refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a172e644bae2c8861a27b3653e6eca505" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph::SectionFlow</scope><name>predecessors</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

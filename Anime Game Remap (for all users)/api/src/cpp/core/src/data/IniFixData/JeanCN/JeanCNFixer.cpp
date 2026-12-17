@@ -19,142 +19,126 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMICharFixer.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
 #include "AGRemapCore/data/IniFixData/JeanShading.h"
 
 
 namespace AGRemapCore {
 
     IniFixBuilder::Factory IniFixBuilderFuncs::jeanCN5_5ToJeanSea() {
+        using S = GIMIClassicFixer;
         // THE 5.5 FIX for JeanCN -> JeanSea, verified only against the old script at
         // --version 5.5 --fromVersion 5.5 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
-
         // jeanCN5_5 names the head explicitly where jean5_5 omits it, but for a SPLIT that is
         // the same thing -- one generated file, so an omitted object passes through once.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
 
-        config.objNewRegVals = {{"dress", {{"ib", "null"}}}};
-        config.texEdits = {{"body", "ps-t1", "ShadeLightMap", &JeanShading::liftLowAlpha}};
-
+        t.texEdits.push_back({"body", "ps-t1", "ShadeLightMap", &JeanShading::liftLowAlpha});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_body_lightmap", IniKeywords::This, "ShadeLightMap", &JeanShading::liftLowAlpha});
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}},
+                     {"dress", std::vector<std::string>{}}};
+        t.newVals = {{"dress", {{"ib", "null"}}}};
         // ---- what this row does with the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
-
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::jeanCN5_5ToJean() {
+        using S = GIMIClassicFixer;
         // THE 5.5 FIX for JeanCN -> Jean, verified only against the old script at
         // --version 5.5 --fromVersion 5.5 -- the game cannot be rolled back to play it.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body"});
 
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}}};
         // The mirror of jean5_5ToJeanCN: a plain one-to-one remap.
 
         // ---- what this row does with the 6.1-era defaults ----
-        config.swapFaceRegs = false;
-        config.removeSrcFixCalls = false;
-
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::jeanCN4_0ToJean() {
+        using S = GIMIClassicFixer;
         // THE 4.0 FIX for JeanCN -> Jean. Kept for the historical record: the game cannot be
         // rolled back, so an A/B against the old script at --version 4.0 --fromVersion 4.0 is
         // the whole of its verification.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body"});
 
+        // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
+        // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
+        // on would delete the modder's call with nothing putting it back.
+        // (the mod's own fix calls are kept)
+        // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
+        // for its target, including with an empty list, and it is keyed by TARGET -- a
+        // split's second copy is its own target and needs its own entry.
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}}};
         // The mirror of jean4_0ToJeanCN: a plain one-to-one remap.
 
         // ---- the three 6.1-era defaults this row predates ----
         //
         // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
-        // still belongs on faceDiffuseReg.
-        config.swapFaceRegs = false;
-
-        // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
-        // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
-        // on would delete the modder's call with nothing putting it back.
-        config.removeSrcFixCalls = false;
-
-        // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
-        // for its target, including with an empty list, and it is keyed by TARGET -- a
-        // split's second copy is its own target and needs its own entry.
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        // still belongs on GIMIFixer::faceLightMapReg (ps-t0), where a 6.x face binds its light map.
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::jeanCN4_0ToJeanSea() {
+        using S = GIMIClassicFixer;
         // THE 4.0 FIX for JeanCN -> JeanSea. Kept for the historical record: the game cannot be
         // rolled back, so an A/B against the old script at --version 4.0 --fromVersion 4.0 is
         // the whole of its verification.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
-
         // The mirror of jean4_0ToJeanSea.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
-
-        // ---- the three 6.1-era defaults this row predates ----
-        //
-        // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
-        // still belongs on faceDiffuseReg.
-        config.swapFaceRegs = false;
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
 
         // Nothing in this row's pure-Python body removes the mod's own ORFix/NNFix calls, and
         // nothing re-issues them, so both halves of that machinery stay off. Leaving the removal
         // on would delete the modder's call with nothing putting it back.
-        config.removeSrcFixCalls = false;
-
+        // (the mod's own fix calls are kept)
         // ...and the default NNFix re-issue. An objFixCalls entry REPLACES the default
         // for its target, including with an empty list, and it is keyed by TARGET -- a
         // split's second copy is its own target and needs its own entry.
-        config.objFixCalls = {{"head", std::vector<std::string>{}},
-                              {"body", std::vector<std::string>{}},
-                              {"dress", std::vector<std::string>{}}};
-
-        return makeGIMICharFixer(std::move(config));
+        t.fixCalls = {{"head", std::vector<std::string>{}},
+                     {"body", std::vector<std::string>{}},
+                     {"dress", std::vector<std::string>{}}};
+        // ---- the three 6.1-era defaults this row predates ----
+        //
+        // The face register swap corrects something GI 6.x did to the shader; at 4.0 the diffuse
+        // still belongs on GIMIFixer::faceLightMapReg (ps-t0), where a 6.x face binds its light map.
+        // (no face swap)
+        return TemplateFixer::withList(S::fixer(t), S::without({"removeFixCalls", "moveDrawIndexed", "faceSwap"}));
     }
 
     IniFixBuilder::Factory IniFixBuilderFuncs::jeanCN6_1ToJean() {
-        // The ordinary CN-skin remap -- a genuinely different model, so see makeGIMICharFixer for
+        using S = GIMIClassicFixer;
+        // The ordinary CN-skin remap -- a genuinely different model, so see GIMISteps for
         // what that shape does. Nothing here is JeanCN-specific beyond her drawn objects.
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
+        S::Table t{};
+        t.splits = S::oneToOne({"head", "body"});
 
         // moveDrawIndexed stays false: the pure-Python row for JeanCN carries none of the Ib*
         // entries Amber's does.
-
-        return makeGIMICharFixer(std::move(config));
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 
     IniFixBuilder::Factory IniFixBuilderFuncs::jeanCN6_1ToJeanSea() {
-        GIMICharFixerConfig config{};
-        config.drawnObjs = {"head", "body"};
-
+        using S = GIMIClassicFixer;
         // THE SPLIT. JeanSea's cape is a 'dress' object JeanCN has no geometry for at all, so JeanCN's
         // body graph is emitted twice -- once carrying JeanSea's body index (7662) and once her
         // dress index (52542), both under JeanSea's own ib hash.
         //
         // 'head' is listed even though it maps to itself: objSplits is all-or-nothing, and an
         // object left out of it is dropped from the remap entirely.
-        config.objSplits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
-
-        // The dress copy inherited JeanCN's body 'ib', which is not its own. The pure-Python row
-        // writes "null" over it and so does this.
-        config.objNewRegVals = {{"dress", {{IniKeywords::Ib, "null"}}}};
+        S::Table t{};
+        t.splits = {{"head", {"head"}}, {"body", {"body", "dress"}}};
 
         // The body's lightmap, shaded so JeanSea's cape does not read as a hard edge against the
         // body underneath it. Deliberately NOT applied to the dress copy: the pure-Python original
@@ -164,9 +148,13 @@ namespace AGRemapCore {
         // (Testing/Integration Tester/.../expected_fullFix_someFix/multiFix/select/Jean/), where
         // the body section points at ...ShadeLightMapJeanSeaRemapTex0 and the dress section at the
         // original ...BodyLightMap.
-        config.texEdits = {{"body", "ps-t1", "ShadeLightMap", &JeanShading::liftLowAlpha}};
-
-        return makeGIMICharFixer(std::move(config));
+        t.texEdits.push_back({"body", "ps-t1", "ShadeLightMap", &JeanShading::liftLowAlpha});
+        // ... and the same edits on a recolour of those textures (`hash = <her texture>` / `this = ...`)
+        t.texEdits.push_back({"tex_body_lightmap", IniKeywords::This, "ShadeLightMap", &JeanShading::liftLowAlpha});
+        // The dress copy inherited JeanCN's body 'ib', which is not its own. The pure-Python row
+        // writes "null" over it and so does this.
+        t.newVals = {{"dress", {{IniKeywords::Ib, "null"}}}};
+        return TemplateFixer::withList(S::fixer(t), S::without({"moveDrawIndexed"}));
     }
 
 

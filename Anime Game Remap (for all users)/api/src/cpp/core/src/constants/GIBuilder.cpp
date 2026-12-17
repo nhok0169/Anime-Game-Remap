@@ -44,7 +44,7 @@ namespace AGRemapCore {
          * This is the *version-dependent* flavour, built over IniParseBuilderData's table -- the
          * C++ counterpart to the original passing "ModDataAssets.IniParseBuilderArgs.value". Every
          * generator in that table is still a stub returning a plain BaseIniParser (no concrete C++
-         * GIMIParser/GIMIObjParser exists yet), so today every row resolves to the same thing; the
+         * MigotoParser/GIMIObjParser exists yet), so today every row resolves to the same thing; the
          * version *selection* around them is real, and filling a stub in immediately takes effect
          * for the mod types whose rows point at it.
          *

@@ -11,6 +11,7 @@
 
 #include "AGRemapCore/model/iniresources/VGMergeGroupResource.h"
 
+#include <algorithm>
 #include <array>
 #include <cstring>
 #include <filesystem>
@@ -21,6 +22,8 @@
 #include "AGRemapCore/model/files/BinaryFile.h"
 #include "AGRemapCore/model/files/BlendFile.h"
 #include "AGRemapCore/model/files/IbFile.h"
+#include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/tools/StringTools.h"
 #include "AGRemapCore/tools/files/FileService.h"
 #include "AGRemapCore/view/BaseLogger.h"
 
@@ -48,6 +51,95 @@ namespace AGRemapCore {
     }
 
 
+    long long VGMergeGroupConfig::indexCountOf(const std::string& path) const {
+        if (path.empty()) {
+            return 0;
+        }
+
+        // The DECLARED width -- see ibBytesPerIndex.
+        auto width = ibBytesPerIndex.find(path);
+        const std::size_t bytes = (width == ibBytesPerIndex.end() || width->second == 0) ? 4 : width->second;
+        const long long measured = static_cast<long long>(FileService::fileSize(path).value_or(0) / bytes);
+        if (measured > 0) {
+            return measured;
+        }
+
+        auto known = indexCounts.find(path);
+        return (known == indexCounts.end()) ? 0 : known->second;
+    }
+
+
+    std::vector<VGMergeDraw> VGMergeGroupConfig::drawsOf(const VGMergeObject& object) const {
+        std::vector<VGMergeDraw> draws;
+        long long start = 0;
+        for (const auto& [component, path] : object.members) {
+            if (path.empty()) {
+                continue;
+            }
+
+            const long long count = indexCountOf(path);
+            if (count <= 0) {
+                return {};
+            }
+
+            draws.push_back({component, path, count, start});
+            start += count;
+        }
+        return draws;
+    }
+
+
+    void VGMergeGroupConfig::addMember(const std::string& component, const IniResource& resource) {
+        if (resource.srcPath.empty()) {
+            return;
+        }
+
+        if (resource.type == IbType) {
+            const bool known = std::any_of(objects.begin(), objects.end(), [&resource](const VGMergeObject& object) {
+                return samePath(object.srcPath, resource.srcPath); });
+            if (!known) {
+                VGMergeObject object;
+                object.srcPath = resource.srcPath;
+                object.members = {{component, resource.srcPath}};
+                objects.push_back(std::move(object));
+            }
+            if (ibBytesPerIndex.count(resource.srcPath) == 0 && IbFile::bytesPerIndexOf(resource.keys) == 2) {
+                ibBytesPerIndex[resource.srcPath] = 2;
+            }
+            return;
+        }
+
+        for (VGMergeComponentFiles& files : components) {
+            if (files.spec.name != component) {
+                continue;
+            }
+            std::string* path = resource.type == BlendType ? &files.blendPath : resource.type == PositionType ? &files.positionPath
+                : resource.type == TexcoordType ? &files.texcoordPath : nullptr;
+            if (path != nullptr && path->empty()) {
+                *path = resource.srcPath;
+            }
+            return;
+        }
+    }
+
+
+    long long VGMergeGroupConfig::vertexCount() const {
+        long long total = 0;
+        for (const VGMergeComponentFiles& files : components) {
+            if (files.blendPath.empty()) {
+                continue;
+            }
+            if (FileService::fileSize(files.blendPath).value_or(0) > 0) {
+                BlendFile blendFile(files.blendPath);
+                total += static_cast<long long>(VGComponentSplit::readBlend(blendFile).first.size());
+            } else {
+                total += files.vertexCount;
+            }
+        }
+        return total;
+    }
+
+
     bool fixVGMergeGroup(IniGroupedResource& group, const VGMergeGroupConfig& config, BaseLogger* logger) {
         IniFixResource* blend = nullptr;
         IniFixResource* position = nullptr;
@@ -55,8 +147,9 @@ namespace AGRemapCore {
         std::vector<IniFixResource*> ibs;
 
         for (IniResource* member : group.memberResources()) {
+            // only a member the fix writes: one a collect gathered as an input (no fixed path) is read, not written
             auto* fixResource = dynamic_cast<IniFixResource*>(member);
-            if (fixResource == nullptr) {
+            if (fixResource == nullptr || fixResource->fixedPath.empty()) {
                 continue;
             }
             if (member->type == BlendType) {
@@ -73,14 +166,18 @@ namespace AGRemapCore {
         if (blend == nullptr) {
             throw std::invalid_argument("the group '" + group.name + "' has no Blend.buf member to merge into");
         }
-        if (config.components.empty()) {
+        // a component with no Blend.buf in this state of the mod is merged without
+        if (std::none_of(config.components.begin(), config.components.end(), [](const VGMergeComponentFiles& files) {
+                return !files.blendPath.empty(); })) {
             throw std::invalid_argument("the group '" + group.name + "' was given no components to merge");
         }
 
         if (logger != nullptr) {
             std::string names;
             for (const VGMergeComponentFiles& component : config.components) {
-                names += (names.empty() ? "" : ", ") + component.spec.name;
+                if (!component.blendPath.empty()) {
+                    names += (names.empty() ? "" : ", ") + component.spec.name;
+                }
             }
             logger->log("Merging the " + names + " buffers of "
                         + FileService::pathToStr(FileService::strToPath(blend->srcPath).filename()) + "...");
@@ -89,6 +186,9 @@ namespace AGRemapCore {
         std::vector<VGComponentMerge::Component> components;
         components.reserve(config.components.size());
         for (const VGMergeComponentFiles& files : config.components) {
+            if (files.blendPath.empty()) {
+                continue;
+            }
             VGComponentMerge::Component component;
             component.spec = files.spec;
 

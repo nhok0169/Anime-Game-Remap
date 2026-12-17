@@ -20,7 +20,10 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniFixBuilderData.h"
-#include "AGRemapCore/data/IniFixData/GIMIComponentFixer.h"
+#include "AGRemapCore/constants/IniComments.h"
+#include "AGRemapCore/data/IniFixData/GIMIClassicFixer.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/CoolGlowFilter.h"
+#include "AGRemapCore/model/buffers/VGComponentSplit.h"
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/MaterialBandRemapFilter.h"
@@ -41,40 +44,11 @@ namespace AGRemapCore {
         const int HeadDiffuseAlpha = 1;
 
 
-        // ---- a GLOW painted in a COOL colour ----
+        // ---- a GLOW painted in a COOL colour: CoolGlowFilter, at its defaults ----
         //
         // LumineFixer.cpp's edit, the same constants: the skin's body shader multiplies every glow (diffuse alpha 255) by
         // a warm gold of its own, so a cool glow loses its alpha and keeps its brightness baked into its colour. His own
         // glow pixels are near-white (36 of 18484 are cleared), which the gold tint barely moves.
-        const int CoolGlowBrightness = 60;
-        const int CoolGlowDarkFloor = 10;           // a darker texel is black, whatever its hue
-        const int CoolGlowDarkMargin = 12;          // a dark texel this much bluer than red AND green is a cool glow
-        const double CoolGlowGain = 2.2;            // in double, as the prototype computes it
-        const double CoolGlowGainFull = 64.0;       // texels this dark (max RGB) take the whole gain...
-        const double CoolGlowGainTop = 192.0;       // ...and this bright, none of it
-
-        void clearCoolGlow(TextureFile& texFile) {
-            std::vector<std::uint8_t> pixels = texFile.getPixels();
-            for (std::size_t i = 0; i + 3 < pixels.size(); i += 4) {
-                const int red = pixels[i], green = pixels[i + 1], blue = pixels[i + 2];
-                const int peak = std::max({red, green, blue});
-                const bool bright = peak > CoolGlowBrightness && blue > red;
-                const bool darkBlue = peak > CoolGlowDarkFloor && blue >= red + CoolGlowDarkMargin && blue >= green + CoolGlowDarkMargin;
-                if (pixels[i + 3] <= 200 || !(bright || darkBlue)) {
-                    continue;
-                }
-
-                pixels[i + 3] = 0;
-                const double taper = std::clamp((CoolGlowGainTop - peak) / (CoolGlowGainTop - CoolGlowGainFull), 0.0, 1.0);
-                const double gain = 1.0 + (CoolGlowGain - 1.0) * taper;
-                for (std::size_t c = 0; c < 3; ++c) {
-                    pixels[i + c] = static_cast<std::uint8_t>(std::min(255.0, pixels[i + c] * gain + 0.5));
-                }
-            }
-            const int width = texFile.getWidth();
-            const int height = texFile.getHeight();
-            texFile.setPixels(std::move(pixels), width, height);
-        }
 
 
         // ---- a light map band BETWEEN his pale cloth and the skin's gold (2026-10-24) ----
@@ -118,45 +92,32 @@ namespace AGRemapCore {
         }
 
 
-        GIMIComponentFixerConfig aetherHeavenConfig() {
+        GIMIClassicFixer::Table aetherHeavenTable() {
             // Remapped onto AetherHeaven ("As Heaven and Earth Are Made Anew", 6.3) -- a skin of THREE components, the
             // LumineHeaven shape, and Aether is Lumine with one object fewer (no dress). Every value was read off the
             // prototype (Tools/Misc/Prototypes/aetherHeavenFix.py), checked in game on his identity mod and all ten of
             // his mods (restored copies of the ones whose own outfit renders green on current GIMI), and off the two
             // frame dumps.
-            GIMIComponentFixerConfig config{};
-            config.targetSkin = ModTypeIdTools::getName(ModTypeId::AetherHeaven);
-            config.drawnObjs = {"head", "body"};
+            GIMIClassicFixer::Table table{};
+            table.splitObjs = {"head", "body"};
 
-            // PLAIN, always: he has no normal map on any object, and an older GIMI mod's MetalMap / ShadowRamp at
-            // ps-t2 / ps-t3 reads as a normal-map layout to Detect (Lumine's kimono went vivid green).
-            config.sourceLayout = GIMIComponentFixerConfig::SourceLayout::Plain;
-
-            // ...and each binding read by its resource NAME, where the names can be believed.
-            config.texRegsByName = true;
-
-            // Both characters read the face diffuse at ps-t1 (GI 6.x). Only a copy of the face would be swapped, and
-            // there is none -- see Component::face below.
-            config.faceSwapOnlyFromDiffuseReg = true;
-
-            // A mod toggling variants of one object on an if / else if chain with no else draws EVERY variant at once
-            // under the template's drawindexed = auto (Yaoyao2's lesson).
-            config.fillDrawOnlyWhenUndrawn = true;
+            // His sections are plain (he has no normal map on any object); an older GIMI mod's MetalMap / ShadowRamp at
+            // ps-t2 / ps-t3 says nothing of the layout (TexRegLayout::read).
 
             // The main mesh. Its component name is EMPTY -- its files are AetherHeavenHead.ib,
             // AetherHeavenPosition.buf -- and only its fix-target id carries a name. His head (hair, the face skin it
             // holds) through the Head slot; his body (with its cape and scarf) through the Body slot.
-            GIMIComponentFixerConfig::Component main{};
-            main.name = "";
+            GIMIClassicFixer::SplitComponent main{};
+            main.name = "Main";
+            main.vgComponent = "";
             main.modTypeName = ModTypeIdTools::getName(ModTypeId::AetherHeavenMain);
             main.slot = "Head";
-            main.slotIndex = HeadSlot;
-            main.objSlotIndices = {{"body", BodySlot}};
-            main.slotIndices = {HeadSlot, BodySlot};
+            main.index = HeadSlot;
+            main.objSlots = {{"body", {"Head", BodySlot}}};
             main.negativeIndex = false;
             main.normalMap = true;
             main.texcoordStride = 12;       // AetherHeavenTexcoord.buf: 317052 / 26421
-            main.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            main.registers = {"ps-t0", "ps-t1", "ps-t2"};
 
             // His back cape, link for link, SHARED between the skin's back coat chain (50%) and its upper torso (50)
             // (three in-game rounds, 2026-10-25). On the chain alone his cape's two panels closed over the split
@@ -200,17 +161,16 @@ namespace AGRemapCore {
             main.innerOutlineObjs = {"body"};
 
             // The Bang: one slot, on the normal-map layout with the Head's textures. His side locks and ahoge land here.
-            GIMIComponentFixerConfig::Component bang{};
+            GIMIClassicFixer::SplitComponent bang{};
             bang.name = "Bang";
             bang.modTypeName = ModTypeIdTools::getName(ModTypeId::AetherHeavenBang);
             bang.slot = "A";
-            bang.slotIndex = "0";
-            bang.slotIndices = {"0"};
+            bang.index = "0";
             bang.negativeIndex = false;
             bang.normalMap = true;
             bang.face = false;
             bang.texcoordStride = 12;       // AetherHeavenBangTexcoord.buf: 38316 / 3193
-            bang.slotRegisters = {"ps-t0", "ps-t1", "ps-t2"};
+            bang.registers = {"ps-t0", "ps-t1", "ps-t2"};
 
             // ...and where his side locks blend into his head, the scalp is a HARD switch between two components: 28
             // vertices sit at one point in both buffers, on the main mesh's head (4) on one side and the Bang's lock
@@ -223,72 +183,53 @@ namespace AGRemapCore {
 
             // His eyes (vertex groups 0 / 1) are in his HEAD object, and go to the MAIN mesh's head (VGRemapData): the
             // skin's Eye shader (the PLAIN 95aa6cdb) draws an elemental eye's glowing iris white. The Eye's row is empty,
-            // so this fixer draws nothing of his and hides the skin's own eye; it stays configured for that hide, and the
-            // TexFx guards it owns.
-            GIMIComponentFixerConfig::Component eye{};
+            // so nothing of his lands on it and the skin's own eye is hidden (the list's `hidden`).
+            GIMIClassicFixer::SplitComponent eye{};
             eye.name = "Eye";
             eye.modTypeName = ModTypeIdTools::getName(ModTypeId::AetherHeavenEye);
             eye.slot = "A";
-            eye.slotIndex = "0";
-            eye.slotIndices = {"0"};
+            eye.index = "0";
             eye.negativeIndex = false;
             eye.normalMap = false;
             eye.face = false;
             eye.texcoordStride = 12;        // AetherHeavenEyeTexcoord.buf: 4800 / 400
-            eye.slotRegisters = {"ps-t0", "ps-t1"};
-            eye.offsetOnlyWithGameFace = true;
-
-            // The Eye LAST: it owns the hidden components and the TexFx guards, so it has to be the last fixer to
-            // run -- the same order as the rows in IniFixBuilderData.
-            config.components = {main, bang, eye};
-
-            // Every component receives a forward vertex-group row, so none is hidden by request.
-            config.hiddenComponents = {};
-            config.unremappedSlots = {};
+            eye.registers = {"ps-t0", "ps-t1"};
 
             // The skin draws its OWN face and head-upper meshes: a mod hiding his by hash (a mask, a custom face)
             // hides the skin's too.
-            config.sideMeshes = {"ib_face", "ib_headupper"};
+            table.sideMeshes = {"ib_face", "ib_headupper"};
 
-            config.diffuseEdits = {{"head", &alphaOne}, {"body", &clearCoolGlow}};
-            config.lightMapEdit = MaterialBandRemapFilter::lightMapEdit(BetweenBands);
-            config.lightMapObjs = {"head", "body"};
-            // the band moves read the diffuse: a hair colour key swapping only the diffuse gets its own light map
-            // (Aether5's grey hair kept the blonde's warm bands, forward epoch 9)
-            config.lightMapPerDiffuse = true;
-            config.compressTextures = false;
+            // saved uncompressed: the alpha an edit writes is read as a code (a glow on her body shader), which BC7 moves
+            table.diffuseEditsCompressed = false;
 
-            return config;
+            // A mod toggling variants of one object on an if / else if chain with no else would draw EVERY variant at once
+            // under a drawindexed = auto added wherever a path lacks one (Yaoyao2's lesson), and a section drawing through a
+            // called CustomShader would draw twice
+            table.splitDrawOnlyWhenUndrawn = true;
+            table.diffuseEdits = {{"head", {&alphaOne}}, {"body", {CoolGlowFilter{}}}};
+            table.bands = BetweenBands;
+            table.bandObjs = {"head", "body"};
+
+            // Master read every section of this source as the PLAIN layout (GIMIComponentFixerConfig::SourceLayout::Plain):
+            // an older export binds a metal map or a shadow ramp at ps-t2 / ps-t3, which says nothing of the layout
+            table.splitUnreadSaysNothing = true;
+            table.splitInto = {main, bang, eye};
+            table.splitTexcoordLine = [](const ByteVec& line) {
+                return VGComponentSplit::fitTexcoordLine(line, 0, true, true);
+            };
+            table.hiddenObjs = {};
+            table.copyPreamble = IniComments::GIMIObjMergerPreamble;
+            return table;
         }
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::aetherHeavenMain6_3() {
-        return makeGIMIComponentFixer(aetherHeavenConfig(), "");
+    IniFixBuilder::Factory IniFixBuilderFuncs::aetherHeaven6_3() {
+        return GIMIClassicFixer::fixer(aetherHeavenTable());
     }
 
 
-    IniFixBuilder::Factory IniFixBuilderFuncs::aetherHeavenBang6_3() {
-        return makeGIMIComponentFixer(aetherHeavenConfig(), "Bang");
-    }
-
-
-    IniFixBuilder::Factory IniFixBuilderFuncs::aetherHeavenEye6_3() {
-        return makeGIMIComponentFixer(aetherHeavenConfig(), "Eye");
-    }
-
-
-    IniFixBuilder::Factory AetherFixer::main6_3() {
-        return IniFixBuilderFuncs::aetherHeavenMain6_3();
-    }
-
-
-    IniFixBuilder::Factory AetherFixer::bang6_3() {
-        return IniFixBuilderFuncs::aetherHeavenBang6_3();
-    }
-
-
-    IniFixBuilder::Factory AetherFixer::eye6_3() {
-        return IniFixBuilderFuncs::aetherHeavenEye6_3();
+    IniFixBuilder::Factory AetherFixer::aetherHeaven6_3() {
+        return IniFixBuilderFuncs::aetherHeaven6_3();
     }
 }

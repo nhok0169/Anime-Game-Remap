@@ -52,6 +52,30 @@ class GraphCreateTest(BaseUnitTest):
         self.assertIn(("comp", "a"), group.graphs)
         self.assertIn(("comp", "b"), group.graphs)
 
+    def test_edit_aCallableGraph_isAskedWhenTheEditRuns(self):
+        # a graph that only exists by the time the edit runs: the callable is asked then, not at construction
+        made = []
+        def graphOf():
+            made.append(self._makeGraph("late"))
+            return made[-1]
+
+        edit = FRB.GraphCreate((0, "comp", "late"), graphOf)
+        self.assertEqual(made, [])
+
+        group = FRB.IniGraphGroup({("comp", "a"): self._makeGraph("a")})
+        edit.edit([group], None)
+        self.assertEqual(len(made), 1)
+        self.assertIn(("comp", "late"), group.graphs)
+        self.assertIsNot(group.graphs[("comp", "late")], made[0])
+
+    def test_edit_aCallableGivingNone_isANoOp(self):
+        group = FRB.IniGraphGroup({("comp", "a"): self._makeGraph("a")})
+        graphGroups = [group]
+        FRB.GraphCreate((0, "comp", "b"), lambda: None).edit(graphGroups, None)
+
+        self.assertEqual(list(group.graphs), [("comp", "a")])
+        self.assertEqual(len(graphGroups), 1)
+
     def test_edit_existingGroup_doesNotAppendAnotherGroup(self):
         # The group count is the half of "appends EXACTLY the one group the index asks for" that the
         # other tests miss: a condition that inserts whenever the index is in range still adds the
@@ -80,6 +104,45 @@ class GraphCreateTest(BaseUnitTest):
 
         self.assertEqual(len(graphGroups), 2)
         self.assertIn(("comp", "a"), graphGroups[1].graphs)
+
+    def test_edit_plainSections_aGraphOfThemInTheIdsGroup(self):
+        graphGroups = [FRB.IniGraphGroup({}), FRB.IniGraphGroup({})]
+        edit = FRB.GraphCreate((1, "comp", "a"), plainSections = [("S", [("hash", "h"), ("match_first_index", "0")]), ("S", [("x", "1")])])
+        edit.edit(graphGroups, None)
+
+        self.assertNotIn(("comp", "a"), graphGroups[0].graphs)
+        graph = graphGroups[1].graphs[("comp", "a")]
+        self.assertEqual(list(graph.sections), ["S"])                     # a name given twice is written once, the first
+        self.assertEqual(graph.sections["S"].parts[0].entries(), [("hash", "h"), ("match_first_index", "0")])
+
+    def test_edit_plainSections_append_addsToTheGraphThere(self):
+        graphGroups = [FRB.IniGraphGroup({})]
+        FRB.GraphCreate((0, "comp", "a"), plainSections = [("S", [("x", "1")])]).edit(graphGroups, None)
+        FRB.GraphCreate((0, "comp", "a"), plainSections = [("T", [("y", "2")]), ("S", [("z", "3")])], append = True).edit(graphGroups, None)
+
+        graph = graphGroups[0].graphs[("comp", "a")]
+        self.assertEqual(set(graph.sections), {"S", "T"})                 # a name it has stays its own
+        self.assertEqual(graph.targetSectionNames, ["S", "T"])            # the graph's own first (sections is a hash map: no order)
+        self.assertEqual(graph.sections["S"].parts[0].entries(), [("x", "1")])
+
+    def test_edit_plainSections_noAppend_replacesTheGraphThere(self):
+        graphGroups = [FRB.IniGraphGroup({})]
+        FRB.GraphCreate((0, "comp", "a"), plainSections = [("S", [("x", "1")])]).edit(graphGroups, None)
+        FRB.GraphCreate((0, "comp", "a"), plainSections = [("T", [("y", "2")])]).edit(graphGroups, None)
+        self.assertEqual(list(graphGroups[0].graphs[("comp", "a")].sections), ["T"])
+
+    def test_edit_plainSections_aCallable_isAskedWhenTheEditRuns(self):
+        given = []
+        graphGroups = []
+        edit = FRB.GraphCreate((0, "comp", "a"), plainSections = lambda: given)
+        edit.edit(graphGroups, None)
+        self.assertEqual(graphGroups, [])                                  # no sections: nothing added
+
+        given.append(("S", [("k", "v")]))
+        edit.edit(graphGroups, None)
+        self.assertEqual(len(graphGroups), 1)
+        self.assertIn(("comp", "a"), graphGroups[0].graphs)
+        self.assertIs(edit.plainSections.__class__, type(lambda: 0))
 
     def test_edit_emptyGraphGroups_appendsTheFirstGroup(self):
         graphGroups = []

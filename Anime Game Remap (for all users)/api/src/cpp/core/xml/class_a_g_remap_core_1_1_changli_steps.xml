@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_changli_steps" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::ChangliSteps</compoundname>
+    <includes refid="_changli_steps_8h" local="no">ChangliSteps.h</includes>
+    <innerclass refid="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn" prot="public">AGRemapCore::ChangliSteps::Drawn</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_changli_steps_1_1_data" prot="public">AGRemapCore::ChangliSteps::Data</innerclass>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_changli_steps_1a543261262a5db2f11b5c7abaec7d096a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::ChangliSteps::own</definition>
+        <argsstring>(Data data)</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::own</qualifiedname>
+        <param>
+          <type><ref refid="struct_a_g_remap_core_1_1_changli_steps_1_1_data" kindref="compound">Data</ref></type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>The own steps over &apos;data&apos;. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="59" column="34" bodyfile="src/data/IniFixData/Changli/ChangliSteps.cpp" bodystart="134" bodyend="891"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+The own steps both Changli directions (:cpp:class:`ChangliList`, :cpp:class:`ChangliNymphList`) add to the shared
+:cpp:class:`WWMIList`, over each direction&apos;s own data: her parts drawn with her own game shaders (in place of the
+target&apos;s draw, or over it), parts kept off the slot&apos;s other pass, the target&apos;s own meshes given a texture of hers, a
+component drawn from a mesh of its own, what linked ``.ini`` files set on a component&apos;s draws (RabbitFX&apos;s glow map,
+a role&apos;s register under a condition), and the shape keys in the target&apos;s order
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="34" column="5" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="34" bodyend="60"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_changli_steps_1a543261262a5db2f11b5c7abaec7d096a" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps</scope><name>own</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

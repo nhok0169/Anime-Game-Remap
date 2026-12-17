@@ -17,10 +17,14 @@
 #include <functional>
 #include <string>
 
+#include <memory>
+
 #include "AGRemapCore/model/files/TexCache.h"
 #include "AGRemapCore/model/iniresources/RemapIniResource.h"
+#include "AGRemapCore/model/strategies/texEditors/BaseTexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
+#include "AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h"
 
 
 namespace AGRemapCore {
@@ -49,13 +53,28 @@ namespace AGRemapCore {
              * @param type The name for the type of resource
              * @param fixFunc Custom function for fixing the resource, overriding #_fix if given
              */
-            RemapTexAddResource(const std::string& iniFolderPath, const std::string& srcPath, TexCreator texCreator,
+            RemapTexAddResource(const std::string& iniFolderPath, const std::string& srcPath, std::shared_ptr<BaseTexEditor> texCreator,
                                  std::string type = "resourceRemapTexAdd", std::function<bool(RemapTexAddResource&)> fixFunc = nullptr);
 
             /**
-             * @brief The texture creator used to create the ``.dds`` file if it's missing
+             * @brief
+             @rst
+             The texture creator used to create the ``.dds`` file if it's missing -- held through its base, so
+             a subclass's :cpp:func:`BaseTexEditor::fix` (a `Python`_ one included) is the one that runs, and
+             shared with whoever handed it over. ``nullptr`` creates nothing
+             @endrst
              */
-            TexCreator texCreator;
+            std::shared_ptr<BaseTexEditor> texCreator;
+
+            /**
+             * @brief
+             @rst
+             Whether the created texture may be written compressed. ``false`` runs \ref texCreator with its
+             compression off -- when it is a :cpp:class:`TexCreator` -- and puts its own setting back afterwards,
+             so a creator shared with other resources is left as it was. **Default**: ``true``
+             @endrst
+             */
+            bool compressAllowed = true;
 
             /**
              * @brief
@@ -141,14 +160,29 @@ namespace AGRemapCore {
              * @param fixFunc Custom function for fixing the resource, overriding #_fix if given
              */
             RemapTexEditResource(const std::string& iniFolderPath, const std::string& srcPath,
-                                  const std::string& fixedPath, TexEditor texEditor,
+                                  const std::string& fixedPath, std::shared_ptr<BaseTexEditor> texEditor,
                                   std::string type = "resourceRemapTexEdit",
                                   std::function<bool(RemapTexEditResource&)> fixFunc = nullptr);
 
             /**
-             * @brief The texture editor used to edit the ``.dds`` file
+             * @brief
+             @rst
+             The texture editor used to edit the ``.dds`` file -- held through its base, so a subclass's
+             :cpp:func:`BaseTexEditor::fix` (a `Python`_ one included) is the one that runs, and shared with
+             whoever handed it over. ``nullptr`` edits nothing
+             @endrst
              */
-            TexEditor texEditor;
+            std::shared_ptr<BaseTexEditor> texEditor;
+
+            /**
+             * @brief
+             @rst
+             Whether the edited texture may be written compressed. ``false`` runs \ref texEditor with its
+             compression off -- when it is a :cpp:class:`TexEditor` -- and puts its own setting back afterwards,
+             so an editor shared with other resources is left as it was. **Default**: ``true``
+             @endrst
+             */
+            bool compressAllowed = true;
 
             /**
              * @brief
@@ -185,6 +219,98 @@ namespace AGRemapCore {
              * @return Whether the resource was fixed
              */
             virtual bool _fix();
+    };
+
+    /**
+     * @brief
+     @rst
+     This class inherits from :cpp:class:`AGRemapCore::RemapIniGroupedResource`
+
+     A group of textures where one GUIDES the edit of the others: its member of #guideType -- eg. a slot's diffuse, read as
+     an input (:cpp:member:`ResGroupCollect::inputResTypes`) -- is handed to every filter in #filters as its guide
+     (:cpp:func:`BaseTexFilter::setGuide`), and then every texture edit among its members (a
+     :cpp:class:`RemapTexEditResource`) is fixed. A light map's bands gated by the diffuse beside it is the case. A member
+     several groups share (:cpp:member:`ResGroupCollect::perFileResTypes`) is written by the first group to fix it
+     (#fixIsFixed)
+     @endrst
+     */
+    class TexGuideGroupResource: public RemapIniGroupedResource {
+        public:
+            /**
+             * @brief Constructs a new group
+             *
+             * @param name The name of the group
+             * @param guideType The :cpp:member:`IniResource::type` of the member that guides
+             * @param filters The filters the guide is handed to
+             * @param isBuilt Whether the group is ready to be fixed. **Default**: ``true``
+             */
+            TexGuideGroupResource(std::string name, std::string guideType, std::vector<std::shared_ptr<BaseTexFilter>> filters,
+                                  bool isBuilt = true);
+
+            /**
+             * @brief The :cpp:member:`IniResource::type` of the member that guides
+             */
+            std::string guideType;
+
+            /**
+             * @brief The filters the guide is handed to
+             */
+            std::vector<std::shared_ptr<BaseTexFilter>> filters;
+
+            /**
+             * @brief Hands the file of the first of 'members' of 'guideType' (none: no file) to every filter of 'filters', then
+             *        fixes every texture edit of 'members'
+             *
+             * @param members The group's members
+             * @param guideType The :cpp:member:`IniResource::type` of the member that guides
+             * @param filters The filters the guide is handed to
+             * @return Whether every texture edit was fixed
+             */
+            static bool fixGuided(const std::vector<IniResource*>& members, const std::string& guideType,
+                                  const std::vector<BaseTexFilter*>& filters);
+
+            /**
+             * @brief Whether 'members' have a texture edit and every one is fixed in this run already -- by another group
+             *        sharing it
+             *
+             * @param members The group's members
+             * @param stats The run's statistics
+             * @return Whether a texture edit exists and all are fixed
+             */
+            static bool editsFixed(const std::vector<IniResource*>& members, const RemapStats& stats);
+
+            /**
+             * @brief Whether every texture edit among 'members' has its fixed file already -- what #fixExists asks of the group
+             *
+             * @param members The group's members
+             * @param stats The run's stats
+             * @return Whether every :cpp:class:`RemapTexEditResource` member's fix exists
+             */
+            static bool editsExist(const std::vector<IniResource*>& members, const RemapStats& stats);
+
+            /**
+             * @brief Whether every texture edit of the group is fixed in this run already -- see #editsFixed
+             *
+             * @param stats The run's statistics
+             * @return Whether every texture edit is fixed
+             */
+            bool fixIsFixed(const RemapStats& stats) const override;
+
+            /**
+             * @brief Whether every texture edit of the group is written
+             *
+             * @param stats The run's statistics
+             * @return Whether every texture edit's file exists
+             */
+            bool fixExists(const RemapStats& stats) const override;
+
+        protected:
+            /**
+             * @brief Edits the group's texture edits against its guide -- see #fixGuided
+             *
+             * @return Whether every texture edit was fixed
+             */
+            bool _fix() override;
     };
 }
 

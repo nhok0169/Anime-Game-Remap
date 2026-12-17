@@ -16,9 +16,13 @@
 
 #include <cstddef>
 #include <functional>
+#include <optional>
 #include <string>
 
+#include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/model/iftemplate/IfTemplate.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h"
+#include "AGRemapCore/tools/z3/Z3Context.h"
 
 
 namespace AGRemapCore {
@@ -108,6 +112,17 @@ namespace AGRemapCore {
             Graph* graph;
 
             /**
+             * @brief
+             @rst
+             The graph to add, asked for when the edit runs -- set, it is used instead of \ref graph, for a graph
+             that only exists by then (eg. a parser's :cpp:func:`MigotoParser::globalGraph`, built during the
+             parse). What it returns is borrowed and deep-copied as \ref graph is; ``nullptr`` makes the edit a
+             no-op. **Default**: unset
+             @endrst
+             */
+            std::function<Graph*()> graphOf;
+
+            /**
              * @brief Whether the copy taken of \ref graph is a minimal one
              */
             bool minimal;
@@ -116,6 +131,87 @@ namespace AGRemapCore {
              * @brief Whether the parts of the copy taken of \ref graph get fresh ids
              */
             bool newPartIds;
+
+            /**
+             * @brief A `section`_ a graph is built from -- see \ref sectionsOf
+             */
+            using Section = IfTemplate<K, V, KeyHash, KeyEqual>;
+
+            /**
+             * @brief
+             @rst
+             The `sections`_ of each group's graph, given the group's index -- set, the edit builds a graph from
+             them for EVERY group present when it runs and adds it under \ref graphId's component and object
+             (its ``iniIndex`` is unused), instead of adding \ref graph. **Borrowed**, read only while the edit runs.
+             A section of a name already in the graph is left out, so the first one wins; a group handed no
+             sections gets no graph. When there are no groups at all, group 0's sections go into a group of their
+             own. This is how sections held in a :cpp:class:`GraphEditVariables` variable are written out as a
+             graph in each group -- a fixer's own sections into its file and every copy. **Default**: unset
+             @endrst
+             */
+            std::function<std::vector<Section*>(std::size_t group)> sectionsOf;
+
+            /**
+             * @brief The `sections`_ \ref plainSections gives: each one's name and its `KVPs`_, in order
+             */
+            using PlainSections = std::vector<std::pair<std::string, std::vector<std::pair<K, V>>>>;
+
+            /**
+             * @brief
+             @rst
+             `Sections`_ of plain `KVPs`_ (no ``if``), asked for when the edit runs -- set, the edit builds them into a graph
+             and adds it to the group of \ref graphId's ``iniIndex`` (appending that group when it is the one past the end),
+             instead of adding \ref graph: eg. a section the fix invents for an object, or one withdrawing a request. A
+             section of a name given twice is written once, the first; no sections add nothing. Takes precedence over
+             \ref sectionsOf, which is unused while this is set. **Default**: unset
+             @endrst
+             */
+            std::function<PlainSections()> plainSections;
+
+            /**
+             * @brief
+             @rst
+             Whether a graph built from \ref plainSections or \ref sectionsOf is ADDED TO the graph already under \ref graphId's object in that
+             group (its `sections`_ first, then these) rather than replacing it -- so several edits, each named for what it
+             writes, can write one graph between them. **Default**: ``false``
+             @endrst
+             */
+            bool append = false;
+
+            /**
+             * @brief How a graph built from \ref sectionsOf follows ``run =``. **Default**: :cpp:func:`runCalls`
+             */
+            IfTemplateRunConfig<K, V> runConfig = runCalls();
+
+            /**
+             * @brief The context a graph built from \ref sectionsOf builds its conditions in, or ``nullptr`` for its own. **Default**: ``nullptr``
+             */
+            Z3Context* z3 = nullptr;
+
+            /**
+             * @brief
+             @rst
+             Objects a graph of any of which, in ANY group, stops the edit: nothing is added when one is there -- eg. a section
+             that hides a target slot, added only when nothing is remapped onto that slot. Empty (the default) always adds
+             @endrst
+             */
+            std::vector<ModObj> onlyWithout;
+
+            /**
+             * @brief
+             @rst
+             Objects a graph of any of which, in ANY group, is what lets the edit add: nothing is added when no group holds
+             one -- eg. a texture list a fix writes for a component, added only when the mod draws that component, or the
+             fix's own sections, added when the mod draws any of the source's components. The mirror of \ref onlyWithout.
+             Empty (the default) always adds
+             @endrst
+             */
+            std::vector<ModObj> onlyWith;
+
+            /**
+             * @brief How a graph of `sections`_ a fix writes follows ``run =``: each value names the `section`_ it calls
+             */
+            static IfTemplateRunConfig<K, V> runCalls();
 
             /**
              * @brief Constructs a new graph-adding edit
@@ -137,6 +233,12 @@ namespace AGRemapCore {
              * @return The same groups that were passed in, after editing
              */
             GraphGroups& edit(GraphGroups& graphGroups, const ModType* modType, const std::string& modName = "") override;
+
+        private:
+
+            // A graph of these sections in group g (made when g is one past the last group); appended after the
+            // sections of the graph already there when `append` is set. Nothing is made for no sections.
+            void addGraphOf(GraphGroups& graphGroups, std::size_t g, const std::vector<Section*>& sections) const;
     };
 }
 

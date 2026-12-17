@@ -525,6 +525,548 @@ class RegDelimitedAddTest(BaseUnitTest):
 
         self.compareList(self._getContentPart(graph, "root").entries(), [("ps-t0", "A"), ("run", "ORFix")])
 
+    def _mergedMaster(self):
+        """A merged master: the section binds and runs a CommandList whose every branch keeps the mod's own call
+        (one re-binds first and leaves the draw to the game, one draws on the section's bindings)"""
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate(self._ifElse(FRB.IfContentPart({"ps-t0": [(0, "B")], "run": [(1, "ORFix")]}, 0),
+                                               FRB.IfContentPart({"run": [(0, "ORFix")], "drawindexed": [(1, "1")]}, 0))),
+        }
+        return FRB.IniSectionGraph(sections, ["override"])
+
+    def test_edit_perBindingGeneration_callServedInTheCallee_nothingAfterTheCall(self):
+        # every path through the called list is served, so a call after the `run =` would undo it
+        graph = self._mergedMaster()
+
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerBindingGeneration,
+                             invalidatorRegs = self._BIND, coveredRegs = self._FIX).edit(graph, None)
+
+        self.compareList(self._getContentPart(graph, "override").entries(), [("ps-t0", "A"), ("run", "cmd")])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("ps-t0", "B"), ("run", "ORFix")], [("run", "ORFix"), ("drawindexed", "1")]])
+
+    def test_edit_perBindingGeneration_bindingAfterTheCall_servedAfterTheCall(self):
+        # what follows the `run =` in the same part runs after the callee returns: a binding there opens
+        # a generation of its own, and its call lands after the call, not before it
+        graph = self._mergedMaster()
+        override = self._getContentPart(graph, "override")
+        override.addKVPAt(2, "ps-t1", "C")
+
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerBindingGeneration,
+                             invalidatorRegs = {"ps-t0": None, "ps-t1": None}, coveredRegs = self._FIX).edit(graph, None)
+
+        self.compareList(override.entries(), [("ps-t0", "A"), ("run", "cmd"), ("ps-t1", "C"), ("run", "ORFix")])
+
+    def test_edit_perBindingGeneration_bindingBetweenTwoCalls_servedInTheSecondCallee(self):
+        # a part calling two lists of the graph with a binding between the calls: the first callee is entered served
+        # (the mod's own ORFix), the second after the binding -- live, so its draw takes the call
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A"), (3, "B")],
+                                                           "run": [(1, "ORFix"), (2, "cmdX"), (4, "cmdY")]}, 0)]),
+            "cmdX": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)]),
+            "cmdY": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "2")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerBindingGeneration,
+                             invalidatorRegs = self._BIND, coveredRegs = self._FIX).edit(graph, None)
+
+        self.compareList(self._getContentPart(graph, "override").entries(),
+                         [("ps-t0", "A"), ("run", "ORFix"), ("run", "cmdX"), ("ps-t0", "B"), ("run", "cmdY")])
+        self.compareList(self._contentEntries(graph.getSection("cmdX")), [[("drawindexed", "1")]])
+        self.compareList(self._contentEntries(graph.getSection("cmdY")), [[("run", "ORFix"), ("drawindexed", "2")]])
+
+    def _perGeneration(self, sections, roots):
+        graph = FRB.IniSectionGraph(sections, roots)
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerBindingGeneration,
+                             invalidatorRegs = self._BIND, coveredRegs = self._FIX).edit(graph, None)
+        return graph
+
+    def test_edit_perBindingGeneration_aCalleeThatBinds_theNextCalleeServesIt(self):
+        # what follows a call runs from what THAT callee returned: cmdBind leaves a generation open, which cmdY's draw
+        # serves -- though cmdY itself returns served
+        graph = self._perGeneration({
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "ORFix"), (2, "cmdBind"), (3, "cmdY")]}, 0)]),
+            "cmdBind": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "B")]}, 0)]),
+            "cmdY": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "2")]}, 0)])}, ["override"])
+
+        self.compareList(self._contentEntries(graph.getSection("cmdY")), [[("run", "ORFix"), ("drawindexed", "2")]])
+        self.compareList(self._getContentPart(graph, "override").entries(),
+                         [("ps-t0", "A"), ("run", "ORFix"), ("run", "cmdBind"), ("run", "cmdY")])
+
+    def test_edit_perBindingGeneration_aCalleeCalledTwice_servedBeforeTheFirstCallOnly(self):
+        # the second call runs the callee over the same bindings: a call inside it would run twice and undo itself,
+        # so the one call goes before the first `run =`
+        graph = self._perGeneration({
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd"), (2, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)])}, ["override"])
+
+        self.compareList(self._getContentPart(graph, "override").entries(),
+                         [("ps-t0", "A"), ("run", "ORFix"), ("run", "cmd"), ("run", "cmd")])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("drawindexed", "1")]])
+
+    def test_edit_perBindingGeneration_aCalleeCalledTwiceAroundADraw_eachGenerationOnce(self):
+        graph = self._perGeneration({
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A"), (2, "B")], "run": [(1, "cmd"), (4, "cmd")],
+                                                           "drawindexed": [(3, "auto")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)])}, ["override"])
+
+        self.compareList(self._getContentPart(graph, "override").entries(),
+                         [("ps-t0", "A"), ("run", "ORFix"), ("run", "cmd"), ("ps-t0", "B"), ("run", "ORFix"), ("drawindexed", "auto"),
+                          ("run", "cmd")])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("drawindexed", "1")]])
+
+    def test_edit_perBindingGeneration_aCalleeOfTwoCallers_theLiveCallerServesBeforeItsCall(self):
+        # one caller serves its own binding, the other does not: the callee is entered served, so the call goes before
+        # the live caller's `run =`
+        graph = self._perGeneration({
+            "a": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "b": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "B")], "run": [(1, "ORFix"), (2, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)])}, ["a", "b"])
+
+        self.compareList(self._getContentPart(graph, "a").entries(), [("ps-t0", "A"), ("run", "ORFix"), ("run", "cmd")])
+        self.compareList(self._getContentPart(graph, "b").entries(), [("ps-t0", "B"), ("run", "ORFix"), ("run", "cmd")])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("drawindexed", "1")]])
+
+    def test_edit_perBindingGeneration_aCalleeOfTwoCallersThatRebinds_noCallBeforeTheRun(self):
+        # the callee binds before it draws: what a caller bound is never drawn through it, so no call goes before the
+        # caller's `run =` -- one there and one inside the callee would undo each other on what the callee does not rebind
+        graph = self._perGeneration({
+            "a": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "b": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")], "run": [(2, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "Z")], "drawindexed": [(1, "2")]}, 0)])}, ["a", "b"])
+
+        self.compareList(self._getContentPart(graph, "a").entries(), [("ps-t0", "A"), ("run", "cmd")])
+        self.compareList(self._getContentPart(graph, "b").entries(), [("ps-t0", "B"), ("run", "ORFix"), ("drawindexed", "1"), ("run", "cmd")])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("ps-t0", "Z"), ("run", "ORFix"), ("drawindexed", "2")]])
+
+    def test_edit_perBindingGeneration_pathEndOnlyWhenUndelimited_aCalleeThatDraws_delimits(self):
+        # as in the other modes, a path that ran a list which draws has delimited: no addition at its end
+        graph = FRB.IniSectionGraph({
+            "a": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A"), (2, "A2")], "run": [(1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)])}, ["a"])
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, pathEndOnlyWhenUndelimited = True,
+                             mode = FRB.RegDelimitedAddMode.PerBindingGeneration,
+                             invalidatorRegs = self._BIND, coveredRegs = self._FIX).edit(graph, None)
+
+        self.compareList(self._getContentPart(graph, "a").entries(), [("ps-t0", "A"), ("run", "cmd"), ("ps-t0", "A2")])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("run", "ORFix"), ("drawindexed", "1")]])
+
+    def test_edit_perBindingGeneration_aBindingInABranch_servedAtTheBranchEnd(self):
+        # the mod serves its own binding, then rebinds under an `if`: where the branches join the draw is entered served
+        # (the other path), so the branch's generation takes its call at the end of the branch
+        graph = self._perGeneration({
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "ORFix")]}, 0),
+                                        FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                        FRB.IfContentPart({"ps-t0": [(0, "Z")]}, 0),
+                                        FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                        FRB.IfContentPart({"drawindexed": [(0, "auto")]}, 0)])}, ["override"])
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("ps-t0", "A"), ("run", "ORFix")], [("ps-t0", "Z"), ("run", "ORFix")], [("drawindexed", "auto")]])
+
+    def test_edit_perBindingGeneration_aBindingInABranchOfACallee_servedAtTheBranchEnd(self):
+        # the same through a list: its branch rebinds, the caller draws after the list returns
+        graph = self._perGeneration({
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "ORFix"), (2, "cmd")],
+                                                           "drawindexed": [(3, "auto")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"$k": [(0, "1")]}, 0),
+                                   FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"ps-t0": [(0, "Z")]}, 0),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)])}, ["override"])
+
+        self.compareList(self._getContentPart(graph, "override").entries(),
+                         [("ps-t0", "A"), ("run", "ORFix"), ("run", "cmd"), ("drawindexed", "auto")])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("$k", "1")], [("ps-t0", "Z"), ("run", "ORFix")]])
+
+    def test_edit_perBindingGeneration_aBindingBeforeABranchThatServes_noCallBeforeTheJoin(self):
+        # the generation is live into a branch that serves it and into the join, entered served: no one place serves
+        # the path that skips the branch without serving the branch's path twice, so nothing is added
+        graph = self._perGeneration({
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "Z")]}, 0),
+                                        FRB.IfPredPart("if $y == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                        FRB.IfContentPart({"run": [(0, "ORFix")]}, 0),
+                                        FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                        FRB.IfContentPart({"drawindexed": [(0, "auto")]}, 0)])}, ["override"])
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("ps-t0", "Z")], [("run", "ORFix")], [("drawindexed", "auto")]])
+
+    def _branchThatDrawsElseRebinds(self):
+        return {"a": FRB.IfTemplate(self._ifElse(FRB.IfContentPart({"run": [(0, "cmd")]}, 0),
+                                                 FRB.IfContentPart({"ps-t0": [(0, "Z")]}, 0))),
+                "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)])}
+
+    def test_edit_perBindingGeneration_pathEndOnlyWhenUndelimited_readForEachPath(self):
+        # only the branch that runs the list has drawn: the `else` that only rebinds still ends undelimited
+        graph = FRB.IniSectionGraph(self._branchThatDrawsElseRebinds(), ["a"])
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, pathEndOnlyWhenUndelimited = True,
+                             mode = FRB.RegDelimitedAddMode.PerBindingGeneration,
+                             invalidatorRegs = self._BIND, coveredRegs = self._FIX).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("a")), [[("run", "cmd")], [("ps-t0", "Z"), ("run", "ORFix")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("run", "ORFix"), ("drawindexed", "1")]])
+
+    def test_edit_perSegment_pathEndOnlyWhenUndelimited_readForEachPath(self):
+        graph = FRB.IniSectionGraph(self._branchThatDrawsElseRebinds(), ["a"])
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, pathEndOnlyWhenUndelimited = True).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("a")), [[("run", "cmd")], [("ps-t0", "Z"), ("run", "ORFix")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("run", "ORFix"), ("drawindexed", "1")]])
+
+    def test_edit_perBindingGeneration_noInvalidators_aRejectedCallIsNotMovedBeforeABinding(self):
+        # with no invalidator registers a binding is no event, so moving the call back from a `run =` the part filter
+        # rejects could put it in front of the binding it serves: it is not made
+        graph = FRB.IniSectionGraph({
+            "a": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "b": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "ORFix"), (1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)])}, ["a", "b"])
+
+        def partFilter(iterData, modType, ini):
+            return FRB.Ranges([(0, 1)]) if iterData.sectionName == "a" else FRB.Ranges.createFull()
+
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerBindingGeneration,
+                             coveredRegs = self._FIX).edit(graph, None, partFilter = partFilter)
+
+        self.compareList(self._getContentPart(graph, "a").entries(), [("ps-t0", "A"), ("run", "cmd")])
+
+    def test_edit_perPath_aCalleeAPathCanRunNoneOf_servedBeforeEachBranchDraw(self):
+        # a merged master's CommandList: an `if` / `else if` chain with no `else`, each branch binding and drawing. A path
+        # can run none of it, which is no reason to put the call after the `run =`, behind every branch's draw
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfPredPart("if $x == 0", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"ps-t0": [(0, "A")], "drawindexed": [(1, "1")]}, 1),
+                                   FRB.IfPredPart("else if $x == 1", FRB.IfPredPartType.Elif, _Z3CTX),
+                                   FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, True, FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("ps-t0", "A"), ("run", "NNFix"), ("drawindexed", "1")],
+                          [("ps-t0", "B"), ("run", "NNFix"), ("drawindexed", "1")]])
+
+    def test_edit_perPath_aGatedDrawInEachBranch_servedInsideTheGate(self):
+        # each branch binds and then draws only under a gate (Citlali's `if vs != ...`): the path that skips the gate draws
+        # nothing, and its way back to the caller joins the branches that drew -- no reason to call before the gate
+        def branch(tex):
+            return [FRB.IfContentPart({"ps-t0": [(0, tex)]}, 1),
+                    FRB.IfPredPart("if vs != 1", FRB.IfPredPartType.If, _Z3CTX),
+                    FRB.IfContentPart({"drawindexed": [(0, "auto")]}, 2),
+                    FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)]
+
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfPredPart("if $x == 0", FRB.IfPredPartType.If, _Z3CTX), *branch("A"),
+                                   FRB.IfPredPart("else if $x == 1", FRB.IfPredPartType.Elif, _Z3CTX), *branch("B"),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "ORFix"), self._DRAW, True, FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("ps-t0", "A")], [("run", "ORFix"), ("drawindexed", "auto")],
+                          [("ps-t0", "B")], [("run", "ORFix"), ("drawindexed", "auto")]])
+
+    def test_edit_perPath_aSkipBranchBesideDrawingBranches_servedInTheSkipBranch(self):
+        # a merged master's CommandList where one branch draws and another only skips the game's draw (Ayaka9 / Ayaka10):
+        # the skip branch's only way on is back to a caller the drawing branch made dirty, so it is the last place its path
+        # can take the call
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfPredPart("if $x == 0", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "auto")]}, 1),
+                                   FRB.IfPredPart("else if $x == 1", FRB.IfPredPartType.Elif, _Z3CTX),
+                                   FRB.IfContentPart({"handling": [(0, "skip")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, True, FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("ps-t0", "A"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("run", "NNFix"), ("drawindexed", "auto")],
+                          [("handling", "skip"), ("run", "NNFix")]])
+
+    def test_edit_perPath_drawAfterACallInTheGraph_servedInTheCallee(self):
+        # a section that runs a list and then draws under an `if` (a fix carrying a merged master's ib-section draw
+        # over): the list's branches take the call -- before the draw of the one that draws, at the end of the one that
+        # does not -- and nothing goes after the `run =`, where it would come after the branch's draw
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd")]}, 0),
+                                        FRB.IfPredPart("if $x == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                        FRB.IfContentPart({"drawindexed": [(0, "auto")]}, 0),
+                                        FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)]),
+            "cmd": FRB.IfTemplate(self._ifElse(FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")]}, 0),
+                                               FRB.IfContentPart({"ps-t0": [(0, "C")]}, 0))),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("run", "cmd")], [("drawindexed", "auto")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("ps-t0", "B"), ("run", "NNFix"), ("drawindexed", "1")], [("ps-t0", "C"), ("run", "NNFix")]])
+
+    def test_edit_perPath_drawAfterACallWithNoCondition_servedInTheCallee(self):
+        # the caller draws after its `run =` on every path: that draw comes AFTER the list's, so it cannot make the
+        # list's branches dirty -- each branch takes the call (before its draw, or at its end), none goes in the caller
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd")], "drawindexed": [(1, "auto")]}, 0)]),
+            "cmd": FRB.IfTemplate(self._ifElse(FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")]}, 0),
+                                               FRB.IfContentPart({"ps-t0": [(0, "C")]}, 0))),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("run", "cmd"), ("drawindexed", "auto")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("ps-t0", "B"), ("run", "NNFix"), ("drawindexed", "1")], [("ps-t0", "C"), ("run", "NNFix")]])
+
+    def test_edit_perPath_drawBetweenTwoCalls_servedBeforeTheDraw(self):
+        # a part runs its calls in order: the draw between them comes after the first list (which draws nothing) and
+        # before the second, so it takes the call -- and the second list, run after it, takes none
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmdA"), (2, "cmdB")], "drawindexed": [(1, "auto")]}, 0)]),
+            "cmdA": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")]}, 0)]),
+            "cmdB": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("run", "cmdA"), ("run", "NNFix"), ("drawindexed", "auto"), ("run", "cmdB")]])
+        self.compareList(self._contentEntries(graph.getSection("cmdA")), [[("ps-t0", "A")]])
+        self.compareList(self._contentEntries(graph.getSection("cmdB")), [[("ps-t0", "B"), ("drawindexed", "1")]])
+
+    def test_edit_perPath_twoListsThatBothDraw_servedOnce(self):
+        # the second list runs after the first has drawn, so only the first takes the call
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmdA"), (1, "cmdB")]}, 0)]),
+            "cmdA": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "drawindexed": [(1, "1")]}, 0)]),
+            "cmdB": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("run", "cmdA"), ("run", "cmdB")]])
+        self.compareList(self._contentEntries(graph.getSection("cmdA")),
+                         [[("ps-t0", "A"), ("run", "NNFix"), ("drawindexed", "1")]])
+        self.compareList(self._contentEntries(graph.getSection("cmdB")), [[("ps-t0", "B"), ("drawindexed", "1")]])
+
+    def test_edit_perPath_listCalledTwice_servedOnceBeforeTheFirstCall(self):
+        # a position inside the list runs twice on the path, so the caller takes the one call, before its first `run =`
+        # -- which is also before the list's own binding: PerPath does not read bindings
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd"), (1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "drawindexed": [(1, "1")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("run", "NNFix"), ("run", "cmd"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("ps-t0", "A"), ("drawindexed", "1")]])
+
+    def test_edit_perPath_callerServesBothEntriesOfItsCallee_beforeTheCall(self):
+        # a list whose first part is skippable (`if` with no `else`) has two entries; the caller is the latest place
+        # serving both, and the call goes before its `run =` -- not after it, behind both draws
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfPredPart("if $o == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "500, 0, 0")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "1000, 500, 0")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("ps-t0", "A"), ("run", "NNFix"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("drawindexed", "500, 0, 0")], [("drawindexed", "1000, 500, 0")]])
+
+    def test_edit_perPath_secondCallerOfADirtyList_servedBeforeItsCall(self):
+        # two callers of one list, one of which has drawn: the list is dirty, so the other caller serves it -- before
+        # its `run =`, where the list's draw comes after the call
+        sections = {
+            "a": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")], "run": [(1, "cmd")]}, 0)]),
+            "b": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "2")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["a", "b"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("a")), [[("run", "NNFix"), ("drawindexed", "1"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("b")), [[("ps-t0", "A"), ("run", "NNFix"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("drawindexed", "2")]])
+
+    def test_edit_perPath_callerRefusedByTheFilter_otherCallerServedOnce(self):
+        # two callers of a list with two entries (a leading `if` with no `else`); the filter refuses the first caller's
+        # position. The second caller takes the call before its `run =`, and the list's branch must not take another:
+        # on the second caller's path that would be two calls. The refused caller's path gets none.
+        sections = {
+            "a": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")]}, 0)]),
+            "b": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "B")], "run": [(1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfPredPart("if $o == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "500, 0, 0")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "1000, 500, 0")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["a", "b"])
+
+        def partFilter(iterData, modType, ini):
+            return FRB.Ranges.createEmpty() if iterData.sectionName == "a" else FRB.Ranges.createFull()
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None, partFilter = partFilter)
+
+        self.compareList(self._contentEntries(graph.getSection("a")), [[("ps-t0", "A"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("b")), [[("ps-t0", "B"), ("run", "NNFix"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("drawindexed", "500, 0, 0")], [("drawindexed", "1000, 500, 0")]])
+
+    def test_edit_perPath_bindingListCalledAroundADraw_servedAfterTheFirstCall(self):
+        # a list that only binds, called before and after a draw: nothing the list does is a delimiter, so its calls are
+        # plain lines of the part, and the call goes right before the draw -- after the first call's binding, not
+        # before it (its second call, after the draw, used to make the list look dirty on every path)
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd"), (2, "cmd")], "drawindexed": [(1, "auto")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "C")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("run", "cmd"), ("run", "NNFix"), ("drawindexed", "auto"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("ps-t0", "C")]])
+
+    def test_edit_perPath_skippableListThenADraw_skipPathTakesNone(self):
+        # PerPath's documented limit: a list a path can run none of, then a draw in the caller. The list's branch takes
+        # the call before its draw; the path that skips the branch draws with none, since the one position serving it
+        # (before the `run =`) is also before the branch's binding and on the branch's path
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")], "run": [(1, "cmd")], "drawindexed": [(2, "auto")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfPredPart("if $x == 0", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("ps-t0", "A"), ("run", "cmd"), ("drawindexed", "auto")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("ps-t0", "B"), ("run", "NNFix"), ("drawindexed", "1")]])
+
+    def test_edit_perPath_listSharedWithASkippableCaller_otherCallerServedBeforeItsCall(self):
+        # a list called from inside a root's `if` with no `else` and from a second root: the first root's header serves
+        # both of its paths (the skip path draws after the `endif`), which covers the list on that path -- so the second
+        # root, whose only path into the list is uncovered, takes the call before its own `run =`. It used to take none.
+        sections = {
+            "r1": FRB.IfTemplate([FRB.IfContentPart({"hash": [(0, "1")]}, 0),
+                                  FRB.IfPredPart("if $a == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                  FRB.IfContentPart({"run": [(0, "cmd")]}, 1),
+                                  FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                  FRB.IfContentPart({"drawindexed": [(0, "auto")]}, 0)]),
+            "r2": FRB.IfTemplate([FRB.IfContentPart({"hash": [(0, "2")], "run": [(1, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["r1", "r2"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("r1")),
+                         [[("hash", "1"), ("run", "NNFix")], [("run", "cmd")], [("drawindexed", "auto")]])
+        self.compareList(self._contentEntries(graph.getSection("r2")), [[("hash", "2"), ("run", "NNFix"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")), [[("drawindexed", "1")]])
+
+    def test_edit_perPath_inlineIfThenADraw_servedBeforeTheIf(self):
+        # rule 3: a part before an `if` with no `else` serves both paths (the branch's draw and the draw after the
+        # `endif`), so it takes the call -- before the branch's binding: this mode reads no bindings
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"hash": [(0, "1")]}, 0),
+                                        FRB.IfPredPart("if $s == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                        FRB.IfContentPart({"ps-t0": [(0, "A")], "drawindexed": [(1, "1")]}, 1),
+                                        FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                        FRB.IfContentPart({"drawindexed": [(0, "2")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")),
+                         [[("hash", "1"), ("run", "NNFix")], [("ps-t0", "A"), ("drawindexed", "1")], [("drawindexed", "2")]])
+
+    def test_edit_perPath_listWithALineBeforeItsIf_servedBeforeTheIf(self):
+        # the same shape inside a called list: its first part runs on every path, so it serves both, and the list is not
+        # one a path can run none of -- unlike a list that starts with the `if`
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd")], "drawindexed": [(1, "auto")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"$k": [(0, "1")]}, 0),
+                                   FRB.IfPredPart("if $x == 0", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"ps-t0": [(0, "B")], "drawindexed": [(1, "1")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("run", "cmd"), ("drawindexed", "auto")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("$k", "1"), ("run", "NNFix")], [("ps-t0", "B"), ("drawindexed", "1")]])
+
+    def test_edit_perPath_listThatCallsItself_servedBeforeItsCaller(self):
+        # a list that runs itself before it draws: any position inside it runs once per depth, so it takes none; the
+        # caller from outside the cycle takes the one call, before its `run =` -- it used to take one after its binding,
+        # which a second depth ran again, and then none at all
+        sections = {
+            "override": FRB.IfTemplate([FRB.IfContentPart({"run": [(0, "cmd")]}, 0)]),
+            "cmd": FRB.IfTemplate([FRB.IfContentPart({"ps-t0": [(0, "A")]}, 0),
+                                   FRB.IfPredPart("if $d < 3", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"run": [(0, "cmd")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "1")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["override"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("override")), [[("run", "NNFix"), ("run", "cmd")]])
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("ps-t0", "A")], [("run", "cmd")], [("drawindexed", "1")]])
+
+    def test_edit_perPath_rootAfterALeadingIf_notServedTwice(self):
+        # a graph rooted at a list that starts with an `if` and draws in it and after it: the part after the `endif` is
+        # an entry AND follows the branch's draw, so it is not clean -- the branch's path takes one call, not two
+        sections = {
+            "cmd": FRB.IfTemplate([FRB.IfPredPart("if $a == 1", FRB.IfPredPartType.If, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "1")]}, 1),
+                                   FRB.IfPredPart("endif", FRB.IfPredPartType.EndIf, _Z3CTX),
+                                   FRB.IfContentPart({"drawindexed": [(0, "2")]}, 0)]),
+        }
+        graph = FRB.IniSectionGraph(sections, ["cmd"])
+
+        FRB.RegDelimitedAdd(("run", "NNFix"), self._DRAW, mode = FRB.RegDelimitedAddMode.PerPath).edit(graph, None)
+
+        self.compareList(self._contentEntries(graph.getSection("cmd")),
+                         [[("run", "NNFix"), ("drawindexed", "1")], [("drawindexed", "2")]])
+
     def test_edit_perBindingGeneration_addsNothingWhereTheModAlreadyServes(self):
         # the author's call covers the only generation: nothing to add, and adding one would be the
         # double call that renders a model flat green

@@ -24,6 +24,7 @@
 
 #include "AGRemapCore/constants/RegFillMissingMode.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/BaseIniGraphEdit.h"
+#include "AGRemapCore/tools/z3/Z3Predicate.h"
 
 
 namespace AGRemapCore {
@@ -197,6 +198,28 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The name of a variable whose value, as text (:cpp:func:`GraphEditVariables::text`), is what the edit fills:
+             ``<reg> = <the variable>``, read from the list the edit runs in (:cpp:member:`BaseIniPartEdit::runVariables`)
+             in place of \ref fillMissing. Empty (the default), or a variable that does not exist, fills with \ref fillMissing
+             @endrst
+             */
+            std::string valueVariable;
+
+            /**
+             * @brief
+             @rst
+             Under :cpp:enumerator:`RegFillMissingMode::FillMissingElse`, the name of a variable holding a
+             :cpp:class:`Z3Predicate` -- the states the mod draws in -- read from the list the edit runs in
+             (:cpp:member:`BaseIniPartEdit::runVariables`): an ``else`` is added only where it can run in one of them (the
+             'where' of \ref addMissingElses). Empty (the default), or a variable that does not exist, adds an ``else`` to
+             every chain that needs one
+             @endrst
+             */
+            std::string elseWhereVariable;
+
+            /**
+             * @brief
+             @rst
              What mode is used to search for and fill the missing register :raw-html:`<br />`
              :raw-html:`<br />`
 
@@ -233,6 +256,125 @@ namespace AGRemapCore {
              @endrst
              */
             bool onlyWhenAbsent = false;
+
+            /**
+             * @brief
+             @rst
+             Whether a COVER (:cpp:enumerator:`RegFillMissingMode::TopdownCover` /
+             :cpp:enumerator:`RegFillMissingMode::BottomCover`) fills only the roots that do not bind \ref reg on every
+             path through them :raw-html:`<br />` :raw-html:`<br />`
+
+             A cover otherwise fills EVERY root once some root lacks the register. With this on, a root that already
+             binds it on every path is left as it is -- eg. the fallback for a file a mod leaves out, referenced only
+             from the `sections`_ that do not bring their own. :cpp:enumerator:`RegFillMissingMode::FillMissing` is not
+             affected. **Default**: ``false``
+             @endrst
+             */
+            bool coverOnlyUncovered = false;
+
+            /**
+             * @brief
+             @rst
+             Whether :cpp:enumerator:`RegFillMissingMode::FillMissing` fills EVERY part that lacks \ref reg itself,
+             each in place, rather than only the parts the fill bubbles up to. **Default**: ``false``
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             By default a fill that every branch of a section needs is placed once, in the part that holds those
+             branches, and a part of matching settings followed by one guarded branch is filled at the end of that
+             branch. With this on, each part :cpp:func:`IniSectionGraph::getKeyMissingParts` reports gets its own
+             line where it is -- eg. a game file referenced from the `section`_ and from each branch of the
+             ``CommandList`` it runs. Covers are not affected
+             @endrst
+             */
+            bool everyMissingPart = false;
+
+            /**
+             * @brief
+             @rst
+             Other registers ANY of which, bound on every path through a root, count as binding \ref reg there too --
+             for a COVER only. **Default**: empty, only \ref reg counts :raw-html:`<br />` :raw-html:`<br />`
+
+             For a register whose role the mods of one character write at different registers: a texture bound at
+             either layout's register means the mod brings its own, and the fallback is not wanted
+             @endrst
+             */
+            std::vector<K> coverRegs;
+
+            /**
+             * @brief
+             @rst
+             Whether a COVER (:cpp:enumerator:`RegFillMissingMode::TopdownCover` /
+             :cpp:enumerator:`RegFillMissingMode::BottomCover`) also counts an ``if`` / ``else if``
+             chain with no ``else`` as leaving a path without \ref reg -- the path where none of its
+             conditions holds (see :cpp:func:`IniSectionGraph::isKeyFullyCover`). Without it, a root
+             whose chain binds the register on every branch it writes is taken as covered, and a
+             toggle that binds a texture only while it is on gets no default while it is off.
+             :cpp:enumerator:`RegFillMissingMode::FillMissing` is not affected :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: ``false``
+             @endrst
+             */
+            bool countMissingElse = false;
+
+            /**
+             * @brief
+             @rst
+             A `KVP`_ that keeps a part from being filled: a part already carrying this key with this
+             value is left as it is, in every \ref fillMode :raw-html:`<br />` :raw-html:`<br />`
+
+             The usual one is ``handling = skip``: a part that tells 3dmigoto to skip the draw draws nothing
+             on the mod's own character, so it is given no ``drawindexed`` either. For ``std::string``
+             values the part's value is compared stripped of whitespace and case-insensitively, as
+             3dmigoto reads it; any other ``V`` is compared with ``==`` :raw-html:`<br />` :raw-html:`<br />`
+
+             **Default**: ``std::nullopt``, every missing part is filled
+             @endrst
+             */
+            std::optional<std::pair<K, V>> skipWhen;
+
+            /**
+             * @brief
+             @rst
+             A key a binding has to come BEFORE to cover a root -- for a COVER only. **Default**: ``std::nullopt``, a
+             binding anywhere on a path covers it :raw-html:`<br />` :raw-html:`<br />`
+
+             The usual one is ``drawindexed``: a `section`_ that DRAWS before it binds a texture draws with whatever
+             was bound before it, so for that draw the texture is missing however the section continues. With this
+             set, a root whose first part holding either key has this key first (or this key and no binding) counts as
+             uncovered, and the cover lands at its top, where the section's own binding still overrides it for the
+             draws after it. Read off each root's own `section`_, part by part, as \ref coverRegs are
+             @endrst
+             */
+            std::optional<K> bindBefore;
+
+            /**
+             * @brief
+             @rst
+             Whether 'section' reaches 'key' before it binds 'reg' -- the test \ref bindBefore makes: in the first of
+             its parts holding either, 'key' comes first (within the part too)
+             @endrst
+             *
+             * @param section The `section`_ to walk
+             * @param reg The register
+             * @param key The key the binding has to come before
+             *
+             * @return Whether 'key' comes before the binding
+             */
+            static bool reachesBefore(const Section& section, const K& reg, const K& key);
+
+            /**
+             * @brief
+             @rst
+             Whether 'part' carries 'kvp' -- the test \ref skipWhen makes: its key with a value equal to
+             the `KVP`_'s, stripped and case-insensitively for ``std::string`` values
+             @endrst
+             *
+             * @param part The part to inspect
+             * @param kvp The key and value to look for
+             *
+             * @return Whether the part carries the `KVP`_
+             */
+            static bool partHasKVP(const ContentPart& part, const std::pair<K, V>& kvp);
 
             /**
              * @brief
@@ -288,11 +430,23 @@ namespace AGRemapCore {
              * @param dependOnDownload Whether the editing is dependent on the .ini file's download mode. **Default**: ``false``
              * @param trackKeys Whether to track `KVPs`_ for colouring while walking the graph. **Default**: ``false``
              * @param keysToTrack Which keys to track, or ``std::nullopt`` for all of them. **Default**: ``std::nullopt``
+             * @param coverOnlyUncovered See \ref coverOnlyUncovered. **Default**: ``false``
+             * @param everyMissingPart See \ref everyMissingPart. **Default**: ``false``
+             * @param skipWhen See \ref skipWhen. **Default**: ``std::nullopt``
+             * @param bindBefore See \ref bindBefore. **Default**: ``std::nullopt``
+             * @param coverRegs See \ref coverRegs. **Default**: empty
+             * @param onlyWhenAbsent See \ref onlyWhenAbsent. **Default**: ``false``
+             * @param countMissingElse See \ref countMissingElse. **Default**: ``false``
              */
             explicit RegFillMissing(K reg = K(), FillMissingFunc fillMissing = {},
                                      RegFillMissingMode fillMode = RegFillMissingMode::FillMissing,
                                      bool dependOnDownload = false, bool trackKeys = false,
-                                     std::optional<KeySet> keysToTrack = std::nullopt);
+                                     std::optional<KeySet> keysToTrack = std::nullopt,
+                                     bool coverOnlyUncovered = false, bool everyMissingPart = false,
+                                     std::optional<std::pair<K, V>> skipWhen = std::nullopt,
+                                     std::optional<K> bindBefore = std::nullopt,
+                                     std::vector<K> coverRegs = {}, bool onlyWhenAbsent = false,
+                                     bool countMissingElse = false);
 
             /**
              * @brief
@@ -394,11 +548,12 @@ namespace AGRemapCore {
              * @param reg The register to search
              * @param fillMissing The function to modify the parts that are missing the desired register
              * @param selection Which of the missing parts may be filled. **Default**: accept every part
+             * @param everyPart Whether every part missing 'reg' is filled in place -- see \ref everyMissingPart. **Default**: ``false``
              *
              * @return The same graph that was passed in, with its missing parts filled
              */
             static Graph& fillMissingGraph(Graph& graph, const K& reg, const FillMissingFunc& fillMissing,
-                                            const PartSelection& selection = {});
+                                            const PartSelection& selection = {}, bool everyPart = false);
 
             /**
              * @brief
@@ -449,6 +604,40 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Gives an empty ``else`` to every ``if`` chain, in every `section`_ of 'graph', that has no ``else`` and sets
+             'reg' in one of its branches (in the branch's own lines, or in a nested chain that sets it) -- the step
+             :cpp:enumerator:`RegFillMissingMode::FillMissingElse` takes before filling :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             A chain that never sets 'reg' gets nothing, and neither does a chain whose `section`_ only sets 'reg' in a
+             ``run =`` callee: what a callee binds is the callee's to default :raw-html:`<br />` :raw-html:`<br />`
+
+             With 'where', a chain gets its ``else`` only if the ``else`` can run in a state 'where' holds in: the ``else``'s
+             own condition (no branch of its chain taken, inside the branches around the chain in the same `section`_) and
+             'where' must be satisfiable together. A chain covering every state 'where' allows (``$swapvar`` 0 to 11 on a
+             mod whose key cycles 0 to 11) or keyed on states 'where' rules out (a namespace-merged member's
+             ``if $\Master\swapvar == 0``, the rest being other members') gets none. The conditions of a caller's ``run =``
+             are not in the ``else``'s condition, so a chain called under a condition is judged by its own lines
+             @endrst
+             *
+             * @param graph The graph whose `sections`_ are edited in place
+             * @param reg The register a branch must set
+             * @param where
+             @rst
+             The states an ``else`` must be able to run in, or ``std::nullopt`` for any. Any :cpp:class:`Z3Context`: it is
+             rebuilt in the graph's (:cpp:func:`IfPredPart::reparent`) where the two differ :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             **Default**: ``std::nullopt``
+             @endrst
+             *
+             * @return Whether any ``else`` was added
+             */
+            static bool addMissingElses(Graph& graph, const K& reg, const std::optional<Z3Predicate>& where = std::nullopt);
+
+            /**
+             * @brief
+             @rst
              Fills a fresh top :cpp:class:`IfContentPart` at each of 'graph''s roots, if 'reg' is
              missing in some :cpp:class:`IfContentPart` of 'graph' :raw-html:`<br />`
              :raw-html:`<br />`
@@ -472,12 +661,19 @@ namespace AGRemapCore {
              * @param selection Which roots may be covered. **Default**: accept every root
              *
              * @param skipRoots Roots never to cover, eg. \ref rootsWithReg for \ref onlyWhenAbsent. **Default**: ``nullptr``, none
+             * @param countMissingElse See \ref countMissingElse. **Default**: ``false``
+             * @param coverDecided Whether the caller has already decided which roots the register leaves
+             *        uncovered (\ref coverOnlyUncovered, \ref coverRegs, \ref bindBefore) and passed the covered
+             *        ones as 'skipRoots': the cover then fills every other root, without testing the register
+             *        again. **Default**: ``false``
              *
              * @return The same graph that was passed in, with its roots covered
              */
             static Graph& addCover(Graph& graph, const K& reg, const FillMissingFunc& fillMissing,
                                     const PartSelection& selection = {},
-                                    const std::unordered_set<std::string>* skipRoots = nullptr);
+                                    const std::unordered_set<std::string>* skipRoots = nullptr,
+                                    bool countMissingElse = false,
+                                    bool coverDecided = false);
 
             /**
              * @brief
@@ -504,12 +700,19 @@ namespace AGRemapCore {
              * @param selection Which roots may be covered. **Default**: accept every root
              *
              * @param skipRoots Roots never to cover, eg. \ref rootsWithReg for \ref onlyWhenAbsent. **Default**: ``nullptr``, none
+             * @param countMissingElse See \ref countMissingElse. **Default**: ``false``
+             * @param coverDecided Whether the caller has already decided which roots the register leaves
+             *        uncovered (\ref coverOnlyUncovered, \ref coverRegs, \ref bindBefore) and passed the covered
+             *        ones as 'skipRoots': the cover then fills every other root, without testing the register
+             *        again. **Default**: ``false``
              *
              * @return The same graph that was passed in, with its roots covered
              */
             static Graph& addBottomCover(Graph& graph, const K& reg, const FillMissingFunc& fillMissing,
                                           const PartSelection& selection = {},
-                                          const std::unordered_set<std::string>* skipRoots = nullptr);
+                                          const std::unordered_set<std::string>* skipRoots = nullptr,
+                                          bool countMissingElse = false,
+                                          bool coverDecided = false);
 
             /**
              * @brief
@@ -553,7 +756,8 @@ namespace AGRemapCore {
              Fills the parts of 'graph' missing \ref reg, by whichever strategy \ref fillMode names
              -- \ref fillMissingGraph for :cpp:enumerator:`RegFillMissingMode::FillMissing`,
              \ref addCover for :cpp:enumerator:`RegFillMissingMode::TopdownCover`,
-             \ref addBottomCover for :cpp:enumerator:`RegFillMissingMode::BottomCover` :raw-html:`<br />`
+             \ref addBottomCover for :cpp:enumerator:`RegFillMissingMode::BottomCover`, \ref addMissingElses then
+             \ref fillMissingGraph for :cpp:enumerator:`RegFillMissingMode::FillMissingElse` :raw-html:`<br />`
              :raw-html:`<br />`
 
              'partFilter' restricts *which* parts (or, under either cover mode, which roots) are

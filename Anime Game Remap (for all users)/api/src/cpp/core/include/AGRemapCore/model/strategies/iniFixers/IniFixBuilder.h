@@ -106,18 +106,18 @@ namespace AGRemapCore {
              * @brief
              @rst
              The #Factory used when nothing else supplies one -- constructs a
-             :cpp:class:`GIMIFixer` over an :cpp:class:`IniFileFixContext`, rendering through
+             :cpp:class:`MigotoFixer` over an :cpp:class:`IniFileFixContext`, rendering through
              :cpp:func:`renderIfTemplate` :raw-html:`<br />` :raw-html:`<br />`
 
-             It is handed a renderer because a ``GIMIFixer`` without one builds its groups
-             correctly and then renders **nothing** -- see :cpp:type:`GIMIFixer::SectionToStr`
+             It is handed a renderer because a ``MigotoFixer`` without one builds its groups
+             correctly and then renders **nothing** -- see :cpp:type:`MigotoFixer::SectionToStr`
              @endrst
              */
             static Factory defaultFactory();
 
             /**
              * @brief Constructs a builder that always builds the fixer #defaultFactory builds
-             *      (a :cpp:class:`GIMIFixer`)
+             *      (a :cpp:class:`MigotoFixer`)
              */
             IniFixBuilder();
 
@@ -168,6 +168,25 @@ namespace AGRemapCore {
              *      see the constructor's 'errorOnNotFound' argument
              */
             bool getErrorOnNotFound() const;
+
+            /**
+             * @brief
+             @rst
+             The factory #build builds with for these keys, without building anything: a runtime override
+             (:cpp:class:`StrategyOverrides`) first, then the fixed factory or the #getBuilderArgs row, else
+             #defaultFactory
+             @endrst
+             *
+             * @param fromModName The name of the mod being fixed **from**
+             * @param toModName The name of the mod being fixed **to**
+             * @param fromVersion The game version the ``.ini`` file originates from; ``std::nullopt`` means the latest listed
+             * @param toVersion The game version being fixed to; ``std::nullopt`` means the latest listed
+             *
+             * @return The factory
+             */
+            Factory factoryOf(const std::string& fromModName, const std::string& toModName,
+                              const std::optional<Version>& fromVersion = std::nullopt,
+                              const std::optional<Version>& toVersion = std::nullopt) const;
 
             /**
              * @brief

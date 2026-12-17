@@ -163,6 +163,11 @@ namespace AGRemapCore {
                     virtual PartEditKind kind() const = 0;
 
                     /**
+                     * @brief Hands the edit the variables of the list it runs in (:cpp:member:`BaseIniPartEdit::runVariables`). No-op by default
+                     */
+                    virtual void setRunVariables(const GraphEditVariables* variables) { (void)variables; }
+
+                    /**
                      * @brief Applies this edit to a whole graph. Only called when #kind is ``GraphEdit``
                      *
                      * @param graph The graph to edit
@@ -280,6 +285,57 @@ namespace AGRemapCore {
              * @brief The key-tracking flag used for every graph when \ref trackKeysIsGlobal is ``true``
              */
             bool trackKeysGlobal = false;
+
+            /**
+             * @brief
+             @rst
+             Whether the FIRST entry of \ref edits applies in every group, instead of each entry in the group of its own
+             index -- as :cpp:member:`ResRegCollect::everyGroup`. What it is for: an edit on an object wherever it lands,
+             written before the number of groups is known (eg. a step of a fixer's list, whose remap makes the groups).
+             **Default**: ``false``
+             @endrst
+             */
+            bool everyGroup = false;
+
+            /**
+             * @brief
+             @rst
+             The one group the FIRST entry of ef edits applies in, instead of each entry in the group of its own index -- an
+             edit on the graphs of one ``.ini`` file alone (eg. the file one source object is split into), written without
+             an empty entry for each group before it. Ignored when ef everyGroup is set. **Default**: ``std::nullopt``
+             @endrst
+             */
+            std::optional<long long> group;
+
+            /**
+             * @brief
+             @rst
+             Objects a graph of any of which, in ANY group, is what lets the edit run: nothing is edited when no group holds
+             one -- eg. a parser's marker graph for something only some mods have, so a list that is the same for every mod
+             edits only those. As :cpp:member:`GraphCreate::onlyWith`. Empty (the default) always runs
+             @endrst
+             */
+            std::vector<ModObj> onlyWith;
+
+            /**
+             * @brief
+             @rst
+             Objects a graph of any of which, in ANY group, stops the edit: nothing is edited when one is there. As
+             :cpp:member:`GraphCreate::onlyWithout`. Empty (the default) always runs
+             @endrst
+             */
+            std::vector<ModObj> onlyWithout;
+
+            /**
+             * @brief
+             @rst
+             The name of a variable holding the objects the edit acts on (a ``std::set`` of objects), read from the list it
+             runs in (:cpp:member:`BaseIniPartEdit::runVariables`) -- so a decision of the list picks which objects an edit
+             written once reaches. The edits of an object not in it are skipped, and nothing is edited when there is no such
+             variable. Empty (the default) acts on every object of \ref edits
+             @endrst
+             */
+            std::string onlyObjsIn;
 
             /**
              * @brief Constructs a new graph-group edit

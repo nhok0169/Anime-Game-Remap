@@ -15,19 +15,19 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::xianglingCheer5_3() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what XianglingCheer does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::XianglingCheer;
-        config.downloadCharFolder = "XianglingCheer";
-        config.downloadVersionFolder = "5_3";
-        config.downloadPrefix = "XianglingCheer";
+        config.folder = "XianglingCheer";
+        config.version = "5_3";
+        config.prefix = "XianglingCheer";
         config.drawnObjs = {"head", "body"};
 
         // 12, where Xiangling herself is 20 -- the pair does not share a stride.
@@ -40,9 +40,9 @@ namespace AGRemapCore {
         // assume when they drop ps-t0 and shift ps-t1 / ps-t2 down. Left on the default modern
         // slots, a downloaded diffuse was deleted as the "normal map" and her lightmap landed in
         // Xiangling's diffuse slot. No normal map is fetched: every fix of hers drops it.
-        config.objDownloadRegs = {{"head", "ps-t1", "ps-t2"}, {"body", "ps-t1", "ps-t2"}};
+        config.objRegs = {{"head", "ps-t1", "ps-t2"}, {"body", "ps-t1", "ps-t2"}};
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

@@ -26,10 +26,9 @@ namespace AGRemapCore {
      Lumine's own ``.ini`` fixers -- onto LumineHeaven, a skin of THREE components whose main mesh is unnamed
      :raw-html:`<br />` :raw-html:`<br />`
 
-     LumineHeaven (6.3) is a main mesh (component ``""``, two draw slots), a ``Bang`` and an ``Eye``, so Lumine is
-     fixed by THREE fixers, one per component, built from one :cpp:class:`GIMIComponentFixerConfig` -- see
-     :cpp:func:`makeGIMIComponentFixer` for the shape and ``data/IniFixData/Lumine/LumineFixer.cpp`` for her own
-     choices. Pair it with :cpp:class:`LumineParser`
+     LumineHeaven (6.3) is a main mesh (component ``""``), a ``Bang`` and an ``Eye``, and Lumine is fixed onto them by ONE
+     fixer, :cpp:func:`GIMIClassicFixer::fixer` over a table with :cpp:member:`GIMIClassicFixer::Table::splitInto` --
+     see ``data/IniFixData/Lumine/LumineFixer.cpp`` for the choices of the pair. Pair it with :cpp:class:`LumineParser`
      @endrst
      */
     class LumineFixer {
@@ -38,19 +37,9 @@ namespace AGRemapCore {
             LumineFixer() = delete;
 
             /**
-             * @brief The fixer onto LumineHeaven's main mesh -- what :cpp:func:`IniFixBuilderFuncs::lumineHeavenMain6_3` returns
+             * @brief The fixer onto LumineHeaven -- what :cpp:func:`IniFixBuilderFuncs::lumineHeaven6_3` returns
              */
-            static IniFixBuilder::Factory main6_3();
-
-            /**
-             * @brief The fixer onto LumineHeaven's ``Bang`` -- what :cpp:func:`IniFixBuilderFuncs::lumineHeavenBang6_3` returns
-             */
-            static IniFixBuilder::Factory bang6_3();
-
-            /**
-             * @brief The fixer onto LumineHeaven's ``Eye`` -- what :cpp:func:`IniFixBuilderFuncs::lumineHeavenEye6_3` returns
-             */
-            static IniFixBuilder::Factory eye6_3();
+            static IniFixBuilder::Factory lumineHeaven6_3();
     };
 }
 

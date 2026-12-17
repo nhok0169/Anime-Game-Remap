@@ -629,7 +629,7 @@ namespace AGRemapCore {
              @rst
              The parser for a 6.1-era **Raiden** ``.ini`` file :raw-html:`<br />` :raw-html:`<br />`
 
-             Builds a :cpp:class:`GIMIParser` over four mod objects, classified by a single
+             A :cpp:class:`GIMIParser` over five mod objects with no command edits, classified by a single
              :cpp:class:`GIMISectionClassifier` in the two ways it supports:
              :raw-html:`<br />` :raw-html:`<br />`
 
@@ -640,12 +640,14 @@ namespace AGRemapCore {
                are in the classifier's ``indexKeyToModObj`` rather than its ``hashKeyOnlyToModObj``
              * ``("", "blend")`` is the ``Blend.buf`` the fix remaps, and its ``blend_vb`` hash
                names it outright -- so it *is* in ``hashKeyOnlyToModObj``, with no index involved
+             * ``("", "face")`` is named by her face diffuse's hash (:cpp:func:`GIMIParser::faceDiffuseHashKey`), the
+               same way
 
              :raw-html:`<br />`
 
              The parser is also built with ``disjointModObjs`` **false**, so one `section`_ may be
-             attributed to several mod objects -- see the constructed parser's own comment for the
-             3dmigoto grammar bug behind that
+             attributed to several mod objects: a mod drawing her whole ``ib`` in one section is all
+             three of head, body and dress
              @endrst
              */
             static IniParseBuilder::Factory raiden6_1();
@@ -717,97 +719,12 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The 2.5 parser for **Sanhua** -- the first Wuthering Waves character, and the first row
-             built by :cpp:func:`makeWWMIParser`: seven draw slots on her ``vb0`` hash plus their
-             ``match_first_index``, the bone-data and shape-key overrides by a hash of their own.
-             See ``data/IniParseData/Sanhua/SanhuaParser.cpp``
+             The 3.2 parser for **Miyabi**, built by :cpp:func:`makeZZMIParser`: one classifier per
+             component (``Body``, ``Legs``, ``Hair``, ``HairShadow``), each filtered to that component's
+             own hash rows. See ``data/IniFixData/Miyabi/MiyabiFixer.cpp``
              @endrst
              */
-            static IniParseBuilder::Factory sanhua2_5();
-
-            /**
-             * @brief
-             @rst
-             The parser for a **SanhuaExorcist** mod at game version ``2.5``, built by
-             :cpp:func:`makeWWMIParser` -- her six draw slots on her ``vb0`` hash, the bone-data
-             override and the two shape-key overrides by their own hashes
-             @endrst
-             */
-            static IniParseBuilder::Factory sanhuaExorcist2_5();
-
-            /**
-             * @brief
-             @rst
-             The 2.8 parser for **Chisa** -- the second Wuthering Waves character, built by
-             :cpp:func:`makeWWMIParser`: seven draw slots on her ``vb0`` hash plus their
-             ``match_first_index``, the bone-data and shape-key overrides by a hash of their
-             own. See ``data/IniParseData/Chisa/ChisaParser.cpp``
-             @endrst
-             */
-            static IniParseBuilder::Factory chisa2_8();
-
-            /**
-             * @brief
-             @rst
-             The 3.6 parser for **Lynae**, built by :cpp:func:`makeWWMIParser`: eight draw slots on her
-             ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides by a
-             hash of their own. See ``data/IniParseData/Lynae/LynaeParser.cpp``
-             @endrst
-             */
-            static IniParseBuilder::Factory lynae3_6();
-
-            /**
-             * @brief
-             @rst
-             The 3.7 parser for **LynaePeppermint**, built by :cpp:func:`makeWWMIParser`: eight draw
-             slots on her ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key
-             overrides by a hash of their own. See
-             ``data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp``
-             @endrst
-             */
-            static IniParseBuilder::Factory lynaePeppermint3_7();
-
-            /**
-             * @brief
-             @rst
-             The 1.1 parser for **Changli**, built by :cpp:func:`makeWWMIParser`: eight draw slots on her
-             ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides by a
-             hash of their own. Filed at her oldest mesh, so a mod of any of her three mesh generations
-             is read. See ``data/IniParseData/Changli/ChangliParser.cpp``
-             @endrst
-             */
-            static IniParseBuilder::Factory changli1_1();
-
-            /**
-             * @brief
-             @rst
-             The 2.4 parser for **ChangliNymph**, built by :cpp:func:`makeWWMIParser`: eight draw slots
-             on her ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides
-             by a hash of their own. See ``data/IniParseData/ChangliNymph/ChangliNymphParser.cpp``
-             @endrst
-             */
-            static IniParseBuilder::Factory changliNymph2_4();
-
-            /**
-             * @brief
-             @rst
-             The 1.1 parser for **Jinhsi**, built by :cpp:func:`makeWWMIParser`: seven draw slots on her
-             ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides by a hash
-             of their own. See ``data/IniParseData/Jinhsi/JinhsiParser.cpp``
-             @endrst
-             */
-            static IniParseBuilder::Factory jinhsi1_1();
-
-            /**
-             * @brief
-             @rst
-             The 3.5 parser for **ChisaParfait**, built by :cpp:func:`makeWWMIParser`: EIGHT draw
-             slots on her ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key
-             overrides by a hash of their own. The version is the SKIN's, which is the one her assets
-             are filed at. See ``data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp``
-             @endrst
-             */
-            static IniParseBuilder::Factory chisaParfait3_5();
+            static IniParseBuilder::Factory miyabi3_2();
 
             /**
              * @brief
@@ -825,7 +742,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              CitlaliWhisperofStars' 6.7 parser -- a skin of THREE components (a Body of four draw
-             slots, a Bangs and an Eyes), built by :cpp:func:`makeGIMIComponentParser`
+             slots, a Bangs and an Eyes), built by :cpp:func:`GIMIClassicParser::componentParser`
              @endrst
              */
             static IniParseBuilder::Factory citlaliWhisperofStars6_7();
@@ -836,7 +753,7 @@ namespace AGRemapCore {
              The parser for a **CharlotteHurlock** ``.ini`` file :raw-html:`<br />` :raw-html:`<br />`
 
              A skin of several components, read one component at a time -- see
-             :cpp:func:`makeGIMIComponentParser` and
+             :cpp:func:`GIMIClassicParser::componentParser` and
              ``data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp``
              @endrst
              */

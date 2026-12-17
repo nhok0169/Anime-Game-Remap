@@ -14,6 +14,8 @@
 
 // ##### EndCredits
 
+#include <filesystem>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -32,7 +34,9 @@
 #include "AGRemapCore/model/iftemplate/IfTemplate.h"
 #include "AGRemapCore/model/strategies/ModType.h"
 #include "AGRemapCore/model/strategies/iniClassifiers/BaseIniClassifier.h"
+#include "AGRemapCore/tools/ObjectLifetime.h"
 #include "AGRemapCore/tools/z3/Z3Context.h"
+#include "AGRemapCore/tools/z3/Z3Predicate.h"
 #include "AGRemapCore/view/BaseLogger.h"
 
 
@@ -40,6 +44,9 @@ namespace AGRemapCore {
 
     template <typename K, typename V, typename KeyHash, typename KeyEqual>
     class BaseIniRemover;
+
+    class IniSharedState;
+    class IniParseData;
 
     /**
      * @brief
@@ -180,7 +187,10 @@ namespace AGRemapCore {
                                   std::optional<Version> toVersion = std::nullopt,
                                   std::optional<std::unordered_set<int>> filteredToModTypeIds = std::nullopt);
 
-            virtual ~IniFile() = default;
+            // Read through plain pointers by parsers, fixers and the Python binding -- see ObjectLifetime
+            virtual ~IniFile() {
+                ObjectLifetime::released(this);
+            }
 
             /**
              * @brief
@@ -319,6 +329,18 @@ namespace AGRemapCore {
              @endrst
              */
             std::shared_ptr<BaseLogger> logger;
+
+            /**
+             * @brief
+             @rst
+             The ``.ini`` files this one is fixed among, as they read with no fix in them, or ``nullptr`` for none
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             :cpp:class:`RemapService` sets it to the state of its run before it fixes this file; the parsers and
+             fixers read another file only through it (#linkedInis). Set rather than passed, as #logger is
+             @endrst
+             */
+            std::shared_ptr<IniSharedState> sharedState;
 
             /**
              * @brief
@@ -497,6 +519,26 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Whether a `section`_ named 'name' declared again in the same ``.ini`` file is MERGED into
+             its first declaration, rather than ignored :raw-html:`<br />` :raw-html:`<br />`
+
+             This is 3DMigoto's rule for a file it includes (every mod's ``.ini``, each under a namespace
+             of its own): a `section`_ whose name starts with one of 3DMigoto's section prefixes
+             (``ShaderOverride``, ``ShaderRegex``, ``TextureOverride``, ``CustomShader``,
+             ``CommandList``, ``BuiltInCustomShader``, ``BuiltInCommandList``, ``Resource``, ``Key``,
+             ``Preset``, ``Include``) is namespaced, and a repeat of it is rejected -- the first
+             declaration is the one that runs. Any other name (``[Constants]``, ``[Present]``,
+             ``[ClearRenderTargetView]``, ...) cannot be namespaced, and a repeat's lines are appended
+             to the first's. Names are compared without regard to case, as 3DMigoto compares them
+             @endrst
+             *
+             * @param name The `section`_'s name
+             */
+            static bool mergesRepeatedSection(const std::string& name);
+
+            /**
+             * @brief
+             @rst
              Classifies the .ini file, determining #isMod, #isFixed, and #modTypes -- reads the
              .ini file first via #readFileLines if it hasn't been read yet :raw-html:`<br />`
              :raw-html:`<br />`
@@ -568,11 +610,168 @@ namespace AGRemapCore {
             std::vector<std::string> getSectionNames();
 
             /**
+             * @brief
+             @rst
+             The resource `section`_ a binding's value names (``Resource...`` or ``ref Resource...``), under the name the
+             file declares it by -- found without regard to case, as 3DMigoto reads a section name -- or empty when the
+             file declares no such `section`_
+             @endrst
+             *
+             * @param value The value of the binding
+             * @return The `section`_'s name, as declared
+             */
+            std::string resourceNamed(const std::string& value);
+
+            /**
              * @brief The `section`_ named 'name', or ``nullptr`` when there is none
              *
              * @param name The name to look up
              */
             IfTemplate<std::string, std::string>* getSection(const std::string& name);
+
+            /**
+             * @brief
+             @rst
+             The call graph from the `section`_ 'root': it and every `section`_ it reaches through ``run =``, over this
+             file's own `sections`_ (borrowed, not copied) and in this file's :cpp:class:`Z3Context`, so every
+             condition the graph reports combines with this file's others. A 'root' the file does not have gives an
+             empty graph :raw-html:`<br />` :raw-html:`<br />`
+
+             What a value of a `section`_ is under each branch of a merged mod is a walk of this graph:
+             :cpp:func:`GraphCollect::rowsOf`
+             @endrst
+             *
+             * @param root The `section`_ to start from
+             *
+             * @return The graph
+             */
+            IniSectionGraph<std::string, std::string> sectionGraph(const std::string& root);
+
+            /**
+             * @brief What #copyGraph copies out of a file
+             */
+            struct GraphCopy {
+                /**
+                 * @brief Every `section`_ of the graph, deep-copied, with its name, in this file's order
+                 */
+                std::vector<std::pair<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>> sections;
+
+                /**
+                 * @brief Each resource of this file the copies name, under its new name and with all its `KVPs`_, by name
+                 */
+                std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>> resources;
+            };
+
+            /**
+             * @brief
+             @rst
+             A copy of the call graph from the `section`_ 'root' (#sectionGraph), to paste into another ``.ini`` file
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             The copies are deep: editing them never touches this file. Each value naming one of this file's resources
+             (``ResourceX``, ``ref ResourceX``, or a field of a list of them) is renamed to the resource's name followed
+             by 'resourceSuffix', and each such resource comes back under that name with every `KVP`_ it has here --
+             another file cannot name this one's resources, so it declares them again as its own. With ``RemapRef`` (the
+             default) as the suffix, an undo leaves the files they name alone. A 'root' the file does not have gives an
+             empty copy
+             @endrst
+             *
+             * @param root The `section`_ to start from
+             * @param resourceSuffix What each copied resource's name is followed by. **Default**: ``RemapRef``
+             *
+             * @return The copied `sections`_ and the resources they name
+             */
+            GraphCopy copyGraph(const std::string& root, const std::string& resourceSuffix = "RemapRef");
+
+            /**
+             * @brief What a `section`_ carries for an object to be found by it, eg. its ``hash`` and ``match_first_index``
+             */
+            using Identity = std::vector<std::pair<std::string, std::string>>;
+
+            /**
+             * @brief Resources declared somewhere other than this file's text, each by name with its `KVPs`_ -- see #resourceKVPs
+             */
+            using Resources = std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>>;
+
+            /**
+             * @brief
+             @rst
+             The `KVPs`_ of the resource a binding names (``ResourceX``, ``ref ResourceX``) -- every key of its `section`_
+             here, found as 3DMigoto finds it, without regard to case (#resourceNamed); else of the resource of that name
+             in 'elsewhere', eg. the game files a parser referenced for the fix to declare, or the resources an adoption
+             copied in (#adoptions). ``std::nullopt`` when neither has it
+             @endrst
+             *
+             * @param binding The value of the binding
+             * @param elsewhere Resources declared somewhere other than this file's text. **Default**: none
+             *
+             * @return The resource's `KVPs`_, eg. its ``filename`` and ``format``
+             */
+            std::optional<std::vector<std::pair<std::string, std::string>>> resourceKVPs(const std::string& binding,
+                                                                                          const Resources& elsewhere = {});
+
+            /**
+             * @brief
+             @rst
+             The file the resource a binding names reads (its ``filename``), as an absolute path from this file's folder
+             -- the resource found as #resourceKVPs finds it. ``std::nullopt`` for no binding, ``null``, a resource
+             neither here nor in 'elsewhere', or one with no ``filename``. Whether the file is on disk is not asked
+             @endrst
+             *
+             * @param binding The value of the binding, eg. ``ResourceBodyIB`` or ``ref ResourceBodyIB``
+             * @param elsewhere Resources declared somewhere other than this file's text. **Default**: none
+             *
+             * @return The file's absolute path
+             */
+            std::optional<std::string> resourcePath(const std::string& binding, const Resources& elsewhere = {});
+
+            /**
+             * @brief Whether a file draws an object's buffers itself -- see #adoptions
+             */
+            using BindsBuffers = std::function<bool(IniFile&)>;
+
+            /**
+             * @brief One object #adoptions copies in: which of the identities it is, and its copied `sections`_
+             */
+            struct Adoption {
+                std::size_t identity;                      //!< the index of the object's identity in what #adoptions was given
+                std::shared_ptr<GraphCopy> copy;           //!< its `section`_ in the linked file, with every one it reaches (#copyGraph)
+                IniFile* source = nullptr;                 //!< the linked file it is adopted from
+            };
+
+            /**
+             * @brief
+             @rst
+             The objects this file ADOPTS from its linked files (#linkedInis) -- for a mod whose objects are split across
+             ``.ini`` files :raw-html:`<br />` :raw-html:`<br />`
+
+             When 'bindsBuffers' says this file draws the buffers itself, each identity that no `section`_ here carries
+             and a linked file that does NOT draw the buffers carries is adopted: that `section`_ with every one it
+             reaches, copied (#copyGraph). A `section`_ is matched when each of the identity's keys has the given value (first value,
+             stripped, compared without regard to case). A graph is not adopted when one of its `sections`_ is named here
+             too, nor when another adoption already took one of them. An empty identity matches nothing
+             @endrst
+             *
+             * @param identities What a `section`_ of each object carries
+             * @param bindsBuffers Whether a file draws the buffers itself
+             *
+             * @return Each adopted object, in the order of 'identities'
+             */
+            std::vector<Adoption> adoptions(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers);
+
+            /**
+             * @brief
+             @rst
+             The reverse of #adoptions: which of 'identities' a linked file's #adoptions takes from this file -- the
+             objects this file then leaves alone
+             @endrst
+             *
+             * @param identities What a `section`_ of each object carries
+             * @param bindsBuffers Whether a file draws the buffers itself
+             *
+             * @return The indices into 'identities' of the objects given away
+             */
+            std::vector<std::size_t> givenAway(const std::vector<Identity>& identities, const BindsBuffers& bindsBuffers);
 
             /**
              * @brief
@@ -663,6 +862,13 @@ namespace AGRemapCore {
             /**
              * @brief Parses all the :cpp:class:`IfTemplate`\\s for the .ini file -- see #getIfTemplates for the cached version
              *
+             @rst
+             A `section`_ declared more than once is read as 3DMigoto reads it (see
+             #mergesRepeatedSection): one :cpp:class:`IfTemplate`, under the first declaration's name,
+             holding every declaration's lines when the name merges, and the first declaration's alone
+             when it does not
+             @endrst
+             *
              * @return The parsed :cpp:class:`IfTemplate`\\s, keyed by `section`_ name
              */
             const tsl::ordered_map<std::string, std::unique_ptr<IfTemplate<std::string, std::string>>>& readIfTemplates();
@@ -700,6 +906,185 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Another ``.ini`` file of the same mod, read the way this one is, and classified :raw-html:`<br />`
+             :raw-html:`<br />`
+
+             The new file takes this one's #getModTypes as its mod types to choose from, and its #downloadMode,
+             #fromVersion and #toVersion. A mod's files are one mod: a file beside the one being fixed that binds
+             textures on the same draws, or a recolour in its own ``.ini``, is read as the same character's
+             @endrst
+             *
+             * @param file The path to the other ``.ini`` file
+             * @param forcedFromModTypeIds The ids of the mod types the new file is forced to be classified as, or
+             *      ``std::nullopt`` to classify it among this file's mod types. **Default**: ``std::nullopt``
+             *
+             * @return The new file
+             */
+            std::unique_ptr<IniFile> sibling(const std::string& file,
+                                             std::optional<std::unordered_set<int>> forcedFromModTypeIds = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             Another ``.ini`` file of the same mod, read the way this one is, and classified, from its text in
+             'other' rather than from the disk -- see the other overload :raw-html:`<br />` :raw-html:`<br />`
+
+             For a file of #sharedState: the disk may hold that file with a fix written into it by now
+             @endrst
+             *
+             * @param other The other ``.ini`` file, read
+             * @param forcedFromModTypeIds The ids of the mod types the new file is forced to be classified as, or
+             *      ``std::nullopt`` to classify it among this file's mod types. **Default**: ``std::nullopt``
+             *
+             * @return The new file
+             */
+            std::unique_ptr<IniFile> sibling(const IniFile& other,
+                                             std::optional<std::unordered_set<int>> forcedFromModTypeIds = std::nullopt) const;
+
+            /**
+             * @brief
+             @rst
+             The files of #sharedState linked to this one by what their text names -- see
+             :cpp:func:`IniSharedState::linked` -- each as it reads with no fix in it. Empty with no #sharedState
+             or no path
+             @endrst
+             */
+            std::vector<IniFile*> linkedInis() const;
+
+            /**
+             * @brief
+             @rst
+             The state this file keeps for some of its variables, as another file reading them needs it -- see
+             #varState
+             @endrst
+             */
+            struct VarState {
+                VarState() = default;
+                VarState(const VarState&) = delete;
+                VarState& operator=(const VarState&) = delete;
+                VarState(VarState&&) = default;
+                VarState& operator=(VarState&&) = default;
+
+                /**
+                 * @brief
+                 @rst
+                 Copies of the `sections`_ that hold the state, in the file's order and under their own names, each
+                 cut to the lines that make it: a ``[Constants]`` keeps its declarations of #vars; every other
+                 `section`_ keeps the lines assigning one of #vars, plus what decides when it runs -- in a ``[Key...]``
+                 every line that assigns no other variable (``key``, ``type``, ``back``, ``condition``, ...), elsewhere
+                 its ``hash``, ``match_...`` and ``condition`` lines. An ``if`` block left empty goes
+                 @endrst
+                 */
+                std::vector<std::unique_ptr<IfTemplate<std::string, std::string>>> sections;
+
+                /**
+                 * @brief
+                 @rst
+                 The variables asked for, and every variable a line assigning one of them reads -- in its value or in
+                 an ``if`` it sits under -- to the closure. Lowercased, as :cpp:func:`IniNamingTools::varsIn` gives them
+                 @endrst
+                 */
+                std::set<std::string> vars;
+
+                /**
+                 * @brief
+                 @rst
+                 The #vars no ``[Constants]`` of the file declares -- 3DMigoto starts such a variable at 0
+                 @endrst
+                 */
+                std::set<std::string> undeclared;
+            };
+
+            /**
+             * @brief
+             @rst
+             The state this file keeps for 'vars': where they are declared and every `section`_ that assigns them --
+             ``[Present]``, a key, a trigger on a hash -- with the variables those lines read in turn. A file with no
+             ``namespace =`` names its variables after its path, so another file reads them only through a copy of
+             this state, renamed (:cpp:class:`GraphVarRename`).
+
+             Never a `section`_ that draws (one with ``match_first_index``) nor a ``[Resource...]``. Only the
+             `sections`_ that keep a line are copied
+             @endrst
+             *
+             * @param vars The variables, as :cpp:func:`IniNamingTools::varsIn` gives them
+             *
+             * @return The state
+             */
+            VarState varState(const std::set<std::string>& vars);
+
+            /**
+             * @brief
+             @rst
+             The values this file's variables can take, as one condition in #getZ3Ctx -- what tells a check that an
+             ``if`` chain covering every value a key cycles through leaves no state for an ``else``. Built from the
+             file's own lines on the first ask; #clear and #clearParse drop it :raw-html:`<br />` :raw-html:`<br />`
+
+             Every value written to a variable of this file counts, whatever ``if`` it sits under (a superset of the
+             values it takes, which is still sound):
+
+             * a ``[Constants]`` declaration, ``global [persist] $x = v`` (a declaration with no value, and a variable
+               no ``[Constants]`` declares, start at ``0``, 3DMigoto's default);
+             * a ``[Key...]`` cycle, ``$x = a, b, c``;
+             * any other assignment of a literal integer.
+
+             An empty entry writes nothing: a cycle's blank step (``$x = 0, 1,``) leaves the variable as it is, and a line
+             with no value (``$x`` alone, or ``$x =``) is one 3DMigoto ignores.
+
+             Each variable is :cpp:func:`Z3Predicate::valuesOf` its values (runs of three or more as a range, the rest as
+             equalities), for every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto's are
+             not), and the result is the AND over them. A variable gets NO constraint when any line assigns it
+             something other than a literal integer (``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another
+             namespace (``$\\ns\\x``) is never one of this file's. Not a background assumption of #getZ3Ctx: a
+             check that wants it ANDs it in
+             @endrst
+             *
+             * @return The condition, or ``std::nullopt`` when no variable is constrained
+             */
+            const std::optional<Z3Predicate>& variableBounds();
+
+            /**
+             * @brief
+             @rst
+             The parse data of the parser this file built for 'modType' (filed under its :cpp:member:`ModType::modTypeId`),
+             or ``nullptr`` when it built none -- what a step of a fixer's list reads the mod's values from, through
+             :cpp:func:`IniParseData::variables`. Nothing is built here
+             @endrst
+             *
+             * @param modType The mod type
+             *
+             * @return The parse data
+             */
+            IniParseData* parseDataOf(const ModType& modType);
+
+            /**
+             * @brief
+             @rst
+             The namespace this file declares -- a ``namespace = X`` line before its first `section`_, as
+             3DMigoto reads it -- or ``std::nullopt``
+             @endrst
+             */
+            std::optional<std::string> getNamespace();
+
+            /**
+             * @brief
+             @rst
+             The ``.ini`` files directly in 'folder' that the game loads: not one a modder turned off
+             (:cpp:func:`IniNamingTools::isDisabled`), and not a copy a fix generated
+             (:cpp:func:`IniNamingTools::isRemapCopyFile`)
+             @endrst
+             *
+             * @param folder The folder
+             * @param exclude A file to leave out, eg. the ``.ini`` file being read. **Default**: none
+             *
+             * @return Their full paths, sorted
+             */
+            static std::vector<std::string> loadedInis(const std::filesystem::path& folder,
+                                                       const std::filesystem::path& exclude = {});
+
+            /**
+             * @brief
+             @rst
              The result of the last #parse, or ``std::nullopt`` if this ``.ini`` file has never been
              parsed :raw-html:`<br />` :raw-html:`<br />`
 
@@ -722,7 +1107,13 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Clears the text read in from the ``.ini`` file :raw-html:`<br />` :raw-html:`<br />`
+             Clears the text read in from the ``.ini`` file, and everything parsed from it: the
+             :cpp:class:`IfTemplate`\s, the parsers and fixers built over them, and #getParseData
+             :raw-html:`<br />` :raw-html:`<br />`
+
+             The next #getIfTemplates, #parse or #fix reads the file again. A removal calls this after it
+             writes the file back, so a fix in the same run works from the file without the fix it removed
+             :raw-html:`<br />` :raw-html:`<br />`
 
              .. note::
                 If #getFile is ``std::nullopt``, the default run of this (with 'eraseSourceTxt'
@@ -737,7 +1128,8 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             Clears all the saved data for the ``.ini`` file -- the read text (via #clearRead), the
+             Clears all the saved data for the ``.ini`` file -- the read text and what was parsed from it (via
+             #clearRead), the
              classification results (#isMod / #isFixed / #modTypes / #isClassified), the parsed
              :cpp:class:`IfTemplate`\s, the shared :cpp:class:`Z3Context`, and #getParseData
              :raw-html:`<br />` :raw-html:`<br />`
@@ -751,6 +1143,15 @@ namespace AGRemapCore {
              * @param eraseSourceTxt Whether to also erase the text of a file-less .ini file -- forwarded to #clearRead. **Default**: ``false``
              */
             void clear(bool eraseSourceTxt = false);
+
+        private:
+            /**
+             * @brief Drops what was parsed from the read text: the built fixers and parsers, #getParseData and the
+             * :cpp:class:`IfTemplate`\s -- in that order, since each borrows from the next
+             */
+            void clearParse();
+
+        public:
 
             /**
              * @brief
@@ -1209,6 +1610,9 @@ namespace AGRemapCore {
             // Shared by every IfTemplate #readIfTemplates produces -- see #getIfTemplates' own doc
             // comment for why this needs to be shared rather than one-fresh-context-per-section.
             Z3Context z3Ctx_;
+
+            // #variableBounds, built on the first ask (the outer optional: whether it was built)
+            std::optional<std::optional<Z3Predicate>> variableBounds_;
 
             // Reads the raw bytes at 'path' as text, normalizing "\r\n"/"\r" line endings down to
             // "\n" (matching Python text-mode's universal newline translation), and stores the

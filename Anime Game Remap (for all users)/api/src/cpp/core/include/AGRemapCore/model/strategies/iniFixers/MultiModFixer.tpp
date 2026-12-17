@@ -26,7 +26,7 @@ namespace AGRemapCore {
                                                                       typename Child::Parser* parser):
         Base(), children_(std::move(children)) {
         // Through the setter rather than the base's constructor: a spliced-in FixerBase (the
-        // pybind11 layer's own) may not forward a parser argument at all -- see GIMIFixer's
+        // pybind11 layer's own) may not forward a parser argument at all -- see MigotoFixer's
         // constructor for the same treatment.
         this->setParser(parser);
     }

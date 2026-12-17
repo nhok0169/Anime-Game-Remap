@@ -15,7 +15,7 @@
 #ifndef LYNAE_FILM_SHADER_H
 #define LYNAE_FILM_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -35,16 +35,7 @@ namespace AGRemapCore {
      ``ps-t6``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaeFilmShader();
-
-    /**
-     * @brief
-     @rst
-     Where Lynae's own props material-code map (``c49bec43``) marks film (flag ``0x10``), as a 256 x 256
-     block mask -- for a mod that draws its props with the game's map
-     @endrst
-     */
-    WWMIFixerConfig::DrawReroute::FlagMask lynaePropsFilmFlags();
+    GameShaderCode lynaeFilmShader();
 }
 
 #endif

@@ -15,23 +15,23 @@
 
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/data/IniParseBuilderData.h"
-#include "AGRemapCore/data/IniParseData/GIMICharParser.h"
+#include "AGRemapCore/data/IniParseData/GIMIClassicParser.h"
 
 
 namespace AGRemapCore {
 
     IniParseBuilder::Factory IniParseBuilderFuncs::ningguang4_0() {
-        // The standard GIMI character shape -- see makeGIMICharParser for what that means and for
+        // The standard GIMI character shape -- see GIMIClassicParser for what that means and for
         // every mod object this produces. Only what Ningguang does differently lives here.
-        GIMICharParserConfig config{};
+        GIMIClassicParser::Table config{};
         config.modTypeId = ModTypeId::Ningguang;
-        config.downloadCharFolder = "Ningguang";
-        config.downloadVersionFolder = "4_0";
-        config.downloadPrefix = "Ningguang";
+        config.folder = "Ningguang";
+        config.version = "4_0";
+        config.prefix = "Ningguang";
         config.drawnObjs = {"head", "body", "dress"};
         config.texcoordStride = 20;
 
-        return makeGIMICharParser(std::move(config));
+        return GIMIClassicParser::parser(config);
     }
 
 

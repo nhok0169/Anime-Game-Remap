@@ -14,9 +14,13 @@
 #include "PyRegFillMissing.h"
 
 #include <memory>
+#include <optional>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
+
+#include <pybind11/stl.h>
 
 #include "../../../iftemplate/PyIfContentPart.h"
 #include "../../../../constants/PyConstantEnums.h"
@@ -32,11 +36,11 @@ AGRC::DownloadMode parseIniDownloadMode(const py::object &ini) {
 }
 
 
-PyRegFillMissing::Core::FillMissingFunc parseFillMissing(const py::object &fillMissing, const std::string &reg, bool toFront) {
+PyRegFillMissing::FillMissingFunc parseFillMissing(const py::object &fillMissing, const std::string &reg, bool toFront) {
     // The isinstance checks are deliberately str-then-list, in that order, matching the
     // pure-Python original's own _getFillMissingFunc chain.
     if (py::isinstance<py::str>(fillMissing)) {
-        return PyRegFillMissing::Core::makeFillMissing(reg, py::str(fillMissing).cast<std::string>(), toFront);
+        return PyRegFillMissing::makeFillMissing(reg, py::str(fillMissing).cast<std::string>(), toFront);
     }
 
     if (py::isinstance<py::list>(fillMissing)) {
@@ -50,7 +54,7 @@ PyRegFillMissing::Core::FillMissingFunc parseFillMissing(const py::object &fillM
             kvps.emplace_back(py::str(kvp[0]).cast<std::string>(), py::str(kvp[1]).cast<std::string>());
         }
 
-        return PyRegFillMissing::Core::makeFillMissing(std::move(kvps), toFront);
+        return PyRegFillMissing::makeFillMissing(std::move(kvps), toFront);
     }
 
     if (fillMissing.is_none() || !PyCallable_Check(fillMissing.ptr())) {
@@ -66,13 +70,13 @@ PyRegFillMissing::Core::FillMissingFunc parseFillMissing(const py::object &fillM
 }
 
 
-std::optional<PyRegFillMissing::Core::KeySet> parseKeysToTrack(const py::object &keysToTrack) {
+std::optional<PyRegFillMissing::KeySet> parseKeysToTrack(const py::object &keysToTrack) {
     // None means "every key", not "no keys" -- see this function's own doc comment.
     if (keysToTrack.is_none()) {
         return std::nullopt;
     }
 
-    PyRegFillMissing::Core::KeySet result;
+    PyRegFillMissing::KeySet result;
     for (auto key : keysToTrack) {
         result.insert(py::str(key).cast<std::string>());
     }
@@ -83,14 +87,28 @@ std::optional<PyRegFillMissing::Core::KeySet> parseKeysToTrack(const py::object 
 
 // Publishes 'ini' on a PyRegFillMissing for the lifetime of one forwarded 'edit' call -- see
 // PyRegFillMissing::currentIni's own note.
+std::unordered_map<const PyRegFillMissing *, py::object> &currentInis() {
+    static auto *inis = new std::unordered_map<const PyRegFillMissing *, py::object>();   // never freed: see defaultPartFilter's note
+    return *inis;
+}
+
+py::object currentIniOf(const PyRegFillMissing &edit) {
+    const auto found = currentInis().find(&edit);
+    return found == currentInis().end() ? py::none() : found->second;
+}
+
 class CurrentIniScope {
     public:
-        CurrentIniScope(PyRegFillMissing &edit, py::object ini): edit_(edit), previous_(edit.currentIni) {
-            edit_.currentIni = std::move(ini);
+        CurrentIniScope(PyRegFillMissing &edit, py::object ini): edit_(edit), previous_(currentIniOf(edit)) {
+            currentInis()[&edit_] = std::move(ini);
         }
 
         ~CurrentIniScope() {
-            edit_.currentIni = std::move(previous_);
+            if (previous_.is_none()) {
+                currentInis().erase(&edit_);
+            } else {
+                currentInis()[&edit_] = std::move(previous_);
+            }
         }
 
         CurrentIniScope(const CurrentIniScope&) = delete;
@@ -102,7 +120,7 @@ class CurrentIniScope {
 };
 
 
-PyRegFillMissing::Core::PartFilter parsePartFilter(const py::object &partFilter, py::object modType, py::object ini) {
+PyRegFillMissing::PartFilter parsePartFilter(const py::object &partFilter, py::object modType, py::object ini) {
     if (partFilter.is_none() || !PyCallable_Check(partFilter.ptr())) {
         return {};
     }
@@ -113,14 +131,14 @@ PyRegFillMissing::Core::PartFilter parsePartFilter(const py::object &partFilter,
     py::object heldModType = std::move(modType);
     py::object heldIni = std::move(ini);
 
-    return [heldFilter, heldModType, heldIni](const PyRegFillMissing::Core::IterData &iterData, const AGRC::ModType *,
-                                               AGRC::IniFile *) -> PyRegFillMissing::Core::OrderRanges {
+    return [heldFilter, heldModType, heldIni](const PyRegFillMissing::IterData &iterData, const AGRC::ModType *,
+                                               AGRC::IniFile *) -> PyRegFillMissing::OrderRanges {
         // The captured Python modType/ini are handed over rather than the core's own (always-null)
         // pointers -- same shape, and same reason, as PyGraphGroupEdit's own keyFilters.
         py::object result = heldFilter(py::cast(&iterData, py::return_value_policy::reference), heldModType, heldIni);
 
         PyPartRanges ranges(result);
-        const PyRegFillMissing::Core::OrderRanges *parsedRanges = ranges.get();
+        const PyRegFillMissing::OrderRanges *parsedRanges = ranges.get();
         if (parsedRanges == nullptr) {
             throw py::type_error("A RegFillMissing partFilter must return a Ranges (or a list of (start, end) bounds), not None");
         }
@@ -130,28 +148,45 @@ PyRegFillMissing::Core::PartFilter parsePartFilter(const py::object &partFilter,
 }
 
 
-PyRegFillMissing::PyRegFillMissing(std::string regObj, py::object fillMissingObj, py::object fillModeObj, bool dependOnDownload,
-                                    bool trackKeys, py::object keysToTrackObj):
-    Core(std::move(regObj)), fillMissingObj(std::move(fillMissingObj)), keysToTrackObj(std::move(keysToTrackObj)) {
+// 'fillMissing' as the edit holds it: the value given and the function made of it with the edit's register and mode,
+// together, so it reads back and is made again when the register or the mode changes
+struct PyFillMissing {
+    py::object given;
+    PyRegFillMissing::FillMissingFunc made;
 
-    // An omitted 'fillMode' materializes the real RegFillMissingMode.FillMissing member rather than
-    // staying None, so reading '.fillMode' back gives the member itself.
-    this->fillModeObj = fillModeObj.is_none() ? enumMember(AGRC::RegFillMissingMode::FillMissing) : std::move(fillModeObj);
-    this->dependOnDownload = dependOnDownload;
-    this->trackKeys = trackKeys;
+    void operator()(PyIfContentPart &part) const {
+        if (made) {
+            py::gil_scoped_acquire gil;
+            made(part);
+        }
+    }
+};
+
+void setFillMissing(PyRegFillMissing &edit, const py::object &given) {
+    edit.fillMissing = PyFillMissing{given, parseFillMissing(given, edit.reg, edit.fillMode == AGRC::RegFillMissingMode::TopdownCover)};
 }
 
+py::object fillMissingGiven(const PyRegFillMissing &edit) {
+    const PyFillMissing *own = edit.fillMissing ? edit.fillMissing.target<PyFillMissing>() : nullptr;
+    return own != nullptr ? own->given : (edit.fillMissing ? py::object(py::cast(edit.fillMissing)) : py::none());
+}
 
-void PyRegFillMissing::refresh() {
-    fillMode = toRegFillMissingMode(fillModeObj);
+// after the register or the mode changes: the function made again from what was given
+void remakeFillMissing(PyRegFillMissing &edit) {
+    if (edit.fillMissing && edit.fillMissing.target<PyFillMissing>() != nullptr) {
+        setFillMissing(edit, fillMissingGiven(edit));
+    }
+}
 
-    // Mode and fill function are re-derived together -- see this method's own doc comment.
-    bool toFront = (fillMode == AGRC::RegFillMissingMode::TopdownCover);
-    fillMissing = parseFillMissing(fillMissingObj, reg, toFront);
-
-    // Re-derived per edit for the same reason as the two above: an in-place mutation of the set the
-    // caller passed has to be honoured.
-    keysToTrack = parseKeysToTrack(keysToTrackObj);
+py::object keysToTrackToPy(const std::optional<PyRegFillMissing::KeySet> &keys) {
+    if (!keys.has_value()) {
+        return py::none();
+    }
+    py::set result;
+    for (const std::string &key : *keys) {
+        result.add(key);
+    }
+    return result;
 }
 
 
@@ -200,39 +235,129 @@ keysToTrack: Optional[Set[:class:`str`]]
     If this value is ``None``, then **every** key is tracked :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+coverOnlyUncovered: :class:`bool`
+    See :attr:`coverOnlyUncovered` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+everyMissingPart: :class:`bool`
+    See :attr:`everyMissingPart` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+skipWhen: Optional[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`skipWhen` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+bindBefore: Optional[:class:`str`]
+    See :attr:`bindBefore` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+coverRegs: List[:class:`str`]
+    See :attr:`coverRegs` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+onlyWhenAbsent: :class:`bool`
+    See :attr:`onlyWhenAbsent` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+countMissingElse: :class:`bool`
+    See :attr:`countMissingElse` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+valueVariable: :class:`str`
+    See :attr:`valueVariable` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
+
+elseWhereVariable: :class:`str`
+    See :attr:`elseWhereVariable` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``""``
     )doc");
 
     // py::init(factory) rather than py::init<...>(): the core class owns std::function members
     // through its own and its base's typedefs, and a factory returning a unique_ptr avoids ever
     // needing to move-construct the class itself -- see PyGraphRemove.cpp's identical note.
     cls.def(py::init([](std::string reg, py::object fillMissing, py::object fillMode, bool dependOnDownload,
-                        bool trackKeys, py::object keysToTrack) {
-        return std::make_unique<PyRegFillMissing>(std::move(reg), std::move(fillMissing), std::move(fillMode),
-                                                   dependOnDownload, trackKeys, std::move(keysToTrack));
+                        bool trackKeys, py::object keysToTrack, bool coverOnlyUncovered, bool everyMissingPart,
+                        py::object skipWhen, py::object bindBefore, py::object coverRegs, bool onlyWhenAbsent,
+                        bool countMissingElse, std::string valueVariable, std::string elseWhereVariable) {
+        auto edit = std::make_unique<PyRegFillMissing>(std::move(reg));
+        edit->valueVariable = std::move(valueVariable);
+        edit->elseWhereVariable = std::move(elseWhereVariable);
+        edit->coverOnlyUncovered = coverOnlyUncovered;
+        edit->everyMissingPart = everyMissingPart;
+        edit->onlyWhenAbsent = onlyWhenAbsent;
+        edit->countMissingElse = countMissingElse;
+        if (!coverRegs.is_none()) {
+            edit->coverRegs = coverRegs.cast<std::vector<std::string>>();
+        }
+        if (!skipWhen.is_none()) {
+            py::sequence kvp = skipWhen.cast<py::sequence>();
+            if (kvp.size() != 2) {
+                throw py::type_error("'skipWhen' must be a (key, value) tuple or None");
+            }
+            edit->skipWhen = std::make_pair(py::str(kvp[0]).cast<std::string>(), py::str(kvp[1]).cast<std::string>());
+        }
+        if (!bindBefore.is_none()) {
+            edit->bindBefore = py::str(bindBefore).cast<std::string>();
+        }
+        // an omitted 'fillMode' is RegFillMissingMode.FillMissing
+        edit->fillMode = fillMode.is_none() ? AGRC::RegFillMissingMode::FillMissing : toRegFillMissingMode(fillMode);
+        edit->dependOnDownload = dependOnDownload;
+        edit->trackKeys = trackKeys;
+        edit->keysToTrack = parseKeysToTrack(keysToTrack);
+        setFillMissing(*edit, fillMissing);
+        return edit;
     }), py::arg("reg"), py::arg("fillMissing"), py::arg("fillMode") = py::none(), py::arg("dependOnDownload") = false,
-        py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none());
+        py::arg("trackKeys") = false, py::arg("keysToTrack") = py::none(), py::arg("coverOnlyUncovered") = false,
+        py::arg("everyMissingPart") = false, py::arg("skipWhen") = py::none(), py::arg("bindBefore") = py::none(),
+        py::arg("coverRegs") = py::none(), py::arg("onlyWhenAbsent") = false, py::arg("countMissingElse") = false,
+        py::arg("valueVariable") = std::string(), py::arg("elseWhereVariable") = std::string());
+
+    cls.def_readwrite("elseWhereVariable", &PyRegFillMissing::elseWhereVariable, py::doc(R"doc(
+:class:`str`: Under ``RegFillMissingMode.FillMissingElse``, the name of a variable holding a :class:`Z3Predicate` -- the
+states the mod draws in -- read from the list the edit runs in: an ``else`` is added only where it can run in one of them
+(the 'where' of :meth:`addMissingElses`). Empty, or a variable that does not exist, adds an ``else`` to every chain that
+needs one
+    )doc"));
+
+    cls.def_readwrite("valueVariable", &PyRegFillMissing::valueVariable, py::doc(R"doc(
+:class:`str`: The name of a variable whose value, as text (:meth:`GraphEditVariables.text`), is what the edit fills --
+``<reg> = <the variable>``, read from the list the edit runs in -- in place of :attr:`fillMissing`. Empty, or a variable
+that does not exist, fills with :attr:`fillMissing`
+    )doc"));
 
     cls.def_property("reg", [](const PyRegFillMissing &self) {
         return self.reg;
     }, [](PyRegFillMissing &self, std::string reg) {
         self.reg = std::move(reg);
+        remakeFillMissing(self);
     }, py::doc(R"doc(
 :class:`str`: The register to search for
     )doc"));
 
     cls.def_property("fillMissing", [](const PyRegFillMissing &self) {
-        return self.fillMissingObj;
+        return fillMissingGiven(self);
     }, [](PyRegFillMissing &self, py::object fillMissing) {
-        self.fillMissingObj = std::move(fillMissing);
+        setFillMissing(self, fillMissing);
     }, py::doc(R"doc(
 Union[:class:`str`, List[Tuple[:class:`str`, :class:`str`]], Callable[[:class:`IfContentPart`], Any]]: How to
 fill in the :class:`IfContentPart`\s with their corresponding values
     )doc"));
 
     cls.def_property("fillMode", [](const PyRegFillMissing &self) {
-        return self.fillModeObj;
+        return enumMember(self.fillMode);
     }, [](PyRegFillMissing &self, py::object fillMode) {
-        self.fillModeObj = std::move(fillMode);
+        self.fillMode = toRegFillMissingMode(fillMode);
+        remakeFillMissing(self);
     }, py::doc(R"doc(
 :class:`RegFillMissingMode`: What mode used to search and fill the missing register
     )doc"));
@@ -256,6 +381,87 @@ section that draws on some of them (an ``if`` / ``else if`` chain with no ``else
 included. ``FillMissing`` is not affected. **Default**: ``False``
     )doc"));
 
+    cls.def_property("coverOnlyUncovered", [](const PyRegFillMissing &self) {
+        return self.coverOnlyUncovered;
+    }, [](PyRegFillMissing &self, bool coverOnlyUncovered) {
+        self.coverOnlyUncovered = coverOnlyUncovered;
+    }, py::doc(R"doc(
+:class:`bool`: Whether a cover (``TopdownCover`` / ``BottomCover``) fills only the roots that do not bind the register
+on every path through them. A cover otherwise fills EVERY root once some root lacks it. ``FillMissing`` is not affected.
+**Default**: ``False``
+    )doc"));
+
+    cls.def_property("everyMissingPart", [](const PyRegFillMissing &self) {
+        return self.everyMissingPart;
+    }, [](PyRegFillMissing &self, bool everyMissingPart) {
+        self.everyMissingPart = everyMissingPart;
+    }, py::doc(R"doc(
+:class:`bool`: Whether ``FillMissing`` fills EVERY part that lacks the register itself, each in place, rather than only
+the parts the fill bubbles up to (one part holding all the branches that lack it, or the end of a guarded branch). Covers
+are not affected. **Default**: ``False``
+    )doc"));
+
+    cls.def_property("coverRegs", [](const PyRegFillMissing &self) {
+        return self.coverRegs;
+    }, [](PyRegFillMissing &self, std::vector<std::string> coverRegs) {
+        self.coverRegs = std::move(coverRegs);
+    }, py::doc(R"doc(
+List[:class:`str`]: Other registers ANY of which, bound on every path through a root, count as binding the register
+there too -- for a cover only. For a role the mods of one character write at different registers: a texture bound at
+either layout's register means the mod brings its own. **Default**: empty
+    )doc"));
+
+    cls.def_property("bindBefore", [](const PyRegFillMissing &self) -> py::object {
+        if (!self.bindBefore.has_value()) {
+            return py::none();
+        }
+        return py::str(*self.bindBefore);
+    }, [](PyRegFillMissing &self, const py::object &bindBefore) {
+        if (bindBefore.is_none()) {
+            self.bindBefore = std::nullopt;
+            return;
+        }
+        self.bindBefore = py::str(bindBefore).cast<std::string>();
+    }, py::doc(R"doc(
+Optional[:class:`str`]: A key a binding has to come BEFORE to cover a root -- for a cover only. The usual one is
+``"drawindexed"``: a `section`_ that draws before it binds a texture draws with whatever was bound before it, so a root
+whose first part holding either key has this key first counts as uncovered, and the cover lands at its top (where the
+section's own binding still overrides it for the draws after). **Default**: ``None``, a binding anywhere covers
+    )doc"));
+
+    cls.def_property("countMissingElse", [](const PyRegFillMissing &self) {
+        return self.countMissingElse;
+    }, [](PyRegFillMissing &self, bool countMissingElse) {
+        self.countMissingElse = countMissingElse;
+    }, py::doc(R"doc(
+:class:`bool`: Whether a cover (``TopdownCover`` / ``BottomCover``) also counts an ``if`` / ``else if`` chain
+with no ``else`` as leaving a path without the register -- the path where none of its conditions holds (see
+:meth:`IniSectionGraph.isKeyFullyCover`). ``FillMissing`` is not affected. **Default**: ``False``
+    )doc"));
+
+    cls.def_property("skipWhen", [](const PyRegFillMissing &self) -> py::object {
+        if (!self.skipWhen.has_value()) {
+            return py::none();
+        }
+        return py::make_tuple(py::str(self.skipWhen->first), py::str(self.skipWhen->second));
+    }, [](PyRegFillMissing &self, const py::object &skipWhen) {
+        if (skipWhen.is_none()) {
+            self.skipWhen = std::nullopt;
+            return;
+        }
+
+        py::sequence kvp = skipWhen.cast<py::sequence>();
+        if (kvp.size() != 2) {
+            throw py::type_error("'skipWhen' must be a (key, value) tuple or None");
+        }
+        self.skipWhen = std::make_pair(py::str(kvp[0]).cast<std::string>(), py::str(kvp[1]).cast<std::string>());
+    }, py::doc(R"doc(
+Optional[Tuple[:class:`str`, :class:`str`]]: A `KVP`_ that keeps a part from being filled -- a part already
+carrying this key with this value (compared stripped and case-insensitively, as 3dmigoto reads it) is left
+as it is, in every :attr:`fillMode`. The usual one is ``("handling", "skip")``: a part that skips the draw
+draws nothing on the mod's own character, so it is given no ``drawindexed`` either. **Default**: ``None``
+    )doc"));
+
     cls.def_property("trackKeys", [](const PyRegFillMissing &self) {
         return self.trackKeys;
     }, [](PyRegFillMissing &self, bool trackKeys) {
@@ -267,16 +473,16 @@ graph, so that the ``partFilter`` given to :meth:`edit` receives a populated
     )doc"));
 
     cls.def_property("keysToTrack", [](const PyRegFillMissing &self) {
-        return self.keysToTrackObj;
+        return keysToTrackToPy(self.keysToTrack);
     }, [](PyRegFillMissing &self, py::object keysToTrack) {
-        self.keysToTrackObj = std::move(keysToTrack);
+        self.keysToTrack = parseKeysToTrack(keysToTrack);
     }, py::doc(R"doc(
 Optional[Set[:class:`str`]]: Which keys :attr:`trackKeys` should colour, or ``None`` for every key
     )doc"));
 
     cls.def_static("fillMissingGraph", [](py::object graph, const std::string &reg, const py::object &fillMissing) {
         PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
-        PyRegFillMissing::Core::fillMissingGraph(parsedGraph, reg, parseFillMissing(fillMissing, reg, false));
+        PyRegFillMissing::fillMissingGraph(parsedGraph, reg, parseFillMissing(fillMissing, reg, false));
         return graph;
     }, py::arg("graph"), py::arg("reg"), py::arg("fillMissing"), py::doc(R"doc(
 Fills the :class:`IfContentPart`\s from 'graph' that are missing 'reg'
@@ -303,7 +509,7 @@ Returns
 
     cls.def_static("addBottomCover", [](py::object graph, const std::string &reg, const py::object &fillMissing) {
         PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
-        PyRegFillMissing::Core::addBottomCover(parsedGraph, reg, parseFillMissing(fillMissing, reg, false));
+        PyRegFillMissing::addBottomCover(parsedGraph, reg, parseFillMissing(fillMissing, reg, false));
 
         // addBottomCover appends brand-new IfContentParts to each root section -- see addCover below.
         parsedGraph.refreshKeepAlive();
@@ -333,9 +539,48 @@ Returns
     The same graph that was passed in, with its roots covered
     )doc"));
 
+    cls.def_static("addMissingElses", [](py::object graph, const std::string &reg, std::optional<AGRC::Z3Predicate> where) {
+        PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
+        const bool added = PyRegFillMissing::addMissingElses(parsedGraph, reg, where);
+
+        // the new `else` parts are fresh IfContentParts -- see addCover below
+        parsedGraph.refreshKeepAlive();
+        return added;
+    }, py::arg("graph"), py::arg("reg"), py::arg("where") = py::none(), py::doc(R"doc(
+Gives an empty ``else`` to every ``if`` chain, in every section of 'graph', that has no ``else`` and sets 'reg' in one
+of its branches (in the branch's own lines, or in a nested chain that sets it) -- the step
+``RegFillMissingMode.FillMissingElse`` takes before filling
+
+A chain that never sets 'reg' gets nothing, and neither does a chain whose section only sets 'reg' in a ``run =``
+callee: what a callee binds is the callee's to default
+
+With 'where', a chain gets its ``else`` only if the ``else`` can run in a state 'where' holds in: the ``else``'s own
+condition (no branch of its chain taken, inside the branches around the chain in the same section) and 'where' must be
+satisfiable together -- so a chain covering every state the mod draws in, or keyed on states it never draws in (a
+namespace-merged member's ``if $\Master\swapvar == 0``), gets none. A caller's ``run =`` conditions are not counted
+
+Parameters
+----------
+graph: :class:`IniSectionGraph`
+    The graph whose sections are edited in place
+
+reg: :class:`str`
+    The register a branch must set
+
+where: Optional[:class:`Z3Predicate`]
+    The states an ``else`` must be able to run in, or ``None`` for any :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+Returns
+-------
+:class:`bool`
+    Whether any ``else`` was added
+    )doc"));
+
     cls.def_static("addCover", [](py::object graph, const std::string &reg, const py::object &fillMissing) {
         PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
-        PyRegFillMissing::Core::addCover(parsedGraph, reg, parseFillMissing(fillMissing, reg, true));
+        PyRegFillMissing::addCover(parsedGraph, reg, parseFillMissing(fillMissing, reg, true));
 
         // addCover appends brand-new IfContentParts to each root section, which the graph's
         // Python-side keep-alive has never seen -- see PyIniSectionGraph's own note on why every
@@ -369,8 +614,6 @@ Returns
     cls.def("edit", [](PyRegFillMissing &self, py::object graph, const py::object &modType,
                        const std::string &modName, const py::object &partFilter, bool trackKeys,
                        const py::object &keysToTrack) {
-        self.refresh();
-
         PyIniSectionGraph &parsedGraph = parseGraphArg(graph);
 
         // The C++ core takes 'modType' as a nullable ModType*, and the Python-side ModType is a
@@ -379,7 +622,7 @@ Returns
         // instead, which is what actually gets to read it.
         // The caller's trackKeys/keysToTrack are handed to the core, which combines them with this
         // edit's own -- see AGRemapCore::RegFillMissing::effectiveTrackKeys/effectiveKeysToTrack.
-        self.Core::edit(parsedGraph, nullptr, modName, parsePartFilter(partFilter, modType, self.currentIni),
+        self.edit(parsedGraph, nullptr, modName, parsePartFilter(partFilter, modType, currentIniOf(self)),
                         trackKeys, parseKeysToTrack(keysToTrack));
 
         // Either cover mode appends brand-new parts to each root -- see the addCover binding above.
@@ -393,7 +636,8 @@ Returns
        py::doc(R"doc(
 Fills the parts of 'graph' that are missing :attr:`reg`, by whichever strategy :attr:`fillMode`
 names -- :meth:`fillMissingGraph` for ``RegFillMissingMode.FillMissing``, :meth:`addCover` for
-``RegFillMissingMode.TopdownCover``, :meth:`addBottomCover` for ``RegFillMissingMode.BottomCover``
+``RegFillMissingMode.TopdownCover``, :meth:`addBottomCover` for ``RegFillMissingMode.BottomCover``, :meth:`addMissingElses`
+then :meth:`fillMissingGraph` for ``RegFillMissingMode.FillMissingElse``
 
 'partFilter' restricts *which* parts get filled: it is asked once per candidate part, and an empty
 :class:`Ranges` result skips that one. Under ``RegFillMissingMode.TopdownCover`` it is asked once

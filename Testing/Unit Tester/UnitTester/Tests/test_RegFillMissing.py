@@ -59,6 +59,31 @@ class RegFillMissingTest(BaseUnitTest):
         self.assertIs(edit.fillMode, FRB.RegFillMissingMode.TopdownCover)
         self.assertTrue(edit.dependOnDownload)
 
+    def test_init_settingsAsArguments(self):
+        edit = FRB.RegFillMissing("ps-t0", "ResourceX", FRB.RegFillMissingMode.TopdownCover, coverOnlyUncovered = True,
+                                  everyMissingPart = True, skipWhen = ("handling", "skip"), bindBefore = "drawindexed")
+        self.assertTrue(edit.coverOnlyUncovered)
+        self.assertTrue(edit.everyMissingPart)
+        self.assertEqual(edit.skipWhen, ("handling", "skip"))
+        self.assertEqual(edit.bindBefore, "drawindexed")
+
+    def test_init_coverSettingsAsArguments(self):
+        edit = FRB.RegFillMissing("ps-t0", "ResourceX", FRB.RegFillMissingMode.TopdownCover, coverRegs = ["ps-t1"],
+                                  onlyWhenAbsent = True, countMissingElse = True)
+        self.assertEqual(edit.coverRegs, ["ps-t1"])
+        self.assertTrue(edit.onlyWhenAbsent)
+        self.assertTrue(edit.countMissingElse)
+
+    def test_init_settingsDefaultOff(self):
+        edit = FRB.RegFillMissing("ib", "null")
+        self.assertFalse(edit.coverOnlyUncovered)
+        self.assertFalse(edit.everyMissingPart)
+        self.assertIsNone(edit.skipWhen)
+        self.assertIsNone(edit.bindBefore)
+        self.assertEqual(edit.coverRegs, [])
+        self.assertFalse(edit.onlyWhenAbsent)
+        self.assertFalse(edit.countMissingElse)
+
     def test_init_defaults_fillMissingModeAndNoDownloadDependency(self):
         edit = FRB.RegFillMissing("ib", "null")
 
@@ -231,6 +256,241 @@ class RegFillMissingTest(BaseUnitTest):
             FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx),
         ], name = "a")}
         return FRB.IniSectionGraph(sections, ["a"])
+
+    # ================================================
+    # ==================== skipWhen ===================
+
+    def test_skipWhen_defaultsToNone(self):
+        self.assertIsNone(FRB.RegFillMissing("z", "9").skipWhen)
+
+    def test_skipWhen_roundTrips(self):
+        edit = FRB.RegFillMissing("z", "9")
+        edit.skipWhen = ("handling", "skip")
+        self.assertEqual(edit.skipWhen, ("handling", "skip"))
+
+        edit.skipWhen = None
+        self.assertIsNone(edit.skipWhen)
+
+    def test_skipWhen_notAPair_raises(self):
+        edit = FRB.RegFillMissing("z", "9")
+        with self.assertRaises(TypeError):
+            edit.skipWhen = ("handling",)
+
+    def test_edit_skipWhen_partCarryingTheKVP_leftAlone(self):
+        graph = self.makeGraph(src = {"x": [(0, "1")], "handling": [(1, "skip")]})
+        edit = FRB.RegFillMissing("z", "9")
+        edit.skipWhen = ("handling", "skip")
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("x", "1"), ("handling", "skip")])
+
+    def test_edit_skipWhen_valueComparedStrippedAndCaseInsensitively(self):
+        graph = self.makeGraph(src = {"handling": [(0, " SKIP ")]})
+        edit = FRB.RegFillMissing("z", "9")
+        edit.skipWhen = ("handling", "skip")
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("handling", " SKIP ")])
+
+    def test_edit_skipWhen_otherValue_stillFilled(self):
+        graph = self.makeGraph(src = {"handling": [(0, "skip_all")]})
+        edit = FRB.RegFillMissing("z", "9")
+        edit.skipWhen = ("handling", "skip")
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("handling", "skip_all"), ("z", "9")])
+
+    def test_edit_skipWhen_onlyTheSectionCarryingIt_isSkipped(self):
+        sections = {"a": FRB.IfTemplate([FRB.IfContentPart({"handling": [(0, "skip")]}, 0)], name = "a"),
+                    "b": FRB.IfTemplate([FRB.IfContentPart({"y": [(0, "2")]}, 0)], name = "b")}
+        graph = FRB.IniSectionGraph(sections, ["a", "b"])
+
+        edit = FRB.RegFillMissing("z", "9")
+        edit.skipWhen = ("handling", "skip")
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph, "a"), [("handling", "skip")])
+        self.compareList(self.entries(graph, "b"), [("y", "2"), ("z", "9")])
+
+    # a toggle that binds 'z' only while it is on: `if $i == 0 / z = a / endif`, after a part with 'x'
+    def makeToggleGraph(self) -> FRB.IniSectionGraph:
+        z3Ctx = FRB.Z3Context()
+        sections = {"a": FRB.IfTemplate([
+            FRB.IfContentPart({"x": [(0, "1")]}, 0),
+            FRB.IfPredPart("if $i == 0", FRB.IfPredPartType.If, z3Ctx),
+            FRB.IfContentPart({"z": [(0, "a")]}, 1),
+            FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx),
+        ], name = "a")}
+        return FRB.IniSectionGraph(sections, ["a"])
+
+    def test_countMissingElse_defaultsToFalse(self):
+        self.assertFalse(FRB.RegFillMissing("z", "9").countMissingElse)
+
+    def test_edit_topdownCover_toggleWithoutElse_takenAsCoveredByDefault(self):
+        graph = self.makeToggleGraph()
+        FRB.RegFillMissing("z", "9", fillMode = FRB.RegFillMissingMode.TopdownCover).edit(graph, None)
+
+        self.compareList(self.entries(graph), [("x", "1")])
+
+    def test_edit_topdownCover_countMissingElse_toggleWithoutElse_coveredAtTheFront(self):
+        graph = self.makeToggleGraph()
+        edit = FRB.RegFillMissing("z", "9", fillMode = FRB.RegFillMissingMode.TopdownCover)
+        edit.countMissingElse = True
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("z", "9"), ("x", "1")])
+
+    # ================================================
+    # ============ FillMissingElse =====================
+
+    def test_edit_fillMissingElse_toggleWithoutElse_filledInAnElseOfItsOwn(self):
+        # the path through no branch gets the register, and no other path does: not the part before the chain
+        graph = self.makeToggleGraph()
+        FRB.RegFillMissing("z", "9", fillMode = FRB.RegFillMissingMode.FillMissingElse).edit(graph, None)
+
+        section = graph.getSection("a")
+        self.assertEqual(len(section), 6)
+        self.compareList(self.entries(graph), [("x", "1")])
+        self.compareList(self.entries(graph, partInd = 2), [("z", "a")])
+        self.assertEqual(section[3].type, FRB.IfPredPartType.Else)
+        self.compareList(self.entries(graph, partInd = 4), [("z", "9")])
+        self.assertEqual(section[5].type, FRB.IfPredPartType.EndIf)
+
+    def test_edit_fillMissingElse_chainNotSettingTheRegister_noElse(self):
+        # a chain that never sets 'z' keeps its shape: FillMissing's own placement, nothing more
+        z3Ctx = FRB.Z3Context()
+        sections = {"a": FRB.IfTemplate([
+            FRB.IfContentPart({"x": [(0, "1")]}, 0),
+            FRB.IfPredPart("if $i == 0", FRB.IfPredPartType.If, z3Ctx),
+            FRB.IfContentPart({"y": [(0, "a")]}, 1),
+            FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)], name = "a")}
+        graph = FRB.IniSectionGraph(sections, ["a"])
+        graphWithElse = FRB.IniSectionGraph({"a": sections["a"].deepcopy()}, ["a"])
+
+        FRB.RegFillMissing("z", "9", fillMode = FRB.RegFillMissingMode.FillMissingElse).edit(graph, None)
+        FRB.RegFillMissing("z", "9").edit(graphWithElse, None)
+
+        self.assertEqual(len(graph.getSection("a")), 4)
+        for i in (0, 2):
+            self.compareList(self.entries(graph, partInd = i), self.entries(graphWithElse, partInd = i))
+
+    def test_edit_fillMissingElse_chainWithElse_unchanged(self):
+        z3Ctx = FRB.Z3Context()
+        sections = {"a": FRB.IfTemplate([
+            FRB.IfPredPart("if $i == 0", FRB.IfPredPartType.If, z3Ctx),
+            FRB.IfContentPart({"z": [(0, "a")]}, 1),
+            FRB.IfPredPart("else", FRB.IfPredPartType.Else, z3Ctx),
+            FRB.IfContentPart({"z": [(0, "b")]}, 1),
+            FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)], name = "a")}
+        graph = FRB.IniSectionGraph(sections, ["a"])
+
+        FRB.RegFillMissing("z", "9", fillMode = FRB.RegFillMissingMode.FillMissingElse).edit(graph, None)
+
+        self.assertEqual(len(graph.getSection("a")), 5)
+        self.compareList(self.entries(graph, partInd = 3), [("z", "b")])
+
+    def test_addMissingElses_nestedChain_bothGetAnElse(self):
+        # the inner chain sets 'z' on some paths of the outer branch, so the outer chain lacks it on its other path too
+        z3Ctx = FRB.Z3Context()
+        sections = {"a": FRB.IfTemplate([
+            FRB.IfPredPart("if $i == 0", FRB.IfPredPartType.If, z3Ctx),
+            FRB.IfPredPart("if $j == 0", FRB.IfPredPartType.If, z3Ctx),
+            FRB.IfContentPart({"z": [(0, "a")]}, 2),
+            FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx),
+            FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)], name = "a")}
+        graph = FRB.IniSectionGraph(sections, ["a"])
+
+        self.assertTrue(FRB.RegFillMissing.addMissingElses(graph, "z"))
+
+        types = [getattr(part, "type", None) for part in graph.getSection("a").parts]
+        self.assertEqual(types, [FRB.IfPredPartType.If, FRB.IfPredPartType.If, None, FRB.IfPredPartType.Else, None,
+                                 FRB.IfPredPartType.EndIf, FRB.IfPredPartType.Else, None, FRB.IfPredPartType.EndIf])
+
+    def test_addMissingElses_nothingToAdd_false(self):
+        graph = self.makeGraph()
+        self.assertFalse(FRB.RegFillMissing.addMissingElses(graph, "z"))
+
+    # `if $i == 0 / z = a / elif $i == 1 / y = b / endif` in 'z3Ctx', and a condition in the same context
+    def makeTwoBranchGraph(self, z3Ctx) -> FRB.IniSectionGraph:
+        sections = {"a": FRB.IfTemplate([
+            FRB.IfPredPart("if $i == 0", FRB.IfPredPartType.If, z3Ctx),
+            FRB.IfContentPart({"z": [(0, "a")]}, 1),
+            FRB.IfPredPart("else if $i == 1", FRB.IfPredPartType.Elif, z3Ctx),
+            FRB.IfContentPart({"y": [(0, "b")]}, 1),
+            FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)], name = "a")}
+        return FRB.IniSectionGraph(sections, ["a"])
+
+    def condition(self, text: str, z3Ctx) -> FRB.Z3Predicate:
+        return FRB.IfPredPart("if " + text, FRB.IfPredPartType.If, z3Ctx).query
+
+    def test_addMissingElses_where_chainCoversEveryDrawnState_noElse(self):
+        # the mod draws only while $i is 0 or 1, and the chain has a branch for each: the `else` never runs where it draws
+        z3Ctx = FRB.Z3Context()
+        graph = self.makeTwoBranchGraph(z3Ctx)
+        where = self.condition("$i == 0", z3Ctx) | self.condition("$i == 1", z3Ctx)
+
+        self.assertFalse(FRB.RegFillMissing.addMissingElses(graph, "z", where))
+        self.assertEqual(len(graph.getSection("a")), 5)
+
+    def test_addMissingElses_where_drawnStateOutsideTheChain_elseAdded(self):
+        z3Ctx = FRB.Z3Context()
+        graph = self.makeTwoBranchGraph(z3Ctx)
+        where = self.condition("$i == 2", z3Ctx)
+
+        self.assertTrue(FRB.RegFillMissing.addMissingElses(graph, "z", where))
+        self.assertEqual(graph.getSection("a")[4].type, FRB.IfPredPartType.Else)
+
+    def test_addMissingElses_where_drawnOnlyInTheBranch_noElse(self):
+        # a namespace-merged member: `if $m == 0 ... endif`, the mod drawing only while $m is 0 -- the `else` is another member's
+        z3Ctx = FRB.Z3Context()
+        sections = {"a": FRB.IfTemplate([
+            FRB.IfPredPart("if $m == 0", FRB.IfPredPartType.If, z3Ctx),
+            FRB.IfContentPart({"z": [(0, "a")]}, 1),
+            FRB.IfPredPart("endIf", FRB.IfPredPartType.EndIf, z3Ctx)], name = "a")}
+        graph = FRB.IniSectionGraph(sections, ["a"])
+
+        self.assertFalse(FRB.RegFillMissing.addMissingElses(graph, "z", self.condition("$m == 0", z3Ctx)))
+        self.assertEqual(len(graph.getSection("a")), 3)
+
+    def test_elseWhereVariable_defaultsToEmpty(self):
+        self.assertEqual(FRB.RegFillMissing("z", "9").elseWhereVariable, "")
+
+    # ================================================
+    # ============ bindBefore ==========================
+
+    # a root that DRAWS before it binds the register: covered by the unordered test, not by a binding that has to come
+    # first (a slot drawn with whatever was bound before it -- CharlotteHurlock2's Body A)
+    def makeDrawFirstGraph(self) -> FRB.IniSectionGraph:
+        return self.makeGraph(src = {"drawindexed": [(0, "auto")], "ps-t0": [(1, "ResourceMod")]})
+
+    def test_bindBefore_defaultsToNone(self):
+        self.assertIsNone(FRB.RegFillMissing("z", "9").bindBefore)
+
+    def test_edit_topdownCover_drawBeforeBinding_coveredWithoutBindBefore(self):
+        graph = self.makeDrawFirstGraph()
+        edit = FRB.RegFillMissing("ps-t0", "ResourceGame", fillMode = FRB.RegFillMissingMode.TopdownCover)
+        edit.coverOnlyUncovered = True
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("drawindexed", "auto"), ("ps-t0", "ResourceMod")])
+
+    def test_edit_topdownCover_bindBefore_drawBeforeBinding_coveredAtTheFront(self):
+        graph = self.makeDrawFirstGraph()
+        edit = FRB.RegFillMissing("ps-t0", "ResourceGame", fillMode = FRB.RegFillMissingMode.TopdownCover)
+        edit.coverOnlyUncovered = True
+        edit.bindBefore = "drawindexed"
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("ps-t0", "ResourceGame"), ("drawindexed", "auto"), ("ps-t0", "ResourceMod")])
+
+    def test_edit_topdownCover_bindBefore_bindingBeforeTheDraw_nothingAdded(self):
+        graph = self.makeGraph(src = {"ps-t0": [(0, "ResourceMod")], "drawindexed": [(1, "auto")]})
+        edit = FRB.RegFillMissing("ps-t0", "ResourceGame", fillMode = FRB.RegFillMissingMode.TopdownCover)
+        edit.coverOnlyUncovered = True
+        edit.bindBefore = "drawindexed"
+        edit.edit(graph, None)
+
+        self.compareList(self.entries(graph), [("ps-t0", "ResourceMod"), ("drawindexed", "auto")])
 
     def test_onlyWhenAbsent_defaultsToFalse(self):
         self.assertFalse(FRB.RegFillMissing("z", "9").onlyWhenAbsent)
@@ -471,7 +731,7 @@ class RegFillMissingTest(BaseUnitTest):
         edit = FRB.RegFillMissing("z", "9", trackKeys = True, keysToTrack = keysToTrack)
 
         self.assertTrue(edit.trackKeys)
-        self.assertIs(edit.keysToTrack, keysToTrack)
+        self.assertEqual(edit.keysToTrack, keysToTrack)   # held as the edit's own (C++) data, read back
 
     def test_edit_noPartFilter_everyMissingPartStillFilled(self):
         graph = self.makeParentChildGraph()
@@ -561,7 +821,9 @@ class RegFillMissingTest(BaseUnitTest):
         seen = []
         keysToTrack = {"a"}
         edit = FRB.RegFillMissing("z", "9", trackKeys = True, keysToTrack = keysToTrack)
+        # the edit holds what it was given as its own (C++) data, so a change is set through the property
         keysToTrack.add("b")
+        edit.keysToTrack = keysToTrack
 
         def partFilter(iterData, modType, ini):
             seen.append(sorted(iterData.colouring.keys()))

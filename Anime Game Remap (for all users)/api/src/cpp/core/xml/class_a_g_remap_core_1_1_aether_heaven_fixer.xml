@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/AetherHeaven/AetherHeavenFixer.h" line="40" column="43" bodyfile="src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp" bodystart="149" bodyend="151"/>
+        <location file="include/AGRemapCore/data/IniFixData/AetherHeaven/AetherHeavenFixer.h" line="40" column="43" bodyfile="src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp" bodystart="101" bodyend="103"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
 AetherHeaven&apos;s own fixers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A skin of SEVERAL components merged onto a target of ONE, the inverse of :cpp:class:`AetherFixer`&apos;s direction.
-See :cpp:func:`makeGIMIMergeFixer`. Pair this with :cpp:class:`AetherHeavenParser`
+See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with :cpp:class:`AetherHeavenParser`
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniFixData/AetherHeaven/AetherHeavenFixer.h" line="32" column="5" bodyfile="include/AGRemapCore/data/IniFixData/AetherHeaven/AetherHeavenFixer.h" bodystart="32" bodyend="41"/>

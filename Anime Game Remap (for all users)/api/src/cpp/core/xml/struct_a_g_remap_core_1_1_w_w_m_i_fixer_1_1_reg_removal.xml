@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_w_w_m_i_fixer_1_1_reg_removal" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::WWMIFixer::RegRemoval</compoundname>
+    <includes refid="_w_w_m_i_fixer_8h" local="no">WWMIFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_fixer_1_1_reg_removal_1a319a081337c3cb8b79d017e2ef402167" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIFixer::RegRemoval::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::WWMIFixer::RegRemoval::reg</qualifiedname>
+        <briefdescription>
+<para>The register or key, eg. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><computeroutput>"ResourceBlendBufferOverride"</computeroutput> or <computeroutput>"run"</computeroutput> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="56" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_fixer_1_1_reg_removal_1af253a40e8bb39b1245c9b17150211d3d" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIFixer::RegRemoval::valuePrefix</definition>
+        <argsstring></argsstring>
+        <name>valuePrefix</name>
+        <qualifiedname>AGRemapCore::WWMIFixer::RegRemoval::valuePrefix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Drop it only when its value begins with this, ignoring case and leading space. Empty (the default) drops
+every value
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="65" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+A line a remapped section drops (:cpp:func:`removedLines`): a key, and the start of the values it is dropped
+for
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIFixer.h" line="52" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" bodystart="52" bodyend="66"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_1_1_reg_removal_1a319a081337c3cb8b79d017e2ef402167" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer::RegRemoval</scope><name>reg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_1_1_reg_removal_1af253a40e8bb39b1245c9b17150211d3d" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIFixer::RegRemoval</scope><name>valuePrefix</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

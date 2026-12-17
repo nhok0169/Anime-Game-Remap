@@ -332,7 +332,7 @@ def componentSpecs(components: List[str]) -> List[FRB.VGComponentSpec]:
 
 def makeParser(modType: FRB.ModType):
     """
-    The same parser makeGIMICharParser builds, assembled from Python so the fixer can reach its
+    The same parser GIMIClassicParser.parser builds, assembled from Python so the fixer can reach its
     IniFile: a GIMIParser whose sections are sorted by the API's hash / index classifier -- the
     drawn objects by the shared ib hash plus their match_first_index, everything else by a hash of
     its own
@@ -730,7 +730,7 @@ def makeFixer(component: str, components: List[str]):
         dropFixCalls = FRB.RegRemove({"run": lambda _ind, val: val in (NNFix, ORFix)})
         fillDraw = FRB.RegFillMissing("drawindexed", "auto", fillMode = FRB.RegFillMissingMode.BottomCover)   # the draw call moves onto each object, at its END...
         removeDraw = FRB.RegRemove({"drawindexed": None})                      # ...and off the shared ib section, which now only skips
-        addFix = FRB.RegDelimitedAdd([("run", plan["fix"] if normalMap else NNFix)], {"drawindexed": []}, pathEndOnlyWhenUndelimited = True,
+        addFix = FRB.RegDelimitedAdd([("run", plan["fix"] if normalMap else NNFix)], {"drawindexed": []},
                                     mode = FRB.RegDelimitedAddMode.PerPath)   # ONE call per path: NNFix/ORFix re-slot the ps-t registers, so two undo each other
         normalBack = FRB.RegRemap({"ps-tNormal": ["ps-t0"]})
         perGroup = []
@@ -789,7 +789,7 @@ def makeFixer(component: str, components: List[str]):
                 #   * a mod that binds ps-t0 needs the move, a mod already on ps-t1 needs nothing,
                 #     and a mod binding BOTH is a real case (some carry a light map too) -- that one
                 #     wants the swap, since its ps-t0 really is a diffuse in the old convention;
-                #   * it belongs in the shipped GIMICharFixerConfig (swapFaceRegs) as well, not just
+                #   * it belongs in the shipped GIMISteps (faceSwap) as well, not just
                 #     here, because every one of the 44 compiled characters carries the same swap.
                 group[("", "face")] = [rename, hashRemap, FRB.RegRemap({"ps-t0": ["ps-t1"], "ps-t1": ["ps-t0"]})]
             perGroup.append(group)

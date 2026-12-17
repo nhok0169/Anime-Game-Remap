@@ -39,12 +39,31 @@ namespace AGRemapCore {
         return impl_->predicate.to_string();
     }
 
+    // An operand that cannot change the result is not appended: `x & true` is x, `x & false` is false, and
+    // the same for | with the roles swapped. Without this, an else branch's condition -- the earlier
+    // branches negated AND the else's own `true` -- was written back as `!($c == 1) && 1`
     Z3Predicate Z3Predicate::operator&(const Z3Predicate& other) const {
-        return Z3Predicate(std::make_unique<Impl>(impl_->predicate && other.impl_->predicate, impl_->ctxKeepAlive));
+        const z3::expr& a = impl_->predicate;
+        const z3::expr& b = other.impl_->predicate;
+        if (b.is_true() || a.is_false()) {
+            return Z3Predicate(std::make_unique<Impl>(a, impl_->ctxKeepAlive));
+        }
+        if (a.is_true() || b.is_false()) {
+            return Z3Predicate(std::make_unique<Impl>(b, impl_->ctxKeepAlive));
+        }
+        return Z3Predicate(std::make_unique<Impl>(a && b, impl_->ctxKeepAlive));
     }
 
     Z3Predicate Z3Predicate::operator|(const Z3Predicate& other) const {
-        return Z3Predicate(std::make_unique<Impl>(impl_->predicate || other.impl_->predicate, impl_->ctxKeepAlive));
+        const z3::expr& a = impl_->predicate;
+        const z3::expr& b = other.impl_->predicate;
+        if (b.is_false() || a.is_true()) {
+            return Z3Predicate(std::make_unique<Impl>(a, impl_->ctxKeepAlive));
+        }
+        if (a.is_false() || b.is_true()) {
+            return Z3Predicate(std::make_unique<Impl>(b, impl_->ctxKeepAlive));
+        }
+        return Z3Predicate(std::make_unique<Impl>(a || b, impl_->ctxKeepAlive));
     }
 
     Z3Predicate Z3Predicate::operator!() const {
@@ -108,6 +127,58 @@ namespace AGRemapCore {
     Z3Predicate Z3Predicate::falseValue(Z3Context& ctx) {
         Z3Context::Impl& ctxImpl = ctx.impl();
         return Z3Predicate(std::make_unique<Impl>(ctxImpl.ctx->bool_val(false), ctxImpl.ctx));
+    }
+
+    Z3Predicate Z3Predicate::valuesOf(Z3Context& ctx, const std::string& variable, const Ranges<long long>& values) {
+        Z3Context::Impl& ctxImpl = ctx.impl();
+        z3::context& c = *ctxImpl.ctx;
+        if (values.isFull()) {
+            return Z3Predicate(std::make_unique<Impl>(c.bool_val(true), ctxImpl.ctx));
+        }
+
+        const z3::expr x = c.real_const(variable.c_str());
+        const auto value = [&c](long long v) {
+            return c.real_val(static_cast<int64_t>(v));
+        };
+
+        // a run of Ranges is [start, end): its last value is end - 1
+        z3::expr result = c.bool_val(false);
+        bool anyRange = false;
+        for (const auto& [start, end] : values.ranges) {
+            z3::expr run = c.bool_val(true);
+            if (!start.has_value() && !end.has_value()) {
+                continue;
+            } else if (!start.has_value()) {
+                run = x <= value(*end - 1);
+                anyRange = true;
+            } else if (!end.has_value()) {
+                run = x >= value(*start);
+                anyRange = true;
+            } else if (*end - *start >= 3) {
+                run = x >= value(*start) && x <= value(*end - 1);
+                anyRange = true;
+            } else {
+                run = x == value(*start);
+                for (long long v = *start + 1; v < *end; ++v) {
+                    run = run || x == value(v);
+                }
+            }
+            result = result || run;
+        }
+
+        // the equalities already name integers; a range needs saying so
+        if (anyRange) {
+            result = z3::is_int(x) && result;
+        }
+        return Z3Predicate(std::make_unique<Impl>(result.simplify(), ctxImpl.ctx));
+    }
+
+    Z3Predicate Z3Predicate::withValue(const std::string& variable, const std::string& value) const {
+        z3::context& c = impl_->predicate.ctx();
+        z3::expr_vector from(c), to(c);
+        from.push_back(c.real_const(variable.c_str()));
+        to.push_back(c.real_val(value.c_str()));
+        return Z3Predicate(std::make_unique<Impl>(impl_->predicate.substitute(from, to).simplify(), impl_->ctxKeepAlive));
     }
 
     Z3Predicate::Impl& Z3Predicate::impl() {

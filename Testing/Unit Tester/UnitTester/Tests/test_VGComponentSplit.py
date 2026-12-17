@@ -95,6 +95,16 @@ class VGComponentSplitTest(BaseUnitTest):
         self.assertEqual(len(body.keptTriangleIds[0]), body.stats.trianglesKept[0])
         self.assertEqual(len(bang.keptTriangleIds[0]), bang.stats.trianglesKept[0])
 
+    def test_triangleNamingAVertexPastTheBlend_isDropped(self):
+        # An index buffer of another mesh than the blend's (a game blend downloaded beside the mod's own ib) names vertices
+        # the blend does not have: such a triangle is no triangle of the split, whatever its other corners say
+        split = FRB.VGComponentSplit(Weights, Indices, [[[0, 1, 2], [1, 2, 7]]], makeSpecs())
+        body = split.split("Body")
+
+        self.assertEqual(body.ibs, [[[0, 1, 2]]])
+        self.assertEqual(body.keptTriangleIds, [[0]])
+        self.assertEqual(body.stats.trianglesDropped, [1])
+
     # ================ seams between two cut components ================
 
     # A strip of four triangles over six vertices: 0-1 wholly on the Main's group 0, 4-5 wholly on the Coat's
@@ -202,6 +212,40 @@ class VGComponentSplitTest(BaseUnitTest):
 
         # too short to hold a normal: as it is
         self.assertEqual(FRB.VGComponentSplit.mirrorPositionLine(b"\x01" * 12, 0.5), b"\x01" * 12)
+
+    def test_offsetPositionLine_movesOnlyThePosition(self):
+        line = struct.pack("<3f3f4f", 1, 2, 3, 0, 0, 1, 1, 0, 0, 1)
+        out = struct.unpack("<3f3f4f", FRB.VGComponentSplit.offsetPositionLine(line, (0.5, -1, 0.25)))
+        self.assertEqual(out[:3], (1.5, 1.0, 3.25))
+        self.assertEqual(out[3:], (0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0))
+
+        # too short to hold a position: as it is
+        self.assertEqual(FRB.VGComponentSplit.offsetPositionLine(b"\x01" * 8, (1, 1, 1)), b"\x01" * 8)
+
+    def test_offsetPositionLine_fadesWithTheOriginalHeight(self):
+        offset = (0, 1, 0)
+        fade = (1, 3)
+        def moved(y):
+            return struct.unpack("<3f", FRB.VGComponentSplit.offsetPositionLine(struct.pack("<3f", 0, y, 0), offset, fade))[1] - y
+
+        self.assertEqual(moved(0), 1.0)      # below 'full': the whole offset
+        self.assertEqual(moved(2), 0.5)      # half way
+        self.assertEqual(moved(4), 0.0)      # above 'none': nothing
+
+        # a fade whose 'none' is not above its 'full' is no fade
+        line = struct.pack("<3f", 0, 4, 0)
+        self.assertEqual(struct.unpack("<3f", FRB.VGComponentSplit.offsetPositionLine(line, offset, (3, 1)))[1], 5.0)
+
+    def test_fitTexcoordLine_widthFirstThenTheEdits(self):
+        line = bytes([10, 20, 30, 40]) + struct.pack("<2f", 0.5, 0.25) + struct.pack("<2f", 1, 2)
+
+        self.assertEqual(FRB.VGComponentSplit.fitTexcoordLine(line, 0, False, False), line)
+        self.assertEqual(FRB.VGComponentSplit.fitTexcoordLine(line, 0, True, False)[:4], bytes([10, 128, 128, 40]))
+        self.assertEqual(FRB.VGComponentSplit.fitTexcoordLine(line, 0, False, True), line[:12] + bytes(8))
+
+        # widened: zero-padded at the end; narrowed: the end dropped, so there is no TEXCOORD1 to zero
+        self.assertEqual(FRB.VGComponentSplit.fitTexcoordLine(line, 24, False, False), line + bytes(4))
+        self.assertEqual(FRB.VGComponentSplit.fitTexcoordLine(line, 12, True, True), bytes([10, 128, 128, 40]) + line[4:12])
 
     # A coat panel A with its own lining B 4 mm behind it, facing the other way; a single-layer panel C; and a panel
     # E 4 mm under D facing the SAME way (cloth over a body). Every vertex on the one component's group 0.
@@ -407,6 +451,31 @@ class VGSplitGroupResourceTest(BaseUnitTest):
         group = self._makeGroup("Body", ibPaths = [])
         self.assertTrue(group.fix())
         self.assertEqual(len(self._read("HeadFixed.ib")), 2 * 12)
+
+    def test_split_theFixsSplitWithoutWritingIt(self):
+        split = FRB.VGComponentSplit(Weights, Indices, Ibs, makeSpecs())
+        for component in ["Body", "Bang"]:
+            expected = split.split(component)
+            got = self._makeGroup(component).split()
+            self.assertEqual(got.stats.keptVertices, expected.stats.keptVertices)
+            self.assertEqual(got.keptTriangleIds, expected.keptTriangleIds)
+            self.assertEqual(got.ibs, expected.ibs)
+            self.assertFalse(os.path.exists(os.path.join(self._folder, "BlendFixed.buf")))
+
+        # the group's ib members when it is given no paths: only the head's ib, as test_fix_ibPathsDefaultToTheGroupsOwnMembers
+        self.assertEqual(len(self._makeGroup("Body", ibPaths = []).split().keptTriangleIds), 1)
+
+        # a 16-bit index buffer at its declared width
+        with open(os.path.join(self._folder, "Head16.ib"), "wb") as f:
+            f.write(b"".join(struct.pack("<3H", *tri) for tri in Ibs[0]))
+        group = self._makeGroup("Body", ibPaths = [os.path.join(self._folder, "Head16.ib"), os.path.join(self._folder, "Body.ib")])
+        group.ibBytesPerIndex = {os.path.join(self._folder, "Head16.ib"): 2}
+        self.assertEqual(group.split().ibs, split.split("Body").ibs)
+
+        # no blend member, or one whose file is missing: nothing to split
+        self.assertIsNone(FRB.VGSplitGroupResource("group", component = "Body", specs = makeSpecs()).split())
+        os.remove(os.path.join(self._folder, "Blend.buf"))
+        self.assertIsNone(self._makeGroup("Body").split())
 
     def test_fix_noBlendMember_raises(self):
         group = FRB.VGSplitGroupResource("group", component = "Body", specs = makeSpecs())

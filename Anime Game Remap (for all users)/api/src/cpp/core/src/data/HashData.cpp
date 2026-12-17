@@ -1435,7 +1435,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         // tex_<slot>_<role>. Here for a mod that recolours the skin by texture hash alone (`this = ...`),
         // which the classifier also knows the skin by (a texture hash one character alone claims
         // identifies it, see GlobalIniClassifiers) -- see
-        // GIMIComponentParserConfig, whose parser binds such an override in place of the
+        // GIMIClassicParser::Table, whose parser binds such an override in place of the
         // download for that slot.
         {{"6.7", "CharlotteHurlockBody", "tex_a_diffuse"}, "ef84e3a2"},
         {{"6.7", "CharlotteHurlockBody", "tex_a_lightmap"}, "568b4633"},
@@ -1486,7 +1486,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"4.3", "Neuvillette", "ib"}, "f055eadd"},
 
         // His SIDE MESHES -- his own unskinned draws that are no mod object -- for a mod that hides one by
-        // hash (Neuvillette9's mask: `ib = null` on each). See GIMIComponentFixerConfig::sideMeshes. Read
+        // hash (Neuvillette9's mask: `ib = null` on each). See GIMIClassicFixer::Table::sideMeshes. Read
         // off FrameAnalysis-Neuvillette-2026-09-24-205101: the face (6996 indices), the head-upper (3648)
         // and the eyebrows, which the skin draws under the SAME hash (f151ddf7) and so are not filed.
         {{"4.0", "Neuvillette", "ib_face"}, "24f8b383"},
@@ -1623,7 +1623,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"6.3", "Lumine", "tex_dress_lightmap"}, "d298f0bc"},
 
         // Her SIDE MESHES -- unskinned draws that are no mod object -- for a mod that hides one by hash (see
-        // GIMIComponentFixerConfig::sideMeshes). Read off the same dump: the face (4014 indices, binding the face
+        // GIMIClassicFixer::Table::sideMeshes). Read off the same dump: the face (4014 indices, binding the face
         // diffuse) and the head-upper (4290); the eyebrows (b33b1c97) the skin draws under the SAME hash, so they are
         // not filed.
         {{"4.0", "Lumine", "ib_face"}, "3049e662"},
@@ -1690,7 +1690,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"4.3", "Aether", "ib"}, "8ed7c5f0"},
 
         // His SIDE MESHES -- unskinned draws that are no mod object -- for a mod that hides one by hash (see
-        // GIMIComponentFixerConfig::sideMeshes). Read off the same dump: the face (4416 indices, the jaw-to-brow mesh)
+        // GIMIClassicFixer::Table::sideMeshes). Read off the same dump: the face (4416 indices, the jaw-to-brow mesh)
         // and the head-upper (2814). The 48-vertex eyebrows share one vertex buffer (2cfd04ad) with the skin's own, under
         // a different ib (3fc06416 here, a5a65960 there); nothing reads an eyebrow row, so neither is filed.
         {{"4.0", "Aether", "ib_face"}, "3e0837e2"},
@@ -1761,8 +1761,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         //   ChisaParfait's below and for the same reason: a mod carries whatever hash its author
         //   dumped, `WWMIFixerConfig::roles` is one generation, and a role that resolves to nothing
         //   downloads the GAME's texture over the mod's art. Their current (2.5 asset) and live
-        //   (Ultra High, re-measured at 3.7) hashes are deliberately NOT here -- they resolve through
-        //   `config.roles`, and filing them here would also make them remappable.
+        //   (Ultra High, re-measured at 3.7) hashes are filed with every character's at the end of
+        //   this table.
         //
         //   Hash-level evidence only: each pair correlates 1.00 with the current texture of that
         //   role (Data/Mod Downloads/WuWa/<Name>/<Name>HashLineage.json). Left out: `3cd03f60`, the
@@ -1916,9 +1916,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         //   over the mod's own art. Of her three mods on the internet, ChisaParfait1 is such an
         //   export -- 19 of its 19 texture hashes were unknown to the config (2026-09-28).
         //
-        //   Her CURRENT hashes are deliberately NOT here: they already resolve through
-        //   `config.roles`, and adding a character's live texture hashes to this table also makes
-        //   them remappable, which is a behaviour change this pair has no need of.
+        //   Her CURRENT hashes are filed with every character's at the end of this table.
         //
         //   Only hash-level evidence, via Tools/Misc/Diagnostics/wwmiHashHistory.py -- each of these
         //   is a file ChisaParfait1 ships UNMODIFIED, its pixels correlating >= 0.998 with the
@@ -1949,6 +1947,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         //   on hand). Every index window of those mods equals the 3.7 dump's, and so do cb4 and
         //   both shape-key hashes, which therefore resolve from this bucket at 3.7 too.
         {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "vb0"}, "0c33d628"},
+        // her black long-sleeved top, a mesh of its own she draws in the overworld only (LynaePeppermint -> Lynae's hiddenMeshes)
+        {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "blackShirt"}, "34c0d81d"},
         {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "cb4"}, "f02baf77"},
         {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "shapekey_offsets"}, "50e226d7"},
         {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "shapekey_scale"}, "3ed03673"},
@@ -1968,6 +1968,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli), "cb4"}, "f02baf77"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli), "shapekey_offsets"}, "d8decbca"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli), "shapekey_scale"}, "fd9483ca"},
+        // Her blindfold, a mesh of its own that several mods hide (WWMIFixerConfig::meshCounterparts). Filed at
+        // her first version because the fix has always matched it whatever the mod's version; when it was
+        // first drawn on this hash is not recorded
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Changli), "blindfoldMesh"}, "baaa6262"},
         // Changli (1.2): rehashed, one bone fewer in component 5 (WWMI-Assets' 1.3 Metadata.json)
         {{"1.2", ModTypeIdTools::getName(ModTypeId::Changli), "vb0"}, "5f8aac45"},
         {{"1.2", ModTypeIdTools::getName(ModTypeId::Changli), "shapekey_offsets"}, "1ccb8008"},
@@ -2009,6 +2013,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "cb4"}, "f02baf77"},
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "shapekey_offsets"}, "a90413a7"},
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "shapekey_scale"}, "05d2029d"},
+        // the skin's blindfold, her own mesh as Changli's is (WWMIFixerConfig::meshCounterparts)
+        {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "blindfoldMesh"}, "646aa163"},
+        // ChisaParfait's hair ribbon, a mesh of its own beside her slots (the Chisa -> ChisaParfait fix's sharedMeshes)
+        {{"3.5", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "hairRibbon"}, "b00403dc"},
         // CHANGLINYMPH'S OLDER TEXTURES, TYPED BY THE ROLE EACH PLAYS (2026-10-20): WWMI-Assets' ChangliSkin1
         //   generation from 2.4 to 2.5, each row a rename git records at its "2.6 diff" whose old register in that
         //   commit's TextureUsage.json is the one its successor's role reads today (wwmiAssetLineage.py). Not
@@ -2023,6 +2031,460 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"2.5", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairMap"}, "6f7a2dab"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairStrand"}, "91eab4e8"},
 
+        // ===== Miyabi and MiyabiBlossom (ZZZ 3.2, 2026-10-27) =====
+        // The first ZZZ characters. Every component skins from its own bone palette, so -- as for
+        // YelanTranquil -- each component's rows are filed under the COMPONENT's name. Read off frame dumps of
+        // the Agents menu's outfit preview (Data/Mod Downloads/ZZZ/<Name>/3_2/<Name>Hash.json); ZZZ has no asset
+        // repo here. The two outfits draw the SAME face (every Face row is filed under both), Blossom's hair
+        // uses Miyabi's hair textures, and one normal map (ebac056e) serves every main-shader object: a hash
+        // both characters claim identifies neither (GlobalIniClassifiers' unambiguous()). Objects A / B / C
+        // are the ib's ranges in first-index order, as ZZMI's match_first_index sections name them.
+        {{"3.2", "MiyabiBody", "draw_vb"}, "6201dd9e"},
+        {{"3.2", "MiyabiBody", "position_vb"}, "8ecb10b3"},
+        {{"3.2", "MiyabiBody", "blend_vb"}, "9a4227c8"},
+        {{"3.2", "MiyabiBody", "texcoord_vb"}, "303fb1b6"},
+        {{"3.2", "MiyabiBody", "ib"}, "981c1a1e"},
+        {{"3.2", "MiyabiBody", "tex_a_diffuse"}, "09a2bbd1"},
+        {{"3.2", "MiyabiBody", "tex_a_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiBody", "tex_a_lightmap"}, "fd289380"},
+        {{"3.2", "MiyabiBody", "tex_a_materialmap"}, "450770fd"},
+        // The sword: its index buffers are shared by both outfits and its textures are not, so a weapon
+        // mod's recolour has to move onto the skin's. Filed with the outfit (Body / Dress), whose fixer
+        // carries them; Miyabi alone draws these, so they also classify a weapon-only .ini.
+        {{"3.2", "MiyabiBody", "tex_weapon_diffuse"}, "718d7915"},
+        {{"3.2", "MiyabiBody", "tex_weapon_lightmap"}, "b73ed7e7"},
+        {{"3.2", "MiyabiBody", "tex_weapon_materialmap"}, "e1603ca5"},
+        {{"3.2", "MiyabiHair", "draw_vb"}, "5a8d28f4"},
+        {{"3.2", "MiyabiHair", "position_vb"}, "f9b9b064"},
+        {{"3.2", "MiyabiHair", "blend_vb"}, "8b2eeb77"},
+        {{"3.2", "MiyabiHair", "texcoord_vb"}, "b6530b86"},
+        {{"3.2", "MiyabiHair", "ib"}, "4faabaac"},
+        {{"3.2", "MiyabiHair", "tex_a_diffuse"}, "012e84e9"},
+        {{"3.2", "MiyabiHair", "tex_a_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiHair", "tex_a_lightmap"}, "a6ea6d83"},
+        {{"3.2", "MiyabiHair", "tex_a_materialmap"}, "d5462e37"},
+        {{"3.2", "MiyabiHair", "tex_b_diffuse"}, "012e84e9"},
+        {{"3.2", "MiyabiHair", "tex_b_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiHair", "tex_b_lightmap"}, "a6ea6d83"},
+        {{"3.2", "MiyabiHair", "tex_b_materialmap"}, "d5462e37"},
+        {{"3.2", "MiyabiLegs", "draw_vb"}, "8336ded4"},
+        {{"3.2", "MiyabiLegs", "position_vb"}, "e71bbd08"},
+        {{"3.2", "MiyabiLegs", "blend_vb"}, "bc586fd9"},
+        {{"3.2", "MiyabiLegs", "texcoord_vb"}, "fb94d66c"},
+        {{"3.2", "MiyabiLegs", "ib"}, "d8003df3"},
+        {{"3.2", "MiyabiLegs", "tex_a_diffuse"}, "012e84e9"},
+        {{"3.2", "MiyabiLegs", "tex_a_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiLegs", "tex_a_lightmap"}, "a6ea6d83"},
+        {{"3.2", "MiyabiLegs", "tex_a_materialmap"}, "d5462e37"},
+        {{"3.2", "MiyabiFace", "draw_vb"}, "0dbd45ea"},
+        {{"3.2", "MiyabiFace", "position_vb"}, "37afd6ad"},
+        {{"3.2", "MiyabiFace", "blend_vb"}, "d7781c46"},
+        {{"3.2", "MiyabiFace", "texcoord_vb"}, "60732ab5"},
+        {{"3.2", "MiyabiFace", "ib"}, "dbd59d30"},
+        {{"3.2", "MiyabiFace", "tex_a_diffuse"}, "1d487fd5"},
+        {{"3.2", "MiyabiFace", "tex_b_diffuse"}, "1d487fd5"},
+        {{"3.2", "MiyabiFace", "tex_c_diffuse"}, "1d487fd5"},
+        {{"3.2", "MiyabiHairShadow", "draw_vb"}, "e8082f3c"},
+        {{"3.2", "MiyabiHairShadow", "position_vb"}, "a10b08d2"},
+        {{"3.2", "MiyabiHairShadow", "blend_vb"}, "9c3d5e1f"},
+        {{"3.2", "MiyabiHairShadow", "texcoord_vb"}, "70717c93"},
+        {{"3.2", "MiyabiHairShadow", "ib"}, "acff032e"},
+        {{"3.2", "MiyabiHairShadow", "tex_a_diffuse"}, "012e84e9"},
+        {{"3.2", "MiyabiHairShadow", "tex_a_lightmap"}, "a6ea6d83"},
+        {{"3.2", "MiyabiHairShadow", "tex_a_materialmap"}, "d5462e37"},
+        {{"3.2", "MiyabiBlossomBody", "draw_vb"}, "a4a705f6"},
+        {{"3.2", "MiyabiBlossomBody", "position_vb"}, "6567066b"},
+        {{"3.2", "MiyabiBlossomBody", "blend_vb"}, "5121459b"},
+        {{"3.2", "MiyabiBlossomBody", "texcoord_vb"}, "01c36f40"},
+        {{"3.2", "MiyabiBlossomBody", "ib"}, "a913e9a9"},
+        {{"3.2", "MiyabiBlossomBody", "tex_a_diffuse"}, "18299e4d"},
+        {{"3.2", "MiyabiBlossomBody", "tex_a_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiBlossomBody", "tex_a_lightmap"}, "6b59bc2d"},
+        {{"3.2", "MiyabiBlossomBody", "tex_a_materialmap"}, "93d7173c"},
+        {{"3.2", "MiyabiBlossomDress", "draw_vb"}, "467f402c"},
+        {{"3.2", "MiyabiBlossomDress", "position_vb"}, "c2b0eca3"},
+        {{"3.2", "MiyabiBlossomDress", "blend_vb"}, "958db681"},
+        {{"3.2", "MiyabiBlossomDress", "texcoord_vb"}, "6eb82b02"},
+        {{"3.2", "MiyabiBlossomDress", "ib"}, "fbb18630"},
+        {{"3.2", "MiyabiBlossomDress", "tex_a_diffuse"}, "4e6c90bd"},
+        {{"3.2", "MiyabiBlossomDress", "tex_a_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiBlossomDress", "tex_a_lightmap"}, "7b8eb437"},
+        {{"3.2", "MiyabiBlossomDress", "tex_a_materialmap"}, "30590865"},
+        {{"3.2", "MiyabiBlossomDress", "tex_weapon_diffuse"}, "e1215530"},
+        {{"3.2", "MiyabiBlossomDress", "tex_weapon_lightmap"}, "9d2adcc5"},
+        {{"3.2", "MiyabiBlossomDress", "tex_weapon_materialmap"}, "4659445f"},
+        {{"3.2", "MiyabiBlossomHair", "draw_vb"}, "d011ed6c"},
+        {{"3.2", "MiyabiBlossomHair", "position_vb"}, "e49def56"},
+        {{"3.2", "MiyabiBlossomHair", "blend_vb"}, "28a01b2c"},
+        {{"3.2", "MiyabiBlossomHair", "texcoord_vb"}, "b8cb383f"},
+        {{"3.2", "MiyabiBlossomHair", "ib"}, "ecaf558f"},
+        {{"3.2", "MiyabiBlossomHair", "tex_a_diffuse"}, "012e84e9"},
+        {{"3.2", "MiyabiBlossomHair", "tex_a_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiBlossomHair", "tex_a_lightmap"}, "a6ea6d83"},
+        {{"3.2", "MiyabiBlossomHair", "tex_a_materialmap"}, "d5462e37"},
+        {{"3.2", "MiyabiBlossomHair", "tex_b_diffuse"}, "012e84e9"},
+        {{"3.2", "MiyabiBlossomHair", "tex_b_normalmap"}, "ebac056e"},
+        {{"3.2", "MiyabiBlossomHair", "tex_b_lightmap"}, "a6ea6d83"},
+        {{"3.2", "MiyabiBlossomHair", "tex_b_materialmap"}, "d5462e37"},
+        {{"3.2", "MiyabiBlossomFace", "draw_vb"}, "0dbd45ea"},
+        {{"3.2", "MiyabiBlossomFace", "position_vb"}, "37afd6ad"},
+        {{"3.2", "MiyabiBlossomFace", "blend_vb"}, "d7781c46"},
+        {{"3.2", "MiyabiBlossomFace", "texcoord_vb"}, "60732ab5"},
+        {{"3.2", "MiyabiBlossomFace", "ib"}, "dbd59d30"},
+        {{"3.2", "MiyabiBlossomFace", "tex_a_diffuse"}, "1d487fd5"},
+        {{"3.2", "MiyabiBlossomFace", "tex_b_diffuse"}, "1d487fd5"},
+        {{"3.2", "MiyabiBlossomFace", "tex_c_diffuse"}, "1d487fd5"},
+        {{"3.2", "MiyabiBlossomHairShadow", "draw_vb"}, "e8082f3c"},
+        {{"3.2", "MiyabiBlossomHairShadow", "position_vb"}, "f6b04928"},
+        {{"3.2", "MiyabiBlossomHairShadow", "blend_vb"}, "ce2b1e3e"},
+        {{"3.2", "MiyabiBlossomHairShadow", "texcoord_vb"}, "35f2cdb1"},
+        {{"3.2", "MiyabiBlossomHairShadow", "ib"}, "244eb75a"},
+        {{"3.2", "MiyabiBlossomHairShadow", "tex_a_diffuse"}, "012e84e9"},
+        {{"3.2", "MiyabiBlossomHairShadow", "tex_a_lightmap"}, "a6ea6d83"},
+        {{"3.2", "MiyabiBlossomHairShadow", "tex_a_materialmap"}, "d5462e37"},
+
+        // ===== WuWa: EVERY TEXTURE HASH OF A CHARACTER'S ROLE TABLE, TYPED BY ITS ROLE (2026-10-28) =====
+        //   So the parser's section classifier places a mod's texture override in its role's graph
+        //   (WWMIParser: `("tex", <role>)`), whatever generation of the texture its author dumped --
+        //   the same lookup that places a slot section by its vb0. Each row is one of the
+        //   character's `WWMITextureFacts::roles` that the older-generation rows above do not
+        //   already file:
+        //
+        //   * `<role>`: the current asset hash (WWMI-Assets / the download folder), at the version
+        //     the character's download folder was taken at.
+        //   * `<role>Live`: the hash the game binds with texture quality at its maximum, where
+        //     3DMigoto rehashes a texture as its mips stream in (`<Name>LiveHashes.json`). The same
+        //     texture as `<role>` at the same version, so it needs a type of its own.
+        //   * `<role>Old`, `<role>Old2`: an older generation a mod was found carrying, which no
+        //     source dates. Filed at the current version, as Sanhua's undated generations are filed
+        //     at placeholders: the classifier's lookup reads the newest version a value is filed at.
+        //
+        //   Nothing remaps these: the fix's `hash` remap runs over the slot sections it moves, which
+        //   match on vb0, and a texture override is copied into the fix with its match keys dropped.
+        // Sanhua
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "eyeMask"}, "c88cc1fc"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bangsDiffuse"}, "ae6e9014"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "irisDiffuse"}, "1dcc0f1d"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "t5Ramp"}, "1035197c"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bangsMask"}, "1c0c8b91"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "hairDiffuse"}, "68ca7071"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "hairNormal"}, "cef6494f"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "faceMask"}, "46177147"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "faceDiffuse"}, "881c236d"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skinNormal"}, "e39835c7"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skinDiffuse"}, "fde0f298"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bodiceNormal"}, "efb25eb3"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bodiceMask"}, "89ba19a1"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bodiceDiffuse"}, "abda232b"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skirtNormal"}, "f3b217ab"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skirtMask"}, "f0713dc7"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skirtDiffuse"}, "c689a8ee"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "irisDiffuseOld"}, "3cd03f60"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bangsDiffuseLive"}, "b0828323"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bangsMaskLive"}, "332a6aac"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "hairDiffuseLive"}, "07f0a2ea"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "hairNormalLive"}, "466478e4"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "faceMaskLive"}, "bf16c0c7"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "faceDiffuseLive"}, "d2765954"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skinNormalLive"}, "7aee2f16"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Sanhua), "skinNormalLive"}, "634e2c1d"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skinDiffuseLive"}, "fa792b59"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "t5RampLive"}, "091a8707"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bodiceNormalLive"}, "8141e933"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bodiceMaskLive"}, "02746d45"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "bodiceDiffuseLive"}, "fcecfdcb"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skirtNormalLive"}, "01ef7c05"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skirtMaskLive"}, "0b5be4da"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "skirtDiffuseLive"}, "1cd3181e"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "irisDiffuseLive"}, "5764478b"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::Sanhua), "eyeMaskLive"}, "d0524bfb"},
+        // SanhuaExorcist
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "bangsDiffuse"}, "f8d5c991"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "bangsMask"}, "63c807fe"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "t5Ramp"}, "4478285f"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "hairDiffuse"}, "11171f1c"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "hairNormal"}, "9febd992"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceMask"}, "46177147"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceDiffuse"}, "c98e83cd"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoNormal"}, "72739d6e"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoMask"}, "e0c15187"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoDiffuse"}, "52f35e6d"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "lowerNormal"}, "221b8ad6"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "lowerDiffuse"}, "8e5306a9"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "eyeMask"}, "c88cc1fc"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "irisDiffuse"}, "1dcc0f1d"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "irisDiffuseOld"}, "3cd03f60"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "bangsDiffuseLive"}, "af3ba241"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "bangsMaskLive"}, "0442ed26"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "t5RampLive"}, "38074c14"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "hairDiffuseLive"}, "10980f87"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "hairNormalLive"}, "77a480f9"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceMaskLive"}, "bf16c0c7"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceDiffuseLive"}, "280300b0"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoNormalLive"}, "773ed913"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoMaskLive"}, "bc4f430b"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoDiffuseLive"}, "2dad4dfe"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "lowerNormalLive"}, "83b34054"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "lowerDiffuseLive"}, "dfd02e32"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "eyeMaskLive"}, "d0524bfb"},
+        {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "irisDiffuseLive"}, "5764478b"},
+        // Chisa
+        {{"3.6", ModTypeIdTools::getName(ModTypeId::Chisa), "eyeDiffuse"}, "8224e584"},
+        // ChisaParfait
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "frontHairMask"}, "d3b9ba76"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "frontHairDiffuse"}, "f2646d21"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "frontHairNormal"}, "9ccd7ea7"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "irisDiffuse"}, "226b31fc"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "eyeDiffuse"}, "8224e584"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "hairMask"}, "3f433212"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "hairDiffuse"}, "a94ee44f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "hairRamp"}, "81f48e54"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "hairTipRamp"}, "57aa5a71"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "hairNormal"}, "d547f3c6"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "faceMask"}, "226d9bc4"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "faceDiffuse"}, "53e96488"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "upperNormal"}, "3c4279a9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "upperMask"}, "6b7ae743"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "upperDiffuse"}, "4c420ea9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "lowerNormal"}, "b9a888ec"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "lowerMask"}, "4668fce8"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "lowerDiffuse"}, "1d79fc96"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "lowerSheen"}, "74a761f5"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "bodySheen"}, "4bee4070"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "panelMask"}, "2f911db8"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "panelNormal"}, "56e725c4"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "panelDiffuse"}, "1e1b7bbc"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "panelMatcap"}, "00e3f13b"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "propMask"}, "2c990f51"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "propDiffuse"}, "71a6e63f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "propNormal"}, "e4463fca"},
+        // Changli
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsDiffuse"}, "89da6405"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsMap"}, "25e6decf"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsOutline"}, "fcec9218"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsStrand"}, "7eb470fc"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "coatDiffuse"}, "258c919f"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "coatNormal"}, "59b52b44"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "coatOutline"}, "e047ea9c"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "eyeDiffuse"}, "1bc98900"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "eyeMask"}, "8383cbbf"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "faceDiffuse"}, "a97f587b"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "faceMask"}, "05187cd9"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "glow"}, "21f813ba"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairDiffuse"}, "9a3f146d"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairMap"}, "0484ab73"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairOutline"}, "c0f0b1e1"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairStrand"}, "fde34d42"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerDiffuse"}, "3e6d3c8e"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerMask"}, "4da65048"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerNormal"}, "ee867ac2"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDetail"}, "5ed7e436"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDiffuse"}, "8407b021"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperMask"}, "3ff7cad2"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperNormal"}, "69994531"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsDiffuseLive"}, "259c280f"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsMapLive"}, "96177e42"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsOutlineLive"}, "dc8bd99e"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "bangsStrandLive"}, "06fbc0a7"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "coatDiffuseLive"}, "2d7babdb"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "coatNormalLive"}, "1061f8d7"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "coatOutlineLive"}, "5a9f3650"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "eyeDiffuseLive"}, "f0536df1"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "eyeHighlight"}, "dd9d28ce"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "eyeIris"}, "6bf7a371"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "eyeMaskLive"}, "a506a70d"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "faceDiffuseLive"}, "eefe376d"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "faceMaskLive"}, "e0fa653e"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "glowLive"}, "742c5c7b"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairDiffuseLive"}, "3800a5cc"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairMapLive"}, "fcf01372"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairOutlineLive"}, "48e4d268"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "hairStrandLive"}, "8b0bbdb6"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerDiffuseLive"}, "0a1ba232"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerMaskLive"}, "f3245be3"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerNormalLive"}, "7f609046"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDetailLive"}, "cce7a5fa"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDiffuseLive"}, "90aaf120"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperMaskLive"}, "9e3e0ad8"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperNormalLive"}, "f27be670"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperRamp"}, "2ce995ee"},
+        // ChangliNymph
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsDiffuse"}, "45938ff1"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsMap"}, "edd1df6c"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsStrand"}, "b7ea5559"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bodyDiffuse"}, "12638aa6"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bodyNormal"}, "1b670385"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "eyeDiffuse"}, "1bc98900"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "eyeMask"}, "8383cbbf"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "faceDiffuse"}, "8c983968"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "faceMask"}, "85e460ab"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "glow"}, "21f813ba"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairDiffuse"}, "e5a02d0a"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairMap"}, "0484ab73"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairStrand"}, "0a785985"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "shawlDiffuse"}, "f938eae9"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "shawlNormal"}, "97de9831"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerDiffuse"}, "014b4c3f"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerNormal"}, "46328db0"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "skirtDiffuse"}, "ccc37f56"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "skirtNormal"}, "8c630ed4"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsDiffuseLive"}, "f87e0c3a"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsMapLive"}, "16c9c42e"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsStrandLive"}, "bb990db0"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bodyDiffuseLive"}, "b5b89c82"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bodyMask"}, "b4ef021f"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bodyMaskOld"}, "c4daa4c2"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bodyNormalLive"}, "4caadf2f"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bodyNormalLive"}, "1676c989"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "eyeDiffuseLive"}, "f0536df1"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "eyeHighlight"}, "a32859fe"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "eyeIris"}, "6bf7a371"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "eyeMaskLive"}, "a506a70d"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "faceDiffuseLive"}, "72755a8c"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "faceMaskLive"}, "5c87d498"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "glowLive"}, "742c5c7b"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairDiffuseLive"}, "fc040420"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairMapLive"}, "fcf01372"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "hairStrandLive"}, "a5ad8491"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "shawlDiffuseLive"}, "97d924c4"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "shawlNormalLive"}, "7dad54b2"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerDiffuseLive"}, "c6b79d57"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerNormalLive"}, "a880532e"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "skirtDiffuseLive"}, "c4285f2c"},
+        {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "skirtNormalLive"}, "7d2cc3fd"},
+        // Lynae
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketNormal"}, "0eacd18a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "faceDiffuse"}, "0f19cf16"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerNormal"}, "0f5d6c08"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "upperDiffuse"}, "179ec8b9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerDiffuse"}, "1998df83"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairDiffuse"}, "265d844d"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsStrand"}, "48947f0c"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsMask"}, "4f1d5285"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairRamp"}, "694d3d7f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "eyeIris"}, "6bf7a371"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketDetail"}, "6d5f71f9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "upperNormal"}, "739ef6e9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsDiffuse"}, "7d044e58"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerMask"}, "94d7281e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerDetail"}, "950acc22"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsMask"}, "997e0a9a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "eyeDiffuse"}, "a004a399"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "eyeMask"}, "a506a70d"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairStrand"}, "b2ef1928"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairMask"}, "bfa33038"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsDiffuse"}, "c3375aee"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsDetail"}, "c49bec43"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "upperDetail"}, "c5784ddf"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsNormal"}, "cecc13eb"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketMask"}, "d2ef0438"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "upperMask"}, "d5dfa096"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerSheer"}, "d63a624a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairShadeRamp"}, "d7c56e9e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "faceMask"}, "e28662e9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketDiffuse"}, "f94bbcf4"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketMaskOld"}, "10c8713e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsStrandOld"}, "1261dcbc"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairStrandOld"}, "17372a89"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsDiffuseOld"}, "211e50f4"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerDiffuseOld"}, "23d9b128"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "faceDiffuseOld"}, "2e60ca6c"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "upperNormalOld"}, "2fd59f3a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsMaskOld"}, "347a41a2"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketNormalOld"}, "358f8d1e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsDiffuseOld2"}, "37cdf366"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "upperMaskOld"}, "38686e88"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsNormalOld"}, "391a7fde"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairMaskOld"}, "47df9d42"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsStrandOld2"}, "513eace9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "upperDiffuseOld"}, "60caec0b"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerNormalOld"}, "6c09d0d7"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairDiffuseOld"}, "7065b0be"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketDiffuseOld"}, "70ee685f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsMaskOld"}, "7aa57b2c"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerSheerOld"}, "7f91ca3e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "eyeMaskOld"}, "8383cbbf"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketDiffuseOld2"}, "879f275e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsMaskOld2"}, "8e20c909"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "jacketNormalOld2"}, "a8e46264"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "bangsDiffuseOld"}, "b0e8646a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairStrandOld2"}, "b5453395"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsNormalOld2"}, "ba2b09a1"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "eyeDiffuseOld"}, "c84b599c"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "eyeDiffuseOld2"}, "cb04a3d7"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerMaskOld"}, "dd5dceaa"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "propsMaskOld2"}, "e45c9797"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "lowerNormalOld2"}, "ec6b0edc"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "hairMaskOld2"}, "f45cea79"},
+        // LynaePeppermint
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerDetail"}, "0fa3ab67"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperNormal"}, "14b3b873"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "pouchDetail"}, "15f5a1c4"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerDiffuse"}, "16e48d10"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "bangsDiffuse"}, "180c8e8a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "bangsStrand"}, "1dbd2313"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "hairMask"}, "34926f91"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "hairShadeRamp"}, "4644dbe8"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "pouchDiffuse"}, "46bb3c2d"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperMask"}, "4f2871af"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "bangsMask"}, "59324a0f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "hairRamp"}, "5a750238"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "faceDiffuse"}, "6bc6b4c8"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "eyeIris"}, "6bf7a371"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "pouchNormal"}, "6f56f1a3"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperDetail"}, "7003edde"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "faceMask"}, "701b1015"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketNormal"}, "9617b922"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "eyeDiffuse"}, "a004a399"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketDetail"}, "a1fa0024"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "hairStrand"}, "a299690c"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "eyeMask"}, "a506a70d"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerNormal"}, "b66b4c2a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "faceMap"}, "bf5c5233"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "hairDiffuse"}, "c56aa503"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketMask"}, "ca537274"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketDiffuse"}, "cb051033"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperDiffuse"}, "e546902d"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "pouchMask"}, "ee1f2bc0"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerMask"}, "fef651e2"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "pouchFoil"}, "00e3f13b"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketFoil"}, "4bee4070"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketNoise"}, "99527ecc"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperFoil"}, "9934ca23"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerDiffuseOld"}, "2b8fb2f2"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketMaskOld"}, "33594042"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketDiffuseOld"}, "561382b1"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperMaskOld"}, "68a0988e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "bangsDiffuseOld"}, "6b7842d9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerNormalOld"}, "73975da7"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperNormalOld"}, "a37e527f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "upperDiffuseOld"}, "ad3621fc"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "hairDiffuseOld"}, "b7820acf"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "lowerMaskOld"}, "e3466a1e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "jacketNormalOld"}, "fa1f94a9"},
+
+        // ===== downloaded role hashes (kept by hand) =====
+        // Lynae's filmFoil (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "filmFoil"}, "74a761f5"},
+        // Lynae's ramp (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "ramp"}, "3a40da92"},
+        // LynaePeppermint's ramp (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "ramp"}, "82550cee"},
+        // Changli's tattooFlow (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "tattooFlow"}, "7a9915c5"},
+        // Changli's tattooNoise (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "tattooNoise"}, "30bf03f4"},
+        // Changli's upperShared (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperShared"}, "bb73967a"},
+        // Changli's upperSubsurface (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperSubsurface"}, "5c290276"},
+        // ChangliNymph's sheerDetail (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerDetail"}, "24d13e57"},
+        // ChangliNymph's sheerNoise (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerNoise"}, "308e6e5e"},
+        // ChangliNymph's sheerRamp (a game texture the fix downloads)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "sheerRamp"}, "5c290276"},
+        // ===== END: downloaded role hashes =====
         // ===== WuWa: Jinhsi and JinhsiBlossom (2026-10-27) =====
         // Jinhsi has ONE mesh generation (WWMI-Assets' Metadata.json identical from 1.3 on, and the 3.7 dump)
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "vb0"}, "243b7e59"},

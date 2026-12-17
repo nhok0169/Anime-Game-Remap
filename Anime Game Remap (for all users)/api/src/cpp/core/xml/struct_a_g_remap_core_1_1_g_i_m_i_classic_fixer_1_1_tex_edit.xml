@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::GIMIClassicFixer::TexEdit</compoundname>
+    <includes refid="_g_i_m_i_classic_fixer_8h" local="no">GIMIClassicFixer.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aaa570ced9e9563399a8a8a7d31ba8070" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::TexEdit::obj</definition>
+        <argsstring></argsstring>
+        <name>obj</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::obj</qualifiedname>
+        <briefdescription>
+<para>the target object whose register is read <ndash/> or a texture override&apos;s object (<computeroutput>tex_&lt;<ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aaa570ced9e9563399a8a8a7d31ba8070" kindref="member">obj</ref>&gt;_&lt;role&gt;</computeroutput>, <computeroutput>face</computeroutput>) at <computeroutput>this</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="156" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a15d089abfb37009953e6a9e6bc48bd5c" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::TexEdit::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::reg</qualifiedname>
+        <briefdescription>
+<para>the register, where it sits BEFORE any register edit of the list </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="157" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a29887207ad5b64a0a32179d9c552ae73" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::TexEdit::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::name</qualifiedname>
+        <briefdescription>
+<para>what the edit is called: the edited copy&apos;s file name carries it </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="158" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1ab22348c4fef2b7db58d168c08225a781" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_tex_editor_1a81755987b8dddf6b962bc89ede342f01" kindref="member">TexEditor::Filter</ref></type>
+        <definition>TexEditor::Filter AGRemapCore::GIMIClassicFixer::TexEdit::filter</definition>
+        <argsstring></argsstring>
+        <name>filter</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::filter</qualifiedname>
+        <briefdescription>
+<para>the edit </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="159" column="35" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a89700a03ac60055d421b45eb9f6544bd" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMIClassicFixer::TexEdit::compress</definition>
+        <argsstring></argsstring>
+        <name>compress</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::compress</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para>whether the copy is saved block-compressed </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="160" column="22" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a0147bbb942e2009a368ebddb31a0cb22" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::TexEdit::srcObj</definition>
+        <argsstring></argsstring>
+        <name>srcObj</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::srcObj</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+<para>only where &apos;obj&apos; came from this source object. &quot;&quot; is everywhere </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="161" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aec5bace9d48cb5eb3edd209d0c031864" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::GIMIClassicFixer::TexEdit::toReg</definition>
+        <argsstring></argsstring>
+        <name>toReg</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::toReg</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+<para>the register the copy is bound at, when not &apos;reg&apos; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="162" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a2eae53ddc506668494ea401d09047784" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a577b4ed2c0d6dbd1689b9d6663e941bb" kindref="member">RegValCheck</ref></type>
+        <definition>RegValCheck AGRemapCore::GIMIClassicFixer::TexEdit::check</definition>
+        <argsstring></argsstring>
+        <name>check</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::TexEdit::check</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+<para>only a value passing it is edited </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="163" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="163" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The texture one object binds at one register, edited (a <computeroutput>texEdit</computeroutput> step). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="155" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="155" bodyend="164"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a2eae53ddc506668494ea401d09047784" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>check</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a89700a03ac60055d421b45eb9f6544bd" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>compress</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1ab22348c4fef2b7db58d168c08225a781" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>filter</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a29887207ad5b64a0a32179d9c552ae73" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aaa570ced9e9563399a8a8a7d31ba8070" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>obj</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a15d089abfb37009953e6a9e6bc48bd5c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>reg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1a0147bbb942e2009a368ebddb31a0cb22" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>srcObj</name></member>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_tex_edit_1aec5bace9d48cb5eb3edd209d0c031864" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::TexEdit</scope><name>toReg</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

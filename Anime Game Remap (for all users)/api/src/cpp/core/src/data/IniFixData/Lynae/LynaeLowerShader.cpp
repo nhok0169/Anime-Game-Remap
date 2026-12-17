@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader lynaeLowerShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode lynaeLowerShader() {
+        GameShaderCode shader;
         shader.name = "LynaeLower";
 
         shader.ps += R"hlsl(// Lynae's lower-body pass, a68c6144f18d6caf -- decompiled by 3DMigoto

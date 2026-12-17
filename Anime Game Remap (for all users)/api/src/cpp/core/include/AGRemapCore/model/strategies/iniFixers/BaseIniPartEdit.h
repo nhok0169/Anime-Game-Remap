@@ -15,7 +15,14 @@
 // ##### EndCredits
 
 
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+
 namespace AGRemapCore {
+    class GraphEditVariables;
 
     /**
      * @brief
@@ -40,6 +47,58 @@ namespace AGRemapCore {
              * @brief Clears any saved state information. No-op by default
              */
             virtual void clear();
+
+            /**
+             * @brief
+             @rst
+             What the edit borrows that nothing else keeps alive -- eg. the `Python`_ objects an edit built in `Python`_
+             holds (its tables, its adapters) -- kept as long as the edit
+             @endrst
+             */
+            std::vector<std::shared_ptr<void>> owned;
+
+            /**
+             * @brief
+             @rst
+             The variables of the list the edit runs in -- a parser's or a fixer's parse data
+             (:cpp:func:`IniParseData::variables`) -- set by the parser or fixer before each run, for an edit that takes a
+             value by a variable's name (eg. :cpp:member:`RegNewVals::fromVariables`). ``nullptr`` outside a list
+             @endrst
+             */
+            const GraphEditVariables* runVariables = nullptr;
+
+            /**
+             * @brief
+             @rst
+             The decision of the list that runs this edit: the name of a variable in #runVariables -- a ``bool``, true to
+             run, or a set of objects that #onlyWhenKey must be in: ``std::set<std::pair<std::string, std::string>>``, or
+             one per .ini group (``std::set<std::tuple<long long, std::string, std::string>>``, in it in any group).
+             A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per
+             row of a pair's table, run only for the rows a decision kept. The parser or fixer running the list skips an
+             edit whose gate is closed (#whenOpen). **Default**: empty, always runs
+             @endrst
+             */
+            std::string onlyWhen;
+
+            /**
+             * @brief
+             @rst
+             What must be in the set #onlyWhen names for the edit to run; unused when #onlyWhen names a ``bool``.
+             **Default**: none
+             @endrst
+             */
+            std::optional<std::pair<std::string, std::string>> onlyWhenKey;
+
+            /**
+             * @brief
+             @rst
+             Whether the edit runs, by #onlyWhen and #onlyWhenKey against #runVariables: always with no #onlyWhen, never
+             when its variable is missing or of another type
+             @endrst
+             *
+             * @return Whether the edit runs
+             */
+            bool whenOpen() const;
     };
 }
 

@@ -21,7 +21,7 @@
 // to both ("", "body") and ("", "ib"), and that parseCommands builds those two
 // graphs with copySections = false so they share the underlying Section.
 //
-// GIMIParser::getDownloads guards against exactly this with a `visitedParts` set
+// MigotoParser::getDownloads guards against exactly this with a `visitedParts` set
 // shared across mod objects. Either the parts are not pointer-identical (so the
 // guard cannot see the repeat), or this download takes the refToSection branch,
 // which never consults the guard. This tells us which.

@@ -36,7 +36,7 @@ The fixer for a 6.1-era Raiden ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Raiden/RaidenFixer.h" line="49" column="43" bodyfile="src/data/IniFixData/Raiden/RaidenFixer.cpp" bodystart="434" bodyend="436"/>
+        <location file="include/AGRemapCore/data/IniFixData/Raiden/RaidenFixer.h" line="49" column="43" bodyfile="src/data/IniFixData/Raiden/RaidenFixer.cpp" bodystart="188" bodyend="190"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -47,8 +47,8 @@ Raiden&apos;s own ``.ini`` fixers, one per game version she needed a new one at
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 Split out of :cpp:class:`IniFixBuilderData`&apos;s own translation unit for the same reason
-:cpp:class:`RaidenParser` is -- a real generator is a fixer subclass plus every edit it owns,
-where the stub it replaces is one line. :cpp:class:`IniFixBuilderFuncs` still declares the
+:cpp:class:`RaidenParser` is -- a real generator is a list of named edits, where the stub it
+replaces is one line. :cpp:class:`IniFixBuilderFuncs` still declares the
 entry point; only the *definition* lives here :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 Pair this with :cpp:class:`RaidenParser`: the fixer&apos;s mod objects are the ones that parser

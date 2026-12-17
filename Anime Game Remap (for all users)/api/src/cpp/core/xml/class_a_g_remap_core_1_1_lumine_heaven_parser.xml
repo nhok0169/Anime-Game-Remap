@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/LumineHeaven/LumineHeavenParser.h" line="40" column="45" bodyfile="src/data/IniParseData/LumineHeaven/LumineHeavenParser.cpp" bodystart="81" bodyend="83"/>
+        <location file="include/AGRemapCore/data/IniParseData/LumineHeaven/LumineHeavenParser.h" line="40" column="45" bodyfile="src/data/IniParseData/LumineHeaven/LumineHeavenParser.cpp" bodystart="65" bodyend="67"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
 LumineHeaven&apos;s own ``.ini`` parsers :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A skin of THREE components -- an unnamed main mesh, a ``Bang`` and an ``Eye`` -- see
-:cpp:func:`makeGIMIComponentParser`. Pair this with :cpp:class:`LumineHeavenFixer`
+:cpp:func:`GIMIClassicParser::componentParser`. Pair this with :cpp:class:`LumineHeavenFixer`
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniParseData/LumineHeaven/LumineHeavenParser.h" line="32" column="5" bodyfile="include/AGRemapCore/data/IniParseData/LumineHeaven/LumineHeavenParser.h" bodystart="32" bodyend="41"/>

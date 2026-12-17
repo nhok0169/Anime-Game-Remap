@@ -15,6 +15,8 @@
 
 #include <string>
 
+#include <pybind11/stl.h>
+
 #include "AGRemapCore/model/files/BufFileErrors.h"
 #include "AGRemapCore/model/files/IbFile.h"
 #include "../buffers/PyBufBytes.h"
@@ -87,6 +89,11 @@ Parameters
 src: Union[:class:`str`, :class:`bytes`]
     The source file or bytes for the ``.ib`` file
 
+bytesPerIndex: :class:`int`
+    The width of one index: ``4`` (``R32_UINT``) or ``2`` (``R16_UINT``, a 16-bit index buffer) :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``4``
+
 Raises
 ------
 :class:`BufFileNotRecognized`
@@ -96,11 +103,11 @@ Raises
     If 'src' holds raw bytes that are not valid for a ``.ib`` file
     )doc");
 
-    ibFile.def(py::init([](py::object src) {
+    ibFile.def(py::init([](py::object src, std::size_t bytesPerIndex) {
         return translateBufFileErrors([&]() {
-            return std::make_unique<AGRC::IbFile>(pyToBinarySrc(src));
+            return std::make_unique<AGRC::IbFile>(pyToBinarySrc(src), bytesPerIndex);
         });
-    }), py::arg("src"));
+    }), py::arg("src"), py::arg("bytesPerIndex") = 4);
 
     ibFile.attr("TriangleBufElementKey") = AGRC::IbFile::TriangleBufElementKey;
     ibFile.attr("VerticesPerTriangle") = AGRC::IbFile::VerticesPerTriangle;
@@ -122,6 +129,112 @@ Returns
 -------
 :class:`int`
     The number of indices
+    )doc"));
+
+    ibFile.def("getIndices", &AGRC::IbFile::getIndices, py::doc(R"doc(
+Every vertex index in the file, in order -- the list a ``drawindexed = <count>, <first>, 0`` addresses,
+with ``first`` counted in indices rather than triangles
+
+Returns
+-------
+List[:class:`int`]
+    :meth:`getIndexCount` indices
+    )doc"));
+
+    ibFile.def_static("remapDrawRange", &AGRC::IbFile::remapDrawRange, py::arg("indexCount"), py::arg("firstIndex"),
+                      py::arg("keptTriangleIds"), py::doc(R"doc(
+A draw range of an index buffer, moved onto a copy of it that keeps only some of its triangles
+
+'keptTriangleIds' lists, ascending, the triangle of the ORIGINAL buffer at each place of the copy. The range's new
+first index is the number of kept triangles before it and its new count the number inside it, both times 3 -- so a
+range over removed triangles draws only what is left of it, and every range after a removed triangle moves down
+
+.. code-block:: python
+
+    # triangles 3 and 4 were removed
+    IbFile.remapDrawRange(9, 9, [0, 1, 2, 5, 6, 7])   # (3, 9)
+
+Parameters
+----------
+indexCount: :class:`int`
+    How many indices the range holds
+
+firstIndex: :class:`int`
+    The index the range starts at
+
+keptTriangleIds: List[:class:`int`]
+    The original triangle at each place of the copy, ascending
+
+Returns
+-------
+Tuple[:class:`int`, :class:`int`]
+    The range in the copy, as ``(index count, first index)``
+    )doc"));
+
+    ibFile.def_static("bytesPerIndexOf", py::overload_cast<const std::string&>(&AGRC::IbFile::bytesPerIndexOf), py::arg("dxgiFormat"),
+                      py::doc(R"doc(
+How many bytes one index takes in a buffer declared with this ``format`` -- 2 for ``DXGI_FORMAT_R16_UINT`` (any 16-bit
+format, without regard to case), and 4 for ``DXGI_FORMAT_R32_UINT``, an absent format, or anything else
+
+Parameters
+----------
+dxgiFormat: :class:`str`
+    The ``format`` `KVP`_'s value from the buffer's `section`_
+
+Returns
+-------
+:class:`int`
+    The width of one index, in bytes
+    )doc"));
+
+    ibFile.def_static("bytesPerIndexOf", py::overload_cast<const std::vector<std::pair<std::string, std::string>>&>(&AGRC::IbFile::bytesPerIndexOf),
+                      py::arg("resourceKVPs"), py::doc(R"doc(
+How many bytes each index of an index buffer takes, as its resource `section`_ declares it: its first ``format``, read as
+the overload taking a format reads it; 4 for a resource with no ``format``
+
+.. code-block:: python
+
+    IbFile.bytesPerIndexOf(iniFile.resourceKVPs("ResourceBodyIB") or [])
+
+Parameters
+----------
+resourceKVPs: List[Tuple[:class:`str`, :class:`str`]]
+    The `KVPs`_ of the index buffer's resource `section`_, eg. from :meth:`IniFile.resourceKVPs`
+
+Returns
+-------
+:class:`int`
+    The width of one index, in bytes
+    )doc"));
+
+    ibFile.def("windingReversed", [](const AGRC::IbFile& self, std::size_t firstIndex, std::size_t indexCount) {
+        const AGRC::ByteVec bytes = self.windingReversed(firstIndex, indexCount);
+        return py::bytes(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+    }, py::arg("firstIndex"), py::arg("indexCount"), py::doc(R"doc(
+The bytes of an index buffer holding one span of this file's indices with every triangle wound the other
+way -- the same vertices, presented to the rasterizer as their back faces
+
+Each triangle ``(a, b, c)`` of the span becomes ``(a, c, b)``. The span is laid out from index 0, so a draw
+of ``count, first`` into this file is ``count, first - firstIndex`` into the result. Written at this file's
+own index width
+
+Parameters
+----------
+firstIndex: :class:`int`
+    The index the span starts at
+
+indexCount: :class:`int`
+    How many indices the span holds. A trailing part-triangle is left zero
+
+Returns
+-------
+:class:`bytes`
+    The bytes, ``indexCount`` indices long
+
+Raises
+------
+:class:`IndexError`
+    If the span runs past the end of the file
     )doc"));
 
     ibFile.def("makeDumpHeader", &AGRC::IbFile::makeDumpHeader, py::arg("firstIndex") = 0, py::doc(R"doc(

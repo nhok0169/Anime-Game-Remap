@@ -48,7 +48,13 @@ py::object PyBufReplace::pySelf() const {
 
 void PyBufReplace::buildResModel(const std::string &resType, const std::string &srcPath, const std::string &fixedPath,
                                   const std::string &modName, const std::string &fileKey, Context &ctx) {
-    auto &pyCtx = static_cast<PyIniResEditContext&>(ctx);
+    PyIniResEditContext *pyCtxOf = pyContextOf(ctx);
+    if (pyCtxOf == nullptr) {
+        // in a C++ fixer's list: the edit's own C++ side
+        CoreClass::buildResModel(resType, srcPath, fixedPath, modName, fileKey, ctx);
+        return;
+    }
+    auto &pyCtx = *pyCtxOf;
     dispatchBuildResModel(py::make_tuple(py::str(resType), pyCtx.ini, py::str(srcPath), py::str(fixedPath), modTypeObj),
                            modName, fileKey, ctx);
 }
@@ -83,11 +89,26 @@ resSubType: Optional[:class:`str`]
     An extra name between the mod's and the kind's, for a second buffer of the same kind and mod :raw-html:`<br />` :raw-html:`<br />`
 
     **Default**: ``None``
+
+extraKVPs: List[Tuple[:class:`str`, :class:`str`]]
+    See :attr:`BaseResEdit.extraKVPs` -- eg. the ``format`` of an index buffer a merge writes 32-bit :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``[]``
+
+filePerSection: :class:`bool`
+    See :attr:`BaseResEdit.filePerSection` :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
     )doc");
 
-    cls.def(py::init([](py::object resModObj, std::string kind, const py::object &resSubType) {
-        return std::make_unique<PyBufReplace>(std::move(resModObj), std::move(kind), resSubType);
-    }), py::arg("resModObj"), py::arg("kind"), py::arg("resSubType") = py::none());
+    cls.def(py::init([](py::object resModObj, std::string kind, const py::object &resSubType,
+                        std::vector<std::pair<std::string, std::string>> extraKVPs, bool filePerSection) {
+        auto edit = std::make_unique<PyBufReplace>(std::move(resModObj), std::move(kind), resSubType);
+        edit->config.extraKVPs = std::move(extraKVPs);
+        edit->config.filePerSection = filePerSection;
+        return edit;
+    }), py::arg("resModObj"), py::arg("kind"), py::arg("resSubType") = py::none(),
+        py::arg("extraKVPs") = std::vector<std::pair<std::string, std::string>>{}, py::arg("filePerSection") = false);
 
     cls.def_property_readonly("kind", [](const PyBufReplace &self) { return self.kind; },
                               py::doc(":class:`str`: The kind of buffer"));

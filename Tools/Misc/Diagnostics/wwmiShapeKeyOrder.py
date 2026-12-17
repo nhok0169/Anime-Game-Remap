@@ -13,7 +13,7 @@ score Jaccard(positions) x cosine(offsets on the shared positions), and a one-to
 linear_sum_assignment) keeps pairs scoring >= 0.5. A target slot with no pair keeps its own index when the source's slot
 of that number is unpaired too (both skins' trailing body keys, whose meshes differ), else takes nothing (-1).
 
-Prints the pairs, the weak ones, and with --cpp a C++ initializer for WWMIFixerConfig::shapeKeyOrder.
+Prints the pairs, the weak ones, and with --cpp the order as a ShapeKeyRemaps row (core/src/data/ShapeKeyRemapData.cpp).
 """
 import argparse, os
 import numpy as np

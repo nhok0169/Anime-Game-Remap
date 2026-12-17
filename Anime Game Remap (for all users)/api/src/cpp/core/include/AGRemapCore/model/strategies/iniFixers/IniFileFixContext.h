@@ -42,7 +42,7 @@ namespace AGRemapCore {
      :raw-html:`<br />` :raw-html:`<br />`
 
      This is what lets :cpp:func:`IniFixBuilder::defaultFactory` build a real
-     :cpp:class:`GIMIFixer` rather than the do-nothing :cpp:class:`BaseIniFixer`
+     :cpp:class:`MigotoFixer` rather than the do-nothing :cpp:class:`BaseIniFixer`
 
      :raw-html:`<br />`
 

@@ -24,7 +24,7 @@ namespace py = pybind11;
 
 
 PyMultiModFixer::PyMultiModFixer(Children children, py::object parser): Core(std::move(children), nullptr) {
-    // Same shape as PyGIMIFixer's own constructor: the parser is held as a Python object, and the
+    // Same shape as PyMigotoFixer's own constructor: the parser is held as a Python object, and the
     // .ini file is taken off it rather than out of a C++ pointer.
     this->parserObj = std::move(parser);
     if (!this->parserObj.is_none() && py::hasattr(this->parserObj, "_iniFile")) {
@@ -114,7 +114,7 @@ namespace {
 
 void initCppMultiModFixer(pybind11::module_ &m) {
     // Plain "MultiModFixer": the pure-Python class of that name has been renamed to
-    // MultiModFixerOld, which frees this one -- the same GIMIFixer / GIMIFixerOld arrangement.
+    // MultiModFixerOld, which frees this one -- the same MigotoFixer / GIMIFixerOld arrangement.
     py::class_<PyMultiModFixer, PyBaseIniFixer, py::smart_holder>(m, "MultiModFixer", R"doc(
 This class inherits from :class:`BaseIniFixer`
 

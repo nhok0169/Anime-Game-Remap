@@ -1,0 +1,26 @@
+#include "AGRemapCore/data/MaterialCodeData.h"
+
+#include "AGRemapCore/constants/ModTypeId.h"
+
+// Kept by hand: a new character's rows are added to this file's literal (read off frame dumps;
+// Tools/Misc/Diagnostics/wwmiUpdateRows.py derives most of them), with ModTypeIdTools::getName for the name.
+
+
+namespace AGRemapCore {
+namespace Data {
+
+const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterialCodeDataRows() {
+    static const std::vector<std::pair<std::vector<std::string>, std::string>> rows = {
+        {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "component4", "lowerDetail.flags.tights"}, "0x80"},
+        {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "component5", "jacketDetail.flags.film"}, "0x10"},
+        {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "component6", "propsDetail.flags.film"}, "0x10"},
+        {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "component6", "propsDetail.material"}, "0x0f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "component5", "pouchDetail.material.plain"}, "15"},
+        {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa), "component3", "upperMask.skin"}, "128"},
+        {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa), "component4", "lowerMask.skin"}, "128"},
+    };
+    return rows;
+}
+
+}
+}

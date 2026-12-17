@@ -25,14 +25,13 @@ namespace AGRemapCore {
      CitlaliWhisperofStars' own fixers :raw-html:`<br />` :raw-html:`<br />`
 
      The THIRD remap of a skin of SEVERAL components onto a target of ONE, and the inverse of
-     :cpp:class:`CitlaliFixer`'s direction. See :cpp:func:`makeGIMIMergeFixer`. Pair this with
+     :cpp:class:`CitlaliFixer`'s direction. See :cpp:func:`GIMIClassicFixer::fixer` over its ``components``. Pair this with
      :cpp:class:`CitlaliWhisperofStarsParser` :raw-html:`<br />` :raw-html:`<br />`
 
-     Two things here that YelanTranquil's and BennettAdventure's directions do not need, both
-     default-off options of the template rather than anything of Citlali's own:
-     ``targetLayout`` (her shader reads three registers under ``ORFix``, where theirs read two
-     under ``NNFix``) and ``texRegsByName`` (the skin's mods are written in the GAME's register
-     order, and ``ORFix`` reads a different one)
+     Her shader reads three registers under ``ORFix``, where Yelan's and Bennett's read two under ``NNFix``, and the
+     skin's mods are written in the GAME's register order, which their resource names say
+     (:cpp:member:`GIMIClassicParser::Table::targetNormalMap`, and bindings by name on every skin); and the skin's dress slots are drawn only outside her outline pass
+     (:cpp:member:`GIMIClassicFixer::Table::notOutlined`)
      @endrst
      */
     class CitlaliWhisperofStarsFixer {

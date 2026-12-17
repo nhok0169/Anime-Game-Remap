@@ -15,7 +15,7 @@
 #ifndef LYNAE_PEPPERMINT_SHEER_COAT_SHADER_H
 #define LYNAE_PEPPERMINT_SHEER_COAT_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -34,7 +34,7 @@ namespace AGRemapCore {
      ``ps-t4``, the coat's foil at ``ps-t5`` and the character's subsurface ramp at ``ps-t6``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaePeppermintSheerCoatShader();
+    GameShaderCode lynaePeppermintSheerCoatShader();
 }
 
 #endif

@@ -15,6 +15,7 @@
 // ##### EndCredits
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -36,7 +37,7 @@ namespace AGRemapCore {
      ``CustomShader`` reads -- together with the ``[Resource...]`` `section`_ that names it
      :raw-html:`<br />` :raw-html:`<br />`
 
-     Use it through :cpp:class:`ResRegCollect`, as :cpp:class:`TexCreatorCreate` is: the collect finds
+     Use it through :cpp:class:`ResRegCollect`, as :cpp:class:`TexCreate` is: the collect finds
      the register naming the resource (eg. ``ps-cb4 = ResourceShaderCB4``), and this edit builds the
      `section`_ of that name from \ref files and a :cpp:class:`RemapFileAddResource` that writes the
      file
@@ -84,12 +85,37 @@ namespace AGRemapCore {
                  * @brief The file's contents
                  */
                 std::vector<std::uint8_t> bytes;
+
+                /**
+                 * @brief
+                 @rst
+                 The contents computed when the file is written -- see
+                 :cpp:member:`RemapFileAddResource::makeBytes` (a buffer made from files the run downloads
+                 first). Set, it replaces \ref bytes. **Default**: empty
+                 @endrst
+                 */
+                std::function<std::vector<std::uint8_t>()> makeBytes;
             };
 
             /**
              * @brief The files to create, keyed by the name of the `section`_ that names each
              */
             std::unordered_map<std::string, File> files;
+
+            /**
+             * @brief
+             @rst
+             A variable of the list this edit runs in (:cpp:member:`BaseResEdit::runVariables`) holding the files, in place
+             of \ref files -- the files a step of the list decided for the mod being fixed. A variable that does not exist,
+             or holds something else, is no files. **Default**: empty, \ref files
+             @endrst
+             */
+            std::string filesVariable;
+
+            /**
+             * @brief The files this run makes: \ref filesVariable's, else \ref files
+             */
+            const std::unordered_map<std::string, File>& runFiles() const;
 
             /**
              * @brief Constructs a new file-creating resource edit
@@ -178,6 +204,20 @@ namespace AGRemapCore {
              * @brief The contents of each file to create, keyed by its path as the register gives it (relative to the ``.ini`` file)
              */
             std::unordered_map<std::string, std::vector<std::uint8_t>> files;
+
+            /**
+             * @brief
+             @rst
+             A variable of the list this edit runs in (:cpp:member:`BaseResEdit::runVariables`) holding the files, in place
+             of \ref files -- see :cpp:member:`FileAddCreate::filesVariable`. **Default**: empty, \ref files
+             @endrst
+             */
+            std::string filesVariable;
+
+            /**
+             * @brief The files this run makes: \ref filesVariable's, else \ref files
+             */
+            const std::unordered_map<std::string, std::vector<std::uint8_t>>& runFiles() const;
 
             /**
              * @brief Constructs a new file-adding resource edit

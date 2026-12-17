@@ -19,17 +19,17 @@
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/files/IniFile.h"
-#include "AGRemapCore/model/strategies/iniParsers/GIMIParser.h"
+#include "AGRemapCore/model/strategies/iniParsers/MigotoParser.h"
 
 
 namespace AGRemapCore {
     namespace {
 
-        // The same domain customization points GIMIParser::defaultConfig builds for a plain
+        // The same domain customization points MigotoParser::defaultConfig builds for a plain
         // std::string parser -- taken from there rather than spelled again, so a graph this context
         // creates follows exactly the edges the parser that asked for it would have followed.
         IfTemplateRunConfig<std::string, std::string> parseRunConfig() {
-            return GIMIParser<>::defaultConfig().runConfig;
+            return MigotoParser<>::defaultConfig().runConfig;
         }
     }
 
@@ -126,6 +126,35 @@ namespace AGRemapCore {
         }
 
         return result;
+    }
+
+
+    std::vector<IniFileParseContext::LinkedIni> IniFileParseContext::linkedInisOf(IniFile* iniFile) {
+        std::vector<LinkedIni> result;
+        if (iniFile == nullptr) {
+            return result;
+        }
+
+        for (IniFile* linked : iniFile->linkedInis()) {
+            if (linked == nullptr || linked == iniFile) {
+                continue;
+            }
+
+            LinkedIni entry;
+            entry.file = linked;
+            for (const auto& section : linked->getIfTemplates()) {
+                entry.sections[section.first] = section.second.get();
+            }
+            entry.names = linked->getSectionNames();
+            result.push_back(std::move(entry));
+        }
+
+        return result;
+    }
+
+
+    std::vector<IniFileParseContext::LinkedIni> IniFileParseContext::linkedInis() const {
+        return linkedInisOf(iniFile_);
     }
 
 

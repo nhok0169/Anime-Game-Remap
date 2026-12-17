@@ -15,7 +15,7 @@
 #ifndef LYNAE_UPPER_SHADER_H
 #define LYNAE_UPPER_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -31,7 +31,7 @@ namespace AGRemapCore {
      her register order: ``ps-t0`` normal map, ``ps-t1`` mask, ``ps-t2`` material code, ``ps-t3`` diffuse, the holographic foil at ``ps-t4`` and the character's subsurface ramp at ``ps-t5`` / ``ps-t6``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaeUpperShader();
+    GameShaderCode lynaeUpperShader();
 }
 
 #endif

@@ -144,8 +144,9 @@ void testPrePopulated() {
     // +37 the same day: every other WWMI source's vertex group maps (Chisa 7, SanhuaExorcist 6, Changli 8, ChangliNymph 8,
     //    LynaePeppermint 8), at her oldest model, once the fix configs stopped carrying them (WWMIFixerConfig::withGameData).
     // +2 on 2026-10-27: Jinhsi <-> JinhsiBlossom, one row each way in the merged skeleton.
-    check(Data::getVGRemapDataRows().size() == 182,
-          "182 rows -- this table's own count, 130 ahead of the Python builder's 52");
+    // +7 on 2026-12-17: Jinhsi's components onto her merged skeleton (component<N> -> ""), from her Metadata.json vg_maps.
+    check(Data::getVGRemapDataRows().size() == 189,
+          "189 rows -- this table's own count, 137 ahead of the Python builder's 52");
 }
 
 void testRealLookups() {

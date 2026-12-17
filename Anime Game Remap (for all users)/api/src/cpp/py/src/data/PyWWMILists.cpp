@@ -15,6 +15,7 @@
 #include <pybind11/stl.h>
 
 #include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
+#include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 #include "AGRemapCore/data/IniFixData/Chisa/ChisaList.h"
 #include "AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h"
@@ -130,6 +131,10 @@ Changli -> ChangliNymph as the shared WWMI list over her table, with the Changli
     bindList<AGRC::ChangliNymphList>(m, "ChangliNymphList", R"doc(
 ChangliNymph -> Changli as the shared WWMI list over her table, with the Changli pair's own steps over her data
 (``ChangliNymphList.cpp``, ``ChangliSteps.cpp``). ``Tools/Misc/Prototypes/changliNymphListTarget.py`` is the same list in Python
+    )doc");
+    bindList<AGRC::JinhsiList>(m, "JinhsiList", R"doc(
+Jinhsi -> JinhsiBlossom as the shared WWMI list over her table (``JinhsiList.cpp``).
+``Tools/Misc/Prototypes/jinhsiListTarget.py`` is the same list in Python
     )doc");
     bindList<AGRC::ChisaList>(m, "ChisaList", R"doc(
 Chisa -> ChisaParfait as the shared WWMI list over her table, with her own steps (``ChisaList.cpp``).

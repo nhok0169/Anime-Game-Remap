@@ -28,6 +28,7 @@
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeList.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h"
 #include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
+#include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 
 
@@ -169,10 +170,10 @@ namespace AGRemapCore {
                 {{"3.2", ModTypeIdTools::getName(ModTypeId::Miyabi)}, IniParseBuilderFuncs::miyabi3_2()},
 
                 // ===== Jinhsi and JinhsiBlossom (2026-10-27) =====
-                // Both are stubs until her WWMIList pair (JinhsiList) lands.
+                // Jinhsi's is JinhsiList's; JinhsiBlossom's is a stub until JinhsiBlossomList lands.
                 // JinhsiBlossom sits at 2.1, her oldest mesh generation, so a mod of any of her three
                 // classifies and parses.
-                {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniParseBuilderFuncs::wwmiStub()},
+                {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, JinhsiList::parser()},
                 {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniParseBuilderFuncs::wwmiStub()},
 
                 // ===== Bennett (2026-09-15) =====

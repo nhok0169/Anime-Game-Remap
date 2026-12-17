@@ -1,0 +1,1705 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::WWMISectionClassifier</compoundname>
+    <basecompoundref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier" prot="public" virt="non-virtual">AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;</basecompoundref>
+    <includes refid="_w_w_m_i_section_classifier_8h" local="no">WWMISectionClassifier.h</includes>
+    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_section_classifier_1_1_setup" prot="public">AGRemapCore::WWMISectionClassifier::Setup</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ad7fed676c357930cbcab62af26fb3817" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7270a9e0e816ceb8b368487666d98bee" kindref="member">GIMISectionClassifier</ref>&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::WWMISectionClassifier::Base = GIMISectionClassifier&lt;std::string, std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>Base</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::Base</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="54" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ac6de12c582604b30d12b7448cc3c5c7a" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_if_content_part" kindref="compound">IfContentPart</ref>&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::WWMISectionClassifier::ContentPart = IfContentPart&lt;std::string, std::string&gt;</definition>
+        <argsstring></argsstring>
+        <name>ContentPart</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::ContentPart</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="55" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" prot="public" static="no">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::ModObj = </definition>
+        <argsstring></argsstring>
+        <name>ModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::ModObj</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The key identifying a graph -- ``(component name, mod object name)``, the
+equivalent of a `Python`_ ``Tuple[str, str]``
+</verbatim>    </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="83" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a9484359a209c788e7072c541f799a063" prot="public" static="no">
+        <type>typename <ref refid="class_a_g_remap_core_1_1_ini_graph_group" kindref="compound">IniGraphGroup</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;::ModObjHash</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::ModObjHash = </definition>
+        <argsstring></argsstring>
+        <name>ModObjHash</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::ModObjHash</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Hashes a #ModObj, so it can key a ``tsl::ordered_map`` :raw-html:`&lt;br /&gt;`
+:raw-html:`&lt;br /&gt;`
+
+Uses the same multiply-and-xor combine the standard library&apos;s own implementations
+conventionally use
+</verbatim>    </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="88" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7f7076bd1da783f55cb8c1db98f2d902" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::Section = </definition>
+        <argsstring></argsstring>
+        <name>Section</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::Section</qualifiedname>
+        <briefdescription>
+<para>The type of <computeroutput>section</computeroutput>_ this classifies. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="93" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad043756f777e91431fc2ea3cbb128053" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_if_content_part_colouring" kindref="compound">IfContentPartColouring</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt;, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::Colouring = </definition>
+        <argsstring></argsstring>
+        <name>Colouring</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::Colouring</qualifiedname>
+        <briefdescription>
+<para>The <computeroutput>KVP</computeroutput>_ state of the :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_if_content_part" kindref="compound">IfContentPart</ref></computeroutput> being classified. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="98" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" prot="public" static="no">
+        <type><ref refid="class_a_g_remap_core_1_1_mod_mapped_assets" kindref="compound">ModMappedAssets</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt;, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::Assets = </definition>
+        <argsstring></argsstring>
+        <name>Assets</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::Assets</qualifiedname>
+        <briefdescription>
+<para>The kind of asset table <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad235116d6c967694348428583c9d1ed9" kindref="member">hashes</ref>/<ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af73ce98189b429419e3571279019ebe3" kindref="member">indices</ref> are. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="103" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af8c9fa63ba0f843e5cad4e06403f6379" prot="public" static="no">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::IndexKey = </definition>
+        <argsstring></argsstring>
+        <name>IndexKey</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::IndexKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The ``(component, mod object)`` half of an ``match_first_index`` lookup key -- the last
+two index columns of an :cpp:class:`Indices` row, as a pair
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="112" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a8364eb1b4c35b71889e6dbf6a50a5ea9" prot="public" static="no">
+        <type>std::unordered_map&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af8c9fa63ba0f843e5cad4e06403f6379" kindref="member">IndexKey</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref>, IndexKeyHash, IndexKeyEqual &gt;</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::IndexModObjs = </definition>
+        <argsstring></argsstring>
+        <name>IndexModObjs</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::IndexModObjs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The mod objects reachable from one ``hash``, keyed by the ``match_first_index`` value
+that picks between them
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="141" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a83b02065e9ad8f1e621f0d18eb8d615e" prot="public" static="no">
+        <type>std::function&lt; std::string(const std::string &amp;)&gt;</type>
+        <definition>using AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::KeyMaker = </definition>
+        <argsstring></argsstring>
+        <name>KeyMaker</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::KeyMaker</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Makes a ``K`` out of one of the hash data table&apos;s own ``std::string`` keys -- the one
+thing #buildDefaultHashKeyOnlyToModObj can&apos;t do for itself, since ``K`` is not
+``std::string`` for every instantiation (the same reason #ClassifierConfig exists)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="390" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="390" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1aad386c07794a7aa5af1fd5e7596fdc16" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &gt;</type>
+        <definition>std::vector&lt;ModObj&gt; AGRemapCore::WWMISectionClassifier::objects</definition>
+        <argsstring></argsstring>
+        <name>objects</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::objects</qualifiedname>
+        <briefdescription>
+<para>Every object the classifier files, components first <ndash/> the objects of the parser it classifies for. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="193" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" bodystart="193" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ae6f7703f9999d3696f1ea79da1eab470" prot="public" static="no" mutable="no">
+        <type>std::unordered_set&lt; std::string &gt;</type>
+        <definition>std::unordered_set&lt;std::string&gt; AGRemapCore::WWMISectionClassifier::vb0s</definition>
+        <argsstring></argsstring>
+        <name>vb0s</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::vb0s</qualifiedname>
+        <briefdescription>
+<para>Every <computeroutput>vb0</computeroutput> hash the character has had, lowercased. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="198" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1aa9b1a1f208be559bdb12f67ed1d32f56" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::WWMISectionClassifier::remapNames</definition>
+        <argsstring></argsstring>
+        <name>remapNames</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::remapNames</qualifiedname>
+        <briefdescription>
+<para>The names a <computeroutput>section</computeroutput>_ of a previous fix carries. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="203" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1adccc0e512b019106f2d275dd41ea2e63" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref>, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
+        <definition>std::unordered_map&lt;std::string, ModObj, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::hashKeyOnlyToModObj</definition>
+        <argsstring></argsstring>
+        <name>hashKeyOnlyToModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::hashKeyOnlyToModObj</qualifiedname>
+        <briefdescription>
+<para>The mod objects identified by a <computeroutput>hash</computeroutput> value alone <ndash/> see the constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="204" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad69547d9c69f2693d84673ff48317dcb" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a8364eb1b4c35b71889e6dbf6a50a5ea9" kindref="member">IndexModObjs</ref>, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
+        <definition>std::unordered_map&lt;std::string, IndexModObjs, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::indexKeyToModObj</definition>
+        <argsstring></argsstring>
+        <name>indexKeyToModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::indexKeyToModObj</qualifiedname>
+        <briefdescription>
+<para>The mod objects that need a <computeroutput>match_first_index</computeroutput> value too <ndash/> see the constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="209" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="209" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a777f7d108063dc63a501a612f7c05dc9" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::unordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref>, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt; &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::unordered_map&lt;std::string, ModObj, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt;&gt; &gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::modTypeHashKeyToModObj</definition>
+        <argsstring></argsstring>
+        <name>modTypeHashKeyToModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::modTypeHashKeyToModObj</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The mod objects identified by a ``hash`` value alone, PER MOD TYPE: a mod type name, then the type of hash
+(as #hashKeyOnlyToModObj&apos;s keys), then the object -- for a mod of several mod types at once, eg. a skin whose
+components each file their hashes under a name of their own (``YelanTranquilBody``, ``YelanTranquilEye``):
+each one&apos;s ``ib`` is a different object. A hash is looked up among each mod type&apos;s rows on its own, when
+#hashNonVersionVals&apos; own lookup finds no object, and #identityOf reads each object&apos;s hash from its own mod
+type&apos;s rows. The mod types are asked in order: a hash two of them file goes to the first. **Default**: empty
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="222" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a0be2e7064ae9e8f56f9a576c4ed2ea14" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref>, std::map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &gt;, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a9484359a209c788e7072c541f799a063" kindref="member">ModObjHash</ref> &gt;</type>
+        <definition>std::unordered_map&lt;ModObj, std::map&lt;std::string, ModObj&gt;, ModObjHash&gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::literalIndexToModObj</definition>
+        <argsstring></argsstring>
+        <name>literalIndexToModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::literalIndexToModObj</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Objects told apart by a LITERAL ``match_first_index`` value rather than by an :cpp:class:`Indices` row: the
+object a ``hash`` identifies alone (#hashKeyOnlyToModObj, #modTypeHashKeyToModObj), then the value, then the
+object it refines into :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+For the slots of a skin of several components, eg. YelanTranquil&apos;s Body ``A`` / ``B`` / ``C``: draws of the
+Body&apos;s index buffer at index ``0``, ``53631`` and ``67374``. Those cannot be :cpp:class:`Indices` rows -- a
+version bucket holding ``&quot;0&quot;`` would become THE bucket for ``&quot;0&quot;``, and every classic character&apos;s head would
+reverse-resolve to a slot. An index the object has no entry for leaves the object itself. Asked before
+#indexKeyToModObj, and by #identityOf. **Default**: empty
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="238" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="238" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a28d81f252cffd8049cbbd39f75bd4785" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+        <definition>std::optional&lt;Version&gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::version</definition>
+        <argsstring></argsstring>
+        <name>version</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::version</qualifiedname>
+        <briefdescription>
+<para>The version of the .ini file, or <computeroutput>std::nullopt</computeroutput> for &quot;the latest&quot;. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="243" column="27" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="243" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a14bd7b26d150b74c3f8961a4fc6b62e6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+        <definition>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp; AGRemapCore::WWMISectionClassifier::hashOnlyObjects</definition>
+        <argsstring>()</argsstring>
+        <name>hashOnlyObjects</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::hashOnlyObjects</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The objects of a WWMI character a hash names alone, by hash type: ``cb4`` her bone data (``boneData``), and
+``shapekey_offsets`` / ``shapekey_scale`` her shape keys (``shapekeyOffsets`` / ``shapekeyScale``). A hash type
+of a mesh of its own (one ending in ``Mesh``, eg. ``blindfoldMesh``) is an object of the same name too
+(#defaultHashOnly)
+</verbatim></para>
+<para><simplesect kind="return"><para>Each hash type and its object&apos;s name </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="93" column="38" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="50" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1afc822f5281fea30786d372918e3eff37" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &amp;</type>
+        <definition>const WWMISectionClassifier::ModObj &amp; AGRemapCore::WWMISectionClassifier::watchObj</definition>
+        <argsstring>()</argsstring>
+        <name>watchObj</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::watchObj</qualifiedname>
+        <briefdescription>
+<para>The object of a section that watches the character rather than drawing a component: <computeroutput>("", "watch")</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The object </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="100" column="33" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="57" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a156738cfdbabdaa03956339e621a3185" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; AGRemapCore::WWMISectionClassifier::defaultHashOnly</definition>
+        <argsstring>(const ModType &amp;modType)</argsstring>
+        <name>defaultHashOnly</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::defaultHashOnly</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &amp;</type>
+          <declname>modType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The objects a hash names alone for one character: #hashOnlyObjects, then each hash type of a mesh of its own
+(ending in ``Mesh``) her hash rows have, under its own name
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Each hash type and its object&apos;s name </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="113" column="32" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="63" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ac30e9acd547007f401440033c62c9e68" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; AGRemapCore::WWMISectionClassifier::defaultRoles</definition>
+        <argsstring>(const ModType &amp;modType, const std::optional&lt; Version &gt; &amp;version=std::nullopt)</argsstring>
+        <name>defaultRoles</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::defaultRoles</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &amp;</type>
+          <declname>modType</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt; &amp;</type>
+          <declname>version</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The texture roles of a character at a version: every role of her :cpp:class:`TextureKinds` rows
+(:cpp:func:`ModType::getTextureKinds`)
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The game version, or <computeroutput>std::nullopt</computeroutput> for the newest</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The roles </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="127" column="32" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="79" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1aabae3736c79daf4df970fa1ed5ad5eab" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; AGRemapCore::WWMISectionClassifier::defaultRemapNames</definition>
+        <argsstring>(const ModType &amp;modType)</argsstring>
+        <name>defaultRemapNames</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::defaultRemapNames</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &amp;</type>
+          <declname>modType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The names a `section`_ of a previous fix of the character carries: her own, then each mod she is fixed to
+(:cpp:func:`ModType::getModsToFix`), sorted
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The names </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="140" column="32" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="88" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a97fb661835be3fe915a357aa2a3a208d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_section_classifier_1_1_setup" kindref="compound">Setup</ref></type>
+        <definition>WWMISectionClassifier::Setup AGRemapCore::WWMISectionClassifier::setupOf</definition>
+        <argsstring>(const ModType &amp;modType, const std::vector&lt; std::string &gt; &amp;components, const std::vector&lt; std::string &gt; &amp;roles, const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;hashOnly)</argsstring>
+        <name>setupOf</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::setupOf</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &amp;</type>
+          <declname>modType</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>components</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>roles</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+          <declname>hashOnly</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What a classifier of one character is built from: her components by ``vb0`` and ``match_first_index``, the
+objects of &apos;hashOnly&apos;, and each hash type of hers whose role (:cpp:func:`Hashes::generationOf`) is one of
+&apos;roles&apos; as that role&apos;s texture -- over her hash rows of every version
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>components</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Her components, eg. <computeroutput>component0</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>roles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The texture roles to file overrides under </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hashOnly</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Each hash type an object is named by alone, and the object&apos;s name</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The setup </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="157" column="26" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="103" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ae7442c5006a94058a792f01b3fd8f45a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a17dd9b7f10934ab0b43dc16ada19d3b5" kindref="member">WWMISectionClassifier</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; WWMISectionClassifier &gt; AGRemapCore::WWMISectionClassifier::buildDefaultClassifier</definition>
+        <argsstring>(ModType &amp;modType, std::optional&lt; Version &gt; version=std::nullopt, std::optional&lt; std::vector&lt; std::string &gt; &gt; roles=std::nullopt)</argsstring>
+        <name>buildDefaultClassifier</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::buildDefaultClassifier</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &amp;</type>
+          <declname>modType</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+          <declname>version</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>std::optional&lt; std::vector&lt; std::string &gt; &gt;</type>
+          <declname>roles</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The classifier of one character with her defaults: her slots (:cpp:member:`WWMINames::SlotPrefix` ``0`` ..
+:cpp:func:`ModType::getComponentCount`), &apos;roles&apos; or else #defaultRoles, #defaultHashOnly and #defaultRemapNames
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The game version her mods are read at, or <computeroutput>std::nullopt</computeroutput> for the newest </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>roles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The texture roles to file overrides under, or <computeroutput>std::nullopt</computeroutput> for <ref refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ac30e9acd547007f401440033c62c9e68" kindref="member">defaultRoles</ref></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The classifier </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="187" column="36" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="175" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a5012eb1e7cc336cd4d6ac2650f2793af" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &gt;</type>
+        <definition>std::vector&lt; WWMISectionClassifier::ModObj &gt; AGRemapCore::WWMISectionClassifier::classifyPart</definition>
+        <argsstring>(const Base &amp;classifier, const std::unordered_set&lt; std::string &gt; &amp;vb0s, const std::vector&lt; std::string &gt; &amp;remapNames, const std::string &amp;sectionName, Section *section, const ContentPart *part, const Colouring *kvps)</argsstring>
+        <name>classifyPart</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::classifyPart</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ad7fed676c357930cbcab62af26fb3817" kindref="member">Base</ref> &amp;</type>
+          <declname>classifier</declname>
+        </param>
+        <param>
+          <type>const std::unordered_set&lt; std::string &gt; &amp;</type>
+          <declname>vb0s</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>remapNames</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>sectionName</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7f7076bd1da783f55cb8c1db98f2d902" kindref="member">Section</ref> *</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ac6de12c582604b30d12b7448cc3c5c7a" kindref="member">ContentPart</ref> *</type>
+          <declname>part</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad043756f777e91431fc2ea3cbb128053" kindref="member">Colouring</ref> *</type>
+          <declname>kvps</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+#classifyPart for any :cpp:class:`GIMISectionClassifier` holding a WWMI character&apos;s tables -- for a classifier
+whose tables live elsewhere (the `Python`_ one keeps them as `Python`_ objects)
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>classifier</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The classifier of the components, hash-only objects and texture roles </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vb0s</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Every <computeroutput>vb0</computeroutput> hash the character has had, lowercased </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>remapNames</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The names a <computeroutput>section</computeroutput>_ of a previous fix carries </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sectionName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the <computeroutput>section</computeroutput>_ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>section</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>section</computeroutput>_ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>part</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The part </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kvps</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state of the <computeroutput>KVPs</computeroutput>_ at the part, or <computeroutput>nullptr</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The objects </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="238" column="32" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="195" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a745dbc541b691356c122351f2b7a11c1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ClassifierConfig</type>
+        <definition>static ClassifierConfig AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::defaultConfig</definition>
+        <argsstring>()</argsstring>
+        <name>defaultConfig</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::defaultConfig</qualifiedname>
+        <briefdescription>
+<para>The default #ClassifierConfig for a plain, <computeroutput>std::string</computeroutput>-keyed C++ caller. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="167" column="37"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a19265321d333d4c15320b6a084b9029c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref>, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
+        <definition>static std::unordered_map&lt; std::string, ModObj, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::buildDefaultHashKeyOnlyToModObj</definition>
+        <argsstring>(const KeyMaker &amp;makeKey)</argsstring>
+        <name>buildDefaultHashKeyOnlyToModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::buildDefaultHashKeyOnlyToModObj</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a83b02065e9ad8f1e621f0d18eb8d615e" kindref="member">KeyMaker</ref> &amp;</type>
+          <declname>makeKey</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The default #hashKeyOnlyToModObj -- :cpp:func:`Data::getHashKeyOnlyToModObj`, with its
+keys run through &apos;makeKey&apos;
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>makeKey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How to turn a hash data key into a <computeroutput>K</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="401" column="39"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aaeb5425d59dc23cc0a1b3286ef7088f0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unordered_map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a8364eb1b4c35b71889e6dbf6a50a5ea9" kindref="member">IndexModObjs</ref>, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</type>
+        <definition>static std::unordered_map&lt; std::string, IndexModObjs, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::buildDefaultIndexKeyToModObj</definition>
+        <argsstring>(const KeyMaker &amp;makeKey)</argsstring>
+        <name>buildDefaultIndexKeyToModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::buildDefaultIndexKeyToModObj</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a83b02065e9ad8f1e621f0d18eb8d615e" kindref="member">KeyMaker</ref> &amp;</type>
+          <declname>makeKey</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The default #indexKeyToModObj -- :cpp:func:`Data::getIndexKeyToModObj`, with its outer
+keys and its inner #IndexKey\\s run through &apos;makeKey&apos;
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>makeKey</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>How to turn a hash/index data key into a <computeroutput>K</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="412" column="39"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a94b7cbfa32e2ff54c9f3c3ed0ce43ec3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7270a9e0e816ceb8b368487666d98bee" kindref="member">GIMISectionClassifier</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt; &gt;</type>
+        <definition>static std::unique_ptr&lt; GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::buildDefaultClassifier</definition>
+        <argsstring>(Assets *hashes, Assets *indices, std::optional&lt; Version &gt; version=std::nullopt, ClassifierConfig config=defaultConfig())</argsstring>
+        <name>buildDefaultClassifier</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::buildDefaultClassifier</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+          <declname>hashes</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+          <declname>indices</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+          <declname>version</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>ClassifierConfig</type>
+          <declname>config</declname>
+          <defval><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a745dbc541b691356c122351f2b7a11c1" kindref="member">defaultConfig</ref>()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Builds the default classifier -- one that knows every asset the mod type ships with,
+mapped by the defaults every mod type shares
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Those mappings cover every hash type the *whole* hash data table ships, not just the
+ones this mod type owns. That is deliberate and harmless: #classify only ever looks up
+a key #hashes itself just returned, so a row this mod type doesn&apos;t have is never
+reached
+
+:raw-html:`&lt;br /&gt;`
+
+.. note::
+   Only an instantiation whose ``K`` can be built straight from a ``std::string`` gets
+   those defaults. Any other (notably the `pybind11`_ layer&apos;s ``py::object``) starts
+   empty here and fills them in itself -- exactly as it already has to for
+   #defaultConfig
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hashes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod type&apos;s <computeroutput>hash</computeroutput> assets </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>indices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod type&apos;s <computeroutput>match_first_index</computeroutput> assets </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The version of the .ini file. <bold>Default</bold>: <computeroutput>std::nullopt</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The .ini-domain customization points to use. <bold>Default</bold>: <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a745dbc541b691356c122351f2b7a11c1" kindref="member">defaultConfig</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="440" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a81c12542ed0e94390fc60597b24ea9af" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7270a9e0e816ceb8b368487666d98bee" kindref="member">GIMISectionClassifier</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt; &gt;</type>
+        <definition>static std::unique_ptr&lt; GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::buildDefaultClassifierFromIni</definition>
+        <argsstring>(IniParseContext&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt; &amp;ctx, ClassifierConfig config=defaultConfig())</argsstring>
+        <name>buildDefaultClassifierFromIni</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::buildDefaultClassifierFromIni</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_parse_context" kindref="compound">IniParseContext</ref>&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt; &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>ClassifierConfig</type>
+          <declname>config</declname>
+          <defval><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a745dbc541b691356c122351f2b7a11c1" kindref="member">defaultConfig</ref>()</defval>
+        </param>
+        <briefdescription>
+<para><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a94b7cbfa32e2ff54c9f3c3ed0ce43ec3" kindref="member">buildDefaultClassifier</ref>, reading the mod type and version out of a .ini file </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ctx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The .ini file to build the classifier for </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>config</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The .ini-domain customization points to use. <bold>Default</bold>: <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a745dbc541b691356c122351f2b7a11c1" kindref="member">defaultConfig</ref> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="450" column="36"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a17dd9b7f10934ab0b43dc16ada19d3b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AGRemapCore::WWMISectionClassifier::WWMISectionClassifier</definition>
+        <argsstring>(ModType &amp;modType, std::optional&lt; Version &gt; version, const std::vector&lt; std::string &gt; &amp;components, const std::vector&lt; std::string &gt; &amp;roles, const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;hashOnly, std::vector&lt; std::string &gt; remapNames)</argsstring>
+        <name>WWMISectionClassifier</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::WWMISectionClassifier</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> &amp;</type>
+          <declname>modType</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+          <declname>version</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>components</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::string &gt; &amp;</type>
+          <declname>roles</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;</type>
+          <declname>hashOnly</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; std::string &gt;</type>
+          <declname>remapNames</declname>
+        </param>
+        <briefdescription>
+<para>Builds the classifier of one character. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The character <ndash/> her hash and index tables </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The game version her mods are read at, or <computeroutput>std::nullopt</computeroutput> for the newest </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>components</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Her components, eg. <computeroutput>component0</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>roles</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The texture roles to file overrides under </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hashOnly</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Each hash type an object is named by alone, and the object&apos;s name </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>remapNames</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The names a <computeroutput>section</computeroutput>_ of a previous fix carries </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="170" column="13" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="159" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a95662b41653e6e0fb4b520976c2f856b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &gt;</type>
+        <definition>std::vector&lt; WWMISectionClassifier::ModObj &gt; AGRemapCore::WWMISectionClassifier::classifyPart</definition>
+        <argsstring>(const std::string &amp;sectionName, Section *section, const ContentPart *part, const Colouring *kvps) const</argsstring>
+        <name>classifyPart</name>
+        <qualifiedname>AGRemapCore::WWMISectionClassifier::classifyPart</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>sectionName</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7f7076bd1da783f55cb8c1db98f2d902" kindref="member">Section</ref> *</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ac6de12c582604b30d12b7448cc3c5c7a" kindref="member">ContentPart</ref> *</type>
+          <declname>part</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad043756f777e91431fc2ea3cbb128053" kindref="member">Colouring</ref> *</type>
+          <declname>kvps</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The objects one part of a `section`_ belongs to -- see the class&apos;s own note. What a parser runs as an object
+target function (the part&apos;s ``hash`` values, the `section`_&apos;s ``match_first_index``, the part&apos;s `KVPs`_)
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sectionName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the <computeroutput>section</computeroutput>_ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>section</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>section</computeroutput>_ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>part</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The part </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>kvps</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The state of the <computeroutput>KVPs</computeroutput>_ at the part, or <computeroutput>nullptr</computeroutput> when the walk tracks none</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The objects </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="219" column="25" bodyfile="src/model/strategies/iniParsers/WWMISectionClassifier.cpp" bodystart="189" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad235116d6c967694348428583c9d1ed9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+        <definition>Assets * AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::hashes</definition>
+        <argsstring>() const</argsstring>
+        <name>hashes</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::hashes</qualifiedname>
+        <briefdescription>
+<para>The <computeroutput>hash</computeroutput> assets <ndash/> borrowed, may be <computeroutput>nullptr</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="248" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af61541267bf64850ae316e15b893a13a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::setHashes</definition>
+        <argsstring>(Assets *newHashes)</argsstring>
+        <name>setHashes</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::setHashes</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+          <declname>newHashes</declname>
+        </param>
+        <briefdescription>
+<para>The <computeroutput>hash</computeroutput> assets <ndash/> borrowed, may be <computeroutput>nullptr</computeroutput>.    </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="253" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af73ce98189b429419e3571279019ebe3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+        <definition>Assets * AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::indices</definition>
+        <argsstring>() const</argsstring>
+        <name>indices</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::indices</qualifiedname>
+        <briefdescription>
+<para>The <computeroutput>match_first_index</computeroutput> assets <ndash/> borrowed, may be <computeroutput>nullptr</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="258" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1abe927abfa7ed48e8846ad45b4a02e91c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::setIndices</definition>
+        <argsstring>(Assets *newIndices)</argsstring>
+        <name>setIndices</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::setIndices</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+          <declname>newIndices</declname>
+        </param>
+        <briefdescription>
+<para>The <computeroutput>match_first_index</computeroutput> assets <ndash/> borrowed, may be <computeroutput>nullptr</computeroutput>.    </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="263" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ab8f5b205590fc586d68d67a9eda07188" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::optional&lt; std::string &gt; &gt; &amp;</type>
+        <definition>const std::vector&lt; std::optional&lt; std::string &gt; &gt; &amp; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::hashNonVersionVals</definition>
+        <argsstring>() const</argsstring>
+        <name>hashNonVersionVals</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::hashNonVersionVals</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The already-normalized non-version filter used when searching #hashes -- see this
+class&apos;s own note
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="272" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1abc10bff6190ce2a66b25d3d3a24c1a6c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::setHashNonVersionVals</definition>
+        <argsstring>(std::vector&lt; std::optional&lt; std::string &gt; &gt; newVals)</argsstring>
+        <name>setHashNonVersionVals</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::setHashNonVersionVals</qualifiedname>
+        <param>
+          <type>std::vector&lt; std::optional&lt; std::string &gt; &gt;</type>
+          <declname>newVals</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The already-normalized non-version filter used when searching #hashes -- see this
+class&apos;s own note
+</verbatim>    </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="277" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aebaadb2c517dfb74bdc8e4298ab6ad3c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const std::vector&lt; std::optional&lt; std::string &gt; &gt; &amp;</type>
+        <definition>const std::vector&lt; std::optional&lt; std::string &gt; &gt; &amp; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::indexNonVersionVals</definition>
+        <argsstring>() const</argsstring>
+        <name>indexNonVersionVals</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::indexNonVersionVals</qualifiedname>
+        <briefdescription>
+<para>The already-normalized non-version filter used when searching <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af73ce98189b429419e3571279019ebe3" kindref="member">indices</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="282" column="31"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a3e0dfb70cde5189b36dd110e283e17db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::setIndexNonVersionVals</definition>
+        <argsstring>(std::vector&lt; std::optional&lt; std::string &gt; &gt; newVals)</argsstring>
+        <name>setIndexNonVersionVals</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::setIndexNonVersionVals</qualifiedname>
+        <param>
+          <type>std::vector&lt; std::optional&lt; std::string &gt; &gt;</type>
+          <declname>newVals</declname>
+        </param>
+        <briefdescription>
+<para>The already-normalized non-version filter used when searching <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af73ce98189b429419e3571279019ebe3" kindref="member">indices</ref>.    </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="287" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a0a3fa2fcd98df801decb194f541d0bcd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const ClassifierConfig &amp;</type>
+        <definition>const ClassifierConfig &amp; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::config</definition>
+        <argsstring>() const</argsstring>
+        <name>config</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::config</qualifiedname>
+        <briefdescription>
+<para>The .ini-domain customization points this instance uses. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="292" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aa13410ad4523f06872bf54e310038558" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &gt;</type>
+        <definition>std::vector&lt; ModObj &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::classify</definition>
+        <argsstring>(const std::string &amp;sectionName, Section *section, const Colouring &amp;partKeys) const</argsstring>
+        <name>classify</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::classify</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>sectionName</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7f7076bd1da783f55cb8c1db98f2d902" kindref="member">Section</ref> *</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad043756f777e91431fc2ea3cbb128053" kindref="member">Colouring</ref> &amp;</type>
+          <declname>partKeys</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Classifies which mod objects a particular :cpp:class:`IfContentPart` belongs to
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sectionName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the <computeroutput>section</computeroutput>_ the part belongs to. Unused </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>section</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>section</computeroutput>_ the part belongs to. Unused </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>partKeys</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current state of the <computeroutput>KVPs</computeroutput>_ for the part</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The classified mod objects, in first-found order </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="306" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ac03a5043285a13d52c57a98bdfd2fe7a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::identityOf</definition>
+        <argsstring>(const ModObj &amp;modObj, const std::string &amp;modName) const</argsstring>
+        <name>identityOf</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::identityOf</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &amp;</type>
+          <declname>modObj</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>modName</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+What a `section`_ of &apos;modObj&apos; carries for this classifier to find it: the ``hash`` of its type and, for an
+object #indexKeyToModObj tells apart by index, its ``match_first_index`` -- each read from #hashes /
+#indices at #version for the mod type &apos;modName&apos; :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The `KVPs`_ of a `section`_ made for an object a mod does not have, so it matches the game&apos;s own draw
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modObj</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>modName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the mod type whose rows to read, eg. <computeroutput>"Amber"</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The <computeroutput>hash</computeroutput> and <computeroutput>match_first_index</computeroutput> <computeroutput>KVPs</computeroutput>_, each left out when its table has no row; empty for an object this classifier does not find </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="324" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a04c348f179b2235ade376a9a6a933642" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" kindref="member">ModObj</ref> &gt;</type>
+        <definition>std::optional&lt; ModObj &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::hashOnlyModObj</definition>
+        <argsstring>(const std::string &amp;hash) const</argsstring>
+        <name>hashOnlyModObj</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::hashOnlyModObj</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>hash</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The mod object a ``hash`` value identifies ALONE -- #hashKeyOnlyToModObj&apos;s, or #modTypeHashKeyToModObj&apos;s --
+with no ``match_first_index`` to refine it, eg. a skin component&apos;s ``position`` object for its position
+hash. ``std::nullopt`` for a hash this classifier does not identify alone
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>hash</computeroutput> value</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The mod object </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="338" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5eb55bccc985730a8e5e1b3963e50814" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::bindsBuffer</definition>
+        <argsstring>(IniFile &amp;ini, const std::string &amp;obj, const std::string &amp;reg) const</argsstring>
+        <name>bindsBuffer</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::bindsBuffer</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> &amp;</type>
+          <declname>ini</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>obj</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>reg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the ``.ini`` file &apos;ini&apos; binds a buffer itself: a `section`_ whose ``hash`` identifies ALONE
+(#hashOnlyModObj) an object named &apos;obj&apos; -- eg. a component&apos;s ``position`` -- reaching a &apos;reg&apos; binding (eg.
+``vb0``) through its `sections`_
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ini</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>.ini</computeroutput> file </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>obj</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The object&apos;s name, the second half of a mod object, eg. <computeroutput>"position"</computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>reg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The register the buffer is bound at, eg. <computeroutput>"vb0"</computeroutput></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether it binds it </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="354" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a095a21d734b1e1aab37f1f7e8bbe7548" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::bindsPosition</definition>
+        <argsstring>(IniFile &amp;ini) const</argsstring>
+        <name>bindsPosition</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::bindsPosition</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> &amp;</type>
+          <declname>ini</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether the ``.ini`` file &apos;ini&apos; binds the character&apos;s position buffer itself: #bindsBuffer of a ``position``
+object at ``vb0``
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ini</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>.ini</computeroutput> file</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether it binds it </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="367" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ab61294f25497edcf573b31cc463f5af1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::linkedBindsPosition</definition>
+        <argsstring>(IniFile &amp;ini) const</argsstring>
+        <name>linkedBindsPosition</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::linkedBindsPosition</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> &amp;</type>
+          <declname>ini</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Whether a file linked to the ``.ini`` file &apos;ini&apos; (:cpp:func:`IniFile::linkedInis`) binds the character&apos;s
+position buffer (#bindsPosition)
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ini</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>.ini</computeroutput> file</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Whether a linked file binds it; <computeroutput>false</computeroutput> for a file with no linked files </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="380" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7c856e14e269959264806b1f78804148" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+        <definition>Assets* AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::hashes_</definition>
+        <argsstring></argsstring>
+        <name>hashes_</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::hashes_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="454" column="20" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="454" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a23970d616cfd7bfa1ba5d09f13fc98fa" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" kindref="member">Assets</ref> *</type>
+        <definition>Assets* AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::indices_</definition>
+        <argsstring></argsstring>
+        <name>indices_</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::indices_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="455" column="20" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="455" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af05e85730385f11cc9c82ee1540a75e9" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::optional&lt; std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::optional&lt;std::string&gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::hashNonVersionVals_</definition>
+        <argsstring></argsstring>
+        <name>hashNonVersionVals_</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::hashNonVersionVals_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="456" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="456" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aadbf0a2c6066cbfa5d3a52f06ccca954" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::optional&lt; std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::optional&lt;std::string&gt; &gt; AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::indexNonVersionVals_</definition>
+        <argsstring></argsstring>
+        <name>indexNonVersionVals_</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::indexNonVersionVals_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="457" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="457" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a2589263d7a7e425c5434c367c043d867" prot="private" static="no" mutable="no">
+        <type>ClassifierConfig</type>
+        <definition>ClassifierConfig AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::config_</definition>
+        <argsstring></argsstring>
+        <name>config_</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::config_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="458" column="30" bodyfile="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" bodystart="458" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1afb64bee6016cd849fe5f584761b90d41" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AGRemapCore::GIMISectionClassifier&lt; std::string, std::string, std::hash&lt;std::string&gt;, std::equal_to&lt;std::string&gt; &gt;::indFilter</definition>
+        <argsstring>(const std::optional&lt; long long &gt; &amp;ind, const std::optional&lt; long long &gt; &amp;startInd, const std::optional&lt; long long &gt; &amp;endInd)</argsstring>
+        <name>indFilter</name>
+        <qualifiedname>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::indFilter</qualifiedname>
+        <param>
+          <type>const std::optional&lt; long long &gt; &amp;</type>
+          <declname>ind</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; long long &gt; &amp;</type>
+          <declname>startInd</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; long long &gt; &amp;</type>
+          <declname>endInd</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/GIMISectionClassifier.h" line="464" column="25"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+This class inherits from :cpp:class:`~AGRemapCore::GIMISectionClassifier`
+
+Classifies the `sections`_ of a Wuthering Waves (WWMI) mod into the objects of one character, by what each `section`_
+matches :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+* a component: the character&apos;s ``vb0`` hash and the component&apos;s ``match_first_index`` (her :cpp:class:`Indices` rows)
+* an object a hash names alone: her bone data ``cb4``, her shape keys, a mesh of its own (:cpp:func:`hashOnlyObjects`)
+* a texture role (``(texture, &lt;role&gt;)``): an override of any hash the role has had, in any version
+* a WATCHER (``(&quot;&quot;, &quot;watch&quot;)``): a `section`_ of her ``vb0`` with no ``match_first_index``, which watches the
+  character rather than drawing a component
+* any other texture (``(texture, &quot;&quot;)``): a ``TextureOverride`` of a hash her tables do not know
+
+A `section`_ a previous fix wrote (:cpp:func:`IniNamingTools::looksRemapped` over #remapNames) is never a watcher or
+an unknown texture. #classifyPart is the classification, which a parser runs as an object target function
+</verbatim> </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::WWMISectionClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::WWMISectionClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" line="52" column="5" bodyfile="include/AGRemapCore/model/strategies/iniParsers/WWMISectionClassifier.h" bodystart="52" bodyend="241"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad8658ff72622ddedbc872e294308980f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>Assets</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ad7fed676c357930cbcab62af26fb3817" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>Base</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5eb55bccc985730a8e5e1b3963e50814" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>bindsBuffer</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a095a21d734b1e1aab37f1f7e8bbe7548" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>bindsPosition</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ae7442c5006a94058a792f01b3fd8f45a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>buildDefaultClassifier</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a94b7cbfa32e2ff54c9f3c3ed0ce43ec3" prot="public" virt="non-virtual" ambiguityscope="AGRemapCore::GIMISectionClassifier&lt; std::string, std::string &gt;::"><scope>AGRemapCore::WWMISectionClassifier</scope><name>buildDefaultClassifier</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a81c12542ed0e94390fc60597b24ea9af" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>buildDefaultClassifierFromIni</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a19265321d333d4c15320b6a084b9029c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>buildDefaultHashKeyOnlyToModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aaeb5425d59dc23cc0a1b3286ef7088f0" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>buildDefaultIndexKeyToModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aa13410ad4523f06872bf54e310038558" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>classify</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a95662b41653e6e0fb4b520976c2f856b" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>classifyPart</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a5012eb1e7cc336cd4d6ac2650f2793af" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>classifyPart</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad043756f777e91431fc2ea3cbb128053" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>Colouring</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a0a3fa2fcd98df801decb194f541d0bcd" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>config</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a2589263d7a7e425c5434c367c043d867" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>config_</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ac6de12c582604b30d12b7448cc3c5c7a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>ContentPart</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a745dbc541b691356c122351f2b7a11c1" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>defaultConfig</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a156738cfdbabdaa03956339e621a3185" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>defaultHashOnly</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1aabae3736c79daf4df970fa1ed5ad5eab" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>defaultRemapNames</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ac30e9acd547007f401440033c62c9e68" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>defaultRoles</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7270a9e0e816ceb8b368487666d98bee" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>GIMISectionClassifier</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad235116d6c967694348428583c9d1ed9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>hashes</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7c856e14e269959264806b1f78804148" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>hashes_</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1adccc0e512b019106f2d275dd41ea2e63" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>hashKeyOnlyToModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ab8f5b205590fc586d68d67a9eda07188" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>hashNonVersionVals</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af05e85730385f11cc9c82ee1540a75e9" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>hashNonVersionVals_</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a04c348f179b2235ade376a9a6a933642" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>hashOnlyModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a14bd7b26d150b74c3f8961a4fc6b62e6" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>hashOnlyObjects</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ac03a5043285a13d52c57a98bdfd2fe7a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>identityOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af8c9fa63ba0f843e5cad4e06403f6379" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>IndexKey</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ad69547d9c69f2693d84673ff48317dcb" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>indexKeyToModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a8364eb1b4c35b71889e6dbf6a50a5ea9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>IndexModObjs</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aebaadb2c517dfb74bdc8e4298ab6ad3c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>indexNonVersionVals</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1aadbf0a2c6066cbfa5d3a52f06ccca954" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>indexNonVersionVals_</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1afb64bee6016cd849fe5f584761b90d41" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>indFilter</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af73ce98189b429419e3571279019ebe3" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>indices</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a23970d616cfd7bfa1ba5d09f13fc98fa" prot="private" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>indices_</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a83b02065e9ad8f1e621f0d18eb8d615e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>KeyMaker</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1ab61294f25497edcf573b31cc463f5af1" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>linkedBindsPosition</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a0be2e7064ae9e8f56f9a576c4ed2ea14" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>literalIndexToModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a5730106425639f52e9c7a56e591ec940" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>ModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a9484359a209c788e7072c541f799a063" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>ModObjHash</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a777f7d108063dc63a501a612f7c05dc9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>modTypeHashKeyToModObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1aad386c07794a7aa5af1fd5e7596fdc16" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>objects</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1aa9b1a1f208be559bdb12f67ed1d32f56" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>remapNames</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a7f7076bd1da783f55cb8c1db98f2d902" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>Section</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1af61541267bf64850ae316e15b893a13a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>setHashes</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1abc10bff6190ce2a66b25d3d3a24c1a6c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>setHashNonVersionVals</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a3e0dfb70cde5189b36dd110e283e17db" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>setIndexNonVersionVals</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1abe927abfa7ed48e8846ad45b4a02e91c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>setIndices</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a97fb661835be3fe915a357aa2a3a208d" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>setupOf</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1ae6f7703f9999d3696f1ea79da1eab470" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>vb0s</name></member>
+      <member refid="class_a_g_remap_core_1_1_g_i_m_i_section_classifier_1a28d81f252cffd8049cbbd39f75bd4785" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>version</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1afc822f5281fea30786d372918e3eff37" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>watchObj</name></member>
+      <member refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier_1a17dd9b7f10934ab0b43dc16ada19d3b5" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISectionClassifier</scope><name>WWMISectionClassifier</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

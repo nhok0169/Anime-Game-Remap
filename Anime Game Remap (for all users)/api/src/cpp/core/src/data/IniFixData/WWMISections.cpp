@@ -183,7 +183,7 @@ namespace AGRemapCore {
                 mergeList.key(IniKeywords::Run, skeleton.name(WWMINames::RemapMergedSkeletonList));
             }
 
-            // see WWMIFixerConfig::currentPoseInCb3Only. Decided BEFORE anything is rebound: a
+            // WWMI Tools' own `elif vs-cb3` branch. Decided BEFORE anything is rebound: a
             // `vs-cbN == filter` test reads the buffer bound at that moment, and once vs-cb4
             // holds the fix's own skeleton it no longer carries the marker.
             const std::string Cb3Only = "$cb3_only";

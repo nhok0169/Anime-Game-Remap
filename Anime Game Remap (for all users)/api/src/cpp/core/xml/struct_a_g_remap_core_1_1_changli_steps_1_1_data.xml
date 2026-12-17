@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_changli_steps_1_1_data" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ChangliSteps::Data</compoundname>
+    <includes refid="_changli_steps_8h" local="no">ChangliSteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1af9b937d901c0c6793156e40203ce7b68" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" kindref="member">WWMIList::Ordered</ref>&lt; <ref refid="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn" kindref="compound">Drawn</ref> &gt;</type>
+        <definition>WWMIList::Ordered&lt;Drawn&gt; AGRemapCore::ChangliSteps::Data::ownShaders</definition>
+        <argsstring></argsstring>
+        <name>ownShaders</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Data::ownShaders</qualifiedname>
+        <briefdescription>
+<para>parts drawn with her own shader in place of the target&apos;s draw </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="49" column="35" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1a7a58432337222a81ea54a7e064a9e671" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" kindref="member">WWMIList::Ordered</ref>&lt; <ref refid="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn" kindref="compound">Drawn</ref> &gt;</type>
+        <definition>WWMIList::Ordered&lt;Drawn&gt; AGRemapCore::ChangliSteps::Data::overlays</definition>
+        <argsstring></argsstring>
+        <name>overlays</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Data::overlays</qualifiedname>
+        <briefdescription>
+<para>parts drawn over the target&apos;s draw, by her shader </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="50" column="35" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1ae507729a1d8ad67010c6add193bd3374" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::ChangliSteps::Data::offOther</definition>
+        <argsstring></argsstring>
+        <name>offOther</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Data::offOther</qualifiedname>
+        <briefdescription>
+<para>parts kept off the slot&apos;s other pass </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="51" column="29" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1ae70c41ce3d1594711ddd5f0090b8b8ab" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" kindref="member">WWMIList::Ordered</ref>&lt; std::vector&lt; std::string &gt; &gt;</type>
+        <definition>WWMIList::Ordered&lt;std::vector&lt;std::string&gt; &gt; AGRemapCore::ChangliSteps::Data::sharedMeshes</definition>
+        <argsstring></argsstring>
+        <name>sharedMeshes</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Data::sharedMeshes</qualifiedname>
+        <briefdescription>
+<para>the target&apos;s own meshes, each given textures of hers </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="52" column="35" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1aa449395bbd35b4b0265a380f6ecb7d61" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::ChangliSteps::Data::counterparts</definition>
+        <argsstring></argsstring>
+        <name>counterparts</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Data::counterparts</qualifiedname>
+        <briefdescription>
+<para>her meshes whose sections go onto the target&apos;s counterpart </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="53" column="29" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A direction&apos;s own data. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="48" column="13" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="48" bodyend="54"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1aa449395bbd35b4b0265a380f6ecb7d61" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Data</scope><name>counterparts</name></member>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1ae507729a1d8ad67010c6add193bd3374" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Data</scope><name>offOther</name></member>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1a7a58432337222a81ea54a7e064a9e671" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Data</scope><name>overlays</name></member>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1af9b937d901c0c6793156e40203ce7b68" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Data</scope><name>ownShaders</name></member>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_data_1ae70c41ce3d1594711ddd5f0090b8b8ab" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Data</scope><name>sharedMeshes</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

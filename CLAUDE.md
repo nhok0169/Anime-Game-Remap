@@ -29,7 +29,9 @@ build/test/doc pipelines from scratch when they're already written down.
 **A REFACTOR OR NEW SUBSYSTEM: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE FIRST (2026-12-15).** The GI fixer
 refactor took a month, and its shape ([`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)) was approved
 only three weeks in. Once it was approved, the rest took ten days. Write the hardest case end to end in the target shape
-and get it approved before slicing. Then:
+and get it approved before slicing. **The example must be the WHOLE thing, never a sketch with `...` for the hard parts,
+and never quote its size against real code** (2026-12-15: a "~220-line" WWMI Lynae sketch, compared with the 966-line
+list, came out at 866 once written in full -- the maintainer approved a shape that only looked simple). Then:
 
 * The approved example is the spec, and the compiled code follows it.
 * Measure the existing API in a scratch copy before proposing an addition.
@@ -38,8 +40,15 @@ and get it approved before slicing. Then:
 * Read every folder the old-vs-new effect check changes before any in-game epoch.
 
 See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "A REFACTOR: GET THE END SHAPE APPROVED ON ONE LITERAL EXAMPLE
-FIRST". **The GI refactor is DONE (2026-12-14)**: every GI parser and fixer is one list of edits in that shape, and WWMI
-is the next one.
+FIRST". **The GI refactor is DONE (2026-12-14)**: every GI parser and fixer is one list of edits in that shape. **So is
+WuWa (2026-12-16)**: every WuWa builder row is a `<Source>List` (the shared `WWMIList` over the pair's `Table`, plus the
+pair's own steps), identical by file to the Python `Tools/Misc/Prototypes/<source>ListTarget.py` on all 72 real mods.
+`WWMIFixerConfig`, `WWMIParserConfig`, `makeWWMIFixer` / `makeWWMIParser`, `WWMITextureFacts`, `LynaeData`, the per-pair
+`*Fixer` / `*Parser` / `*Textures` files and `genWWMIAssetData.py` are GONE -- every older note below that names them is
+history. The WWMI data tables are kept by hand, and `WWMIFixer` / `WWMIParser` hold only WWMI's facts. See
+[`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)'s "The swap and the retirement". **A `GraphVarApply`
+step whose value may be none returns `std::optional<std::optional<T>>`** (an outer `nullopt` files nothing, and the
+next step's read throws): it bit twice in the WuWa port.
 
 **BEFORE ANY DESIGN, READ [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'S "DESIGN BEFORE CODE" (2026-11-13).** The
 WWMI fixer refactor took about two weeks, and most of it went on design mistakes the maintainer had to correct one at a
@@ -411,7 +420,7 @@ summary counters do not mean the same thing**, so compare hashed artifacts, neve
 counts.
 
 **Whatever your task is, read [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "Working a
-feature or bug request here: the habits that pay" first.** It is over a hundred short habits (141 as of 2026-11-23), none of
+feature or bug request here: the habits that pay" first.** It is over a hundred short habits (144 as of 2026-12-17), none of
 them about the domain, all of them about how *this* codebase fails --- and the failure mode it opens with
 is the one that has cost the most time by far: **code that runs, logs success, and does nothing.**
 "The run was clean" is never evidence here. It also covers the two test trees (grep both, or you
@@ -427,6 +436,18 @@ worktrees. Keep something only if the maintainer still needs it, and give its pa
 **Never delete `AGRemapBuild\cbuild`** (the live build tree, which `Fix-Raiden-Boss\cbuild` links to), and
 unlink a junction with `cmd /c rmdir`, never with a recursive delete, which follows it into the target. See
 [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s habit 141.
+
+**AFTER A GAME UPDATE, A PAIR'S LITERAL ABOUT A GAME PASS IS A BUG WAITING; AND MEASURE BEFORE YOU OFFER A RULE
+(2026-12-17).** ChisaParfait -> Chisa lost Chisa's dark outlines at WuWa 3.8 because a version-blind pair switch
+(`noDraw`) blocked a pass that was a ghost-limb fix at 3.7 and is her OUTLINE at 3.8. It is a versioned
+`DrawPasses` row now (`<pass>.draw = none`). Grep a pair's list for any literal naming a pass, register or slot:
+each is version data. Prove such a fix on both sides (old version byte-identical, new version moving only the
+intended lines, the picture old build against new). And a fix you commit leaves the maintainer's INSTALLED mods
+on the old fix until they are re-fixed, which happens only on their word and after a backup outside `Mods`. Separately: when
+a mod needs a classification rule, measure the candidate signals on the mod BEFORE listing options, and never list
+one that reads the diffuse's colour (Sanhua7's clothing-as-skin had no signal left and is a documented limitation).
+See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s habits 142-144 and
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A PART THE SOURCE HAS NO MATERIAL DATA FOR".
 
 **Three of the newest habits are about not damaging other people's work, and apply before your first
 git command (2026-10-26).** The maintainer's checkout is worked on by several agent sessions at once.
@@ -1597,7 +1618,8 @@ it was the newest `vb0`, which a shader-only update never moves), and a config's
 `TextureRegisters` row. **On the next game update, diff the shaders and the register layout before anything else.** See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A GAME UPDATE THAT REHASHES SHADERS", which lists what is
 still open (the overworld shaders of the outfits no dump wore -- SanhuaExorcist, ChisaParfait, Lynae's and Changli's base -- ChisaParfait's shadow-map pass, the blindfold meshes, the copied
-game shaders' 3.7 code). **`Tools/Misc/Diagnostics/wwmiUpdateRows.py` derives the rows from dumps**, and a log-only dump
+game shaders' 3.7 code -- Lynae's five have 3.8 rows since 2026-12-15, captured by hunting marks, which also found her
+upper body's `ramp` register missing from the 3.8 rows: compare a copied shader's sampled registers old vs new). **`Tools/Misc/Diagnostics/wwmiUpdateRows.py` derives the rows from dumps**, and a log-only dump
 (`dump --options "log"`, ~2 MB) is safe in the OVERWORLD and the TEAM MENU, which draw what a menu dump misses: the face's and Laurel
 Nymph's eyes' overworld vertex shaders were missing from every 3.8 gate until one was taken. **The TEAM MENU (`esc` ->
 Team) is a third scene since 3.8**: it draws the party as 3D models, and Laurel Nymph's body there uses two vertex shaders

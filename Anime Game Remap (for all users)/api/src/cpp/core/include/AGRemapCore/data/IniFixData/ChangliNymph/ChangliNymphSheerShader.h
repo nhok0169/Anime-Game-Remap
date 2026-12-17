@@ -15,7 +15,7 @@
 #ifndef CHANGLI_NYMPH_SHEER_SHADER_H
 #define CHANGLI_NYMPH_SHEER_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -35,7 +35,7 @@ namespace AGRemapCore {
      passes no colour
      @endrst
      */
-    WWMIFixerConfig::Shader changliNymphSheerShader();
+    GameShaderCode changliNymphSheerShader();
 }
 
 #endif

@@ -20,6 +20,7 @@
 #include <stdexcept>
 
 #include "AGRemapCore/constants/IniKeywords.h"
+#include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
 #include "AGRemapCore/model/files/BinaryFile.h"
 #include "AGRemapCore/model/files/BlendFile.h"
 #include "AGRemapCore/tools/files/FileService.h"
@@ -72,11 +73,38 @@ namespace AGRemapCore {
             vgRemap->setRemap(std::move(row));
         }
 
+        // remapInputs: WWMI's blend remap over the inputs a step of the list decided, in place of fixFunc
+        std::function<bool(RemapBlendResource&)> remap = fixFunc;
+        const WWMIBlend::RemapInputs* inputs = remapInputs.empty() || this->runVariables == nullptr ? nullptr
+            : this->runVariables->template find<WWMIBlend::RemapInputs>(remapInputs);
+        if (inputs != nullptr && !inputs->files.vertexVG.empty()) {
+            const std::string folder = ctx.iniFolder();
+            const WWMIBlend::RemapFiles out{FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.vertexVG), folder),
+                                            FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.forward), folder),
+                                            FileService::absPathOfRelPath(FileService::iniPathToRel(inputs->files.reverse), folder)};
+            remap = [in = *inputs, out](RemapBlendResource& resource) {
+                WWMIBlend::writeRemap(resource.srcPath, resource.fixedPath, in.vertexVGPath, in.positionPath, in.row, out, in.legacy);
+                return true;
+            };
+        } else if (inputs != nullptr && !inputs->vertexVGPath.empty()) {
+            // no blend remap: the mod's own merged ids, through the vertex group row
+            remap = [in = *inputs](RemapBlendResource& resource) {
+                WWMIBlend::remapThroughVertexVG(resource.srcPath, resource.fixedPath, in.vertexVGPath, in.positionPath, resource.vgRemap);
+                return true;
+            };
+        } else if (inputs != nullptr && inputs->legacy.has_value()) {
+            // no blend remap: a mod from before the merged skeleton, lifted into it
+            remap = [in = *inputs](RemapBlendResource& resource) {
+                WWMIBlend::liftLegacy(resource.srcPath, resource.fixedPath, in.positionPath, *in.legacy, resource.vgRemap);
+                return true;
+            };
+        }
+
         // The width the target reads: after the remap, made 'influences' wide, with the id buffers beside it
         // keeping the same slots
-        std::function<bool(RemapBlendResource&)> fix = fixFunc;
+        std::function<bool(RemapBlendResource&)> fix = remap;
         if (influences != 0 && widths(FileService::absPathOfRelPath(srcPath, ctx.iniFolder())).first != influences) {
-            fix = [inner = fixFunc, layout = elements, paired = pairedIds, width = influences](RemapBlendResource& resource) {
+            fix = [inner = remap, layout = elements, paired = pairedIds, width = influences](RemapBlendResource& resource) {
                 if (inner) {
                     if (!inner(resource)) {
                         return false;

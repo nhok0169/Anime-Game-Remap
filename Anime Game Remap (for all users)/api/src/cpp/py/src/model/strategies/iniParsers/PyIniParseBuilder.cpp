@@ -139,8 +139,7 @@ Whether :meth:`build` raises rather than falling back when the mod name has no r
              py::arg("modName"), py::arg("version") = py::none(),
              py::doc(R"doc(
 The factory :meth:`build` builds with for these keys, without building anything: a runtime override
-(:class:`CppStrategyOverrides`) first, then the fixed factory or the :attr:`builderArgs` row, else :meth:`defaultFactory`.
-A shipped parser's config is read off it -- eg. :meth:`WWMIParserConfig.ofFactory`
+(:class:`CppStrategyOverrides`) first, then the fixed factory or the :attr:`builderArgs` row, else :meth:`defaultFactory`
 
 Parameters
 ----------

@@ -42,7 +42,16 @@ namespace AGRemapCore {
          ``TextureOverride``: the game draws once the `section`_ has run)
          @endrst
          */
-        AtEnd
+        AtEnd,
+
+        /**
+         * @brief
+         @rst
+         The line stops the game's own draw, as a ``handling = skip`` does: in the states the line runs in, the read at the
+         end of the walk (an :cpp:enumerator:`LineUse::AtEnd` line's, and the one ``endIfUnused`` makes) does not happen
+         @endrst
+         */
+        Skip
     };
 }
 

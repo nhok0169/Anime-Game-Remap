@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader changliUpperShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode changliUpperShader() {
+        GameShaderCode shader;
         shader.name = "ChangliUpper";
 
         shader.ps += R"hlsl(// Changli's upper-body pass, 9d4c7d9618ef7f45, as an emissive overlay: only where its diffuse's alpha is above 230 / 255 (where her own emissive starts), writing that diffuse x2 as the pixel's emissive -- decompiled by 3DMigoto

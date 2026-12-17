@@ -12,10 +12,10 @@
 #   python wwmiTextureThumbs.py <Data/Mod Downloads/WuWa/<Name>/<ver>> --name Sanhua --version 2.5
 #
 # prints the character's rows of the versioned TextureThumbprints table (core/src/data/TextureThumbprintData.cpp: the
-# texture's hash -> its 256 bytes in hex), which WWMIParserConfig / WWMIFixerConfig::withGameData read. Until 2026-11-08
+# texture's hash -> its 256 bytes in hex), which the WuWa lists read per run. Until 2026-11-08
 # it wrote a <Name>Thumbprints.cpp per character instead.
 #
-# The arithmetic here and in WWMIFixer.cpp (thumbprintOf) must stay identical: the decoded RGBA8
+# The arithmetic here and in TexThumbprint (core) must stay identical: the decoded RGBA8
 # buffer's (r + g + b) / 3 per pixel, box-averaged over blocks of (width / 16) x (height / 16)
 # pixels, rounded to the nearest integer. Needs the API's Python (`py -3` here) for the decode.
 #
@@ -72,7 +72,7 @@ def main():
             continue
         rows.append((m.group(1).lower(), t))
 
-    # the rows of core/src/data/TextureThumbprintData.cpp (genWWMIAssetData.py keeps them once her parser is in its CHARS)
+    # the rows of core/src/data/TextureThumbprintData.cpp (kept by hand)
     for h, t in sorted(rows):
         print(f'        {{{{"{args.version}", ModTypeIdTools::getName(ModTypeId::{args.name}), "", "{h}"}}, "{bytes(t).hex()}"}},')
     print(f"{len(rows)} thumbprints", file = sys.stderr)

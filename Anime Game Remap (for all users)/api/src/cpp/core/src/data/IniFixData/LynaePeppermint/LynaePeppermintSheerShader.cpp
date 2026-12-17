@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader lynaePeppermintSheerShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode lynaePeppermintSheerShader() {
+        GameShaderCode shader;
         shader.name = "LynaePeppermintSheer";
 
         shader.ps += R"hlsl(// LynaePeppermint's see-through jacket pass, 0b6e3ef7b7c30cd3 -- decompiled by 3DMigoto

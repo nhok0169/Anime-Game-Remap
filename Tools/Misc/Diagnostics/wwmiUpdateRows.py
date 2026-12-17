@@ -383,7 +383,7 @@ def blocks(newVersion, passes, regs):
 
 
 def markers(newVersion):
-    return (f"        // ===== KEPT BY HAND: Wuthering Waves {newVersion} (genWWMIAssetData.py keeps this block) =====\n",
+    return (f"        // ===== KEPT BY HAND: Wuthering Waves {newVersion} =====\n",
             f"        // ===== END KEPT BY HAND: Wuthering Waves {newVersion} =====\n")
 
 

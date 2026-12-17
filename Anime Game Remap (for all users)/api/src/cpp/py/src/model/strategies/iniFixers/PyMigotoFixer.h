@@ -260,6 +260,19 @@ class PyGIMIFixer: public PyMigotoFixer {
 };
 
 
+/**
+ * @brief
+ @rst
+ The `Python`_ ``WWMIFixer``: a :cpp:class:`PyMigotoFixer` -- the same fixer, run from `Python`_ -- under the WuWa class's
+ name, which carries the WWMI statics of :cpp:class:`AGRemapCore::WWMIFixer`
+ @endrst
+ */
+class PyWWMIFixer: public PyMigotoFixer {
+    public:
+        using PyMigotoFixer::PyMigotoFixer;
+};
+
+
 void initCppMigotoFixer(pybind11::module_ &m);
 
 #endif

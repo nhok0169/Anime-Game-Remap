@@ -119,6 +119,29 @@ Returns
     The simplified predicate
         )doc"))
 
+        .def("withValue", &AGRC::Z3Predicate::withValue, py::arg("variable"), py::arg("value"),
+    py::doc(R"doc(
+This predicate with 'variable' set to 'value', simplified
+
+What a condition says in the one state where the variable holds that value: eg. a mod binds a texture under
+``if vs == 1718.3``, its own ``filter_index`` on the shader of a pass, and a fix that draws that part on another
+character's pass asks what the binding's condition is on that pass -- ``vs`` set to ``1718.3``. A predicate that does not
+read the variable comes back as it is (simplified)
+
+Parameters
+----------
+variable: :class:`str`
+    The variable, spelled as a condition spells it (``vs``, ``$swapvar``: `Z3`_ names are case-sensitive)
+
+value: :class:`str`
+    The value, as an ``.ini`` writes a number (``1718.3``, ``2``)
+
+Returns
+-------
+:class:`Z3Predicate`
+    The predicate
+        )doc"))
+
         .def("isSatisfiable", &AGRC::Z3Predicate::isSatisfiable,
     py::doc(R"doc(
 Whether this predicate is satisfiable -- ie. whether some assignment of its free variables makes

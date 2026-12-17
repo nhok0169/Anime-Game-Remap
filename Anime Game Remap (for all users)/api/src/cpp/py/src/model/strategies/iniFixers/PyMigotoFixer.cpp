@@ -20,6 +20,8 @@
 
 #include "AGRemapCore/constants/FileSuffixes.h"
 #include "AGRemapCore/data/IniFixData/GIMIFixer.h"
+#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/model/strategies/ModType.h"
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 
@@ -920,4 +922,108 @@ Returns
     Whether the face's ``ps-t0`` and 'faceReg' are swapped
         )doc"));
 
+    // The WuWa fixer: a MigotoFixer with the WWMI statics (AGRemapCore::WWMIFixer's)
+    auto wwmi = py::class_<PyWWMIFixer, PyMigotoFixer, py::smart_holder>(m, "WWMIFixer", R"doc(
+This class inherits from :class:`MigotoFixer`
+
+The fixer of a Wuthering Waves (WWMI) mod: a :class:`MigotoFixer` with what only WWMI asks of a fix -- the ``if`` test that a
+draw is one of a slot's passes (:meth:`passGuard`), the hash and tag of every pass shader (:meth:`passOverrides`) and the
+lines a remapped section drops (:meth:`removedLines`). It holds WWMI's facts, read from the versioned asset tables, as
+:class:`GIMIFixer` holds GI's; every rule is a step of its list. It takes the same arguments as :class:`GIMIFixer`
+    )doc");
+    wwmi.def(py::init([](py::object parser, py::object graphGroupEdits, py::object modsToFix, py::object prevFixer,
+                         std::string copyPreamble, py::object hiddenModObjs) {
+        auto fixer = std::make_unique<PyWWMIFixer>(std::move(parser), std::move(graphGroupEdits), std::move(modsToFix),
+                                                   std::move(prevFixer));
+        fixer->copyPreamble = std::move(copyPreamble);
+        if (!hiddenModObjs.is_none()) {
+            fixer->hiddenModObjs = hiddenModObjs.cast<decltype(fixer->hiddenModObjs)>();
+        }
+        return fixer;
+    }), py::arg("parser"), py::arg("graphGroupEdits") = py::none(), py::arg("modsToFix") = py::none(),
+        py::arg("prevFixer") = py::none(), py::arg("copyPreamble") = "", py::arg("hiddenModObjs") = py::none());
+    wwmi
+       .def_static("passGuard", &AGRC::WWMIFixer::passGuard, py::arg("modType"), py::arg("slot"), py::arg("kind"),
+                   py::arg("version") = py::none(), py::arg("off") = false, py::doc(R"doc(
+The ``if`` test that a draw is one of a slot's passes: ``vs == <tag> || ...`` over the ``filter_index`` tags of the slot's
+passes of one kind (:meth:`ModType.getDrawPassNames`, :meth:`ModType.getDrawPassTags`), each tag once -- or, 'off', that it
+is none of them: ``vs != <tag> && ...``
+
+Parameters
+----------
+modType: :class:`ModType`
+    The character
+
+slot: :class:`str`
+    The slot, eg. ``component0``
+
+kind: :class:`str`
+    The kind of pass, ``main`` or ``other``
+
+version: Optional[:class:`Version`]
+    The game version of the tables, or ``None`` for the newest :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+off: :class:`bool`
+    Whether the test is that the draw is NONE of the passes :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
+Returns
+-------
+:class:`str`
+    The test, or empty when the slot has no pass of that kind
+        )doc"))
+       .def_static("passOverrides", &AGRC::WWMIFixer::passOverrides, py::arg("modType"), py::arg("version") = py::none(), py::doc(R"doc(
+Every pass shader of a character and its ``filter_index`` tag: the ``main`` passes, then the ``other``, of each slot
+(:attr:`WWMINames.SlotPrefix` ``0`` .. :meth:`ModType.getComponentCount`), one entry per shader -- the shader's first place,
+its last tag
+
+Parameters
+----------
+modType: :class:`ModType`
+    The character
+
+version: Optional[:class:`Version`]
+    The game version of the tables, or ``None`` for the newest :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``None``
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The vertex shader hashes and their tags
+        )doc"))
+       .def_static("removedLines", []() {
+            py::object startsWith = pyCoreModule().attr("RegRemove").attr("valueStartsWith");
+            py::list result;
+            for (const auto& line : AGRC::WWMIFixer::removedLines()) {
+                result.append(py::make_tuple(line.reg, line.valuePrefix.empty() ? py::object(py::none()) : startsWith(line.valuePrefix)));
+            }
+            return result;
+        }, py::doc(R"doc(
+The lines a remapped section drops: the three ``Resource{BlendBuffer,MergedSkeleton,ExtraMergedSkeleton}Override = ref ...``
+of a source past 256 bones, and the mod's own merge list and merged-skeleton bindings -- in the form :class:`RegRemove`
+takes them
+
+Returns
+-------
+List[Tuple[:class:`str`, Optional[Callable[[:class:`int`, :class:`str`], :class:`bool`]]]]
+    Each line's key, and the check of its value (:meth:`RegRemove.valueStartsWith`), or ``None`` for every value
+        )doc"))
+       .def_static("mergedSkeletonSlotsFor", &AGRC::WWMIFixer::mergedSkeletonSlotsFor, py::arg("bones"), py::doc(R"doc(
+The size of a merged skeleton for 'bones' bones, in float4 slots: three a bone, rounded up to WWMI Tools' steps
+(:attr:`WWMINames.MergedSkeletonStep`)
+
+Parameters
+----------
+bones: :class:`int`
+    The bones, eg. the target's :meth:`ModType.getMergedBoneCount`
+
+Returns
+-------
+:class:`int`
+    The slots
+        )doc"));
 }

@@ -15,7 +15,7 @@
 #ifndef CHANGLI_TATTOO_SHADER_H
 #define CHANGLI_TATTOO_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -34,7 +34,7 @@ namespace AGRemapCore {
      reads the glow texture at ``ps-t0`` and two game textures at ``ps-t1`` / ``ps-t2``
      @endrst
      */
-    WWMIFixerConfig::Shader changliTattooShader();
+    GameShaderCode changliTattooShader();
 }
 
 #endif

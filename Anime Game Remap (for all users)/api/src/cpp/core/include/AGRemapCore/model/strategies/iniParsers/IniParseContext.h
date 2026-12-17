@@ -32,6 +32,8 @@
 
 namespace AGRemapCore {
 
+    class IniFile;
+
     /**
      * @brief
      @rst
@@ -271,6 +273,39 @@ namespace AGRemapCore {
              @endrst
              */
             virtual GraphGroups& graphGroups() = 0;
+
+            /**
+             * @brief
+             @rst
+             One ``.ini`` file linked to this one (:cpp:func:`IniFile::linkedInis`), with its `sections`_ read
+             @endrst
+             */
+            struct LinkedIni {
+                /**
+                 * @brief The linked file
+                 */
+                IniFile* file = nullptr;
+
+                /**
+                 * @brief Its `sections`_ by name, as #sectionIfTemplates gives this file's
+                 */
+                std::unordered_map<std::string, Section*> sections;
+
+                /**
+                 * @brief Its `section`_ names, in the order the file declares them
+                 */
+                std::vector<std::string> names;
+            };
+
+            /**
+             * @brief
+             @rst
+             The ``.ini`` files linked to this one -- each referencing a namespace the other declares, or both naming one
+             resource file (:cpp:func:`IniFile::linkedInis`) -- with their `sections`_. Empty when the run hands this file
+             no other
+             @endrst
+             */
+            virtual std::vector<LinkedIni> linkedInis() const = 0;
     };
 }
 

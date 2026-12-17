@@ -1139,6 +1139,138 @@ GIMISectionClassifier
 
 :raw-html:`<br />`
 
+WWMIFixer
+=========
+
+.. attributetable:: FixRaidenBoss2.WWMIFixer
+
+.. autoclass:: FixRaidenBoss2.WWMIFixer
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMIParser
+==========
+
+.. attributetable:: FixRaidenBoss2.WWMIParser
+
+.. autoclass:: FixRaidenBoss2.WWMIParser
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMIList
+========
+
+.. attributetable:: FixRaidenBoss2.WWMIList
+
+.. autoclass:: FixRaidenBoss2.WWMIList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+SanhuaList
+==========
+
+.. attributetable:: FixRaidenBoss2.SanhuaList
+
+.. autoclass:: FixRaidenBoss2.SanhuaList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+SanhuaExorcistList
+==================
+
+.. attributetable:: FixRaidenBoss2.SanhuaExorcistList
+
+.. autoclass:: FixRaidenBoss2.SanhuaExorcistList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChisaList
+=========
+
+.. attributetable:: FixRaidenBoss2.ChisaList
+
+.. autoclass:: FixRaidenBoss2.ChisaList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChisaParfaitList
+================
+
+.. attributetable:: FixRaidenBoss2.ChisaParfaitList
+
+.. autoclass:: FixRaidenBoss2.ChisaParfaitList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+LynaeList
+=========
+
+.. attributetable:: FixRaidenBoss2.LynaeList
+
+.. autoclass:: FixRaidenBoss2.LynaeList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+LynaePeppermintList
+===================
+
+.. attributetable:: FixRaidenBoss2.LynaePeppermintList
+
+.. autoclass:: FixRaidenBoss2.LynaePeppermintList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChangliList
+===========
+
+.. attributetable:: FixRaidenBoss2.ChangliList
+
+.. autoclass:: FixRaidenBoss2.ChangliList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+ChangliNymphList
+================
+
+.. attributetable:: FixRaidenBoss2.ChangliNymphList
+
+.. autoclass:: FixRaidenBoss2.ChangliNymphList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+WWMISectionClassifier
+=====================
+
+.. attributetable:: FixRaidenBoss2.WWMISectionClassifier
+
+.. autoclass:: FixRaidenBoss2.WWMISectionClassifier
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 MigotoFixer
 ===========
 
@@ -1897,20 +2029,6 @@ IterGraphGroupEdit
 
 :raw-html:`<br />`
 
-
-makeWWMIFixer
-=============
-
-.. autofunction:: FixRaidenBoss2.makeWWMIFixer
-
-:raw-html:`<br />`
-
-makeWWMIParser
-==============
-
-.. autofunction:: FixRaidenBoss2.makeWWMIParser
-
-:raw-html:`<br />`
 
 MaterialBandRemapFilter
 =======================
@@ -3102,28 +3220,6 @@ WWMIBuilder
 
 :raw-html:`<br />`
 
-WWMIFixerConfig
-===============
-
-.. attributetable:: FixRaidenBoss2.WWMIFixerConfig
-
-.. autoclass:: FixRaidenBoss2.WWMIFixerConfig
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
-WWMIParserConfig
-================
-
-.. attributetable:: FixRaidenBoss2.WWMIParserConfig
-
-.. autoclass:: FixRaidenBoss2.WWMIParserConfig
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
 WWMIShapeKeys
 =============
 
@@ -3146,17 +3242,6 @@ SkeletonNumberingProbe
 
 :raw-html:`<br />`
 
-LynaeData
-=========
-
-.. attributetable:: FixRaidenBoss2.LynaeData
-
-.. autoclass:: FixRaidenBoss2.LynaeData
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
 WWMINames
 =========
 
@@ -3167,18 +3252,6 @@ WWMINames
     :private-members:
 
 :raw-html:`<br />`
-
-WWMITextureFacts
-================
-
-.. attributetable:: FixRaidenBoss2.WWMITextureFacts
-
-.. autoclass:: FixRaidenBoss2.WWMITextureFacts
-    :members:
-    :private-members:
-
-:raw-html:`<br />`
-
 
 :raw-html:`<br />`
 :raw-html:`<br />`

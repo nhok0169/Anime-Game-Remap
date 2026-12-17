@@ -147,8 +147,7 @@ Whether :meth:`build` raises rather than falling back when the key has no row
              py::arg("fromModName"), py::arg("toModName"), py::arg("fromVersion") = py::none(), py::arg("toVersion") = py::none(),
              py::doc(R"doc(
 The factory :meth:`build` builds with for these keys, without building anything: a runtime override
-(:class:`CppStrategyOverrides`) first, then the fixed factory or the :attr:`builderArgs` row, else :meth:`defaultFactory`.
-A shipped fix's config is read off it -- eg. :meth:`WWMIFixerConfig.ofFactory`
+(:class:`CppStrategyOverrides`) first, then the fixed factory or the :attr:`builderArgs` row, else :meth:`defaultFactory`
 
 Parameters
 ----------

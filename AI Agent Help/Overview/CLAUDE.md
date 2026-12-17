@@ -57,8 +57,8 @@ to be reminded.
 - **Batch, then check once.** Build several slices, keep each slice's build so a difference can be bisected, and run
   the full check once.
 - **Run only the stages a change can affect.** Sweeps when C++ changed. The Python-mirror A/B when the mirror or
-  the C++ it mirrors changed. Data-only rows need the table check (`genWWMIAssetData.py --check`), the Unit
-  Tester, a sample A/B and a targeted epoch, not the 80-minute check.
+  the C++ it mirrors changed. Data-only rows need the Unit
+  Tester (`test_GameDataTables.py` pins the tables), a sample A/B and a targeted epoch, not the 80-minute check.
 - **Run the sweeps and the A/B in parallel.** They share nothing.
 - **Run the mirror A/B with EVERY batch that touches mirrored C++.** It drifted three ways at once when it was
   skipped for a few batches.
@@ -2390,6 +2390,37 @@ Before your final message:
   `Get-ChildItem <dir> | Where-Object LinkType`.
 - **Measuring takes longer than deleting.** A size scan of the 518 GB ran over ten minutes. Run it in the
   background, or skip it and delete what you know you made.
+
+**142. A REGRESSION FIX IS PROVED ON BOTH SIDES OF THE LINE IT DRAWS (2026-12-17).** A fix that changes behaviour at
+one game version and must not at another (ChisaParfait -> Chisa's outlines: a pass blocked at 3.7 had become her outline
+at 3.8) is checked three ways, each a different question:
+
+- **The old version is byte-identical**: an old-build vs new-build A/B with `toVersion` set to the old version
+  (`regressBuilds.py`, or a two-package run, `Version.parse("3.7")` -- `Version` has no constructor).
+- **The new version moves ONLY the intended lines**: the full corpus at the default version, every DIFF read and named
+  (here: 134 SAME, 5 DIFF, each only the removed `ib = null` lines).
+- **The picture moves the intended way**: the same mod fixed by the OLD build and by the NEW one, on the same screen,
+  side by side. "It looks right" on the new build alone does not show the old one was wrong for this reason.
+
+**143. AN OPTION YOU OFFER THE MAINTAINER MUST NAME THE SIGNAL IT READS, AND BE MEASURED FIRST (2026-12-17).** Asked how
+to fix a mod whose clothing shaded as skin, a session listed four rules before measuring anything. Measuring took ten
+minutes and killed two: the mod had no mask to use, and its clothing sat inside the game's skin UV area. A third
+read the diffuse's colour, which the maintainer had already ruled out, and they had to say so again. Before
+listing a rule, write down the data it reads. If that data is the diffuse's colour, or nothing at all, it is not
+an option. Measure the candidate signals on the actual mod, then offer only the rules that survive, with the
+numbers. A limitation documented with its measurement is a real answer.
+
+**144. A FIX THAT CHANGES OUTPUT LEAVES THE MAINTAINER'S INSTALLED MODS STALE (2026-12-17).** Committing a remap fix
+changes nothing in `WWMI\Mods` / `GIMI\Mods`: each installed remap keeps the fix it was made with until it is fixed
+again. Say which installed mods the change reaches, and re-fix them only on the maintainer's word:
+
+1. Back the folder up OUTSIDE `Mods` (a copy inside is loaded by the game too), and `diff -rq` it.
+2. Fix it with the build you mean: `echo | py -3 Mods/FixRaidenBoss7.py -s "Mods/<mod>"` from the WWMI folder. The
+   launcher imports the MAIN checkout's package, not a worktree's (set `AG_REMAP_REPO` for another checkout);
+   `echo |` answers its ENTER prompt.
+3. Check the output for what the change is about (the lines it adds or removes), every `filename =` resolving, and no
+   `...NotFound` token.
+4. Then look in game, in every scene the change reaches (Game View).
 
 ## "MAKE THIS FASTER": the recipe, and what it has cost to skip a step (2026-09-20)
 

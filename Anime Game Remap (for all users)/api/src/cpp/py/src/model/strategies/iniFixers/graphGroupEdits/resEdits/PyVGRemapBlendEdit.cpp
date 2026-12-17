@@ -147,6 +147,10 @@ fromComp: Optional[:class:`str`]
 
 toComp: Optional[:class:`str`]
     The specific component to remap to. **Default**: ``None``
+
+remapInputs: :class:`str`
+    A variable of the list this edit runs in holding a :class:`WWMIBlend.RemapInputs` (:attr:`remapInputs`).
+    **Default**: ``""``
     )doc");
 
     py::class_<VGReplace::PairedIds>(cls, "PairedIds", R"doc(
@@ -176,7 +180,7 @@ idBytes: :class:`int`
                         std::optional<AGRC::Version> toVersion, std::string resType, std::optional<std::string> resSubType,
                         std::optional<std::string> fromComp, std::optional<std::string> toComp,
                         std::map<long long, std::vector<long long>> anchorChains, long long influences, py::object fixFunc,
-                        py::object elements, py::object pairedIds, py::object row) {
+                        py::object elements, py::object pairedIds, py::object row, std::string remapInputs) {
                 // every setting of the edit can be given here, as the property of the same name
                 auto edit = std::make_unique<PyVGRemapBlendReplace>(std::move(resModObj), std::move(modType), std::move(fromVersion),
                                                                     std::move(toVersion), std::move(resType), std::move(resSubType),
@@ -191,6 +195,7 @@ idBytes: :class:`int`
                 if (!row.is_none()) {
                     edit->row = row.cast<AGRC::VGRemap>();
                 }
+                edit->remapInputs = std::move(remapInputs);
                 return edit;
             }),
             py::arg("resModObj"), py::arg("modType"), py::arg("fromVersion") = py::none(),
@@ -198,7 +203,16 @@ idBytes: :class:`int`
             py::arg("fromComp") = py::none(), py::arg("toComp") = py::none(),
             py::arg("anchorChains") = std::map<long long, std::vector<long long>>(), py::arg("influences") = 0,
             py::arg("fixFunc") = py::none(), py::arg("elements") = py::none(), py::arg("pairedIds") = py::none(),
-            py::arg("row") = py::none());
+            py::arg("row") = py::none(), py::arg("remapInputs") = "");
+
+    cls.def_readwrite("remapInputs", &PyVGRemapBlendReplace::remapInputs, py::doc(R"doc(
+:class:`str`: A variable of the list this edit runs in holding a :class:`WWMIBlend.RemapInputs`: the blend is then remapped
+over them, in place of :attr:`fixFunc` -- by :meth:`WWMIBlend.writeRemap` (the blend remap of a target past 256 bones) where
+they name remap files, else by :meth:`WWMIBlend.remapThroughVertexVG` where the mod has its own ``BlendRemapVertexVG.buf``,
+else by :meth:`WWMIBlend.liftLegacy` where they carry a legacy lift -- the inputs decided by a step of the list for the mod
+being fixed. A variable that does not exist, holds something else, or asks for none of the three leaves :attr:`fixFunc`.
+**Default**: ``""``
+    )doc"));
 
     cls.def_property("row", [](const PyVGRemapBlendReplace &self) -> py::object {
         return self.row.has_value() ? py::cast(*self.row) : py::object(py::none());

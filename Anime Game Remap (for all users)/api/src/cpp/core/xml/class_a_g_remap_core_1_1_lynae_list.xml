@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_lynae_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::LynaeList</compoundname>
+    <includes refid="_lynae_list_8h" local="no">LynaeList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_list_1a79c33ef407b1bd6b58f4d45ef1146599" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">WWMIList::Table</ref></type>
+        <definition>WWMIList::Table AGRemapCore::LynaeList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::LynaeList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="35" column="36" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="156" bodyend="203"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_list_1a9d61e8239fd8d285122789285cbc4796" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::LynaeList::own</definition>
+        <argsstring>()</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::LynaeList::own</qualifiedname>
+        <briefdescription>
+<para>Her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="40" column="34" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="208" bodyend="817"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_list_1a2a91322fe91498f5e4bcfc9cb81d98ea" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::LynaeList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::LynaeList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="45" column="45" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="820" bodyend="822"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_list_1a917e3c2bc75aaf2290a35fa5d1458c15" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::LynaeList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::LynaeList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="50" column="43" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="825" bodyend="827"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+Lynae -&gt; LynaePeppermint (WuWa) as the shared :cpp:class:`WWMIList` over her table, with her own steps: her parts
+drawn with her OWN game shaders, the draw reroutes (her tights, her jacket&apos;s and props&apos; film), RabbitFX pinned to her
+routing, the stash of the hidden slot&apos;s game textures, her props&apos; code map on the pouch and the shape keys in the
+skin&apos;s order. ``Tools/Misc/Prototypes/lynaeListTarget.py`` is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="30" column="5" bodyfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" bodystart="30" bodyend="51"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_lynae_list_1a917e3c2bc75aaf2290a35fa5d1458c15" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaeList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_lynae_list_1a9d61e8239fd8d285122789285cbc4796" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaeList</scope><name>own</name></member>
+      <member refid="class_a_g_remap_core_1_1_lynae_list_1a2a91322fe91498f5e4bcfc9cb81d98ea" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaeList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_lynae_list_1a79c33ef407b1bd6b58f4d45ef1146599" prot="public" virt="non-virtual"><scope>AGRemapCore::LynaeList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

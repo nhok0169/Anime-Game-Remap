@@ -28,7 +28,7 @@ What each of a character's texture roles IS, per game version, pre-populated wit
 The ``component`` is the draw slot the role is bound on (``component3``), or ``""`` for a role no one slot owns; the
 ``type`` is the role (``upperDiffuse``); the value is its KIND (``Diffuse``), or ``""`` for a role with no kind (a game
 texture such as ``ramp``). Two roles of one kind stand in for each other where a fix binds by kind -- see
-:meth:`ModType.getTextureKind` and :attr:`WWMIFixerConfig.roleKinds`. Kinds are one vocabulary across characters
+:meth:`ModType.getTextureKind`. Kinds are one vocabulary across characters
 
 :raw-html:`<br />`
 

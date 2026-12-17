@@ -545,7 +545,7 @@ The register a draw reads its previous frame's bones from (``vs-cb3``), the extr
         )doc"))
         .def_readonly_static("WWMIShapeKeyStreamReg", &AGRC::IniKeywords::WWMIShapeKeyStreamReg, py::doc(R"doc(
 :class:`str`: The register a WuWa draw reads the game's live shape-key offsets from, by vertex id (``vb6``) -- the stream
-a remapped draw rebinds to zeros (:attr:`WWMIFixerConfig.zeroShapeKeyStream`)
+a remapped draw rebinds to zeros (its own step in :class:`ChisaParfaitList`)
         )doc"))
         .def_readonly_static("WWMIColourTarget", &AGRC::IniKeywords::WWMIColourTarget, py::doc(R"doc(
 :class:`str`: The render target a WWMI character's draw writes its colour to (``o3``): bound only on a pass that draws to the screen

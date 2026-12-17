@@ -1107,7 +1107,7 @@ Opaque: there is nothing to read off one. Build it with :meth:`GIMIClassicParser
     py::class_<PyIniFixFactory>(m, "CppIniFixFactory", R"doc(
 A built fixer factory, ready to hand to :meth:`CppStrategyOverrides.setFixer`
 
-Build it with :meth:`GIMIClassicFixer.fixer` or a template's ``make...Fixer`` (:func:`makeWWMIFixer`, ...), or take a shipped one off its
+Build it with :meth:`GIMIClassicFixer.fixer`, :meth:`WWMIList.fixer` or a template's ``make...Fixer``, or take a shipped one off its
 mod type's builder (:meth:`IniFixBuilder.factoryOf`)
     )doc")
         .def("withList", &withListOf, py::arg("rewrite"), R"doc(

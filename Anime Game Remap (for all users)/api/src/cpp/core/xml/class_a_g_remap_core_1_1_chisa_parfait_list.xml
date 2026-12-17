@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_chisa_parfait_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::ChisaParfaitList</compoundname>
+    <includes refid="_chisa_parfait_list_8h" local="no">ChisaParfaitList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_chisa_parfait_list_1a20ec85ca3ea6da0d670c41a9b5669836" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">WWMIList::Table</ref></type>
+        <definition>WWMIList::Table AGRemapCore::ChisaParfaitList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::ChisaParfaitList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="34" column="36" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="100" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_chisa_parfait_list_1af8b7ee24a1ed3078eaf0b1bc1ab7a92e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::ChisaParfaitList::own</definition>
+        <argsstring>()</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::ChisaParfaitList::own</qualifiedname>
+        <briefdescription>
+<para>Her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="39" column="34" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="138" bodyend="380"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_chisa_parfait_list_1a327976deb7041c68dfb19222352a9e84" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::ChisaParfaitList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::ChisaParfaitList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="44" column="45" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="383" bodyend="385"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_chisa_parfait_list_1ab3134084ee7eccbc0aec455e421bf7ce" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::ChisaParfaitList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::ChisaParfaitList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="49" column="43" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="388" bodyend="390"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+ChisaParfait -&gt; Chisa (WuWa) as the shared :cpp:class:`WWMIList` over her table, with her own steps: her masks
+repacked and her diffuses&apos; alpha clamped (the thighs her skirt hides marked skin), a zero shape-key stream, and her
+flat files replaced. ``Tools/Misc/Prototypes/chisaParfaitListTarget.py`` is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="29" column="5" bodyfile="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" bodystart="29" bodyend="50"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_chisa_parfait_list_1ab3134084ee7eccbc0aec455e421bf7ce" prot="public" virt="non-virtual"><scope>AGRemapCore::ChisaParfaitList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_chisa_parfait_list_1af8b7ee24a1ed3078eaf0b1bc1ab7a92e" prot="public" virt="non-virtual"><scope>AGRemapCore::ChisaParfaitList</scope><name>own</name></member>
+      <member refid="class_a_g_remap_core_1_1_chisa_parfait_list_1a327976deb7041c68dfb19222352a9e84" prot="public" virt="non-virtual"><scope>AGRemapCore::ChisaParfaitList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_chisa_parfait_list_1a20ec85ca3ea6da0d670c41a9b5669836" prot="public" virt="non-virtual"><scope>AGRemapCore::ChisaParfaitList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

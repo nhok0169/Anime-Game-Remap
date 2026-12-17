@@ -28,9 +28,7 @@ namespace AGRemapCore {
          Rows are ``({version, name, component, type}, value)`` rows -- the shape :cpp:func:`getIndexDataRows` has :raw-html:`<br />` :raw-html:`<br />`
 
          .. note::
-            Kept by hand, and checked: :cpp:func:`WWMIFixerConfig::withGameData` refuses a role a config names that has
-            no row here, so ``Tools/Misc/Diagnostics/genWWMIAssetData.py --check`` (which fills every pair's config)
-            fails on a missing one. A new role's row says what it is, with ``ModTypeIdTools::getName`` for the name
+            Kept by hand. A new role's row says what it is, with ``ModTypeIdTools::getName`` for the name
          @endrst
          */
         const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureKindDataRows();

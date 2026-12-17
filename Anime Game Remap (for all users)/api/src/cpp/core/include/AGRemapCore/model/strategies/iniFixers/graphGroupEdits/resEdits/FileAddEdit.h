@@ -103,6 +103,21 @@ namespace AGRemapCore {
             std::unordered_map<std::string, File> files;
 
             /**
+             * @brief
+             @rst
+             A variable of the list this edit runs in (:cpp:member:`BaseResEdit::runVariables`) holding the files, in place
+             of \ref files -- the files a step of the list decided for the mod being fixed. A variable that does not exist,
+             or holds something else, is no files. **Default**: empty, \ref files
+             @endrst
+             */
+            std::string filesVariable;
+
+            /**
+             * @brief The files this run makes: \ref filesVariable's, else \ref files
+             */
+            const std::unordered_map<std::string, File>& runFiles() const;
+
+            /**
              * @brief Constructs a new file-creating resource edit
              *
              * @param resModObj The mod object to hold the newly created graph for the resources
@@ -189,6 +204,20 @@ namespace AGRemapCore {
              * @brief The contents of each file to create, keyed by its path as the register gives it (relative to the ``.ini`` file)
              */
             std::unordered_map<std::string, std::vector<std::uint8_t>> files;
+
+            /**
+             * @brief
+             @rst
+             A variable of the list this edit runs in (:cpp:member:`BaseResEdit::runVariables`) holding the files, in place
+             of \ref files -- see :cpp:member:`FileAddCreate::filesVariable`. **Default**: empty, \ref files
+             @endrst
+             */
+            std::string filesVariable;
+
+            /**
+             * @brief The files this run makes: \ref filesVariable's, else \ref files
+             */
+            const std::unordered_map<std::string, std::vector<std::uint8_t>>& runFiles() const;
 
             /**
              * @brief Constructs a new file-adding resource edit

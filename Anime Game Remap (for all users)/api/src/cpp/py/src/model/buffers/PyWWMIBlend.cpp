@@ -136,6 +136,45 @@ reverse: :class:`str`
         .def_readwrite("forward", &AGRC::WWMIBlend::RemapFiles::forward, ":class:`str`: local id -> merged bone")
         .def_readwrite("reverse", &AGRC::WWMIBlend::RemapFiles::reverse, ":class:`str`: merged bone -> local id");
 
+    py::class_<AGRC::WWMIBlend::RemapInputs>(wwmiBlend, "RemapInputs", R"doc(
+What a WWMI blend remap reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the inputs a fix decides
+for one mod, handed to :attr:`VGRemapBlendReplace.remapInputs`. With remap files (a target past 256 bones) the blend is
+remapped by :meth:`WWMIBlend.writeRemap`; with none (every path of :attr:`files` empty), by
+:meth:`WWMIBlend.remapThroughVertexVG` where the mod has its own ``BlendRemapVertexVG.buf``, else by :meth:`WWMIBlend.liftLegacy`
+where it has a :attr:`legacy` lift
+
+Parameters
+----------
+positionPath: :class:`str`
+    The mod's ``Position.buf``
+
+vertexVGPath: :class:`str`
+    The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
+
+row: :class:`VGRemap`
+    The vertex group remap
+
+files: :class:`WWMIBlend.RemapFiles`
+    The remap's three buffers, each relative to the ``.ini`` file -- as the fix's `sections`_ name them -- or all ``""`` for a
+    target the fix writes no blend remap for
+
+legacy: Optional[:class:`WWMIBlend.LegacyLift`]
+    The mod's legacy lift, for a mod from before WWMI's merged skeleton. **Default**: ``None``
+    )doc")
+        .def(py::init([](std::string positionPath, std::string vertexVGPath, AGRC::VGRemap row, AGRC::WWMIBlend::RemapFiles files,
+                         std::optional<AGRC::WWMIBlend::LegacyLift> legacy) {
+            return AGRC::WWMIBlend::RemapInputs{std::move(positionPath), std::move(vertexVGPath), std::move(row), std::move(files),
+                                                std::move(legacy)};
+        }), py::arg("positionPath"), py::arg("vertexVGPath"), py::arg("row"), py::arg("files"), py::arg("legacy") = py::none())
+        .def_readwrite("positionPath", &AGRC::WWMIBlend::RemapInputs::positionPath, ":class:`str`: The mod's ``Position.buf``")
+        .def_readwrite("vertexVGPath", &AGRC::WWMIBlend::RemapInputs::vertexVGPath,
+                       ":class:`str`: The mod's own ``BlendRemapVertexVG.buf``, or ``\"\"`` for none")
+        .def_readwrite("row", &AGRC::WWMIBlend::RemapInputs::row, ":class:`VGRemap`: The vertex group remap")
+        .def_readwrite("files", &AGRC::WWMIBlend::RemapInputs::files,
+                       ":class:`WWMIBlend.RemapFiles`: The remap's three buffers, each relative to the ``.ini`` file")
+        .def_readwrite("legacy", &AGRC::WWMIBlend::RemapInputs::legacy,
+                       "Optional[:class:`WWMIBlend.LegacyLift`]: The mod's legacy lift, for a mod from before WWMI's merged skeleton");
+
     wwmiBlend.attr("PositionStride") = AGRC::WWMIBlend::PositionStride;
     wwmiBlend.attr("MaxByteBone") = AGRC::WWMIBlend::MaxByteBone;
     wwmiBlend.attr("RemapSize") = AGRC::WWMIBlend::RemapSize;

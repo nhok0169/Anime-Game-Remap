@@ -25,6 +25,19 @@ namespace py = pybind11;
 namespace AGRC = AGRemapCore;
 
 
+namespace {
+    // A struct made from keyword arguments, each the field of the same name: an unknown one raises AttributeError
+    template <typename T>
+    T fromKwargs(const py::kwargs& kwargs) {
+        py::object self = py::cast(T{});
+        for (const auto& item : kwargs) {
+            py::setattr(self, item.first, item.second);
+        }
+        return self.cast<T>();
+    }
+}
+
+
 void initCppWWMISections(pybind11::module_ &m) {
     using Sections = AGRC::WWMISections;
 
@@ -37,8 +50,8 @@ the mod is drawn through, and the sections of a draw made with a pixel shader of
 Each builder fills a fixed template with the values it is given. Every name goes through :attr:`Skeleton.name` /
 :attr:`BlendRemap.name`, so the sections carry the fix's own names and an undo removes them)doc");
 
-    py::class_<Sections::Skeleton>(cls, "Skeleton", "What :meth:`WWMISections.skeletonSections` writes")
-        .def(py::init<>())
+    py::class_<Sections::Skeleton>(cls, "Skeleton", "What :meth:`WWMISections.skeletonSections` writes -- each field can be given as a keyword argument")
+        .def(py::init([](const py::kwargs& kwargs) { return fromKwargs<Sections::Skeleton>(kwargs); }))
         .def_readwrite("name", &Sections::Skeleton::name, "Callable[[:class:`str`], :class:`str`]: The fix's name for a section of the given name")
         .def_readwrite("cb4Hash", &Sections::Skeleton::cb4Hash,
                        ":class:`str`: The hash of the game's bone-data constant buffer, which the merges are gated on")
@@ -58,8 +71,8 @@ Each builder fills a fixed template with the values it is given. Every name goes
         .def_readwrite("slotWindows", &Sections::Skeleton::slotWindows,
                        "List[Tuple[:class:`str`, :class:`str`]]: Each target draw slot's bone window, as ``(vg_offset, vg_count)``");
 
-    py::class_<Sections::BlendRemap>(cls, "BlendRemap", "What :meth:`WWMISections.blendRemapSections` writes")
-        .def(py::init<>())
+    py::class_<Sections::BlendRemap>(cls, "BlendRemap", "What :meth:`WWMISections.blendRemapSections` writes -- each field can be given as a keyword argument")
+        .def(py::init([](const py::kwargs& kwargs) { return fromKwargs<Sections::BlendRemap>(kwargs); }))
         .def_readwrite("name", &Sections::BlendRemap::name, "Callable[[:class:`str`], :class:`str`]: The fix's name for a section of the given name")
         .def_readwrite("blendFile", &Sections::BlendRemap::blendFile, ":class:`str`: The remapped blend file")
         .def_readwrite("remapFile", &Sections::BlendRemap::remapFile,
@@ -68,8 +81,8 @@ Each builder fills a fixed template with the values it is given. Every name goes
         .def_readwrite("influences", &Sections::BlendRemap::influences, ":class:`int`: How many influences each vertex of the blend carries")
         .def_readwrite("blendReg", &Sections::BlendRemap::blendReg, ":class:`str`: The register the remapped blend is bound at");
 
-    py::class_<Sections::Hide>(cls, "Hide", "What :meth:`WWMISections.hideSection` writes")
-        .def(py::init<>())
+    py::class_<Sections::Hide>(cls, "Hide", "What :meth:`WWMISections.hideSection` writes -- each field can be given as a keyword argument")
+        .def(py::init([](const py::kwargs& kwargs) { return fromKwargs<Sections::Hide>(kwargs); }))
         .def_readwrite("name", &Sections::Hide::name, ":class:`str`: The section's name")
         .def_readwrite("comment", &Sections::Hide::comment, ":class:`str`: The comment written above it")
         .def_readwrite("vb0Hash", &Sections::Hide::vb0Hash, ":class:`str`: The target's ``vb0`` hash")
@@ -89,8 +102,8 @@ Each builder fills a fixed template with the values it is given. Every name goes
         .def_readwrite("stashed", &Sections::Hide::stashed,
                        "List[Tuple[:class:`str`, :class:`str`]]: Lines that capture the game's own bindings on the slot, run while a pixel shader is bound");
 
-    py::class_<Sections::ShaderDraw>(cls, "ShaderDraw", "What :meth:`WWMISections.shaderDrawSections` writes")
-        .def(py::init<>())
+    py::class_<Sections::ShaderDraw>(cls, "ShaderDraw", "What :meth:`WWMISections.shaderDrawSections` writes -- each field can be given as a keyword argument")
+        .def(py::init([](const py::kwargs& kwargs) { return fromKwargs<Sections::ShaderDraw>(kwargs); }))
         .def_readwrite("name", &Sections::ShaderDraw::name,
                        "Callable[[:class:`str`, :class:`str`], :class:`str`]: The fix's name of one of the draw's sections, from its "
                        "kind (``CommandList``, ``CustomShader``, ``Resource``, or ``\"\"`` for a variable) and a suffix (``\"\"`` for "

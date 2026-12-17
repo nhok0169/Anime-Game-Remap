@@ -228,6 +228,17 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             Whether the collect reads the LINKED ``.ini`` files rather than the edited one: for each graph named in
+             #keys, the `sections`_ its mod object is classified as in each linked file
+             (:cpp:member:`BaseIniGraphGroupEdit::linkedGraphs`), each row naming its file (\ref GraphCollectRow::iniFile).
+             Reads nothing when the edit runs outside a parser's list. **Default**: ``false``
+             @endrst
+             */
+            bool linked = false;
+
+            /**
+             * @brief
+             @rst
              Whether every setting keyed by a graph applies in EVERY group that holds that graph, rather than
              only in the group its ``iniIndex`` names -- as :cpp:member:`ResRegCollect::everyGroup`.
              **Default**: ``false``
@@ -528,6 +539,15 @@ namespace AGRemapCore {
             void collectKey(GraphGroups& graphGroups, const GraphId& graphId, const K& key);
 
             /**
+             * @brief Collects one key from one graph -- what #collectKey does for each graph it reads
+             *
+             * @param graph The graph, or ``nullptr`` for none
+             * @param graphId The id the rows record
+             * @param key The key
+             */
+            void collectGraph(Graph* graph, const GraphId& graphId, const K& key);
+
+            /**
              * @brief
              @rst
              The keys of the graph's `KVPs`_ 'match' accepts, in the order they first appear in its `sections`_,
@@ -541,6 +561,15 @@ namespace AGRemapCore {
              */
             std::vector<K> matchedKeys(GraphGroups& graphGroups, const GraphId& graphId, const KeyMatch& match,
                                        KeySet searched = {}) const;
+
+            /**
+             * @brief The keys of 'graph' that 'match' accepts, in the order they first appear, leaving out the keys in 'searched'
+             *
+             * @param graph The graph searched, or ``nullptr`` for none
+             * @param match The test of a key's name
+             * @param searched The keys to leave out
+             */
+            static std::vector<K> matchedKeysOf(Graph* graph, const KeyMatch& match, KeySet searched);
 
         private:
             // The settings everyGroup copies per group

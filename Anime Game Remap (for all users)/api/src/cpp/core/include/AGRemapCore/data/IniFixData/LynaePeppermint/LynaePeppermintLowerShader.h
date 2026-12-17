@@ -15,7 +15,7 @@
 #ifndef LYNAE_PEPPERMINT_LOWER_SHADER_H
 #define LYNAE_PEPPERMINT_LOWER_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -34,7 +34,7 @@ namespace AGRemapCore {
      ``ps-t7``, the holographic foil at ``ps-t8`` and the character's subsurface ramp at ``ps-t9``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaePeppermintLowerShader();
+    GameShaderCode lynaePeppermintLowerShader();
 }
 
 #endif

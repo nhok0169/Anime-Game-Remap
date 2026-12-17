@@ -189,7 +189,9 @@ What a line of a `section`_ is to :meth:`IniSectionGraph.uncoveredWhere`: where 
         .value("Unused", AGRC::LineUse::Unused, R"doc(The line reads nothing)doc")
         .value("Here", AGRC::LineUse::Here, R"doc(The line reads the state of the keys at the line itself, as a ``drawindexed`` does)doc")
         .value("AtEnd", AGRC::LineUse::AtEnd,
-               R"doc(The line marks a read when the walk is over, in the states the line runs in, as an ``ib =`` in a ``TextureOverride`` does)doc");
+               R"doc(The line marks a read when the walk is over, in the states the line runs in, as an ``ib =`` in a ``TextureOverride`` does)doc")
+        .value("Skip", AGRC::LineUse::Skip,
+               R"doc(The line stops the game's own draw, as a ``handling = skip`` does: in the states the line runs in, the read at the end of the walk (an :attr:`LineUse.AtEnd` line's, and the one ``endIfUnused`` makes) does not happen)doc");
 
     py::class_<AGRC::IfPredPartTypeTools>(m, "IfPredPartTypeTools", R"doc(
 Tools for handling :class:`IfPredPartType`

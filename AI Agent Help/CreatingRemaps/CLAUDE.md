@@ -1395,8 +1395,10 @@ source, `config.plan[c].slot`. To prototype a new pair, copy the literal lists (
 **A new pair:**
 
 - Fill the tables FIRST: `HashData`, `DrawPasses`, `TextureRegisters`, `TextureKinds`, `TextureThumbprints`,
-  `MaterialColours`, ... (`genWWMIAssetData.py` generates most from frame dumps; `--check` must pass). Then write a
-  config of choices.
+  `MaterialColours`, ... -- KEPT BY HAND since 2026-12-16 (`wwmiUpdateRows.py` derives most rows from frame dumps;
+  `wwmiTextureThumbs.py` the thumbprints; `genWWMIAssetData.py`, which read them off the retired configs, is gone). Then
+  write the pair's `<Source>List`: a `WWMIList::Table` of choices plus its own steps (`Lynae/LynaeList.cpp` and
+  `Tools/Misc/Prototypes/lynaeListTarget.py` are the shape).
 - A value you want to type into the config is either a choice or a missing table row. If it is not a choice, add
   the row.
 - Then the pipeline as written (RemapDraft, prototype, port, audits, in-game epochs).
@@ -1439,7 +1441,7 @@ to which slot, which role lands where, reroutes, anchors, texture edits.
 
 | Game data | Table (getter on `ModType`) | Config field it fills |
 | --- | --- | --- |
-| each slot's passes, their vertex shaders and `filter_index` tags | `DrawPasses` (`main`, `main2`, `other`, ... with `.ps` / `.tags`) | `slotPasses`, `passVertexShaders`, `filterIndices`; the keys of `extraPassRegs` / `extraPassNoDraw` |
+| each slot's passes, their vertex shaders and `filter_index` tags | `DrawPasses` (`main`, `main2`, `other`, ... with `.ps` / `.tags`) | `slotPasses`, `passVertexShaders`, `filterIndices`; the keys of `extraPassRegs` / `extraPassNoDraw` (now `<pass>.draw`) |
 | what each draw binds at `ps-t0..t3` | `DrawPasses` (`main.ps-tN`) | (the lists' RabbitFX tags) |
 | where a role is bound (`<role>`, `<role>@rabbitfx`, `<role>@other`) | `TextureRegisters` | a `Shader`'s registers left empty (`registers`, `gameRoles`, `stashed`, `refRoles`: its own draw's, `Shader::component`), and `stashRegs` from its `stashed` |
 | a game shader's code and constant buffers | `GameShaders` | `Shader::ps` / `constantBuffers` (`Shader::game`, `Shader::ofGame`); a pass's own code (`Shader::passGame`) |
@@ -1458,18 +1460,16 @@ fromVersion, toVersion)` once per fix, at the run's versions, as soon as it know
 config's value. A row the config names but the table lacks is an ERROR, never silence: a `Shader::game` with no
 `GameShaders` row, a `CreatedTexture::material` with no colour, a `Shader` role with no register, an `other` pass with
 no `.ps`. **Python that reads a config's fields must fill it first.** `ofFactory` hands back the bare config, whose
-`slotPasses` is empty. `editList.py`, `sanhuaExorcistEdits.py` and `genWWMIAssetData.py` call `withGameData` at the config's
-own versions.
+`slotPasses` is empty. (Historical: `WWMIFixerConfig` / `WWMIParserConfig` and every Python script that read them
+were retired on 2026-12-16, when the builder rows moved to the `<Source>List`s.)
 
 **Moving the eight configs changed no fix.** Filled at their own versions, all eight fix configs and all eight parser
 configs equal the literal configs from before the move, field by field. Checked with a JSON dump of each, before and after.
 The 174-folder WWMI sweep and the 97-folder GI/ZZZ sweep against the build before the move are all SAME.
 
-**`genWWMIAssetData.py` is a fixed point now.** It reads the FILLED configs, so re-running it rewrites the tables as they
-are, and a row added to a data file by hand survives. Proof: a run changed no byte of any table. A new character's
-thumbprints are `wwmiTextureThumbs.py <folder> --name X --version V`, which prints her `TextureThumbprintData.cpp` rows.
-Her other rows go into the generator's literals (`TARGET_ONLY_ROLES`, `DRAW_BINDINGS`, `TEXTURE_DESCS`, `MATERIAL_*`) or
-straight into a data file.
+**The tables are kept by hand since 2026-12-16.** `genWWMIAssetData.py` read the FILLED configs, and went with them. A
+new character's thumbprints are `wwmiTextureThumbs.py <folder> --name X --version V`, which prints her
+`TextureThumbprintData.cpp` rows; her other rows go straight into the data files.
 
 Three traps:
 
@@ -1515,8 +1515,7 @@ LynaePeppermint's face shader was re-laid outright.
   against the 3.7 ones, draw by draw: a draw is paired by (`vb0`, start, count) and the textures it binds, each row's
   shaders mapped to its component's new ones, the tags kept (one per new vertex shader: where two 3.7 eye vertex shaders
   became one, the smaller tag). A role moves only where the draw SETS its texture at a new register; an inherited register
-  is assumed unmoved. `genWWMIAssetData.py` keeps such blocks when it rewrites a file (it fills its configs at their own,
-  older versions, so it cannot regenerate them). **The pairing is a diagnostic:**
+  is assumed unmoved. **The pairing is a diagnostic:**
   `Tools/Misc/Diagnostics/wwmiUpdateRows.py --version <new> --pair <Char>=<new dump>:<old dumps> ... --check | --write`
   derives both blocks from the dumps (every character in one run; its header holds the 3.8 command line), and its
   `--check` reproduces the committed 3.8 block row for row -- run it so on the next update before `--write`.
@@ -1559,6 +1558,27 @@ control moving one plan slot changed both identity mods). The copied game shader
 3.7's (`wwmiShaderData.py` needs a hunting-mode HLSL capture -- the material constant buffers of Lynae's and Changli's
 draws changed in 25% of their words, so their shaders were rebuilt). Checked in game on 2026-11-12, Changli's tattoo and
 feather glow and ChangliNymph's blindfold rendered right on the new build all the same.
+
+**A PAIR'S SWITCH ABOUT A TARGET PASS IS GAME DATA, AND 3.8 TURNED ONE INTO A FAULT (2026-12-17).** ChisaParfait -> Chisa
+suppressed its draw on Chisa's body `other` pass (`ib = null` in that pass's list) for a ghost limb seen at 3.7. At 3.8
+that pass is her OUTLINE, so every ChisaParfait mod on Chisa lost its dark outlines, and removing the four `ib = null`
+lines by hand brought them back with no ghost. The switch was a pair `Table` field (`noDraw`), version-blind; it is now a
+`DrawPasses` row, `<pass>.draw = none`, in Chisa's 2.8 group (which serves 3.7) and absent from her 3.8 group, so a fix to
+3.7 still suppresses the draw and a fix to 3.8 draws the outline. **On the next update, re-check every `.draw` row**: the
+in-game audit's check is the remap's outlines against the original's.
+**Lynae's five copied shaders have 3.8 rows since 2026-12-15** (`LynaeBangs` / `Hair` / `Upper` / `Lower` / `Film`, files
+`Lynae*Shader38.cpp`), so a run given no version reads her 3.8 code with her 3.8 registers -- each table's newest row is
+one version again. How they were taken, in one session, with no hand-picking of shaders: a mod-free character-menu dump
+of her base card (`dump --options "dump_cb buf log"`) for each draw's `ps-cb4`, then hunting with `numpad 2` / `numpad 3`
+pressed ~200 times (next pixel shader, mark), which writes EVERY drawn pixel shader's HLSL into `ShaderFixes`; keep the
+ones you need and move every file out at once, before any reload. `export_hlsl` does NOT work on a running game (it
+decompiles only shaders created after it is set). `wwmiRabbitFXSites.py` then gives each shader's RabbitFX sites -- except
+the lower body's two cut-out reads, which only the game's assembly shows; they were carried from 3.7 by the register
+shift (`t8` -> `t9`, the new texture `99527ecc` at `t7`). Comparing each 3.8 shader's sampled registers with its 3.7 code
+also found a 3.8 `TextureRegisters` row the paired-dump method had missed: her upper body's `ramp`, which the menu draw
+INHERITS, moved `t5` -> `t6` with everything after the new texture, and it had kept its 3.6 row -- so it collided with the
+matcap's 3.8 `t5`. **On the next update, compare each copied shader's sample registers old vs new before trusting an
+inherited register.** Changli's and the other characters' copied shaders are still 3.7 code.
 The two live hashes that moved -- Sanhua `skinNormalLive` (`7aee2f16` -> `634e2c1d`) and ChangliNymph `bodyNormalLive`
 (`4caadf2f` -> `1676c989`, both at `ps-t0` of the body draw in the 3.8 menu dumps) -- have 3.8 `HashData` rows and
 texture-facts entries beside the 3.7 ones, and `SanhuaLiveHashes.json` / `ChangliNymphLiveHashes.json` now give the 3.8
@@ -8435,6 +8455,8 @@ first. Read the report's WORDS against the left column before opening any code (
 | an accessory (mask, pins, a charm) is simply ABSENT, and its draw IS re-emitted | its bones were matched one at a time and it is smeared through the body -- or it is not a placement problem at all (a floating-bone probe shows nothing ANYWHERE) | `--standIn` a far bone to test placement first; then `--anchor`; the game's per-slot `vs-cb4` is NOT what a WWMI remap skins with |
 | ONE part wearing ANOTHER part's art, on one mod, right after a hash row was filed | the mod aliases one file under every hash it knows, and the new row aimed it at a role it does not serve. The row is right and the aliasing is not | the file's own `Components-<list>` name against the ROLE's component; the guard and its three conditions are below |
 | the remap's WHOLE SKIN (and whatever shares its component) black or near-black, the clothes and face right, on one mod | a command list copied from the mod binds a texture of NO known role -- a detail / code map the target has no input for -- on a register the target reads as the DIFFUSE, after the fix's own list. `CarriedTexRegs` drops such a line now; a black that survives it is the next such register | read the remapped section in execution order; then "A CARRIED LINE OF NO KNOWN ROLE ON A REGISTER THE PLAN BINDS" |
+| a part's OUTLINES (dark contours on fingers, hems, cup edges) gone on the remap right after a game update, everything else right | a pass the pair once blocked for one version (`<pass>.draw = none`, formerly `Table::noDraw`) has become the target's OUTLINE pass, and the block still fires (ChisaParfait -> Chisa at 3.8, 2026-12-17) | the `DrawPasses` rows of the target's slots at the run's version: a `.draw` row belongs to the version whose shaders it was measured on; grep the pair's list for any literal naming a pass, register or slot -- each is version data. "A PAIR'S SWITCH ABOUT A TARGET PASS IS GAME DATA" |
+| CLOTHING the mod draws through a part that is BARE SKIN on the source shades as skin: pale and flat where large, dark red where small | the source has no material mask for that part, so the fix INVENTS a flat all-skin one for the target's slot -- right for every mod that keeps the part as skin | "A PART THE SOURCE HAS NO MATERIAL DATA FOR" below: measure before proposing a rule |
 
 Two things that were suspected and were NOT the cause, each ruled out by reading rather than by
 argument: RabbitFX (its shader patch changes no pixel without a glow map bound through its own
@@ -8448,6 +8470,35 @@ what it resolved to. `GAME (mod has none)` on a component whose textures are pla
 the tell for the file-declared-twice bug; `GAME (mod has none)` on a MASK register is the tell for the
 hue. The compiled fixer prints nothing (the maintainer asked for the GI fixers' silence), so run the
 prototype on a scratch copy when you need the table: `abWWMI.py` does, and its log keeps it.
+
+### A PART THE SOURCE HAS NO MATERIAL DATA FOR: MEASURE THE SIGNALS, THEN OFFER ONLY WHAT SURVIVES (2026-12-17)
+
+Sanhua7 -> SanhuaExorcist drew its shirt, bows, frill and shoes through Sanhua's arm skin (component 3),
+and they shaded as skin. Sanhua's own component 3 binds only a normal map (`ps-t0`) and a diffuse
+(`ps-t1`), so the fix invents a flat skin mask for SanhuaExorcist's slot. To tell skin from cloth per
+texel, a rule needs a SIGNAL, and the diffuse's colour is never one (the maintainer's rule: a beige-is-skin
+test fails on every recolour). Check these in order, ON THE MOD, before proposing anything:
+
+1. **What does the source's own draw of that part bind?** With no frame dump on disk, the download folder's
+   `<Char>TextureUsage.json` lists each component's registers and texture hashes per shader. A mask, light
+   map or code map there is the signal. Sanhua's component 3 has none.
+2. **Does the mod ship its own mask or code map for the part?** Read the files named after the component
+   (`Components-3 t=...`) and their overrides' hashes against `HashData`. Sanhua7 ships only the diffuse
+   and normal map. A texture shared by several components with no hash row (its `t=5019e88f`) may be a
+   matcap, a sphere sampled by view direction: look at it before calling it a map.
+3. **Where do its triangles sit in UV space against the source's own geometry of that part?** Rasterise the
+   identity mod's draw of the component (its `Index.buf` window, the first `R16G16_FLOAT` pair of each
+   16-byte `TexCoord.buf` vertex) and each of the mod's draw ranges, and report each range's share inside.
+   Sanhua7 repacked the atlas: its clothing sits 24-78% inside the game's skin area and its bare legs 100%,
+   so a "skin where the game's skin is" rule shades the clothes as skin anyway.
+4. **Do any other channels differ between skin and cloth?** Sanhua7's diffuse alpha is a flat 102 and its
+   normal map's medians are the same on both.
+
+If nothing survives, it is a LIMITATION, measured, and it goes into `Docs/src/remapGrading.rst` with the
+numbers that ruled each signal out (as Sanhua -> SanhuaExorcist's entry does). It is not a shader limit:
+no shader can choose without the information. Do NOT offer "split by draw": the author's draw comments
+(`; Draw Component 3 Shirt`) are not data a library rule may read, and any per-draw decision falls back
+to the diffuse's colour.
 
 ### A MOD WITH EVERY HASH STALE, AND WHAT READING THE SOURCE'S SHADER SETTLED (2026-09-21)
 

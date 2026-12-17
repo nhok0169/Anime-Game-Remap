@@ -22,6 +22,7 @@
 
 #include <pybind11/stl.h>
 
+#include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
 #include "AGRemapCore/model/strategies/iniParsers/IParseResult.h"
 
@@ -258,6 +259,14 @@ withConditions: :class:`bool`
 
     **Default**: ``False``
 
+linked: :class:`bool`
+    Whether to read the ``.ini`` files LINKED to the edited one (:meth:`IniFile.linkedInis`) rather than the edited
+    one: for each graph named in ``keys``, the `sections`_ its mod object is classified as in each linked file, by
+    the classification of the parser whose list runs the collect. Each row names its file
+    (:attr:`GraphCollect.Row.iniFile`). Reads nothing outside a parser's list :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
+
 everyGroup: :class:`bool`
     Whether every setting keyed by a graph applies in every group that holds that graph, rather than only in the
     group its index names -- as :attr:`ResRegCollect.everyGroup` :raw-html:`<br />` :raw-html:`<br />`
@@ -282,6 +291,8 @@ List[Tuple[:class:`str`, List[Tuple[Optional[:class:`int`], :class:`str`]]]]: Wh
 holds at the part, in the order they were named -- the key's occurrences in the part with their lines, or the value
 carried in from earlier on the path with no line
         )doc"))
+        .def_property_readonly("iniFile", [](const Row& row) { return row.iniFile; }, py::return_value_policy::reference,
+                               py::doc(R"doc(Optional[:class:`IniFile`]: The ``.ini`` file the part is in, for a row a :attr:`GraphCollect.linked` collect read in a linked file; ``None`` for the edited file's own)doc"))
         .def_readonly("condition", &Row::condition,
                       py::doc(R"doc(Optional[:class:`Z3Predicate`]: The condition of the ``if`` blocks the part sits in -- only with ``withConditions``)doc"))
         .def_readonly("guards", &Row::guards, py::doc(R"doc(
@@ -627,16 +638,18 @@ List[Optional[:class:`Z3Predicate`]]
 
     cls.def(py::init([](py::object keys, py::object contextKeys, std::string into, py::object partPredicates,
                         py::object valPredicates, py::object trackKeys, py::object keysToTrack, bool withConditions,
-                        bool everyGroup) {
+                        bool everyGroup, bool linked) {
         auto result = std::make_unique<PyGraphCollect>(std::move(keys), std::move(contextKeys), std::move(into),
                                                        std::move(partPredicates), std::move(valPredicates),
                                                        std::move(trackKeys), std::move(keysToTrack));
         result->withConditions = withConditions;
         result->everyGroup = everyGroup;
+        result->linked = linked;
         return result;
     }), py::arg("keys"), py::arg("contextKeys") = py::none(), py::arg("into") = std::string(),
         py::arg("partPredicates") = py::none(), py::arg("valPredicates") = py::none(), py::arg("trackKeys") = false,
-        py::arg("keysToTrack") = py::none(), py::arg("withConditions") = false, py::arg("everyGroup") = false);
+        py::arg("keysToTrack") = py::none(), py::arg("withConditions") = false, py::arg("everyGroup") = false,
+        py::arg("linked") = false);
 
     cls.def_property("keys", [](const PyGraphCollect& self) { return self.keysObj; }, [](PyGraphCollect& self, py::object value) { self.keysObj = std::move(value); self.refresh(); },
                       py::doc(R"doc(Dict[Tuple[:class:`int`, :class:`str`, :class:`str`], Union[:class:`str`, List[:class:`str`], Callable[[:class:`str`], :class:`bool`]]]: The keys to collect, keyed by graph)doc"))
@@ -654,6 +667,8 @@ List[Optional[:class:`Z3Predicate`]]
                       py::doc(R"doc(:class:`str`: The variable the rows are filed under in :class:`IniParseData` -- empty files nothing. The constructor names the step after it; setting it later leaves :attr:`name` as it was)doc"))
        .def_readwrite("withConditions", &PyGraphCollect::withConditions,
                       py::doc(R"doc(:class:`bool`: Whether each row records the condition its part sits in)doc"))
+       .def_readwrite("linked", &PyGraphCollect::linked,
+                      py::doc(R"doc(:class:`bool`: Whether the collect reads the ``.ini`` files linked to the edited one rather than the edited one)doc"))
        .def_readwrite("everyGroup", &PyGraphCollect::everyGroup,
                       py::doc(R"doc(:class:`bool`: Whether every setting keyed by a graph applies in every group that holds that graph)doc"));
 

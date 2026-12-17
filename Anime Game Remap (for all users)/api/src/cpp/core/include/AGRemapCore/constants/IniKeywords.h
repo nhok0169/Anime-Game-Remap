@@ -840,7 +840,7 @@ namespace AGRemapCore {
              * @brief
              @rst
              The register a WuWa draw reads the game's live shape-key offsets from, by vertex id -- the stream a
-             remapped draw rebinds to zeros (:cpp:member:`WWMIFixerConfig::zeroShapeKeyStream`)
+             remapped draw rebinds to zeros (its own step in :cpp:class:`ChisaParfaitList`)
              @endrst
              */
             static inline const std::string WWMIShapeKeyStreamReg = "vb6";

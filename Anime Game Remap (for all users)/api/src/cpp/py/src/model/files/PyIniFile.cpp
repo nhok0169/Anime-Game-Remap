@@ -869,6 +869,9 @@ which is still sound):
 * a ``[Key...]`` cycle, ``$x = a, b, c``;
 * any other assignment of a literal integer.
 
+An empty entry writes nothing: a cycle's blank step (``$x = 0, 1,``) leaves the variable as it is, and a line with no
+value (``$x`` alone, or ``$x =``) is one 3DMigoto ignores.
+
 Each variable is :meth:`Z3Predicate.valuesOf` its values (runs of three or more as a range, the rest as equalities), for
 every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto's are not), and the result is the AND
 over them. A variable gets NO constraint when any line assigns it something other than a literal integer

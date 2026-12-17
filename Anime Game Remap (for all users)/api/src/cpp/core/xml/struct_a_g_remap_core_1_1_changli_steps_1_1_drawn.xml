@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ChangliSteps::Drawn</compoundname>
+    <includes refid="_changli_steps_8h" local="no">ChangliSteps.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn_1a9dcde72cbc4ee70ac63bcaf67bda5f1b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ChangliSteps::Drawn::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Drawn::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="40" column="29" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn_1a3d49e883c4a130304d1c2c7bf938ca29" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ChangliSteps::Drawn::game</definition>
+        <argsstring></argsstring>
+        <name>game</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Drawn::game</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="41" column="29" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn_1ab33e114f74a654a3efc265dae06e7701" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::ChangliSteps::Drawn::state</definition>
+        <argsstring></argsstring>
+        <name>state</name>
+        <qualifiedname>AGRemapCore::ChangliSteps::Drawn::state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="42" column="29" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A draw of a shader of hers: the draw&apos;s name, her game shader (<computeroutput><ref refid="class_a_g_remap_core_1_1_game_shaders" kindref="compound">GameShaders</ref></computeroutput>) and its state. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" line="39" column="13" bodyfile="include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h" bodystart="39" bodyend="43"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn_1a3d49e883c4a130304d1c2c7bf938ca29" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Drawn</scope><name>game</name></member>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn_1a9dcde72cbc4ee70ac63bcaf67bda5f1b" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Drawn</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_changli_steps_1_1_drawn_1ab33e114f74a654a3efc265dae06e7701" prot="public" virt="non-virtual"><scope>AGRemapCore::ChangliSteps::Drawn</scope><name>state</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

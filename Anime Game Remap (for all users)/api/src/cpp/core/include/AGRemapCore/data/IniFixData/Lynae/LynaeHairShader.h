@@ -15,7 +15,7 @@
 #ifndef LYNAE_HAIR_SHADER_H
 #define LYNAE_HAIR_SHADER_H
 
-#include "AGRemapCore/data/IniFixData/WWMIFixer.h"
+#include "AGRemapCore/data/GameShaderCode.h"
 
 
 namespace AGRemapCore {
@@ -31,7 +31,7 @@ namespace AGRemapCore {
      her register order: ``ps-t0`` mask, ``ps-t1`` diffuse, ``ps-t2`` hair ramp, a game texture at ``ps-t3``, the shade ramp at ``ps-t4``, the strand map at ``ps-t5`` and the subsurface ramp at ``ps-t6``
      @endrst
      */
-    WWMIFixerConfig::Shader lynaeHairShader();
+    GameShaderCode lynaeHairShader();
 }
 
 #endif

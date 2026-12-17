@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="_game_shader_code_8h" kind="file" language="C++">
+    <compoundname>GameShaderCode.h</compoundname>
+    <includes local="no">cstdint</includes>
+    <includes local="no">map</includes>
+    <includes local="no">string</includes>
+    <includes local="no">vector</includes>
+    <includedby refid="_changli_tattoo_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Changli/ChangliTattooShader.h</includedby>
+    <includedby refid="_changli_upper_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h</includedby>
+    <includedby refid="_changli_nymph_shawl_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h</includedby>
+    <includedby refid="_changli_nymph_sheer_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h</includedby>
+    <includedby refid="_lynae_bangs_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h</includedby>
+    <includedby refid="_lynae_bangs_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader38.h</includedby>
+    <includedby refid="_lynae_film_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</includedby>
+    <includedby refid="_lynae_film_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader38.h</includedby>
+    <includedby refid="_lynae_hair_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h</includedby>
+    <includedby refid="_lynae_hair_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader38.h</includedby>
+    <includedby refid="_lynae_lower_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h</includedby>
+    <includedby refid="_lynae_lower_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader38.h</includedby>
+    <includedby refid="_lynae_upper_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h</includedby>
+    <includedby refid="_lynae_upper_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader38.h</includedby>
+    <includedby refid="_lynae_peppermint_lower_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h</includedby>
+    <includedby refid="_lynae_peppermint_sheer_coat_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h</includedby>
+    <includedby refid="_lynae_peppermint_sheer_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h</includedby>
+    <includedby refid="_lynae_peppermint_solid_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h</includedby>
+    <includedby refid="_lynae_peppermint_upper_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>include/AGRemapCore/data/GameShaderCode.h</label>
+        <link refid="_game_shader_code_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>cstdint</label>
+      </node>
+      <node id="3">
+        <label>map</label>
+      </node>
+      <node id="4">
+        <label>string</label>
+      </node>
+      <node id="5">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>include/AGRemapCore/data/GameShaderCode.h</label>
+        <link refid="_game_shader_code_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliTattooShader.h</label>
+        <link refid="_changli_tattoo_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h</label>
+        <link refid="_changli_upper_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h</label>
+        <link refid="_changli_nymph_shawl_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h</label>
+        <link refid="_changli_nymph_sheer_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h</label>
+        <link refid="_lynae_bangs_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader38.h</label>
+        <link refid="_lynae_bangs_shader38_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</label>
+        <link refid="_lynae_film_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader38.h</label>
+        <link refid="_lynae_film_shader38_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h</label>
+        <link refid="_lynae_hair_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader38.h</label>
+        <link refid="_lynae_hair_shader38_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h</label>
+        <link refid="_lynae_lower_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader38.h</label>
+        <link refid="_lynae_lower_shader38_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h</label>
+        <link refid="_lynae_upper_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader38.h</label>
+        <link refid="_lynae_upper_shader38_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h</label>
+        <link refid="_lynae_peppermint_lower_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="33">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h</label>
+        <link refid="_lynae_peppermint_sheer_coat_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h</label>
+        <link refid="_lynae_peppermint_sheer_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h</label>
+        <link refid="_lynae_peppermint_solid_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="39">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.h</label>
+        <link refid="_lynae_peppermint_upper_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>src/data/GameShaderData.cpp</label>
+        <link refid="_game_shader_data_8cpp"/>
+      </node>
+      <node id="4">
+        <label>src/data/IniFixData/Changli/ChangliTattooShader.cpp</label>
+        <link refid="_changli_tattoo_shader_8cpp"/>
+      </node>
+      <node id="6">
+        <label>src/data/IniFixData/Changli/ChangliUpperShader.cpp</label>
+        <link refid="_changli_upper_shader_8cpp"/>
+      </node>
+      <node id="8">
+        <label>src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp</label>
+        <link refid="_changli_nymph_shawl_shader_8cpp"/>
+      </node>
+      <node id="10">
+        <label>src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp</label>
+        <link refid="_changli_nymph_sheer_shader_8cpp"/>
+      </node>
+      <node id="12">
+        <label>src/data/IniFixData/Lynae/LynaeBangsShader.cpp</label>
+        <link refid="_lynae_bangs_shader_8cpp"/>
+      </node>
+      <node id="14">
+        <label>src/data/IniFixData/Lynae/LynaeBangsShader38.cpp</label>
+        <link refid="_lynae_bangs_shader38_8cpp"/>
+      </node>
+      <node id="16">
+        <label>src/data/IniFixData/Lynae/LynaeFilmShader.cpp</label>
+        <link refid="_lynae_film_shader_8cpp"/>
+      </node>
+      <node id="18">
+        <label>src/data/IniFixData/Lynae/LynaeFilmShader38.cpp</label>
+        <link refid="_lynae_film_shader38_8cpp"/>
+      </node>
+      <node id="20">
+        <label>src/data/IniFixData/Lynae/LynaeHairShader.cpp</label>
+        <link refid="_lynae_hair_shader_8cpp"/>
+      </node>
+      <node id="22">
+        <label>src/data/IniFixData/Lynae/LynaeHairShader38.cpp</label>
+        <link refid="_lynae_hair_shader38_8cpp"/>
+      </node>
+      <node id="24">
+        <label>src/data/IniFixData/Lynae/LynaeLowerShader.cpp</label>
+        <link refid="_lynae_lower_shader_8cpp"/>
+      </node>
+      <node id="26">
+        <label>src/data/IniFixData/Lynae/LynaeLowerShader38.cpp</label>
+        <link refid="_lynae_lower_shader38_8cpp"/>
+      </node>
+      <node id="28">
+        <label>src/data/IniFixData/Lynae/LynaeUpperShader.cpp</label>
+        <link refid="_lynae_upper_shader_8cpp"/>
+      </node>
+      <node id="30">
+        <label>src/data/IniFixData/Lynae/LynaeUpperShader38.cpp</label>
+        <link refid="_lynae_upper_shader38_8cpp"/>
+      </node>
+      <node id="32">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp</label>
+        <link refid="_lynae_peppermint_lower_shader_8cpp"/>
+      </node>
+      <node id="34">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp</label>
+        <link refid="_lynae_peppermint_sheer_coat_shader_8cpp"/>
+      </node>
+      <node id="36">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp</label>
+        <link refid="_lynae_peppermint_sheer_shader_8cpp"/>
+      </node>
+      <node id="38">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp</label>
+        <link refid="_lynae_peppermint_solid_shader_8cpp"/>
+      </node>
+      <node id="40">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp</label>
+        <link refid="_lynae_peppermint_upper_shader_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="struct_a_g_remap_core_1_1_game_shader_code" prot="public">AGRemapCore::GameShaderCode</innerclass>
+    <innernamespace refid="namespace_a_g_remap_core">AGRemapCore</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>AGRemapCore_GameShaderCode_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>AGRemapCore_GameShaderCode_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#####<sp/>Credits</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="comment">//<sp/>=====<sp/>Anime<sp/>Game<sp/>Remap<sp/>(AG<sp/>Remap)<sp/>=====</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Authors:<sp/>Albert<sp/>Gold#2696,<sp/>NK#1321</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">//<sp/>if<sp/>you<sp/>used<sp/>it<sp/>to<sp/>remap<sp/>your<sp/>mods<sp/>pls<sp/>give<sp/>credit<sp/>for<sp/>&quot;Albert<sp/>Gold#2696&quot;<sp/>and<sp/>&quot;Nhok0169&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Special<sp/>Thanks:</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/>nguen#2011<sp/>(for<sp/>support)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/>SilentNightSound#7430<sp/>(for<sp/>internal<sp/>knowdege<sp/>so<sp/>wrote<sp/>the<sp/>blendCorrection<sp/>code)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/>HazrateGolabi#1364<sp/>(for<sp/>being<sp/>awesome,<sp/>and<sp/>improving<sp/>the<sp/>code)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#####<sp/>EndCredits</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_a_g_remap_core" kindref="compound">AGRemapCore</ref><sp/>{</highlight></codeline>
+<codeline lineno="30" refid="struct_a_g_remap_core_1_1_game_shader_code" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref><sp/>{</highlight></codeline>
+<codeline lineno="34" refid="struct_a_g_remap_core_1_1_game_shader_code_1ae9ae37a8ec51a67eed6fbcc0a184cf90" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_game_shader_code_1ae9ae37a8ec51a67eed6fbcc0a184cf90" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="struct_a_g_remap_core_1_1_game_shader_code_1acdb11c095822b83b4f76816d1612e113" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string<sp/><ref refid="struct_a_g_remap_core_1_1_game_shader_code_1acdb11c095822b83b4f76816d1612e113" kindref="member">ps</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="struct_a_g_remap_core_1_1_game_shader_code_1a7aab7378e9d1412197a7193d4a76275e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::map&lt;std::string,<sp/>std::vector&lt;std::uint32_t&gt;&gt;<sp/><ref refid="struct_a_g_remap_core_1_1_game_shader_code_1a7aab7378e9d1412197a7193d4a76275e" kindref="member">constantBuffers</ref>;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="include/AGRemapCore/data/GameShaderCode.h"/>
+  </compounddef>
+</doxygen>

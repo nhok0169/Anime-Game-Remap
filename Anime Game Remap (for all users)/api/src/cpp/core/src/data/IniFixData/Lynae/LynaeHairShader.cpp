@@ -22,8 +22,8 @@
 
 
 namespace AGRemapCore {
-    WWMIFixerConfig::Shader lynaeHairShader() {
-        WWMIFixerConfig::Shader shader;
+    GameShaderCode lynaeHairShader() {
+        GameShaderCode shader;
         shader.name = "LynaeHair";
 
         shader.ps += R"hlsl(// Lynae's hair pass, d4252cf5b68968eb -- decompiled by 3DMigoto

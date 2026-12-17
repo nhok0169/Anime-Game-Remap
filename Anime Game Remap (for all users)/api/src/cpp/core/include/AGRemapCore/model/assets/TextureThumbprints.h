@@ -35,7 +35,7 @@ namespace AGRemapCore {
      The ``component`` is ``""`` and the ``type`` is the texture's hash; the value is its thumbprint -- a 16 x 16
      grayscale box average of the decoded texture, each pixel's ``(r + g + b) / 3`` -- as 256 bytes in hex, row by row.
      A fix places a mod file that carries no hash by correlating its own thumbprint against these. See
-     :cpp:func:`ModType::getTextureThumbprints` and :cpp:member:`WWMITextureFacts::textureThumbprints`
+     :cpp:func:`ModType::getTextureThumbprints` and :cpp:func:`TexThumbprint::identifyFile`
      @endrst
      */
     class TextureThumbprints: public ModMappedAssets<std::string, std::string> {

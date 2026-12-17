@@ -116,6 +116,7 @@ class PyIniParseContext: public AGRC::IniParseContext<std::string, std::string> 
         AGRC::Z3Context* z3Ctx() const override;
         std::unordered_map<std::string, Section*> sectionIfTemplates() const override;
         std::vector<std::string> sectionNames() const override;
+        std::vector<LinkedIni> linkedInis() const override;
         Section* getSection(const std::string &name) const override;
         Section* addSection(const std::string &name, std::unique_ptr<Section> section) override;
         void removeSection(const std::string &name) override;
@@ -399,6 +400,19 @@ class PyMigotoParser: public PyMigotoParserCore {
  @endrst
  */
 class PyGIMIParser: public PyMigotoParser {
+    public:
+        using PyMigotoParser::PyMigotoParser;
+};
+
+
+/**
+ * @brief
+ @rst
+ The `Python`_ ``WWMIParser``: a :cpp:class:`PyMigotoParser` -- the same parser, run from `Python`_ -- under the WuWa class's
+ name, which carries the WWMI statics of :cpp:class:`AGRemapCore::WWMIParser`
+ @endrst
+ */
+class PyWWMIParser: public PyMigotoParser {
     public:
         using PyMigotoParser::PyMigotoParser;
 };

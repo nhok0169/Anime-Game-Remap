@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::WWMIList::ParserRun</compoundname>
+    <includes refid="_w_w_m_i_list_8h" local="no">WWMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a109d5f86698ea84464814aa50cf7659a" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *</type>
+        <definition>IniFile* AGRemapCore::WWMIList::ParserRun::iniFile</definition>
+        <argsstring></argsstring>
+        <name>iniFile</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::iniFile</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="196" column="25" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="196" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1abfc86608d181f0e4c351d058982b290e" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_template_parser" kindref="compound">TemplateParser</ref> *</type>
+        <definition>TemplateParser* AGRemapCore::WWMIList::ParserRun::parser</definition>
+        <argsstring></argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::parser</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="197" column="32" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="197" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1afac3ac25b3e2b303af77ca556ec2d76e" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_z3_context" kindref="compound">Z3Context</ref> *</type>
+        <definition>Z3Context* AGRemapCore::WWMIList::ParserRun::z3</definition>
+        <argsstring></argsstring>
+        <name>z3</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::z3</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="198" column="27" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="198" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a534de3b7a2870762d76d27fa1d47b812" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+        <definition>std::optional&lt;Version&gt; AGRemapCore::WWMIList::ParserRun::from</definition>
+        <argsstring></argsstring>
+        <name>from</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::from</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="199" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a1ca94da28ff4cc1a934b22950c10d5b0" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt;</type>
+        <definition>std::optional&lt;Version&gt; AGRemapCore::WWMIList::ParserRun::to</definition>
+        <argsstring></argsstring>
+        <name>to</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::to</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="200" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a7ca2ff54e990c25a5c16dd92955e3574" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> *</type>
+        <definition>const ModType* AGRemapCore::WWMIList::ParserRun::source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::source</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="201" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a53cc8e5d0cc0cc47775357c3e3356cd2" prot="public" static="no" mutable="no">
+        <type>const <ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref> *</type>
+        <definition>const ModType* AGRemapCore::WWMIList::ParserRun::target</definition>
+        <argsstring></argsstring>
+        <name>target</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::target</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="202" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1ae571ccf213ac78e3f48dd12d046de060" prot="public" static="no" mutable="no">
+        <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">Table</ref> *</type>
+        <definition>const Table* AGRemapCore::WWMIList::ParserRun::table</definition>
+        <argsstring></argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::table</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="203" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a5c77e8a99eb355a8e4c22593c44bfe62" prot="public" static="no" mutable="no">
+        <type>const <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names" kindref="compound">Names</ref> *</type>
+        <definition>const Names* AGRemapCore::WWMIList::ParserRun::names</definition>
+        <argsstring></argsstring>
+        <name>names</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::names</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="204" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a706f5c95c8714c6c65c42337f8d733e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1ce398dc63ea1f3de4a18bf62a92b8f4" kindref="member">Step</ref> *</type>
+        <definition>WWMIList::Step * AGRemapCore::WWMIList::ParserRun::named</definition>
+        <argsstring>(const std::string &amp;name, std::unique_ptr&lt; Step &gt; step)</argsstring>
+        <name>named</name>
+        <qualifiedname>AGRemapCore::WWMIList::ParserRun::named</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1ce398dc63ea1f3de4a18bf62a92b8f4" kindref="member">Step</ref> &gt;</type>
+          <declname>step</declname>
+        </param>
+        <briefdescription>
+<para>&apos;step&apos;, owned by the parser, named &apos;name&apos; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="209" column="22" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="228" bodyend="233"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>What a step of the parser list is built from: the run, the tables, the names. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AGRemapCore::BaseIniClassifier</label>
+        <link refid="class_a_g_remap_core_1_1_base_ini_classifier"/>
+      </node>
+      <node id="11">
+        <label>AGRemapCore::GIMISectionClassifier&lt; K, V, KeyHash, KeyEqual &gt;::ClassifierConfig</label>
+      </node>
+      <node id="2">
+        <label>AGRemapCore::IniFile</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>iniClassifier_</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>z3Ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>AGRemapCore::IniFileParseContext</label>
+        <link refid="class_a_g_remap_core_1_1_ini_file_parse_context"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>iniFile_</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AGRemapCore::IniParseContext&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_parse_context"/>
+      </node>
+      <node id="13">
+        <label>AGRemapCore::IniParseContext&lt; std::string, std::string &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_parse_context"/>
+      </node>
+      <node id="9">
+        <label>AGRemapCore::IniSectionGraph&lt; K, V, KeyHash, KeyEqual &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_ini_section_graph"/>
+      </node>
+      <node id="10">
+        <label>AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::ParserConfig</label>
+        <link refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config"/>
+        <childnode refid="11" relation="usage">
+          <edgelabel>classifier</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;</label>
+        <link refid="class_a_g_remap_core_1_1_migoto_parser"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>globalGraph_</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>config_</edgelabel>
+        </childnode>
+      </node>
+      <node id="14">
+        <label>AGRemapCore::ModType</label>
+        <link refid="class_a_g_remap_core_1_1_mod_type"/>
+      </node>
+      <node id="5">
+        <label>AGRemapCore::TemplateParser</label>
+        <link refid="class_a_g_remap_core_1_1_template_parser"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>ctx_</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>AGRemapCore::WWMIList::Names</label>
+        <link refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names"/>
+      </node>
+      <node id="1">
+        <label>AGRemapCore::WWMIList::ParserRun</label>
+        <link refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>iniFile</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>parser</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>z3</edgelabel>
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>source</edgelabel>
+          <edgelabel>target</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>table</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>names</edgelabel>
+        </childnode>
+      </node>
+      <node id="15">
+        <label>AGRemapCore::WWMIList::Table</label>
+        <link refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table"/>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::Z3Context</label>
+        <link refid="class_a_g_remap_core_1_1_z3_context"/>
+      </node>
+      <node id="7">
+        <label>BaseIniParser&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="195" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="195" bodyend="210"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a534de3b7a2870762d76d27fa1d47b812" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>from</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a109d5f86698ea84464814aa50cf7659a" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>iniFile</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a706f5c95c8714c6c65c42337f8d733e8" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>named</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a5c77e8a99eb355a8e4c22593c44bfe62" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>names</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1abfc86608d181f0e4c351d058982b290e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>parser</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a7ca2ff54e990c25a5c16dd92955e3574" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>source</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1ae571ccf213ac78e3f48dd12d046de060" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>table</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a53cc8e5d0cc0cc47775357c3e3356cd2" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>target</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1a1ca94da28ff4cc1a934b22950c10d5b0" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>to</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run_1afac3ac25b3e2b303af77ca556ec2d76e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::ParserRun</scope><name>z3</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

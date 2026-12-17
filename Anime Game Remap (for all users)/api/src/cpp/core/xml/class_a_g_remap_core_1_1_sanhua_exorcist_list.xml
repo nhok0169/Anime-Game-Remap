@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_sanhua_exorcist_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::SanhuaExorcistList</compoundname>
+    <includes refid="_sanhua_exorcist_list_8h" local="no">SanhuaExorcistList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_exorcist_list_1a93a32201cb49799366e78a9483279d82" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">WWMIList::Table</ref></type>
+        <definition>WWMIList::Table AGRemapCore::SanhuaExorcistList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::SanhuaExorcistList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h" line="33" column="36" bodyfile="src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp" bodystart="18" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_exorcist_list_1ac405bce1cb6c8270e895e2bebb16df01" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::SanhuaExorcistList::own</definition>
+        <argsstring>()</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::SanhuaExorcistList::own</qualifiedname>
+        <briefdescription>
+<para>Her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h" line="38" column="34" bodyfile="src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp" bodystart="43" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_exorcist_list_1ad860cf2638cd36cd7d92e760c7f30c1d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::SanhuaExorcistList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::SanhuaExorcistList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h" line="43" column="45" bodyfile="src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp" bodystart="57" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_sanhua_exorcist_list_1a29301667fb82c2d17b4eea9a27b93f90" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::SanhuaExorcistList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::SanhuaExorcistList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h" line="48" column="43" bodyfile="src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp" bodystart="62" bodyend="64"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+SanhuaExorcist -&gt; Sanhua (WuWa) as the shared :cpp:class:`WWMIList` over her table, with RabbitFX kept on every
+part. ``Tools/Misc/Prototypes/sanhuaExorcistListTarget.py`` is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h" line="28" column="5" bodyfile="include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h" bodystart="28" bodyend="49"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_sanhua_exorcist_list_1a29301667fb82c2d17b4eea9a27b93f90" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaExorcistList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_sanhua_exorcist_list_1ac405bce1cb6c8270e895e2bebb16df01" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaExorcistList</scope><name>own</name></member>
+      <member refid="class_a_g_remap_core_1_1_sanhua_exorcist_list_1ad860cf2638cd36cd7d92e760c7f30c1d" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaExorcistList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_sanhua_exorcist_list_1a93a32201cb49799366e78a9483279d82" prot="public" virt="non-virtual"><scope>AGRemapCore::SanhuaExorcistList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

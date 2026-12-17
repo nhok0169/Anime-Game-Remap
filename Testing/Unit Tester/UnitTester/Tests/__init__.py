@@ -74,6 +74,7 @@ from .test_IniNamingTools import IniNamingToolsTest
 from .test_PythonParity import PythonParityTest
 from .test_ObjectLifetime import ObjectLifetimeTest, IniFileLifetimeTest, GraphKeeperTest
 from .test_GameDataTables import GameDataTablesTest
+from .test_WWMIFacts import WWMIFactsTest
 from .test_BranchedValues import BranchedValuesTest, ElseConditionTest, TemplateValuesTest
 from .test_CopyGraph import CopyGraphTest
 from .test_ListValue import ListValueTest, IbFileRemapDrawRangeTest, SectionTextTest
@@ -231,5 +232,6 @@ __all__ += ["PythonParityTest"]
 __all__ += ["ChannelMapFilterTest", "GuidedScaleFilterTest", "RegionFilterTest", "WWMIHelpersTest"]
 __all__ += ["ObjectLifetimeTest", "IniFileLifetimeTest", "GraphKeeperTest"]
 __all__ += ["GameDataTablesTest"]
+__all__ += ["WWMIFactsTest"]
 __all__ += ["IbSplitGroupResourceTest", "ShaderOperandsTest", "SkinListTableFieldsTest"]
 __all__ += ["SplitReadersTest"]

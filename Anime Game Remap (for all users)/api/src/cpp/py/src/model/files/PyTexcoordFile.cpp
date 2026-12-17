@@ -13,6 +13,7 @@
 
 #include "PyTexcoordFile.h"
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -202,5 +203,30 @@ Returns
 -------
 :class:`TexcoordFile.CleanStats`
     What it changed
+        )doc"))
+
+        .def_static("cleanedBytes", [](const std::optional<std::string>& path, std::size_t stride, const std::optional<std::string>& ibPath) -> py::object {
+            const std::optional<AGRC::ByteVec> bytes = AGRC::TexcoordFile::cleanedBytes(path.value_or(""), stride, ibPath.value_or(""));
+            return bytes.has_value() ? py::object(vecToPyBytes(*bytes)) : py::object(py::none());
+        }, py::arg("path"), py::arg("stride"), py::arg("ibPath"), py::doc(R"doc(
+A texcoord buffer cleaned for another character's passes: the file at 'path' read in :meth:`halfElements` of 'stride',
+:meth:`clean` -ed except at the corners :meth:`straddling` marks over the index buffer at 'ibPath' -- or ``None`` when the
+clean changes nothing, or either file is missing
+
+Parameters
+----------
+path: Optional[:class:`str`]
+    The texcoord buffer
+
+stride: :class:`int`
+    The bytes of one of its vertices
+
+ibPath: Optional[:class:`str`]
+    The mesh's index buffer, 4 bytes an index
+
+Returns
+-------
+Optional[:class:`bytes`]
+    The cleaned bytes
         )doc"));
 }

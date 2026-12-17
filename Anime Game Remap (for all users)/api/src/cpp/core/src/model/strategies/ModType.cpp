@@ -13,6 +13,8 @@
 
 #include "AGRemapCore/model/strategies/ModType.h"
 
+#include <algorithm>
+
 #include <set>
 #include <stdexcept>
 #include <utility>
@@ -237,16 +239,75 @@ namespace AGRemapCore {
         return shapeKeyChecksums == nullptr ? std::nullopt : shapeKeyChecksums->get({name, component, type}, version, false);
     }
 
-    std::optional<std::string> ModType::getDrawPass(const std::string& component, const std::string& type, const std::optional<Version>& version) const {
-        return drawPasses == nullptr ? std::nullopt : drawPasses->get({name, component, type}, version, false);
+    namespace {
+        // The draw pass a TextureRegisters type is on: "" (the slot's main pass) for '<role>' and '<role>@rabbitfx',
+        // else the pass after the '@'
+        std::string passOfRegisterType(const std::string& type) {
+            const std::size_t at = type.rfind('@');
+            const std::string suffix = at == std::string::npos ? "" : type.substr(at + 1);
+            return suffix == "rabbitfx" ? "" : suffix;
+        }
+
+        // The value of 'key' as its GROUP holds it: the newest version at or below 'version' (the newest of all when
+        // none is given; the oldest when every row is newer, as a single key's lookup answers) that has any row
+        // 'inGroup' accepts holds the group's whole list, so a key that version does not restate has no value there,
+        // whatever an older version said
+        template <typename InGroup>
+        std::optional<std::string> groupValue(const ModMappedAssets<std::string, std::string>& table, const std::vector<std::string>& key,
+                                              const std::optional<Version>& version, InGroup inGroup) {
+            std::optional<Version> held;
+            std::optional<Version> oldest;
+            std::vector<std::pair<Version, std::string>> keyRows;
+            table.getRepo().forEachEntry([&](const std::vector<std::string>& keys, const Version& at, const std::string& rowValue) {
+                if (!inGroup(keys)) {
+                    return;
+                }
+                if (!oldest.has_value() || at < *oldest) {
+                    oldest = at;
+                }
+                if ((!version.has_value() || at <= *version) && (!held.has_value() || at > *held)) {
+                    held = at;
+                }
+                if (keys == key) {
+                    keyRows.emplace_back(at, rowValue);
+                }
+            });
+            const std::optional<Version> at = held.has_value() ? held : oldest;
+            for (const auto& [rowAt, rowValue] : keyRows) {
+                if (at.has_value() && rowAt == *at) {
+                    return rowValue;
+                }
+            }
+            return std::nullopt;
+        }
+
+        // A character's (or the game's) own register for a role, by its slot pass's group
+        std::optional<std::string> registerOf(const TextureRegisters& table, const std::string& owner, const std::string& component,
+                                              const std::string& role, const std::optional<Version>& version) {
+            const std::string pass = passOfRegisterType(role);
+            return groupValue(table, {owner, component, role}, version, [&](const std::vector<std::string>& keys) {
+                return keys.size() == 3 && keys[0] == owner && keys[1] == component && passOfRegisterType(keys[2]) == pass;
+            });
+        }
     }
 
+    // A slot's passes are one group: the newest version with any of its rows lists them all
+    std::optional<std::string> ModType::getDrawPass(const std::string& component, const std::string& type, const std::optional<Version>& version) const {
+        if (drawPasses == nullptr) {
+            return std::nullopt;
+        }
+        return groupValue(*drawPasses, {name, component, type}, version, [&](const std::vector<std::string>& keys) {
+            return keys.size() == 3 && keys[0] == name && keys[1] == component;
+        });
+    }
+
+    // A slot pass's registers are one group: the newest version with any of its rows lists its whole layout
     std::optional<std::string> ModType::getTextureRegister(const std::string& component, const std::string& role, const std::optional<Version>& version) const {
         if (textureRegisters == nullptr) {
             return std::nullopt;
         }
-        std::optional<std::string> own = textureRegisters->get({name, component, role}, version, false);
-        return own.has_value() ? own : textureRegisters->get({GameTypeIdTools::getName(static_cast<GameTypeId>(gameTypeId)), "", role}, version, false);
+        std::optional<std::string> own = registerOf(*textureRegisters, name, component, role, version);
+        return own.has_value() ? own : registerOf(*textureRegisters, GameTypeIdTools::getName(static_cast<GameTypeId>(gameTypeId)), "", role, version);
     }
 
     std::optional<std::string> ModType::getTextureRole(const std::string& component, const std::string& reg, const std::optional<Version>& version,
@@ -274,11 +335,26 @@ namespace AGRemapCore {
                 return role;
             }
         }
+        // ...or one at an older version than the newest holding this register: a pass's layout is the newest version
+        // with any row of THAT pass, which another pass's newer rows do not move
+        std::vector<std::string> types;
+        textureRegisters->getRepo().forEachEntry([&](const std::vector<std::string>& keys, const Version&, const std::string&) {
+            if (keys.size() == 3 && keys[0] == name && keys[1] == component && std::find(types.begin(), types.end(), keys[2]) == types.end()) {
+                types.push_back(keys[2]);
+            }
+        });
+        std::sort(types.begin(), types.end());
+        for (const std::string& type : types) {
+            const std::optional<std::string> role = roleOn(type);
+            if (role.has_value() && getTextureRegister(component, type, version) == reg) {
+                return role;
+            }
+        }
         // ...else the game's default, for a role the mod has no row of
         const std::string game = GameTypeIdTools::getName(static_cast<GameTypeId>(gameTypeId));
         for (const std::vector<std::string>& key : textureRegisters->getKeys(reg, version, {game, std::string(""), std::nullopt})) {
             const std::optional<std::string> role = roleOn(key[2]);
-            if (role.has_value() && !textureRegisters->get({name, component, key[2]}, version, false).has_value()
+            if (role.has_value() && !registerOf(*textureRegisters, name, component, key[2], version).has_value()
                 && getTextureRegister(component, key[2], version) == reg) {
                 return role;
             }
@@ -324,15 +400,31 @@ namespace AGRemapCore {
         return bones;
     }
 
+    // every pass of the kind the slot's rows at that version name -- `other2` with no `other` too -- in number order
     std::vector<std::string> ModType::getDrawPassNames(const std::string& component, const std::string& kind, const std::optional<Version>& version) const {
-        std::vector<std::string> names;
-        for (std::size_t i = 0;; ++i) {
-            const std::string name = i == 0 ? kind : kind + std::to_string(i + 1);
-            if (!getDrawPass(component, name + ".ps", version).has_value() && !getDrawPass(component, name, version).has_value()) {
-                return names;
-            }
-            names.push_back(name);
+        std::map<std::size_t, std::string> numbered;
+        if (drawPasses == nullptr) {
+            return {};
         }
+        drawPasses->getRepo().forEachEntry([&](const std::vector<std::string>& keys, const Version&, const std::string&) {
+            if (keys.size() != 3 || keys[0] != name || keys[1] != component || keys[2].compare(0, kind.size(), kind) != 0) {
+                return;
+            }
+            const std::string rest = keys[2].substr(kind.size(), keys[2].find('.') == std::string::npos ? std::string::npos : keys[2].find('.') - kind.size());
+            if (!rest.empty() && rest.find_first_not_of("0123456789") != std::string::npos) {
+                return;                                  // another kind sharing the prefix
+            }
+            const std::size_t number = rest.empty() ? 1 : static_cast<std::size_t>(std::stoul(rest));
+            const std::string pass = kind + rest;
+            if (number >= 1 && (getDrawPass(component, pass + ".ps", version).has_value() || getDrawPass(component, pass, version).has_value())) {
+                numbered.emplace(number, pass);
+            }
+        });
+        std::vector<std::string> names;
+        for (const auto& [number, pass] : numbered) {
+            names.push_back(pass);
+        }
+        return names;
     }
 
     std::vector<std::string> ModType::getDrawPassShaders(const std::string& component, const std::string& pass, const std::optional<Version>& version) const {
@@ -356,6 +448,53 @@ namespace AGRemapCore {
             words.push_back(static_cast<std::uint32_t>(std::stoul(word, nullptr, 16)));
         }
         return words;
+    }
+
+    std::map<std::string, std::vector<std::uint32_t>> ModType::getGameShaderBuffers(const std::string& shader,
+                                                                                   const std::optional<Version>& version) const {
+        std::map<std::string, std::vector<std::uint32_t>> buffers;
+        for (const std::string& stage : {std::string("ps"), std::string("vs")}) {
+            for (int reg = 0; reg < 16; ++reg) {
+                const std::string buffer = stage + "-cb" + std::to_string(reg);
+                if (std::optional<std::vector<std::uint32_t>> words = getGameShaderBuffer(shader, buffer, version)) {
+                    buffers.emplace(buffer, std::move(*words));
+                }
+            }
+        }
+        return buffers;
+    }
+
+    std::vector<SkeletonNumberingProbe::Numbering> ModType::getSkeletonNumberings(const std::optional<Version>& version) const {
+        std::vector<Version> versions;
+        if (hashes != nullptr) {
+            hashes->getRepo().forEachEntry([this, &versions, &version](const std::vector<std::string>& keys, const Version& at, const std::string& value) {
+                (void)value;
+                if (keys.size() >= 2 && keys.front() == name && keys.back() == IniKeywords::Vb0 && (!version.has_value() || !(*version < at))
+                        && std::find(versions.begin(), versions.end(), at) == versions.end()) {
+                    versions.push_back(at);
+                }
+            });
+        }
+        std::sort(versions.begin(), versions.end());
+
+        std::vector<SkeletonNumberingProbe::Numbering> numberings;
+        for (const Version& at : versions) {
+            SkeletonNumberingProbe::Numbering numbering;
+            numbering.version = at.toString();
+            if (versions.size() > 1) {
+                const std::optional<VGRemap> row = getVGRemap(name, at, versions.back(), std::string(""), std::string(""));
+                if (!row.has_value()) {
+                    return {};            // not a renumbered skeleton: no row from this model onto the newest
+                }
+                for (const auto& [from, to] : row->getRemap()) {
+                    if (from != to) {
+                        numbering.toReference.emplace(from, to);
+                    }
+                }
+            }
+            numberings.push_back(std::move(numbering));
+        }
+        return numberings;
     }
 
     std::optional<std::string> ModType::getGameShader(const std::string& type, const std::optional<Version>& version) const {

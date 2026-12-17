@@ -584,6 +584,13 @@ Grading
        | invented from her measured skin code. A mod that paints an unusual material on the arms cannot be
        | followed.
        |
+       | - **Limitation:** a mod that draws CLOTHING through Sanhua's arm skin component (for example a
+       | shirt, bows or shoes added to that part and painted into its texture) has that clothing shaded as
+       | skin on SanhuaExorcist: pale and flat where it is large, dark red where it is small. Sanhua's arm
+       | skin binds only a diffuse and a normal map, so nothing in such a mod's files tells its skin from
+       | its clothing (texture position, the normal map and the diffuse's alpha were measured on one and
+       | read the same on both), and the remap does not guess from the diffuse's colours.
+       |
        | - Shape keys are not retargeted, so a mod that ships its own is drawn with the skin's expressions
        | instead, and the per-vertex shape key offsets the game streams are zeroed rather than remapped.
        |

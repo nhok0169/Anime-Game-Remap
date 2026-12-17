@@ -79,12 +79,12 @@ namespace AGRemapCore {
         static inline const std::string Reroute = "Reroute";
 
         /**
-         * @brief A component's overlay draw (:cpp:member:`WWMIFixerConfig::SourceComponent::overlay`)
+         * @brief A component's overlay draw (a pair's own step, eg. :cpp:class:`ChangliSteps`)
          */
         static inline const std::string Overlay = "Overlay";
 
         /**
-         * @brief A component's mark lines (:cpp:member:`WWMIFixerConfig::SourceComponent::markLines`)
+         * @brief A component's mark lines (a pair's own step, eg. :cpp:class:`LynaePeppermintList`)
          */
         static inline const std::string Mark = "Mark";
 
@@ -200,7 +200,7 @@ namespace AGRemapCore {
          */
         static inline const std::string& OldSuffix = Hashes::OldSuffix;
 
-        // ---- the words of a WWMIFixerConfig::Shader line's value ----
+        // ---- the words of a copied game shader's line value ----
 
     };
 }

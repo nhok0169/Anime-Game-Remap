@@ -1908,8 +1908,9 @@ build tree.
 ## THE MAINTAINER'S REMAP PIPELINE, END TO END (2026-09-23)
 
 A new character pair, `char <-> skin`, goes through these steps (and their audits) in this order -- numbered 1 to 13,
-with no 8 or 12 since 2026-10-13: "test the API fix on all the mods" is the in-game audit's job now (7b, 11b), and the
-A/B against the prototype is part of the port step it checks (7, 11). The
+with no 8 since 2026-10-13: "test the API fix on all the mods" is the in-game audit's job now (7b, 11b), and the
+A/B against the prototype is part of the port step it checks (7, 11). Step 12 is the CODE REVIEW EPOCHS (the
+maintainer, 2026-12-17; until then it was unused too). The
 maintainer wrote them down so they stop having to re-teach them. Everything later in this file is
 detail for one step or another, and the table under each step says where. **You run every one of them
 yourself** and hand the maintainer one final check at the end (Overview habit 69).
@@ -1933,6 +1934,7 @@ yourself** and hand the maintainer one final check at the end (Overview habit 69
 | 11 | **Add the `skin -> char` fix to the API**, filling its gaps | as step 7, A/B against the reverse prototype included |
 | 11a | **AUDIT the compiled reverse fix**, fix what it finds, re-run the A/B | "THE AUDIT GATE" below |
 | 11b | **IN-GAME AUDIT of `skin -> char`**, epochs until one finds nothing -- **at most 10**, then stop and hand over | "THE IN-GAME AUDIT" below |
+| 12 | **CODE REVIEW EPOCHS of both directions' fix** (the compiled `<Source>List` / parser and fixer rows AND the Python list each is A/B'd against): a read-only review agent judges whether each is a SIMPLE, TRANSPARENT list of `BaseIniGraphEdit`s in the 4.x style, you fix what it finds (A/B, sweep, and a re-shoot in game of whatever the fix could move), and it runs another epoch, until one finds nothing -- **at most 10 epochs**, then stop and hand the open items over | "THE CODE REVIEW EPOCHS" below |
 | 13 | **Document it**: README tables and the Sphinx docs | "Closing out a remap" and `Tools/Misc/Diagnostics/checkModTypeTables.py` (not done until it prints `ALL FOUR AGREE WITH THE LIBRARY`), plus regenerated `core/xml` / `core.pyi` for any new class |
 
 What the order is for:
@@ -1981,6 +1983,54 @@ What the order is for:
 - **Test mods the maintainer hands you as downloaded archives** go in with `Tools/ModInstaller`
   (`<archive folder> <mods folder> <Name>` -> `<Name>1`, `<Name>2`, ...; `.zip`, `.rar`, `.7z`),
   into whichever folder they name -- then `mods ... --from` that folder drives the every-mod loop.
+
+<br>
+
+## THE CODE REVIEW EPOCHS: step 12, a review agent until one finds nothing (the maintainer's rule, 2026-12-17)
+
+**What it is for.** The 2026 refactor exists to bring back the 4.x API's SIMPLICITY and TRANSPARENCY: a fix is a short
+list of generic edits a reader can follow, and a mistake in it is found "within seconds". Read what that looked like
+before reviewing anything: `api/src/py/FixRaidenBoss2/data/IniFixBuilderData.py.txt` and `IniParseBuilderData.py.txt`
+(each character a few lines of `GIMIObjReplaceFixer(...)` / `GIMIObjParser(...)` with a list of `RegRemove`,
+`RegTexAdd`, `RegNewVals`, ...). The in-game epochs prove a fix WORKS; they cannot see whether it is written the way
+the maintainer can read and tweak. Step 12 is that check, for BOTH directions, after both in-game audits are clean
+(or handed over), so the review judges the code that actually ships.
+
+**One epoch:**
+
+1. Start a fresh, **read-only** review agent (habit 124: forbid builds, git, edits and the game in its prompt; check
+   `git status` / `git stash list` yourself afterwards). Give it the files of the pair (`data/IniFixData/<Source>/`,
+   the builder rows, any table rows added for the pair, the Python `Tools/Misc/Prototypes/<source>ListTarget.py` lists)
+   and the YARDSTICKS, not your conclusions: the two `.py.txt` files above, [`RemapFixerShape.md`](../Design/RemapFixerShape.md)'s
+   "The shape", the approved example of the pair's family (`Lynae/LynaeList.cpp` + `lynaeListTarget.py` for WuWa,
+   `keqingList.py` / `yelanList.py` for GI), and Overview's "DESIGN BEFORE CODE".
+2. It reports every finding with file and line, under these questions:
+   - Is every step a real library edit (`BaseIniGraphEdit` family) or a named decision (`GraphVarApply` /
+     `GraphVarFilter`), in ONE visible list -- or is there a hidden program: helper functions hiding a rule, raw text
+     passes over the `.ini`, hand-written `[Section]` strings, byte loops, a switch where a step should be present or
+     absent?
+   - Is every rule written out where it runs, readable in one place, with no local aliases or set-after-construction?
+   - Is the pair's file only CHOICES? Every hash, register, pass, version, colour or size typed in it is game data that
+     belongs in a versioned table (or a missing row).
+   - Does anything in the pair's own steps exist already in the API or in another pair's list (habit 53)? A rule only
+     this pair needs is a step in its file; a rule two pairs need is shared code.
+   - Is anything dead: a step, table row, field or comment nothing reads?
+   - Does the C++ list and the Python list say the same thing, step for step?
+   - Measured against the 4.x rows: what would a reader need to learn before they could change one thing (move a
+     component, drop a texture, recolour a part)? Name each obstacle.
+3. Fix what it finds. A code change is held to the same bar as any other: the static A/B (C++ against the Python list,
+   every mod by md5), the WWMI / GI sweep against the previous build, the Unit Tester, and an in-game re-shoot of
+   whatever the change could move (it is a fix change; a "refactor that moves nothing" is proved by the A/B and sweep
+   coming back identical, not argued). An API change is proposed to the maintainer first (Overview's DESIGN BEFORE
+   CODE).
+4. Run the next epoch with a NEW agent, briefed with the previous epochs' findings marked fixed or open, so it
+   re-checks them rather than re-finding them.
+
+**Clean** means an epoch found nothing new to fix. **HARD LIMIT: 10 epochs**; past it, stop and hand the open findings
+to the maintainer, as with the in-game audit. A finding the maintainer must decide (an API shape, a rule two pairs
+answer differently) is written up for them, not fixed on a guess. Record each epoch in the pair's section of this file
+(what was found, what was fixed, what is open): the GI lists' six review epochs in
+[`RemapFixerShape.md`](../Design/RemapFixerShape.md) ("review epoch 1" onwards) are the precedent.
 
 <br>
 

@@ -769,7 +769,12 @@ namespace AGRemapCore {
                                 return hasList ? std::optional<std::vector<Pair>>({{key, n.listName.at({r, kind})}}) : std::optional<std::vector<Pair>>(std::vector<Pair>{});
                             }));
                             auto step = edit(std::move(edits));
-                            (hasList ? step->onlyWith : step->onlyWithout) = {ModObj("list" + kind, r)};
+                            const std::vector<ModObj> gate{ModObj("list" + kind, r)};
+                            if (hasList) {
+                                step->onlyWith = gate;
+                            } else {
+                                step->onlyWithout = gate;
+                            }
                             steps.push_back(named("reroutes", std::move(step)));
                         }
                     }

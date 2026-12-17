@@ -125,8 +125,6 @@ namespace AGRemapCore {
         t.gameLeft = {"frontHairMask", "frontHairDiffuse", "frontHairNormal", "irisDiffuse", "eyeDiffuse", "hairRamp"};
         // her hair's masks, where the mod ships a flat one, are left to the game (Chisa's hair mask is flat itself)
         t.flatLeft = {"hairMask", "frontHairMask"};
-        // Chisa's slots whose other pass draws nothing of the mod (drawn there, her body showed as a ghost limb)
-        t.noDraw = {"component3", "component4"};
         // the blend's width on Chisa's draws -- no table yet
         t.influences = 8;
         t.targetLabels = {{"component0", "front hair"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "upper body"}, {"component4", "lower body"},

@@ -8324,7 +8324,6 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1af81e704cc7f8bd826ef3bb6bf361a673" kind="variable"><name>gameOnly</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ae8e1ddbbb14f80780617293cc721b2d0" kind="variable"><name>gameLeft</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ae58f709ac5439ac4872fb8e30474fc7c" kind="variable"><name>flatLeft</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a22764c0f2ad36048eaee215cf77727c5" kind="variable"><name>noDraw</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa12b8fe3894e5d6e5430e20c35e00f4d" kind="variable"><name>extraDownloads</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ab41642ac62c992436837f8f952f98c32" kind="variable"><name>reroutes</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa53b696d94fa243bb6fe25ebac5d8c98" kind="variable"><name>influences</name></member>

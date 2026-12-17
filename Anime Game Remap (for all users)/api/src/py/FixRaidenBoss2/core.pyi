@@ -38285,14 +38285,6 @@ class WWMIList:
         def main(self, arg0: collections.abc.Sequence[tuple[str, WWMIList.MainList]]) -> None:
             ...
         @property
-        def noDraw(self) -> list[str]:
-            """
-            List[:class:`str`]: target slots whose other pass draws nothing
-            """
-        @noDraw.setter
-        def noDraw(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-        @property
         def other(self) -> list[tuple[str, list[tuple[str, list[WWMIList.Role]]]]]:
             """
             List[Tuple[:class:`str`, List[Tuple[:class:`str`, List[:class:`WWMIList.Role`]]]]]: its lists on the slot's other passes, by pass

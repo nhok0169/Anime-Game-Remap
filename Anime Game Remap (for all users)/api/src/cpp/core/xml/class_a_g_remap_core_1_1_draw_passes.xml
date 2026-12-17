@@ -903,8 +903,9 @@ positionally, in that order. A lookup at a version answers with the newest row a
 The slot is the ``component`` (``component0``, ``component1``, ...) and the ``type`` names a pass and
 what is read of it: ``&lt;pass&gt;`` -- the vertex shaders the pass draws with, comma-separated; ``&lt;pass&gt;.ps`` -- its
 pixel shader; ``&lt;pass&gt;.tags`` -- the ``filter_index`` a fix tags each of those vertex shaders with, in the same
-order. The passes are ``main`` (``main2``, ... for a slot drawn more than once) and ``other`` (an outline, a
-second pass) :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+order; ``&lt;pass&gt;.draw`` -- ``none`` where a remapped mesh must not be drawn on that pass (the fix keeps its
+textures bound there and writes ``ib = null``). The passes are ``main`` (``main2``, ... for a slot drawn more
+than once) and ``other`` (an outline, a second pass) :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A fix gates what it binds on its target slot&apos;s passes. A game update that changes a pass&apos;s shader is a new
 row at the new version; a fix asked for an older version still reads that version&apos;s rows

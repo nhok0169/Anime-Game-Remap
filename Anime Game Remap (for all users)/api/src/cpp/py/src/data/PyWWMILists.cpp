@@ -103,7 +103,6 @@ is a list of ``(key, value)`` pairs
         .def_readwrite("gameOnly", &L::Table::gameOnly, "List[:class:`str`]: roles left to the game whatever the mod binds")
         .def_readwrite("gameLeft", &L::Table::gameLeft, "List[:class:`str`]: roles with no stand-in (the target draws its own)")
         .def_readwrite("flatLeft", &L::Table::flatLeft, "List[:class:`str`]: roles a flat file of the mod's leaves to the game")
-        .def_readwrite("noDraw", &L::Table::noDraw, "List[:class:`str`]: target slots whose other pass draws nothing")
         .def_readwrite("extraDownloads", &L::Table::extraDownloads, "List[:class:`str`]: her game textures a step reads besides the lists'")
         .def_readwrite("reroutes", &L::Table::reroutes, "List[Tuple[:class:`str`, :class:`WWMIList.Reroute`]]: the draw reroutes")
         .def_readwrite("influences", &L::Table::influences, ":class:`int`: the target's blend width (0: the mod's own) -- no table yet")

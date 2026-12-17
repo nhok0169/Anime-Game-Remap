@@ -1224,9 +1224,10 @@ namespace AGRemapCore {
             //      with the last word where its component draws -- its stand-in first where those do not cover every state
             //      (and in the game list, which runs where the mod binds only after a draw, the stand-in alone), but nothing
             //      for a role whose flat file the mod leaves to the game -- and a list running them on the passes of the slot
-            //      it goes to; a list with no line is none. An other pass that draws nothing (noDraw) is told so
+            //      it goes to; a list with no line is none. A pass the target's table says a remap does not draw on
+            //      (`<pass>.draw = none`) is told so
             steps.push_back(apply(Apply::of<L::LineRegs, L::Bindings, L::Where, L::PairSet, L::ByComponent>({"lines", "bindings", "drawnWhere", "flatLeft", "late"},
-                    [&n, &run, table](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
+                    [&n, &run, &T, TO](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
                 L::ListLines listLines;
                 for (const auto& [c, kind] : n.lists) {
                     Rows& out = listLines[{c, kind}];
@@ -1254,7 +1255,7 @@ namespace AGRemapCore {
                             }
                         }
                     }
-                    if (StringTools::startsWith(kind, "other") && contains(table.noDraw, *lookup(n.slotOf, c)) && where != nullptr) {
+                    if (kind != "" && kind != "game" && T.getDrawPass(*lookup(n.slotOf, c), kind + ".draw", TO) == std::optional<std::string>("none") && where != nullptr) {
                         out.push_back(Row::conditioned("null", std::nullopt, K::Ib));
                     }
                 }

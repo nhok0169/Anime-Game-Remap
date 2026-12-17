@@ -1441,7 +1441,7 @@ to which slot, which role lands where, reroutes, anchors, texture edits.
 
 | Game data | Table (getter on `ModType`) | Config field it fills |
 | --- | --- | --- |
-| each slot's passes, their vertex shaders and `filter_index` tags | `DrawPasses` (`main`, `main2`, `other`, ... with `.ps` / `.tags`) | `slotPasses`, `passVertexShaders`, `filterIndices`; the keys of `extraPassRegs` / `extraPassNoDraw` |
+| each slot's passes, their vertex shaders and `filter_index` tags | `DrawPasses` (`main`, `main2`, `other`, ... with `.ps` / `.tags`) | `slotPasses`, `passVertexShaders`, `filterIndices`; the keys of `extraPassRegs` / `extraPassNoDraw` (now `<pass>.draw`) |
 | what each draw binds at `ps-t0..t3` | `DrawPasses` (`main.ps-tN`) | (the lists' RabbitFX tags) |
 | where a role is bound (`<role>`, `<role>@rabbitfx`, `<role>@other`) | `TextureRegisters` | a `Shader`'s registers left empty (`registers`, `gameRoles`, `stashed`, `refRoles`: its own draw's, `Shader::component`), and `stashRegs` from its `stashed` |
 | a game shader's code and constant buffers | `GameShaders` | `Shader::ps` / `constantBuffers` (`Shader::game`, `Shader::ofGame`); a pass's own code (`Shader::passGame`) |
@@ -1558,6 +1558,14 @@ control moving one plan slot changed both identity mods). The copied game shader
 3.7's (`wwmiShaderData.py` needs a hunting-mode HLSL capture -- the material constant buffers of Lynae's and Changli's
 draws changed in 25% of their words, so their shaders were rebuilt). Checked in game on 2026-11-12, Changli's tattoo and
 feather glow and ChangliNymph's blindfold rendered right on the new build all the same.
+
+**A PAIR'S SWITCH ABOUT A TARGET PASS IS GAME DATA, AND 3.8 TURNED ONE INTO A FAULT (2026-12-17).** ChisaParfait -> Chisa
+suppressed its draw on Chisa's body `other` pass (`ib = null` in that pass's list) for a ghost limb seen at 3.7. At 3.8
+that pass is her OUTLINE, so every ChisaParfait mod on Chisa lost its dark outlines, and removing the four `ib = null`
+lines by hand brought them back with no ghost. The switch was a pair `Table` field (`noDraw`), version-blind; it is now a
+`DrawPasses` row, `<pass>.draw = none`, in Chisa's 2.8 group (which serves 3.7) and absent from her 3.8 group, so a fix to
+3.7 still suppresses the draw and a fix to 3.8 draws the outline. **On the next update, re-check every `.draw` row**: the
+in-game audit's check is the remap's outlines against the original's.
 **Lynae's five copied shaders have 3.8 rows since 2026-12-15** (`LynaeBangs` / `Hair` / `Upper` / `Lower` / `Film`, files
 `Lynae*Shader38.cpp`), so a run given no version reads her 3.8 code with her 3.8 registers -- each table's newest row is
 one version again. How they were taken, in one session, with no hand-picking of shaders: a mod-free character-menu dump

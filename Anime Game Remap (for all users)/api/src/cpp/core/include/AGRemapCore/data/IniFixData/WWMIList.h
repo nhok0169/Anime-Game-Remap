@@ -142,7 +142,6 @@ namespace AGRemapCore {
                 std::vector<std::string> gameOnly;      //!< roles left to the game whatever the mod binds
                 std::vector<std::string> gameLeft;      //!< roles with no stand-in (the target draws its own)
                 std::vector<std::string> flatLeft;      //!< roles a flat file of the mod's leaves to the game
-                std::vector<std::string> noDraw;        //!< target slots whose other pass draws nothing
                 std::vector<std::string> extraDownloads;   //!< her game textures a step reads besides the lists'
                 Ordered<Reroute> reroutes;              //!< the draw reroutes
                 int influences = 0;                     //!< the target's blend width (0: the mod's own) -- no table yet

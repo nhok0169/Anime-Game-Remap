@@ -420,7 +420,7 @@ summary counters do not mean the same thing**, so compare hashed artifacts, neve
 counts.
 
 **Whatever your task is, read [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "Working a
-feature or bug request here: the habits that pay" first.** It is over a hundred short habits (141 as of 2026-11-23), none of
+feature or bug request here: the habits that pay" first.** It is over a hundred short habits (144 as of 2026-12-17), none of
 them about the domain, all of them about how *this* codebase fails --- and the failure mode it opens with
 is the one that has cost the most time by far: **code that runs, logs success, and does nothing.**
 "The run was clean" is never evidence here. It also covers the two test trees (grep both, or you
@@ -436,6 +436,18 @@ worktrees. Keep something only if the maintainer still needs it, and give its pa
 **Never delete `AGRemapBuild\cbuild`** (the live build tree, which `Fix-Raiden-Boss\cbuild` links to), and
 unlink a junction with `cmd /c rmdir`, never with a recursive delete, which follows it into the target. See
 [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s habit 141.
+
+**AFTER A GAME UPDATE, A PAIR'S LITERAL ABOUT A GAME PASS IS A BUG WAITING; AND MEASURE BEFORE YOU OFFER A RULE
+(2026-12-17).** ChisaParfait -> Chisa lost Chisa's dark outlines at WuWa 3.8 because a version-blind pair switch
+(`noDraw`) blocked a pass that was a ghost-limb fix at 3.7 and is her OUTLINE at 3.8. It is a versioned
+`DrawPasses` row now (`<pass>.draw = none`). Grep a pair's list for any literal naming a pass, register or slot:
+each is version data. Prove such a fix on both sides (old version byte-identical, new version moving only the
+intended lines, the picture old build against new). And a fix you commit leaves the maintainer's INSTALLED mods
+on the old fix until they are re-fixed, which happens only on their word and after a backup outside `Mods`. Separately: when
+a mod needs a classification rule, measure the candidate signals on the mod BEFORE listing options, and never list
+one that reads the diffuse's colour (Sanhua7's clothing-as-skin had no signal left and is a documented limitation).
+See [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s habits 142-144 and
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "A PART THE SOURCE HAS NO MATERIAL DATA FOR".
 
 **Three of the newest habits are about not damaging other people's work, and apply before your first
 git command (2026-10-26).** The maintainer's checkout is worked on by several agent sessions at once.

@@ -8455,6 +8455,8 @@ first. Read the report's WORDS against the left column before opening any code (
 | an accessory (mask, pins, a charm) is simply ABSENT, and its draw IS re-emitted | its bones were matched one at a time and it is smeared through the body -- or it is not a placement problem at all (a floating-bone probe shows nothing ANYWHERE) | `--standIn` a far bone to test placement first; then `--anchor`; the game's per-slot `vs-cb4` is NOT what a WWMI remap skins with |
 | ONE part wearing ANOTHER part's art, on one mod, right after a hash row was filed | the mod aliases one file under every hash it knows, and the new row aimed it at a role it does not serve. The row is right and the aliasing is not | the file's own `Components-<list>` name against the ROLE's component; the guard and its three conditions are below |
 | the remap's WHOLE SKIN (and whatever shares its component) black or near-black, the clothes and face right, on one mod | a command list copied from the mod binds a texture of NO known role -- a detail / code map the target has no input for -- on a register the target reads as the DIFFUSE, after the fix's own list. `CarriedTexRegs` drops such a line now; a black that survives it is the next such register | read the remapped section in execution order; then "A CARRIED LINE OF NO KNOWN ROLE ON A REGISTER THE PLAN BINDS" |
+| a part's OUTLINES (dark contours on fingers, hems, cup edges) gone on the remap right after a game update, everything else right | a pass the pair once blocked for one version (`<pass>.draw = none`, formerly `Table::noDraw`) has become the target's OUTLINE pass, and the block still fires (ChisaParfait -> Chisa at 3.8, 2026-12-17) | the `DrawPasses` rows of the target's slots at the run's version: a `.draw` row belongs to the version whose shaders it was measured on; grep the pair's list for any literal naming a pass, register or slot -- each is version data. "A PAIR'S SWITCH ABOUT A TARGET PASS IS GAME DATA" |
+| CLOTHING the mod draws through a part that is BARE SKIN on the source shades as skin: pale and flat where large, dark red where small | the source has no material mask for that part, so the fix INVENTS a flat all-skin one for the target's slot -- right for every mod that keeps the part as skin | "A PART THE SOURCE HAS NO MATERIAL DATA FOR" below: measure before proposing a rule |
 
 Two things that were suspected and were NOT the cause, each ruled out by reading rather than by
 argument: RabbitFX (its shader patch changes no pixel without a glow map bound through its own
@@ -8468,6 +8470,35 @@ what it resolved to. `GAME (mod has none)` on a component whose textures are pla
 the tell for the file-declared-twice bug; `GAME (mod has none)` on a MASK register is the tell for the
 hue. The compiled fixer prints nothing (the maintainer asked for the GI fixers' silence), so run the
 prototype on a scratch copy when you need the table: `abWWMI.py` does, and its log keeps it.
+
+### A PART THE SOURCE HAS NO MATERIAL DATA FOR: MEASURE THE SIGNALS, THEN OFFER ONLY WHAT SURVIVES (2026-12-17)
+
+Sanhua7 -> SanhuaExorcist drew its shirt, bows, frill and shoes through Sanhua's arm skin (component 3),
+and they shaded as skin. Sanhua's own component 3 binds only a normal map (`ps-t0`) and a diffuse
+(`ps-t1`), so the fix invents a flat skin mask for SanhuaExorcist's slot. To tell skin from cloth per
+texel, a rule needs a SIGNAL, and the diffuse's colour is never one (the maintainer's rule: a beige-is-skin
+test fails on every recolour). Check these in order, ON THE MOD, before proposing anything:
+
+1. **What does the source's own draw of that part bind?** With no frame dump on disk, the download folder's
+   `<Char>TextureUsage.json` lists each component's registers and texture hashes per shader. A mask, light
+   map or code map there is the signal. Sanhua's component 3 has none.
+2. **Does the mod ship its own mask or code map for the part?** Read the files named after the component
+   (`Components-3 t=...`) and their overrides' hashes against `HashData`. Sanhua7 ships only the diffuse
+   and normal map. A texture shared by several components with no hash row (its `t=5019e88f`) may be a
+   matcap, a sphere sampled by view direction: look at it before calling it a map.
+3. **Where do its triangles sit in UV space against the source's own geometry of that part?** Rasterise the
+   identity mod's draw of the component (its `Index.buf` window, the first `R16G16_FLOAT` pair of each
+   16-byte `TexCoord.buf` vertex) and each of the mod's draw ranges, and report each range's share inside.
+   Sanhua7 repacked the atlas: its clothing sits 24-78% inside the game's skin area and its bare legs 100%,
+   so a "skin where the game's skin is" rule shades the clothes as skin anyway.
+4. **Do any other channels differ between skin and cloth?** Sanhua7's diffuse alpha is a flat 102 and its
+   normal map's medians are the same on both.
+
+If nothing survives, it is a LIMITATION, measured, and it goes into `Docs/src/remapGrading.rst` with the
+numbers that ruled each signal out (as Sanhua -> SanhuaExorcist's entry does). It is not a shader limit:
+no shader can choose without the information. Do NOT offer "split by draw": the author's draw comments
+(`; Draw Component 3 Shirt`) are not data a library rule may read, and any per-draw decision falls back
+to the diffuse's colour.
 
 ### A MOD WITH EVERY HASH STALE, AND WHAT READING THE SOURCE'S SHADER SETTLED (2026-09-21)
 

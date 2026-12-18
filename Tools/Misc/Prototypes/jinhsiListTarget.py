@@ -344,6 +344,11 @@ def makeFixer(parser, toModName, modTypeId):
     z3 = iniFile.z3Ctx
     FROM, TO = iniFile.fromVersion, iniFile.toVersion       # the run's; none given: each table's newest row
     found = parser.parseData.variables()          # what the parser decided (the fixer files its own decisions here too)
+    # a component her table draws on both sides of its faces (`main.cull = none`), and the names of the list and the CustomShader
+    # each of its draws goes through
+    twoSided = lambda c: S.getDrawPass(c, "main.cull", FROM) == "none"
+    cullName = lambda c, value, prefix: prefix + N.getRemapFixName("CullNone" + c[0].upper() + c[1:] + "_"
+                                                                   + "_".join("".join(ch if ch.isdigit() else " " for ch in value.strip()).split()), TARGET)
     # the tables at the run's versions: the skin's slots; her vertex group row onto the skin's at the mod's numbering (the
     # blend remap's) and at her newest (the blend's); whether the skin is past 256 bones
     TARGET_SLOTS = [FRB.WWMINames.SlotPrefix + str(n) for n in range(T.getComponentCount(FRB.WWMINames.SlotPrefix, TO))]
@@ -471,6 +476,18 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- the set vertex colours, where setting them changed anything: bound after the section's own lists, in every remapped section
         *([named("vertexColours", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMIColorReg, COLOUR)], runIs(AFTER_SHARED), {}, False)]
                                                        for obj in SOURCE_OBJS}], onlyWhen = "colourFixed"))] if VERTEX_COLOURS else []),
+        # ---- a component her table draws on both sides of its faces is drawn so on the target's main pass: each of its draws runs a
+        #      list that draws it there through a CustomShader with cull = none, and as it was on the slot's other passes (an
+        #      outline keeps the game's cull)
+        named("cullNone", FRB.GraphGroupEdit([{("", c): [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value, c = c: None if value.strip().lower() == "auto"
+                                                         else [(K.Run, cullName(c, value, K.CommandList))], FRB.RegAnchorAdd.Placement.Replace)]
+                                                for c in SLOTS if twoSided(c)}])),
+        named("cullNone", FRB.GraphCreate((0, "", "cullNone"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: [section
+            for c in SLOTS if twoSided(c)
+            for value in dict.fromkeys(v.strip() for v in found["draws"].get(("", c), [])) if value.lower() != "auto"
+            for section in (FRB.SectionText(z3, cullName(c, value, K.CommandList)).open(W.passGuard(T, SLOTS[c], "main", TO))
+                                .key(K.Run, cullName(c, value, K.CustomShader)).orElse().key(K.DrawIndexed, value).close().build(),
+                            FRB.SectionText(z3, cullName(c, value, K.CustomShader)).keys([(K.Cull, "none"), (K.DrawIndexed, value)]).build())])),
 
         # ---- the files: the cleaned texcoords; her game textures, wherever a list or a mod's own line binds one
         named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMITexcoordReg for obj in SOURCE_OBJS}, {"texcoord": FRB.FileAddCreate(FILE_GRAPHS[0], files = "texcoordFile")},

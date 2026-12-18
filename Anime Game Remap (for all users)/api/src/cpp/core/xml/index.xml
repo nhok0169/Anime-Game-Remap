@@ -5679,9 +5679,16 @@
     <member refid="class_a_g_remap_core_1_1_mod_type_1a95c3a825300419c25f0e08932d36e986" kind="function"><name>getTextureThumbprints</name></member>
     <member refid="class_a_g_remap_core_1_1_mod_type_1afeb0ed4c90b45434b2fa4c39308f7deb" kind="function"><name>getTextureKind</name></member>
     <member refid="class_a_g_remap_core_1_1_mod_type_1a230906fbab07d06a6aa46f8e112656f3" kind="function"><name>getTextureKinds</name></member>
+    <member refid="class_a_g_remap_core_1_1_mod_type_1a318d8ff9abc7dd43feb251615799ed6c" kind="function"><name>required</name></member>
     <member refid="class_a_g_remap_core_1_1_mod_type_1a521fa433e2e2b94c70f182c568873dc1" kind="function"><name>getHelpStr</name></member>
     <member refid="class_a_g_remap_core_1_1_mod_type_1a7efb7c18eec1a75d4724a64c6a8eef93" kind="function"><name>fixIni</name></member>
     <member refid="class_a_g_remap_core_1_1_mod_type_1ad6dab03cb8c6d73e5d22248fc8e4ed7e" kind="function"><name>getHashRanges</name></member>
+    <member refid="class_a_g_remap_core_1_1_mod_type_1a157c3cbcc590b15908739155de67036d" kind="function"><name>describeArg</name></member>
+    <member refid="class_a_g_remap_core_1_1_mod_type_1ab3edacd5dee3c53f3dc7c22bb3b718f7" kind="function"><name>describeArg</name></member>
+    <member refid="class_a_g_remap_core_1_1_mod_type_1adae5992bace20a9050ffc06a963ed069" kind="function"><name>describeArg</name></member>
+    <member refid="class_a_g_remap_core_1_1_mod_type_1a02ace751f6ee55c3f6497ad65824ab86" kind="function"><name>describeArg</name></member>
+    <member refid="class_a_g_remap_core_1_1_mod_type_1a82ba7e9ef3274a6e9c1079922ff97a99" kind="function"><name>describeArg</name></member>
+    <member refid="class_a_g_remap_core_1_1_mod_type_1aeee596df6ccb2d0677848508b8e765b0" kind="function"><name>describeArg</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_mod_type_id_data" kind="class"><name>AGRemapCore::ModTypeIdData</name>
     <member refid="class_a_g_remap_core_1_1_mod_type_id_data_1a011f421a61bd0e37a038358dfaaafabc" kind="variable"><name>gameTypeId</name></member>

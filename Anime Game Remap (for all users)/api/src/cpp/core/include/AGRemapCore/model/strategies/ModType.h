@@ -631,8 +631,9 @@ namespace AGRemapCore {
              * @brief
              @rst
              One of #drawPasses' values for a draw slot: ``<pass>`` (its vertex shaders, comma-separated),
-             ``<pass>.ps`` (its pixel shader), ``<pass>.tags`` (each vertex shader's ``filter_index``) or
-             ``<pass>.<register>`` (the texture its draw binds there) -- #getDrawPassNames, #getDrawPassShaders and
+             ``<pass>.ps`` (its pixel shader), ``<pass>.tags`` (each vertex shader's ``filter_index``),
+             ``<pass>.<register>`` (the texture its draw binds there), ``<pass>.draw`` (``none``: a remap draws nothing on
+             the pass) or ``<pass>.cull`` (``none``: the pass draws both sides of its faces) -- #getDrawPassNames, #getDrawPassShaders and
              #getDrawPassTags read the lists typed
 
              A slot's rows are read as ONE list per version: the newest version at or below the one wanted that has

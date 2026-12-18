@@ -882,12 +882,16 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "other"}, "1103e04cd33fc4bf"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "other.ps"}, "9b4b2d7158e99785"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "other.tags"}, "3381.731"},
+        // her body and skirt draw both sides of their faces (a frill's inside, the back of a bow): through a slot that culls
+        // back faces those layers are gone (in-game probe, Jinhsi7 on JinhsiBlossom, 2026-12-18)
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "main.cull"}, "none"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main"}, "900d344b25860cbd"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.ps"}, "ea94eea95757453f"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.tags"}, "3381.511"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "other"}, "dbdb95c333b4f8eb"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "other.ps"}, "e6f500bc78ede40e"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "other.tags"}, "3381.513"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.cull"}, "none"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component5", "main"}, "b8bdb2649e98400c,4f13cf6f8ba1f4a9"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component5", "main.ps"}, "5493d25f6cf013e0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component5", "main.tags"}, "3381.615,3381.615"},

@@ -14,8 +14,10 @@
 #include "AGRemapCore/data/IniFixData/WWMIList.h"
 
 #include <algorithm>
+#include <cctype>
 #include <filesystem>
 #include <functional>
+#include <set>
 
 #include "AGRemapCore/constants/IniGraphModObjKeywords.h"
 #include "AGRemapCore/constants/IniKeywords.h"
@@ -1487,6 +1489,74 @@ namespace AGRemapCore {
                 auto colours = objEdit(std::move(edits));
                 colours->onlyWhen = "colourFixed";
                 steps.push_back(named("vertexColours", std::move(colours)));
+            }
+
+            // ---- a component her table draws on both sides of its faces (`main.cull = none`) is drawn so on the target's
+            //      main pass: each of its draws runs a list that draws it there through a CustomShader with cull = none,
+            //      and as it was on the slot's other passes (an outline keeps the game's cull)
+            {
+                const auto cullName = [fixName](const std::string& c, const std::string& value, const std::string& prefix) {
+                    std::string id;
+                    bool gap = false;
+                    for (const unsigned char ch : stripped(value)) {
+                        if (!std::isdigit(ch)) {
+                            gap = true;
+                            continue;
+                        }
+                        if (gap && !id.empty()) {
+                            id += '_';
+                        }
+                        id += static_cast<char>(ch);
+                        gap = false;
+                    }
+                    return prefix + fixName("CullNone" + upperFirst(c) + "_" + id);
+                };
+                const auto twoSided = [&S, FROM](const std::string& c) {
+                    return S.getDrawPass(c, "main.cull", FROM) == std::optional<std::string>("none");
+                };
+                std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
+                for (const auto& [c, slot] : table.slots) {
+                    if (!twoSided(c)) {
+                        continue;
+                    }
+                    edits.push_back({ModObj("", c), {reg(std::make_unique<RegAnchorAdd<>>(std::vector<std::string>{K::DrawIndexed},
+                        [c = c, cullName](const std::string&, const std::string& value) -> std::optional<std::vector<Pair>> {
+                            if (StringTools::toLower(stripped(value)) == "auto") {
+                                return std::nullopt;
+                            }
+                            return std::vector<Pair>{{K::Run, cullName(c, value, K::CommandList)}};
+                        }, RegAnchorAdd<>::Placement::Replace))}});
+                }
+                auto cullDraws = objEdit(std::move(edits));
+                steps.push_back(named("cullNone", std::move(cullDraws)));
+
+                auto cullSections = std::make_unique<GraphCreate<>>(GraphId(0, "", "cullNone"), nullptr);
+                cullSections->z3 = z3;
+                cullSections->onlyWith = SOURCE_OBJS;
+                cullSections->sectionsOf = owned([z3, &T, TO, &table, &found, cullName, twoSided](std::size_t) {
+                    std::vector<std::unique_ptr<Section>> sections;
+                    const L::Draws& draws = found.found<L::Draws>("draws");
+                    std::set<std::string> made;
+                    for (const auto& [c, slot] : table.slots) {
+                        const auto drawn = draws.find(ModObj("", c));
+                        if (!twoSided(c) || drawn == draws.end()) {
+                            continue;
+                        }
+                        for (const std::string& v : drawn->second) {
+                            const std::string value = stripped(v);
+                            const std::string list = cullName(c, value, K::CommandList);
+                            if (StringTools::toLower(value) == "auto" || !made.insert(list).second) {
+                                continue;
+                            }
+                            const std::string shader = cullName(c, value, K::CustomShader);
+                            sections.push_back(SectionText(*z3, list).open(WWMIFixer::passGuard(T, slot, "main", TO))
+                                .key(K::Run, shader).orElse().key(K::DrawIndexed, value).close().build());
+                            sections.push_back(SectionText(*z3, shader).keys({{K::Cull, "none"}, {K::DrawIndexed, value}}).build());
+                        }
+                    }
+                    return sections;
+                });
+                steps.push_back(named("cullNone", std::move(cullSections)));
             }
 
             // ---- the files: the cleaned texcoords; her game textures and the textures the fix makes, wherever a list or a

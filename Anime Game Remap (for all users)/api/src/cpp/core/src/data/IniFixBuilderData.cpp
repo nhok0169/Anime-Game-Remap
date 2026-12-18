@@ -366,7 +366,7 @@ namespace AGRemapCore {
 
                 // ===== Miyabi -> MiyabiBlossom (2026-10-27), the first ZZZ pair =====
                 // One fixer per target COMPONENT, keyed by that component's own mod type, all built by
-                // makeZZMIFixer from data/IniFixData/Miyabi/MiyabiFixer.cpp's config.
+                // the shared ZZMIList over her table (data/IniFixData/Miyabi/MiyabiList.cpp).
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Miyabi),
                   "3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossomDress)}, IniFixBuilderFuncs::miyabiBlossomDress3_2()},
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::Miyabi),

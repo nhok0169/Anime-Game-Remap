@@ -1271,6 +1271,28 @@ JinhsiList
 
 :raw-html:`<br />`
 
+ZZMIList
+========
+
+.. attributetable:: FixRaidenBoss2.ZZMIList
+
+.. autoclass:: FixRaidenBoss2.ZZMIList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+MiyabiList
+==========
+
+.. attributetable:: FixRaidenBoss2.MiyabiList
+
+.. autoclass:: FixRaidenBoss2.MiyabiList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 WWMISectionClassifier
 =====================
 

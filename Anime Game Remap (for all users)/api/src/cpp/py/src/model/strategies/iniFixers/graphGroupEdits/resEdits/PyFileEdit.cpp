@@ -171,18 +171,28 @@ bytes: :class:`bytes`
 makeBytes: Optional[Callable[[], :class:`bytes`]]
     The contents computed when the file is written, in place of ``bytes`` -- eg. a buffer made from files
     the run downloads first. **Default**: ``None``
+
+appendFiles: List[:class:`str`]
+    Files, relative to the ``.ini`` file, whose bytes are appended after the contents when the file is written --
+    eg. a buffer padded with empty entries and then the buffers the run downloads. **Default**: ``[]``
     )doc")
         .def(py::init([](std::vector<std::pair<std::string, std::string>> keys, std::string file, const py::bytes &bytes,
-                         const py::object &makeBytes) {
+                         const py::object &makeBytes, std::vector<std::string> appendFiles) {
                  FileAdd::File result;
                  result.keys = std::move(keys);
                  result.file = std::move(file);
                  result.bytes = toBytes(bytes);
                  result.makeBytes = toMakeBytes(makeBytes);
+                 result.appendFiles = std::move(appendFiles);
                  return result;
              }),
              py::arg("keys") = std::vector<std::pair<std::string, std::string>>{}, py::arg("file") = "",
-             py::arg("bytes") = py::bytes(), py::arg("makeBytes") = py::none())
+             py::arg("bytes") = py::bytes(), py::arg("makeBytes") = py::none(),
+             py::arg("appendFiles") = std::vector<std::string>{})
+        .def_readwrite("appendFiles", &FileAdd::File::appendFiles, py::doc(R"doc(
+List[:class:`str`]: Files, relative to the ``.ini`` file, whose bytes are appended after the contents when the file is
+written
+        )doc"))
         .def_readwrite("keys", &FileAdd::File::keys, py::doc(R"doc(
 List[Tuple[:class:`str`, :class:`str`]]: The `section`_'s keys before its ``filename =``
         )doc"))

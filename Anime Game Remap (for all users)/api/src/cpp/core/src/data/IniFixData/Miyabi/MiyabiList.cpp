@@ -1,0 +1,101 @@
+// ##### Credits
+
+// ===== Anime Game Remap (AG Remap) =====
+// Authors: Albert Gold#2696, NK#1321
+//
+// if you used it to remap your mods pls give credit for "Albert Gold#2696" and "Nhok0169"
+// Special Thanks:
+//   nguen#2011 (for support)
+//   SilentNightSound#7430 (for internal knowdege so wrote the blendCorrection code)
+//   HazrateGolabi#1364 (for being awesome, and improving the code)
+
+// ##### EndCredits
+
+#include "AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h"
+#include "AGRemapCore/data/IniFixBuilderData.h"
+#include "AGRemapCore/data/IniParseBuilderData.h"
+
+
+namespace AGRemapCore {
+    ZZMIList::Table MiyabiList::table() {
+        ZZMIList::Table t;
+        t.source = ModTypeId::Miyabi;
+        t.target = ModTypeId::MiyabiBlossom;
+
+        // each of her components onto the skin's: her Body is the skin's Dress, her Legs its Body
+        t.routes = {{"Body", "Dress"}, {"Legs", "Body"}, {"Hair", "Hair"}, {"HairShadow", "HairShadow"}};
+
+        // a Body mesh the mod draws from the Legs slot goes back to the Body's: the two characters order their slots
+        // differently, so a mesh both draw shows the other slot's copy on the skin (MiyabiBlossom's Dress palette sits ~4 cm
+        // off its Body's)
+        t.cross = {{"Body", "Legs"}};
+
+        // THE BAND EDIT: a light map band picks a tint pair out of the draw's ps-cb3, and the skin's Dress table puts its SKIN
+        // tone on band 0, where hers is a cool blue (her navy hakama rendered salmon): each band onto the skin's Dress band of
+        // the nearest tints. The Legs keep their own (moving them by the same rule greyed Miyabi8's dress in game)
+        t.bandMoves = {{"Body", {{0, 179}, {77, 179}, {128, 0}, {255, 179}}}};
+
+        // the texture roles each component carries, by hash type. The sword's textures differ per outfit and its ibs do not:
+        // its recolours are carried, never defaulted
+        const std::vector<ZZMIList::Texture> outfit = {{"tex_a_diffuse", "diffuse"}, {"tex_a_lightmap", "lightmap"}, {"tex_a_materialmap", "materialmap"}};
+        std::vector<ZZMIList::Texture> body = outfit;
+        body.push_back({"tex_weapon_diffuse", "weapondiffuse", false});
+        body.push_back({"tex_weapon_lightmap", "weaponlightmap", false});
+        body.push_back({"tex_weapon_materialmap", "weaponmaterialmap", false});
+        t.textures = {{"Body", body}, {"Legs", outfit}, {"Hair", {}}, {"HairShadow", {}}};
+
+        // ---- game data with NO TABLE YET: each is a proposed row of a versioned table
+        // IndexData / IndexCountData: each component's draw slots -- (source first index, target first index, target index count)
+        t.slots = {{"Body", {{"a", {"0", "0", 24567}}}}, {"Legs", {{"a", {"0", "0", 56682}}}},
+                   {"Hair", {{"a", {"0", "0", 14916}}, {"b", {"15132", "14916", 6702}}}}, {"HairShadow", {{"a", {"0", "0", 6702}}}}};
+        t.texcoordStrides = {{"Body", {24, 20}}, {"Legs", {20, 20}}, {"Hair", {20, 20}}, {"HairShadow", {24, 24}}};
+        // TextureRegisters: each role's register on the main shader
+        t.roleRegs = {{"diffuse", "ps-t3"}, {"lightmap", "ps-t5"}, {"materialmap", "ps-t6"}, {"normalmap", "ps-t4"}};
+        // DrawPasses + filter_index: the main and outline pixel shaders of her (and the skin's) Body, Legs and Hair draws
+        t.passes = {{"MainPS", "a24c103adbe204f1", "51840.1"}, {"OutlinePS", "a9f95d035488717a", "51840.2"}};
+        // HashData / VertexCountData / IndexCountData: her clasp plate and gold charms, drawn by her base outfit only
+        t.extras = {{"Hair", {{"HairAccessory1", "ef64351c", 72, 240}, {"HairAccessory2", "4b465238", 96, 144}}}};
+        // her own Legs material table, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3,
+        // and no texture edit switches it on (the maintainer's choice, 2026-10-27). Rows 29, 30, 97, 102, 105, 120, 124 and 127
+        // change between sessions and scenes and are pinned at their character-menu values -- an update risk
+        t.frozen = {{"Legs", {{"ps-cb3", {{"51840.1", "LegsMainCb3"}, {"51840.2", "LegsOutlineCb3"}}}}}};
+        // each file's hash row's version folder, once these files have rows
+        t.downloads = {"ZZZ", "Miyabi", "3_2"};
+        return t;
+    }
+
+
+    IniParseBuilder::Factory MiyabiList::parser() {
+        return ZZMIList::parser(table());
+    }
+
+
+    IniFixBuilder::Factory MiyabiList::fixer() {
+        return ZZMIList::fixer(table());
+    }
+
+
+    IniParseBuilder::Factory IniParseBuilderFuncs::miyabi3_2() {
+        return MiyabiList::parser();
+    }
+
+
+    IniFixBuilder::Factory IniFixBuilderFuncs::miyabiBlossomDress3_2() {
+        return MiyabiList::fixer();
+    }
+
+
+    IniFixBuilder::Factory IniFixBuilderFuncs::miyabiBlossomBody3_2() {
+        return MiyabiList::fixer();
+    }
+
+
+    IniFixBuilder::Factory IniFixBuilderFuncs::miyabiBlossomHair3_2() {
+        return MiyabiList::fixer();
+    }
+
+
+    IniFixBuilder::Factory IniFixBuilderFuncs::miyabiBlossomHairShadow3_2() {
+        return MiyabiList::fixer();
+    }
+}

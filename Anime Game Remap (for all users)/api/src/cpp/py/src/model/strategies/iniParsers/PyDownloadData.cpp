@@ -124,6 +124,27 @@ Returns
 List[Tuple[:class:`str`, :class:`str`]]
     The `KVPs`_
                     )doc"))
+        .def_static("perIniName", &Tools::perIniName, py::arg("modName"), py::arg("thing"), py::arg("iniFile"), py::doc(R"doc(
+``<modName><RemapDL><thing><.ini stem>`` -- the name of a file a fix writes for ONE ``.ini`` file: two ``.ini`` files in
+one folder writing the same name would have an undo of one delete the other's. The stem keeps letters, digits, ``_``
+and every non-ASCII character (a stem in another script must not collapse to nothing)
+
+Parameters
+----------
+modName: :class:`str`
+    The mod the fix is for, eg. ``"MiyabiBlossomDress"``
+
+thing: :class:`str`
+    What the file holds, eg. ``"Diffuse"``
+
+iniFile: :class:`str`
+    The ``.ini`` file's path
+
+Returns
+-------
+:class:`str`
+    The file name, without an extension
+                    )doc"))
         .def_static("fixedFileName", &Tools::fixedFileName, py::arg("prefix"), py::arg("kind"), py::arg("ext"), py::doc(R"doc(
 The name a download is saved under: ``<prefix><kind><RemapDL><ext>`` -- eg. ``"AmberBlendRemapDL.buf"``
 

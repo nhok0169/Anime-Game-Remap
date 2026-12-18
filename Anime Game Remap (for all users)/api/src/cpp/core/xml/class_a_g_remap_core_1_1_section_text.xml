@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="107" column="23" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="107" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="113" column="23" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="113" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_section_text_1aab22d11ff20d76ef4fd2a07a1ec0d6a4" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="108" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="108" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="114" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="114" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_section_text_1a937276f76e7b599a1a057c745bd2ca42" prot="private" static="no" mutable="no">
         <type>std::string</type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="109" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="109" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="115" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="115" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_section_text_1a00473beaf8094bb0e7fedb2c3f97ad6e" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template_part" kindref="compound">IfTemplatePart</ref> &gt; &gt;</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="110" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="110" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="116" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="116" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_section_text_1a3c80e1a0a8a71e2457fe086481cadac1" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -73,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="111" column="17" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="111" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="117" column="17" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="117" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -206,6 +206,24 @@
         </inbodydescription>
         <location file="include/AGRemapCore/model/IniSectionText.h" line="67" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="67" bodyend="70"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1a0151eac0862828beef009071df1cef57" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_section_text_1a726847307f8b2dae85f2d761c5b24d28" kindref="member">SectionText</ref> &amp;</type>
+        <definition>SectionText &amp; AGRemapCore::SectionText::orElseIf</definition>
+        <argsstring>(const std::string &amp;predicate)</argsstring>
+        <name>orElseIf</name>
+        <qualifiedname>AGRemapCore::SectionText::orElseIf</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>predicate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="73" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="73" bodyend="76"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1aa8ba71c613d14b8a5133f74230e70c50" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_section_text_1a726847307f8b2dae85f2d761c5b24d28" kindref="member">SectionText</ref> &amp;</type>
         <definition>SectionText &amp; AGRemapCore::SectionText::prefix</definition>
@@ -222,7 +240,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="74" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="74" bodyend="77"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="80" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="80" bodyend="83"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1ad59ad608e8aa0dd9e4e3ffe9314e5f8c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_section_text_1a726847307f8b2dae85f2d761c5b24d28" kindref="member">SectionText</ref> &amp;</type>
@@ -236,7 +254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="79" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="79" bodyend="86"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="85" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="85" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1a9e2a0cb6f17e7cbff0caf7f8d992f7de" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_if_template" kindref="compound">IfTemplate</ref>&lt; std::string, std::string &gt; &gt;</type>
@@ -250,7 +268,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="89" column="29" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="89" bodyend="99"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="95" column="29" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="95" bodyend="105"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1afc60841656a5fabaf4922f57a0275210" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string</type>
@@ -264,7 +282,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="102" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="102" bodyend="104"/>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="108" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="108" bodyend="110"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -294,7 +312,7 @@ part of a fix is edited through, and once as text of its own
         <link refid="class_a_g_remap_core_1_1_z3_context"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/IniSectionText.h" line="43" column="5" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="43" bodyend="112"/>
+    <location file="include/AGRemapCore/model/IniSectionText.h" line="43" column="5" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="43" bodyend="118"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_section_text_1a9e2a0cb6f17e7cbff0caf7f8d992f7de" prot="public" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>build</name></member>
       <member refid="class_a_g_remap_core_1_1_section_text_1ad59ad608e8aa0dd9e4e3ffe9314e5f8c" prot="public" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>close</name></member>
@@ -305,6 +323,7 @@ part of a fix is edited through, and once as text of its own
       <member refid="class_a_g_remap_core_1_1_section_text_1a3744a7480755e3a0b9bdc5695f46dce8" prot="public" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>open</name></member>
       <member refid="class_a_g_remap_core_1_1_section_text_1ac25be2b0df362b8b74fb0f5da1246665" prot="public" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>operator=</name></member>
       <member refid="class_a_g_remap_core_1_1_section_text_1a1f083657c80797aba4464bda7f2d1186" prot="public" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>orElse</name></member>
+      <member refid="class_a_g_remap_core_1_1_section_text_1a0151eac0862828beef009071df1cef57" prot="public" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>orElseIf</name></member>
       <member refid="class_a_g_remap_core_1_1_section_text_1a00473beaf8094bb0e7fedb2c3f97ad6e" prot="private" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>parts_</name></member>
       <member refid="class_a_g_remap_core_1_1_section_text_1aa8ba71c613d14b8a5133f74230e70c50" prot="public" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>prefix</name></member>
       <member refid="class_a_g_remap_core_1_1_section_text_1a937276f76e7b599a1a057c745bd2ca42" prot="private" virt="non-virtual"><scope>AGRemapCore::SectionText</scope><name>prefix_</name></member>

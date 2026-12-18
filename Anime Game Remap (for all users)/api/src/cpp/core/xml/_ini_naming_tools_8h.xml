@@ -8,25 +8,29 @@
     <includes local="no">utility</includes>
     <includes local="no">vector</includes>
     <includes refid="_ini_keywords_8h" local="yes">AGRemapCore/constants/IniKeywords.h</includes>
-    <includedby refid="_w_w_m_i_texture_facts_8h" local="yes">include/AGRemapCore/data/WWMITextureFacts.h</includedby>
     <includedby refid="_position_edit_8h" local="yes">include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/PositionEdit.h</includedby>
     <includedby refid="_remap_service_8cpp" local="yes">src/RemapService.cpp</includedby>
-    <includedby refid="_g_i_m_i_char_fixer_8cpp" local="yes">src/data/IniFixData/GIMICharFixer.cpp</includedby>
-    <includedby refid="_g_i_m_i_component_fixer_8cpp" local="yes">src/data/IniFixData/GIMIComponentFixer.cpp</includedby>
+    <includedby refid="_changli_steps_8cpp" local="yes">src/data/IniFixData/Changli/ChangliSteps.cpp</includedby>
+    <includedby refid="_chisa_parfait_list_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</includedby>
+    <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
+    <includedby refid="_g_i_m_i_fixer_8cpp" local="yes">src/data/IniFixData/GIMIFixer.cpp</includedby>
+    <includedby refid="_g_i_m_i_steps_8cpp" local="yes">src/data/IniFixData/GIMISteps.cpp</includedby>
+    <includedby refid="_lynae_list_8cpp" local="yes">src/data/IniFixData/Lynae/LynaeList.cpp</includedby>
+    <includedby refid="_lynae_peppermint_list_8cpp" local="yes">src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp</includedby>
     <includedby refid="_raiden_fixer_8cpp" local="yes">src/data/IniFixData/Raiden/RaidenFixer.cpp</includedby>
     <includedby refid="_template_fixer_8cpp" local="yes">src/data/IniFixData/TemplateFixer.cpp</includedby>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
+    <includedby refid="_tex_reg_layout_8cpp" local="yes">src/data/IniFixData/TexRegLayout.cpp</includedby>
+    <includedby refid="_w_w_m_i_list_8cpp" local="yes">src/data/IniFixData/WWMIList.cpp</includedby>
     <includedby refid="_w_w_m_i_sections_8cpp" local="yes">src/data/IniFixData/WWMISections.cpp</includedby>
-    <includedby refid="_z_z_m_i_fixer_8cpp" local="yes">src/data/IniFixData/ZZMIFixer.cpp</includedby>
-    <includedby refid="_g_i_m_i_char_parser_8cpp" local="yes">src/data/IniParseData/GIMICharParser.cpp</includedby>
-    <includedby refid="_g_i_m_i_template_parser_8cpp" local="yes">src/data/IniParseData/GIMITemplateParser.cpp</includedby>
+    <includedby refid="_z_z_m_i_list_8cpp" local="yes">src/data/IniFixData/ZZMIList.cpp</includedby>
+    <includedby refid="_g_i_m_i_classic_parser_8cpp" local="yes">src/data/IniParseData/GIMIClassicParser.cpp</includedby>
     <includedby refid="_template_parser_8cpp" local="yes">src/data/IniParseData/TemplateParser.cpp</includedby>
-    <includedby refid="_w_w_m_i_parser_8cpp" local="yes">src/data/IniParseData/WWMIParser.cpp</includedby>
     <includedby refid="_ini_naming_tools_8cpp" local="yes">src/model/IniNamingTools.cpp</includedby>
     <includedby refid="_g_i_m_i_api_normalizer_8cpp" local="yes">src/model/files/GIMIApiNormalizer.cpp</includedby>
     <includedby refid="_ini_file_8cpp" local="yes">src/model/files/IniFile.cpp</includedby>
     <includedby refid="_ini_parse_data_8cpp" local="yes">src/model/strategies/iniParsers/IniParseData.cpp</includedby>
     <includedby refid="_ini_parse_data_role_files_8cpp" local="yes">src/model/strategies/iniParsers/IniParseDataRoleFiles.cpp</includedby>
+    <includedby refid="_w_w_m_i_section_classifier_8cpp" local="yes">src/model/strategies/iniParsers/WWMISectionClassifier.cpp</includedby>
     <incdepgraph>
       <node id="7">
         <label>AGRemapCore/constants/IniKeywords.h</label>
@@ -34,6 +38,8 @@
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -72,26 +78,10 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="37">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliFixer.h</label>
-        <link refid="_changli_fixer_8h"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="39">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliTattooShader.h</label>
-        <link refid="_changli_tattoo_shader_8h"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="40" relation="include">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliTextures.h</label>
-        <link refid="_changli_textures_8h"/>
-        <childnode refid="4" relation="include">
+      <node id="1">
+        <label>include/AGRemapCore/model/IniNamingTools.h</label>
+        <link refid="_ini_naming_tools_8h"/>
+        <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
@@ -99,770 +89,140 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-      </node>
-      <node id="41">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h</label>
-        <link refid="_changli_upper_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
-      </node>
-      <node id="43">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphFixer.h</label>
-        <link refid="_changli_nymph_fixer_8h"/>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="44">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h</label>
-        <link refid="_changli_nymph_shawl_shader_8h"/>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="46">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h</label>
-        <link refid="_changli_nymph_sheer_shader_8h"/>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-      </node>
-      <node id="8">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphTextures.h</label>
-        <link refid="_changli_nymph_textures_8h"/>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
-      </node>
-      <node id="48">
-        <label>include/AGRemapCore/data/IniFixData/Chisa/ChisaFixer.h</label>
-        <link refid="_chisa_fixer_8h"/>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="12">
-        <label>include/AGRemapCore/data/IniFixData/Chisa/ChisaTextures.h</label>
-        <link refid="_chisa_textures_8h"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
-      </node>
-      <node id="49">
-        <label>include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitFixer.h</label>
-        <link refid="_chisa_parfait_fixer_8h"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitTextures.h</label>
-        <link refid="_chisa_parfait_textures_8h"/>
         <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-      </node>
-      <node id="50">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h</label>
-        <link refid="_lynae_bangs_shader_8h"/>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-      </node>
-      <node id="52">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</label>
-        <link refid="_lynae_film_shader_8h"/>
-        <childnode refid="53" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="54" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-      </node>
-      <node id="55">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFixer.h</label>
-        <link refid="_lynae_fixer_8h"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="56">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h</label>
-        <link refid="_lynae_hair_shader_8h"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-      </node>
-      <node id="58">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h</label>
-        <link refid="_lynae_lower_shader_8h"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-      </node>
-      <node id="60">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeSkinCodes.h</label>
-        <link refid="_lynae_skin_codes_8h"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="20">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeTextures.h</label>
-        <link refid="_lynae_textures_8h"/>
         <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="62">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h</label>
-        <link refid="_lynae_upper_shader_8h"/>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
-        </childnode>
-      </node>
-      <node id="64">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.h</label>
-        <link refid="_lynae_peppermint_fixer_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="65">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h</label>
-        <link refid="_lynae_peppermint_lower_shader_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="66" relation="include">
-        </childnode>
-      </node>
-      <node id="67">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h</label>
-        <link refid="_lynae_peppermint_sheer_coat_shader_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
-      </node>
-      <node id="69">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h</label>
-        <link refid="_lynae_peppermint_sheer_shader_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="70" relation="include">
-        </childnode>
-      </node>
-      <node id="71">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h</label>
-        <link refid="_lynae_peppermint_solid_shader_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="72" relation="include">
-        </childnode>
-      </node>
-      <node id="24">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.h</label>
-        <link refid="_lynae_peppermint_textures_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="73">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.h</label>
-        <link refid="_lynae_peppermint_upper_shader_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-      </node>
-      <node id="75">
-        <label>include/AGRemapCore/data/IniFixData/Sanhua/SanhuaFixer.h</label>
-        <link refid="_sanhua_fixer_8h"/>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="28">
-        <label>include/AGRemapCore/data/IniFixData/Sanhua/SanhuaTextures.h</label>
-        <link refid="_sanhua_textures_8h"/>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="76">
-        <label>include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistFixer.h</label>
-        <link refid="_sanhua_exorcist_fixer_8h"/>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="32">
-        <label>include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.h</label>
-        <link refid="_sanhua_exorcist_textures_8h"/>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="36">
-        <label>include/AGRemapCore/data/IniFixData/WWMIFixer.h</label>
-        <link refid="_w_w_m_i_fixer_8h"/>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-        <childnode refid="65" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
-        </childnode>
-        <childnode refid="69" relation="include">
-        </childnode>
-        <childnode refid="71" relation="include">
-        </childnode>
-        <childnode refid="73" relation="include">
-        </childnode>
-        <childnode refid="75" relation="include">
-        </childnode>
-        <childnode refid="76" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
-        </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
-        </childnode>
-      </node>
-      <node id="79">
-        <label>include/AGRemapCore/data/IniParseData/Changli/ChangliParser.h</label>
-        <link refid="_changli_parser_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="81">
-        <label>include/AGRemapCore/data/IniParseData/ChangliNymph/ChangliNymphParser.h</label>
-        <link refid="_changli_nymph_parser_8h"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="82">
-        <label>include/AGRemapCore/data/IniParseData/Chisa/ChisaParser.h</label>
-        <link refid="_chisa_parser_8h"/>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="83">
-        <label>include/AGRemapCore/data/IniParseData/ChisaParfait/ChisaParfaitParser.h</label>
-        <link refid="_chisa_parfait_parser_8h"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="84">
-        <label>include/AGRemapCore/data/IniParseData/Lynae/LynaeParser.h</label>
-        <link refid="_lynae_parser_8h"/>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="85">
-        <label>include/AGRemapCore/data/IniParseData/LynaePeppermint/LynaePeppermintParser.h</label>
-        <link refid="_lynae_peppermint_parser_8h"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="86">
-        <label>include/AGRemapCore/data/IniParseData/Sanhua/SanhuaParser.h</label>
-        <link refid="_sanhua_parser_8h"/>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="87">
-        <label>include/AGRemapCore/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.h</label>
-        <link refid="_sanhua_exorcist_parser_8h"/>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-      </node>
-      <node id="78">
-        <label>include/AGRemapCore/data/IniParseData/WWMIParser.h</label>
-        <link refid="_w_w_m_i_parser_8h"/>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-        <childnode refid="81" relation="include">
-        </childnode>
-        <childnode refid="82" relation="include">
-        </childnode>
-        <childnode refid="83" relation="include">
-        </childnode>
-        <childnode refid="84" relation="include">
-        </childnode>
-        <childnode refid="85" relation="include">
-        </childnode>
-        <childnode refid="86" relation="include">
-        </childnode>
-        <childnode refid="87" relation="include">
-        </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="88" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
       </node>
       <node id="2">
-        <label>include/AGRemapCore/data/WWMITextureFacts.h</label>
-        <link refid="_w_w_m_i_texture_facts_8h"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="1">
-        <label>include/AGRemapCore/model/IniNamingTools.h</label>
-        <link refid="_ini_naming_tools_8h"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="89" relation="include">
-        </childnode>
-        <childnode refid="91" relation="include">
-        </childnode>
-        <childnode refid="90" relation="include">
-        </childnode>
-        <childnode refid="92" relation="include">
-        </childnode>
-        <childnode refid="93" relation="include">
-        </childnode>
-        <childnode refid="94" relation="include">
-        </childnode>
-        <childnode refid="95" relation="include">
-        </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="96" relation="include">
-        </childnode>
-        <childnode refid="97" relation="include">
-        </childnode>
-        <childnode refid="98" relation="include">
-        </childnode>
-        <childnode refid="99" relation="include">
-        </childnode>
-        <childnode refid="100" relation="include">
-        </childnode>
-        <childnode refid="101" relation="include">
-        </childnode>
-        <childnode refid="88" relation="include">
-        </childnode>
-        <childnode refid="102" relation="include">
-        </childnode>
-        <childnode refid="103" relation="include">
-        </childnode>
-        <childnode refid="104" relation="include">
-        </childnode>
-        <childnode refid="105" relation="include">
-        </childnode>
-        <childnode refid="106" relation="include">
-        </childnode>
-      </node>
-      <node id="89">
         <label>include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/PositionEdit.h</label>
         <link refid="_position_edit_8h"/>
-        <childnode refid="90" relation="include">
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="91">
+      <node id="5">
         <label>src/RemapService.cpp</label>
         <link refid="_remap_service_8cpp"/>
       </node>
+      <node id="6">
+        <label>src/data/IniFixData/Changli/ChangliSteps.cpp</label>
+        <link refid="_changli_steps_8cpp"/>
+      </node>
+      <node id="7">
+        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</label>
+        <link refid="_chisa_parfait_list_8cpp"/>
+      </node>
+      <node id="3">
+        <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
+        <link refid="_g_i_m_i_classic_fixer_8cpp"/>
+      </node>
+      <node id="8">
+        <label>src/data/IniFixData/GIMIFixer.cpp</label>
+        <link refid="_g_i_m_i_fixer_8cpp"/>
+      </node>
       <node id="4">
-        <label>src/data/IniFixData/Changli/ChangliFixer.cpp</label>
-        <link refid="_changli_fixer_8cpp"/>
-      </node>
-      <node id="40">
-        <label>src/data/IniFixData/Changli/ChangliTattooShader.cpp</label>
-        <link refid="_changli_tattoo_shader_8cpp"/>
-      </node>
-      <node id="5">
-        <label>src/data/IniFixData/Changli/ChangliTextures.cpp</label>
-        <link refid="_changli_textures_8cpp"/>
-      </node>
-      <node id="42">
-        <label>src/data/IniFixData/Changli/ChangliUpperShader.cpp</label>
-        <link refid="_changli_upper_shader_8cpp"/>
+        <label>src/data/IniFixData/GIMISteps.cpp</label>
+        <link refid="_g_i_m_i_steps_8cpp"/>
       </node>
       <node id="9">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphFixer.cpp</label>
-        <link refid="_changli_nymph_fixer_8cpp"/>
-      </node>
-      <node id="45">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp</label>
-        <link refid="_changli_nymph_shawl_shader_8cpp"/>
-      </node>
-      <node id="47">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp</label>
-        <link refid="_changli_nymph_sheer_shader_8cpp"/>
+        <label>src/data/IniFixData/Lynae/LynaeList.cpp</label>
+        <link refid="_lynae_list_8cpp"/>
       </node>
       <node id="10">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp</label>
-        <link refid="_changli_nymph_textures_8cpp"/>
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp</label>
+        <link refid="_lynae_peppermint_list_8cpp"/>
       </node>
-      <node id="13">
-        <label>src/data/IniFixData/Chisa/ChisaFixer.cpp</label>
-        <link refid="_chisa_fixer_8cpp"/>
-      </node>
-      <node id="14">
-        <label>src/data/IniFixData/Chisa/ChisaTextures.cpp</label>
-        <link refid="_chisa_textures_8cpp"/>
-      </node>
-      <node id="17">
-        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</label>
-        <link refid="_chisa_parfait_fixer_8cpp"/>
-      </node>
-      <node id="18">
-        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp</label>
-        <link refid="_chisa_parfait_textures_8cpp"/>
-      </node>
-      <node id="90">
-        <label>src/data/IniFixData/GIMICharFixer.cpp</label>
-        <link refid="_g_i_m_i_char_fixer_8cpp"/>
-      </node>
-      <node id="92">
-        <label>src/data/IniFixData/GIMIComponentFixer.cpp</label>
-        <link refid="_g_i_m_i_component_fixer_8cpp"/>
-      </node>
-      <node id="93">
-        <label>src/data/IniFixData/GIMIMergeFixer.cpp</label>
-        <link refid="_g_i_m_i_merge_fixer_8cpp"/>
-      </node>
-      <node id="51">
-        <label>src/data/IniFixData/Lynae/LynaeBangsShader.cpp</label>
-        <link refid="_lynae_bangs_shader_8cpp"/>
-      </node>
-      <node id="53">
-        <label>src/data/IniFixData/Lynae/LynaeFilmShader.cpp</label>
-        <link refid="_lynae_film_shader_8cpp"/>
-      </node>
-      <node id="21">
-        <label>src/data/IniFixData/Lynae/LynaeFixer.cpp</label>
-        <link refid="_lynae_fixer_8cpp"/>
-      </node>
-      <node id="57">
-        <label>src/data/IniFixData/Lynae/LynaeHairShader.cpp</label>
-        <link refid="_lynae_hair_shader_8cpp"/>
-      </node>
-      <node id="59">
-        <label>src/data/IniFixData/Lynae/LynaeLowerShader.cpp</label>
-        <link refid="_lynae_lower_shader_8cpp"/>
-      </node>
-      <node id="54">
-        <label>src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp</label>
-        <link refid="_lynae_props_film_flags_8cpp"/>
-      </node>
-      <node id="61">
-        <label>src/data/IniFixData/Lynae/LynaeSkinCodes.cpp</label>
-        <link refid="_lynae_skin_codes_8cpp"/>
-      </node>
-      <node id="22">
-        <label>src/data/IniFixData/Lynae/LynaeTextures.cpp</label>
-        <link refid="_lynae_textures_8cpp"/>
-      </node>
-      <node id="63">
-        <label>src/data/IniFixData/Lynae/LynaeUpperShader.cpp</label>
-        <link refid="_lynae_upper_shader_8cpp"/>
-      </node>
-      <node id="25">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.cpp</label>
-        <link refid="_lynae_peppermint_fixer_8cpp"/>
-      </node>
-      <node id="66">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp</label>
-        <link refid="_lynae_peppermint_lower_shader_8cpp"/>
-      </node>
-      <node id="68">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp</label>
-        <link refid="_lynae_peppermint_sheer_coat_shader_8cpp"/>
-      </node>
-      <node id="70">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp</label>
-        <link refid="_lynae_peppermint_sheer_shader_8cpp"/>
-      </node>
-      <node id="72">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp</label>
-        <link refid="_lynae_peppermint_solid_shader_8cpp"/>
-      </node>
-      <node id="26">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.cpp</label>
-        <link refid="_lynae_peppermint_textures_8cpp"/>
-      </node>
-      <node id="74">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp</label>
-        <link refid="_lynae_peppermint_upper_shader_8cpp"/>
-      </node>
-      <node id="94">
+      <node id="11">
         <label>src/data/IniFixData/Raiden/RaidenFixer.cpp</label>
         <link refid="_raiden_fixer_8cpp"/>
       </node>
-      <node id="29">
-        <label>src/data/IniFixData/Sanhua/SanhuaFixer.cpp</label>
-        <link refid="_sanhua_fixer_8cpp"/>
-      </node>
-      <node id="30">
-        <label>src/data/IniFixData/Sanhua/SanhuaTextures.cpp</label>
-        <link refid="_sanhua_textures_8cpp"/>
-      </node>
-      <node id="33">
-        <label>src/data/IniFixData/SanhuaExorcist/SanhuaExorcistFixer.cpp</label>
-        <link refid="_sanhua_exorcist_fixer_8cpp"/>
-      </node>
-      <node id="34">
-        <label>src/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.cpp</label>
-        <link refid="_sanhua_exorcist_textures_8cpp"/>
-      </node>
-      <node id="95">
+      <node id="12">
         <label>src/data/IniFixData/TemplateFixer.cpp</label>
         <link refid="_template_fixer_8cpp"/>
       </node>
-      <node id="77">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
+      <node id="13">
+        <label>src/data/IniFixData/TexRegLayout.cpp</label>
+        <link refid="_tex_reg_layout_8cpp"/>
       </node>
-      <node id="38">
-        <label>src/data/IniFixData/WWMIFixerConfigs.cpp</label>
-        <link refid="_w_w_m_i_fixer_configs_8cpp"/>
+      <node id="14">
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
       </node>
-      <node id="96">
+      <node id="15">
         <label>src/data/IniFixData/WWMISections.cpp</label>
         <link refid="_w_w_m_i_sections_8cpp"/>
       </node>
-      <node id="97">
-        <label>src/data/IniFixData/ZZMIFixer.cpp</label>
-        <link refid="_z_z_m_i_fixer_8cpp"/>
+      <node id="16">
+        <label>src/data/IniFixData/ZZMIList.cpp</label>
+        <link refid="_z_z_m_i_list_8cpp"/>
       </node>
-      <node id="6">
-        <label>src/data/IniParseData/Changli/ChangliParser.cpp</label>
-        <link refid="_changli_parser_8cpp"/>
+      <node id="17">
+        <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
+        <link refid="_g_i_m_i_classic_parser_8cpp"/>
       </node>
-      <node id="11">
-        <label>src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp</label>
-        <link refid="_changli_nymph_parser_8cpp"/>
-      </node>
-      <node id="15">
-        <label>src/data/IniParseData/Chisa/ChisaParser.cpp</label>
-        <link refid="_chisa_parser_8cpp"/>
-      </node>
-      <node id="19">
-        <label>src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp</label>
-        <link refid="_chisa_parfait_parser_8cpp"/>
-      </node>
-      <node id="98">
-        <label>src/data/IniParseData/GIMICharParser.cpp</label>
-        <link refid="_g_i_m_i_char_parser_8cpp"/>
-      </node>
-      <node id="99">
-        <label>src/data/IniParseData/GIMIComponentParser.cpp</label>
-        <link refid="_g_i_m_i_component_parser_8cpp"/>
-      </node>
-      <node id="100">
-        <label>src/data/IniParseData/GIMITemplateParser.cpp</label>
-        <link refid="_g_i_m_i_template_parser_8cpp"/>
-      </node>
-      <node id="23">
-        <label>src/data/IniParseData/Lynae/LynaeParser.cpp</label>
-        <link refid="_lynae_parser_8cpp"/>
-      </node>
-      <node id="27">
-        <label>src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp</label>
-        <link refid="_lynae_peppermint_parser_8cpp"/>
-      </node>
-      <node id="31">
-        <label>src/data/IniParseData/Sanhua/SanhuaParser.cpp</label>
-        <link refid="_sanhua_parser_8cpp"/>
-      </node>
-      <node id="35">
-        <label>src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp</label>
-        <link refid="_sanhua_exorcist_parser_8cpp"/>
-      </node>
-      <node id="101">
+      <node id="18">
         <label>src/data/IniParseData/TemplateParser.cpp</label>
         <link refid="_template_parser_8cpp"/>
       </node>
-      <node id="88">
-        <label>src/data/IniParseData/WWMIParser.cpp</label>
-        <link refid="_w_w_m_i_parser_8cpp"/>
-      </node>
-      <node id="80">
-        <label>src/data/IniParseData/WWMIParserConfigs.cpp</label>
-        <link refid="_w_w_m_i_parser_configs_8cpp"/>
-      </node>
-      <node id="7">
-        <label>src/data/WWMITextureFacts.cpp</label>
-        <link refid="_w_w_m_i_texture_facts_8cpp"/>
-      </node>
-      <node id="102">
+      <node id="19">
         <label>src/model/IniNamingTools.cpp</label>
         <link refid="_ini_naming_tools_8cpp"/>
       </node>
-      <node id="103">
+      <node id="20">
         <label>src/model/files/GIMIApiNormalizer.cpp</label>
         <link refid="_g_i_m_i_api_normalizer_8cpp"/>
       </node>
-      <node id="104">
+      <node id="21">
         <label>src/model/files/IniFile.cpp</label>
         <link refid="_ini_file_8cpp"/>
       </node>
-      <node id="105">
+      <node id="22">
         <label>src/model/strategies/iniParsers/IniParseData.cpp</label>
         <link refid="_ini_parse_data_8cpp"/>
       </node>
-      <node id="106">
+      <node id="23">
         <label>src/model/strategies/iniParsers/IniParseDataRoleFiles.cpp</label>
         <link refid="_ini_parse_data_role_files_8cpp"/>
+      </node>
+      <node id="24">
+        <label>src/model/strategies/iniParsers/WWMISectionClassifier.cpp</label>
+        <link refid="_w_w_m_i_section_classifier_8cpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="class_a_g_remap_core_1_1_ini_naming_tools" prot="public">AGRemapCore::IniNamingTools</innerclass>
@@ -934,50 +294,52 @@
 <codeline lineno="249"><highlight class="normal"></highlight></codeline>
 <codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a1666a2fea3b23fd9152b183f35d989ea" kindref="member">getRemapFixName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="267"><highlight class="normal"></highlight></codeline>
-<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a8a28396934641f5623bc111a605962be" kindref="member">getRemapTexName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="276"><highlight class="normal"></highlight></codeline>
-<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1addcd8772dea94117b822f72ac3fe58df" kindref="member">getRemapDLName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="285"><highlight class="normal"></highlight></codeline>
-<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a108d390e88b1b63998b69cc4b860c486" kindref="member">getRemapFixResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="294"><highlight class="normal"></highlight></codeline>
-<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1af62ce378b6f1aa01430532f909e95065" kindref="member">getRemapTexResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="303"><highlight class="normal"></highlight></codeline>
-<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a8bd0cbb83048671c0b23ef6a23bac95c" kindref="member">variantSuffixStart</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name);</highlight></codeline>
-<codeline lineno="318"><highlight class="normal"></highlight></codeline>
-<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a532b39b951ab6fb5ed08168174710fc5" kindref="member">getRemapDLResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="327"><highlight class="normal"></highlight></codeline>
-<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1ab5e6362112956160f3be47252dab2c51" kindref="member">getRemapBlendResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="336"><highlight class="normal"></highlight></codeline>
-<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a4faf9e1703534a8bd2f192aaee0140b7" kindref="member">getRemapPositionResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="345"><highlight class="normal"></highlight></codeline>
-<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a345bbe82e6cd90098a74c03a83e133b3" kindref="member">getFixedFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">,<sp/>std::optional&lt;std::string&gt;<sp/>fileExt<sp/>=<sp/>std::nullopt);</highlight></codeline>
-<codeline lineno="363"><highlight class="normal"></highlight></codeline>
-<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a25f78e59e20be5115a22591de0f10ecf" kindref="member">getFixedElementFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>elementName,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">,<sp/>std::optional&lt;std::string&gt;<sp/>fileExt<sp/>=<sp/>std::nullopt);</highlight></codeline>
-<codeline lineno="383"><highlight class="normal"></highlight></codeline>
-<codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1af96e449686a1fb13fa62a308400b78d4" kindref="member">getFixedBlendFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>blendFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="393"><highlight class="normal"></highlight></codeline>
-<codeline lineno="402"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a9917b5d1411cf40fc23ee04550ebfded" kindref="member">getFixedPositionFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>positionFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="403"><highlight class="normal"></highlight></codeline>
-<codeline lineno="420"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a21bcb16680ad475099472ff0b47f3ccb" kindref="member">getFixedTexFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>texFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="421"><highlight class="normal"></highlight></codeline>
-<codeline lineno="431"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a085a3c3f880a75b713f311411100f57b" kindref="member">getTextureOverrideRemapFix</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>component,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>obj,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="432"><highlight class="normal"></highlight></codeline>
-<codeline lineno="448"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a3fc1b7f115ed6ff06bc2c9f9f48eac2a" kindref="member">isDisabled</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name);</highlight></codeline>
-<codeline lineno="449"><highlight class="normal"></highlight></codeline>
-<codeline lineno="465"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a53a9514f94ba2e8f9ff718637514ed08" kindref="member">isRemapCopyFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>file);</highlight></codeline>
-<codeline lineno="466"><highlight class="normal"></highlight></codeline>
-<codeline lineno="481"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a7144695ad50e5ae3758e2baadc8e0478" kindref="member">getRegTag</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>reg);</highlight></codeline>
-<codeline lineno="482"><highlight class="normal"></highlight></codeline>
-<codeline lineno="502"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a24e1210ce2efc8bca4cf88459482c3ef" kindref="member">getObjRemapFixName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName,</highlight></codeline>
-<codeline lineno="503"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::pair&lt;std::string,<sp/>std::string&gt;&amp;<sp/>objName,</highlight></codeline>
-<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::pair&lt;std::string,<sp/>std::string&gt;&amp;<sp/>newObjName);</highlight></codeline>
-<codeline lineno="505"><highlight class="normal"></highlight></codeline>
-<codeline lineno="538"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a5f8e707eafe85670f1204fbec0505c99" kindref="member">looksRemapped</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>sectionName,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>modNames,</highlight></codeline>
-<codeline lineno="539"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>remapKeyword<sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_ini_keywords_1a2deec4c399bc094b325907613b493568" kindref="member">IniKeywords::Remap</ref>);</highlight></codeline>
-<codeline lineno="540"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="541"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="542"><highlight class="normal"></highlight></codeline>
-<codeline lineno="543"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a6da29d528c0a6260913708eb27a8e541" kindref="member">getRunOrderName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>fixed);</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a8a28396934641f5623bc111a605962be" kindref="member">getRemapTexName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"></highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1addcd8772dea94117b822f72ac3fe58df" kindref="member">getRemapDLName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"></highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a108d390e88b1b63998b69cc4b860c486" kindref="member">getRemapFixResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1af62ce378b6f1aa01430532f909e95065" kindref="member">getRemapTexResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"></highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a8bd0cbb83048671c0b23ef6a23bac95c" kindref="member">variantSuffixStart</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name);</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"></highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a532b39b951ab6fb5ed08168174710fc5" kindref="member">getRemapDLResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"></highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1ab5e6362112956160f3be47252dab2c51" kindref="member">getRemapBlendResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"></highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a4faf9e1703534a8bd2f192aaee0140b7" kindref="member">getRemapPositionResourceName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="364"><highlight class="normal"></highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a345bbe82e6cd90098a74c03a83e133b3" kindref="member">getFixedFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">,<sp/>std::optional&lt;std::string&gt;<sp/>fileExt<sp/>=<sp/>std::nullopt);</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"></highlight></codeline>
+<codeline lineno="401"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a25f78e59e20be5115a22591de0f10ecf" kindref="member">getFixedElementFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>file,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>elementName,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">,<sp/>std::optional&lt;std::string&gt;<sp/>fileExt<sp/>=<sp/>std::nullopt);</highlight></codeline>
+<codeline lineno="402"><highlight class="normal"></highlight></codeline>
+<codeline lineno="411"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1af96e449686a1fb13fa62a308400b78d4" kindref="member">getFixedBlendFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>blendFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="412"><highlight class="normal"></highlight></codeline>
+<codeline lineno="421"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a9917b5d1411cf40fc23ee04550ebfded" kindref="member">getFixedPositionFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>positionFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="422"><highlight class="normal"></highlight></codeline>
+<codeline lineno="439"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a21bcb16680ad475099472ff0b47f3ccb" kindref="member">getFixedTexFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>texFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="440"><highlight class="normal"></highlight></codeline>
+<codeline lineno="450"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a085a3c3f880a75b713f311411100f57b" kindref="member">getTextureOverrideRemapFix</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>component,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>obj,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="451"><highlight class="normal"></highlight></codeline>
+<codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a3fc1b7f115ed6ff06bc2c9f9f48eac2a" kindref="member">isDisabled</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name);</highlight></codeline>
+<codeline lineno="468"><highlight class="normal"></highlight></codeline>
+<codeline lineno="484"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a53a9514f94ba2e8f9ff718637514ed08" kindref="member">isRemapCopyFile</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>file);</highlight></codeline>
+<codeline lineno="485"><highlight class="normal"></highlight></codeline>
+<codeline lineno="500"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a7144695ad50e5ae3758e2baadc8e0478" kindref="member">getRegTag</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>reg);</highlight></codeline>
+<codeline lineno="501"><highlight class="normal"></highlight></codeline>
+<codeline lineno="521"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a24e1210ce2efc8bca4cf88459482c3ef" kindref="member">getObjRemapFixName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>modName,</highlight></codeline>
+<codeline lineno="522"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::pair&lt;std::string,<sp/>std::string&gt;&amp;<sp/>objName,</highlight></codeline>
+<codeline lineno="523"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::pair&lt;std::string,<sp/>std::string&gt;&amp;<sp/>newObjName);</highlight></codeline>
+<codeline lineno="524"><highlight class="normal"></highlight></codeline>
+<codeline lineno="557"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a5f8e707eafe85670f1204fbec0505c99" kindref="member">looksRemapped</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>sectionName,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;&amp;<sp/>modNames,</highlight></codeline>
+<codeline lineno="558"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>remapKeyword<sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_ini_keywords_1a2deec4c399bc094b325907613b493568" kindref="member">IniKeywords::Remap</ref>);</highlight></codeline>
+<codeline lineno="559"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="560"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="561"><highlight class="normal"></highlight></codeline>
+<codeline lineno="562"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/model/IniNamingTools.h"/>
   </compounddef>

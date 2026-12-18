@@ -15,11 +15,14 @@
 #define AGRemapCore_FileAddEdit_TPP
 
 #include <functional>
+#include <string>
 #include <utility>
 #include <vector>
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h"
+#include "AGRemapCore/model/files/BinaryFile.h"
+#include "AGRemapCore/tools/files/FileService.h"
 
 #include "FileAddEdit.h"
 
@@ -98,6 +101,17 @@ namespace AGRemapCore {
 
             auto resource = std::make_unique<RemapFileAddResource>(ctx.iniFolder(), srcPath, entry.second.bytes, resType);
             resource->makeBytes = entry.second.makeBytes;
+            if (!entry.second.appendFiles.empty()) {
+                resource->makeBytes = [start = entry.second.bytes, make = entry.second.makeBytes, folder = ctx.iniFolder(),
+                                       files = entry.second.appendFiles]() {
+                    std::vector<std::uint8_t> bytes = make ? make() : start;
+                    for (const std::string& file : files) {
+                        const ByteVec read = BinaryFile(FileService::absPathOfRelPath(file, folder)).read();
+                        bytes.insert(bytes.end(), read.begin(), read.end());
+                    }
+                    return bytes;
+                };
+            }
             resource->logger = ctx.logger();
             ctx.storeResource(fileKey, std::move(resource));
             return;

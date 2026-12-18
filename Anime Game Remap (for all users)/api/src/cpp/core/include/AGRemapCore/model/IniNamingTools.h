@@ -268,6 +268,25 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             A fixed name that keeps 3DMigoto's run order: 3DMigoto runs the `sections`_ of one hash and first index in
+             NAME order, and a fixed name that appends its tag to the `section`_'s name (``<name><tag>``) can reorder
+             them -- ``LegsA<tag>`` sorts after ``LegsA2<tag>``. For a ``TextureOverride`` `section`_ the tag goes right
+             after ``TextureOverride`` instead; any other name is returned as fixed :raw-html:`<br />` :raw-html:`<br />`
+
+             Example: ``getRunOrderName("TextureOverrideLegsA", "TextureOverrideLegsAMiyabiBlossomRemapFix")`` ->
+             ``"TextureOverrideMiyabiBlossomRemapFixLegsA"``
+             @endrst
+             *
+             * @param name The `section`_'s name
+             * @param fixed Its fixed name, which starts with 'name' (eg. from #getRemapFixName)
+             *
+             * @return The fixed name, in the run order of 'name'
+             */
+            static std::string getRunOrderName(const std::string& name, const std::string& fixed);
+
+            /**
+             * @brief
+             @rst
              Changes a `section`_ name to have the keyword 'RemapTex' to identify that the `section`_
              is created by this fix -- see #getRemapFixName for examples of the same shape
              @endrst

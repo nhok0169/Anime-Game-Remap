@@ -70,10 +70,9 @@
     <innerclass refid="class_a_g_remap_core_1_1_cache" prot="public">AGRemapCore::Cache</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_cached_file_stats" prot="public">AGRemapCore::CachedFileStats</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_call_graph" prot="public">AGRemapCore::CallGraph</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_changli_fixer" prot="public">AGRemapCore::ChangliFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_changli_nymph_fixer" prot="public">AGRemapCore::ChangliNymphFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_changli_nymph_parser" prot="public">AGRemapCore::ChangliNymphParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_changli_parser" prot="public">AGRemapCore::ChangliParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_changli_list" prot="public">AGRemapCore::ChangliList</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_changli_nymph_list" prot="public">AGRemapCore::ChangliNymphList</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_changli_steps" prot="public">AGRemapCore::ChangliSteps</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_channel_map_filter" prot="public">AGRemapCore::ChannelMapFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_charlotte_fixer" prot="public">AGRemapCore::CharlotteFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_charlotte_hurlock_fixer" prot="public">AGRemapCore::CharlotteHurlockFixer</innerclass>
@@ -81,10 +80,8 @@
     <innerclass refid="class_a_g_remap_core_1_1_charlotte_parser" prot="public">AGRemapCore::CharlotteParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_cherry_hu_tao_fixer" prot="public">AGRemapCore::CherryHuTaoFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_cherry_hu_tao_parser" prot="public">AGRemapCore::CherryHuTaoParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_chisa_fixer" prot="public">AGRemapCore::ChisaFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_chisa_parfait_fixer" prot="public">AGRemapCore::ChisaParfaitFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_chisa_parfait_parser" prot="public">AGRemapCore::ChisaParfaitParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_chisa_parser" prot="public">AGRemapCore::ChisaParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_chisa_list" prot="public">AGRemapCore::ChisaList</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_chisa_parfait_list" prot="public">AGRemapCore::ChisaParfaitList</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_citlali_fixer" prot="public">AGRemapCore::CitlaliFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_citlali_parser" prot="public">AGRemapCore::CitlaliParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_citlali_whisperof_stars_fixer" prot="public">AGRemapCore::CitlaliWhisperofStarsFixer</innerclass>
@@ -125,6 +122,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_fischl_highness_fixer" prot="public">AGRemapCore::FischlHighnessFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_fischl_highness_parser" prot="public">AGRemapCore::FischlHighnessParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_fischl_parser" prot="public">AGRemapCore::FischlParser</innerclass>
+    <innerclass refid="struct_a_g_remap_core_1_1_game_shader_code" prot="public">AGRemapCore::GameShaderCode</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_shaders" prot="public">AGRemapCore::GameShaders</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_type" prot="public">AGRemapCore::GameType</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_game_type_id_tools" prot="public">AGRemapCore::GameTypeIdTools</innerclass>
@@ -261,6 +259,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_jean_sea_fixer" prot="public">AGRemapCore::JeanSeaFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_jean_sea_parser" prot="public">AGRemapCore::JeanSeaParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_jean_shading" prot="public">AGRemapCore::JeanShading</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_jinhsi_list" prot="public">AGRemapCore::JinhsiList</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_kaeya_fixer" prot="public">AGRemapCore::KaeyaFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_kaeya_parser" prot="public">AGRemapCore::KaeyaParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_kaeya_sailwind_fixer" prot="public">AGRemapCore::KaeyaSailwindFixer</innerclass>
@@ -291,16 +290,14 @@
     <innerclass refid="class_a_g_remap_core_1_1_lumine_heaven_fixer" prot="public">AGRemapCore::LumineHeavenFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lumine_heaven_parser" prot="public">AGRemapCore::LumineHeavenParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_lumine_parser" prot="public">AGRemapCore::LumineParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_lynae_fixer" prot="public">AGRemapCore::LynaeFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_lynae_parser" prot="public">AGRemapCore::LynaeParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_lynae_peppermint_fixer" prot="public">AGRemapCore::LynaePeppermintFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_lynae_peppermint_parser" prot="public">AGRemapCore::LynaePeppermintParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_lynae_list" prot="public">AGRemapCore::LynaeList</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_lynae_peppermint_list" prot="public">AGRemapCore::LynaePeppermintList</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_material_band_remap_filter" prot="public">AGRemapCore::MaterialBandRemapFilter</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_material_codes" prot="public">AGRemapCore::MaterialCodes</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_material_colours" prot="public">AGRemapCore::MaterialColours</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_migoto_fixer" prot="public">AGRemapCore::MigotoFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_migoto_parser" prot="public">AGRemapCore::MigotoParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_miyabi_parser" prot="public">AGRemapCore::MiyabiParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_miyabi_list" prot="public">AGRemapCore::MiyabiList</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_mod_assets" prot="public">AGRemapCore::ModAssets</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_mod_data_assets" prot="public">AGRemapCore::ModDataAssets</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_mod_dict_assets" prot="public">AGRemapCore::ModDictAssets</innerclass>
@@ -386,10 +383,8 @@
     <innerclass refid="class_a_g_remap_core_1_1_rosaria_fixer" prot="public">AGRemapCore::RosariaFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_rosaria_parser" prot="public">AGRemapCore::RosariaParser</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_row" prot="public">AGRemapCore::Row</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_sanhua_exorcist_fixer" prot="public">AGRemapCore::SanhuaExorcistFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_sanhua_exorcist_parser" prot="public">AGRemapCore::SanhuaExorcistParser</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_sanhua_fixer" prot="public">AGRemapCore::SanhuaFixer</innerclass>
-    <innerclass refid="class_a_g_remap_core_1_1_sanhua_parser" prot="public">AGRemapCore::SanhuaParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_sanhua_exorcist_list" prot="public">AGRemapCore::SanhuaExorcistList</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_sanhua_list" prot="public">AGRemapCore::SanhuaList</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_section_iter_data" prot="public">AGRemapCore::SectionIterData</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_section_iter_query_data" prot="public">AGRemapCore::SectionIterQueryData</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_section_text" prot="public">AGRemapCore::SectionText</innerclass>
@@ -464,15 +459,14 @@
     <innerclass refid="class_a_g_remap_core_1_1_v_g_split_group_resource" prot="public">AGRemapCore::VGSplitGroupResource</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_blend" prot="public">AGRemapCore::WWMIBlend</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_builder" prot="public">AGRemapCore::WWMIBuilder</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config" prot="public">AGRemapCore::WWMIFixerConfig</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_fix_factory" prot="public">AGRemapCore::WWMIFixFactory</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_fixer" prot="public">AGRemapCore::WWMIFixer</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_list" prot="public">AGRemapCore::WWMIList</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_names" prot="public">AGRemapCore::WWMINames</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_parse_factory" prot="public">AGRemapCore::WWMIParseFactory</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_parse_objs" prot="public">AGRemapCore::WWMIParseObjs</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_parser_config" prot="public">AGRemapCore::WWMIParserConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_parser" prot="public">AGRemapCore::WWMIParser</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_section_classifier" prot="public">AGRemapCore::WWMISectionClassifier</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_sections" prot="public">AGRemapCore::WWMISections</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_w_w_m_i_shape_keys" prot="public">AGRemapCore::WWMIShapeKeys</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" prot="public">AGRemapCore::WWMITextureFacts</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_xiangling_cheer_fixer" prot="public">AGRemapCore::XianglingCheerFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_xiangling_cheer_parser" prot="public">AGRemapCore::XianglingCheerParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_xiangling_fixer" prot="public">AGRemapCore::XianglingFixer</innerclass>
@@ -493,11 +487,10 @@
     <innerclass refid="class_a_g_remap_core_1_1_z3_if_pred_generator" prot="public">AGRemapCore::Z3IfPredGenerator</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_z3_predicate" prot="public">AGRemapCore::Z3Predicate</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_z_z_m_i_builder" prot="public">AGRemapCore::ZZMIBuilder</innerclass>
-    <innerclass refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config" prot="public">AGRemapCore::ZZMIFixerConfig</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_z_z_m_i_list" prot="public">AGRemapCore::ZZMIList</innerclass>
     <innernamespace refid="namespace_a_g_remap_core_1_1_data">AGRemapCore::Data</innernamespace>
     <innernamespace refid="namespace_a_g_remap_core_1_1detail">AGRemapCore::detail</innernamespace>
     <innernamespace refid="namespace_a_g_remap_core_1_1sqrt__detail">AGRemapCore::sqrt_detail</innernamespace>
-    <innernamespace refid="namespace_a_g_remap_core_1_1_z_z_m_i_mod_objs">AGRemapCore::ZZMIModObjs</innernamespace>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="namespace_a_g_remap_core_1ad2ffe451d58071792dc814afbcf37082" prot="public" static="no" strong="yes">
         <type></type>
@@ -699,6 +692,17 @@ The line marks a read that happens when the walk is over, in the states the line
 </verbatim> </para>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1acc63cb9c9fc023b2717268ccbe2c58a1a72ef2b9b6965d078e3c7f95487a82d1c" prot="public">
+          <name>Skip</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><verbatim>embed:rst 
+The line stops the game&apos;s own draw, as a ``handling = skip`` does: in the states the line runs in, the read at the
+end of the walk (an :cpp:enumerator:`LineUse::AtEnd` line&apos;s, and the one ``endIfUnused`` makes) does not happen
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -709,7 +713,7 @@ before it is read
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/LineUse.h" line="27" column="5" bodyfile="include/AGRemapCore/constants/LineUse.h" bodystart="27" bodyend="46"/>
+        <location file="include/AGRemapCore/constants/LineUse.h" line="27" column="5" bodyfile="include/AGRemapCore/constants/LineUse.h" bodystart="27" bodyend="55"/>
       </memberdef>
       <memberdef kind="enum" id="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" prot="public" static="no" strong="yes">
         <type></type>
@@ -1667,6 +1671,32 @@ each with its own buffers and hashes, which is why both she and her skin have co
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa903910915c151491a20bab14a78f4ce7" prot="public">
+          <name>Jinhsi</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><verbatim>embed:rst 
+Jinhsi from WuWa (Wuthering Waves), a WWMI mod type (WWMI-Assets&apos; ``Jinshi``) -- see
+:cpp:enumerator:`Sanhua` for what a WWMI mod type is
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa066f4223a75577b5e5a57b310311072f" prot="public">
+          <name>JinhsiBlossom</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><verbatim>embed:rst 
+Jinhsi&apos;s Peach Blossom skin from WuWa (WWMI-Assets&apos; ``JinshiSkin1``) -- see :cpp:enumerator:`Jinhsi`
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Her mesh has three generations a mod may carry: ``493ff3b9`` (2.1, component 3 seven bones
+and 6999 indices narrower), ``35f167aa`` (2.2) and ``8a382bf1`` (2.3 on). Her merged skeleton
+passes 256 bones (308), so a mod of hers carries WWMI&apos;s blend remap
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1676,7 +1706,7 @@ The names of the different types of mods this fix will fix from or fix to
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/ModTypeId.h" line="36" column="5" bodyfile="include/AGRemapCore/constants/ModTypeId.h" bodystart="36" bodyend="680"/>
+        <location file="include/AGRemapCore/constants/ModTypeId.h" line="36" column="5" bodyfile="include/AGRemapCore/constants/ModTypeId.h" bodystart="36" bodyend="702"/>
       </memberdef>
       <memberdef kind="enum" id="namespace_a_g_remap_core_1a579ef99bbb6290bdffba39f8ad9a274e" prot="public" static="no" strong="yes">
         <type></type>
@@ -1825,6 +1855,23 @@ the textures it depends on
 </verbatim> </para>
           </detaileddescription>
         </enumvalue>
+        <enumvalue id="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106ae8d41c3f5e85c94ded9c6ac426a16f53" prot="public">
+          <name>FillMissingElse</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+<para><verbatim>embed:rst 
+Like :cpp:enumerator:`FillMissing`, after first giving an ``else`` to every ``if`` chain that has none and
+sets the register in one of its branches -- so the path through none of the branches gets the register too
+:raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The mode for a default that holds only where the `section`_&apos;s own bindings do not: a merged master whose
+variant has no copy of a component (``if $swapvar == 0 ... endif``, no ``else``) gets the default in that
+variant alone. A cover cannot do it -- it puts the register at the top of the root, under no condition, where
+a :cpp:class:`ResGroupCollect` sees it beside every branch&apos;s own binding
+</verbatim> </para>
+          </detaileddescription>
+        </enumvalue>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -1834,7 +1881,7 @@ Different modes for handling :cpp:class:`IfContentPart`\s with missing registers
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/RegFillMissingMode.h" line="26" column="5" bodyfile="include/AGRemapCore/constants/RegFillMissingMode.h" bodystart="26" bodyend="61"/>
+        <location file="include/AGRemapCore/constants/RegFillMissingMode.h" line="26" column="5" bodyfile="include/AGRemapCore/constants/RegFillMissingMode.h" bodystart="26" bodyend="76"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
@@ -2125,41 +2172,11 @@ in an :cpp:class:`OrderedMultiMapAdapter`
         </inbodydescription>
         <location file="src/model/strategies/iniClassifiers/IniClassifier.cpp" line="43" column="30" bodyfile="src/model/strategies/iniClassifiers/IniClassifier.cpp" bodystart="43" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="namespace_a_g_remap_core_1a4908d10de7b92fb5e25e54e5af38f3b9" prot="public" static="no" mutable="no">
-        <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
-        <definition>const std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::ZZMIModObjs::HashKinds</definition>
-        <argsstring></argsstring>
-        <name>HashKinds</name>
-        <qualifiedname>AGRemapCore::HashKinds</qualifiedname>
-        <briefdescription>
-<para>The hash types that name a component&apos;s graphs, and the object each sorts into. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/ZZMIFixer.cpp" line="106" column="9" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="37" bodyend="39"/>
-      </memberdef>
-      <memberdef kind="variable" id="namespace_a_g_remap_core_1a4908d10de7b92fb5e25e54e5af38f3b9" prot="public" static="no" mutable="no">
-        <type>const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
-        <definition>const std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::ZZMIModObjs::HashKinds</definition>
-        <argsstring></argsstring>
-        <name>HashKinds</name>
-        <qualifiedname>AGRemapCore::HashKinds</qualifiedname>
-        <briefdescription>
-<para>The hash types that name a component&apos;s graphs, and the object each sorts into. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/ZZMIParser.cpp" line="46" column="9" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="37" bodyend="39"/>
-      </memberdef>
     </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a56b039db9715d30bacb142ce9f481559" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::changliTattooShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a015431d7ee07b6bf1351c794eef64b9a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::changliTattooShader</definition>
         <argsstring>()</argsstring>
         <name>changliTattooShader</name>
         <qualifiedname>AGRemapCore::changliTattooShader</qualifiedname>
@@ -2180,33 +2197,11 @@ reads the glow texture at ``ps-t0`` and two game textures at ``ps-t1`` / ``ps-t2
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Changli/ChangliTattooShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/Changli/ChangliTattooShader.cpp" bodystart="25" bodyend="54" declfile="include/AGRemapCore/data/IniFixData/Changli/ChangliTattooShader.h" declline="37" declcolumn="29"/>
+        <location file="src/data/IniFixData/Changli/ChangliTattooShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Changli/ChangliTattooShader.cpp" bodystart="25" bodyend="54" declfile="include/AGRemapCore/data/IniFixData/Changli/ChangliTattooShader.h" declline="37" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a6271ab9cbf6269a4f61a14aeefaeb6a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::changliTextureFacts</definition>
-        <argsstring>()</argsstring>
-        <name>changliTextureFacts</name>
-        <qualifiedname>AGRemapCore::changliTextureFacts</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-What Changli&apos;s own textures look like -- the hashes the game binds each under (WWMI-Assets&apos; and the
-live ones the game binds at its highest texture quality), which role each register binds per
-component, and where her game textures are downloaded from :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Hers, not the remap&apos;s: the parser reads them to work out what a mod&apos;s files are, whichever skin
-the mod is being fixed onto
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/Changli/ChangliTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Changli/ChangliTextures.cpp" bodystart="19" bodyend="148" declfile="include/AGRemapCore/data/IniFixData/Changli/ChangliTextures.h" declline="34" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a29490600fa741856ad37cc0b1755a852" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::changliUpperShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a11a7a544bb1a1d672ac5089c00cef782" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::changliUpperShader</definition>
         <argsstring>()</argsstring>
         <name>changliUpperShader</name>
         <qualifiedname>AGRemapCore::changliUpperShader</qualifiedname>
@@ -2228,11 +2223,11 @@ reads the mod&apos;s normal map, mask, diffuse and detail map at ``ps-t0`` .. ``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Changli/ChangliUpperShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/Changli/ChangliUpperShader.cpp" bodystart="25" bodyend="106" declfile="include/AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h" declline="38" declcolumn="29"/>
+        <location file="src/data/IniFixData/Changli/ChangliUpperShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Changli/ChangliUpperShader.cpp" bodystart="25" bodyend="106" declfile="include/AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h" declline="38" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1afe73961df8ef5db38793637d06155b50" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::changliNymphShawlShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a869f87605a1a109de96925dce4ffa4f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::changliNymphShawlShader</definition>
         <argsstring>()</argsstring>
         <name>changliNymphShawlShader</name>
         <qualifiedname>AGRemapCore::changliNymphShawlShader</qualifiedname>
@@ -2252,11 +2247,11 @@ coat slot&apos;s vertex shader it runs on
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp" bodystart="25" bodyend="87" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h" declline="36" declcolumn="29"/>
+        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp" bodystart="25" bodyend="87" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h" declline="36" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a3ec419ae4ecbb5e75d8c95d3b120eedd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::changliNymphSheerShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a473d722ac80faf1e8061ddea91be8fab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::changliNymphSheerShader</definition>
         <argsstring>()</argsstring>
         <name>changliNymphSheerShader</name>
         <qualifiedname>AGRemapCore::changliNymphSheerShader</qualifiedname>
@@ -2278,77 +2273,11 @@ passes no colour
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp" bodystart="25" bodyend="87" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h" declline="38" declcolumn="29"/>
+        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp" bodystart="25" bodyend="87" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h" declline="38" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a6dfd990d66521ff77ae245a6a0ae39a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::changliNymphTextureFacts</definition>
-        <argsstring>()</argsstring>
-        <name>changliNymphTextureFacts</name>
-        <qualifiedname>AGRemapCore::changliNymphTextureFacts</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-What ChangliNymph&apos;s (Changli&apos;s Laurel Nymph skin&apos;s) own textures look like -- the hashes the game binds each under (WWMI-Assets&apos; and the
-live ones the game binds at its highest texture quality), which role each register binds per
-component, and where her game textures are downloaded from :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Hers, not the remap&apos;s: the parser reads them to work out what a mod&apos;s files are, whichever skin
-the mod is being fixed onto
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" line="20" column="22" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp" bodystart="20" bodyend="123" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphTextures.h" declline="34" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1af9d959b1e6776f8f06ff2455c63126f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::chisaTextureFacts</definition>
-        <argsstring>()</argsstring>
-        <name>chisaTextureFacts</name>
-        <qualifiedname>AGRemapCore::chisaTextureFacts</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-What Chisa&apos;s own textures look like -- the hash the game binds each under, and which role each
-register binds per component :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Hers, not the remap&apos;s: the same facts identify a Chisa mod&apos;s textures whichever skin it is being
-fixed onto, so they belong to the character. The PARSER reads them to work out what a mod&apos;s
-files are; the fixer reads them until it stops needing to
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/Chisa/ChisaTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Chisa/ChisaTextures.cpp" bodystart="19" bodyend="116" declfile="include/AGRemapCore/data/IniFixData/Chisa/ChisaTextures.h" declline="34" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a66ac73a4903d46330b30894074995498" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::chisaParfaitTextureFacts</definition>
-        <argsstring>()</argsstring>
-        <name>chisaParfaitTextureFacts</name>
-        <qualifiedname>AGRemapCore::chisaParfaitTextureFacts</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-What ChisaParfait&apos;s own textures look like -- the hash the game binds each under, and which role each
-register binds per component :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Hers, not the remap&apos;s: the same facts identify one of her mods&apos; textures whichever skin it is
-being fixed onto, so they belong to the character. The PARSER reads them to work out what a
-mod&apos;s files are
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp" bodystart="19" bodyend="95" declfile="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitTextures.h" declline="34" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a725ad2ea6514c2a70bc2dccef27771d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaeBangsShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a7dab36d9ea06e034e9eea8c9bdec3a49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeBangsShader</definition>
         <argsstring>()</argsstring>
         <name>lynaeBangsShader</name>
         <qualifiedname>AGRemapCore::lynaeBangsShader</qualifiedname>
@@ -2366,11 +2295,32 @@ her register order: ``ps-t0`` mask, ``ps-t1`` diffuse, game textures at ``ps-t2`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Lynae/LynaeBangsShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/Lynae/LynaeBangsShader.cpp" bodystart="25" bodyend="113" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h" declline="34" declcolumn="29"/>
+        <location file="src/data/IniFixData/Lynae/LynaeBangsShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeBangsShader.cpp" bodystart="25" bodyend="113" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h" declline="34" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1ad12df2c29ec26175edf9504a673d78d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaeFilmShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1ae68ab46a31560c6e4292c6547fbe3f01" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeBangsShader38</definition>
+        <argsstring>()</argsstring>
+        <name>lynaeBangsShader38</name>
+        <qualifiedname>AGRemapCore::lynaeBangsShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Lynae&apos;s bangs pixel shader at Wuthering Waves 3.8 (``e12375f9d4ae06b9``) and the material constants her bangs&apos;s draw reads at
+``ps-cb4``, with RabbitFX&apos;s sample sites carried in :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``LynaeBangs`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Lynae/LynaeBangsShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeBangsShader38.cpp" bodystart="25" bodyend="115" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader38.h" declline="33" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a0dc0595b504bd3f07810037e576bd5b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeFilmShader</definition>
         <argsstring>()</argsstring>
         <name>lynaeFilmShader</name>
         <qualifiedname>AGRemapCore::lynaeFilmShader</qualifiedname>
@@ -2392,29 +2342,32 @@ shader also reads the character&apos;s subsurface ramp at ``ps-t5``, which the t
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Lynae/LynaeFilmShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/Lynae/LynaeFilmShader.cpp" bodystart="25" bodyend="105" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h" declline="39" declcolumn="29"/>
+        <location file="src/data/IniFixData/Lynae/LynaeFilmShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeFilmShader.cpp" bodystart="25" bodyend="105" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h" declline="38" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a29d5e00d7f7ae508623cdce155ea9078" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_parser_config_1_1_draw_split_1_1_flag_mask" kindref="compound">WWMIParserConfig::DrawSplit::FlagMask</ref></type>
-        <definition>WWMIParserConfig::DrawSplit::FlagMask AGRemapCore::lynaePropsFilmFlags</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a54aba2f5bde83718c891fd1f866a5243" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeFilmShader38</definition>
         <argsstring>()</argsstring>
-        <name>lynaePropsFilmFlags</name>
-        <qualifiedname>AGRemapCore::lynaePropsFilmFlags</qualifiedname>
+        <name>lynaeFilmShader38</name>
+        <qualifiedname>AGRemapCore::lynaeFilmShader38</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-Where Lynae&apos;s own props material-code map (``c49bec43``) marks film (flag ``0x10``), as a 256 x 256
-block mask -- for a mod that draws its props with the game&apos;s map
+Lynae&apos;s jacket pixel shader at Wuthering Waves 3.8 (``6728a67b83b37fcc``) and the material constants her jacket&apos;s draw reads at
+``ps-cb4``, with RabbitFX&apos;s sample sites carried in :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``LynaeFilm`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8)
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp" line="24" column="43" bodyfile="src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp" bodystart="24" bodyend="373" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h" declline="48" declcolumn="43"/>
+        <location file="src/data/IniFixData/Lynae/LynaeFilmShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeFilmShader38.cpp" bodystart="25" bodyend="109" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader38.h" declline="33" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1ae7f0a0f04f3fa5293c832b5175cf1cf4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaeHairShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1ab904edb3ce0199272ed57f5e5d0b9a7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeHairShader</definition>
         <argsstring>()</argsstring>
         <name>lynaeHairShader</name>
         <qualifiedname>AGRemapCore::lynaeHairShader</qualifiedname>
@@ -2432,11 +2385,32 @@ her register order: ``ps-t0`` mask, ``ps-t1`` diffuse, ``ps-t2`` hair ramp, a ga
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Lynae/LynaeHairShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/Lynae/LynaeHairShader.cpp" bodystart="25" bodyend="113" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h" declline="34" declcolumn="29"/>
+        <location file="src/data/IniFixData/Lynae/LynaeHairShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeHairShader.cpp" bodystart="25" bodyend="113" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h" declline="34" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a151251f1ae51400183bab788c718ebf8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaeLowerShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a877d9d914495e09e7e7ec54d2a0130f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeHairShader38</definition>
+        <argsstring>()</argsstring>
+        <name>lynaeHairShader38</name>
+        <qualifiedname>AGRemapCore::lynaeHairShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Lynae&apos;s hair pixel shader at Wuthering Waves 3.8 (``ed349d8fd3518868``) and the material constants her hair&apos;s draw reads at
+``ps-cb4``, with RabbitFX&apos;s sample sites carried in :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``LynaeHair`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Lynae/LynaeHairShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeHairShader38.cpp" bodystart="25" bodyend="114" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader38.h" declline="33" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a5fbb710d4c0bd9961b669b91edb84ebe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeLowerShader</definition>
         <argsstring>()</argsstring>
         <name>lynaeLowerShader</name>
         <qualifiedname>AGRemapCore::lynaeLowerShader</qualifiedname>
@@ -2454,33 +2428,32 @@ her register order: ``ps-t0`` normal map, ``ps-t1`` mask, ``ps-t2`` material cod
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Lynae/LynaeLowerShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/Lynae/LynaeLowerShader.cpp" bodystart="25" bodyend="117" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h" declline="34" declcolumn="29"/>
+        <location file="src/data/IniFixData/Lynae/LynaeLowerShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeLowerShader.cpp" bodystart="25" bodyend="117" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h" declline="34" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1ab42fcd953bb895f290b0eb36c44d2fec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::lynaeTextureFacts</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1ae08f0c9a4cce89aeac680e6b67d107ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeLowerShader38</definition>
         <argsstring>()</argsstring>
-        <name>lynaeTextureFacts</name>
-        <qualifiedname>AGRemapCore::lynaeTextureFacts</qualifiedname>
+        <name>lynaeLowerShader38</name>
+        <qualifiedname>AGRemapCore::lynaeLowerShader38</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-What Lynae&apos;s own textures look like -- the hash the game binds each under (the current one and
-every older generation her mods carry), which role each register binds per component, and where
-her game textures are downloaded from :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+Lynae&apos;s lower body pixel shader at Wuthering Waves 3.8 (``fedc698cfedb3d9d``) and the material constants her lower body&apos;s draw reads at
+``ps-cb4``, with RabbitFX&apos;s sample sites carried in :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-Hers, not the remap&apos;s: the parser reads them to work out what a mod&apos;s files are, whichever skin
-the mod is being fixed onto
+The ``GameShaders`` row ``LynaeLower`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8)
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Lynae/LynaeTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Lynae/LynaeTextures.cpp" bodystart="19" bodyend="155" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeTextures.h" declline="34" declcolumn="22"/>
+        <location file="src/data/IniFixData/Lynae/LynaeLowerShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeLowerShader38.cpp" bodystart="25" bodyend="120" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader38.h" declline="33" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1afde444ffed09992f3b386271faa40590" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaeUpperShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a9e40a221a970af2a757fbbade727403b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeUpperShader</definition>
         <argsstring>()</argsstring>
         <name>lynaeUpperShader</name>
         <qualifiedname>AGRemapCore::lynaeUpperShader</qualifiedname>
@@ -2498,11 +2471,32 @@ her register order: ``ps-t0`` normal map, ``ps-t1`` mask, ``ps-t2`` material cod
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/Lynae/LynaeUpperShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/Lynae/LynaeUpperShader.cpp" bodystart="25" bodyend="104" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h" declline="34" declcolumn="29"/>
+        <location file="src/data/IniFixData/Lynae/LynaeUpperShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeUpperShader.cpp" bodystart="25" bodyend="104" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h" declline="34" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1adad4e067b59c0540068e21355725bef2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaePeppermintLowerShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a47b944560755a0e9e6631a3974ecb73f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaeUpperShader38</definition>
+        <argsstring>()</argsstring>
+        <name>lynaeUpperShader38</name>
+        <qualifiedname>AGRemapCore::lynaeUpperShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Lynae&apos;s upper body pixel shader at Wuthering Waves 3.8 (``60325b328ea7c7b4``) and the material constants her upper body&apos;s draw reads at
+``ps-cb4``, with RabbitFX&apos;s sample sites carried in :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``LynaeUpper`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Lynae/LynaeUpperShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Lynae/LynaeUpperShader38.cpp" bodystart="25" bodyend="107" declfile="include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader38.h" declline="33" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a556e989c75ed519ca66dbb099f9d353e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaePeppermintLowerShader</definition>
         <argsstring>()</argsstring>
         <name>lynaePeppermintLowerShader</name>
         <qualifiedname>AGRemapCore::lynaePeppermintLowerShader</qualifiedname>
@@ -2523,11 +2517,11 @@ code, ``ps-t3`` diffuse), shared game textures at ``ps-t4`` to ``ps-t6``, her no
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp" bodystart="25" bodyend="118" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h" declline="37" declcolumn="29"/>
+        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp" bodystart="25" bodyend="118" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h" declline="37" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a11740e850d7c746f40cc88dcabd3541a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaePeppermintSheerCoatShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a24faedfee06391693175cdd866bbcd58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaePeppermintSheerCoatShader</definition>
         <argsstring>()</argsstring>
         <name>lynaePeppermintSheerCoatShader</name>
         <qualifiedname>AGRemapCore::lynaePeppermintSheerCoatShader</qualifiedname>
@@ -2548,11 +2542,11 @@ normal map, ``ps-t1`` mask, ``ps-t2`` material code, ``ps-t3`` diffuse), her noi
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp" bodystart="25" bodyend="114" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h" declline="37" declcolumn="29"/>
+        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp" bodystart="25" bodyend="114" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h" declline="37" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a59f8e9757040a3ad53d7572095849346" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaePeppermintSheerShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a5944c01949d13df3a98709e2ac414778" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaePeppermintSheerShader</definition>
         <argsstring>()</argsstring>
         <name>lynaePeppermintSheerShader</name>
         <qualifiedname>AGRemapCore::lynaePeppermintSheerShader</qualifiedname>
@@ -2573,11 +2567,11 @@ at ``ps-t6``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp" bodystart="25" bodyend="108" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h" declline="37" declcolumn="29"/>
+        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp" bodystart="25" bodyend="108" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h" declline="37" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a9a199ba7e647c90104332e7b89066376" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaePeppermintSolidShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1afe22c960db165f4f7bfd1bf7d9a12188" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaePeppermintSolidShader</definition>
         <argsstring>()</argsstring>
         <name>lynaePeppermintSolidShader</name>
         <qualifiedname>AGRemapCore::lynaePeppermintSolidShader</qualifiedname>
@@ -2595,33 +2589,11 @@ It reads the same registers and material constants as :cpp:func:`lynaePeppermint
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp" bodystart="25" bodyend="34" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h" declline="34" declcolumn="29"/>
+        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp" bodystart="25" bodyend="34" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h" declline="34" declcolumn="20"/>
       </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a394283975b16393a3b2ad2d39d6262d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::lynaePeppermintTextureFacts</definition>
-        <argsstring>()</argsstring>
-        <name>lynaePeppermintTextureFacts</name>
-        <qualifiedname>AGRemapCore::lynaePeppermintTextureFacts</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-What LynaePeppermint&apos;s own textures look like -- the hash the game binds each under (the current
-one and the older generation her mods carry), which role each register binds per component, and
-where her game textures are downloaded from :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Hers, not the remap&apos;s: the parser reads them to work out what a mod&apos;s files are, whichever
-character the mod is being fixed onto
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.cpp" bodystart="19" bodyend="138" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.h" declline="33" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a22eb2e5873cbbbfa907cc347c82615a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_shader" kindref="compound">WWMIFixerConfig::Shader</ref></type>
-        <definition>WWMIFixerConfig::Shader AGRemapCore::lynaePeppermintUpperShader</definition>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a406378a4dd8a3b62a907beb09ed8b3bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::lynaePeppermintUpperShader</definition>
         <argsstring>()</argsstring>
         <name>lynaePeppermintUpperShader</name>
         <qualifiedname>AGRemapCore::lynaePeppermintUpperShader</qualifiedname>
@@ -2641,227 +2613,7 @@ character&apos;s subsurface ramp at ``ps-t6``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp" line="25" column="29" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp" bodystart="25" bodyend="106" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.h" declline="36" declcolumn="29"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a3b8c344dae1bfed5932162e978cf7b31" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config" kindref="compound">ZZMIFixerConfig</ref></type>
-        <definition>ZZMIFixerConfig AGRemapCore::miyabiBlossomConfig</definition>
-        <argsstring>()</argsstring>
-        <name>miyabiBlossomConfig</name>
-        <qualifiedname>AGRemapCore::miyabiBlossomConfig</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The Miyabi -&gt; MiyabiBlossom (Hoshimi Miyabi: Dignified Blossom) remap, ZZZ 3.2 -- the config
-:cpp:func:`makeZZMIParser` and :cpp:func:`makeZZMIFixer` build Miyabi&apos;s parser and her four fixers
-from: her ``Body`` (her outfit) onto the skin&apos;s ``Dress``, her ``Legs`` (bare limbs) onto its
-``Body``, and ``Hair`` / ``HairShadow`` onto theirs. The ``Face`` is one mesh under one set of hashes
-on both, so it is left alone
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/Miyabi/MiyabiFixer.cpp" line="22" column="21" bodyfile="src/data/IniFixData/Miyabi/MiyabiFixer.cpp" bodystart="22" bodyend="94" declfile="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiFixer.h" declline="32" declcolumn="21"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1adfafe466c85bc08cd9d8608e2e8f98db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::sanhuaTextureFacts</definition>
-        <argsstring>()</argsstring>
-        <name>sanhuaTextureFacts</name>
-        <qualifiedname>AGRemapCore::sanhuaTextureFacts</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-What Sanhua&apos;s own textures look like -- the hash the game binds each under, and which role each
-register binds per component :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Hers, not the remap&apos;s: the same facts identify one of her mods&apos; textures whichever skin it is
-being fixed onto, so they belong to the character. The PARSER reads them to work out what a
-mod&apos;s files are
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/Sanhua/SanhuaTextures.cpp" bodystart="19" bodyend="96" declfile="include/AGRemapCore/data/IniFixData/Sanhua/SanhuaTextures.h" declline="34" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a0b98826622962dae0367d431c7e7a700" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_texture_facts" kindref="compound">WWMITextureFacts</ref></type>
-        <definition>WWMITextureFacts AGRemapCore::sanhuaExorcistTextureFacts</definition>
-        <argsstring>()</argsstring>
-        <name>sanhuaExorcistTextureFacts</name>
-        <qualifiedname>AGRemapCore::sanhuaExorcistTextureFacts</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-What SanhuaExorcist&apos;s own textures look like -- the hash the game binds each under, and which role each
-register binds per component :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Hers, not the remap&apos;s: the same facts identify one of her mods&apos; textures whichever skin it is
-being fixed onto, so they belong to the character. The PARSER reads them to work out what a
-mod&apos;s files are
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.cpp" line="19" column="22" bodyfile="src/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.cpp" bodystart="19" bodyend="69" declfile="include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.h" declline="34" declcolumn="22"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a211bbd07ca178810a023b1f78ded1dd3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::makeWWMIFixer</definition>
-        <argsstring>(WWMIFixerConfig config)</argsstring>
-        <name>makeWWMIFixer</name>
-        <qualifiedname>AGRemapCore::makeWWMIFixer</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config" kindref="compound">WWMIFixerConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the fixer that remaps a mod of one Wuthering Waves character onto another -- see
-:cpp:struct:`WWMIFixerConfig`. One fixer for the pair: every source component of the mod&apos;s
-``.ini`` is handled by it, and the target&apos;s components are draw slots rather than mod types
-of their own :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-The fix is a LIST of edits, built for each ``.ini`` from &apos;config&apos; and what the mod draws, each step named
-(:cpp:member:`BaseIniGraphGroupEdit::name`): ``copies``, ``toggles``, ``slotRemap``, the edits on the target&apos;s
-objects by kind (``textureListCalls``, ``sharedBypass``, ``modTexLines``, ``additions``, ``rerouteFilters``,
-``removedLines``, ``rabbitFXPins``, ``slotValues``, ``hashes``, ``dispatchSize``, ``shapeKeyLists``,
-``afterShaders``, ``markLines``, ``overlays``, ``rerouteShaders``, ``offPasses``), ``blend``, ``rebind``,
-``fixSections`` -- the fix&apos;s own sections, into graph ``(0, &quot;&quot;, &quot;fixSections&quot;)``, one step per kind of section
-after it (``textureLists``, ``glowLists``, ``linkedState``, ``declaredFiles``, ``skeletonSections``,
-``blendRemapSections``, ``bypassSections``, ``hideSections``, ``stashResources``, ``passTags``, ``sharedMeshes``,
-``hiddenMeshes``, ``shaderDraws``, ``rabbitFXPinLists``), so one kind is read, removed or replaced
-as one step -- then ``shaderFiles``, ``fixFiles``, ``latch`` and ``texEdits``. Change a fix by rewriting that list:
-:cpp:func:`TemplateFixer::withList`
-</verbatim> <parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The pair&apos;s config </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/WWMIFixer.cpp" line="4087" column="28" bodyfile="src/data/IniFixData/WWMIFixer.cpp" bodystart="4087" bodyend="4089" declfile="include/AGRemapCore/data/IniFixData/WWMIFixer.h" declline="2534" declcolumn="28"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1add108ea30a6b29f945e77947f8fa7577" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
-        <definition>IniFixBuilder::Factory AGRemapCore::makeZZMIFixer</definition>
-        <argsstring>(ZZMIFixerConfig config, std::string component)</argsstring>
-        <name>makeZZMIFixer</name>
-        <qualifiedname>AGRemapCore::makeZZMIFixer</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config" kindref="compound">ZZMIFixerConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <param>
-          <type>std::string</type>
-          <declname>component</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the fixer that remaps one source component of a ZZMI mod onto its target component --
-see :cpp:class:`ZZMIFixerConfig` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
-
-Called once per component, each result a row of :cpp:class:`IniFixBuilderData` keyed by the
-target component&apos;s own :cpp:enum:`ModTypeId`
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The pair&apos;s config <ndash/> the same one for every component </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>component</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Which of <computeroutput>config.components</computeroutput> this fixer is for, by its source name </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/ZZMIFixer.cpp" line="1488" column="28" bodyfile="src/data/IniFixData/ZZMIFixer.cpp" bodystart="1488" bodyend="1492" declfile="include/AGRemapCore/data/IniFixData/ZZMIFixer.h" declline="332" declcolumn="28"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1a71353ecec052c71edfa6c5b90da4c4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::makeWWMIParser</definition>
-        <argsstring>(WWMIParserConfig config)</argsstring>
-        <name>makeWWMIParser</name>
-        <qualifiedname>AGRemapCore::makeWWMIParser</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_parser_config" kindref="compound">WWMIParserConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the parser for a mod of one Wuthering Waves character -- see :cpp:struct:`WWMIParserConfig`
-</verbatim> <parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The character&apos;s config </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/WWMIParser.cpp" line="552" column="30" bodyfile="src/data/IniParseData/WWMIParser.cpp" bodystart="552" bodyend="554" declfile="include/AGRemapCore/data/IniParseData/WWMIParser.h" declline="471" declcolumn="30"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1aad3c3e3d2d3d9a180071dc09ae8b1565" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::makeZZMIParser</definition>
-        <argsstring>(ZZMIFixerConfig config)</argsstring>
-        <name>makeZZMIParser</name>
-        <qualifiedname>AGRemapCore::makeZZMIParser</qualifiedname>
-        <param>
-          <type><ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config" kindref="compound">ZZMIFixerConfig</ref></type>
-          <declname>config</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Builds the parser of a ZZMI character&apos;s mods, from its pair&apos;s config -- one
-:cpp:class:`GIMISectionClassifier` per component, filtered to that component&apos;s own hash rows, and
-the drawn objects resolved from :cpp:member:`ZZMIFixerConfig::Component::slots`
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>config</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The pair&apos;s config </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/ZZMIParser.cpp" line="140" column="30" bodyfile="src/data/IniParseData/ZZMIParser.cpp" bodystart="140" bodyend="150" declfile="include/AGRemapCore/data/IniParseData/ZZMIParser.h" declline="32" declcolumn="30"/>
+        <location file="src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp" bodystart="25" bodyend="106" declfile="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.h" declline="36" declcolumn="20"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1af345bf406bf262670fdd608726f76ee4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>long long</type>
@@ -3512,160 +3264,6 @@ user-supplied implementation, including one implemented from `Python`_.
         <inbodydescription>
         </inbodydescription>
         <location file="src/tools/z3/Z3Internal.h" line="100" column="36" bodyfile="src/tools/z3/Z3Internal.h" bodystart="100" bodyend="102"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1af65f38bd5d4304d2616edcc8ff204c77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::vector&lt; std::string &gt;</type>
-        <definition>std::vector&lt; std::string &gt; AGRemapCore::ZZMIModObjs::compObjs</definition>
-        <argsstring>(const ZZMIFixerConfig::Component &amp;c)</argsstring>
-        <name>compObjs</name>
-        <qualifiedname>AGRemapCore::compObjs</qualifiedname>
-        <param>
-          <type>const <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component" kindref="compound">ZZMIFixerConfig::Component</ref> &amp;</type>
-          <declname>c</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Every object of one component: its draw slots, one per :cpp:var:`HashKinds` entry, and one
-``tex_&lt;role&gt;`` per texture role
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>c</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The component </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/ZZMIFixer.cpp" line="107" column="9" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="65" bodyend="79"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1ac614b6243b6dfdf1ce279c862c45e4a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::pair&lt; std::string, std::string &gt;</type>
-        <definition>std::pair&lt; std::string, std::string &gt; AGRemapCore::ZZMIModObjs::objOf</definition>
-        <argsstring>(const std::string &amp;comp, const std::string &amp;name)</argsstring>
-        <name>objOf</name>
-        <qualifiedname>AGRemapCore::objOf</qualifiedname>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>comp</declname>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>name</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-A component&apos;s mod object. The ZZZ component goes into the OBJECT name and the mod object&apos;s
-own component stays ``&quot;&quot;``: a non-empty component means &quot;the same object drawn more than
-once&quot; to the graph groups
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>comp</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The component, by its source name </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>name</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The object within it </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniFixData/ZZMIFixer.cpp" line="108" column="9" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="52" bodyend="54"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1af65f38bd5d4304d2616edcc8ff204c77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::vector&lt; std::string &gt;</type>
-        <definition>std::vector&lt; std::string &gt; AGRemapCore::ZZMIModObjs::compObjs</definition>
-        <argsstring>(const ZZMIFixerConfig::Component &amp;c)</argsstring>
-        <name>compObjs</name>
-        <qualifiedname>AGRemapCore::compObjs</qualifiedname>
-        <param>
-          <type>const <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_fixer_config_1_1_component" kindref="compound">ZZMIFixerConfig::Component</ref> &amp;</type>
-          <declname>c</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-Every object of one component: its draw slots, one per :cpp:var:`HashKinds` entry, and one
-``tex_&lt;role&gt;`` per texture role
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>c</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The component </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/ZZMIParser.cpp" line="47" column="9" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="65" bodyend="79"/>
-      </memberdef>
-      <memberdef kind="function" id="namespace_a_g_remap_core_1ac614b6243b6dfdf1ce279c862c45e4a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>std::pair&lt; std::string, std::string &gt;</type>
-        <definition>std::pair&lt; std::string, std::string &gt; AGRemapCore::ZZMIModObjs::objOf</definition>
-        <argsstring>(const std::string &amp;comp, const std::string &amp;name)</argsstring>
-        <name>objOf</name>
-        <qualifiedname>AGRemapCore::objOf</qualifiedname>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>comp</declname>
-        </param>
-        <param>
-          <type>const std::string &amp;</type>
-          <declname>name</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-A component&apos;s mod object. The ZZZ component goes into the OBJECT name and the mod object&apos;s
-own component stays ``&quot;&quot;``: a non-empty component means &quot;the same object drawn more than
-once&quot; to the graph groups
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>comp</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The component, by its source name </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>name</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The object within it </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="src/data/IniParseData/ZZMIParser.cpp" line="48" column="9" bodyfile="include/AGRemapCore/data/ZZMIModObjs.h" bodystart="52" bodyend="54"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

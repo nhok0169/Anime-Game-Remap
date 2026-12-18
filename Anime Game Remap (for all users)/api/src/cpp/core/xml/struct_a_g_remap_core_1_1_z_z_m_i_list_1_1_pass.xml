@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::Pass</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a0e91be5bbc2ea882271bfe715fef774d" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Pass::label</definition>
+        <argsstring></argsstring>
+        <name>label</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Pass::label</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="175" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="175" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1adf9c8bc0935a45a68749780accef4623" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Pass::shader</definition>
+        <argsstring></argsstring>
+        <name>shader</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Pass::shader</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="176" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="176" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a93da0aaa34a0e66806ae571b12eb1763" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Pass::filterIndex</definition>
+        <argsstring></argsstring>
+        <name>filterIndex</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Pass::filterIndex</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="177" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A pixel shader told apart by a <computeroutput>filter_index</computeroutput>: its section&apos;s label, its hash, its index. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="174" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="174" bodyend="178"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a93da0aaa34a0e66806ae571b12eb1763" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>filterIndex</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a0e91be5bbc2ea882271bfe715fef774d" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>label</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1adf9c8bc0935a45a68749780accef4623" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>shader</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

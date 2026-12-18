@@ -207,6 +207,29 @@ Appends ``modName + suffix`` to 'name', replacing a trailing 'suffix' it already
                     py::arg("name"), py::arg("modName") = "",
                     py::doc("The remapped name for some fixed `section`_"));
 
+    cls.def_static("getRunOrderName", &AGRC::IniNamingTools::getRunOrderName, py::arg("name"), py::arg("fixed"), py::doc(R"doc(
+A fixed name that keeps 3DMigoto's run order: 3DMigoto runs the `sections`_ of one hash and first index in NAME
+order, and a fixed name that appends its tag to the `section`_'s name (``<name><tag>``) can reorder them --
+``LegsA<tag>`` sorts after ``LegsA2<tag>``. For a ``TextureOverride`` `section`_ the tag goes right after
+``TextureOverride`` instead; any other name is returned as fixed
+
+Example: ``getRunOrderName("TextureOverrideLegsA", "TextureOverrideLegsAMiyabiBlossomRemapFix")`` ->
+``"TextureOverrideMiyabiBlossomRemapFixLegsA"``
+
+Parameters
+----------
+name: :class:`str`
+    The `section`_'s name
+
+fixed: :class:`str`
+    Its fixed name, which starts with ``name`` (eg. from :meth:`getRemapFixName`)
+
+Returns
+-------
+:class:`str`
+    The fixed name, in the run order of ``name``
+                    )doc"));
+
     cls.def_static("getRemapTexName", &AGRC::IniNamingTools::getRemapTexName,
                     py::arg("name"), py::arg("modName") = "",
                     py::doc("The remapped name for some texture `section`_"));

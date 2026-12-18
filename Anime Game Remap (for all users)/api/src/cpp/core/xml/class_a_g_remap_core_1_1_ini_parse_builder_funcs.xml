@@ -614,7 +614,7 @@ GIMI parser with no object awareness, which is genuinely the parser for the rows
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="374" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="32" bodyend="40"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="374" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="41" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a2a2c464c3d071c5db498850094459e1c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1226,144 +1226,7 @@ layout. See ``data/IniParseData/Charlotte/CharlotteParser.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="717" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="42" bodyend="47"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ac06832891ae4c3e507b130b1ebdf4a3a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::sanhua2_5</definition>
-        <argsstring>()</argsstring>
-        <name>sanhua2_5</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::sanhua2_5</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The 2.5 parser for **Sanhua** -- the first Wuthering Waves character, and the first row
-built by :cpp:func:`makeWWMIParser`: seven draw slots on her ``vb0`` hash plus their
-``match_first_index``, the bone-data and shape-key overrides by a hash of their own.
-See ``data/IniParseData/Sanhua/SanhuaParser.cpp``
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="728" column="45" bodyfile="src/data/IniParseData/Sanhua/SanhuaParser.cpp" bodystart="35" bodyend="37"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a1a5b75132e61479cf3e35918c9e149aa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::sanhuaExorcist2_5</definition>
-        <argsstring>()</argsstring>
-        <name>sanhuaExorcist2_5</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::sanhuaExorcist2_5</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The parser for a **SanhuaExorcist** mod at game version ``2.5``, built by
-:cpp:func:`makeWWMIParser` -- her six draw slots on her ``vb0`` hash, the bone-data
-override and the two shape-key overrides by their own hashes
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="738" column="45" bodyfile="src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp" bodystart="32" bodyend="34"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a2588e3e99d6d57c360b69e78a4adad83" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::chisa2_8</definition>
-        <argsstring>()</argsstring>
-        <name>chisa2_8</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::chisa2_8</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The 2.8 parser for **Chisa** -- the second Wuthering Waves character, built by
-:cpp:func:`makeWWMIParser`: seven draw slots on her ``vb0`` hash plus their
-``match_first_index``, the bone-data and shape-key overrides by a hash of their
-own. See ``data/IniParseData/Chisa/ChisaParser.cpp``
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="749" column="45" bodyfile="src/data/IniParseData/Chisa/ChisaParser.cpp" bodystart="36" bodyend="38"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a7328b988ba22c4b9e28d0d6265ad67a8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::lynae3_6</definition>
-        <argsstring>()</argsstring>
-        <name>lynae3_6</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::lynae3_6</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The 3.6 parser for **Lynae**, built by :cpp:func:`makeWWMIParser`: eight draw slots on her
-``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides by a
-hash of their own. See ``data/IniParseData/Lynae/LynaeParser.cpp``
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="759" column="45" bodyfile="src/data/IniParseData/Lynae/LynaeParser.cpp" bodystart="50" bodyend="52"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a551f9dbb6070acd33d2ff6b82906471f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::lynaePeppermint3_7</definition>
-        <argsstring>()</argsstring>
-        <name>lynaePeppermint3_7</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::lynaePeppermint3_7</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The 3.7 parser for **LynaePeppermint**, built by :cpp:func:`makeWWMIParser`: eight draw
-slots on her ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key
-overrides by a hash of their own. See
-``data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp``
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="770" column="45" bodyfile="src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp" bodystart="34" bodyend="36"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a2e3a3e8d898e0d650e6d1632c9154f97" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::changli1_1</definition>
-        <argsstring>()</argsstring>
-        <name>changli1_1</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::changli1_1</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The 1.1 parser for **Changli**, built by :cpp:func:`makeWWMIParser`: eight draw slots on her
-``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides by a
-hash of their own. Filed at her oldest mesh, so a mod of any of her three mesh generations
-is read. See ``data/IniParseData/Changli/ChangliParser.cpp``
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="781" column="45" bodyfile="src/data/IniParseData/Changli/ChangliParser.cpp" bodystart="38" bodyend="40"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a8363d8bfd870a246ca5545b8cbe47a58" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::changliNymph2_4</definition>
-        <argsstring>()</argsstring>
-        <name>changliNymph2_4</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::changliNymph2_4</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The 2.4 parser for **ChangliNymph**, built by :cpp:func:`makeWWMIParser`: eight draw slots
-on her ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key overrides
-by a hash of their own. See ``data/IniParseData/ChangliNymph/ChangliNymphParser.cpp``
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="791" column="45" bodyfile="src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp" bodystart="35" bodyend="37"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="717" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="51" bodyend="56"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ab65aa33de7a5fdb4f82fd51c47a1d892" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1375,34 +1238,14 @@ by a hash of their own. See ``data/IniParseData/ChangliNymph/ChangliNymphParser.
         </briefdescription>
         <detaileddescription>
 <para><verbatim>embed:rst 
-The 3.2 parser for **Miyabi**, built by :cpp:func:`makeZZMIParser`: one classifier per
+The 3.2 parser for **Miyabi**, the shared :cpp:class:`ZZMIList` over her table: one classifier per
 component (``Body``, ``Legs``, ``Hair``, ``HairShadow``), each filtered to that component&apos;s
-own hash rows. See ``data/IniFixData/Miyabi/MiyabiFixer.cpp``
+own hash rows. See ``data/IniFixData/Miyabi/MiyabiList.cpp``
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="801" column="45" bodyfile="src/data/IniParseData/Miyabi/MiyabiParser.cpp" bodystart="22" bodyend="24"/>
-      </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a91f650c56e6961895d3a45fa7ea0181f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
-        <definition>IniParseBuilder::Factory AGRemapCore::IniParseBuilderFuncs::chisaParfait3_5</definition>
-        <argsstring>()</argsstring>
-        <name>chisaParfait3_5</name>
-        <qualifiedname>AGRemapCore::IniParseBuilderFuncs::chisaParfait3_5</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-<para><verbatim>embed:rst 
-The 3.5 parser for **ChisaParfait**, built by :cpp:func:`makeWWMIParser`: EIGHT draw
-slots on her ``vb0`` hash plus their ``match_first_index``, the bone-data and shape-key
-overrides by a hash of their own. The version is the SKIN&apos;s, which is the one her assets
-are filed at. See ``data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp``
-</verbatim> </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="812" column="45" bodyfile="src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp" bodystart="37" bodyend="39"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="727" column="45" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="78" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a7d30d1abce22b6dc5f644d8ff225e123" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1423,7 +1266,7 @@ The FIRST parser for a skin of SEVERAL components -- a ``Body`` of three draw sl
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="824" column="45" bodyfile="src/data/IniParseData/YelanTranquil/YelanTranquilParser.cpp" bodystart="21" bodyend="54"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="739" column="45" bodyfile="src/data/IniParseData/YelanTranquil/YelanTranquilParser.cpp" bodystart="21" bodyend="54"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a8e18205ea433a4d25c6fe6c663dbe376" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1441,7 +1284,7 @@ slots, a Bangs and an Eyes), built by :cpp:func:`GIMIClassicParser::componentPar
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="833" column="45" bodyfile="src/data/IniParseData/CitlaliWhisperofStars/CitlaliWhisperofStarsParser.cpp" bodystart="25" bodyend="61"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="748" column="45" bodyfile="src/data/IniParseData/CitlaliWhisperofStars/CitlaliWhisperofStarsParser.cpp" bodystart="25" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a13308c49b1f5b66c810a0e984d25ed49" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1462,7 +1305,7 @@ A skin of several components, read one component at a time -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="845" column="45" bodyfile="src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp" bodystart="25" bodyend="62"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="760" column="45" bodyfile="src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp" bodystart="25" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1aa2f1f954895b4c9ee16ced050708cac5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1483,7 +1326,7 @@ dress plain, his body on the normal-map layout. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="857" column="45" bodyfile="src/data/IniParseData/Neuvillette/NeuvilletteParser.cpp" bodystart="25" bodyend="62"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="772" column="45" bodyfile="src/data/IniParseData/Neuvillette/NeuvilletteParser.cpp" bodystart="25" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a7fdbadcb5f58c43b5d2cd1b9c93403da" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1503,7 +1346,7 @@ The standard GIMI character shape, drawing ``head`` / ``body``, both on the plai
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="868" column="45" bodyfile="src/data/IniParseData/Yaoyao/YaoyaoParser.cpp" bodystart="27" bodyend="58"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="783" column="45" bodyfile="src/data/IniParseData/Yaoyao/YaoyaoParser.cpp" bodystart="27" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ae5f0679a08dc5a7b76713f6bdcbf9bfb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1523,7 +1366,7 @@ A skin of four components -- an unnamed main mesh, a Coat, a Bang and an Eye. Se
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="879" column="45" bodyfile="src/data/IniParseData/NeuvilletteMelusent/NeuvilletteMelusentParser.cpp" bodystart="25" bodyend="83"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="794" column="45" bodyfile="src/data/IniParseData/NeuvilletteMelusent/NeuvilletteMelusentParser.cpp" bodystart="25" bodyend="83"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a824eb509b168813ba0fd3e3ba52a0405" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1543,7 +1386,7 @@ A skin of three components -- an unnamed main mesh, a Bang and an Eye. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="890" column="45" bodyfile="src/data/IniParseData/YaoyaoBamboo/YaoyaoBambooParser.cpp" bodystart="25" bodyend="70"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="805" column="45" bodyfile="src/data/IniParseData/YaoyaoBamboo/YaoyaoBambooParser.cpp" bodystart="25" bodyend="70"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1adeaf1352f8809b24e39a8dda09339047" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1563,7 +1406,7 @@ The standard GIMI character shape, drawing ``head`` / ``body`` / ``dress``, all 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="901" column="45" bodyfile="src/data/IniParseData/Lumine/LumineParser.cpp" bodystart="27" bodyend="60"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="816" column="45" bodyfile="src/data/IniParseData/Lumine/LumineParser.cpp" bodystart="27" bodyend="60"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ae0c5728d0d3b8979ad587e98ca71f744" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1583,7 +1426,7 @@ The standard GIMI character shape, drawing ``head`` / ``body``, both on the plai
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="912" column="45" bodyfile="src/data/IniParseData/Aether/AetherParser.cpp" bodystart="27" bodyend="59"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="827" column="45" bodyfile="src/data/IniParseData/Aether/AetherParser.cpp" bodystart="27" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1aa6df3db53d6170f419d55c418762220b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1603,7 +1446,7 @@ A skin of three components -- an unnamed main mesh, a Bang and an Eye. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="923" column="45" bodyfile="src/data/IniParseData/LumineHeaven/LumineHeavenParser.cpp" bodystart="25" bodyend="62"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="838" column="45" bodyfile="src/data/IniParseData/LumineHeaven/LumineHeavenParser.cpp" bodystart="25" bodyend="62"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a18a10b24025f17addd5c7a300a68c923" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1623,7 +1466,7 @@ A skin of three components -- an unnamed main mesh, a Bang and an Eye. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="934" column="45" bodyfile="src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp" bodystart="25" bodyend="62"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="849" column="45" bodyfile="src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp" bodystart="25" bodyend="62"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1648,7 +1491,7 @@ One static method per (mod, version-it-changed-at) pair, each returning the :cpp
    yet (:cpp:func:`IniParseBuilderFuncs::wwmiStub`)
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="45" column="5" bodyfile="include/AGRemapCore/data/IniParseBuilderData.h" bodystart="45" bodyend="936"/>
+    <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="45" column="5" bodyfile="include/AGRemapCore/data/IniParseBuilderData.h" bodystart="45" bodyend="851"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ae0c5728d0d3b8979ad587e98ca71f744" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>aether4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a18a10b24025f17addd5c7a300a68c923" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>aetherHeaven6_3</name></member>
@@ -1663,13 +1506,9 @@ One static method per (mod, version-it-changed-at) pair, each returning the :cpp
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a06ca7c90da051e5dc2d06e5cb7e3561f" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>barbaraSummertime4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a974edb415d25e1ea9b4aadd28673f97c" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>bennett4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a708be8ac73083c2a14454469100c9b92" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>bennettAdventure5_7</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a2e3a3e8d898e0d650e6d1632c9154f97" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>changli1_1</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a8363d8bfd870a246ca5545b8cbe47a58" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>changliNymph2_4</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a5afc4d4f76976aaa18ecfe0d80c92b32" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>charlotte4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a13308c49b1f5b66c810a0e984d25ed49" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>charlotteHurlock6_7</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a682b003af4ab40d2f2f58ac015af37c1" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>cherryHutao5_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a2588e3e99d6d57c360b69e78a4adad83" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>chisa2_8</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a91f650c56e6961895d3a45fa7ea0181f" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>chisaParfait3_5</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a7a43e27b4ab63840fd41be6e297828b5" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>citlali5_3</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a8e18205ea433a4d25c6fe6c663dbe376" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>citlaliWhisperofStars6_7</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a9ed2e127fe638c494b02fea1167370a6" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>diluc4_0</name></member>
@@ -1703,8 +1542,6 @@ One static method per (mod, version-it-changed-at) pair, each returning the :cpp
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1afa731ff64faf335aab4d3cf3d179ea74" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>lisaStudent5_7</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1adeaf1352f8809b24e39a8dda09339047" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>lumine4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1aa6df3db53d6170f419d55c418762220b" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>lumineHeaven6_3</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a7328b988ba22c4b9e28d0d6265ad67a8" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>lynae3_6</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a551f9dbb6070acd33d2ff6b82906471f" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>lynaePeppermint3_7</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ab65aa33de7a5fdb4f82fd51c47a1d892" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>miyabi3_2</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a965947e4ccfeb3487a53d74c717bf1d2" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>mona4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1af77157f3eef27fc14605beda38503e27" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>monaCN4_0</name></member>
@@ -1718,8 +1555,6 @@ One static method per (mod, version-it-changed-at) pair, each returning the :cpp
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a28f7e4e4c8baaff955923a47b7ee747e" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>raiden6_1</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a2a2c464c3d071c5db498850094459e1c" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>rosaria4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1aba5d21fbe2290687a020692917d97814" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>rosariaCN4_0</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ac06832891ae4c3e507b130b1ebdf4a3a" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>sanhua2_5</name></member>
-      <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a1a5b75132e61479cf3e35918c9e149aa" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>sanhuaExorcist2_5</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ac45679f6579c3c1a2125c3400c02ea79" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>shenhe4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a29d6a9fd985eedcc12e74228995af0b7" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>shenheFrostFlower4_4</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a1dfbd9c7f560ecc483edf014bfc803d4" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseBuilderFuncs</scope><name>wwmiStub</name></member>

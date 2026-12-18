@@ -2508,6 +2508,94 @@ class BufReplace(BaseResEdit):
     @resSubType.setter
     def resSubType(self, arg1: typing.Any) -> None:
         ...
+class BufRestrideReplace(BaseResEdit):
+    """
+    
+    This class inherits from :class:`ResReplace`
+    
+    Replaces one of a mod's buffers with the same buffer in ANOTHER LAYOUT -- the stride the target reads (see
+    :meth:`BufFile.restride`) -- named by its **kind**, as :class:`BufReplace` names it
+    
+    Used through :class:`ResRegCollect`: the collect finds the register binding the buffer (eg. ``vb1 = ResourceBodyTexcoord``),
+    and this edit names the replacement (``...RemapTexcoord``) and builds a :class:`RemapBufRestrideResource` that writes it. Fix
+    the declared ``stride =`` of the resource `section`_ alongside (a :class:`RegNewVals` on it), or the game reads the new file at
+    the old stride
+    
+    .. code-block:: python
+    
+        # Miyabi's Body texcoord (24 bytes) onto her skin's Dress (20): TEXCOORD3 dropped
+        FRB.ResRegCollect({(0, "", "Body_texcoord"): "vb1"},
+                          {"texcoord": FRB.BufRestrideReplace((0, "", "Body_RemapTexcoord"), "texcoord", layout24, layout20)})
+    
+    Parameters
+    ----------
+    resModObj: Tuple[:class:`int`, :class:`str`, :class:`str`]
+        The mod object to hold the newly created :class:`IniSectionGraph` for the resource
+    
+    kind: :class:`str`
+        The kind of buffer -- ``"blend"``, ``"position"``, ``"texcoord"`` or ``"ib"`` -- which names it
+    
+    fromElements: List[:class:`BufElementType`]
+        The layout the mod's buffer is in, in byte order -- each is cloned
+    
+    toElements: List[:class:`BufElementType`]
+        The layout to write, in byte order -- each is cloned
+    
+    fillFrom: Dict[:class:`str`, :class:`str`]
+        See :meth:`BufFile.restride`: the element a written element with no namesake is filled from :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``{}``
+    
+    resSubType: Optional[:class:`str`]
+        An extra name between the mod's and the kind's, for a second buffer of the same kind and mod :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+        
+    """
+    def __init__(self, resModObj: typing.Any, kind: str, fromElements: typing.Any, toElements: typing.Any, fillFrom: collections.abc.Mapping[str, str] = {}, resSubType: typing.Any = None) -> None:
+        ...
+    def buildResModel(self, resType: str, ini: typing.Any, srcPath: str, fixedPath: str, modType: typing.Any = None, *args, modName: str = '', **kwargs) -> typing.Any:
+        """
+        Builds the model for the resource -- a :class:`RemapBufRestrideResource` that reads 'srcPath' when it is fixed and writes it,
+        in :attr:`toElements`' layout, to 'fixedPath'
+        
+        Parameters
+        ----------
+        resType: :class:`str`
+            The name for the type of resource. Unused
+        
+        ini: :class:`IniFile`
+            The .ini file to build the resource for
+        
+        srcPath: :class:`str`
+            The file path to the original buffer
+        
+        fixedPath: :class:`str`
+            The file path to the rewritten buffer
+        
+        modType: Optional[:class:`ModType`]
+            The type of mod being fixed. Unused
+        
+        modName: :class:`str`
+            The name of the mod to fix to. Unused :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``""``
+        
+        Returns
+        -------
+        Optional[:class:`RemapBufRestrideResource`]
+            The built resource, or ``None`` without a .ini file
+        """
+    @property
+    def fillFrom(self) -> dict[str, str]:
+        """
+        Dict[:class:`str`, :class:`str`]: See :meth:`BufFile.restride`
+        """
+    @property
+    def kind(self) -> str:
+        """
+        :class:`str`: The kind of buffer
+        """
 class BufSignedInt(BufBaseInt):
     """
     
@@ -6962,6 +7050,29 @@ class DownloadTools:
             The `KVPs`_
         """
     @staticmethod
+    def perIniName(modName: str, thing: str, iniFile: str) -> str:
+        """
+        ``<modName><RemapDL><thing><.ini stem>`` -- the name of a file a fix writes for ONE ``.ini`` file: two ``.ini`` files in
+        one folder writing the same name would have an undo of one delete the other's. The stem keeps letters, digits, ``_``
+        and every non-ASCII character (a stem in another script must not collapse to nothing)
+        
+        Parameters
+        ----------
+        modName: :class:`str`
+            The mod the fix is for, eg. ``"MiyabiBlossomDress"``
+        
+        thing: :class:`str`
+            What the file holds, eg. ``"Diffuse"``
+        
+        iniFile: :class:`str`
+            The ``.ini`` file's path
+        
+        Returns
+        -------
+        :class:`str`
+            The file name, without an extension
+        """
+    @staticmethod
     def url(game: str, charFolder: str, versionFolder: str, prefix: str, kind: str, ext: str) -> str:
         """
         The whole url of a download: :meth:`downloadFolder`, then :meth:`urlPath`
@@ -7446,9 +7557,22 @@ class FileAddCreate(BaseResEdit):
         makeBytes: Optional[Callable[[], :class:`bytes`]]
             The contents computed when the file is written, in place of ``bytes`` -- eg. a buffer made from files
             the run downloads first. **Default**: ``None``
+        
+        appendFiles: List[:class:`str`]
+            Files, relative to the ``.ini`` file, whose bytes are appended after the contents when the file is written --
+            eg. a buffer padded with empty entries and then the buffers the run downloads. **Default**: ``[]``
             
         """
-        def __init__(self, keys: collections.abc.Sequence[tuple[str, str]] = [], file: str = '', bytes: bytes = b'', makeBytes: typing.Any = None) -> None:
+        def __init__(self, keys: collections.abc.Sequence[tuple[str, str]] = [], file: str = '', bytes: bytes = b'', makeBytes: typing.Any = None, appendFiles: collections.abc.Sequence[str] = []) -> None:
+            ...
+        @property
+        def appendFiles(self) -> list[str]:
+            """
+            List[:class:`str`]: Files, relative to the ``.ini`` file, whose bytes are appended after the contents when the file is
+            written
+            """
+        @appendFiles.setter
+        def appendFiles(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
         @property
         def bytes(self) -> bytes:
@@ -20167,6 +20291,30 @@ class IniNamingTools:
         Retrieves the name of the resource `section`_ for some `section`_ name
         """
     @staticmethod
+    def getRunOrderName(name: str, fixed: str) -> str:
+        """
+        A fixed name that keeps 3DMigoto's run order: 3DMigoto runs the `sections`_ of one hash and first index in NAME
+        order, and a fixed name that appends its tag to the `section`_'s name (``<name><tag>``) can reorder them --
+        ``LegsA<tag>`` sorts after ``LegsA2<tag>``. For a ``TextureOverride`` `section`_ the tag goes right after
+        ``TextureOverride`` instead; any other name is returned as fixed
+        
+        Example: ``getRunOrderName("TextureOverrideLegsA", "TextureOverrideLegsAMiyabiBlossomRemapFix")`` ->
+        ``"TextureOverrideMiyabiBlossomRemapFixLegsA"``
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The `section`_'s name
+        
+        fixed: :class:`str`
+            Its fixed name, which starts with ``name`` (eg. from :meth:`getRemapFixName`)
+        
+        Returns
+        -------
+        :class:`str`
+            The fixed name, in the run order of ``name``
+        """
+    @staticmethod
     def getTextureOverrideRemapFix(component: str, obj: str, modName: str = '') -> str:
         """
         The name of the ``TextureOverride`` `section`_ a fix invents for some mod object
@@ -22589,6 +22737,28 @@ class MigotoParser(BaseIniParser):
     @trackKeys.setter
     def trackKeys(self, arg0: bool) -> None:
         ...
+class MiyabiList:
+    """
+    
+    Miyabi -> MiyabiBlossom (ZZZ) as the shared :class:`ZZMIList` over her table (``MiyabiList.cpp``).
+    ``Tools/Misc/Prototypes/miyabiList.py`` is the same list in Python
+        
+    """
+    @staticmethod
+    def fixer() -> CppIniFixFactory:
+        """
+        :class:`CppIniFixFactory`: the fixer for every target component, for :meth:`CppStrategyOverrides.setFixer`
+        """
+    @staticmethod
+    def parser() -> CppIniParseFactory:
+        """
+        :class:`CppIniParseFactory`: the parser, for :meth:`CppStrategyOverrides.setParser`
+        """
+    @staticmethod
+    def table() -> ZZMIList.Table:
+        """
+        :class:`ZZMIList.Table`: the pair's table: what the pair decides
+        """
 class ModAssets:
     """
     
@@ -29857,6 +30027,59 @@ class RemapBlendResource(RemapIniFixResource):
     @vgRemap.setter
     def vgRemap(self, arg0: VGRemap) -> None:
         ...
+class RemapBufRestrideResource(RemapFileAddResource):
+    """
+    
+    This class inherits from :class:`RemapFileAddResource`
+    
+    A mod's buffer rewritten in another layout -- see :meth:`BufFile.restride` -- and written to the fixed path, as
+    :class:`BufRestrideReplace` builds it
+    
+    The source is read when the resource is FIXED, not when it is built, so a buffer the run itself writes or downloads first is
+    read as it ends up. Like every add, it is counted under :attr:`RemapStats.fileAdd`, by the path it writes
+        
+    """
+    def __init__(self, iniFolderPath: str, fromPath: str, fixedPath: str, fromElements: typing.Any, toElements: typing.Any, fillFrom: collections.abc.Mapping[str, str] = {}, type: str = 'resourceRemapFileAdd') -> None:
+        """
+        Constructs a new restride resource
+        
+        Parameters
+        ----------
+        iniFolderPath: :class:`str`
+            The path to the folder of the .ini file
+        
+        fromPath: :class:`str`
+            The mod's buffer to read
+        
+        fixedPath: :class:`str`
+            The path the rewritten buffer is written to
+        
+        fromElements: List[:class:`BufElementType`]
+            The layout 'fromPath' is in, in byte order -- each is cloned
+        
+        toElements: List[:class:`BufElementType`]
+            The layout to write, in byte order -- each is cloned
+        
+        fillFrom: Dict[:class:`str`, :class:`str`]
+            See :meth:`BufFile.restride` :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``{}``
+        
+        type: :class:`str`
+            The name for the type of resource :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``"resourceRemapFileAdd"``
+        """
+    @property
+    def fillFrom(self) -> dict[str, str]:
+        """
+        Dict[:class:`str`, :class:`str`]: See :meth:`BufFile.restride`
+        """
+    @property
+    def fromPath(self) -> str:
+        """
+        :class:`str`: The mod's buffer to read, as an absolute path
+        """
 class RemapFileAddResource(RemapIniResource):
     """
     
@@ -32815,6 +33038,10 @@ class SectionText:
     def orElse(self) -> SectionText:
         """
         Adds the ``else`` of the innermost open ``if``. Returns this builder
+        """
+    def orElseIf(self, predicate: str) -> SectionText:
+        """
+        Adds an ``else if <predicate>`` of the innermost open ``if``. Returns this builder
         """
     def prefix(self, text: str) -> SectionText:
         """
@@ -39639,4 +39866,315 @@ class ZZMIBuilder:
     def miyabiBlossom() -> ModType:
         """
         Creates the :class:`ModType` for MiyabiBlossom (Miyabi's Dignified Blossom skin)
+        """
+class ZZMIList:
+    """
+    
+    The fix of a Zenless Zone Zero (ZZMI) pair as ONE parser list and, for each target component, ONE fixer list, written out
+    once in ``ZZMIList.cpp`` over the pair's :class:`ZZMIList.Table`. A ZZZ character is several components, each a mesh of its
+    own, and so is its skin: each source component lands on one target component, so the fix is one fixer per TARGET component.
+    ``Tools/Misc/Prototypes/miyabiList.py`` is the same list in Python
+        
+    """
+    class Extra:
+        """
+        An object the source's game draws for its own outfit only, which the target never draws
+        """
+        def __init__(self, name: str, ib: str, vertices: typing.SupportsInt | typing.SupportsIndex, indices: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def ib(self) -> str:
+            """
+            :class:`str`: the ib the game draws it with: the hash a mod skips it by
+            """
+        @ib.setter
+        def ib(self, arg0: str) -> None:
+            ...
+        @property
+        def indices(self) -> int:
+            """
+            :class:`int`: its index count
+            """
+        @indices.setter
+        def indices(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: its name in the download folder, after the source's
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
+            ...
+        @property
+        def vertices(self) -> int:
+            """
+            :class:`int`: its vertex count
+            """
+        @vertices.setter
+        def vertices(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+    class Frozen:
+        """
+        A register bound to a frozen copy of the source's, one per pass
+        """
+        def __init__(self, reg: str, perPass: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def perPass(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: per pass: its ``filter_index`` and the file's name
+            """
+        @perPass.setter
+        def perPass(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: the register, eg. ``ps-cb3``
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+    class Pass:
+        """
+        A pixel shader told apart by a ``filter_index``: its section's label, its hash, its index
+        """
+        def __init__(self, label: str, shader: str, filterIndex: str) -> None:
+            ...
+        @property
+        def filterIndex(self) -> str:
+            """
+            :class:`str`: the ``filter_index`` it is given
+            """
+        @filterIndex.setter
+        def filterIndex(self, arg0: str) -> None:
+            ...
+        @property
+        def label(self) -> str:
+            """
+            :class:`str`: its ``ShaderOverride`` section's label
+            """
+        @label.setter
+        def label(self, arg0: str) -> None:
+            ...
+        @property
+        def shader(self) -> str:
+            """
+            :class:`str`: the pixel shader's hash
+            """
+        @shader.setter
+        def shader(self, arg0: str) -> None:
+            ...
+    class Slot:
+        """
+        A component's draw slot: the first index each side draws it at, and the target's index count
+        """
+        def __init__(self, source: str, target: str, indexCount: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def indexCount(self) -> int:
+            """
+            :class:`int`: the target's index count
+            """
+        @indexCount.setter
+        def indexCount(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def source(self) -> str:
+            """
+            :class:`str`: the source's first index
+            """
+        @source.setter
+        def source(self, arg0: str) -> None:
+            ...
+        @property
+        def target(self) -> str:
+            """
+            :class:`str`: the target's first index
+            """
+        @target.setter
+        def target(self, arg0: str) -> None:
+            ...
+    class Table:
+        """
+        
+        The pair's own data: what it decides. The fields marked NO TABLE YET are game data waiting for a versioned table
+            
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def bandMoves(self) -> dict[str, dict[int, int]]:
+            """
+            Dict[:class:`str`, Dict[:class:`int`, :class:`int`]]: a component's light map bands onto the target's
+            """
+        @bandMoves.setter
+        def bandMoves(self, arg0: collections.abc.Mapping[str, collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]) -> None:
+            ...
+        @property
+        def cross(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: (first, second): a first-component mesh the mod draws from the second's slot goes back to the first's
+            """
+        @cross.setter
+        def cross(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def downloads(self) -> list[str]:
+            """
+            List[:class:`str`]: the download folders: game, character, version -- NO TABLE YET
+            """
+        @downloads.setter
+        def downloads(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def extras(self) -> list[tuple[str, list[ZZMIList.Extra]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`ZZMIList.Extra`]]]: each component's extra objects -- NO TABLE YET
+            """
+        @extras.setter
+        def extras(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.Extra]]]) -> None:
+            ...
+        @property
+        def frozen(self) -> list[tuple[str, list[ZZMIList.Frozen]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers -- NO TABLE YET
+            """
+        @frozen.setter
+        def frozen(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.Frozen]]]) -> None:
+            ...
+        @property
+        def passes(self) -> list[ZZMIList.Pass]:
+            """
+            List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in -- NO TABLE YET
+            """
+        @passes.setter
+        def passes(self, arg0: collections.abc.Sequence[ZZMIList.Pass]) -> None:
+            ...
+        @property
+        def roleRegs(self) -> dict[str, str]:
+            """
+            Dict[:class:`str`, :class:`str`]: each role's register on the main shader -- NO TABLE YET
+            """
+        @roleRegs.setter
+        def roleRegs(self, arg0: collections.abc.Mapping[str, str]) -> None:
+            ...
+        @property
+        def routes(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: each source component's target component
+            """
+        @routes.setter
+        def routes(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
+            ...
+        @property
+        def slots(self) -> list[tuple[str, list[tuple[str, ZZMIList.Slot]]]]:
+            """
+            List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`ZZMIList.Slot`]]]]: each component's draw slots -- NO TABLE YET
+            """
+        @slots.setter
+        def slots(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[tuple[str, ZZMIList.Slot]]]]) -> None:
+            ...
+        @property
+        def source(self) -> ModTypeId:
+            """
+            :class:`ModTypeId`: the source character
+            """
+        @source.setter
+        def source(self, arg0: ModTypeId) -> None:
+            ...
+        @property
+        def target(self) -> ModTypeId:
+            """
+            :class:`ModTypeId`: the target skin
+            """
+        @target.setter
+        def target(self, arg0: ModTypeId) -> None:
+            ...
+        @property
+        def texcoordStrides(self) -> dict[str, tuple[int, int]]:
+            """
+            Dict[:class:`str`, Tuple[:class:`int`, :class:`int`]]: each component's (source, target) texcoord stride -- NO TABLE YET
+            """
+        @texcoordStrides.setter
+        def texcoordStrides(self, arg0: collections.abc.Mapping[str, tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]) -> None:
+            ...
+        @property
+        def textures(self) -> list[tuple[str, list[ZZMIList.Texture]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`ZZMIList.Texture`]]]: the texture roles each component carries
+            """
+        @textures.setter
+        def textures(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.Texture]]]) -> None:
+            ...
+    class Texture:
+        """
+        A texture role a component carries: its hash type, its role, and whether a role the mod recolours by no hash gets her game texture
+        """
+        def __init__(self, hashType: str, role: str, fallback: bool = True) -> None:
+            ...
+        @property
+        def fallback(self) -> bool:
+            """
+            :class:`bool`: whether a mod that recolours it by no hash gets her game texture
+            """
+        @fallback.setter
+        def fallback(self, arg0: bool) -> None:
+            ...
+        @property
+        def hashType(self) -> str:
+            """
+            :class:`str`: its hash type, eg. ``tex_a_diffuse``
+            """
+        @hashType.setter
+        def hashType(self, arg0: str) -> None:
+            ...
+        @property
+        def role(self) -> str:
+            """
+            :class:`str`: its role, eg. ``diffuse``
+            """
+        @role.setter
+        def role(self, arg0: str) -> None:
+            ...
+    BandTolerance: typing.ClassVar[int] = 8
+    BlendStride: typing.ClassVar[int] = 32
+    PositionStride: typing.ClassVar[int] = 40
+    SetTextures: typing.ClassVar[str] = 'CommandList\\ZZMI\\SetTextures'
+    ZZMITexture: typing.ClassVar[str] = 'Resource\\ZZMI\\'
+    @staticmethod
+    def bandLevels() -> list[int]:
+        """
+        List[:class:`int`]: the red levels a light map's material bands sit at
+        """
+    @staticmethod
+    def fixer(table: ZZMIList.Table) -> CppIniFixFactory:
+        """
+        :class:`CppIniFixFactory`: the fixer list over 'table', for every target component, for :meth:`CppStrategyOverrides.setFixer`
+        """
+    @staticmethod
+    def hashKinds() -> list[tuple[str, str]]:
+        """
+        List[Tuple[:class:`str`, :class:`str`]]: the hash types that name a component's graphs, and the object each sorts into
+        """
+    @staticmethod
+    def parser(table: ZZMIList.Table) -> CppIniParseFactory:
+        """
+        :class:`CppIniParseFactory`: the parser list over 'table', for :meth:`CppStrategyOverrides.setParser`
+        """
+    @staticmethod
+    def preSkinOutputs() -> list[str]:
+        """
+        List[:class:`str`]: what a pre-skin pass captures its stream-out with: ``ResourceX = copy so0``
+        """
+    @staticmethod
+    def roleNames() -> dict[str, str]:
+        """
+        Dict[:class:`str`, :class:`str`]: each texture role's name in a file or a ``Resource\\ZZMI\\<Role>`` slot
+        """
+    @staticmethod
+    def texcoordFill() -> dict[str, str]:
+        """
+        Dict[:class:`str`, :class:`str`]: the element a widened texcoord fills each new element from
         """

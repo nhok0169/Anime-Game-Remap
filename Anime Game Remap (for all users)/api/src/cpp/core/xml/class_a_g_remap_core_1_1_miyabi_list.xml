@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_miyabi_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::MiyabiList</compoundname>
+    <includes refid="_miyabi_list_8h" local="no">MiyabiList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_miyabi_list_1af7e05baf70963713cfd6cadd3a9dc42f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table" kindref="compound">ZZMIList::Table</ref></type>
+        <definition>ZZMIList::Table AGRemapCore::MiyabiList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::MiyabiList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="33" column="36" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="20" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_miyabi_list_1aa770740e7f43470e5e5fb16e440d5fcd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::MiyabiList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::MiyabiList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="38" column="45" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="68" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_miyabi_list_1aa781ad08785d5c96f250f350db6eed11" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::MiyabiList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::MiyabiList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer, for every component of the skin: the shared list over her table. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="43" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="73" bodyend="75"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+Miyabi -&gt; MiyabiBlossom (ZZZ) as the shared :cpp:class:`ZZMIList` over her table. ``Tools/Misc/Prototypes/miyabiList.py``
+is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="28" column="5" bodyfile="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" bodystart="28" bodyend="44"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_miyabi_list_1aa781ad08785d5c96f250f350db6eed11" prot="public" virt="non-virtual"><scope>AGRemapCore::MiyabiList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_miyabi_list_1aa770740e7f43470e5e5fb16e440d5fcd" prot="public" virt="non-virtual"><scope>AGRemapCore::MiyabiList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_miyabi_list_1af7e05baf70963713cfd6cadd3a9dc42f" prot="public" virt="non-virtual"><scope>AGRemapCore::MiyabiList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

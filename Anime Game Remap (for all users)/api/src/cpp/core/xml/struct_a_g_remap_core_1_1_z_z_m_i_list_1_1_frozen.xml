@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::Frozen</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen_1a027a6c52f8667208f6b982276a8dbedf" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Frozen::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Frozen::reg</qualifiedname>
+        <briefdescription>
+<para>the register, eg. <computeroutput>ps-cb3</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="167" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="167" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen_1a01dca4dc40a2a5dd9266ee981b959fe5" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1af54a736bd8015d308bdb7f053442fd29" kindref="member">Pair</ref> &gt;</type>
+        <definition>std::vector&lt;Pair&gt; AGRemapCore::ZZMIList::Frozen::perPass</definition>
+        <argsstring></argsstring>
+        <name>perPass</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Frozen::perPass</qualifiedname>
+        <briefdescription>
+<para>per pass: its <computeroutput>filter_index</computeroutput> and the file&apos;s name </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="168" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="168" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A register bound to a frozen copy of the source&apos;s, one per pass: (the pass&apos;s <computeroutput>filter_index</computeroutput>, the file). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="166" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="166" bodyend="169"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen_1a01dca4dc40a2a5dd9266ee981b959fe5" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Frozen</scope><name>perPass</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen_1a027a6c52f8667208f6b982276a8dbedf" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Frozen</scope><name>reg</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -45,7 +45,10 @@ WuWa (2026-12-16)**: every WuWa builder row is a `<Source>List` (the shared `WWM
 pair's own steps), identical by file to the Python `Tools/Misc/Prototypes/<source>ListTarget.py` on all 72 real mods.
 `WWMIFixerConfig`, `WWMIParserConfig`, `makeWWMIFixer` / `makeWWMIParser`, `WWMITextureFacts`, `LynaeData`, the per-pair
 `*Fixer` / `*Parser` / `*Textures` files and `genWWMIAssetData.py` are GONE -- every older note below that names them is
-history. The WWMI data tables are kept by hand, and `WWMIFixer` / `WWMIParser` hold only WWMI's facts. See
+history. The WWMI data tables are kept by hand, and `WWMIFixer` / `WWMIParser` hold only WWMI's facts. **And ZZZ (2026-12-17)**:
+Miyabi -> MiyabiBlossom is `MiyabiList`, the shared `ZZMIList` over her `Table` (one fixer factory for every target
+component), identical by file to `Tools/Misc/Prototypes/miyabiList.py` on her 12 real and 8 synthetic mods;
+`ZZMIFixerConfig`, `makeZZMIFixer` / `makeZZMIParser`, `ZZMIModObjs` and `MiyabiFixer` / `MiyabiParser` are GONE. See
 [`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)'s "The swap and the retirement". **A `GraphVarApply`
 step whose value may be none returns `std::optional<std::optional<T>>`** (an outer `nullopt` files nothing, and the
 next step's read throws): it bit twice in the WuWa port.

@@ -172,6 +172,21 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             ``<modName><RemapDL><thing><.ini stem>`` -- the name of a file a fix writes for ONE ``.ini`` file: two
+             ``.ini`` files in one folder writing the same name would have an undo of one delete the other's. The stem
+             keeps letters, digits, ``_`` and every non-ASCII character (a stem in another script must not collapse to
+             nothing)
+             @endrst
+             *
+             * @param modName The mod the fix is for, eg. ``"MiyabiBlossomDress"``
+             * @param thing What the file holds, eg. ``"Diffuse"``
+             * @param iniFile The ``.ini`` file's path
+             */
+            static std::string perIniName(const std::string& modName, const std::string& thing, const std::string& iniFile);
+
+            /**
+             * @brief
+             @rst
              ``GI/<charFolder>/<versionFolder>/<prefix><kind><ext>`` -- the path under
              \ref downloadFolder a download is fetched from :raw-html:`<br />` :raw-html:`<br />`
 

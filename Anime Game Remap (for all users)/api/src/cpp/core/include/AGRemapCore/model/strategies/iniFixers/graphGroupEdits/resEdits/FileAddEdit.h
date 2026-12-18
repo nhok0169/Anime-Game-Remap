@@ -95,6 +95,16 @@ namespace AGRemapCore {
                  @endrst
                  */
                 std::function<std::vector<std::uint8_t>()> makeBytes;
+
+                /**
+                 * @brief
+                 @rst
+                 Files, relative to the ``.ini`` file, whose bytes are appended after the contents (\ref bytes or
+                 \ref makeBytes) when the file is written -- eg. a buffer padded with empty entries and then the
+                 buffers the run downloads. **Default**: empty
+                 @endrst
+                 */
+                std::vector<std::string> appendFiles;
             };
 
             /**

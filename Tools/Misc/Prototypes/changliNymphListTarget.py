@@ -256,7 +256,7 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([ROWS, THIS, "linkedFiles", "identified", "passTags"], lambda rows, this, linked, identified, passTags: {(c, role): [] if role in GAME_ONLY else [C.Row.conditioned(resource,
             r.condition if r.condition is None else functools.reduce(operator.or_, [r.condition.withValue(K.WWMIObjectDetected, "1").withValue(stage, tag)
             for stage, tag in passTags[c] or [(K.WWMIObjectDetected, "1")]]))
-            for r in C.rowsOf(rows, ("", c), [reg for reg, ro in SOURCE_REGS[c].items() if ro == role]) + C.rowsOf(this, (TEXTURE, role), K.This)
+            for r in C.rowsOf(rows, ("", c), [reg for reg, ro in SOURCE_REGS[c].items() if ro == role]) + (C.rowsOf(this, (TEXTURE, role), K.This) if any(t.value.strip().lower().startswith(K.TexRegPrefix) for t in C.rowsOf(rows, ("", c), K.CheckTextureOverride)) else [])
             for resource in [iniFile.resourceNamed(r.value)] if resource and (path := iniFile.resourcePath(resource)) is not None and os.path.isfile(path)
             and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role]

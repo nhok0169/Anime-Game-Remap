@@ -638,7 +638,8 @@ namespace AGRemapCore {
             steps.back()->name = "boneNumbering";
 
             // ---- what binds each of her roles in the mod, in the order 3DMigoto runs it, each under its own `if`: what the
-            //      component binds at the role's register, then the mod's overrides of the role's hashes, oldest hash first
+            //      component binds at the role's register, then -- where the component checks its textures
+            //      (CheckTextureOverride = ps-tN) -- the mod's overrides of the role's hashes, oldest hash first
             //      (only the game's current one fires, so the newest a mod overrides has the last word) and one hash's
             //      sections as 3DMigoto runs them all, by match_priority then section name -- the last `this` has the last
             //      word where it fires -- a resource the mod could use only (its file in the folder and, for a mask, not
@@ -756,7 +757,14 @@ namespace AGRemapCore {
                         }
                     }
                     std::vector<const Row*> ordered = C::rowsOf(objRows, {ModObj("", c)}, regs);
-                    std::vector<const Row*> overriding = C::rowsOf(textures, ModObj(Texture, role), K::This);
+                    // an override of a texture hash fires on a draw only where the draw checks its textures
+                    // (CheckTextureOverride = ps-tN): WWMI skips the game's draw, so a component that checks none draws only
+                    // what it binds itself
+                    const std::vector<const Row*> checks = C::rowsOf(objRows, {ModObj("", c)}, std::vector<std::string>{K::CheckTextureOverride});
+                    const bool checked = std::any_of(checks.begin(), checks.end(), [](const Row* r) {
+                        return StringTools::startsWith(StringTools::toLower(stripped(r->value)), K::TexRegPrefix);
+                    });
+                    std::vector<const Row*> overriding = checked ? C::rowsOf(textures, ModObj(Texture, role), K::This) : std::vector<const Row*>{};
                     const auto hashOf = [&](const Row* r) {
                         for (const Row* h : C::rowsOf(textures, ModObj(Texture, role), K::Hash)) {
                             if (h->section == r->section) {

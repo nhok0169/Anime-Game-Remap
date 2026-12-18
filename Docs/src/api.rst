@@ -2989,6 +2989,17 @@ VersionSet
 
 :raw-html:`<br />`
 
+VertexColourFile
+================
+
+.. attributetable:: FixRaidenBoss2.VertexColourFile
+
+.. autoclass:: FixRaidenBoss2.VertexColourFile
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 VertexCounts
 ============
 

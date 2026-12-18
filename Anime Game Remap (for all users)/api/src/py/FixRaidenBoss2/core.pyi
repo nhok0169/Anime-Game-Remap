@@ -4,7 +4,7 @@ C++ internal core of AGRemap
 from __future__ import annotations
 import collections.abc
 import typing
-__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChangliList', 'ChangliNymphList', 'ChannelMapFilter', 'ChisaList', 'ChisaParfaitList', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIFixer', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IbSplitConfig', 'IbSplitGroupResource', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'JinhsiBlossomList', 'JinhsiList', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeList', 'LynaePeppermintList', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SanhuaExorcistList', 'SanhuaList', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexFxLayout', 'TexRegLayout', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexCounts', 'WWMIBuilder', 'WWMIList', 'WWMINames', 'WWMISections', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap']
+__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChangliList', 'ChangliNymphList', 'ChannelMapFilter', 'ChisaList', 'ChisaParfaitList', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIFixer', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IbSplitConfig', 'IbSplitGroupResource', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'JinhsiBlossomList', 'JinhsiList', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeList', 'LynaePeppermintList', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SanhuaExorcistList', 'SanhuaList', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexFxLayout', 'TexRegLayout', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexColourFile', 'VertexCounts', 'WWMIBuilder', 'WWMIList', 'WWMINames', 'WWMISections', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap']
 class BaseBufEditor:
     """
     
@@ -19981,6 +19981,8 @@ class IniKeywords:
     WWMIBlendRemapperReverseReg: typing.ClassVar[str] = 'cs-t34'
     WWMIBlendRemapperVertexVGReg: typing.ClassVar[str] = 'cs-t35'
     WWMIBoneDataCb: typing.ClassVar[str] = 'vs-cb4'
+    WWMIColorBuffer: typing.ClassVar[str] = 'ResourceColorBuffer'
+    WWMIColorReg: typing.ClassVar[str] = 'vb3'
     WWMIColourTarget: typing.ClassVar[str] = 'o3'
     WWMICustomMeshScale: typing.ClassVar[str] = '$\\WWMIv1\\custom_mesh_scale'
     WWMICustomVertexCount: typing.ClassVar[str] = '$\\WWMIv1\\custom_vertex_count'
@@ -37375,6 +37377,155 @@ class VersionSet:
     @versions.setter
     def versions(self, arg1: collections.abc.Iterable) -> None:
         ...
+class VertexColourFile:
+    """
+    
+    Reads and edits a vertex colour buffer (a WWMI mesh's ``Color.buf``): 4 bytes a vertex, one 8-bit channel each
+    (``R8G8B8A8_UNORM``)
+    
+    A character's shader may read a channel of it the other character's shader ignores. A mod authored for the second often
+    leaves that channel at its authoring tool's default (white), which the first then reads as a material input.
+    :meth:`constantChannels` over the game's own mesh says which channels a component holds at one value,
+    :meth:`commonChannels` what another character's slot mostly holds, and :meth:`agreed` the values both agree on -- which
+    :meth:`overwritten` writes over a mod's buffer
+    
+    A channel list is 4 values, R G B A, each an :class:`int` or ``None``
+        
+    """
+    class Overwrite:
+        """
+        
+        Values for some channels of a set of vertices
+            
+        """
+        def __init__(self, vertices: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex] = [], values: typing.Annotated[collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex | None], "FixedSize(4)"] = [None, None, None, None]) -> None:
+            ...
+        @property
+        def values(self) -> typing.Annotated[list[int | None], "FixedSize(4)"]:
+            """
+            List[Optional[:class:`int`]]: The value of each channel written, ``None`` to keep the channel
+            """
+        @values.setter
+        def values(self, arg0: typing.Annotated[collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex | None], "FixedSize(4)"]) -> None:
+            ...
+        @property
+        def vertices(self) -> list[int]:
+            """
+            List[:class:`int`]: The vertices
+            """
+        @vertices.setter
+        def vertices(self, arg0: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+    Stride: typing.ClassVar[int] = 4
+    @staticmethod
+    def agreed(held: typing.Annotated[collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex | None], "FixedSize(4)"], common: typing.Annotated[collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex | None], "FixedSize(4)"]) -> typing.Annotated[list[int | None], "FixedSize(4)"]:
+        """
+        The channels where 'held' (a component's :meth:`constantChannels` on its own character) and 'common' (the slot's
+        :meth:`commonChannels` on the other character) give the same value -- that value; ``None`` elsewhere
+        
+        Parameters
+        ----------
+        held: List[Optional[:class:`int`]]
+            The values one character holds
+        
+        common: List[Optional[:class:`int`]]
+            The values the other mostly holds
+        
+        Returns
+        -------
+        List[Optional[:class:`int`]]
+            The agreed values
+        """
+    @staticmethod
+    def commonChannels(bytes: bytes, vertices: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> typing.Annotated[list[int | None], "FixedSize(4)"]:
+        """
+        For each channel, the value most of 'vertices' hold in 'bytes' (the lowest of a tie) -- ``None`` when no vertex is
+        listed. A vertex past the buffer's end is skipped
+        
+        Parameters
+        ----------
+        bytes: :class:`bytes`
+            The buffer, :attr:`Stride` bytes a vertex
+        
+        vertices: List[:class:`int`]
+            The vertices
+        
+        Returns
+        -------
+        List[Optional[:class:`int`]]
+            The value of each channel
+        """
+    @staticmethod
+    def constantChannels(bytes: bytes, vertices: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> typing.Annotated[list[int | None], "FixedSize(4)"]:
+        """
+        For each channel, the value every one of 'vertices' holds in 'bytes' -- ``None`` where two differ, or where no vertex
+        is listed. A vertex past the buffer's end is skipped
+        
+        Parameters
+        ----------
+        bytes: :class:`bytes`
+            The buffer, :attr:`Stride` bytes a vertex
+        
+        vertices: List[:class:`int`]
+            The vertices
+        
+        Returns
+        -------
+        List[Optional[:class:`int`]]
+            The value of each channel
+        """
+    @staticmethod
+    def overwritten(bytes: bytes, overwrites: collections.abc.Sequence[VertexColourFile.Overwrite]) -> typing.Any:
+        """
+        A copy of 'bytes' with each overwrite's values written over its vertices -- or ``None`` when no byte changes. A vertex
+        past the buffer's end is skipped
+        
+        Parameters
+        ----------
+        bytes: :class:`bytes`
+            The buffer, :attr:`Stride` bytes a vertex
+        
+        overwrites: List[:class:`VertexColourFile.Overwrite`]
+            The overwrites, applied in order
+        
+        Returns
+        -------
+        Optional[:class:`bytes`]
+            The changed buffer, or ``None``
+        """
+    @staticmethod
+    def readBytes(path: str) -> typing.Any:
+        """
+        The bytes of the file at 'path', or ``None`` when it cannot be read
+        
+        Parameters
+        ----------
+        path: :class:`str`
+            The file
+        
+        Returns
+        -------
+        Optional[:class:`bytes`]
+            The bytes
+        """
+    @staticmethod
+    def verticesOf(indices: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex], ranges: collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]) -> list[int]:
+        """
+        The vertices the triangles of some draws reach, each once, in ascending order
+        
+        Parameters
+        ----------
+        indices: List[:class:`int`]
+            The mesh's index list -- see :meth:`IbFile.getIndices`
+        
+        ranges: List[Tuple[:class:`int`, :class:`int`]]
+            Each draw's ``(index count, first index)``. A range past the list's end is cut at it
+        
+        Returns
+        -------
+        List[:class:`int`]
+            The vertices
+        """
 class VertexCounts:
     """
     
@@ -38407,6 +38558,14 @@ class WWMIList:
             """
         @targetLabels.setter
         def targetLabels(self, arg0: collections.abc.Mapping[str, str]) -> None:
+            ...
+        @property
+        def vertexColours(self) -> bool:
+            """
+            :class:`bool`: set the mod's vertex colours where both characters' game meshes agree (:class:`VertexColourFile`)
+            """
+        @vertexColours.setter
+        def vertexColours(self, arg0: bool) -> None:
             ...
     @staticmethod
     def fixer(table: WWMIList.Table) -> CppIniFixFactory:

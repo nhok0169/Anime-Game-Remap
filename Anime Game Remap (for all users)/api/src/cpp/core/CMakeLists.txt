@@ -308,6 +308,7 @@ add_library(AGRemapCore STATIC
     src/model/files/BlendFile.cpp
     src/model/files/PositionFile.cpp
     src/model/files/TexcoordFile.cpp
+    src/model/files/VertexColourFile.cpp
     src/model/files/IbFile.cpp
     src/model/files/VbFile.cpp
     src/model/strategies/bufEditors/BaseBufEditor.cpp

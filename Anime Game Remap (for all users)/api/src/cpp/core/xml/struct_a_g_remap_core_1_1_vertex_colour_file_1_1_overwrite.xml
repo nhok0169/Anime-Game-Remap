@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::VertexColourFile::Overwrite</compoundname>
+    <includes refid="_vertex_colour_file_8h" local="no">VertexColourFile.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite_1ad20d0cbb3dd8fb89f725867f73e5f229" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::size_t &gt;</type>
+        <definition>std::vector&lt;std::size_t&gt; AGRemapCore::VertexColourFile::Overwrite::vertices</definition>
+        <argsstring></argsstring>
+        <name>vertices</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::Overwrite::vertices</qualifiedname>
+        <briefdescription>
+<para>the vertices </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="53" column="29" bodyfile="include/AGRemapCore/model/files/VertexColourFile.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite_1a4912802ac2ec8c6a76bc63f6a65c7fa2" prot="public" static="no" mutable="no">
+        <type><ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" kindref="member">Channels</ref></type>
+        <definition>Channels AGRemapCore::VertexColourFile::Overwrite::values</definition>
+        <argsstring></argsstring>
+        <name>values</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::Overwrite::values</qualifiedname>
+        <briefdescription>
+<para>the value of each channel written, <computeroutput>std::nullopt</computeroutput> to keep the channel </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="54" column="26" bodyfile="include/AGRemapCore/model/files/VertexColourFile.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Values for some channels of a set of vertices. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="52" column="13" bodyfile="include/AGRemapCore/model/files/VertexColourFile.h" bodystart="52" bodyend="55"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite_1a4912802ac2ec8c6a76bc63f6a65c7fa2" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile::Overwrite</scope><name>values</name></member>
+      <member refid="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite_1ad20d0cbb3dd8fb89f725867f73e5f229" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile::Overwrite</scope><name>vertices</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

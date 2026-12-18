@@ -831,6 +831,14 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             The vertex stream a WWMI mesh's vertex colours are bound at (``vb3``)
+             @endrst
+             */
+            static inline const std::string WWMIColorReg = "vb3";
+
+            /**
+             * @brief
+             @rst
              The vertex stream a WWMI mesh's blend is bound at (``vb4``)
              @endrst
              */
@@ -1206,6 +1214,14 @@ namespace AGRemapCore {
              @endrst
              */
             static inline const std::string WWMITexcoordBuffer = "ResourceTexcoordBuffer";
+
+            /**
+             * @brief
+             @rst
+             A WWMI Tools export's ``Color.buf`` resource
+             @endrst
+             */
+            static inline const std::string WWMIColorBuffer = "ResourceColorBuffer";
 
             /**
              * @brief

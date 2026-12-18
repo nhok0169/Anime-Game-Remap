@@ -50,6 +50,7 @@ namespace AGRemapCore {
         t.gameLeft = {"eyeMask", "eyeIris", "napeGlow"};
         // the influences a vertex the skin's draws read (both write 4) -- no table yet
         t.influences = 4;
+        t.vertexColours = true;     // Peach Blossom's shaders read the colour stream's blue, which Jinhsi's mods leave white
         t.targetLabels = {{"component0", "bangs"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "dress"}, {"component4", "body"},
                           {"component5", "eyes"}, {"component6", "nape mark"}, {"component7", "sheer skirt"}};
         return t;

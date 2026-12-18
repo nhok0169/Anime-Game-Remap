@@ -4334,6 +4334,7 @@
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a61f7e05a3d74671c1c7ac667188db639" kind="variable"><name>WWMIShapeKeyVertexIdReg</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a3f7d746969ecc140f174e11149cc0353" kind="variable"><name>WWMIShapeKeyVertexOffsetReg</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1af57312decab2784bd6f51594f8bbe83f" kind="variable"><name>WWMITexcoordReg</name></member>
+    <member refid="class_a_g_remap_core_1_1_ini_keywords_1a4f2b4b1c9918c7d11b9e747cdea15466" kind="variable"><name>WWMIColorReg</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a005776511c7c73a424d27bcab63fce5f" kind="variable"><name>WWMIBlendReg</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1af84e085d63bdc7955acf3960393f580c" kind="variable"><name>WWMIShapeKeyStreamReg</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a5a86982b0ee14d17327f300b1f26c9a3" kind="variable"><name>WWMIColourTarget</name></member>
@@ -4382,6 +4383,7 @@
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a79cc87ea387221064c61977663053aef" kind="variable"><name>WWMIIndexBuffer</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1ace168d3fc6733d1fe9281d0a8294bde3" kind="variable"><name>WWMIPositionBuffer</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a0dd7cb82814abfbfb020b9af5b90d448" kind="variable"><name>WWMITexcoordBuffer</name></member>
+    <member refid="class_a_g_remap_core_1_1_ini_keywords_1a66a1dc58093f9381b5860b2565544278" kind="variable"><name>WWMIColorBuffer</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a860ea33450dae15491e45fdcc005779e" kind="variable"><name>WWMIVectorBuffer</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1a0d6e7fc2d569d505963261bb8855a63d" kind="variable"><name>WWMIShapeKeyOffsetBuffer</name></member>
     <member refid="class_a_g_remap_core_1_1_ini_keywords_1adddf98f965ae7ea1c914c2d2a8843718" kind="variable"><name>WWMIShapeKeyVertexIdBuffer</name></member>
@@ -6083,6 +6085,10 @@
     <member refid="class_a_g_remap_core_1_1_base_ordered_multi_map_1a31fbffc9cb726572b413de6c6cadc218" kind="function"><name>replaceValsImpl</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ordered_multi_map_1ad0e635cb014f810ca94456c2a5a19982" kind="function"><name>eraseHandle</name></member>
     <member refid="class_a_g_remap_core_1_1_base_ordered_multi_map_1a6eb1f64a4274ed4d0e24e7945c486687" kind="function"><name>normalizeIndex</name></member>
+  </compound>
+  <compound refid="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite" kind="struct"><name>AGRemapCore::VertexColourFile::Overwrite</name>
+    <member refid="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite_1ad20d0cbb3dd8fb89f725867f73e5f229" kind="variable"><name>vertices</name></member>
+    <member refid="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite_1a4912802ac2ec8c6a76bc63f6a65c7fa2" kind="variable"><name>values</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kind="struct"><name>AGRemapCore::WWMIList::Own</name>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own_1a65d60878de614b6e2bf98289c49f1599" kind="variable"><name>derive</name></member>
@@ -8329,6 +8335,7 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa53b696d94fa243bb6fe25ebac5d8c98" kind="variable"><name>influences</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a2fba3d448d01bf5956409966cd903515" kind="variable"><name>anchorChains</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a034362b560f53761b784d6a5a3324497" kind="variable"><name>currentPoseInCb3Only</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a35356eed7714ca13072ea4b53ceb569d" kind="variable"><name>vertexColours</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a0acb1ba2eaff7501e0f7279d24044abf" kind="variable"><name>targetLabels</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag" kind="struct"><name>AGRemapCore::ShaderFilterTags::Tag</name>
@@ -9131,6 +9138,16 @@
     <member refid="class_a_g_remap_core_1_1_version_set_1aa8fb36c082069308b86cef53c04443f7" kind="function"><name>findClosest</name></member>
     <member refid="class_a_g_remap_core_1_1_version_set_1a3d4541cce79eaafe4c970edbbad41685" kind="function"><name>findClosestFromSorted</name></member>
     <member refid="class_a_g_remap_core_1_1_version_set_1a2a917b4e5c1957efe05e8590439aa5e0" kind="function"><name>updateLatestVersion</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_vertex_colour_file" kind="class"><name>AGRemapCore::VertexColourFile</name>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" kind="typedef"><name>Channels</name></member>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a5432094e11924298c562d37f2b4c3491" kind="variable"><name>Stride</name></member>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a46224ec37315714fdbfd2ec438a6d24f" kind="function"><name>verticesOf</name></member>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1ab29ba61d88cf1d67c19bda9375befafa" kind="function"><name>constantChannels</name></member>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa50dda88eca94a5d8670f39ecd19b404" kind="function"><name>commonChannels</name></member>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a5a64c16ed5c9b8df190f5b400dbcb39e" kind="function"><name>agreed</name></member>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1ae1c6766d62aa3a7a2516eece40353395" kind="function"><name>overwritten</name></member>
+    <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a0129772a6475443098291a7bdfb6a32e" kind="function"><name>readBytes</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_vertex_counts" kind="class"><name>AGRemapCore::VertexCounts</name>
     <member refid="class_a_g_remap_core_1_1_vertex_counts_1a2f905a39394ed475806c9f9cd9c2cc59" kind="function"><name>VertexCounts</name></member>
@@ -11018,6 +11035,8 @@
   <compound refid="_texture_file_8h" kind="file"><name>TextureFile.h</name>
   </compound>
   <compound refid="_vb_file_8h" kind="file"><name>VbFile.h</name>
+  </compound>
+  <compound refid="_vertex_colour_file_8h" kind="file"><name>VertexColourFile.h</name>
   </compound>
   <compound refid="_if_content_part_8h" kind="file"><name>IfContentPart.h</name>
     <member refid="_if_content_part_8h_1abe734236c41b844c230d9d9509a8b120" kind="define"><name>RemoveKeyCheck</name></member>

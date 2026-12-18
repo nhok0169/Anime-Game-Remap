@@ -20,6 +20,7 @@ import functools
 import operator
 import os
 import posixpath
+import tempfile
 
 import FixRaidenBoss2 as FRB
 
@@ -68,6 +69,10 @@ GAME_LEFT = ["eyeMask", "eyeIris", "napeGlow"]
 INFLUENCES = 4
 BLEND_STRIDE = 2 * INFLUENCES
 
+# the skin's shaders read the colour stream's blue, which her mods leave white: the mod's vertex colours are set where both
+# characters' game meshes agree (VertexColourFile)
+VERTEX_COLOURS = True
+
 TARGET_LABELS = {"component0": "bangs", "component1": "hair", "component2": "face", "component3": "dress", "component4": "body",
                  "component5": "eyes", "component6": "nape mark", "component7": "sheer skirt"}
 
@@ -92,7 +97,63 @@ LINES_NAME = {(c, kind): N.getRemapFixName(K.CommandList + SOURCE + c[:1].upper(
 REF_NAME = {role: K.Resource + N.getModSuffixedName(role[:1].upper() + role[1:], K.RemapRef, TARGET) for role in ROLE_NAMES}
 DOWNLOAD = {role: N.getRemapDLResourceName(SOURCE + role[:1].upper() + role[1:]) for role in dict.fromkeys(role for *_, role in LINES)}
 TEXCOORD = K.Resource + N.getRemapFixName("TexcoordNoNaN", TARGET)
-FILE_GRAPHS = [(0, "", "texcoordFile")]
+COLOUR = K.Resource + N.getRemapFixName("VertexColour", TARGET)
+FILE_GRAPHS = [(0, "", "texcoordFile")] + ([(0, "", "colourFile")] if VERTEX_COLOURS else [])
+
+
+def gameMesh(modType, name, slot):
+    """A character's game mesh -- (its vertex colours, its indices, its version) -- fetched as a download is, from the folder of
+    the first texture the slot's main draw binds; None when it cannot be"""
+    version = next((modType.hashes.versionOf(h, [name, role]) for reg in range(16) for role in [modType.getTextureRole(slot, "ps-t" + str(reg))] if role
+                    for h in [modType.hashes.get([name, role], None, False)] if h is not None), None)
+    if version is None:
+        return None
+    folder = FRB.DownloadTools.versionFolder(version)
+    into = os.path.join(tempfile.gettempdir(), "AGRemapGameMeshes", name, folder)
+    try:
+        paths = [FRB.FileDownload(FRB.DownloadTools.url("WuWa", name, folder, name, kind, FRB.FileExt.Buf),
+                                  FRB.DownloadTools.fixedFileName(name, kind, FRB.FileExt.Buf)).get(into)[0] for kind in ("Color", "Index")]
+    except Exception:
+        return None
+    colours = FRB.VertexColourFile.readBytes(paths[0])
+    if colours is None or FRB.VertexColourFile.readBytes(paths[1]) is None:
+        return None
+    return colours, FRB.IbFile(paths[1]).getIndices(), version
+
+
+def gameVertices(modType, name, mesh, slot):
+    """The vertices a slot of a character's game mesh draws"""
+    first, count = modType.indices.get([name, "", slot], mesh[2], False), modType.indexCounts.get([name, "", slot], mesh[2], False)
+    return [] if first is None or count is None else FRB.VertexColourFile.verticesOf(mesh[1], [(int(count), int(first))])
+
+
+def vertexColourFile(iniFile, parser, meshFolder, draws):
+    """The mod's vertex colours set where both characters' game meshes agree, as the fix's file -- {} when nothing changes"""
+    colour, index = iniFile.resourcePath(K.WWMIColorBuffer), iniFile.resourcePath(K.WWMIIndexBuffer)
+    fmt = parser.parseData.firstCollected(DECLARED, K.WWMIColorBuffer, K.Format)
+    stride = parser.parseData.firstCollected(DECLARED, K.WWMIColorBuffer, K.Stride)
+    if (not colour or not index or fmt is None or iniFile.downloadMode == FRB.DownloadMode.Disabled
+            or (stride is not None and stride.value.strip() != str(FRB.VertexColourFile.Stride))):
+        return {}
+    modColours = FRB.VertexColourFile.readBytes(colour)
+    if modColours is None or not SLOTS:
+        return {}
+    ibFormat = parser.parseData.firstCollected(DECLARED, K.WWMIIndexBuffer, K.Format)
+    modIndices = FRB.IbFile(index, 4 if ibFormat is None else FRB.IbFile.bytesPerIndexOf(ibFormat.value.strip())).getIndices()
+    first = next(iter(SLOTS.items()))
+    source, target = gameMesh(S, SOURCE, first[0]), gameMesh(T, TARGET, first[1])
+    if source is None or target is None:
+        return {}
+    overwrites = [FRB.VertexColourFile.Overwrite(
+        FRB.VertexColourFile.verticesOf(modIndices, [r for v in draws.get(("", c), []) for r in [FRB.IniParseData.drawRangeOf(v)] if r is not None]),
+        FRB.VertexColourFile.agreed(FRB.VertexColourFile.constantChannels(source[0], gameVertices(S, SOURCE, source, c)),
+                                    FRB.VertexColourFile.commonChannels(target[0], gameVertices(T, TARGET, target, slot))))
+        for c, slot in SLOTS.items()]
+    changed = FRB.VertexColourFile.overwritten(modColours, overwrites)
+    if changed is None:
+        return {}
+    return {COLOUR: FRB.FileAddCreate.File(keys = [(K.Type, K.Buffer), (K.Format, fmt.value.strip()), (K.Stride, str(FRB.VertexColourFile.Stride))],
+                                           file = posixpath.join(meshFolder, TARGET + K.Remap + "Color.buf"), bytes = changed)}
 
 
 def usableFile(iniFile, resource):
@@ -333,6 +394,11 @@ def makeFixer(parser, toModName, modTypeId):
             for cleaned in [FRB.TexcoordFile.cleanedBytes(iniFile.resourcePath(K.WWMITexcoordBuffer), int(stride), iniFile.resourcePath(K.WWMIIndexBuffer))]
             if cleaned is not None} if iniFile.resourcePath(K.WWMITexcoordBuffer) and iniFile.resourcePath(K.WWMIIndexBuffer) else {}, "texcoordFile"),
         FRB.GraphVarApply(["texcoordFile"], bool, "texcoordCleaned"),
+        # ---- the mod's vertex colours, set on each component to the value of every channel her game mesh holds at one value
+        #      that the target slot's game mesh mostly holds too; both game meshes fetched as downloads are, from the folder of
+        #      the first texture the slot's main draw binds (none with downloads disabled); only where that changes something
+        *([FRB.GraphVarApply(["draws"], lambda draws: vertexColourFile(iniFile, parser, MESH_FOLDER, draws), "colourFile"),
+           FRB.GraphVarApply(["colourFile"], bool, "colourFixed")] if VERTEX_COLOURS else []),
         FRB.GraphVarApply(["merged", "draws"], lambda merged, draws: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")])
                 if PAST_256 else FRB.WWMIBlend.RemapFiles("", "", ""),
@@ -401,10 +467,15 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- the cleaned texcoords, where the clean changed anything: bound after the section's own lists, in every remapped section
         named("cleanTexcoords", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMITexcoordReg, TEXCOORD)], runIs(AFTER_SHARED), {}, False)]
                                                      for obj in SOURCE_OBJS}], onlyWhen = "texcoordCleaned")),
+        # ---- the set vertex colours, where setting them changed anything: bound after the section's own lists, in every remapped section
+        *([named("vertexColours", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMIColorReg, COLOUR)], runIs(AFTER_SHARED), {}, False)]
+                                                       for obj in SOURCE_OBJS}], onlyWhen = "colourFixed"))] if VERTEX_COLOURS else []),
 
         # ---- the files: the cleaned texcoords; her game textures, wherever a list or a mod's own line binds one
         named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMITexcoordReg for obj in SOURCE_OBJS}, {"texcoord": FRB.FileAddCreate(FILE_GRAPHS[0], files = "texcoordFile")},
                                             resPredicates = {(0, *obj): lambda reg, value, d: value.strip() == TEXCOORD for obj in SOURCE_OBJS})),
+        *([named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMIColorReg for obj in SOURCE_OBJS}, {"colour": FRB.FileAddCreate((0, "", "colourFile"), files = "colourFile")},
+                                               resPredicates = {(0, *obj): lambda reg, value, d: value.strip() == COLOUR for obj in SOURCE_OBJS}))] if VERTEX_COLOURS else []),
         *[named("declareDownloads", FRB.ResRegCollect({graph: lambda key: True for graph in BOUND_GRAPHS},
               {"download": FRB.FileDownloadCreate((0, "download", role), {DOWNLOAD[role]: FRB.FileDownloadCreate.File(
                   file = FRB.DownloadTools.fixedFileName(SOURCE, role[:1].upper() + role[1:], FRB.FileExt.DDS),

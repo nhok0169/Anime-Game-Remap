@@ -159,6 +159,7 @@ void initCppBufFile(pybind11::module_ &m);
 void initCppBlendFile(pybind11::module_ &m);
 void initCppPositionFile(pybind11::module_ &m);
 void initCppTexcoordFile(pybind11::module_ &m);
+void initCppVertexColourFile(pybind11::module_ &m);
 void initCppIbFile(pybind11::module_ &m);
 void initCppWWMIBlend(pybind11::module_ &m);
 void initCppWWMIShapeKeys(pybind11::module_ &m);
@@ -423,6 +424,7 @@ PYBIND11_MODULE(core, m) {
     initCppBlendFile(m); // must come after initCppBufFile/initCppVGRemap
     initCppPositionFile(m); // must come after initCppBufFile
     initCppTexcoordFile(m); // must come after initCppBufFile
+    initCppVertexColourFile(m);
     initCppIbFile(m); // must come after initCppBufFile (registers its base)
     initCppWWMIBlend(m); // must come after initCppBufElementType and initCppVGRemap (hands both across)
     initCppWWMIShapeKeys(m);

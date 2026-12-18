@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="188" column="27" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="188" bodyend="188"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="199" column="27" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="199" bodyend="199"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a7dfdfb7b53eb9a1de0f35980bc362073" prot="public" static="no" mutable="no">
         <type><ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref></type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="189" column="27" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="189" bodyend="189"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="200" column="27" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="200" bodyend="200"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a2a3464ceea2bb631e1f882548fed89e9" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1ab40c3e44ba64069ceadbf589e533d7a5" kindref="member">Ordered</ref>&lt; std::string &gt;</type>
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="190" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="190" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="201" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="201" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a3c8f847f5990835673b94a6e42282096" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1af54a736bd8015d308bdb7f053442fd29" kindref="member">Pair</ref> &gt;</type>
@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="191" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="191" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="202" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="202" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a7a8c508b0c2fc330b0b069fc93bd0cda" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::map&lt; int, int &gt; &gt;</type>
@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="192" column="26" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="192" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="203" column="26" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="203" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ab53aa795ec06e2e0b2b28ac9a2b2127c" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1ab40c3e44ba64069ceadbf589e533d7a5" kindref="member">Ordered</ref>&lt; std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture" kindref="compound">Texture</ref> &gt; &gt;</type>
@@ -94,7 +94,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="193" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="193" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="204" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="204" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6f159b9fc622e112799faccabf020e1a" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1ab40c3e44ba64069ceadbf589e533d7a5" kindref="member">Ordered</ref>&lt; <ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1ab40c3e44ba64069ceadbf589e533d7a5" kindref="member">Ordered</ref>&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot" kindref="compound">Slot</ref> &gt; &gt;</type>
@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="196" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="196" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="207" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="207" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a533a567803d7bda592f49d7dac1a8ca3" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::pair&lt; int, int &gt; &gt;</type>
@@ -124,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="197" column="26" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="197" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="208" column="26" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="208" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a4a8ca0542a071941a8173bb339939da1" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -139,22 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="198" column="26" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="198" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6bc9153b2150f21839e018de7dbd14a2" prot="public" static="no" mutable="no">
-        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass" kindref="compound">Pass</ref> &gt;</type>
-        <definition>std::vector&lt;Pass&gt; AGRemapCore::ZZMIList::Table::passes</definition>
-        <argsstring></argsstring>
-        <name>passes</name>
-        <qualifiedname>AGRemapCore::ZZMIList::Table::passes</qualifiedname>
-        <briefdescription>
-<para>the passes extras and frozen registers are drawn in <ndash/> <ref refid="class_a_g_remap_core_1_1_draw_passes" kindref="compound">DrawPasses</ref> </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="199" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="199" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="209" column="26" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="209" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ae56bc5a4863b386d10f6df49c8e1e92b" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1ab40c3e44ba64069ceadbf589e533d7a5" kindref="member">Ordered</ref>&lt; std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra" kindref="compound">Extra</ref> &gt; &gt;</type>
@@ -169,7 +154,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="200" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="200" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="210" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="210" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a40b11b19dc17846fd47c43cd28ff9e19" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1ab40c3e44ba64069ceadbf589e533d7a5" kindref="member">Ordered</ref>&lt; std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen" kindref="compound">Frozen</ref> &gt; &gt;</type>
@@ -178,13 +163,13 @@
         <name>frozen</name>
         <qualifiedname>AGRemapCore::ZZMIList::Table::frozen</qualifiedname>
         <briefdescription>
-<para>each component&apos;s frozen registers </para>
+<para>each component&apos;s frozen registers, per game version </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="201" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="201" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="211" column="25" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="211" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ad627845af2cb3d6c2e50136152f71c0e" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -193,13 +178,28 @@
         <name>downloads</name>
         <qualifiedname>AGRemapCore::ZZMIList::Table::downloads</qualifiedname>
         <briefdescription>
-<para>the download folders: game, character, version </para>
+<para>the download folders: game, character, version (of the extras) </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="202" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="202" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="212" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="212" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6bc9153b2150f21839e018de7dbd14a2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass" kindref="compound">Pass</ref> &gt;</type>
+        <definition>std::vector&lt;Pass&gt; AGRemapCore::ZZMIList::Table::passes</definition>
+        <argsstring></argsstring>
+        <name>passes</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Table::passes</qualifiedname>
+        <briefdescription>
+<para>the passes extras and frozen registers are drawn in: their shaders are <ref refid="class_a_g_remap_core_1_1_draw_passes" kindref="compound">DrawPasses</ref> rows </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="215" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="215" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -210,7 +210,7 @@ The pair&apos;s own data: what it decides. The fields marked NO TABLE YET are ga
 table (each is a proposed row of one)
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="187" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="187" bodyend="203"/>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="198" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="198" bodyend="216"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a7a8c508b0c2fc330b0b069fc93bd0cda" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Table</scope><name>bandMoves</name></member>
       <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a3c8f847f5990835673b94a6e42282096" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Table</scope><name>cross</name></member>

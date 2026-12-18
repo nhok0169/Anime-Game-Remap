@@ -11,26 +11,43 @@
         <name>label</name>
         <qualifiedname>AGRemapCore::ZZMIList::Pass::label</qualifiedname>
         <briefdescription>
+<para>its <computeroutput>ShaderOverride</computeroutput> section&apos;s label </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="175" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="175" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="185" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="185" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1adf9c8bc0935a45a68749780accef4623" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a46126c50c27585c471262170c8b4486e" prot="public" static="no" mutable="no">
         <type>std::string</type>
-        <definition>std::string AGRemapCore::ZZMIList::Pass::shader</definition>
+        <definition>std::string AGRemapCore::ZZMIList::Pass::object</definition>
         <argsstring></argsstring>
-        <name>shader</name>
-        <qualifiedname>AGRemapCore::ZZMIList::Pass::shader</qualifiedname>
+        <name>object</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Pass::object</qualifiedname>
         <briefdescription>
+<para>the target&apos;s draw that runs it, as ZZMI names it, eg. <computeroutput>BodyA</computeroutput> </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="176" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="176" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="186" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1aaa3788d649ba480774c00aecff536204" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Pass::drawPass</definition>
+        <argsstring></argsstring>
+        <name>drawPass</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Pass::drawPass</qualifiedname>
+        <briefdescription>
+<para>which of that draw&apos;s passes, eg. <computeroutput>main</computeroutput> or <computeroutput>outline</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="187" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a93da0aaa34a0e66806ae571b12eb1763" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -39,24 +56,29 @@
         <name>filterIndex</name>
         <qualifiedname>AGRemapCore::ZZMIList::Pass::filterIndex</qualifiedname>
         <briefdescription>
+<para>the <computeroutput>filter_index</computeroutput> the fix gives it </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="177" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="177" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="188" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="188" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>A pixel shader told apart by a <computeroutput>filter_index</computeroutput>: its section&apos;s label, its hash, its index. </para>
     </briefdescription>
     <detaileddescription>
+<para><verbatim>embed:rst 
+A pixel shader told apart by a ``filter_index``: its section&apos;s label, the target&apos;s draw whose pixel shader it is
+(a :cpp:class:`DrawPasses` row ``&lt;object&gt;`` / ``&lt;pass&gt;.ps``, read at the run&apos;s target version), and its index
+</verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="174" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="174" bodyend="178"/>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="184" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="184" bodyend="189"/>
     <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1aaa3788d649ba480774c00aecff536204" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>drawPass</name></member>
       <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a93da0aaa34a0e66806ae571b12eb1763" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>filterIndex</name></member>
       <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a0e91be5bbc2ea882271bfe715fef774d" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>label</name></member>
-      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1adf9c8bc0935a45a68749780accef4623" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>shader</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a46126c50c27585c471262170c8b4486e" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Pass</scope><name>object</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

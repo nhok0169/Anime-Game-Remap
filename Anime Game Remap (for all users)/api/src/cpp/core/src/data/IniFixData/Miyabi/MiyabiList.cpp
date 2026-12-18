@@ -51,16 +51,20 @@ namespace AGRemapCore {
         t.texcoordStrides = {{"Body", {24, 20}}, {"Legs", {20, 20}}, {"Hair", {20, 20}}, {"HairShadow", {24, 24}}};
         // TextureRegisters: each role's register on the main shader
         t.roleRegs = {{"diffuse", "ps-t3"}, {"lightmap", "ps-t5"}, {"materialmap", "ps-t6"}, {"normalmap", "ps-t4"}};
-        // DrawPasses + filter_index: the main and outline pixel shaders of her (and the skin's) Body, Legs and Hair draws
-        t.passes = {{"MainPS", "a24c103adbe204f1", "51840.1"}, {"OutlinePS", "a9f95d035488717a", "51840.2"}};
         // HashData / VertexCountData / IndexCountData: her clasp plate and gold charms, drawn by her base outfit only
         t.extras = {{"Hair", {{"HairAccessory1", "ef64351c", 72, 240}, {"HairAccessory2", "4b465238", 96, 144}}}};
         // her own Legs material table, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3,
-        // and no texture edit switches it on (the maintainer's choice, 2026-10-27). Rows 29, 30, 97, 102, 105, 120, 124 and 127
-        // change between sessions and scenes and are pinned at their character-menu values -- an update risk
-        t.frozen = {{"Legs", {{"ps-cb3", {{"51840.1", "LegsMainCb3"}, {"51840.2", "LegsOutlineCb3"}}}}}};
-        // each file's hash row's version folder, once these files have rows
+        // and no texture edit switches it on (the maintainer's choice, 2026-10-27). Its layout is the game version's (3.4 added
+        // five rows and moved the later ones), so each version has its own copy; a few rows change between sessions and scenes
+        // and are pinned at their character-menu values -- an update risk
+        t.frozen = {{"Legs", {{"ps-cb3", {{"51840.1", "LegsMainCb3"}, {"51840.2", "LegsOutlineCb3"}}, {"3.2", "3.4"}}}}};
+        // the extras' version folder, once these files have rows
         t.downloads = {"ZZZ", "Miyabi", "3_2"};
+
+        // ---- the pair's choices over versioned tables
+        // the passes the extras and her Legs table are drawn in: the skin's Body draw's main and outline pixel shaders (every
+        // component the fix touches draws with the same two), each given a filter_index
+        t.passes = {{"MainPS", "BodyA", "main", "51840.1"}, {"OutlinePS", "BodyA", "outline", "51840.2"}};
         return t;
     }
 

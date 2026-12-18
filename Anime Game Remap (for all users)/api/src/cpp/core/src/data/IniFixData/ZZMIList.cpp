@@ -19,6 +19,7 @@
 #include <memory>
 #include <optional>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -713,6 +714,9 @@ namespace AGRemapCore {
             fixer->keepAlive(sourceType);
             fixer->keepAlive(std::const_pointer_cast<Table>(shared));
             const ModType& S = *sourceType;
+            auto targetType = std::make_shared<ModType>(*ModTypeIdTools::getModType(static_cast<int>(T.target)));
+            fixer->keepAlive(targetType);
+            const ModType& TT = *targetType;
             Z3Context* z3 = iniFile->getZ3Ctx();
             const std::optional<Version> FROM = iniFile->fromVersion, TO = iniFile->toVersion;
             const std::string INI = iniFile->getFile().value_or("");
@@ -891,8 +895,33 @@ namespace AGRemapCore {
                 listGraphs.push_back(graph("cross_" + slot));
             }
 
+            // ---- each pass's pixel shader: the target draw's DrawPasses row at the run's target version
+            std::vector<std::string> passShaders;
+            for (const Pass& pass : T.passes) {
+                const std::optional<std::string> shader = TT.getDrawPass(pass.object, pass.drawPass + ".ps", TO);
+                if (!shader.has_value()) {
+                    throw std::runtime_error("no DrawPasses row " + TARGET + " " + pass.object + " " + pass.drawPass + ".ps at this version");
+                }
+                passShaders.push_back(*shader);
+            }
+
             // ---- her own Legs material table, per pass:  if ps == <main> / ps-cb3 = <its copy> / else if ps == <outline> / ... / endif
-            const std::vector<Frozen> frozen = draws && has(T.frozen, c) ? at(T.frozen, c) : std::vector<Frozen>{};
+            //      -- the copy taken at the newest version at or below the run's target version (the newest when none is given)
+            std::vector<Frozen> frozen;
+            std::vector<std::string> frozenFolders;
+            for (const Frozen& fr : draws && has(T.frozen, c) ? at(T.frozen, c) : std::vector<Frozen>{}) {
+                std::optional<Version> taken;
+                for (const std::string& v : fr.versions) {
+                    const std::optional<Version> version = Version::parse(v);
+                    if (version.has_value() && (!TO.has_value() || *version <= *TO) && (!taken.has_value() || *taken < *version)) {
+                        taken = version;
+                    }
+                }
+                if (taken.has_value()) {
+                    frozen.push_back(fr);
+                    frozenFolders.push_back(DownloadTools::versionFolder(*taken));
+                }
+            }
             std::vector<const Section*> frozenText;
             for (const Frozen& fr : frozen) {
                 SectionText text(*z3, "");
@@ -907,8 +936,8 @@ namespace AGRemapCore {
             //      own bindings, so they read the game's textures -- in the passes the game draws them in, with base vertex N and a
             //      texcoord padded with N empty entries. A mod's `handling = skip` on one (under its condition) skips it
             ShaderFilterTags tags;
-            for (const Pass& pass : T.passes) {
-                tags.add(pass.shader, pass.filterIndex);
+            for (std::size_t i = 0; i < T.passes.size(); ++i) {
+                tags.add(passShaders[i], T.passes[i].filterIndex);
             }
             const std::optional<long long> count = has(T.extras, c) ? found<Counts>(parser, "vertexCount").at(c) : std::nullopt;
             const std::vector<std::string> drawnFirst = has(T.extras, c) ? found<ByComponent>(parser, "firstSlotDrawn").at(c) : std::vector<std::string>{};
@@ -967,9 +996,9 @@ namespace AGRemapCore {
             }
             std::vector<Section*> passFilters;
             for (std::size_t i = 0; i < tags.tags().size(); ++i) {
-                for (const Pass& pass : T.passes) {
-                    if (pass.shader == tags.tags()[i].shaderHash) {
-                        passFilters.push_back(section(tags.section(i, "ShaderOverride" + TARGET + K::Remap + pass.label)));
+                for (std::size_t p = 0; p < T.passes.size(); ++p) {
+                    if (passShaders[p] == tags.tags()[i].shaderHash) {
+                        passFilters.push_back(section(tags.section(i, "ShaderOverride" + TARGET + K::Remap + T.passes[p].label)));
                     }
                 }
             }
@@ -1221,7 +1250,7 @@ namespace AGRemapCore {
                         FileDownloadCreate<>::File download;
                         download.keys = {{K::Type, "Buffer"}};
                         download.file = dl(file) + ".buf";
-                        download.url = url(SOURCE, file, ".buf");
+                        download.url = DownloadTools::url(T.downloads.at(0), T.downloads.at(1), frozenFolders[n], SOURCE, file, ".buf");
                         files[K::Resource + dl(file)] = std::move(download);
                         names.insert(K::Resource + dl(file));
                     }

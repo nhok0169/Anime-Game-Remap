@@ -28,6 +28,7 @@ SECTIONS = FRB.IniParseRows.Sections
 
 SOURCE, TARGET = "Miyabi", "MiyabiBlossom"
 S = {modType.name: modType for modType in FRB.CppGlobalModTypes.all()}[SOURCE]
+TT = {modType.name: modType for modType in FRB.CppGlobalModTypes.all()}[TARGET]
 COMPILED_TARGETS = None                      # the skin's components are the remap's targets
 
 
@@ -73,12 +74,17 @@ SLOTS = {"Body": {"a": ("0", "0", 24567)}, "Legs": {"a": ("0", "0", 56682)},
          "Hair": {"a": ("0", "0", 14916), "b": ("15132", "14916", 6702)}, "HairShadow": {"a": ("0", "0", 6702)}}
 TEXCOORD_STRIDES = {"Body": (24, 20), "Legs": (20, 20), "Hair": (20, 20), "HairShadow": (24, 24)}   # (source, target) bytes
 ROLE_REGS = {"diffuse": "ps-t3", "lightmap": "ps-t5", "materialmap": "ps-t6", "normalmap": "ps-t4"}  # TextureRegisters
-PASSES = [("MainPS", "a24c103adbe204f1", "51840.1"), ("OutlinePS", "a9f95d035488717a", "51840.2")]  # DrawPasses + filter_index
 # HashData / VertexCountData / IndexCountData: her hair accessories (name, ib, vertices, indices), drawn by her base outfit only
 EXTRAS = {"Hair": [("HairAccessory1", "ef64351c", 72, 240), ("HairAccessory2", "4b465238", 96, 144)]}
-# her own Legs material table, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3
-FROZEN = {"Legs": [("ps-cb3", [(PASSES[0][2], "LegsMainCb3"), (PASSES[1][2], "LegsOutlineCb3")])]}
-DOWNLOADS = ("ZZZ", "Miyabi", "3_2")        # each file's hash row's version folder, once these files have rows
+# her own Legs material table, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3.
+# Its layout is the game version's (3.4 added five rows), so each version has its own copy: (register, per pass, versions)
+FROZEN = {"Legs": [("ps-cb3", [("51840.1", "LegsMainCb3"), ("51840.2", "LegsOutlineCb3")], ["3.2", "3.4"])]}
+DOWNLOADS = ("ZZZ", "Miyabi", "3_2")        # the extras' version folder, once these files have rows
+
+# ---- the pair's choices over versioned tables ----
+# the passes the extras and her Legs table are drawn in: (label, the skin's draw, its pass, filter_index) -- the shader is the
+# draw's DrawPasses row `<pass>.ps` at the run's target version
+PASSES = [("MainPS", "BodyA", "main", "51840.1"), ("OutlinePS", "BodyA", "outline", "51840.2")]
 
 # each component's objects: its slots, the objects its hash types sort into, and its texture roles
 OBJS = {c: list(dict.fromkeys(list(SLOTS[c]) + list(HASH_KINDS.values()) + ["tex_" + role for _, role, _ in TEXTURES[c]]))
@@ -262,10 +268,18 @@ def makeFixer(parser, toModName, modTypeId):
     crossCopies = [(first, second, slot) for first, second in moved for slot in SLOTS[second]]
     listGraphs = [("", f"{c}_crossTex_{role}") for _, role in crossTex] + [("", f"{c}_cross_{slot}") for _, _, slot in crossCopies]
 
+    # ---- each pass's pixel shader: the target draw's DrawPasses row at the run's target version
+    passShaders = [TT.getDrawPass(obj, drawPass + ".ps", TO, required = True) for _, obj, drawPass, _ in PASSES]
+
     # ---- her own Legs material table, per pass:  if ps == <main> / ps-cb3 = <its copy> / else if ps == <outline> / ... / endif
-    frozen = FROZEN.get(c, []) if draws else []
+    #      -- the copy taken at the newest version at or below the run's target version (the newest when none is given)
+    frozen = []
+    for reg, perPass, versions in (FROZEN.get(c, []) if draws else []):
+        taken = max((v for v in map(FRB.Version.parse, versions) if v is not None and (TO is None or v <= TO)), default = None)
+        if taken is not None:
+            frozen.append((reg, perPass, FRB.DownloadTools.versionFolder(taken)))
     frozenText = []
-    for reg, perPass in frozen:
+    for reg, perPass, _ in frozen:
         text = FRB.SectionText(z3, "")
         for n, (index, file) in enumerate(perPass):
             (text.orElseIf if n else text.open)(f"ps == {index}").key(reg, K.Resource + FRB.DownloadTools.perIniName(toModName, file, iniFile.file))
@@ -276,7 +290,7 @@ def makeFixer(parser, toModName, modTypeId):
     #      own bindings, so they read the game's textures -- in the passes the game draws them in, with base vertex N and a
     #      texcoord padded with N empty entries. A mod's `handling = skip` on one (under its condition) skips it
     tags = FRB.ShaderFilterTags()
-    for _, shader, index in PASSES:
+    for shader, (_, _, _, index) in zip(passShaders, PASSES):
         tags.add(shader, index)
     count = found["vertexCount"].get(c) if c in EXTRAS else None
     drawnFirst = found["firstSlotDrawn"].get(c) if c in EXTRAS else None
@@ -307,7 +321,7 @@ def makeFixer(parser, toModName, modTypeId):
     # ---- the pass filters both of those use, once per .ini: by the first component that needs them and that the mod draws
     owner = next((d for d in ROUTES if (d in EXTRAS or d in FROZEN) and found["onIb"][d]), None)
     passFilters = [tags.section(i, "ShaderOverride" + TARGET + K.Remap + label) for i, tag in enumerate(tags.tags())
-                   for label, shader, _ in PASSES if shader == tag.shaderHash]
+                   for shader, (label, _, _, _) in zip(passShaders, PASSES) if shader == tag.shaderHash]
 
     return FRB.MigotoFixer(parser, modsToFix = [toModName], copyPreamble = FRB.IniComments.GIMIObjMergerPreamble, graphGroupEdits = [
         # ---- 1. the lines a Body mesh drawn from the Legs slot carries, copied before the remap drops the Legs graphs
@@ -398,11 +412,11 @@ def makeFixer(parser, toModName, modTypeId):
           + [named("frozen", FRB.ResRegCollect({(0, *slot): reg for slot in slots},
                 {"extra": FRB.FileDownloadCreate((0, "", f"{c}_frozenDL{n}"), {
                     K.Resource + FRB.DownloadTools.perIniName(toModName, file, iniFile.file): FRB.FileDownloadCreate.File(
-                        [(K.Type, "Buffer")], FRB.DownloadTools.perIniName(toModName, file, iniFile.file) + ".buf", FRB.DownloadTools.url(*DOWNLOADS, SOURCE, file, ".buf"))
+                        [(K.Type, "Buffer")], FRB.DownloadTools.perIniName(toModName, file, iniFile.file) + ".buf", FRB.DownloadTools.url(*DOWNLOADS[:2], folder, SOURCE, file, ".buf"))
                     for _, file in perPass})},
                 resPredicates = {(0, *slot): lambda reg, value, data, names = {K.Resource + FRB.DownloadTools.perIniName(toModName, file, iniFile.file) for _, file in perPass}:
                                  N.removeRefPrefix(value) in names for slot in slots}))
-             for n, (reg, perPass) in enumerate(frozen)]
+             for n, (reg, perPass, folder) in enumerate(frozen)]
           if frozen else []),
 
         # ---- 8b. her hair accessories

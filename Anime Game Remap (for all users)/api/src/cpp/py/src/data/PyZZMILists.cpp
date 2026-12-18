@@ -65,18 +65,24 @@ own, and so is its skin: each source component lands on one target component, so
         .def_readwrite("vertices", &L::Extra::vertices, ":class:`int`: its vertex count")
         .def_readwrite("indices", &L::Extra::indices, ":class:`int`: its index count");
 
-    py::class_<L::Frozen>(list, "Frozen", "A register bound to a frozen copy of the source's, one per pass")
-        .def(py::init([](std::string reg, std::vector<L::Pair> perPass) { return L::Frozen{std::move(reg), std::move(perPass)}; }),
-             py::arg("reg"), py::arg("perPass"))
+    py::class_<L::Frozen>(list, "Frozen", "A register bound to a frozen copy of the source's, one per pass, taken at each of the given game versions")
+        .def(py::init([](std::string reg, std::vector<L::Pair> perPass, std::vector<std::string> versions) {
+                 return L::Frozen{std::move(reg), std::move(perPass), std::move(versions)};
+             }),
+             py::arg("reg"), py::arg("perPass"), py::arg("versions"))
         .def_readwrite("reg", &L::Frozen::reg, ":class:`str`: the register, eg. ``ps-cb3``")
-        .def_readwrite("perPass", &L::Frozen::perPass, "List[Tuple[:class:`str`, :class:`str`]]: per pass: its ``filter_index`` and the file's name");
+        .def_readwrite("perPass", &L::Frozen::perPass, "List[Tuple[:class:`str`, :class:`str`]]: per pass: its ``filter_index`` and the file's name")
+        .def_readwrite("versions", &L::Frozen::versions, "List[:class:`str`]: the game versions a copy was taken at, each in its own download folder: a run takes the newest at or below its target version");
 
-    py::class_<L::Pass>(list, "Pass", "A pixel shader told apart by a ``filter_index``: its section's label, its hash, its index")
-        .def(py::init([](std::string label, std::string shader, std::string filterIndex) { return L::Pass{std::move(label), std::move(shader), std::move(filterIndex)}; }),
-             py::arg("label"), py::arg("shader"), py::arg("filterIndex"))
+    py::class_<L::Pass>(list, "Pass", "A pixel shader told apart by a ``filter_index``: its section's label, the target's draw and pass whose pixel shader it is (a ``DrawPasses`` row, read at the run's target version), its index")
+        .def(py::init([](std::string label, std::string object, std::string drawPass, std::string filterIndex) {
+                 return L::Pass{std::move(label), std::move(object), std::move(drawPass), std::move(filterIndex)};
+             }),
+             py::arg("label"), py::arg("object"), py::arg("drawPass"), py::arg("filterIndex"))
         .def_readwrite("label", &L::Pass::label, ":class:`str`: its ``ShaderOverride`` section's label")
-        .def_readwrite("shader", &L::Pass::shader, ":class:`str`: the pixel shader's hash")
-        .def_readwrite("filterIndex", &L::Pass::filterIndex, ":class:`str`: the ``filter_index`` it is given");
+        .def_readwrite("object", &L::Pass::object, ":class:`str`: the target's draw that runs it, as ZZMI names it, eg. ``BodyA``")
+        .def_readwrite("drawPass", &L::Pass::drawPass, ":class:`str`: which of that draw's passes, eg. ``main`` or ``outline``")
+        .def_readwrite("filterIndex", &L::Pass::filterIndex, ":class:`str`: the ``filter_index`` the fix gives it");
 
     py::class_<L::Table>(list, "Table", R"doc(
 The pair's own data: what it decides. The fields marked NO TABLE YET are game data waiting for a versioned table
@@ -91,9 +97,9 @@ The pair's own data: what it decides. The fields marked NO TABLE YET are game da
         .def_readwrite("slots", &L::Table::slots, "List[Tuple[:class:`str`, List[Tuple[:class:`str`, :class:`ZZMIList.Slot`]]]]: each component's draw slots -- NO TABLE YET")
         .def_readwrite("texcoordStrides", &L::Table::texcoordStrides, "Dict[:class:`str`, Tuple[:class:`int`, :class:`int`]]: each component's (source, target) texcoord stride -- NO TABLE YET")
         .def_readwrite("roleRegs", &L::Table::roleRegs, "Dict[:class:`str`, :class:`str`]: each role's register on the main shader -- NO TABLE YET")
-        .def_readwrite("passes", &L::Table::passes, "List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in -- NO TABLE YET")
+        .def_readwrite("passes", &L::Table::passes, "List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in: their shaders are ``DrawPasses`` rows")
         .def_readwrite("extras", &L::Table::extras, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Extra`]]]: each component's extra objects -- NO TABLE YET")
-        .def_readwrite("frozen", &L::Table::frozen, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers -- NO TABLE YET")
+        .def_readwrite("frozen", &L::Table::frozen, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers, per game version -- NO TABLE YET")
         .def_readwrite("downloads", &L::Table::downloads, "List[:class:`str`]: the download folders: game, character, version -- NO TABLE YET");
 
     list.def_static("parser", [](L::Table table) { return PyIniParseFactory{L::parser(std::move(table))}; }, py::arg("table"),

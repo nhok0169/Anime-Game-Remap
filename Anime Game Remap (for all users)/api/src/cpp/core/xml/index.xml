@@ -1883,6 +1883,7 @@
   <compound refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen" kind="struct"><name>AGRemapCore::ZZMIList::Frozen</name>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen_1a027a6c52f8667208f6b982276a8dbedf" kind="variable"><name>reg</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen_1a01dca4dc40a2a5dd9266ee981b959fe5" kind="variable"><name>perPass</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_frozen_1a41f302465685b42bed4555e85fb445dc" kind="variable"><name>versions</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_game_shader_code" kind="struct"><name>AGRemapCore::GameShaderCode</name>
     <member refid="struct_a_g_remap_core_1_1_game_shader_code_1ae9ae37a8ec51a67eed6fbcc0a184cf90" kind="variable"><name>name</name></member>
@@ -6301,7 +6302,8 @@
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass" kind="struct"><name>AGRemapCore::ZZMIList::Pass</name>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a0e91be5bbc2ea882271bfe715fef774d" kind="variable"><name>label</name></member>
-    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1adf9c8bc0935a45a68749780accef4623" kind="variable"><name>shader</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a46126c50c27585c471262170c8b4486e" kind="variable"><name>object</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1aaa3788d649ba480774c00aecff536204" kind="variable"><name>drawPass</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_pass_1a93da0aaa34a0e66806ae571b12eb1763" kind="variable"><name>filterIndex</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_pixel_filter" kind="class"><name>AGRemapCore::PixelFilter</name>
@@ -8323,10 +8325,10 @@
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6f159b9fc622e112799faccabf020e1a" kind="variable"><name>slots</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a533a567803d7bda592f49d7dac1a8ca3" kind="variable"><name>texcoordStrides</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a4a8ca0542a071941a8173bb339939da1" kind="variable"><name>roleRegs</name></member>
-    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6bc9153b2150f21839e018de7dbd14a2" kind="variable"><name>passes</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ae56bc5a4863b386d10f6df49c8e1e92b" kind="variable"><name>extras</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a40b11b19dc17846fd47c43cd28ff9e19" kind="variable"><name>frozen</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ad627845af2cb3d6c2e50136152f71c0e" kind="variable"><name>downloads</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6bc9153b2150f21839e018de7dbd14a2" kind="variable"><name>passes</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag" kind="struct"><name>AGRemapCore::ShaderFilterTags::Tag</name>
     <member refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag_1a261b38f62b034dfc2f216f8f138da783" kind="variable"><name>shaderHash</name></member>

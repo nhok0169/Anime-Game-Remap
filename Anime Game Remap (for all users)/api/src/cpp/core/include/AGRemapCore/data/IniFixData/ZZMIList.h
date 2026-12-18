@@ -161,20 +161,31 @@ namespace AGRemapCore {
             };
 
             /**
-             * @brief A register bound to a frozen copy of the source's, one per pass: (the pass's ``filter_index``, the file)
+             * @brief
+             @rst
+             A register bound to a frozen copy of the source's, one per pass: (the pass's ``filter_index``, the file). The
+             copy is the game version's: a run takes the newest of :cpp:member:`versions` at or below its target version (the
+             newest when none is given) from that version's download folder, and binds nothing below the oldest
+             @endrst
              */
             struct Frozen {
                 std::string reg;                                    //!< the register, eg. ``ps-cb3``
                 std::vector<Pair> perPass;                          //!< per pass: its ``filter_index`` and the file's name
+                std::vector<std::string> versions;                  //!< the game versions a copy was taken at, each in its own download folder
             };
 
             /**
-             * @brief A pixel shader told apart by a ``filter_index``: its section's label, its hash, its index
+             * @brief
+             @rst
+             A pixel shader told apart by a ``filter_index``: its section's label, the target's draw whose pixel shader it is
+             (a :cpp:class:`DrawPasses` row ``<object>`` / ``<pass>.ps``, read at the run's target version), and its index
+             @endrst
              */
             struct Pass {
-                std::string label;
-                std::string shader;
-                std::string filterIndex;
+                std::string label;              //!< its ``ShaderOverride`` section's label
+                std::string object;             //!< the target's draw that runs it, as ZZMI names it, eg. ``BodyA``
+                std::string drawPass;           //!< which of that draw's passes, eg. ``main`` or ``outline``
+                std::string filterIndex;        //!< the ``filter_index`` the fix gives it
             };
 
             /**
@@ -196,10 +207,12 @@ namespace AGRemapCore {
                 Ordered<Ordered<Slot>> slots;                   //!< each component's draw slots -- IndexData / IndexCountData
                 std::map<std::string, std::pair<int, int>> texcoordStrides;   //!< each component's (source, target) texcoord stride
                 std::map<std::string, std::string> roleRegs;    //!< each role's register on the main shader -- TextureRegisters
-                std::vector<Pass> passes;                       //!< the passes extras and frozen registers are drawn in -- DrawPasses
                 Ordered<std::vector<Extra>> extras;             //!< each component's extra objects -- HashData / VertexCountData / IndexCountData
-                Ordered<std::vector<Frozen>> frozen;            //!< each component's frozen registers
-                std::vector<std::string> downloads;             //!< the download folders: game, character, version
+                Ordered<std::vector<Frozen>> frozen;            //!< each component's frozen registers, per game version
+                std::vector<std::string> downloads;             //!< the download folders: game, character, version (of the extras)
+
+                // ---- the pair's choices over versioned tables
+                std::vector<Pass> passes;                       //!< the passes extras and frozen registers are drawn in: their shaders are DrawPasses rows
             };
 
             // ---- the types of the parser's decisions, which the fixer reads

@@ -39916,9 +39916,9 @@ class ZZMIList:
             ...
     class Frozen:
         """
-        A register bound to a frozen copy of the source's, one per pass
+        A register bound to a frozen copy of the source's, one per pass, taken at each of the given game versions
         """
-        def __init__(self, reg: str, perPass: collections.abc.Sequence[tuple[str, str]]) -> None:
+        def __init__(self, reg: str, perPass: collections.abc.Sequence[tuple[str, str]], versions: collections.abc.Sequence[str]) -> None:
             ...
         @property
         def perPass(self) -> list[tuple[str, str]]:
@@ -39936,16 +39936,32 @@ class ZZMIList:
         @reg.setter
         def reg(self, arg0: str) -> None:
             ...
+        @property
+        def versions(self) -> list[str]:
+            """
+            List[:class:`str`]: the game versions a copy was taken at, each in its own download folder: a run takes the newest at or below its target version
+            """
+        @versions.setter
+        def versions(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
     class Pass:
         """
-        A pixel shader told apart by a ``filter_index``: its section's label, its hash, its index
+        A pixel shader told apart by a ``filter_index``: its section's label, the target's draw and pass whose pixel shader it is (a ``DrawPasses`` row, read at the run's target version), its index
         """
-        def __init__(self, label: str, shader: str, filterIndex: str) -> None:
+        def __init__(self, label: str, object: str, drawPass: str, filterIndex: str) -> None:
+            ...
+        @property
+        def drawPass(self) -> str:
+            """
+            :class:`str`: which of that draw's passes, eg. ``main`` or ``outline``
+            """
+        @drawPass.setter
+        def drawPass(self, arg0: str) -> None:
             ...
         @property
         def filterIndex(self) -> str:
             """
-            :class:`str`: the ``filter_index`` it is given
+            :class:`str`: the ``filter_index`` the fix gives it
             """
         @filterIndex.setter
         def filterIndex(self, arg0: str) -> None:
@@ -39959,12 +39975,12 @@ class ZZMIList:
         def label(self, arg0: str) -> None:
             ...
         @property
-        def shader(self) -> str:
+        def object(self) -> str:
             """
-            :class:`str`: the pixel shader's hash
+            :class:`str`: the target's draw that runs it, as ZZMI names it, eg. ``BodyA``
             """
-        @shader.setter
-        def shader(self, arg0: str) -> None:
+        @object.setter
+        def object(self, arg0: str) -> None:
             ...
     class Slot:
         """
@@ -40039,7 +40055,7 @@ class ZZMIList:
         @property
         def frozen(self) -> list[tuple[str, list[ZZMIList.Frozen]]]:
             """
-            List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers -- NO TABLE YET
+            List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers, per game version -- NO TABLE YET
             """
         @frozen.setter
         def frozen(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.Frozen]]]) -> None:
@@ -40047,7 +40063,7 @@ class ZZMIList:
         @property
         def passes(self) -> list[ZZMIList.Pass]:
             """
-            List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in -- NO TABLE YET
+            List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in: their shaders are ``DrawPasses`` rows
             """
         @passes.setter
         def passes(self, arg0: collections.abc.Sequence[ZZMIList.Pass]) -> None:

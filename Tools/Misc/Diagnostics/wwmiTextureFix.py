@@ -77,13 +77,18 @@ def currentTextures(folder):
 
 
 def loadMaps(paths):
-    """every old -> new pair of the community tables, whatever their nesting"""
+    """every old -> new pair of the community tables, whatever their nesting, and of a lineage file
+    (Tools/Misc/Diagnostics/wwmiAssetLineage.py: `old hash -> {..., "current": the hash today}`)"""
     pairs = {}
 
     def walk(node):
         if (isinstance(node, dict)):
             for k, v in node.items():
-                if (isinstance(v, str)):
+                if (isinstance(v, dict) and isinstance(v.get("current"), str) and re.fullmatch(r"[0-9a-f]{8}", k.strip().lower())
+                        and re.fullmatch(r"[0-9a-f]{8}", v["current"].strip().lower())):
+                    if (k.strip().lower() != v["current"].strip().lower()):
+                        pairs[k.strip().lower()] = v["current"].strip().lower()
+                elif (isinstance(v, str)):
                     a, b = re.sub(r"^hash = ", "", k).strip().lower(), re.sub(r"^hash = ", "", v).strip().lower()
                     if (re.fullmatch(r"[0-9a-f]{8}", a) and re.fullmatch(r"[0-9a-f]{8}", b)):
                         pairs[a] = b

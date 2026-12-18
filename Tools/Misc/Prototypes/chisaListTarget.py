@@ -187,15 +187,15 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([ROWS, THIS, "linkedFiles", "passTags"], lambda rows, this, linked, passTags: {(c, role): [C.Row.conditioned(resource,
             r.condition if r.condition is None else functools.reduce(operator.or_, [r.condition.withValue(K.WWMIObjectDetected, "1").withValue(stage, tag)
             for stage, tag in passTags[c] or [(K.WWMIObjectDetected, "1")]]))
-            for r in C.rowsOf(rows, ("", c), [reg for reg, ro in SOURCE_REGS[c].items() if ro == role]) + sorted(C.rowsOf(this, (TEXTURE, role), K.This),
+            for r in sorted(C.rowsOf(this, (TEXTURE, role), K.This),
                 key = lambda r: (-S.hashes.age(SOURCE, next(h.value.strip() for h in C.rowsOf(this, (TEXTURE, role), K.Hash) if h.section == r.section)),
-                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section))
+                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) + C.rowsOf(rows, ("", c), [reg for reg, ro in SOURCE_REGS[c].items() if ro == role])
             for resource in [iniFile.resourceNamed(r.value)] if resource and (path := iniFile.resourcePath(resource)) is not None and os.path.isfile(path)
             and not (role in FLAT_REFUSED and FRB.TexThumbprint.channelIsConstant(path, 0))]
             or ([C.Row.conditioned(REF_NAME[role], None)] if (c, role) in linked else []) for c, role in ROLES}, "bindings"),
         #   flatLeft: the GAME_LEFT roles the mod binds a flat file for, which the game draws in place of a stand-in
         FRB.GraphVarApply([ROWS, THIS], lambda rows, this: {(c, role) for c, role in ROLES if role in GAME_LEFT
-            for r in C.rowsOf(rows, ("", c), [reg for reg, ro in SOURCE_REGS[c].items() if ro == role]) + C.rowsOf(this, (TEXTURE, role), K.This)
+            for r in C.rowsOf(this, (TEXTURE, role), K.This) + C.rowsOf(rows, ("", c), [reg for reg, ro in SOURCE_REGS[c].items() if ro == role])
             for resource in [iniFile.resourceNamed(r.value)] if resource and (path := iniFile.resourcePath(resource)) is not None and os.path.isfile(path)
             and FRB.TexThumbprint.channelIsConstant(path, 0)}, "flatLeft"),
         *[named("linkedFiles", FRB.GraphCreate((0, "ref", role), z3 = z3, sectionsOf = lambda group, role = role: [

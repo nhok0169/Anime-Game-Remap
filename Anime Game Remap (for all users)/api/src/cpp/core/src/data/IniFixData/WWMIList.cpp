@@ -792,7 +792,9 @@ namespace AGRemapCore {
                         return std::make_tuple(-S.hashes->age(SOURCE, hashOf(a)), priorityOf(a), a->section)
                             < std::make_tuple(-S.hashes->age(SOURCE, hashOf(b)), priorityOf(b), b->section);
                     });
-                    ordered.insert(ordered.end(), overriding.begin(), overriding.end());
+                    // the section's own lines have the last word, as 3DMigoto runs them: one after the check overwrites what
+                    // an override bound, and one before it leaves a texture of the mod's bound, which no override's hash matches
+                    ordered.insert(ordered.begin(), overriding.begin(), overriding.end());
                     const std::vector<Pair>& tags = passTags.at(c);
                     for (const Row* r : ordered) {
                         const std::string resource = iniFile->resourceNamed(r->value);

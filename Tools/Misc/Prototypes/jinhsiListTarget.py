@@ -69,9 +69,10 @@ GAME_LEFT = ["eyeMask", "eyeIris", "napeGlow"]
 INFLUENCES = 4
 BLEND_STRIDE = 2 * INFLUENCES
 
-# the skin's shaders read the colour stream's blue, which her mods leave white: the mod's vertex colours are set where both
-# characters' game meshes agree (VertexColourFile)
-VERTEX_COLOURS = True
+# the skin's body and dress shaders read the colour stream's blue, which her mods of her body and skirt leave white: those
+# components' vertex colours are set where both characters' game meshes agree (VertexColourFile); her hair, face and eyes keep
+# the mod's colours (an author's streaks on the hair, the irises' tint)
+VERTEX_COLOURS = ["component3", "component4"]
 
 TARGET_LABELS = {"component0": "bangs", "component1": "hair", "component2": "face", "component3": "dress", "component4": "body",
                  "component5": "eyes", "component6": "nape mark", "component7": "sheer skirt"}
@@ -148,7 +149,7 @@ def vertexColourFile(iniFile, parser, meshFolder, draws):
         FRB.VertexColourFile.verticesOf(modIndices, [r for v in draws.get(("", c), []) for r in [FRB.IniParseData.drawRangeOf(v)] if r is not None]),
         FRB.VertexColourFile.agreed(FRB.VertexColourFile.constantChannels(source[0], gameVertices(S, SOURCE, source, c)),
                                     FRB.VertexColourFile.commonChannels(target[0], gameVertices(T, TARGET, target, slot))))
-        for c, slot in SLOTS.items()]
+        for c, slot in SLOTS.items() if c in VERTEX_COLOURS]
     changed = FRB.VertexColourFile.overwritten(modColours, overwrites)
     if changed is None:
         return {}

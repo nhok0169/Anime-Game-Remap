@@ -38560,12 +38560,12 @@ class WWMIList:
         def targetLabels(self, arg0: collections.abc.Mapping[str, str]) -> None:
             ...
         @property
-        def vertexColours(self) -> bool:
+        def vertexColours(self) -> list[str]:
             """
-            :class:`bool`: set the mod's vertex colours where both characters' game meshes agree (:class:`VertexColourFile`)
+            :class:`list` [:class:`str`]: the source components whose vertex colours are set where both characters' game meshes agree (:class:`VertexColourFile`)
             """
         @vertexColours.setter
-        def vertexColours(self, arg0: bool) -> None:
+        def vertexColours(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
     @staticmethod
     def fixer(table: WWMIList.Table) -> CppIniFixFactory:

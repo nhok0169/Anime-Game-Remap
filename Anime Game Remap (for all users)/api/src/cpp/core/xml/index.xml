@@ -8335,7 +8335,7 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa53b696d94fa243bb6fe25ebac5d8c98" kind="variable"><name>influences</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a2fba3d448d01bf5956409966cd903515" kind="variable"><name>anchorChains</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a034362b560f53761b784d6a5a3324497" kind="variable"><name>currentPoseInCb3Only</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a35356eed7714ca13072ea4b53ceb569d" kind="variable"><name>vertexColours</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1adff090f34c8bb6265ad3e0217e03539e" kind="variable"><name>vertexColours</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a0acb1ba2eaff7501e0f7279d24044abf" kind="variable"><name>targetLabels</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_shader_filter_tags_1_1_tag" kind="struct"><name>AGRemapCore::ShaderFilterTags::Tag</name>

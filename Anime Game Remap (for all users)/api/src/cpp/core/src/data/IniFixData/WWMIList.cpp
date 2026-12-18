@@ -226,7 +226,7 @@ namespace AGRemapCore {
         texcoord = K::Resource + N::getRemapFixName("TexcoordNoNaN", target);
         fileGraphs = {GraphId(0, "", "texcoordFile")};
         colour = K::Resource + N::getRemapFixName("VertexColour", target);
-        if (table.vertexColours) {
+        if (!table.vertexColours.empty()) {
             fileGraphs.emplace_back(0, "", "colourFile");
         }
     }
@@ -1137,7 +1137,7 @@ namespace AGRemapCore {
             //      reads, which an author leaves at its default (white). Both game meshes are fetched as downloads are, from
             //      the folder of the first texture the slot's main draw binds (none with downloads disabled); only where that
             //      changes something
-            if (table.vertexColours) {
+            if (!table.vertexColours.empty()) {
                 steps.push_back(apply(Apply::of<L::Draws>({"draws"}, [iniFile, parser, &S, &T, &table, &n, join, MESH_FOLDER, SOURCE, TARGET](const L::Draws& draws) {
                     std::unordered_map<std::string, FileAddCreate<>::File> files;
                     const std::optional<std::string> colour = iniFile->resourcePath(K::WWMIColorBuffer), index = iniFile->resourcePath(K::WWMIIndexBuffer);
@@ -1203,6 +1203,9 @@ namespace AGRemapCore {
                     }
                     std::vector<VertexColourFile::Overwrite> overwrites;
                     for (const auto& [c, slot] : table.slots) {
+                        if (std::find(table.vertexColours.begin(), table.vertexColours.end(), c) == table.vertexColours.end()) {
+                            continue;
+                        }
                         const VertexColourFile::Channels values = VertexColourFile::agreed(
                             VertexColourFile::constantChannels(source->colours, gameVertices(S, SOURCE, *source, c)),
                             VertexColourFile::commonChannels(target->colours, gameVertices(T, TARGET, *target, slot)));
@@ -1473,7 +1476,7 @@ namespace AGRemapCore {
 
             // ---- the set vertex colours, where setting them changed anything: bound after the section's own lists, in every
             //      remapped section
-            if (table.vertexColours) {
+            if (!table.vertexColours.empty()) {
                 std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
                 for (const ModObj& obj : SOURCE_OBJS) {
                     edits.push_back({obj, {graphEdit(std::make_unique<RegSurroundedAdd<>>(RegSurroundedAdd<>::Additions{{K::WWMIColorReg, n.colour}},
@@ -1497,7 +1500,7 @@ namespace AGRemapCore {
                 }
                 steps.push_back(named("fixFiles", std::move(collect)));
             }
-            if (table.vertexColours) {
+            if (!table.vertexColours.empty()) {
                 auto* add = keep(std::make_unique<FileAddCreate<>>(GraphId(0, "", "colourFile"), std::unordered_map<std::string, FileAddCreate<>::File>{}, TemplateFixer::resEditConfig()));
                 add->filesVariable = "colourFile";
                 auto collect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"colour", add}});

@@ -262,6 +262,8 @@ def main():
                         else:
                             print(f"  [{sec}] {fn} is MISSING from the mod and {new} has no current texture to fill it")
             # the other side of each asset / live pair, unless the file already overrides it
+            # every section of a hash gets its own twin: a mod overriding one hash in several toggled sections
+            # (`if $stocking == 0` / `== 1`) needs each branch twinned, or only the first branch reaches the game
             twins = []
             for sec, s, e, k, h in resolvedSecs:
                 other = twinOf[h]
@@ -270,7 +272,6 @@ def main():
                 twinName = sec + ("Live" if (other in isLive) else "Asset")
                 if (twinName in sections):
                     continue
-                overridden.add(other)
                 twins.append((sec, s, e, k, other, twinName))
                 print(f"  [{sec}] {h}: twin [{twinName}] on {other}, the hash the game binds at the "
                       + ("full" if (other in isLive) else "asset repo's") + " texture quality")

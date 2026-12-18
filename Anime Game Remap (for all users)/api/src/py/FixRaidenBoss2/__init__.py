@@ -212,6 +212,7 @@ from .core import LynaeList
 from .core import LynaePeppermintList
 from .core import ChangliList
 from .core import JinhsiList
+from .core import JinhsiBlossomList
 from .core import ChangliNymphList
 from .core import CppIniFixFactory
 from .core import CppIniParseFactory
@@ -431,7 +432,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "GIMIObjPartFilter", "IniNamingTools",
            "GIMIClassicFixer", "GIMIClassicParser", "GIMISteps", "TexRegLayout", "RegValChecks",
            "SideMeshes", "TexFxLayout",
-           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "JinhsiList", "CppIniFixFactory", "CppIniParseFactory",
+           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "JinhsiList", "JinhsiBlossomList", "CppIniFixFactory", "CppIniParseFactory",
            "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
            "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",
            "BaseResEdit", "ResIdentity", "ResReplace", "ResCreate", "RemapBlendReplace", "TexCreate", "TexReplace", "FileAddCreate", "FileRefAdd", "FileDownloadCreate", "VGRemapBlendReplace", "ResRegCollect", "GraphCollect", "ResGroupCollect", "BaseIniGraphGroupEdit",

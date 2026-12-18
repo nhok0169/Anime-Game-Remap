@@ -520,6 +520,38 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component6", "napeGlow"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component6", "t3Ramp"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component6", "t4Ramp"}, "ps-t5"},
+        // Jinhsi (3.8): where her own draws read each role, off Upd38JinhsiMenu -- the roles her mods bind sit where they sat
+        // at 1.1 (the new global texture 99527ecc stands after them), and each main pass's own draw binds her 512 x 25 ramp
+        // (e030eb83) at the register given; her outline, eye-highlight and face-shadow passes bind only the first one or two.
+        // A version's rows of a pass are its WHOLE layout, so each main pass's 1.1 roles are restated
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "bangsDiffuse"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "bangsStrand"}, "ps-t1"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "ramp"}, "ps-t2"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairMap"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairDiffuse"}, "ps-t1"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairStrand"}, "ps-t2"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "ramp"}, "ps-t3"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairOutline@other"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component2", "faceMask"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component2", "faceDiffuse"}, "ps-t1"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component2", "ramp"}, "ps-t4"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component2", "faceDiffuse@other"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component2", "faceShadow@other2"}, "ps-t1"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "bodyNormal"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "bodyMask"}, "ps-t1"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "bodyDiffuse"}, "ps-t2"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "ramp"}, "ps-t5"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "bodyDiffuse@other"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "skirtNormal"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "skirtDiffuse"}, "ps-t1"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "ramp"}, "ps-t4"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "skirtDiffuse@other"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component5", "eyeMask@other"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component5", "eyeHighlight@other"}, "ps-t1"},
+        // JinhsiBlossom (2.3): her sheer skirt reads its normal map at t0 and its diffuse at t1 (WWMI-Assets' TextureUsage.json,
+        // and the same at 3.8)
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNormal"}, "ps-t0"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerDiffuse"}, "ps-t1"},
         // ===== END KEPT BY HAND: Jinhsi <-> JinhsiBlossom =====
         // ===== KEPT BY HAND: Wuthering Waves 3.8 =====
         // The game's 3.8 update moved these roles: the texture the draw sets there now sits at another

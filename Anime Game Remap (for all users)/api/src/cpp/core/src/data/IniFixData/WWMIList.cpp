@@ -597,8 +597,9 @@ namespace AGRemapCore {
             }
 
             // ---- which numbering of her skeleton the mod's bone ids are in: off its geometry (a merged mod), else its vb0's
-            //      version, else her oldest (the run's, for a character with none filed)
-            steps.push_back(apply(Apply::of<bool, Rows>({"merged", Rows_}, [&S, SOURCE, SOURCE_OBJS, numberings, iniFile, FROM](bool merged, const Rows& objRows) -> std::optional<std::optional<Version>> {   // the version itself, none included
+            //      version -- for a mod from before the merged skeleton (its components' own ids), the newest from her oldest on
+            //      at which her component maps still say the same --, else her oldest (the run's, for a character with none filed)
+            steps.push_back(apply(Apply::of<bool, Rows>({"merged", Rows_}, [&S, SOURCE, SOURCE_OBJS, numberings, iniFile, FROM, table](bool merged, const Rows& objRows) -> std::optional<std::optional<Version>> {   // the version itself, none included
                 const std::optional<std::string> position = iniFile->resourcePath(K::WWMIPositionBuffer), blend = iniFile->resourcePath(K::WWMIBlendBuffer);
                 if (merged && numberings.size() > 1 && position.has_value() && blend.has_value()) {
                     const auto found = SkeletonNumberingProbe::probe(*position, *blend, iniFile->resourcePath(K::Resource + "BlendRemapVertexVGBuffer"),
@@ -607,6 +608,25 @@ namespace AGRemapCore {
                     if (found.has_value()) {
                         return Version::parse(numberings[found->best].version);
                     }
+                }
+                // a mod from before the merged skeleton: its components' own ids, lifted through her component maps -- read
+                // from her oldest numbering (its vb0 says nothing of its ids: a restored mod carries a newer one), in the
+                // newest at which those maps still say the same
+                if (!merged && numberings.size() > 1) {
+                    const auto mapsAt = [&](const std::optional<Version>& at) {
+                        std::vector<std::unordered_map<long long, long long>> maps;
+                        for (const auto& [c, slot] : table.slots) {
+                            const std::optional<VGRemap> map = S.getVGRemap(SOURCE, at, at, c, std::string(""));
+                            maps.push_back(map.has_value() ? map->getRemap() : std::unordered_map<long long, long long>{});
+                        }
+                        return maps;
+                    };
+                    std::optional<Version> at = Version::parse(numberings.front().version);
+                    const auto oldest = mapsAt(at);
+                    for (std::size_t i = 1; i < numberings.size() && mapsAt(Version::parse(numberings[i].version)) == oldest; ++i) {
+                        at = Version::parse(numberings[i].version);
+                    }
+                    return at;
                 }
                 for (const Row* r : C::rowsOf(objRows, SOURCE_OBJS, std::vector<std::string>{K::Hash})) {
                     if (std::optional<Version> v = S.hashes->versionOf(StringTools::toLower(stripped(r->value)), {SOURCE, K::Vb0}); v.has_value()) {
@@ -923,7 +943,8 @@ namespace AGRemapCore {
                 run.targetSlots.push_back(WWMINames::SlotPrefix + std::to_string(i));
             }
             const std::vector<SkeletonNumberingProbe::Numbering> numberings = S.getSkeletonNumberings(FROM);
-            const VGRemap ROW = S.required(&ModType::getVGRemap, "getVGRemap", TARGET, found.found<std::optional<Version>>("boneNumbering"), TO, std::optional<std::string>(), std::optional<std::string>());
+            const std::optional<Version> NUMBERING = found.found<std::optional<Version>>("boneNumbering");
+            const VGRemap ROW = S.required(&ModType::getVGRemap, "getVGRemap", TARGET, NUMBERING, TO, std::optional<std::string>(), std::optional<std::string>());
             const VGRemap NEWEST_ROW = S.required(&ModType::getVGRemap, "getVGRemap", TARGET, numberings.empty() ? FROM : Version::parse(numberings.back().version), TO, std::optional<std::string>(), std::optional<std::string>());
             {
                 long long most = -1;
@@ -1072,7 +1093,7 @@ namespace AGRemapCore {
             //      UV zeroed, a U past 1 folded where its triangle does not straddle a tile), only where that changes
             //      something; what the blend remap reads besides the blend (the vertex group row of the mod's numbering, and
             //      -- a mod from before the merged skeleton -- its components lifted into her merged skeleton: VGRemaps
-            //      component -> "", at her oldest numbering)
+            //      component -> "", at the mod's numbering)
             steps.push_back(apply(Apply::of<>({}, [iniFile, parser, &n, join, MESH_FOLDER, TARGET]() {
                 std::unordered_map<std::string, FileAddCreate<>::File> files;
                 const std::optional<std::string> texcoord = iniFile->resourcePath(K::WWMITexcoordBuffer), index = iniFile->resourcePath(K::WWMIIndexBuffer);
@@ -1095,7 +1116,7 @@ namespace AGRemapCore {
             }, "texcoordFile")));
             steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"texcoordFile"},
                 [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "texcoordCleaned")));
-            steps.push_back(apply(Apply::of<bool, L::Draws>({"merged", "draws"}, [&S, &n, iniFile, POSITION, VERTEX_VG, ROW, PAST_256, BLEND_REMAP, numberings, FROM, SOURCE, table](
+            steps.push_back(apply(Apply::of<bool, L::Draws>({"merged", "draws"}, [&S, &n, iniFile, POSITION, VERTEX_VG, ROW, PAST_256, BLEND_REMAP, NUMBERING, SOURCE, table](
                     bool merged, const L::Draws& draws) -> std::optional<WWMIBlend::RemapInputs> {
                 if (!iniFile->resourcePath(K::WWMIBlendBuffer).has_value() || !POSITION.has_value()) {
                     return std::nullopt;
@@ -1111,14 +1132,13 @@ namespace AGRemapCore {
                 if (!merged && index.has_value()) {
                     WWMIBlend::LegacyLift lift;
                     lift.indexPath = *index;
-                    const std::optional<Version> oldest = numberings.empty() ? FROM : Version::parse(numberings.front().version);
                     for (const auto& [c, slot] : table.slots) {
                         auto& ranges = lift.drawRanges[n.number.at(c)];
                         for (const std::string& v : draws.at(ModObj("", c))) {
                             ranges.push_back(*IniParseData::drawRangeOf(v));
                         }
                         auto& map = lift.vgMaps[n.number.at(c)];
-                        for (const auto& [from, to] : S.required(&ModType::getVGRemap, "getVGRemap", SOURCE, oldest, oldest, std::optional<std::string>(c), std::optional<std::string>("")).getRemap()) {
+                        for (const auto& [from, to] : S.required(&ModType::getVGRemap, "getVGRemap", SOURCE, NUMBERING, NUMBERING, std::optional<std::string>(c), std::optional<std::string>("")).getRemap()) {
                             map.push_back(static_cast<int>(to));
                         }
                     }
@@ -1591,12 +1611,12 @@ namespace AGRemapCore {
                 steps.push_back(named("latch", std::move(latch)));
             }
 
-            // ---- the blend, through her vertex group row onto the target's (her newest numbering; the mod's own is the
-            //      blend remap's), at the target's width, in every file -- past 256 bones in the remap's local ids, the blend
+            // ---- the blend, through her vertex group row onto the target's (past 256 bones her newest numbering, the mod's
+            //      own being the blend remap's; else the mod's own), at the target's width, in every file -- past 256 bones in the remap's local ids, the blend
             //      remap's three buffers written beside it from `blendInputs`
             {
                 auto* replace = keep(std::make_unique<VGRemapBlendReplace<>>(GraphId(0, "", "blend"), TemplateFixer::resEditConfig(), &S, FROM, TO));
-                replace->row = NEWEST_ROW;
+                replace->row = PAST_256 ? NEWEST_ROW : ROW;
                 replace->influences = static_cast<std::size_t>(table.influences);
                 replace->remapInputs = "blendInputs";
                 replace->anchorChains = table.anchorChains;

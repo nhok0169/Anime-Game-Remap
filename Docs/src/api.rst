@@ -1260,6 +1260,17 @@ ChangliNymphList
 
 :raw-html:`<br />`
 
+JinhsiBlossomList
+=================
+
+.. attributetable:: FixRaidenBoss2.JinhsiBlossomList
+
+.. autoclass:: FixRaidenBoss2.JinhsiBlossomList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 JinhsiList
 ==========
 

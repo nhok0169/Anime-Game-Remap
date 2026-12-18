@@ -280,6 +280,27 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureK
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component5", "eyeMask"}, "Mask"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component6", "napeGlow"}, "Glow"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "ramp"}, "Ramp"},
+        // JinhsiBlossom (2.1): what each of her texture roles IS
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "bangsDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "bangsStrand"}, "Strand"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "hairDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "hairStrand"}, "Strand"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component2", "faceDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component2", "faceMask"}, "Mask"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component2", "faceShadow"}, "Shadow"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "dressDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "dressNormal"}, "Normal"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "bodyDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "bodyMask"}, "Mask"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "bodyNormal"}, "Normal"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeHighlight"}, "Highlight"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeIris"}, "Iris"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeMask"}, "Mask"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component6", "napeGlow"}, "Glow"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNormal"}, "Normal"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "ramp"}, "Ramp"},
     };
     return rows;
 }

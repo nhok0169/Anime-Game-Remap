@@ -129,6 +129,20 @@ def makeParser(iniFile, modTypeId):
     MASKS = {role for c, role in ROLES if S.getTextureKind(c, role, FROM) == "Mask"}
     THUMBS = S.getTextureThumbprints(FROM)      # her game textures' thumbprints
     NUMBERINGS = S.getSkeletonNumberings(FROM)
+
+    def legacyNumbering():
+        """a mod from before the merged skeleton: its components' own ids, lifted through her component maps -- read from her
+        oldest numbering (its vb0 says nothing of its ids: a restored mod carries a newer one), in the newest at which those
+        maps still say the same"""
+        def mapsAt(at):
+            return [dict(m.remap) if (m := S.getVGRemap(SOURCE, at, at, c, "")) is not None else {} for c in SLOTS]
+        versions = [FRB.Version.parse(numbering.version) for numbering in NUMBERINGS]
+        found, oldest = versions[0], mapsAt(versions[0])
+        for at in versions[1:]:
+            if mapsAt(at) != oldest:
+                break
+            found = at
+        return found
     classifier = FRB.WWMISectionClassifier.buildDefaultClassifier(S, FROM, roles = list(dict.fromkeys(role for _, role in ROLES)))
 
     parser = R(iniFile, modObjs = classifier.objects, objTargetFuncs = [classifier], disjointModObjs = False, modTypeId = modTypeId,
@@ -200,14 +214,15 @@ def makeParser(iniFile, modTypeId):
         named("watch", FRB.GraphFilter([(0, "", "watch")], lambda owner, part, i: not parser.parseData.collected(ROWS), removeEmptied = True)),
 
         # ---- which numbering of her skeleton the mod's bone ids are in: off its geometry (a merged mod), else its vb0's
-        #      version, else her oldest
-        named("boneNumbering", FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: next(
+        #      version -- for a mod from before the merged skeleton (its components' own ids), the newest from her oldest on at
+        #      which her component maps still say the same --, else her oldest
+        named("boneNumbering", FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: legacyNumbering() if not merged and len(NUMBERINGS) > 1 else next(
             (FRB.Version.parse(NUMBERINGS[found.best].version) for found in [FRB.SkeletonNumberingProbe.probe(
                 iniFile.resourcePath(K.WWMIPositionBuffer), iniFile.resourcePath(K.WWMIBlendBuffer),
                 iniFile.resourcePath(K.Resource + "BlendRemapVertexVGBuffer"), NUMBERINGS, S.getBoneCentroids(FRB.Version.parse(NUMBERINGS[-1].version)))] if found is not None)
             if merged and iniFile.resourcePath(K.WWMIPositionBuffer) and iniFile.resourcePath(K.WWMIBlendBuffer) else iter([]),
-            next((version for r in C.rowsOf(rows, SOURCE_OBJS, K.Hash) for version in [S.hashes.versionOf(r.value.strip().lower(), [SOURCE, K.Vb0])]
-                  if version is not None), FRB.Version.parse(NUMBERINGS[0].version))), "boneNumbering")),
+            next((version for r in C.rowsOf(rows, SOURCE_OBJS, K.Hash) for vb0 in [S.hashes.versionOf(r.value.strip().lower(), [SOURCE, K.Vb0])]
+                  if vb0 is not None for version in [vb0]), FRB.Version.parse(NUMBERINGS[0].version))), "boneNumbering")),
 
         # ---- what binds each of her roles in the mod, in the order 3DMigoto runs it, each under its own `if`: what the component
         #      binds at the role's register, then the mod's override of the role's hash, whose `this` has the last word where it
@@ -380,14 +395,13 @@ def makeFixer(parser, toModName, modTypeId):
             for obj, (_, _, blendFile, positionFile, offset) in OWN.items() for layout in [FRB.WWMIBlend.layoutOf(blendFile, positionFile)] if layout is not None
             for oldest in [S.getSkeletonNumberings(FROM)[0].version]}, "ownMeshFiles"),
         #   ...the vertex group row of the mod's numbering, and -- a mod from before the merged skeleton -- its components lifted
-        #   into her merged skeleton (VGRemaps component -> "", at her oldest numbering)
+        #   into her merged skeleton (VGRemaps component -> "", at the mod's numbering)
         FRB.GraphVarApply(["merged", "draws", "boneNumbering"], lambda merged, draws, numbering: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", S.getVGRemap(TARGET, numbering, TO, required = True),
             FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
                 {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {NUMBER[c]: list(S.getVGRemap(SOURCE, FRB.Version.parse(oldest), FRB.Version.parse(oldest), c, "", required = True).remap.values()) for c in SLOTS
-                 for oldest in [S.getSkeletonNumberings(FROM)[0].version]}))
+                {NUMBER[c]: list(S.getVGRemap(SOURCE, numbering, numbering, c, "", required = True).remap.values()) for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
         FRB.GraphVarApply([], lambda: FRB.CustomShaderBackups(lambda reg: K.Resource + N.getRemapFixName("ShaderBackup" + N.getRegTag(reg), TARGET)), "backups"),
 

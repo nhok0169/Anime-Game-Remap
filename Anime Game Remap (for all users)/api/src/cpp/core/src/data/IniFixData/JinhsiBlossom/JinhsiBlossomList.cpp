@@ -1,0 +1,67 @@
+// ##### Credits
+
+// ===== Anime Game Remap (AG Remap) =====
+// Authors: Albert Gold#2696, NK#1321
+//
+// if you used it to remap your mods pls give credit for "Albert Gold#2696" and "Nhok0169"
+// Special Thanks:
+//   nguen#2011 (for support)
+//   SilentNightSound#7430 (for internal knowdege so wrote the blendCorrection code)
+//   HazrateGolabi#1364 (for being awesome, and improving the code)
+
+// ##### EndCredits
+
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h"
+
+
+namespace AGRemapCore {
+    WWMIList::Table JinhsiBlossomList::table() {
+        WWMIList::Table t;
+        t.source = ModTypeId::JinhsiBlossom;
+        t.target = ModTypeId::Jinhsi;
+
+        // the same parts as Jinhsi -> JinhsiBlossom, the other way round: the skin's dress onto Jinhsi's skirt slot, her body onto
+        // Jinhsi's body slot. Her sheer skirt, which Jinhsi has no part for, is drawn as a second section on Jinhsi's skirt slot
+        t.slots = {{"component0", "component0"}, {"component1", "component1"}, {"component2", "component2"}, {"component3", "component4"},
+                   {"component4", "component3"}, {"component5", "component5"}, {"component6", "component6"}, {"component7", "component4"}};
+        t.sameFile = {"component7"};
+
+        // each character shades through her OWN 512 x 25 colour ramp, and the two differ in the hair rows (pale pink on the skin's,
+        // blue on Jinhsi's): every main draw binds the skin's ramp where Jinhsi's own draw binds hers. Jinhsi's hair map at t0 has
+        // no counterpart on the skin and is left to the game
+        const std::string T = "Jinhsi";
+        t.main = {{"component0", {T, "component0", {"bangsDiffuse", "bangsStrand", "ramp"}}},
+                  {"component1", {T, "component1", {"hairDiffuse", "hairStrand", "ramp"}}},
+                  {"component2", {T, "component2", {"faceMask", "faceDiffuse", "ramp"}}},
+                  {"component3", {T, "component4", {{"dressNormal", "skirtNormal"}, {"dressDiffuse", "skirtDiffuse"}, "ramp"}}},
+                  {"component4", {T, "component3", {"bodyNormal", "bodyMask", "bodyDiffuse", "ramp"}}},
+                  {"component5", {T, "component5", {"eyeIris", "eyeMask", "eyeDiffuse"}}},
+                  {"component6", {T, "component6", {"napeGlow"}}},
+                  {"component7", {T, "component4", {{"sheerNormal", "skirtNormal"}, {"sheerDiffuse", "skirtDiffuse"}, "ramp"}}}};
+        // Jinhsi's outline pass (other) reads a diffuse (her hair's own outline map), her face's shadow pass (other2) its shadow
+        // map and her eyes' highlight pass the mask and the highlight; the skin's bangs have no outline pass on Jinhsi
+        t.other = {{"component1", {{"other", {{"hairDiffuse", "hairOutline"}}}}},
+                   {"component2", {{"other", {"faceDiffuse"}}, {"other2", {"faceShadow"}}}},
+                   {"component3", {{"other", {{"dressDiffuse", "skirtDiffuse"}}}}},
+                   {"component4", {{"other", {"bodyDiffuse"}}}},
+                   {"component5", {{"other", {"eyeMask", "eyeHighlight"}}}},
+                   {"component7", {{"other", {{"sheerDiffuse", "skirtDiffuse"}}}}}};
+        // the eye mask, the iris and the nape mark's glow are the same textures on both skins
+        t.gameLeft = {"eyeMask", "eyeIris", "napeGlow"};
+        // the influences a vertex Jinhsi's draws read (both write 4) -- no table yet
+        t.influences = 4;
+        t.targetLabels = {{"component0", "bangs"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "body"}, {"component4", "skirt"},
+                          {"component5", "eyes"}, {"component6", "nape mark"}};
+        return t;
+    }
+
+
+    IniParseBuilder::Factory JinhsiBlossomList::parser() {
+        return WWMIList::parser(table(), WWMIList::Own{});
+    }
+
+
+    IniFixBuilder::Factory JinhsiBlossomList::fixer() {
+        return WWMIList::fixer(table(), WWMIList::Own{});
+    }
+}

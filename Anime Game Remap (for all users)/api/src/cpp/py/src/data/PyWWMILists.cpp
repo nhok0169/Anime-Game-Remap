@@ -16,6 +16,7 @@
 
 #include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h"
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 #include "AGRemapCore/data/IniFixData/Chisa/ChisaList.h"
 #include "AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h"
@@ -135,6 +136,10 @@ ChangliNymph -> Changli as the shared WWMI list over her table, with the Changli
     bindList<AGRC::JinhsiList>(m, "JinhsiList", R"doc(
 Jinhsi -> JinhsiBlossom as the shared WWMI list over her table (``JinhsiList.cpp``).
 ``Tools/Misc/Prototypes/jinhsiListTarget.py`` is the same list in Python
+    )doc");
+    bindList<AGRC::JinhsiBlossomList>(m, "JinhsiBlossomList", R"doc(
+JinhsiBlossom -> Jinhsi as the shared WWMI list over her table (``JinhsiBlossomList.cpp``).
+``Tools/Misc/Prototypes/jinhsiBlossomListTarget.py`` is the same list in Python
     )doc");
     bindList<AGRC::ChisaList>(m, "ChisaList", R"doc(
 Chisa -> ChisaParfait as the shared WWMI list over her table, with her own steps (``ChisaList.cpp``).

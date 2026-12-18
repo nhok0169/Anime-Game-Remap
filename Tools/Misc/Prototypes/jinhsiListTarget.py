@@ -111,6 +111,20 @@ def makeParser(iniFile, modTypeId):
     AT = [(c, kind, T.getTextureRegister(slot, layoutRole, TO, required = True), role) for c, kind, (slot, layoutRole), role in LINES]
     MASKS = {role for c, role in ROLES if S.getTextureKind(c, role, FROM) == "Mask"}
     NUMBERINGS = S.getSkeletonNumberings(FROM)
+
+    def legacyNumbering():
+        """a mod from before the merged skeleton: its components' own ids, lifted through her component maps -- read from her
+        oldest numbering (its vb0 says nothing of its ids: a restored mod carries a newer one), in the newest at which those
+        maps still say the same"""
+        def mapsAt(at):
+            return [dict(m.remap) if (m := S.getVGRemap(SOURCE, at, at, c, "")) is not None else {} for c in SLOTS]
+        versions = [FRB.Version.parse(numbering.version) for numbering in NUMBERINGS]
+        found, oldest = versions[0], mapsAt(versions[0])
+        for at in versions[1:]:
+            if mapsAt(at) != oldest:
+                break
+            found = at
+        return found
     THUMBS = S.getTextureThumbprints(FROM)
     classifier = FRB.WWMISectionClassifier.buildDefaultClassifier(S, FROM, roles = ROLE_NAMES)
 
@@ -196,15 +210,17 @@ def makeParser(iniFile, modTypeId):
         named("undrawn", FRB.GraphFilter([(0, *obj) for obj in SOURCE_OBJS], lambda owner, part, i: True, removeEmptied = True)),
         named("watch", FRB.GraphFilter([(0, "", "watch")], lambda owner, part, i: not parser.parseData.collected(ROWS), removeEmptied = True)),
 
-        # ---- which numbering of her skeleton the mod's bone ids are in: off its geometry (a merged mod), else its vb0's version,
+        # ---- which numbering of her skeleton the mod's bone ids are in: off its geometry (a merged mod), else its vb0's version
+        #      -- for a mod from before the merged skeleton (its components' own ids), the newest from her oldest on at which her
+        #      component maps still say the same --,
         #      else her oldest (the run's, for a character with none filed)
-        named("boneNumbering", FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: next(
+        named("boneNumbering", FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: legacyNumbering() if not merged and len(NUMBERINGS) > 1 else next(
             (FRB.Version.parse(NUMBERINGS[found.best].version) for found in [FRB.SkeletonNumberingProbe.probe(
                 iniFile.resourcePath(K.WWMIPositionBuffer), iniFile.resourcePath(K.WWMIBlendBuffer),
                 iniFile.resourcePath(K.Resource + "BlendRemapVertexVGBuffer"), NUMBERINGS, S.getBoneCentroids(FRB.Version.parse(NUMBERINGS[-1].version)))] if found is not None)
             if merged and len(NUMBERINGS) > 1 and iniFile.resourcePath(K.WWMIPositionBuffer) and iniFile.resourcePath(K.WWMIBlendBuffer) else iter([]),
-            next((version for r in C.rowsOf(rows, SOURCE_OBJS, K.Hash) for version in [S.hashes.versionOf(r.value.strip().lower(), [SOURCE, K.Vb0])]
-                  if version is not None), FRB.Version.parse(NUMBERINGS[0].version) if NUMBERINGS else FROM)), "boneNumbering")),
+            next((version for r in C.rowsOf(rows, SOURCE_OBJS, K.Hash) for vb0 in [S.hashes.versionOf(r.value.strip().lower(), [SOURCE, K.Vb0])]
+                  if vb0 is not None for version in [vb0]), FRB.Version.parse(NUMBERINGS[0].version) if NUMBERINGS else FROM)), "boneNumbering")),
 
         # ---- what binds each of her roles in the mod, in the order 3DMigoto runs it, each under its own `if`: what the component
         #      binds at the role's register, then the mod's overrides of the role's hashes, oldest hash first, one hash's sections
@@ -271,7 +287,6 @@ def makeFixer(parser, toModName, modTypeId):
     TARGET_SLOTS = [FRB.WWMINames.SlotPrefix + str(n) for n in range(T.getComponentCount(FRB.WWMINames.SlotPrefix, TO))]
     NUMBERINGS = S.getSkeletonNumberings(FROM)
     ROW = S.getVGRemap(TARGET, found["boneNumbering"], TO, required = True)
-    OLDEST = FRB.Version.parse(NUMBERINGS[0].version) if NUMBERINGS else FROM
     NEWEST_ROW = S.getVGRemap(TARGET, FRB.Version.parse(NUMBERINGS[-1].version) if NUMBERINGS else FROM, TO, required = True)
     BONES = set(ROW.remap.values())
     PAST_256 = max(BONES, default = -1) > FRB.WWMIBlend.MaxByteBone and len(BONES) <= FRB.WWMIBlend.RemapSize
@@ -323,7 +338,7 @@ def makeFixer(parser, toModName, modTypeId):
                 if PAST_256 else FRB.WWMIBlend.RemapFiles("", "", ""),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
                 {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {NUMBER[c]: list(S.getVGRemap(SOURCE, OLDEST, OLDEST, c, "", required = True).remap.values()) for c in SLOTS}))
+                {NUMBER[c]: list(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.values()) for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 
         # ---- per source component, after the shared list: its slot's merge and (past 256 bones) the blend remap -- where the
@@ -454,10 +469,10 @@ def makeFixer(parser, toModName, modTypeId):
                                                       and bool(MERGE_LISTS & {c for cs in section.calledSubCommands.values() for c in cs}))]
                                             for obj in TARGET_OBJS + [(TARGET, "hide" + slot) for slot in TARGET_SLOTS]}], everyGroup = True, onlyWhen = "latching")),
 
-        # ---- the blend, through her vertex group row onto the skin's (her newest numbering; the mod's own is the blend
-        #      remap's), at the skin's width, in every file -- past 256 bones in the remap's local ids
+        # ---- the blend, through her vertex group row onto the skin's (past 256 bones her newest numbering,
+        #      the mod's own being the blend remap's; else the mod's own), at the skin's width, in every file -- past 256 bones in the remap's local ids
         named("blend", FRB.ResRegCollect({(0, *obj): K.WWMIBlendReg for obj in TARGET_OBJS},
-            {"blend": FRB.VGRemapBlendReplace((0, "", "blend"), S, FROM, TO, row = NEWEST_ROW, influences = INFLUENCES, remapInputs = "blendInputs",
+            {"blend": FRB.VGRemapBlendReplace((0, "", "blend"), S, FROM, TO, row = NEWEST_ROW if PAST_256 else ROW, influences = INFLUENCES, remapInputs = "blendInputs",
                                               elements = lambda srcPath: FRB.WWMIBlend.blendElements(FRB.WWMIBlend.influencesOf(os.path.join(iniFile.folder, srcPath), 0, POSITION or "")),
                                               **({"pairedIds": lambda srcPath: [FRB.VGRemapBlendReplace.PairedIds(os.path.normpath(os.path.join(iniFile.folder, BLEND_REMAP.remapFile("VertexVG"))), 2)]}
                                                  if PAST_256 else {}))},

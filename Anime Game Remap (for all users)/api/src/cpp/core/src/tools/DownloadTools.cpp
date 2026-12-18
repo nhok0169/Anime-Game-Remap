@@ -14,13 +14,16 @@
 #include "AGRemapCore/tools/DownloadTools.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cstdlib>
+#include <filesystem>
 #include <utility>
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/data/VertexCountData.h"
 #include "AGRemapCore/model/iftemplate/IfTemplate.h"
 #include "AGRemapCore/tools/files/FileDownload.h"
+#include "AGRemapCore/tools/files/FileService.h"
 
 
 namespace AGRemapCore {
@@ -83,6 +86,18 @@ namespace AGRemapCore {
     std::string DownloadTools::fixedFileName(const std::string& prefix, const std::string& kind,
                                               const std::string& ext) {
         return prefix + kind + IniKeywords::RemapDL + ext;
+    }
+
+
+    std::string DownloadTools::perIniName(const std::string& modName, const std::string& thing, const std::string& iniFile) {
+        std::string stem;
+        for (char ch : FileService::pathToStr(FileService::strToPath(iniFile).stem())) {
+            const unsigned char byte = static_cast<unsigned char>(ch);
+            if (byte >= 0x80 || std::isalnum(byte) || ch == '_') {
+                stem += ch;
+            }
+        }
+        return modName + IniKeywords::RemapDL + thing + stem;
     }
 
 

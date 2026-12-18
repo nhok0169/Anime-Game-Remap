@@ -719,9 +719,9 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
-             The 3.2 parser for **Miyabi**, built by :cpp:func:`makeZZMIParser`: one classifier per
+             The 3.2 parser for **Miyabi**, the shared :cpp:class:`ZZMIList` over her table: one classifier per
              component (``Body``, ``Legs``, ``Hair``, ``HairShadow``), each filtered to that component's
-             own hash rows. See ``data/IniFixData/Miyabi/MiyabiFixer.cpp``
+             own hash rows. See ``data/IniFixData/Miyabi/MiyabiList.cpp``
              @endrst
              */
             static IniParseBuilder::Factory miyabi3_2();

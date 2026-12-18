@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::Texture</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture_1af414e58f02b5611daf85db4b1bc31b5b" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Texture::hashType</definition>
+        <argsstring></argsstring>
+        <name>hashType</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Texture::hashType</qualifiedname>
+        <briefdescription>
+<para>its hash type, eg. <computeroutput>tex_a_diffuse</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="139" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture_1a7619272dc98aefd6abeeb587258c1576" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Texture::role</definition>
+        <argsstring></argsstring>
+        <name>role</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Texture::role</qualifiedname>
+        <briefdescription>
+<para>its role, eg. <computeroutput>diffuse</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="140" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture_1abda58f57f0d6d436d6860fd5ae8da646" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AGRemapCore::ZZMIList::Texture::fallback</definition>
+        <argsstring></argsstring>
+        <name>fallback</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Texture::fallback</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para>whether a mod that recolours it by no hash gets her game texture </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="141" column="22" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A texture role a component carries: its hash type, its role, and whether a role the mod recolours by no hash gets her game texture. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="138" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="138" bodyend="142"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture_1abda58f57f0d6d436d6860fd5ae8da646" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Texture</scope><name>fallback</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture_1af414e58f02b5611daf85db4b1bc31b5b" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Texture</scope><name>hashType</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_texture_1a7619272dc98aefd6abeeb587258c1576" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Texture</scope><name>role</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

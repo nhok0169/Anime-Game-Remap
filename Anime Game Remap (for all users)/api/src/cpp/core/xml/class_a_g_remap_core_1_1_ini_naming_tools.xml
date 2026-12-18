@@ -648,7 +648,58 @@ Examples: ``getRemapFixName(&quot;EiIsDoneWithRemapFix&quot;, &quot;Raiden&quot;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="266" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="310" bodyend="312"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="266" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="320" bodyend="322"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a6da29d528c0a6260913708eb27a8e541" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::IniNamingTools::getRunOrderName</definition>
+        <argsstring>(const std::string &amp;name, const std::string &amp;fixed)</argsstring>
+        <name>getRunOrderName</name>
+        <qualifiedname>AGRemapCore::IniNamingTools::getRunOrderName</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>fixed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A fixed name that keeps 3DMigoto&apos;s run order: 3DMigoto runs the `sections`_ of one hash and first index in
+NAME order, and a fixed name that appends its tag to the `section`_&apos;s name (``&lt;name&gt;&lt;tag&gt;``) can reorder
+them -- ``LegsA&lt;tag&gt;`` sorts after ``LegsA2&lt;tag&gt;``. For a ``TextureOverride`` `section`_ the tag goes right
+after ``TextureOverride`` instead; any other name is returned as fixed :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+Example: ``getRunOrderName(&quot;TextureOverrideLegsA&quot;, &quot;TextureOverrideLegsAMiyabiBlossomRemapFix&quot;)`` -&gt;
+``&quot;TextureOverrideMiyabiBlossomRemapFixLegsA&quot;``
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <computeroutput>section</computeroutput>_&apos;s name </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fixed</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Its fixed name, which starts with &apos;name&apos; (eg. from <ref refid="class_a_g_remap_core_1_1_ini_naming_tools_1a1666a2fea3b23fd9152b183f35d989ea" kindref="member">getRemapFixName</ref>)</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The fixed name, in the run order of &apos;name&apos; </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="285" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="310" bodyend="317"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a8a28396934641f5623bc111a605962be" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -675,7 +726,7 @@ is created by this fix -- see #getRemapFixName for examples of the same shape
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="275" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="314" bodyend="338"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="294" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="324" bodyend="348"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1addcd8772dea94117b822f72ac3fe58df" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -702,7 +753,7 @@ is created by this fix -- see #getRemapFixName for examples of the same shape
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="284" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="340" bodyend="342"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="303" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="350" bodyend="352"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a108d390e88b1b63998b69cc4b860c486" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -729,7 +780,7 @@ Changes a `section`_ name to be a new non-blend resource created by this fix -- 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="293" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="344" bodyend="346"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="312" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="354" bodyend="356"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1af62ce378b6f1aa01430532f909e95065" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -756,7 +807,7 @@ Changes a `section`_ name to be a texture resource created by this fix -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="302" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="348" bodyend="350"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="321" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="358" bodyend="360"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a8bd0cbb83048671c0b23ef6a23bac95c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -792,7 +843,7 @@ belongs at the END of a fixed name rather than in the middle of it -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="317" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="104" bodyend="120"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="336" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="104" bodyend="120"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a532b39b951ab6fb5ed08168174710fc5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -819,7 +870,7 @@ Changes a `section`_ name to be a downloaded-file resource created by this fix -
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="326" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="352" bodyend="354"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="345" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="362" bodyend="364"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1ab5e6362112956160f3be47252dab2c51" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -846,7 +897,7 @@ Changes a `section`_ name to be a new blend resource that this fix will create -
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="335" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="356" bodyend="358"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="354" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="366" bodyend="368"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a4faf9e1703534a8bd2f192aaee0140b7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -873,7 +924,7 @@ see #getResourceName and #getRemapPositionName for more info
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="344" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="360" bodyend="362"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="363" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="370" bodyend="372"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a345bbe82e6cd90098a74c03a83e133b3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -935,7 +986,7 @@ always has a folder prefix -- contrast with #getFixedElementFile) :raw-html:`&lt
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="362" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="375" bodyend="383"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="381" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="385" bodyend="393"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a25f78e59e20be5115a22591de0f10ecf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1010,7 +1061,7 @@ Retrieves the file path for a fixed element :raw-html:`&lt;br /&gt;` :raw-html:`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="382" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="386" bodyend="398"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="401" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="396" bodyend="408"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1af96e449686a1fb13fa62a308400b78d4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1054,7 +1105,7 @@ Retrieves the file path for a fixed element :raw-html:`&lt;br /&gt;` :raw-html:`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="392" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="400" bodyend="402"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="411" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="410" bodyend="412"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a9917b5d1411cf40fc23ee04550ebfded" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1098,7 +1149,7 @@ Retrieves the file path for a fixed element :raw-html:`&lt;br /&gt;` :raw-html:`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="402" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="404" bodyend="406"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="421" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="414" bodyend="416"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a21bcb16680ad475099472ff0b47f3ccb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1149,7 +1200,7 @@ Retrieves the file path for the fixed RemapTex.dds file :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="420" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="409" bodyend="427"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="439" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="419" bodyend="437"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a085a3c3f880a75b713f311411100f57b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1205,7 +1256,7 @@ Retrieves the file path for the fixed RemapTex.dds file :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="431" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="429" bodyend="431"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="450" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="439" bodyend="441"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a3fc1b7f115ed6ff06bc2c9f9f48eac2a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1243,7 +1294,7 @@ two historical prefixes beside it answer
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="448" column="25" bodyfile="src/model/IniNamingTools.cpp" bodystart="122" bodyend="124"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="467" column="25" bodyfile="src/model/IniNamingTools.cpp" bodystart="122" bodyend="124"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a53a9514f94ba2e8f9ff718637514ed08" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1281,7 +1332,7 @@ contains the word (``MyRemapFixes.ini``) is not taken for a copy
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="465" column="25" bodyfile="src/model/IniNamingTools.cpp" bodystart="126" bodyend="138"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="484" column="25" bodyfile="src/model/IniNamingTools.cpp" bodystart="126" bodyend="138"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a7144695ad50e5ae3758e2baadc8e0478" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1318,7 +1369,7 @@ separators come out and the result is capitalized to join onto whatever precedes
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="481" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="141" bodyend="150"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="500" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="141" bodyend="150"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a24e1210ce2efc8bca4cf88459482c3ef" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -1393,7 +1444,7 @@ to #getRemapFixName with &apos;modName&apos; extended by the new object&apos;s n
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="502" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="433" bodyend="448"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="521" column="32" bodyfile="src/model/IniNamingTools.cpp" bodystart="443" bodyend="458"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_naming_tools_1a5f8e707eafe85670f1204fbec0505c99" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1470,7 +1521,7 @@ which is what a hand-built caller with no registry to ask gets
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniNamingTools.h" line="538" column="25" bodyfile="src/model/IniNamingTools.cpp" bodystart="450" bodyend="498"/>
+        <location file="include/AGRemapCore/model/IniNamingTools.h" line="557" column="25" bodyfile="src/model/IniNamingTools.cpp" bodystart="460" bodyend="508"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1480,7 +1531,7 @@ which is what a hand-built caller with no registry to ask gets
 Utilities for some common naming conventions for .ini files
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/IniNamingTools.h" line="34" column="5" bodyfile="include/AGRemapCore/model/IniNamingTools.h" bodystart="34" bodyend="540"/>
+    <location file="include/AGRemapCore/model/IniNamingTools.h" line="34" column="5" bodyfile="include/AGRemapCore/model/IniNamingTools.h" bodystart="34" bodyend="559"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1ad924189a400a2300d89947927917dc49" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>boundResource</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1af96e449686a1fb13fa62a308400b78d4" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>getFixedBlendFile</name></member>
@@ -1505,6 +1556,7 @@ Utilities for some common naming conventions for .ini files
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1a8a28396934641f5623bc111a605962be" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>getRemapTexName</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1af62ce378b6f1aa01430532f909e95065" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>getRemapTexResourceName</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1a84554a7fb766c11208ea17a13b43c135" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>getResourceName</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1a6da29d528c0a6260913708eb27a8e541" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>getRunOrderName</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1a085a3c3f880a75b713f311411100f57b" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>getTextureOverrideRemapFix</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1ae0262f15a6eae8f3a91b1d5ac7fd43d0" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>hasKeywordPrefix</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_naming_tools_1a3fc1b7f115ed6ff06bc2c9f9f48eac2a" prot="public" virt="non-virtual"><scope>AGRemapCore::IniNamingTools</scope><name>isDisabled</name></member>

@@ -74,6 +74,7 @@ void initCppGIMIClassicParserRows(pybind11::module_ &m);
 void initCppGIMIFixTools(pybind11::module_ &m);
 void initCppWWMINames(pybind11::module_ &m);
 void initCppWWMILists(pybind11::module_ &m);
+void initCppZZMILists(pybind11::module_ &m);
 void initCppStrategyOverrides(pybind11::module_ &m);
 void initCppGIBuilder(pybind11::module_ &m);
 void initCppWWMIBuilder(pybind11::module_ &m);
@@ -326,6 +327,7 @@ PYBIND11_MODULE(core, m) {
     initCppGIMIFixTools(m);
     initCppWWMINames(m);
     initCppWWMILists(m); // must come after initCppGIMICharBuilders (hands the factories across)
+    initCppZZMILists(m); // likewise
     initCppStrategyOverrides(m); // takes Python factories; no ordering constraint of its own
     initCppGIBuilder(m); // must come after initCppModType (its methods return ModType) and initCppModTypeId (uses the ModTypeId enum)
     initCppWWMIBuilder(m); // same constraints as initCppGIBuilder

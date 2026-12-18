@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::Slot</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot_1ac52da71505f08050114479012226267a" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Slot::source</definition>
+        <argsstring></argsstring>
+        <name>source</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Slot::source</qualifiedname>
+        <briefdescription>
+<para>the source&apos;s first index </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="148" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot_1a0ec2d587fd3f3c8d28ef4053e0f83829" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Slot::target</definition>
+        <argsstring></argsstring>
+        <name>target</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Slot::target</qualifiedname>
+        <briefdescription>
+<para>the target&apos;s first index </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="149" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot_1a3659f758ad8c8375f6a5958c5375dd15" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::ZZMIList::Slot::indexCount</definition>
+        <argsstring></argsstring>
+        <name>indexCount</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Slot::indexCount</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>the target&apos;s index count </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="150" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="150" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A component&apos;s draw slot: the first index each side draws it at, and the target&apos;s index count. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="147" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="147" bodyend="151"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot_1a3659f758ad8c8375f6a5958c5375dd15" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Slot</scope><name>indexCount</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot_1ac52da71505f08050114479012226267a" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Slot</scope><name>source</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_slot_1a0ec2d587fd3f3c8d28ef4053e0f83829" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Slot</scope><name>target</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

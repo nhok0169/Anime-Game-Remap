@@ -87,12 +87,19 @@ if args.apply:
     for name in (n for n in args.apply if n not in tBlocks):
         _, tBlocks = blocks("\n".join(tLines))
         after = [n for n in gOrder[gOrder.index(name) + 1:] if n in tBlocks]
-        if not after:
-            raise SystemExit(f"no tracked class follows {name} in the generated file")
         start, end = gBlocks[name]
-        gap = gBlocks[gOrder[gOrder.index(name) + 1]][0] - end
-        at = tBlocks[after[0]][0]
-        tLines[at:at] = gLines[start:end] + [""] * gap
+        if after:
+            gap = gBlocks[gOrder[gOrder.index(name) + 1]][0] - end
+            at = tBlocks[after[0]][0]
+            tLines[at:at] = gLines[start:end] + [""] * gap
+            continue
+        # the last class of the generated file: it goes after the tracked class that precedes it there
+        before = [n for n in gOrder[:gOrder.index(name)] if n in tBlocks]
+        if not before:
+            raise SystemExit(f"no tracked class is next to {name} in the generated file")
+        gap = start - gBlocks[gOrder[gOrder.index(name) - 1]][1]
+        at = tBlocks[before[-1]][1]
+        tLines[at:at] = [""] * gap + gLines[start:end]
     text = "\n".join(tLines)
     if crlf:
         text = text.replace("\n", "\r\n")

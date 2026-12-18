@@ -69,14 +69,34 @@ first). Set, it replaces \ref bytes. **Default**: empty
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" line="97" column="33" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" bodystart="97" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_file_add_create_1_1_file_1a79cea47e893e3a3c49e5dc3720545cce" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::FileAddCreate&lt; K, V, KeyHash, KeyEqual &gt;::File::appendFiles</definition>
+        <argsstring></argsstring>
+        <name>appendFiles</name>
+        <qualifiedname>AGRemapCore::FileAddCreate::File::appendFiles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Files, relative to the ``.ini`` file, whose bytes are appended after the contents (\ref bytes or
+\ref makeBytes) when the file is written -- eg. a buffer padded with empty entries and then the
+buffers the run downloads. **Default**: empty
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" line="107" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" bodystart="107" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>One created file and the <computeroutput>section</computeroutput>_ that names it. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" line="73" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" bodystart="73" bodyend="98"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" line="73" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h" bodystart="73" bodyend="108"/>
     <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_file_add_create_1_1_file_1a79cea47e893e3a3c49e5dc3720545cce" prot="public" virt="non-virtual"><scope>AGRemapCore::FileAddCreate::File</scope><name>appendFiles</name></member>
       <member refid="struct_a_g_remap_core_1_1_file_add_create_1_1_file_1a166510508e80b3f4f95e796d9790d4e4" prot="public" virt="non-virtual"><scope>AGRemapCore::FileAddCreate::File</scope><name>bytes</name></member>
       <member refid="struct_a_g_remap_core_1_1_file_add_create_1_1_file_1ac89f7be2fb264de9888939c36ff2a8c4" prot="public" virt="non-virtual"><scope>AGRemapCore::FileAddCreate::File</scope><name>file</name></member>
       <member refid="struct_a_g_remap_core_1_1_file_add_create_1_1_file_1a844498948a94ec72731a4db60a9381d1" prot="public" virt="non-virtual"><scope>AGRemapCore::FileAddCreate::File</scope><name>keys</name></member>

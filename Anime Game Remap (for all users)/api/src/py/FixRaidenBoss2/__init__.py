@@ -179,6 +179,7 @@ from .core import RemapIniDownload
 from .core import RemapBlendResource
 from .core import RemapTexAddResource
 from .core import RemapFileAddResource
+from .core import RemapBufRestrideResource
 from .core import RemapTexEditResource
 from .core import FileStats
 from .core import CachedFileStats
@@ -213,6 +214,8 @@ from .core import LynaePeppermintList
 from .core import ChangliList
 from .core import JinhsiList
 from .core import ChangliNymphList
+from .core import ZZMIList
+from .core import MiyabiList
 from .core import CppIniFixFactory
 from .core import CppIniParseFactory
 from .core import GIMIObjPartFilter
@@ -431,7 +434,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "GIMIObjPartFilter", "IniNamingTools",
            "GIMIClassicFixer", "GIMIClassicParser", "GIMISteps", "TexRegLayout", "RegValChecks",
            "SideMeshes", "TexFxLayout",
-           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "JinhsiList", "CppIniFixFactory", "CppIniParseFactory",
+           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "JinhsiList", "ZZMIList", "MiyabiList", "CppIniFixFactory", "CppIniParseFactory",
            "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
            "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",
            "BaseResEdit", "ResIdentity", "ResReplace", "ResCreate", "RemapBlendReplace", "TexCreate", "TexReplace", "FileAddCreate", "FileRefAdd", "FileDownloadCreate", "VGRemapBlendReplace", "ResRegCollect", "GraphCollect", "ResGroupCollect", "BaseIniGraphGroupEdit",
@@ -457,7 +460,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "ModType",
            "IfPredLogicGenerator", "SympyIfPredGenerator", "IfPredParser", "SympyParser",
            "IniDownloadModel", "IniFixResourceModel", "IniResourceModel", "IniSrcResourceModel", "IniTexModel",
-           "IniGroupedResBuilder", "IniResource", "IniFixResource", "IniGroupedResource", "RemapIniResourceMixin", "RemapIniResource", "RemapIniFixResource", "RemapIniGroupedResource", "RemapIniDownload", "RemapBlendResource", "RemapTexAddResource", "RemapFileAddResource", "RemapTexEditResource",
+           "IniGroupedResBuilder", "IniResource", "IniFixResource", "IniGroupedResource", "RemapIniResourceMixin", "RemapIniResource", "RemapIniFixResource", "RemapIniGroupedResource", "RemapIniDownload", "RemapBlendResource", "RemapTexAddResource", "RemapFileAddResource", "RemapBufRestrideResource", "RemapTexEditResource",
            "Colour", "ColourRange",
            "FileStats", "CachedFileStats", "RemapStats",
            "IniParseDownloadData", "DownloadData", "IniGraphGroup", "Model", "VGRemap",
@@ -476,8 +479,8 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
 # Guarded rather than imported outright, so a `core` build older than that day (the Windows .pyd until
 # it is rebuilt) still imports the package; remove the guard once every build carries them.
 try:
-    from .core import VGComponentSpec, VGComponentSplitStats, VGComponentBuffers, VGComponentSplit, VGSplitGroupResource, BufReplace, VGPushAway, InnerLayerOutline
-    __all__ += ["VGComponentSpec", "VGComponentSplitStats", "VGComponentBuffers", "VGComponentSplit", "VGSplitGroupResource", "BufReplace", "VGPushAway", "InnerLayerOutline"]
+    from .core import VGComponentSpec, VGComponentSplitStats, VGComponentBuffers, VGComponentSplit, VGSplitGroupResource, BufReplace, BufRestrideReplace, VGPushAway, InnerLayerOutline
+    __all__ += ["VGComponentSpec", "VGComponentSplitStats", "VGComponentBuffers", "VGComponentSplit", "VGSplitGroupResource", "BufReplace", "BufRestrideReplace", "VGPushAway", "InnerLayerOutline"]
 except ImportError:
     pass
 

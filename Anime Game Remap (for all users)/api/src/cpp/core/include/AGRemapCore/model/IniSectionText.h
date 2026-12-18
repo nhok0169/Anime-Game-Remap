@@ -69,6 +69,12 @@ namespace AGRemapCore {
                 return *this;
             }
 
+            // The `else if <predicate>` of the innermost open `if`
+            SectionText& orElseIf(const std::string& predicate) {
+                parts_.push_back(std::make_unique<IfPredPart>("else if " + predicate, IfPredPartType::Elif, z3_));
+                return *this;
+            }
+
             // A comment above the `[name]` line. IfTemplate carries it, so even this is
             // the model's rather than text glued on the front.
             SectionText& prefix(std::string text) {

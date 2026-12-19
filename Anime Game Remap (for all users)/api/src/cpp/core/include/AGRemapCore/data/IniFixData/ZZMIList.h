@@ -246,7 +246,7 @@ namespace AGRemapCore {
             using Hashes = std::map<Pair, std::optional<std::string>>;          //!< sourceHashes: (component, hash type) -> lower-case hash
             using Names = std::vector<std::string>;                             //!< own, texLists
             using Values = std::map<Pair, std::string>;                         //!< firstValue: (section, key) -> its first value
-            using ByComponent = std::map<std::string, std::vector<std::string>>;    //!< onIb, drawn, firstSlotDrawn
+            using ByComponent = std::map<std::string, std::vector<std::string>>;    //!< onIb, drawn, firstSlotDrawn, drawCounts
             using DrawStates = std::map<Position, DrawState>;                   //!< drawState
             using Strides = std::map<std::string, int>;                         //!< strides
             using BoundIbs = std::map<std::string, std::set<std::string>>;      //!< boundIbs

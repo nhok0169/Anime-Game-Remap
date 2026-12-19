@@ -207,9 +207,15 @@ def makeParser(iniFile, modTypeId):
         #      (they are drawn first in the first of them), and when the mod skips each -- under the conditions of its `handling =
         #      skip` lines on the object's ib (read off each such section's own graph); never when it skips it with no condition,
         #      or draws geometry of its own there
+        #      The mod's pre-skin draws (`draw = <count>, 0` on its blend or position buffer): one per mesh variant it toggles
         named("extras", FRB.GraphVarApply(["own", "firstValue", "sourceHashes"], lambda own, first, hashes: {
+            c: list(dict.fromkeys(r.value.strip() for n in own if first.get((n, K.Hash), "").lower() in {hashes[(c, "blend_vb")], hashes[(c, "position_vb")]}
+                                  for r in C.rowsOf(iniFile.sectionGraph(n), K.Draw) if r.section == n)) for c in EXTRAS}, "drawCounts")),
+        #      The mod's vertex count: its raised vertex limit, else its largest pre-skin draw
+        named("extras", FRB.GraphVarApply(["own", "firstValue", "sourceHashes", "drawCounts"], lambda own, first, hashes, draws: {
             c: next((int(first[(n, "override_vertex_count")]) for n in own if first.get((n, K.Hash), "").lower() == hashes[(c, "draw_vb")]
-                     and (n, "override_vertex_count") in first), None) for c in EXTRAS}, "vertexCount")),
+                     and (n, "override_vertex_count") in first),
+                    max((int(v.split(",")[0]) for v in draws[c] if v.split(",")[0].strip().isdigit()), default = None)) for c in EXTRAS}, "vertexCount")),
         named("extras", FRB.GraphVarApply(["onIb", "firstValue"], lambda onIb, first: {
             c: sorted((n for n in onIb[c] if first.get((n, K.MatchFirstIndex), "") == next(iter(SLOTS[c].values()))[0]), key = str.lower) for c in EXTRAS}, "firstSlotDrawn")),
         named("extras", FRB.GraphVarApply(["own", "firstValue"], lambda own, first: {
@@ -302,7 +308,7 @@ def makeFixer(parser, toModName, modTypeId):
         frozenText.append(text.close().build())
 
     # ---- her hair accessories: pre-skinned after the mod's mesh (stream-out APPENDS, so they land at vertex N, the mod's
-    #      vertex count), the vertex limit raised by their count, and drawn FIRST in the first object copy -- before the mod's
+    #      vertex count, every mesh variant padded up to it), the vertex limit raised by their count, and drawn FIRST in the first object copy -- before the mod's
     #      own bindings, so they read the game's textures -- in the passes the game draws them in, with base vertex N and a
     #      texcoord padded with N empty entries. A mod's `handling = skip` on one (under its condition) skips it
     tags = FRB.ShaderFilterTags()
@@ -313,11 +319,16 @@ def makeFixer(parser, toModName, modTypeId):
     extras = [(name, ib, vertices, indices, found["gates"][(c, name)]) for name, ib, vertices, indices in EXTRAS.get(c, [])
               if draws and count is not None and drawnFirst and found["gates"][(c, name)] is not None]
     bak, pad = K.Resource + toModName + K.Remap + "Vb1Bak", K.Resource + FRB.DownloadTools.perIniName(toModName, "AccessoryTexcoord", iniFile.file)
-    preSkin = FRB.RegIfTemplateAdd(FRB.SectionText(z3, "").keys([kvp for name, _, vertices, _, _ in extras for kvp in [
+    preSkinKeys = [kvp for name, _, vertices, _, _ in extras for kvp in [
         (K.Vb0, K.Resource + FRB.DownloadTools.perIniName(toModName, name + "Position", iniFile.file)),
         (K.Vb1, K.Resource + FRB.DownloadTools.perIniName(toModName, name + "Texcoord", iniFile.file)),
-        ("vb2", K.Resource + FRB.DownloadTools.perIniName(toModName, name + "Blend", iniFile.file)), (K.Draw, f"{vertices}, 0")]]).build(),
-        FRB.RegIfTemplateAdd.Position.AfterKey, K.Draw)
+        ("vb2", K.Resource + FRB.DownloadTools.perIniName(toModName, name + "Blend", iniFile.file)), (K.Draw, f"{vertices}, 0")]]
+    #      After each of the mod's pre-skin draws: the stream-out padded up to its vertex count first, so a mesh variant with
+    #      fewer vertices leaves them at the same base vertex
+    preSkins = [FRB.RegIfTemplateAdd(FRB.SectionText(z3, "").keys(([(K.Draw, f"{count - int(value.split(',')[0])}, {int(value.split(',')[0])}")]
+                                                                   if int(value.split(",")[0]) < count else []) + preSkinKeys).build(),
+                                     FRB.RegIfTemplateAdd.Position.AfterKey, K.Draw, value)
+                for value in (found["drawCounts"].get(c, []) if c in EXTRAS else []) if value.split(",")[0].strip().isdigit() and preSkinKeys]
     drawText = (FRB.SectionText(z3, "").keys([(f"local $remap{name.lower()}", "") for name, *_ in extras])
                 .open(tags.condition("ps", [tag.shaderHash for tag in tags.tags()])).keys([(bak, "ref vb1"), (K.Vb1, pad)]))
     base = count
@@ -438,8 +449,8 @@ def makeFixer(parser, toModName, modTypeId):
 
         # ---- 8b. her hair accessories
         *([named("extras", FRB.GraphGroupEdit([{
-            ("", f"{c}_blend"): [preSkin],
-            ("", f"{c}_position"): [preSkin],
+            ("", f"{c}_blend"): preSkins,
+            ("", f"{c}_position"): preSkins,
             ("", f"{c}_vertexlimit"): [FRB.RegNewVals({"override_vertex_count": FRB.FromOldVal(lambda old, modType: str(base) if old.strip() == str(count) else old)})],
             slots[0]: [FRB.RegIfTemplateAdd(drawText, FRB.RegIfTemplateAdd.Position.AfterKey, K.MatchFirstIndex)]}],
             keyFilters = [{slots[0]: lambda data, modType, ini, into = N.getRunOrderName(drawnFirst[0], N.getRemapFixName(drawnFirst[0], toModName)):

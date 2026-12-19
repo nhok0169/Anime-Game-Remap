@@ -644,13 +644,42 @@ namespace AGRemapCore {
             //      (they are drawn first in the first of them), and when the mod skips each -- under the conditions of its `handling =
             //      skip` lines on the object's ib (read off each such section's own graph); never when it skips it with no condition,
             //      or draws geometry of its own there
-            steps.push_back(apply(Apply::of<L::Names, L::Values, L::Hashes>({"own", "firstValue", "sourceHashes"}, [&T](const L::Names& own, const L::Values& first, const L::Hashes& hashes) {
+            //      The mod's pre-skin draws (`draw = <count>, 0` on its blend or position buffer): one per mesh variant it toggles
+            steps.push_back(apply(Apply::of<L::Names, L::Values, L::Hashes>({"own", "firstValue", "sourceHashes"}, [&T, iniFile](const L::Names& own, const L::Values& first, const L::Hashes& hashes) {
+                L::ByComponent draws;
+                for (const auto& [c, extras] : T.extras) {
+                    auto& values = draws[c];
+                    for (const std::string& n : own) {
+                        if (!isHash(firstOf(first, n, K::Hash), hashes.at({c, "blend_vb"})) && !isHash(firstOf(first, n, K::Hash), hashes.at({c, "position_vb"}))) {
+                            continue;
+                        }
+                        auto graph = iniFile->sectionGraph(n);
+                        for (const Row& r : C::rowsOf(graph, K::Draw)) {
+                            if (r.section == n && !contains(values, stripped(r.value))) {
+                                values.push_back(stripped(r.value));
+                            }
+                        }
+                    }
+                }
+                return draws;
+            }, "drawCounts")));
+            //      The mod's vertex count: its raised vertex limit, else its largest pre-skin draw
+            steps.push_back(apply(Apply::of<L::Names, L::Values, L::Hashes, L::ByComponent>({"own", "firstValue", "sourceHashes", "drawCounts"}, [&T](
+                    const L::Names& own, const L::Values& first, const L::Hashes& hashes, const L::ByComponent& draws) {
                 L::Counts counts;
                 for (const auto& [c, extras] : T.extras) {
                     auto& count = counts[c];
                     for (const std::string& n : own) {
                         if (!count.has_value() && isHash(firstOf(first, n, K::Hash), hashes.at({c, "draw_vb"})) && first.count({n, "override_vertex_count"})) {
                             count = std::stoll(first.at({n, "override_vertex_count"}));
+                        }
+                    }
+                    if (!count.has_value()) {
+                        for (const std::string& value : draws.at(c)) {
+                            try {
+                                const long long drawn = std::stoll(value.substr(0, value.find(',')));
+                                count = count.has_value() ? std::max(*count, drawn) : drawn;
+                            } catch (const std::exception&) {}
                         }
                     }
                 }
@@ -957,7 +986,7 @@ namespace AGRemapCore {
             }
 
             // ---- her hair accessories: pre-skinned after the mod's mesh (stream-out APPENDS, so they land at vertex N, the mod's
-            //      vertex count), the vertex limit raised by their count, and drawn FIRST in the first object copy -- before the mod's
+            //      vertex count, every mesh variant padded up to it), the vertex limit raised by their count, and drawn FIRST in the first object copy -- before the mod's
             //      own bindings, so they read the game's textures -- in the passes the game draws them in, with base vertex N and a
             //      texcoord padded with N empty entries. A mod's `handling = skip` on one (under its condition) skips it
             ShaderFilterTags tags;
@@ -981,8 +1010,26 @@ namespace AGRemapCore {
                 preSkinKeys.insert(preSkinKeys.end(), {{K::Vb0, K::Resource + dl(e.extra.name + "Position")}, {K::Vb1, K::Resource + dl(e.extra.name + "Texcoord")},
                                                        {"vb2", K::Resource + dl(e.extra.name + "Blend")}, {K::Draw, std::to_string(e.extra.vertices) + ", 0"}});
             }
-            Edit::PartEdit* preSkin = graphEdit(std::make_unique<RegIfTemplateAdd<>>(section(SectionText(*z3, "").keys(preSkinKeys).build()),
-                                                                                     RegIfTemplateAdd<>::Position::AfterKey, K::Draw));
+            //      After each of the mod's pre-skin draws: the stream-out padded up to its vertex count first, so a mesh variant
+            //      with fewer vertices leaves them at the same base vertex
+            std::vector<Edit::PartEdit*> preSkins;
+            for (const std::string& value : has(T.extras, c) ? found<ByComponent>(parser, "drawCounts").at(c) : std::vector<std::string>{}) {
+                long long drawn = -1;
+                try {
+                    drawn = std::stoll(value.substr(0, value.find(',')));
+                } catch (const std::exception&) {}
+                if (drawn < 0 || preSkinKeys.empty()) {
+                    continue;
+                }
+                std::vector<std::pair<std::string, std::string>> keys;
+                if (drawn < *count) {
+                    keys.push_back({K::Draw, std::to_string(*count - drawn) + ", " + std::to_string(drawn)});
+                }
+                keys.insert(keys.end(), preSkinKeys.begin(), preSkinKeys.end());
+                auto edit = std::make_unique<RegIfTemplateAdd<>>(section(SectionText(*z3, "").keys(keys).build()), RegIfTemplateAdd<>::Position::AfterKey, K::Draw);
+                edit->value = value;
+                preSkins.push_back(graphEdit(std::move(edit)));
+            }
             std::vector<std::string> shaders;
             for (const ShaderFilterTags::Tag& tag : tags.tags()) {
                 shaders.push_back(tag.shaderHash);
@@ -1296,8 +1343,8 @@ namespace AGRemapCore {
                 const std::string was = std::to_string(*count), raised = std::to_string(base);
                 const std::string intoFirst = N::getRunOrderName(drawnFirst.front(), N::getRemapFixName(drawnFirst.front(), toModName));
                 steps.push_back(named_("extras", objEdit({
-                    {obj("blend"), {preSkin}},
-                    {obj("position"), {preSkin}},
+                    {obj("blend"), preSkins},
+                    {obj("position"), preSkins},
                     {obj("vertexlimit"), {reg(newVals({{"override_vertex_count", fromOld([was, raised](const std::string& old) { return stripped(old) == was ? raised : old; })}}))}},
                     {slots.front().modObj, {graphEdit(std::make_unique<RegIfTemplateAdd<>>(drawSection, RegIfTemplateAdd<>::Position::AfterKey, K::MatchFirstIndex))}}},
                     {{slots.front().modObj, onlySection(intoFirst)}})));

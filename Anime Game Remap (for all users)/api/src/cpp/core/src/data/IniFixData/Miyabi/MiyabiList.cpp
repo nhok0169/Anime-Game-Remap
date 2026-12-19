@@ -53,13 +53,16 @@ namespace AGRemapCore {
         t.roleRegs = {{"diffuse", "ps-t3"}, {"lightmap", "ps-t5"}, {"materialmap", "ps-t6"}, {"normalmap", "ps-t4"}};
         // HashData / VertexCountData / IndexCountData: her clasp plate and gold charms, drawn by her base outfit only
         t.extras = {{"Hair", {{"HairAccessory1", "ef64351c", 72, 240}, {"HairAccessory2", "4b465238", 96, 144}}}};
-        // her own Legs material table, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3,
-        // and no texture edit switches it on (the maintainer's choice, 2026-10-27). Its layout is the game version's (3.4 added
-        // five rows and moved the later ones), so each version has its own copy; a few rows change between sessions and scenes
-        // and are pinned at their character-menu values -- an update risk
-        t.frozen = {{"Legs", {{"ps-cb3", {{"51840.1", "LegsMainCb3"}, {"51840.2", "LegsOutlineCb3"}}, {"3.2", "3.4"}}}}};
-        // the extras' version folder, once these files have rows
+        // her own material tables, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3,
+        // and its Dress draws carry the skin's own per-material colours (pink-beige where hers are blue-grey, her gold
+        // emblem white); no texture edit switches either back (the maintainer's choice, 2026-10-27). Their layout is the
+        // game version's (3.4 added five rows and moved the later ones), so each version has its own copy; a few rows change
+        // between sessions and scenes and are pinned at their character-menu values -- an update risk
+        t.frozen = {{"Legs", {{"ps-cb3", {{"51840.1", "LegsMainCb3"}, {"51840.2", "LegsOutlineCb3"}}, {"3.2", "3.4"}}}},
+                    {"Body", {{"ps-cb3", {{"51840.1", "BodyMainCb3"}, {"51840.2", "BodyOutlineCb3"}}, {"3.2", "3.4"}}}}};
+        // her matcap, which every draw of hers reads where the skin's read their own
         t.gameTextures = {{"Body", {{"matcap", "ps-t7"}}}, {"Legs", {{"matcap", "ps-t7"}}}, {"Hair", {{"matcap", "ps-t7"}}}};
+        // the extras' version folder, once these files have rows
         t.downloads = {"ZZZ", "Miyabi", "3_2"};
 
         // ---- the pair's choices over versioned tables

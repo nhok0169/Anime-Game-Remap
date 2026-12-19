@@ -1913,6 +1913,10 @@
     <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1aab5be6556c035009d3af76e4cc452f37" kind="function"><name>getKeyInternal</name></member>
     <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1acb7f4e0840c8662b31aaeaed16443b74" kind="function"><name>matchingKeys</name></member>
   </compound>
+  <compound refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture" kind="struct"><name>AGRemapCore::ZZMIList::GameTexture</name>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture_1ab7e293be2ad02f8a2bb42027aad859d8" kind="variable"><name>role</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture_1aaaf9cf923f9e0f460f45d3298e8ee28d" kind="variable"><name>reg</name></member>
+  </compound>
   <compound refid="class_a_g_remap_core_1_1_game_type" kind="class"><name>AGRemapCore::GameType</name>
     <member refid="class_a_g_remap_core_1_1_game_type_1a99e6dfa50434479a1b3e94ddfa2cbedf" kind="variable"><name>names</name></member>
     <member refid="class_a_g_remap_core_1_1_game_type_1a11b834dc129b2bf72b94c2d8b2c837d7" kind="variable"><name>aliases</name></member>
@@ -8327,6 +8331,7 @@
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a4a8ca0542a071941a8173bb339939da1" kind="variable"><name>roleRegs</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ae56bc5a4863b386d10f6df49c8e1e92b" kind="variable"><name>extras</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a40b11b19dc17846fd47c43cd28ff9e19" kind="variable"><name>frozen</name></member>
+    <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ab1d6fb03bd6d53fd48c0d2471a76ca74" kind="variable"><name>gameTextures</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1ad627845af2cb3d6c2e50136152f71c0e" kind="variable"><name>downloads</name></member>
     <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table_1a6bc9153b2150f21839e018de7dbd14a2" kind="variable"><name>passes</name></member>
   </compound>

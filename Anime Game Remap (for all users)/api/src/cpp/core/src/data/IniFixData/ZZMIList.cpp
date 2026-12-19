@@ -180,7 +180,7 @@ namespace AGRemapCore {
 
     const std::map<std::string, std::string>& ZZMIList::roleNames() {
         static const std::map<std::string, std::string> names = {{"diffuse", "Diffuse"}, {"lightmap", "LightMap"}, {"materialmap", "MaterialMap"},
-                                                                 {"normalmap", "NormalMap"}};
+                                                                 {"normalmap", "NormalMap"}, {"matcap", "Matcap"}};
         return names;
     }
 
@@ -564,8 +564,22 @@ namespace AGRemapCore {
                 }
                 return ibs;
             }, "crossIbs")));
-            steps.push_back(apply(Apply::of<Rows, L::Sets, L::Lists, L::Positions, L::Sets>({SECTIONS, "preSkinned", "crossSections", "crossDraws", "crossIbs"}, [&T](
-                    const Rows& all, const L::Sets& preSkinned, const L::Lists& sections, const L::Positions& crossDraws, const L::Sets& crossIbs) {
+            // ---- the mod's own command lists that bind a texture (a ps-tN or ZZMI texture line, or the SetTextures call)
+            steps.push_back(apply(Apply::of<Rows, L::Names>({SECTIONS, "own"}, [](const Rows& all, const L::Names& own) {
+                L::Names lists;
+                for (const Row& r : all) {
+                    const std::string key = lower(stripped(r.key));
+                    if (contains(own, r.section) && !contains(lists, r.section) && StringTools::startsWith(lower(r.section), lower(K::CommandList)) && (
+                            (StringTools::startsWith(key, lower(ZZMITexture)) && stripped(r.key).size() > ZZMITexture.size())
+                            || (StringTools::startsWith(key, "ps-t") && stripped(r.key).size() > 4)
+                            || (key == K::Run && lower(stripped(r.value)) == lower(SetTextures)))) {
+                        lists.push_back(r.section);
+                    }
+                }
+                return lists;
+            }, "texLists")));
+            steps.push_back(apply(Apply::of<Rows, L::Sets, L::Lists, L::Positions, L::Sets, L::Names>({SECTIONS, "preSkinned", "crossSections", "crossDraws", "crossIbs", "texLists"}, [&T](
+                    const Rows& all, const L::Sets& preSkinned, const L::Lists& sections, const L::Positions& crossDraws, const L::Sets& crossIbs, const L::Names& texLists) {
                 L::Positions lines;
                 for (const Pair& pair : T.cross) {
                     auto& positions = lines[pair];
@@ -575,12 +589,17 @@ namespace AGRemapCore {
                     positions = crossDraws.at(pair);
                     for (const Row& r : all) {
                         const std::string key = lower(stripped(r.key));
-                        if (contains(sections.at(pair), r.section) && (
+                        const bool called = contains(texLists, r.section) && std::any_of(all.begin(), all.end(), [&](const Row& q) {
+                            return contains(sections.at(pair), q.section) && lower(stripped(q.key)) == K::Run && stripped(q.value) == r.section;
+                        });
+                        if ((contains(sections.at(pair), r.section) && (
                                 key == K::Ib
                                 || ((key == K::Vb0 || key == "vb3") && preSkinned.at(pair).count(N::removeRefPrefix(r.value)))
                                 || (StringTools::startsWith(key, lower(ZZMITexture)) && stripped(r.key).size() > ZZMITexture.size())
                                 || (StringTools::startsWith(key, "ps-t") && stripped(r.key).size() > 4)
-                                || (key == K::Run && lower(stripped(r.value)) == lower(SetTextures)))) {
+                                || (key == K::Run && lower(stripped(r.value)) == lower(SetTextures))
+                                || (key == K::Run && contains(texLists, stripped(r.value)))))
+                                || called) {
                             positions.insert({r.section, r.position, r.line});
                         }
                     }
@@ -922,6 +941,12 @@ namespace AGRemapCore {
                     frozenFolders.push_back(DownloadTools::versionFolder(*taken));
                 }
             }
+            // ---- her game textures every draw of hers reads (her matcap):  <reg> = <her download>
+            const std::vector<GameTexture> gameTextures = draws && has(T.gameTextures, c) ? at(T.gameTextures, c) : std::vector<GameTexture>{};
+            std::vector<const Section*> gameTextureText;
+            for (const GameTexture& g : gameTextures) {
+                gameTextureText.push_back(section(SectionText(*z3, "").key(g.reg, K::Resource + dl(roleNames().at(g.role))).build()));
+            }
             std::vector<const Section*> frozenText;
             for (const Frozen& fr : frozen) {
                 SectionText text(*z3, "");
@@ -1217,7 +1242,8 @@ namespace AGRemapCore {
             if (!listGraphs.empty()) {
                 const std::string listPrefix = "CommandList" + toModName + K::Remap + "Cross";
                 Edit::PartEdit* toList = graphEdit(std::make_unique<GraphRename<>>([listPrefix](const std::string& name) {
-                    return listPrefix + (StringTools::startsWith(name, K::TextureOverride) ? name.substr(K::TextureOverride.size()) : name);
+                    return listPrefix + (StringTools::startsWith(name, K::TextureOverride) ? name.substr(K::TextureOverride.size())
+                                         : StringTools::startsWith(name, K::CommandList) ? name.substr(K::CommandList.size()) : name);
                 }));
                 std::vector<std::pair<ModObj, std::vector<Edit::PartEdit*>>> edits;
                 for (const GraphId& g : listGraphs) {
@@ -1312,7 +1338,38 @@ namespace AGRemapCore {
                 steps.push_back(named_("extras", std::move(bakCreate)));
             }
 
-            // ---- 8c. the pass filters
+            // ---- 8c. her game textures, after each drawn copy's first index (so before her hair accessories too)
+            if (!gameTextures.empty()) {
+                std::vector<Edit::PartEdit*> adds;
+                for (const Section* text : gameTextureText) {
+                    adds.push_back(graphEdit(std::make_unique<RegIfTemplateAdd<>>(text, RegIfTemplateAdd<>::Position::AfterKey, K::MatchFirstIndex)));
+                }
+                std::vector<std::pair<ModObj, std::vector<Edit::PartEdit*>>> edits;
+                for (const GraphId& s : slots) {
+                    edits.push_back({s.modObj, adds});
+                }
+                steps.push_back(named_("gameTextures", objEdit(edits)));
+                std::unordered_map<std::string, FileDownloadCreate<>::File> files;
+                std::set<std::string> names;
+                std::vector<std::pair<GraphId, std::string>> regs;
+                for (const GameTexture& g : gameTextures) {
+                    const std::string Role = roleNames().at(g.role);
+                    FileDownloadCreate<>::File download;
+                    download.file = dl(Role) + ".dds";
+                    download.url = url(SOURCE, Role, ".dds");
+                    files[K::Resource + dl(Role)] = std::move(download);
+                    names.insert(K::Resource + dl(Role));
+                    for (const GraphId& s : slots) {
+                        regs.emplace_back(s, g.reg);
+                    }
+                }
+                auto* create = keep(f, std::make_unique<FileDownloadCreate<>>(graph("gameTexturesDL"), files, TemplateFixer::resEditConfig()));
+                steps.push_back(named_("gameTextures", collect(regs, "extra", create, [names](const std::string&, const std::string& value, const Collect::IterData&) {
+                    return names.count(N::removeRefPrefix(value)) > 0;
+                })));
+            }
+
+            // ---- 8d. the pass filters
             if (owner == c && (!frozen.empty() || !extras.empty())) {
                 auto create = std::make_unique<GraphCreate<>>(graph("passFilters"), nullptr);
                 create->z3 = z3;

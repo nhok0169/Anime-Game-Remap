@@ -59,6 +59,7 @@ namespace AGRemapCore {
         // and are pinned at their character-menu values -- an update risk
         t.frozen = {{"Legs", {{"ps-cb3", {{"51840.1", "LegsMainCb3"}, {"51840.2", "LegsOutlineCb3"}}, {"3.2", "3.4"}}}}};
         // the extras' version folder, once these files have rows
+        t.gameTextures = {{"Body", {{"matcap", "ps-t7"}}}, {"Legs", {{"matcap", "ps-t7"}}}, {"Hair", {{"matcap", "ps-t7"}}}};
         t.downloads = {"ZZZ", "Miyabi", "3_2"};
 
         // ---- the pair's choices over versioned tables

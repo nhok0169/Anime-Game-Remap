@@ -76,9 +76,11 @@ TEXCOORD_STRIDES = {"Body": (24, 20), "Legs": (20, 20), "Hair": (20, 20), "HairS
 ROLE_REGS = {"diffuse": "ps-t3", "lightmap": "ps-t5", "materialmap": "ps-t6", "normalmap": "ps-t4"}  # TextureRegisters
 # HashData / VertexCountData / IndexCountData: her hair accessories (name, ib, vertices, indices), drawn by her base outfit only
 EXTRAS = {"Hair": [("HairAccessory1", "ef64351c", 72, 240), ("HairAccessory2", "4b465238", 96, 144)]}
-# her own Legs material table, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3.
-# Its layout is the game version's (3.4 added five rows), so each version has its own copy: (register, per pass, versions)
-FROZEN = {"Legs": [("ps-cb3", [("51840.1", "LegsMainCb3"), ("51840.2", "LegsOutlineCb3")], ["3.2", "3.4"])]}
+# her own material tables, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3, and its
+# Dress draws carry the skin's own per-material colours. Their layout is the game version's (3.4 added five rows), so each
+# version has its own copy: (register, per pass, versions)
+FROZEN = {"Legs": [("ps-cb3", [("51840.1", "LegsMainCb3"), ("51840.2", "LegsOutlineCb3")], ["3.2", "3.4"])],
+          "Body": [("ps-cb3", [("51840.1", "BodyMainCb3"), ("51840.2", "BodyOutlineCb3")], ["3.2", "3.4"])]}
 # her game textures every draw of hers reads, and the skin's draws read their own of: (role, register) -- her matcap
 GAME_TEXTURES = {"Body": [("matcap", "ps-t7")], "Legs": [("matcap", "ps-t7")], "Hair": [("matcap", "ps-t7")]}
 DOWNLOADS = ("ZZZ", "Miyabi", "3_2")        # the extras' version folder, once these files have rows

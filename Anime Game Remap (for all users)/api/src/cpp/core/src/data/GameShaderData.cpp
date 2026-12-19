@@ -11,7 +11,10 @@
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeHairShader38.h"
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader38.h"
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader38.h"
+#include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.h"
+#include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangsShader38.h"
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiBodyShader38.h"
+#include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiHairShader38.h"
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiSkirtShader38.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h"
@@ -78,12 +81,19 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintSolid"}, lynaePeppermintSolidShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintUpper"}, lynaePeppermintUpperShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintUpper.ps-cb4"}, constantsOf(lynaePeppermintUpperShader(), "ps-cb4")},
-        // Jinhsi's game shaders (decompiled pixel shader, and the constants its draw read): her body and skirt, drawn by
-        // her own shader on another character where her DrawPasses row names one (`main.gameShader`)
+        // Jinhsi's game shaders (decompiled pixel shader, and the constants its draw read): her body, skirt, hair and
+        // bangs (both main passes), drawn by her own shader on another character where her DrawPasses row names one
+        // (`<pass>.gameShader`)
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBody"}, jinhsiBodyShader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBody.ps-cb4"}, constantsOf(jinhsiBodyShader38(), "ps-cb4")},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiSkirt"}, jinhsiSkirtShader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiSkirt.ps-cb4"}, constantsOf(jinhsiSkirtShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiHair"}, jinhsiHairShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiHair.ps-cb4"}, constantsOf(jinhsiHairShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs"}, jinhsiBangsShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs.ps-cb4"}, constantsOf(jinhsiBangsShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2"}, jinhsiBangs2Shader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2.ps-cb4"}, constantsOf(jinhsiBangs2Shader38(), "ps-cb4")},
         // Changli's game shaders (decompiled pixel shader, and the constants its draw read)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo"}, changliTattooShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo.ps-cb1"}, constantsOf(changliTattooShader(), "ps-cb1")},

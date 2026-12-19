@@ -7053,7 +7053,7 @@ class DrawPasses(ModMappedAssets):
     what is read of it: ``<pass>`` -- the vertex shaders the pass draws with, comma-separated; ``<pass>.ps`` -- its
     pixel shader; ``<pass>.tags`` -- the ``filter_index`` a fix tags each of those vertex shaders with, in the same
     order; ``<pass>.draw = none`` -- a remap draws nothing on the pass; ``<pass>.cull = none`` -- the pass draws both
-    sides of its faces, so a remap onto a slot that culls back faces draws through a ``cull = none`` CustomShader. ``<pass>.gameShader = <row>`` -- such a CustomShader draws with that ``GameShaders`` row, its constant buffers bound. The passes are ``main`` (``main2``, ... for a slot drawn more than once) and ``other`` (an outline, a
+    sides of its faces, so a remap onto a slot that culls back faces draws through a ``cull = none`` CustomShader. ``<pass>.gameShader = <row>`` -- a remap draws that pass of hers through a CustomShader with that ``GameShaders`` row, its constant buffers bound; ``<pass>.psTag`` -- the ``filter_index`` a fix tags the pass's pixel shader with, where two passes of one vertex shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more than once) and ``other`` (an outline, a
     second pass) :raw-html:`<br />` :raw-html:`<br />`
     
     A fix gates what it binds on its target slot's passes. A game update that changes a pass's shader is a new
@@ -23332,7 +23332,7 @@ class ModType:
         type: :class:`str`
             The pass and what is read of it: ``<pass>`` (its vertex shaders, comma-separated), ``<pass>.ps`` (its pixel
             shader), ``<pass>.tags`` (each vertex shader's ``filter_index``), ``<pass>.draw`` (``none``: a remap draws nothing
-            on the pass), ``<pass>.cull`` (``none``: the pass draws both sides of its faces) or ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass's two sides are drawn with it) -- eg. ``main``, ``other.ps``
+            on the pass), ``<pass>.cull`` (``none``: the pass draws both sides of its faces) ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass is drawn with it) or ``<pass>.psTag`` (its pixel shader's ``filter_index``, where two passes of one vertex shader need telling apart) -- eg. ``main``, ``other.ps``
         
         version: Optional[:class:`Version`]
             The game version wanted -- the slot's rows at the newest version at or below it that has any (its oldest when every
@@ -32842,6 +32842,10 @@ class SectionText:
         """
         Adds the ``else`` of the innermost open ``if``. Returns this builder
         """
+    def orElseIf(self, predicate: str) -> SectionText:
+        """
+        Adds an ``else if <predicate>`` branch to the innermost open ``if``. Returns this builder
+        """
     def prefix(self, text: str) -> SectionText:
         """
         Sets the comment written above the ``[name]`` line. Returns this builder
@@ -38508,7 +38512,7 @@ class WWMIList:
         @property
         def overlayRoles(self) -> list[tuple[str, list[str]]]:
             """
-            List[Tuple[:class:`str`, List[:class:`str`]]]: a component's roles bound for a draw of hers over its own
+            List[Tuple[:class:`str`, List[:class:`str`]]]: a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them
             """
         @overlayRoles.setter
         def overlayRoles(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[str]]]) -> None:

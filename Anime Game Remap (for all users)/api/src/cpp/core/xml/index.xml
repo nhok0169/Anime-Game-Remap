@@ -7940,6 +7940,7 @@
     <member refid="class_a_g_remap_core_1_1_section_text_1a5bd46d537f7b3cc3c4d5750de9692f59" kind="function"><name>keys</name></member>
     <member refid="class_a_g_remap_core_1_1_section_text_1af14c732fd51b447a2df1a3f4f1564cc3" kind="function"><name>key</name></member>
     <member refid="class_a_g_remap_core_1_1_section_text_1a3744a7480755e3a0b9bdc5695f46dce8" kind="function"><name>open</name></member>
+    <member refid="class_a_g_remap_core_1_1_section_text_1a0151eac0862828beef009071df1cef57" kind="function"><name>orElseIf</name></member>
     <member refid="class_a_g_remap_core_1_1_section_text_1a1f083657c80797aba4464bda7f2d1186" kind="function"><name>orElse</name></member>
     <member refid="class_a_g_remap_core_1_1_section_text_1aa8ba71c613d14b8a5133f74230e70c50" kind="function"><name>prefix</name></member>
     <member refid="class_a_g_remap_core_1_1_section_text_1ad59ad608e8aa0dd9e4e3ffe9314e5f8c" kind="function"><name>close</name></member>

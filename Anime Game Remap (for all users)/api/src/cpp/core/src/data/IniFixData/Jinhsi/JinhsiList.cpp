@@ -46,6 +46,9 @@ namespace AGRemapCore {
                    {"component3", {{"other", {"bodyDiffuse", T3, T4}}}},
                    {"component4", {{"other", {{"skirtDiffuse", "dressDiffuse"}, T3, T4}}}},
                    {"component5", {{"other", {"eyeHighlight", T3, T4}}}}};
+        // her hair is drawn by her own hair shader (her DrawPasses' `main.gameShader`), which reads her hair's normal map: the
+        // skin's hair has no register for it, so it is bound at hers, the mod's file else her game texture
+        t.overlayRoles = {{"component1", {"hairMap"}}};
         // the eye mask, the iris and the nape mark's glow are the same textures on both skins
         t.gameLeft = {"eyeMask", "eyeIris", "napeGlow"};
         // the influences a vertex the skin's draws read (both write 4) -- no table yet

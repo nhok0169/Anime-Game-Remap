@@ -146,7 +146,10 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp
     src/data/IniFixData/Changli/ChangliSteps.cpp
     src/data/IniFixData/Changli/ChangliList.cpp
+    src/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.cpp
+    src/data/IniFixData/Jinhsi/JinhsiBangsShader38.cpp
     src/data/IniFixData/Jinhsi/JinhsiBodyShader38.cpp
+    src/data/IniFixData/Jinhsi/JinhsiHairShader38.cpp
     src/data/IniFixData/Jinhsi/JinhsiList.cpp
     src/data/IniFixData/Jinhsi/JinhsiSkirtShader38.cpp
     src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp

@@ -63,6 +63,12 @@ namespace AGRemapCore {
                 return *this;
             }
 
+            // An `else if` of the innermost open `if`
+            SectionText& orElseIf(const std::string& predicate) {
+                parts_.push_back(std::make_unique<IfPredPart>("else if " + predicate, IfPredPartType::Elif, z3_));
+                return *this;
+            }
+
             // The `else` of the innermost open `if`
             SectionText& orElse() {
                 parts_.push_back(std::make_unique<IfPredPart>("else", IfPredPartType::Else, z3_));

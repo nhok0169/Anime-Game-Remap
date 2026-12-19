@@ -103,7 +103,7 @@
         <name>overlayRoles</name>
         <qualifiedname>AGRemapCore::WWMIList::Table::overlayRoles</qualifiedname>
         <briefdescription>
-<para>a component&apos;s roles bound for a draw of hers over its own </para>
+<para>a component&apos;s roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

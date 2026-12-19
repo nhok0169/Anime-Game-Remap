@@ -1332,6 +1332,23 @@ namespace AGRemapCore {
                     for (std::size_t i = 0; i < passes.size(); ++i) {
                         sections.push_back(SectionText(*z3, fixName("ShaderOverridePass" + std::to_string(i))).keys({{K::Hash, passes[i].first}, {K::FilterIndex, passes[i].second}}).build());
                     }
+                    // a pass's pixel shader's tag (`<pass>.psTag`), where two passes of one vertex shader need telling apart
+                    std::vector<Pair> psTags;
+                    const std::size_t slots = T.getComponentCount(WWMINames::SlotPrefix, TO);
+                    for (std::size_t s = 0; s < slots; ++s) {
+                        const std::string slot = WWMINames::SlotPrefix + std::to_string(s);
+                        for (const std::string kind : {"main", "other"}) {
+                            for (const std::string& pass : T.getDrawPassNames(slot, kind, TO)) {
+                                const std::optional<std::string> ps = T.getDrawPass(slot, pass + ".ps", TO), tag = T.getDrawPass(slot, pass + ".psTag", TO);
+                                if (ps.has_value() && tag.has_value() && std::none_of(psTags.begin(), psTags.end(), [&ps](const Pair& p) { return p.first == *ps; })) {
+                                    psTags.emplace_back(*ps, *tag);
+                                }
+                            }
+                        }
+                    }
+                    for (std::size_t i = 0; i < psTags.size(); ++i) {
+                        sections.push_back(SectionText(*z3, fixName("ShaderOverridePassPs" + std::to_string(i))).keys({{K::Hash, psTags[i].first}, {K::FilterIndex, psTags[i].second}}).build());
+                    }
                     WWMISections::Bypasses bypasses;
                     for (const std::string& reg : bypassed) {
                         bypasses.emplace_back(reg, K::Resource + fixName("Bypass" + upperFirst(StringTools::toLower(reg))));
@@ -1492,14 +1509,16 @@ namespace AGRemapCore {
                 steps.push_back(named("vertexColours", std::move(colours)));
             }
 
-            // ---- a component her table draws on both sides of its faces (`main.cull = none`) is drawn so on the target's
-            //      main pass: each of its draws runs a list that draws it there through a CustomShader with cull = none,
-            //      and as it was on the slot's other passes (an outline keeps the game's cull). Where her table names her own
-            //      game shader for that pass (`main.gameShader`, a GameShaders row), the CustomShader draws with it: its code
-            //      and constant buffers are files beside the mod's mesh, and the registers it assigns are saved before it runs
-            //      and put back after (a later draw of the slot reads them)
+            // ---- a pass of hers drawn her own way on the target: one her table draws on both sides of its faces
+            //      (`<pass>.cull = none`) or with her own game shader (`<pass>.gameShader`, a GameShaders row). Each draw of such a
+            //      component runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its
+            //      pixel shader's `<pass>.psTag` where it has one), draws it through a CustomShader: with `cull = none` where she
+            //      draws both sides, with her shader where she names one -- its code and constant buffers files beside the mod's
+            //      mesh, the textures the lists bound at the target's registers moved to hers (`ref`), a role of hers the target
+            //      has no register for bound by her overlay list (`overlayRoles`) -- and as it was on the slot's other passes.
+            //      Every register a CustomShader assigns is saved before it runs and put back after (a later draw reads it)
             {
-                const auto cullName = [fixName](const std::string& c, const std::string& value, const std::string& prefix) {
+                const auto drawId = [](const std::string& value) {
                     std::string id;
                     bool gap = false;
                     for (const unsigned char ch : stripped(value)) {
@@ -1513,89 +1532,222 @@ namespace AGRemapCore {
                         id += static_cast<char>(ch);
                         gap = false;
                     }
-                    return prefix + fixName("CullNone" + upperFirst(c) + "_" + id);
+                    return id;
                 };
-                const auto twoSided = [&S, FROM](const std::string& c) {
-                    return S.getDrawPass(c, "main.cull", FROM) == std::optional<std::string>("none");
+                const auto listName = [fixName, drawId](const std::string& c, const std::string& value) {
+                    return K::CommandList + fixName("OwnShader" + upperFirst(c) + "_" + drawId(value));
                 };
-                const auto gameShader = [&S, FROM, twoSided](const std::string& c) -> std::optional<std::string> {
-                    return twoSided(c) ? S.getDrawPass(c, "main.gameShader", FROM) : std::nullopt;
+                const auto shaderName = [fixName, drawId](const std::string& c, const std::string& pass, const std::string& value) {
+                    return K::CustomShader + fixName("OwnShader" + upperFirst(c) + upperFirst(pass) + "_" + drawId(value));
                 };
+                const auto twoSided = [&S, FROM](const std::string& c, const std::string& pass) {
+                    return S.getDrawPass(c, pass + ".cull", FROM) == std::optional<std::string>("none");
+                };
+                const auto gameShader = [&S, FROM](const std::string& c, const std::string& pass) {
+                    return S.getDrawPass(c, pass + ".gameShader", FROM);
+                };
+                // her passes drawn her own way, by component
+                std::map<std::string, std::vector<std::string>> ownPasses;
+                for (const auto& [c, slot] : table.slots) {
+                    for (const std::string& pass : S.getDrawPassNames(c, "main", FROM)) {
+                        if (twoSided(c, pass) || gameShader(c, pass).has_value()) {
+                            ownPasses[c].push_back(pass);
+                        }
+                    }
+                }
                 const auto shaderFile = [join, MESH_FOLDER, TARGET](const std::string& game) {
                     return join(MESH_FOLDER, N::getRemapElementName("", game, TARGET) + ".hlsl");
                 };
                 const auto bufferName = [fixName](const std::string& game, const std::string& reg) { return K::Resource + fixName(game + N::getRegTag(reg)); };
-                const auto backupName = [fixName](const std::string& reg) { return K::Resource + fixName("CullNone" + WWMINames::ShaderBackup + N::getRegTag(reg)); };
+                const auto backupName = [fixName](const std::string& reg) { return K::Resource + fixName("Own" + WWMINames::ShaderBackup + N::getRegTag(reg)); };
+                const std::string MOVE = K::Resource + fixName("OwnShaderMove");
+
+                // the guard of a target slot's pass: its vertex shaders' tags, and its pixel shader's tag where it has one (a
+                // pass the slot does not have: all its main passes)
+                const auto guardOf = [&T, TO](const std::string& slot, const std::string& pass) {
+                    const std::vector<std::string> names = T.getDrawPassNames(slot, "main", TO);
+                    if (std::find(names.begin(), names.end(), pass) == names.end()) {
+                        return WWMIFixer::passGuard(T, slot, "main", TO);
+                    }
+                    std::string vs;
+                    const std::vector<std::string> tags = T.getDrawPassTags(slot, pass, TO);
+                    for (const std::string& tag : tags) {
+                        vs += (vs.empty() ? "vs == " : " || vs == ") + tag;
+                    }
+                    const std::optional<std::string> psTag = T.getDrawPass(slot, pass + ".psTag", TO);
+                    if (!psTag.has_value()) {
+                        return vs;
+                    }
+                    return (tags.size() > 1 ? "(" + vs + ")" : vs) + " && ps == " + *psTag;
+                };
+
+                // the moves into her layout: each register of her pass reading a role the target's lists bound at another
+                // register takes it from there (the pair's role map, else the role of her name on the target slot), in an
+                // order that reads every register before it is written (a cycle through the move resource)
+                const auto movesOf = [&S, &T, FROM, TO, SOURCE, &table, MOVE](const std::string& c, const std::string& slot, const std::string& game) {
+                    std::vector<Pair> pending;      // (her register, the target's)
+                    const MainList* main = lookup(table.main, c);
+                    const std::optional<Version> AT = S.gameShaders->versionOf(S.required(&ModType::getGameShader, "getGameShader", game, FROM), {SOURCE, "", game});
+                    for (int i = 0; i < 128; ++i) {
+                        const std::string reg = "ps-t" + std::to_string(i);
+                        const std::optional<std::string> role = S.getTextureRole(c, reg, AT);
+                        if (!role.has_value()) {
+                            continue;
+                        }
+                        std::optional<std::string> onTarget;
+                        if (main != nullptr) {
+                            for (const Role& r : main->roles) {
+                                if (r.role == *role) {
+                                    onTarget = T.getTextureRegister(slot, r.onDraw, TO);
+                                    break;
+                                }
+                            }
+                        }
+                        if (!onTarget.has_value()) {
+                            onTarget = T.getTextureRegister(slot, *role, TO);
+                        }
+                        if (onTarget.has_value() && *onTarget != reg) {
+                            pending.emplace_back(reg, *onTarget);
+                        }
+                    }
+                    std::vector<Pair> moves;
+                    while (!pending.empty()) {
+                        auto free = std::find_if(pending.begin(), pending.end(), [&pending](const Pair& m) {
+                            return std::none_of(pending.begin(), pending.end(), [&m](const Pair& other) { return other.second == m.first; });
+                        });
+                        if (free == pending.end()) {
+                            const std::string saved = pending.front().first;
+                            moves.emplace_back(MOVE, K::Ref + " " + saved);
+                            for (Pair& m : pending) {
+                                if (m.second == saved) {
+                                    m.second = MOVE;
+                                }
+                            }
+                            continue;
+                        }
+                        moves.emplace_back(free->first, K::Ref + " " + free->second);
+                        pending.erase(free);
+                    }
+                    return moves;
+                };
+
                 std::map<std::string, std::map<std::string, std::vector<std::uint32_t>>> buffersOf;      // her game shader -> register -> words
-                for (const auto& [c, slot] : table.slots) {
-                    if (const std::optional<std::string> game = gameShader(c)) {
-                        buffersOf[*game] = S.getGameShaderBuffers(*game, FROM);
+                for (const auto& [c, passes] : ownPasses) {
+                    for (const std::string& pass : passes) {
+                        if (const std::optional<std::string> game = gameShader(c, pass)) {
+                            buffersOf[*game] = S.getGameShaderBuffers(*game, FROM);
+                        }
+                    }
+                    if (lookup(table.overlayRoles, c) != nullptr) {
+                        run.guardOf[{c, WWMINames::Overlay}] = std::nullopt;
                     }
                 }
                 std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
-                for (const auto& [c, slot] : table.slots) {
-                    if (!twoSided(c)) {
-                        continue;
-                    }
+                for (const auto& [c, passes] : ownPasses) {
                     edits.push_back({ModObj("", c), {reg(std::make_unique<RegAnchorAdd<>>(std::vector<std::string>{K::DrawIndexed},
-                        [c = c, cullName](const std::string&, const std::string& value) -> std::optional<std::vector<Pair>> {
+                        [c = c, listName](const std::string&, const std::string& value) -> std::optional<std::vector<Pair>> {
                             if (StringTools::toLower(stripped(value)) == "auto") {
                                 return std::nullopt;
                             }
-                            return std::vector<Pair>{{K::Run, cullName(c, value, K::CommandList)}};
+                            return std::vector<Pair>{{K::Run, listName(c, value)}};
                         }, RegAnchorAdd<>::Placement::Replace))}});
                 }
-                auto cullDraws = objEdit(std::move(edits));
-                steps.push_back(named("cullNone", std::move(cullDraws)));
+                auto ownDraws = objEdit(std::move(edits));
+                steps.push_back(named("ownShader", std::move(ownDraws)));
 
-                auto cullSections = std::make_unique<GraphCreate<>>(GraphId(0, "", "cullNone"), nullptr);
-                cullSections->z3 = z3;
-                cullSections->onlyWith = SOURCE_OBJS;
-                cullSections->sectionsOf = owned([z3, &T, TO, &table, &found, cullName, twoSided, gameShader, shaderFile, bufferName, backupName, buffersOf](std::size_t) {
+                auto ownSections = std::make_unique<GraphCreate<>>(GraphId(0, "", "ownShader"), nullptr);
+                ownSections->z3 = z3;
+                ownSections->onlyWith = SOURCE_OBJS;
+                ownSections->sectionsOf = owned([z3, &S, FROM, &n, &table, &found, ownPasses, listName, shaderName, twoSided, gameShader, shaderFile, bufferName,
+                                                 backupName, buffersOf, guardOf, movesOf, MOVE](std::size_t) {
                     std::vector<std::unique_ptr<Section>> sections;
                     const L::Draws& draws = found.found<L::Draws>("draws");
                     std::set<std::string> made;
+                    bool moved = false;
                     CustomShaderBackups backups(backupName);
-                    for (const auto& [c, slot] : table.slots) {
+                    for (const auto& [c, passes] : ownPasses) {
                         const auto drawn = draws.find(ModObj("", c));
-                        if (!twoSided(c) || drawn == draws.end()) {
+                        if (drawn == draws.end()) {
                             continue;
                         }
+                        const std::string& slot = *lookup(table.slots, c);
                         for (const std::string& v : drawn->second) {
                             const std::string value = stripped(v);
-                            const std::string list = cullName(c, value, K::CommandList);
+                            const std::string list = listName(c, value);
                             if (StringTools::toLower(value) == "auto" || !made.insert(list).second) {
                                 continue;
                             }
-                            const std::string shader = cullName(c, value, K::CustomShader);
-                            std::vector<Pair> runs = {{K::Run, shader}};
-                            std::vector<Pair> lines;
-                            if (const std::optional<std::string> game = gameShader(c)) {
-                                lines.emplace_back(K::Ps, shaderFile(*game));
+                            SectionText text(*z3, list);
+                            std::vector<std::unique_ptr<Section>> shaders;
+                            bool first = true;
+                            for (const std::string& pass : passes) {
+                                const std::string shader = shaderName(c, pass, value);
+                                std::vector<Pair> runs = {{K::Run, shader}};
+                                std::vector<Pair> lines;
                                 std::vector<Pair> assigned;
-                                for (const auto& [reg, words] : buffersOf.at(*game)) {
-                                    lines.emplace_back(reg, bufferName(*game, reg));
-                                    assigned.emplace_back(reg, "");
+                                if (const std::optional<std::string> game = gameShader(c, pass)) {
+                                    lines.emplace_back(K::Ps, shaderFile(*game));
+                                    for (const auto& [reg, words] : buffersOf.at(*game)) {
+                                        lines.emplace_back(reg, bufferName(*game, reg));
+                                        assigned.emplace_back(reg, "");
+                                    }
+                                    for (const Pair& move : movesOf(c, slot, *game)) {
+                                        lines.push_back(move);
+                                        if (move.first == MOVE) {
+                                            moved = true;
+                                        } else {
+                                            assigned.emplace_back(move.first, "");
+                                        }
+                                    }
+                                    if (lookup(table.overlayRoles, c) != nullptr) {
+                                        lines.emplace_back(K::Run, n.listName.at({c, WWMINames::Overlay}));
+                                        for (const std::string& role : *lookup(table.overlayRoles, c)) {
+                                            for (const auto& line : n.lines) {
+                                                if (line.section == c && line.kind == WWMINames::Overlay && line.role == role) {
+                                                    // the overlay list binds it at her register for the role
+                                                    if (const std::optional<std::string> at = S.getTextureRegister(c, role, FROM)) {
+                                                        assigned.emplace_back(*at, "");
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
-                                runs = backups.wrap(runs, assigned);
+                                if (!assigned.empty()) {
+                                    runs = backups.wrap(runs, assigned);
+                                }
+                                if (twoSided(c, pass)) {
+                                    lines.emplace_back(K::Cull, "none");
+                                }
+                                lines.emplace_back(K::DrawIndexed, value);
+                                if (first) {
+                                    text.open(guardOf(slot, pass));
+                                } else {
+                                    text.orElseIf(guardOf(slot, pass));
+                                }
+                                text.keys(runs);
+                                first = false;
+                                shaders.push_back(SectionText(*z3, shader).keys(lines).build());
                             }
-                            lines.emplace_back(K::Cull, "none");
-                            lines.emplace_back(K::DrawIndexed, value);
-                            sections.push_back(SectionText(*z3, list).open(WWMIFixer::passGuard(T, slot, "main", TO))
-                                .keys(runs).orElse().key(K::DrawIndexed, value).close().build());
-                            sections.push_back(SectionText(*z3, shader).keys(lines).build());
+                            sections.push_back(text.orElse().key(K::DrawIndexed, value).close().build());
+                            for (auto& shader : shaders) {
+                                sections.push_back(std::move(shader));
+                            }
                         }
+                    }
+                    if (moved) {
+                        sections.push_back(SectionText(*z3, MOVE).build());
                     }
                     for (const std::string& reg : backups.registers()) {
                         sections.push_back(backups.section(reg));
                     }
                     return sections;
                 });
-                steps.push_back(named("cullNone", std::move(cullSections)));
+                steps.push_back(named("ownShader", std::move(ownSections)));
 
                 // her game shaders' code and constant buffers, wherever a CustomShader names them
                 if (!buffersOf.empty()) {
-                    const GraphId CULL(0, "", "cullNone"), BUFFERS(0, "", "cullShaderBuffers");
+                    const GraphId OWN(0, "", "ownShader"), BUFFERS(0, "", "ownShaderBuffers");
                     std::unordered_map<std::string, FileAddCreate<>::File> files;
                     std::unordered_map<std::string, std::vector<std::uint8_t>> sources;
                     std::vector<std::string> regs;
@@ -1619,15 +1771,15 @@ namespace AGRemapCore {
                     }
                     run.fixGraphs.push_back(BUFFERS);
                     auto* buffers = keep(std::make_unique<FileAddCreate<>>(BUFFERS, std::move(files), TemplateFixer::resEditConfig()));
-                    auto bufferCollect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"cullShaderBuffer", buffers}});
-                    bufferCollect->extraSrcRegs[CULL] = regs;
-                    bufferCollect->resPredicates[CULL] = ResRegCollect<>::skipsKeywords();
-                    steps.push_back(named("cullNone", std::move(bufferCollect)));
+                    auto bufferCollect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"ownShaderBuffer", buffers}});
+                    bufferCollect->extraSrcRegs[OWN] = regs;
+                    bufferCollect->resPredicates[OWN] = ResRegCollect<>::skipsKeywords();
+                    steps.push_back(named("ownShader", std::move(bufferCollect)));
                     auto* code = keep(std::make_unique<FileRefAdd<>>(std::move(sources), TemplateFixer::resEditConfig()));
-                    auto sourceCollect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"cullShaderSource", code}});
-                    sourceCollect->srcRegs[CULL] = K::Ps;
-                    sourceCollect->resPredicates[CULL] = ResRegCollect<>::skipsKeywords();
-                    steps.push_back(named("cullNone", std::move(sourceCollect)));
+                    auto sourceCollect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"ownShaderSource", code}});
+                    sourceCollect->srcRegs[OWN] = K::Ps;
+                    sourceCollect->resPredicates[OWN] = ResRegCollect<>::skipsKeywords();
+                    steps.push_back(named("ownShader", std::move(sourceCollect)));
                 }
             }
 

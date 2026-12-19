@@ -137,7 +137,7 @@ namespace AGRemapCore {
                 std::vector<std::string> sameFile;      //!< a second section on its slot, in the mod's own file
                 Ordered<MainList> main;                 //!< each target section's list on its slot's main pass
                 Ordered<Ordered<std::vector<Role>>> other;   //!< its lists on the slot's other passes, by pass
-                Ordered<std::vector<std::string>> overlayRoles;  //!< a component's roles bound for a draw of hers over its own
+                Ordered<std::vector<std::string>> overlayRoles;  //!< a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them
                 Ordered<Created> created;               //!< the roles the fix makes
                 std::vector<std::string> gameOnly;      //!< roles left to the game whatever the mod binds
                 std::vector<std::string> gameLeft;      //!< roles with no stand-in (the target draws its own)

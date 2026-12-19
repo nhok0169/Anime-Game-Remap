@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="52" column="22" bodyfile="src/model/assets/DrawPasses.cpp" bodystart="48" bodyend="51"/>
+        <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="57" column="22" bodyfile="src/model/assets/DrawPasses.cpp" bodystart="48" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_mapped_assets_1a6e95cdb3162613cf5bb5530cea603d1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -904,7 +904,11 @@ The slot is the ``component`` (``component0``, ``component1``, ...) and the ``ty
 what is read of it: ``&lt;pass&gt;`` -- the vertex shaders the pass draws with, comma-separated; ``&lt;pass&gt;.ps`` -- its
 pixel shader; ``&lt;pass&gt;.tags`` -- the ``filter_index`` a fix tags each of those vertex shaders with, in the same
 order; ``&lt;pass&gt;.draw`` -- ``none`` where a remapped mesh must not be drawn on that pass (the fix keeps its
-textures bound there and writes ``ib = null``). The passes are ``main`` (``main2``, ... for a slot drawn more
+textures bound there and writes ``ib = null``); ``&lt;pass&gt;.cull`` -- ``none`` where the pass draws both sides of
+its faces, so a remap onto a slot that culls back faces draws through a ``cull = none`` CustomShader;
+``&lt;pass&gt;.gameShader`` -- a ``GameShaders`` row a remap draws that pass of hers with, its constant buffers bound;
+``&lt;pass&gt;.psTag`` -- the ``filter_index`` a fix tags the pass&apos;s pixel shader with, where two passes of one vertex
+shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more
 than once) and ``other`` (an outline, a second pass) :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A fix gates what it binds on its target slot&apos;s passes. A game update that changes a pass&apos;s shader is a new
@@ -942,7 +946,7 @@ row at the new version; a fix asked for an older version still reads that versio
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="45" column="5" bodyfile="include/AGRemapCore/model/assets/DrawPasses.h" bodystart="45" bodyend="53"/>
+    <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="50" column="5" bodyfile="include/AGRemapCore/model/assets/DrawPasses.h" bodystart="50" bodyend="58"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1af01ebd5fb65cfaa3e967c46d84aa450e" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawPasses</scope><name>addMap</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1a6e95cdb3162613cf5bb5530cea603d1a" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawPasses</scope><name>addRepoRows</name></member>

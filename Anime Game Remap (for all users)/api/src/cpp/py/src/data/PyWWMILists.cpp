@@ -100,7 +100,7 @@ is a list of ``(key, value)`` pairs
         .def_readwrite("sameFile", &L::Table::sameFile, "List[:class:`str`]: a second section on its slot, in the mod's own file")
         .def_readwrite("main", &L::Table::main, "List[Tuple[:class:`str`, :class:`WWMIList.MainList`]]: each target section's list on its slot's main pass")
         .def_readwrite("other", &L::Table::other, "List[Tuple[:class:`str`, List[Tuple[:class:`str`, List[:class:`WWMIList.Role`]]]]]: its lists on the slot's other passes, by pass")
-        .def_readwrite("overlayRoles", &L::Table::overlayRoles, "List[Tuple[:class:`str`, List[:class:`str`]]]: a component's roles bound for a draw of hers over its own")
+        .def_readwrite("overlayRoles", &L::Table::overlayRoles, "List[Tuple[:class:`str`, List[:class:`str`]]]: a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them")
         .def_readwrite("created", &L::Table::created, "List[Tuple[:class:`str`, :class:`WWMIList.Created`]]: the roles the fix makes")
         .def_readwrite("gameOnly", &L::Table::gameOnly, "List[:class:`str`]: roles left to the game whatever the mod binds")
         .def_readwrite("gameLeft", &L::Table::gameLeft, "List[:class:`str`]: roles with no stand-in (the target draws its own)")

@@ -280,6 +280,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureK
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component5", "eyeMask"}, "Mask"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component6", "napeGlow"}, "Glow"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "ramp"}, "Ramp"},
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "noise"}, "Noise"},
         // JinhsiBlossom (2.1): what each of her texture roles IS
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "bangsDiffuse"}, "Diffuse"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "bangsStrand"}, "Strand"},
@@ -299,6 +300,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureK
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeMask"}, "Mask"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component6", "napeGlow"}, "Glow"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerDiffuse"}, "Diffuse"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "noise"}, "Noise"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNormal"}, "Normal"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "ramp"}, "Ramp"},
     };

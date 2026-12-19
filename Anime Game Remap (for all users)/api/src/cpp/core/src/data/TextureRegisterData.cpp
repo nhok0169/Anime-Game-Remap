@@ -481,6 +481,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "bangsStrand"}, "ps-t1"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "t3Ramp"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "t4Ramp"}, "ps-t5"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "noise"}, "ps-t3"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "hairOutline@other"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "t3Ramp@other"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "t4Ramp@other"}, "ps-t5"},
@@ -491,6 +492,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "hairStrand"}, "ps-t1"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "t3Ramp"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "t4Ramp"}, "ps-t5"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "noise"}, "ps-t3"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "hairOutline@other"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "t3Ramp@other"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "t4Ramp@other"}, "ps-t5"},
@@ -523,14 +525,18 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         // Jinhsi (3.8): where her own draws read each role, off Upd38JinhsiMenu -- the roles her mods bind sit where they sat
         // at 1.1 (the new global texture 99527ecc stands after them), and each main pass's own draw binds her 512 x 25 ramp
         // (e030eb83) at the register given; her outline, eye-highlight and face-shadow passes bind only the first one or two.
+        // `noise` is the game's global 3.8 texture (99527ecc) where her hair and bangs read it (on the skin too, below): a
+        // copied shader of hers takes it from the skin's register
         // A version's rows of a pass are its WHOLE layout, so each main pass's 1.1 roles are restated
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "bangsDiffuse"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "bangsStrand"}, "ps-t1"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "ramp"}, "ps-t2"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "noise"}, "ps-t3"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairMap"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairDiffuse"}, "ps-t1"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairStrand"}, "ps-t2"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "ramp"}, "ps-t3"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "noise"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "hairOutline@other"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component2", "faceMask"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component2", "faceDiffuse"}, "ps-t1"},

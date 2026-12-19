@@ -7053,7 +7053,7 @@ class DrawPasses(ModMappedAssets):
     what is read of it: ``<pass>`` -- the vertex shaders the pass draws with, comma-separated; ``<pass>.ps`` -- its
     pixel shader; ``<pass>.tags`` -- the ``filter_index`` a fix tags each of those vertex shaders with, in the same
     order; ``<pass>.draw = none`` -- a remap draws nothing on the pass; ``<pass>.cull = none`` -- the pass draws both
-    sides of its faces, so a remap onto a slot that culls back faces draws through a ``cull = none`` CustomShader. The passes are ``main`` (``main2``, ... for a slot drawn more than once) and ``other`` (an outline, a
+    sides of its faces, so a remap onto a slot that culls back faces draws through a ``cull = none`` CustomShader. ``<pass>.gameShader = <row>`` -- such a CustomShader draws with that ``GameShaders`` row, its constant buffers bound. The passes are ``main`` (``main2``, ... for a slot drawn more than once) and ``other`` (an outline, a
     second pass) :raw-html:`<br />` :raw-html:`<br />`
     
     A fix gates what it binds on its target slot's passes. A game update that changes a pass's shader is a new
@@ -23332,7 +23332,7 @@ class ModType:
         type: :class:`str`
             The pass and what is read of it: ``<pass>`` (its vertex shaders, comma-separated), ``<pass>.ps`` (its pixel
             shader), ``<pass>.tags`` (each vertex shader's ``filter_index``), ``<pass>.draw`` (``none``: a remap draws nothing
-            on the pass) or ``<pass>.cull`` (``none``: the pass draws both sides of its faces) -- eg. ``main``, ``other.ps``
+            on the pass), ``<pass>.cull`` (``none``: the pass draws both sides of its faces) or ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass's two sides are drawn with it) -- eg. ``main``, ``other.ps``
         
         version: Optional[:class:`Version`]
             The game version wanted -- the slot's rows at the newest version at or below it that has any (its oldest when every

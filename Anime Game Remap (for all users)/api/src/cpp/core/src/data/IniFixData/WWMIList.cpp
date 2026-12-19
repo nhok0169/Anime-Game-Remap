@@ -60,6 +60,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileDownloadEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/TexEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/VGRemapBlendEdit.h"
+#include "AGRemapCore/model/strategies/iniFixers/CustomShaderBackups.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegAnchorAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegAssetRemap.h"
@@ -1493,7 +1494,10 @@ namespace AGRemapCore {
 
             // ---- a component her table draws on both sides of its faces (`main.cull = none`) is drawn so on the target's
             //      main pass: each of its draws runs a list that draws it there through a CustomShader with cull = none,
-            //      and as it was on the slot's other passes (an outline keeps the game's cull)
+            //      and as it was on the slot's other passes (an outline keeps the game's cull). Where her table names her own
+            //      game shader for that pass (`main.gameShader`, a GameShaders row), the CustomShader draws with it: its code
+            //      and constant buffers are files beside the mod's mesh, and the registers it assigns are saved before it runs
+            //      and put back after (a later draw of the slot reads them)
             {
                 const auto cullName = [fixName](const std::string& c, const std::string& value, const std::string& prefix) {
                     std::string id;
@@ -1514,6 +1518,20 @@ namespace AGRemapCore {
                 const auto twoSided = [&S, FROM](const std::string& c) {
                     return S.getDrawPass(c, "main.cull", FROM) == std::optional<std::string>("none");
                 };
+                const auto gameShader = [&S, FROM, twoSided](const std::string& c) -> std::optional<std::string> {
+                    return twoSided(c) ? S.getDrawPass(c, "main.gameShader", FROM) : std::nullopt;
+                };
+                const auto shaderFile = [join, MESH_FOLDER, TARGET](const std::string& game) {
+                    return join(MESH_FOLDER, N::getRemapElementName("", game, TARGET) + ".hlsl");
+                };
+                const auto bufferName = [fixName](const std::string& game, const std::string& reg) { return K::Resource + fixName(game + N::getRegTag(reg)); };
+                const auto backupName = [fixName](const std::string& reg) { return K::Resource + fixName("CullNone" + WWMINames::ShaderBackup + N::getRegTag(reg)); };
+                std::map<std::string, std::map<std::string, std::vector<std::uint32_t>>> buffersOf;      // her game shader -> register -> words
+                for (const auto& [c, slot] : table.slots) {
+                    if (const std::optional<std::string> game = gameShader(c)) {
+                        buffersOf[*game] = S.getGameShaderBuffers(*game, FROM);
+                    }
+                }
                 std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
                 for (const auto& [c, slot] : table.slots) {
                     if (!twoSided(c)) {
@@ -1533,10 +1551,11 @@ namespace AGRemapCore {
                 auto cullSections = std::make_unique<GraphCreate<>>(GraphId(0, "", "cullNone"), nullptr);
                 cullSections->z3 = z3;
                 cullSections->onlyWith = SOURCE_OBJS;
-                cullSections->sectionsOf = owned([z3, &T, TO, &table, &found, cullName, twoSided](std::size_t) {
+                cullSections->sectionsOf = owned([z3, &T, TO, &table, &found, cullName, twoSided, gameShader, shaderFile, bufferName, backupName, buffersOf](std::size_t) {
                     std::vector<std::unique_ptr<Section>> sections;
                     const L::Draws& draws = found.found<L::Draws>("draws");
                     std::set<std::string> made;
+                    CustomShaderBackups backups(backupName);
                     for (const auto& [c, slot] : table.slots) {
                         const auto drawn = draws.find(ModObj("", c));
                         if (!twoSided(c) || drawn == draws.end()) {
@@ -1549,14 +1568,67 @@ namespace AGRemapCore {
                                 continue;
                             }
                             const std::string shader = cullName(c, value, K::CustomShader);
+                            std::vector<Pair> runs = {{K::Run, shader}};
+                            std::vector<Pair> lines;
+                            if (const std::optional<std::string> game = gameShader(c)) {
+                                lines.emplace_back(K::Ps, shaderFile(*game));
+                                std::vector<Pair> assigned;
+                                for (const auto& [reg, words] : buffersOf.at(*game)) {
+                                    lines.emplace_back(reg, bufferName(*game, reg));
+                                    assigned.emplace_back(reg, "");
+                                }
+                                runs = backups.wrap(runs, assigned);
+                            }
+                            lines.emplace_back(K::Cull, "none");
+                            lines.emplace_back(K::DrawIndexed, value);
                             sections.push_back(SectionText(*z3, list).open(WWMIFixer::passGuard(T, slot, "main", TO))
-                                .key(K::Run, shader).orElse().key(K::DrawIndexed, value).close().build());
-                            sections.push_back(SectionText(*z3, shader).keys({{K::Cull, "none"}, {K::DrawIndexed, value}}).build());
+                                .keys(runs).orElse().key(K::DrawIndexed, value).close().build());
+                            sections.push_back(SectionText(*z3, shader).keys(lines).build());
                         }
+                    }
+                    for (const std::string& reg : backups.registers()) {
+                        sections.push_back(backups.section(reg));
                     }
                     return sections;
                 });
                 steps.push_back(named("cullNone", std::move(cullSections)));
+
+                // her game shaders' code and constant buffers, wherever a CustomShader names them
+                if (!buffersOf.empty()) {
+                    const GraphId CULL(0, "", "cullNone"), BUFFERS(0, "", "cullShaderBuffers");
+                    std::unordered_map<std::string, FileAddCreate<>::File> files;
+                    std::unordered_map<std::string, std::vector<std::uint8_t>> sources;
+                    std::vector<std::string> regs;
+                    for (const auto& [game, buffers] : buffersOf) {
+                        const std::string code = S.required(&ModType::getGameShader, "getGameShader", game, FROM);
+                        sources[shaderFile(game)] = std::vector<std::uint8_t>(code.begin(), code.end());
+                        for (const auto& [reg, words] : buffers) {
+                            FileAddCreate<>::File file;
+                            file.keys = {{K::Type, K::Buffer}, {K::Format, K::FormatR32G32B32A32FloatDxgi}};
+                            file.file = join(MESH_FOLDER, N::getRemapElementName("", game + N::getRegTag(reg), TARGET) + ".buf");
+                            for (std::uint32_t word : words) {
+                                for (int b = 0; b < 4; ++b) {
+                                    file.bytes.push_back(static_cast<std::uint8_t>((word >> (8 * b)) & 0xFF));
+                                }
+                            }
+                            files[bufferName(game, reg)] = std::move(file);
+                            if (!contains(regs, reg)) {
+                                regs.push_back(reg);
+                            }
+                        }
+                    }
+                    run.fixGraphs.push_back(BUFFERS);
+                    auto* buffers = keep(std::make_unique<FileAddCreate<>>(BUFFERS, std::move(files), TemplateFixer::resEditConfig()));
+                    auto bufferCollect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"cullShaderBuffer", buffers}});
+                    bufferCollect->extraSrcRegs[CULL] = regs;
+                    bufferCollect->resPredicates[CULL] = ResRegCollect<>::skipsKeywords();
+                    steps.push_back(named("cullNone", std::move(bufferCollect)));
+                    auto* code = keep(std::make_unique<FileRefAdd<>>(std::move(sources), TemplateFixer::resEditConfig()));
+                    auto sourceCollect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"cullShaderSource", code}});
+                    sourceCollect->srcRegs[CULL] = K::Ps;
+                    sourceCollect->resPredicates[CULL] = ResRegCollect<>::skipsKeywords();
+                    steps.push_back(named("cullNone", std::move(sourceCollect)));
+                }
             }
 
             // ---- the files: the cleaned texcoords; her game textures and the textures the fix makes, wherever a list or a

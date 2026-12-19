@@ -1447,7 +1447,7 @@ Each of a pass&apos;s vertex shaders&apos; ``filter_index`` (:cpp:func:`getDrawP
 One of #drawPasses&apos; values for a draw slot: ``&lt;pass&gt;`` (its vertex shaders, comma-separated),
 ``&lt;pass&gt;.ps`` (its pixel shader), ``&lt;pass&gt;.tags`` (each vertex shader&apos;s ``filter_index``),
 ``&lt;pass&gt;.&lt;register&gt;`` (the texture its draw binds there), ``&lt;pass&gt;.draw`` (``none``: a remap draws nothing on
-the pass) or ``&lt;pass&gt;.cull`` (``none``: the pass draws both sides of its faces) -- #getDrawPassNames, #getDrawPassShaders and
+the pass), ``&lt;pass&gt;.cull`` (``none``: the pass draws both sides of its faces) or ``&lt;pass&gt;.gameShader`` (a ``GameShaders`` row: on another character, that pass&apos;s two sides are drawn with it) -- #getDrawPassNames, #getDrawPassShaders and
 #getDrawPassTags read the lists typed
 
 A slot&apos;s rows are read as ONE list per version: the newest version at or below the one wanted that has

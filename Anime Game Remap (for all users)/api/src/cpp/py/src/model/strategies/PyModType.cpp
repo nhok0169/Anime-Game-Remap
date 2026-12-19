@@ -589,7 +589,7 @@ component: :class:`str`
 type: :class:`str`
     The pass and what is read of it: ``<pass>`` (its vertex shaders, comma-separated), ``<pass>.ps`` (its pixel
     shader), ``<pass>.tags`` (each vertex shader's ``filter_index``), ``<pass>.draw`` (``none``: a remap draws nothing
-    on the pass) or ``<pass>.cull`` (``none``: the pass draws both sides of its faces) -- eg. ``main``, ``other.ps``
+    on the pass), ``<pass>.cull`` (``none``: the pass draws both sides of its faces) or ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass's two sides are drawn with it) -- eg. ``main``, ``other.ps``
 
 version: Optional[:class:`Version`]
     The game version wanted -- the slot's rows at the newest version at or below it that has any (its oldest when every

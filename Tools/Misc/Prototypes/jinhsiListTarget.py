@@ -20,6 +20,7 @@ import functools
 import operator
 import os
 import posixpath
+import struct
 import tempfile
 
 import FixRaidenBoss2 as FRB
@@ -381,12 +382,43 @@ def makeFixer(parser, toModName, modTypeId):
     # each register the mod's own lines bind, onto the skin's register of its role on the slot's main pass (none: dropped)
     MOVE = {c: {reg: to for reg, role in found["sourceRegs"][c].items() if reg.lower().startswith(K.TexRegPrefix)
                 for to in [next((r for c2, kind, r, ro in found["lines"] if (c2, kind, ro) == (c, "", role)), None)] if to is not None} for c in SLOTS}
+    # where her table names her own game shader for a two-sided component's pass (`main.gameShader`): its code and constant
+    # buffers, files beside the mod's mesh; the registers it assigns are saved before its CustomShader and put back after
+    GAME_SHADER = {c: game for c in SLOTS if twoSided(c) for game in [S.getDrawPass(c, "main.gameShader", FROM)] if game}
+    CULL_BUFFERS = {game: S.getGameShaderBuffers(game, FROM) for game in dict.fromkeys(sorted(GAME_SHADER.values()))}
+    shaderFile = lambda game: posixpath.join(MESH_FOLDER, N.getRemapElementName("", game, TARGET) + ".hlsl")
+    bufferName = lambda game, reg: K.Resource + N.getRemapFixName(game + N.getRegTag(reg), TARGET)
+    backupName = lambda reg: K.Resource + N.getRemapFixName("CullNone" + FRB.WWMINames.ShaderBackup + N.getRegTag(reg), TARGET)
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
-                  *[(0, "download", role) for role in HASH], *dict.fromkeys((0, "ref", role) for _, role in ROLES)]
+                  *[(0, "download", role) for role in HASH], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
+                  *([(0, "", "cullShaderBuffers")] if CULL_BUFFERS else [])]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = (W.removedLines() if PAST_256 else
             [(key, FRB.RegRemove.valueStartsWith(K.Ref)) for key in (K.WWMIBlendBufferOverride, K.WWMIMergedSkeletonOverride, K.WWMIExtraMergedSkeletonOverride)])
+
+    def cullSections():
+        sections, made = [], set()
+        backups = FRB.CustomShaderBackups(backupName)
+        for c in SLOTS:
+            if not twoSided(c):
+                continue
+            for value in dict.fromkeys(v.strip() for v in found["draws"].get(("", c), [])):
+                listName = cullName(c, value, K.CommandList)
+                if value.lower() == "auto" or listName in made:
+                    continue
+                made.add(listName)
+                shader = cullName(c, value, K.CustomShader)
+                runs, lines = [(K.Run, shader)], []
+                if c in GAME_SHADER:
+                    game = GAME_SHADER[c]
+                    lines.append((K.Ps, shaderFile(game)))
+                    lines += [(reg, bufferName(game, reg)) for reg in CULL_BUFFERS[game]]
+                    runs = backups.wrap(runs, [(reg, "") for reg in CULL_BUFFERS[game]])
+                lines += [(K.Cull, "none"), (K.DrawIndexed, value)]
+                sections.append(FRB.SectionText(z3, listName).open(W.passGuard(T, SLOTS[c], "main", TO)).keys(runs).orElse().key(K.DrawIndexed, value).close().build())
+                sections.append(FRB.SectionText(z3, shader).keys(lines).build())
+        return sections + [backups.section(reg) for reg in backups.registers()]
 
     fixer = W(parser, modsToFix = [toModName], copyPreamble = FRB.IniComments.GIMIObjMergerPreamble, hiddenModObjs = None, graphGroupEdits = [
         # ---- a file that declares no mesh has no fix of its own: its graphs go first
@@ -478,16 +510,22 @@ def makeFixer(parser, toModName, modTypeId):
                                                        for obj in SOURCE_OBJS}], onlyWhen = "colourFixed"))] if VERTEX_COLOURS else []),
         # ---- a component her table draws on both sides of its faces is drawn so on the target's main pass: each of its draws runs a
         #      list that draws it there through a CustomShader with cull = none, and as it was on the slot's other passes (an
-        #      outline keeps the game's cull)
+        #      outline keeps the game's cull). Where her table names her own game shader for that pass, the CustomShader draws
+        #      with it, its constant buffers bound, the registers they take saved before it runs and put back after
         named("cullNone", FRB.GraphGroupEdit([{("", c): [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value, c = c: None if value.strip().lower() == "auto"
                                                          else [(K.Run, cullName(c, value, K.CommandList))], FRB.RegAnchorAdd.Placement.Replace)]
                                                 for c in SLOTS if twoSided(c)}])),
-        named("cullNone", FRB.GraphCreate((0, "", "cullNone"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: [section
-            for c in SLOTS if twoSided(c)
-            for value in dict.fromkeys(v.strip() for v in found["draws"].get(("", c), [])) if value.lower() != "auto"
-            for section in (FRB.SectionText(z3, cullName(c, value, K.CommandList)).open(W.passGuard(T, SLOTS[c], "main", TO))
-                                .key(K.Run, cullName(c, value, K.CustomShader)).orElse().key(K.DrawIndexed, value).close().build(),
-                            FRB.SectionText(z3, cullName(c, value, K.CustomShader)).keys([(K.Cull, "none"), (K.DrawIndexed, value)]).build())])),
+        named("cullNone", FRB.GraphCreate((0, "", "cullNone"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: cullSections())),
+        *([named("cullNone", FRB.ResRegCollect({(0, "", "cullNone"): list(dict.fromkeys(reg for buffers in CULL_BUFFERS.values() for reg in buffers))},
+                                               {"cullShaderBuffer": FRB.FileAddCreate((0, "", "cullShaderBuffers"), files = {bufferName(game, reg): FRB.FileAddCreate.File(
+                                                   keys = [(K.Type, K.Buffer), (K.Format, K.FormatR32G32B32A32FloatDxgi)],
+                                                   file = posixpath.join(MESH_FOLDER, N.getRemapElementName("", game + N.getRegTag(reg), TARGET) + ".buf"),
+                                                   bytes = struct.pack("<%dI" % len(words), *words)) for game, buffers in CULL_BUFFERS.items() for reg, words in buffers.items()})},
+                                               resPredicates = {(0, "", "cullNone"): SKIPS})),
+           named("cullNone", FRB.ResRegCollect({(0, "", "cullNone"): K.Ps},
+                                               {"cullShaderSource": FRB.FileRefAdd(files = {shaderFile(game): S.getGameShader(game, FROM, required = True).encode("utf-8")
+                                                                                             for game in CULL_BUFFERS})},
+                                               resPredicates = {(0, "", "cullNone"): SKIPS}))] if CULL_BUFFERS else []),
 
         # ---- the files: the cleaned texcoords; her game textures, wherever a list or a mod's own line binds one
         named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMITexcoordReg for obj in SOURCE_OBJS}, {"texcoord": FRB.FileAddCreate(FILE_GRAPHS[0], files = "texcoordFile")},

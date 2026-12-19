@@ -39944,6 +39944,28 @@ class ZZMIList:
         @versions.setter
         def versions(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
+    class GameTexture:
+        """
+        A game texture of the source's that every draw of hers reads (her matcap), bound at its register in each drawn copy of a component from her download ``<source><Role>.dds``
+        """
+        def __init__(self, role: str, reg: str) -> None:
+            ...
+        @property
+        def reg(self) -> str:
+            """
+            :class:`str`: the register her shaders read it at, eg. ``ps-t7``
+            """
+        @reg.setter
+        def reg(self, arg0: str) -> None:
+            ...
+        @property
+        def role(self) -> str:
+            """
+            :class:`str`: its role, eg. ``matcap``
+            """
+        @role.setter
+        def role(self, arg0: str) -> None:
+            ...
     class Pass:
         """
         A pixel shader told apart by a ``filter_index``: its section's label, the target's draw and pass whose pixel shader it is (a ``DrawPasses`` row, read at the run's target version), its index
@@ -40059,6 +40081,14 @@ class ZZMIList:
             """
         @frozen.setter
         def frozen(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.Frozen]]]) -> None:
+            ...
+        @property
+        def gameTextures(self) -> list[tuple[str, list[ZZMIList.GameTexture]]]:
+            """
+            List[Tuple[:class:`str`, List[:class:`ZZMIList.GameTexture`]]]: each component's game textures of hers, by register -- NO TABLE YET
+            """
+        @gameTextures.setter
+        def gameTextures(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Sequence[ZZMIList.GameTexture]]]) -> None:
             ...
         @property
         def passes(self) -> list[ZZMIList.Pass]:

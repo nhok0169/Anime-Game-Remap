@@ -74,6 +74,12 @@ own, and so is its skin: each source component lands on one target component, so
         .def_readwrite("perPass", &L::Frozen::perPass, "List[Tuple[:class:`str`, :class:`str`]]: per pass: its ``filter_index`` and the file's name")
         .def_readwrite("versions", &L::Frozen::versions, "List[:class:`str`]: the game versions a copy was taken at, each in its own download folder: a run takes the newest at or below its target version");
 
+    py::class_<L::GameTexture>(list, "GameTexture", "A game texture of the source's that every draw of hers reads (her matcap), bound at its register in each drawn copy of a component from her download ``<source><Role>.dds``")
+        .def(py::init([](std::string role, std::string reg) { return L::GameTexture{std::move(role), std::move(reg)}; }),
+             py::arg("role"), py::arg("reg"))
+        .def_readwrite("role", &L::GameTexture::role, ":class:`str`: its role, eg. ``matcap``")
+        .def_readwrite("reg", &L::GameTexture::reg, ":class:`str`: the register her shaders read it at, eg. ``ps-t7``");
+
     py::class_<L::Pass>(list, "Pass", "A pixel shader told apart by a ``filter_index``: its section's label, the target's draw and pass whose pixel shader it is (a ``DrawPasses`` row, read at the run's target version), its index")
         .def(py::init([](std::string label, std::string object, std::string drawPass, std::string filterIndex) {
                  return L::Pass{std::move(label), std::move(object), std::move(drawPass), std::move(filterIndex)};
@@ -100,6 +106,7 @@ The pair's own data: what it decides. The fields marked NO TABLE YET are game da
         .def_readwrite("passes", &L::Table::passes, "List[:class:`ZZMIList.Pass`]: the passes extras and frozen registers are drawn in: their shaders are ``DrawPasses`` rows")
         .def_readwrite("extras", &L::Table::extras, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Extra`]]]: each component's extra objects -- NO TABLE YET")
         .def_readwrite("frozen", &L::Table::frozen, "List[Tuple[:class:`str`, List[:class:`ZZMIList.Frozen`]]]: each component's frozen registers, per game version -- NO TABLE YET")
+        .def_readwrite("gameTextures", &L::Table::gameTextures, "List[Tuple[:class:`str`, List[:class:`ZZMIList.GameTexture`]]]: each component's game textures of hers, by register -- NO TABLE YET")
         .def_readwrite("downloads", &L::Table::downloads, "List[:class:`str`]: the download folders: game, character, version -- NO TABLE YET");
 
     list.def_static("parser", [](L::Table table) { return PyIniParseFactory{L::parser(std::move(table))}; }, py::arg("table"),

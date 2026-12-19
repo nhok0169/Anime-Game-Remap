@@ -177,6 +177,19 @@ namespace AGRemapCore {
             /**
              * @brief
              @rst
+             A game texture of the source's that every draw of hers reads and that the target's draws read their own of (her
+             matcap): bound at its register in each drawn copy of a component, from her download ``<source><Role>.dds`` in the
+             extras' version folder
+             @endrst
+             */
+            struct GameTexture {
+                std::string role;                                   //!< its role, eg. ``matcap``
+                std::string reg;                                    //!< the register her shaders read it at, eg. ``ps-t7``
+            };
+
+            /**
+             * @brief
+             @rst
              A pixel shader told apart by a ``filter_index``: its section's label, the target's draw whose pixel shader it is
              (a :cpp:class:`DrawPasses` row ``<object>`` / ``<pass>.ps``, read at the run's target version), and its index
              @endrst
@@ -209,6 +222,7 @@ namespace AGRemapCore {
                 std::map<std::string, std::string> roleRegs;    //!< each role's register on the main shader -- TextureRegisters
                 Ordered<std::vector<Extra>> extras;             //!< each component's extra objects -- HashData / VertexCountData / IndexCountData
                 Ordered<std::vector<Frozen>> frozen;            //!< each component's frozen registers, per game version
+                Ordered<std::vector<GameTexture>> gameTextures; //!< each component's game textures of hers, by register -- TextureRegisters
                 std::vector<std::string> downloads;             //!< the download folders: game, character, version (of the extras)
 
                 // ---- the pair's choices over versioned tables
@@ -230,7 +244,7 @@ namespace AGRemapCore {
             };
 
             using Hashes = std::map<Pair, std::optional<std::string>>;          //!< sourceHashes: (component, hash type) -> lower-case hash
-            using Names = std::vector<std::string>;                             //!< own
+            using Names = std::vector<std::string>;                             //!< own, texLists
             using Values = std::map<Pair, std::string>;                         //!< firstValue: (section, key) -> its first value
             using ByComponent = std::map<std::string, std::vector<std::string>>;    //!< onIb, drawn, firstSlotDrawn
             using DrawStates = std::map<Position, DrawState>;                   //!< drawState

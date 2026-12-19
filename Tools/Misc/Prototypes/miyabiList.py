@@ -39,7 +39,7 @@ COMPILED_TARGETS = None                      # the skin's components are the rem
 HASH_KINDS = {"ib": "ib", "blend_vb": "blend", "texcoord_vb": "texcoord", "draw_vb": "vertexlimit", "position_vb": "position"}
 ZZMI_TEXTURE = "Resource\\ZZMI\\"            # ZZMI's own texture slots: `Resource\ZZMI\LightMap = ref ResourceX`
 SET_TEXTURES = "CommandList\\ZZMI\\SetTextures"
-ROLE_NAMES = {"diffuse": "Diffuse", "lightmap": "LightMap", "materialmap": "MaterialMap", "normalmap": "NormalMap"}
+ROLE_NAMES = {"diffuse": "Diffuse", "lightmap": "LightMap", "materialmap": "MaterialMap", "normalmap": "NormalMap", "matcap": "Matcap"}
 PRE_SKIN_OUTPUTS = ("so0", "copy so0")       # a pre-skin pass captures its stream-out into a buffer: `ResourceX = copy so0`
 BAND_LEVELS, BAND_TOLERANCE = (0, 77, 128, 179, 255), 8     # a light map's red material bands, and how near one a texel is on it
 POSITION_STRIDE, BLEND_STRIDE = 40, 32
@@ -79,6 +79,8 @@ EXTRAS = {"Hair": [("HairAccessory1", "ef64351c", 72, 240), ("HairAccessory2", "
 # her own Legs material table, per pass: the skin's Body draws have the stocking material switched off in their ps-cb3.
 # Its layout is the game version's (3.4 added five rows), so each version has its own copy: (register, per pass, versions)
 FROZEN = {"Legs": [("ps-cb3", [("51840.1", "LegsMainCb3"), ("51840.2", "LegsOutlineCb3")], ["3.2", "3.4"])]}
+# her game textures every draw of hers reads, and the skin's draws read their own of: (role, register) -- her matcap
+GAME_TEXTURES = {"Body": [("matcap", "ps-t7")], "Legs": [("matcap", "ps-t7")], "Hair": [("matcap", "ps-t7")]}
 DOWNLOADS = ("ZZZ", "Miyabi", "3_2")        # the extras' version folder, once these files have rows
 
 # ---- the pair's choices over versioned tables ----
@@ -174,13 +176,21 @@ def makeParser(iniFile, modTypeId):
             for pair in CROSS}, "crossDraws")),
         named("cross", FRB.GraphVarApply(["drawState", "crossDraws"], lambda state, crossDraws: {
             pair: {state[position][0] for position in positions} for pair, positions in crossDraws.items()}, "crossIbs")),
-        named("cross", FRB.GraphVarApply([SECTIONS, "preSkinned", "crossSections", "crossDraws", "crossIbs"], lambda rows, preSkinned, sections, crossDraws, crossIbs: {
-            pair: crossDraws[pair] | {(r.section, r.position, r.line) for r in rows if r.section in sections[pair] and (
+        # ---- the mod's own command lists that bind a texture (a ps-tN or ZZMI texture line, or the SetTextures call)
+        named("cross", FRB.GraphVarApply([SECTIONS, "own"], lambda rows, own: {r.section for r in rows
+            if r.section in own and r.section.lower().startswith(K.CommandList.lower()) and (
+                (r.key.strip().lower().startswith(ZZMI_TEXTURE.lower()) and len(r.key.strip()) > len(ZZMI_TEXTURE))
+                or (r.key.strip().lower().startswith("ps-t") and len(r.key.strip()) > 4)
+                or (r.key.strip().lower() == K.Run and r.value.strip().lower() == SET_TEXTURES.lower()))}, "texLists")),
+        named("cross", FRB.GraphVarApply([SECTIONS, "preSkinned", "crossSections", "crossDraws", "crossIbs", "texLists"], lambda rows, preSkinned, sections, crossDraws, crossIbs, texLists: {
+            pair: crossDraws[pair] | {(r.section, r.position, r.line) for r in rows if (r.section in sections[pair] and (
                 r.key.strip().lower() == K.Ib
                 or (r.key.strip().lower() in (K.Vb0, "vb3") and N.removeRefPrefix(r.value) in preSkinned[pair])
                 or (r.key.strip().lower().startswith(ZZMI_TEXTURE.lower()) and len(r.key.strip()) > len(ZZMI_TEXTURE))
                 or (r.key.strip().lower().startswith("ps-t") and len(r.key.strip()) > 4)
-                or (r.key.strip().lower() == K.Run and r.value.strip().lower() == SET_TEXTURES.lower()))}
+                or (r.key.strip().lower() == K.Run and r.value.strip().lower() == SET_TEXTURES.lower())
+                or (r.key.strip().lower() == K.Run and r.value.strip() in texLists)))
+                or (r.section in texLists and any(q.section in sections[pair] and q.key.strip().lower() == K.Run and q.value.strip() == r.section for q in rows))}
             if crossIbs[pair] else set() for pair in CROSS}, "crossLines")),
         # ---- the mod's recolours of the Legs textures those draws read
         named("cross", FRB.GraphVarApply(["own", "firstValue", "sourceHashes"], lambda own, first, hashes: {
@@ -278,6 +288,10 @@ def makeFixer(parser, toModName, modTypeId):
         taken = max((v for v in map(FRB.Version.parse, versions) if v is not None and (TO is None or v <= TO)), default = None)
         if taken is not None:
             frozen.append((reg, perPass, FRB.DownloadTools.versionFolder(taken)))
+    # ---- her game textures every draw of hers reads (her matcap):  <reg> = <her download>
+    gameTextures = GAME_TEXTURES.get(c, []) if draws else []
+    gameTextureText = [FRB.SectionText(z3, "").key(reg, K.Resource + FRB.DownloadTools.perIniName(toModName, ROLE_NAMES[role], iniFile.file)).build()
+                       for role, reg in gameTextures]
     frozenText = []
     for reg, perPass, _ in frozen:
         text = FRB.SectionText(z3, "")
@@ -400,7 +414,8 @@ def makeFixer(parser, toModName, modTypeId):
             named("cross", FRB.GraphFilter([(0, "", f"{c}_crossTex_{role}")], lambda section, part, i: part.getByInd(i)[0].strip().lower() == K.This)),
             named("cross", FRB.GraphGroupEdit([{("", f"{c}_crossTex_{role}"): [FRB.RegRemap({K.This: [ROLE_REGS[role]]})]}]))]],
         *([named("cross", FRB.GraphGroupEdit([{g: [FRB.GraphRename(lambda name: "CommandList" + toModName + K.Remap + "Cross"
-                                                                   + (name[len(K.TextureOverride):] if name.startswith(K.TextureOverride) else name))] for g in listGraphs}]))]
+                                                                   + (name[len(K.TextureOverride):] if name.startswith(K.TextureOverride)
+                                                                      else name[len(K.CommandList):] if name.startswith(K.CommandList) else name))] for g in listGraphs}]))]
           + [named("cross", FRB.GraphInherit((0, *slots[0]), (0, *g), K.Run, True,
                                              partFilter = lambda data, modType, ini: FRB.Ranges.createFull() if data.sectionName == into[c] else FRB.Ranges.createEmpty(),
                                              adder = lambda graph, kvps, ini, modType, modName: FRB.RegBottomAdd(kvps))) for g in listGraphs]
@@ -442,7 +457,19 @@ def makeFixer(parser, toModName, modTypeId):
              named("extras", FRB.GraphCreate((0, "", f"{c}_extraBak"), plainSections = [(bak, [])]))]
           if extras else []),
 
-        # ---- 8c. the pass filters
+        # ---- 8c. her game textures, after each drawn copy's first index (so before her hair accessories too)
+        *([named("gameTextures", FRB.GraphGroupEdit([{slot: [FRB.RegIfTemplateAdd(text, FRB.RegIfTemplateAdd.Position.AfterKey, K.MatchFirstIndex) for text in gameTextureText]
+                                                      for slot in slots}])),
+           named("gameTextures", FRB.ResRegCollect({(0, *slot): [reg for _, reg in gameTextures] for slot in slots},
+                {"extra": FRB.FileDownloadCreate((0, "", f"{c}_gameTexturesDL"), {
+                    K.Resource + FRB.DownloadTools.perIniName(toModName, ROLE_NAMES[role], iniFile.file): FRB.FileDownloadCreate.File(
+                        [], FRB.DownloadTools.perIniName(toModName, ROLE_NAMES[role], iniFile.file) + ".dds", FRB.DownloadTools.url(*DOWNLOADS, SOURCE, ROLE_NAMES[role], ".dds"))
+                    for role, _ in gameTextures})},
+                resPredicates = {(0, *slot): lambda reg, value, data, names = {K.Resource + FRB.DownloadTools.perIniName(toModName, ROLE_NAMES[role], iniFile.file) for role, _ in gameTextures}:
+                                 N.removeRefPrefix(value) in names for slot in slots}))]
+          if gameTextures else []),
+
+        # ---- 8d. the pass filters
         *([named("passFilters", FRB.GraphCreate((0, "", f"{c}_passFilters"), z3 = z3, sectionsOf = lambda group: passFilters if group == 0 else []))]
           if owner == c and (frozen or extras) else []),
     ])

@@ -302,6 +302,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureK
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerDiffuse"}, "Diffuse"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "noise"}, "Noise"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNormal"}, "Normal"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNoise"}, "Noise"},
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "ramp"}, "Ramp"},
     };
     return rows;

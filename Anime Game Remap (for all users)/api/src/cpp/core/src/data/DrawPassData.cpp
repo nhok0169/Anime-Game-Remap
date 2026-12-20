@@ -473,6 +473,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main"}, "900d344b25860cbd"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.ps"}, "f8013af64434cee3"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.tags"}, "3381.511"},
+        // her sheer skirt is drawn by her own see-through shader: through Jinhsi's opaque skirt shader it drew nothing at all
+        // (reverse in-game audit epoch 1, 2026-12-20: her legs bare from the hip on four mods)
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.gameShader"}, "JinhsiBlossomSheer"},
         // what a character's own draws bind at ps-t0..t3 (DRAW_BINDINGS: read off her frame dumps)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "component0", "main.ps-t0"}, "997e0a9a"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "component0", "main.ps-t1"}, "7d044e58"},

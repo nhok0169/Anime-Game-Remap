@@ -46,8 +46,13 @@ namespace AGRemapCore {
                    {"component4", {{"other", {"bodyDiffuse"}}}},
                    {"component5", {{"other", {"eyeMask", "eyeHighlight"}}}},
                    {"component7", {{"other", {{"sheerDiffuse", "skirtDiffuse"}}}}}};
+        // her sheer skirt is drawn by her own see-through shader (her DrawPasses' `main.gameShader`), which dithers with the
+        // game's sheer noise: Jinhsi's skirt has no register for it, so it is bound at hers, her game texture
+        t.overlayRoles = {{"component7", {"sheerNoise"}}};
         // the eye mask, the iris and the nape mark's glow are the same textures on both skins
         t.gameLeft = {"eyeMask", "eyeIris", "napeGlow"};
+        // Jinhsi's waist pouch, drawn in the overworld only: the skin has none
+        t.hiddenMeshes = {"waistPouch"};
         // the influences a vertex Jinhsi's draws read (both write 4) -- no table yet
         t.influences = 4;
         t.targetLabels = {{"component0", "bangs"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "body"}, {"component4", "skirt"},

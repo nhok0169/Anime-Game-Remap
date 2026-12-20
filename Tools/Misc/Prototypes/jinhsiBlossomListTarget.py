@@ -18,6 +18,7 @@ import functools
 import operator
 import os
 import posixpath
+import struct
 
 import FixRaidenBoss2 as FRB
 
@@ -60,7 +61,14 @@ OTHER = {"component1": {"other": [("hairDiffuse", "hairOutline")]},
          "component7": {"other": [("sheerDiffuse", "skirtDiffuse")]}}
 
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both skins
+# her roles Jinhsi's slot has no register for, bound at her own register for a draw with her own shader (the game's sheer
+# noise her sheer skirt's shader dithers with)
+OVERLAY = {"component7": ["sheerNoise"]}
+
 GAME_LEFT = ["eyeMask", "eyeIris", "napeGlow"]
+
+# Jinhsi's waist pouch, drawn in the overworld only: the skin has none
+HIDDEN_MESHES = ["waistPouch"]
 
 # the influences a vertex Jinhsi's draws read (both write 4) -- NO TABLE YET; the blend remap's stride is two bytes each
 INFLUENCES = 4
@@ -77,10 +85,12 @@ TARGET_OBJ = {c: (TARGET, SLOTS[c] + "_" + str(NUMBER[c])) if c in SAME_FILE els
 TARGET_OBJS = list(dict.fromkeys(TARGET_OBJ.values()))
 HASH_ONLY = [("", "boneData"), ("", "shapekeyOffsets"), ("", "shapekeyScale")]
 
-# each list line: (component, list kind -- "" the main pass, "game" the main pass's draws before the mod's section binds, else
-# the other pass's name --, the target slot's name for the register, the mod's role)
+# each list line: (component, list kind -- "" the main pass, "game" the main pass's draws before the mod's section binds,
+# "Overlay" a draw with her own shader, else the other pass's name --, the slot's name for the register -- the target slot's,
+# her own component's for an overlay --, the mod's role)
 LINES = ([(c, kind, (SLOTS[c], layoutRole), role) for c, pairs in MAIN.items() for kind in ("", "game") for role, layoutRole in pairs]
-         + [(c, kind, (SLOTS[c], layoutRole + "@" + kind), role) for c, passes in OTHER.items() for kind, pairs in passes.items() for role, layoutRole in pairs])
+         + [(c, kind, (SLOTS[c], layoutRole + "@" + kind), role) for c, passes in OTHER.items() for kind, pairs in passes.items() for role, layoutRole in pairs]
+         + [(c, "Overlay", (c, role), role) for c, roles in OVERLAY.items() for role in roles])
 ROLES = list(dict.fromkeys((c, role) for c, _, _, role in LINES))
 ROLE_NAMES = list(dict.fromkeys(role for _, role in ROLES))
 LISTS = list(dict.fromkeys((c, kind) for c, kind, _, _ in LINES))
@@ -106,7 +116,8 @@ def makeParser(iniFile, modTypeId):
     FROM, TO = iniFile.fromVersion, iniFile.toVersion       # the run's; none given: each table's newest row
     # the tables at the run's versions: each list line's register; which of her roles are masks (a flat one is refused); her
     # skeleton's numberings; her game textures' thumbprints
-    AT = [(c, kind, T.getTextureRegister(slot, layoutRole, TO, required = True), role) for c, kind, (slot, layoutRole), role in LINES]
+    AT = [(c, kind, S.getTextureRegister(slot, layoutRole, FROM, required = True) if kind == "Overlay" else T.getTextureRegister(slot, layoutRole, TO, required = True), role)
+          for c, kind, (slot, layoutRole), role in LINES]
     MASKS = {role for c, role in ROLES if S.getTextureKind(c, role, FROM) == "Mask"}
     NUMBERINGS = S.getSkeletonNumberings(FROM)
 
@@ -283,6 +294,13 @@ def makeFixer(parser, toModName, modTypeId):
     # the tables at the run's versions: the skin's slots; her vertex group row onto the skin's at the mod's numbering (the
     # blend remap's) and at her newest (the blend's); whether the skin is past 256 bones
     TARGET_SLOTS = [FRB.WWMINames.SlotPrefix + str(n) for n in range(T.getComponentCount(FRB.WWMINames.SlotPrefix, TO))]
+    # her passes drawn with her own game shader (`<pass>.gameShader`); the names of the list each of such a component's draws
+    # runs and of the CustomShader per pass
+    gameShader = lambda c, p: S.getDrawPass(c, p + ".gameShader", FROM)
+    OWN_PASSES = {c: passes for c in sorted(SLOTS) for passes in [[p for p in S.getDrawPassNames(c, "main", FROM) if gameShader(c, p)]] if passes}
+    drawId = lambda value: "_".join("".join(ch if ch.isdigit() else " " for ch in value.strip()).split())
+    ownList = lambda c, value: K.CommandList + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + "_" + drawId(value), TARGET)
+    ownShader = lambda c, p, value: K.CustomShader + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + p[0].upper() + p[1:] + "_" + drawId(value), TARGET)
     NUMBERINGS = S.getSkeletonNumberings(FROM)
     ROW = S.getVGRemap(TARGET, found["boneNumbering"], TO, required = True)
     NEWEST_ROW = S.getVGRemap(TARGET, FRB.Version.parse(NUMBERINGS[-1].version) if NUMBERINGS else FROM, TO, required = True)
@@ -312,12 +330,116 @@ def makeFixer(parser, toModName, modTypeId):
     # each register the mod's own lines bind, onto the skin's register of its role on the slot's main pass (none: dropped)
     MOVE = {c: {reg: to for reg, role in found["sourceRegs"][c].items() if reg.lower().startswith(K.TexRegPrefix)
                 for to in [next((r for c2, kind, r, ro in found["lines"] if (c2, kind, ro) == (c, "", role)), None)] if to is not None} for c in SLOTS}
+    # her game shaders' code and constant buffers, files beside the mod's mesh; the registers a CustomShader assigns are saved
+    # before it runs and put back after; the resource a cycle of register moves goes through
+    OWN_BUFFERS = {game: S.getGameShaderBuffers(game, FROM) for game in sorted({gameShader(c, p) for c, passes in OWN_PASSES.items() for p in passes} - {None})}
+    shaderFile = lambda game: posixpath.join(MESH_FOLDER, N.getRemapElementName("", game, TARGET) + ".hlsl")
+    bufferName = lambda game, reg: K.Resource + N.getRemapFixName(game + N.getRegTag(reg), TARGET)
+    backupName = lambda reg: K.Resource + N.getRemapFixName("Own" + FRB.WWMINames.ShaderBackup + N.getRegTag(reg), TARGET)
+    OWN_MOVE = K.Resource + N.getRemapFixName("OwnShaderMove", TARGET)
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
-                  *[(0, "download", role) for role in HASH], *dict.fromkeys((0, "ref", role) for _, role in ROLES)]
+                  *[(0, "download", role) for role in HASH], *dict.fromkeys((0, "ref", role) for _, role in ROLES), (0, "", "hiddenMeshes"),
+                  *([(0, "", "ownShaderBuffers")] if OWN_BUFFERS else [])]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = (W.removedLines() if PAST_256 else
             [(key, FRB.RegRemove.valueStartsWith(K.Ref)) for key in (K.WWMIBlendBufferOverride, K.WWMIMergedSkeletonOverride, K.WWMIExtraMergedSkeletonOverride)])
+
+    def ownGuard(slot, p):
+        """the guard of a target slot's pass: its vertex shaders' tags, and its pixel shader's tag where it has one (a pass the
+        slot does not have: all its main passes)"""
+        if p not in T.getDrawPassNames(slot, "main", TO):
+            return W.passGuard(T, slot, "main", TO)
+        tags = T.getDrawPassTags(slot, p, TO)
+        vs = " || ".join("vs == " + tag for tag in tags)
+        psTag = T.getDrawPass(slot, p + ".psTag", TO)
+        return vs if psTag is None else ("(" + vs + ")" if len(tags) > 1 else vs) + " && ps == " + psTag
+
+    def psTags():
+        """each target pass's pixel shader with a tag (`<pass>.psTag`), the first tag of a shader two passes share"""
+        tags = {}
+        for slot in TARGET_SLOTS:
+            for kind in ("main", "other"):
+                for p in T.getDrawPassNames(slot, kind, TO):
+                    ps, tag = T.getDrawPass(slot, p + ".ps", TO), T.getDrawPass(slot, p + ".psTag", TO)
+                    if ps is not None and tag is not None:
+                        tags.setdefault(ps, tag)
+        return tags
+
+    def ownMoves(c, slot, game):
+        """the moves into her layout, read at her shader's version: each register of her pass reading a role the target's lists
+        bound at another register takes it from there (the table's role on the target, else the role of her name), in an order
+        that reads every register before it is written (a cycle through the move resource)"""
+        at = S.gameShaders.versionOf(S.getGameShader(game, FROM, required = True), [SOURCE, "", game])
+        pending = []
+        for i in range(128):
+            reg = "ps-t" + str(i)
+            role = S.getTextureRole(c, reg, at)
+            if not role:
+                continue
+            layout = next((l for r, l in MAIN.get(c, []) if r == role), None)
+            onTarget = T.getTextureRegister(slot, layout, TO) if layout is not None else None
+            if onTarget is None:
+                onTarget = T.getTextureRegister(slot, role, TO)
+            if onTarget is not None and onTarget != reg:
+                pending.append([reg, onTarget])
+        moves = []
+        while pending:
+            free = next((m for m in pending if not any(other[1] == m[0] for other in pending)), None)
+            if free is None:
+                saved = pending[0][0]
+                moves.append((OWN_MOVE, K.Ref + " " + saved))
+                for m in pending:
+                    if m[1] == saved:
+                        m[1] = OWN_MOVE
+                continue
+            moves.append((free[0], K.Ref + " " + free[1]))
+            pending.remove(free)
+        return moves
+
+    def ownSections():
+        sections, made, moved = [], set(), False
+        backups = FRB.CustomShaderBackups(backupName)
+        for c, passes in OWN_PASSES.items():
+            if ("", c) not in found["draws"]:
+                continue
+            slot = SLOTS[c]
+            for value in [v.strip() for v in found["draws"][("", c)]]:
+                listName = ownList(c, value)
+                if value.lower() == "auto" or listName in made:
+                    continue
+                made.add(listName)
+                text, shaders = FRB.SectionText(z3, listName), []
+                for i, p in enumerate(passes):
+                    shader = ownShader(c, p, value)
+                    runs, lines, assigned = [(K.Run, shader)], [], []
+                    game = gameShader(c, p)
+                    if game:
+                        lines.append((K.Ps, shaderFile(game)))
+                        for reg in OWN_BUFFERS[game]:
+                            lines.append((reg, bufferName(game, reg)))
+                            assigned.append((reg, ""))
+                        for move in ownMoves(c, slot, game):
+                            lines.append(move)
+                            if move[0] == OWN_MOVE:
+                                moved = True
+                            else:
+                                assigned.append((move[0], ""))
+                        if c in OVERLAY:
+                            lines.append((K.Run, LIST_NAME[(c, "Overlay")]))
+                            assigned += [(at, "") for role in OVERLAY[c] for at in [S.getTextureRegister(c, role, FROM)] if at is not None]
+                    if assigned:
+                        runs = backups.wrap(runs, assigned)
+                    lines.append((K.DrawIndexed, value))
+                    (text.open if i == 0 else text.orElseIf)(ownGuard(slot, p))
+                    text.keys(runs)
+                    shaders.append(FRB.SectionText(z3, shader).keys(lines).build())
+                sections.append(text.orElse().key(K.DrawIndexed, value).close().build())
+                sections += shaders
+        if moved:
+            sections.append(FRB.SectionText(z3, OWN_MOVE).build())
+        return sections + [backups.section(reg) for reg in backups.registers()]
+
 
     fixer = W(parser, modsToFix = [toModName], copyPreamble = FRB.IniComments.GIMIObjMergerPreamble, hiddenModObjs = None, graphGroupEdits = [
         # ---- a file that declares no mesh has no fix of its own: its graphs go first
@@ -364,6 +486,9 @@ def makeFixer(parser, toModName, modTypeId):
         named("fixSections", FRB.GraphCreate((0, "", "fixSections"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: [
             *[FRB.SectionText(z3, N.getRemapFixName("ShaderOverridePass" + str(i), TARGET)).keys([(K.Hash, vs), (K.FilterIndex, tag)]).build()
               for i, (vs, tag) in enumerate(W.passOverrides(T, TO))],
+            # a pass's pixel shader's tag (`<pass>.psTag`), where two passes of one vertex shader need telling apart
+            *[FRB.SectionText(z3, N.getRemapFixName("ShaderOverridePassPs" + str(i), TARGET)).keys([(K.Hash, ps), (K.FilterIndex, tag)]).build()
+              for i, (ps, tag) in enumerate(psTags().items())],
             *WS.bypassSections(z3, [(reg, K.Resource + N.getRemapFixName("Bypass" + reg.lower().capitalize(), TARGET)) for reg in found["bypassed"]],
                                WS.restoreListName(TARGET))])),
         named("skeleton", FRB.GraphCreate((0, "", "skeleton"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group:
@@ -385,20 +510,49 @@ def makeFixer(parser, toModName, modTypeId):
                and drawnWhere.get(("", c)) is not None else [])
             for c, kind in LISTS}, "listLines"),
         *[named("textureLists", FRB.GraphCreate((0, "list" + kind, c), z3 = z3, onlyWith = ("", c), sectionsOf = lambda group, c = c, kind = kind: [
+              FRB.SectionText(z3, LIST_NAME[(c, kind)]).key(K.Run, LINES_NAME[(c, kind)]).build() if kind == "Overlay" else
               FRB.SectionText(z3, LIST_NAME[(c, kind)]).open(W.passGuard(T, SLOTS[c], "main" if kind in ("", "game") else kind, TO))
                   .key(K.Run, LINES_NAME[(c, kind)]).close().build(),
               C.templateOf(found["listLines"][(c, kind)], z3, LINES_NAME[(c, kind)])] if found["listLines"][(c, kind)] else None))
           for c, kind in LISTS],
 
+        # ---- the target's own meshes the mod's outfit replaces (one drawn in the overworld only): skipped
+        named("hiddenMeshes", FRB.GraphCreate((0, "", "hiddenMeshes"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: [
+            FRB.SectionText(z3, N.getRemapFixName(K.TextureOverride + TARGET + "HiddenMesh" + str(i), TARGET))
+            .prefix("; a mesh of " + TARGET + "'s own outfit the mod replaces: skipped").key(K.Hash, T.hashes.get([TARGET, mesh], TO))
+            .open(K.WWMIModEnabled).key(K.Handling, K.Skip).close().build() for i, mesh in enumerate(HIDDEN_MESHES)])),
+
         # ---- each list runs from its component: the main list first thing, the others after the section's own lists
         *[named("textureListCalls", FRB.GraphGroupEdit([{("", c): [FRB.RegSurroundedAdd([(K.Run, LIST_NAME[(c, "")])], beforeRegs = {K.MatchFirstIndex: lambda value: True})]}],
                                                        onlyWith = ("list", c))) for c in MAIN],
         *[named("textureListCalls", FRB.GraphGroupEdit([{("", c): [FRB.RegSurroundedAdd([(K.Run, LIST_NAME[(c, kind)])], runIs(AFTER_SHARED), {}, False)]}],
-              onlyWith = ("list" + kind, c))) for c, kind in LISTS if kind],
+              onlyWith = ("list" + kind, c))) for c, kind in LISTS if kind and kind != "Overlay"],
 
         # ---- the cleaned texcoords, where the clean changed anything: bound after the section's own lists, in every remapped section
         named("cleanTexcoords", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMITexcoordReg, TEXCOORD)], runIs(AFTER_SHARED), {}, False)]
                                                      for obj in SOURCE_OBJS}], onlyWhen = "texcoordCleaned")),
+
+        # ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`). Each draw of such a component
+        #      runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its pixel shader's
+        #      `<pass>.psTag` where it has one), draws it through a CustomShader with her shader (the target slot's cull state
+        #      kept) -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
+        #      target's registers moved to hers (`ref`), a role of hers the target has no register for bound by her overlay list
+        #      -- and as it was on the slot's other passes. Every register a CustomShader assigns is saved before it runs and put
+        #      back after (a later draw reads it)
+        named("ownShader", FRB.GraphGroupEdit([{("", c): [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value, c = c: None if value.strip().lower() == "auto"
+                                                          else [(K.Run, ownList(c, value))], FRB.RegAnchorAdd.Placement.Replace)]
+                                                for c in OWN_PASSES}])),
+        named("ownShader", FRB.GraphCreate((0, "", "ownShader"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: ownSections())),
+        *([named("ownShader", FRB.ResRegCollect({(0, "", "ownShader"): list(dict.fromkeys(reg for buffers in OWN_BUFFERS.values() for reg in buffers))},
+                                                {"ownShaderBuffer": FRB.FileAddCreate((0, "", "ownShaderBuffers"), files = {bufferName(game, reg): FRB.FileAddCreate.File(
+                                                    keys = [(K.Type, K.Buffer), (K.Format, K.FormatR32G32B32A32FloatDxgi)],
+                                                    file = posixpath.join(MESH_FOLDER, N.getRemapElementName("", game + N.getRegTag(reg), TARGET) + ".buf"),
+                                                    bytes = struct.pack("<%dI" % len(words), *words)) for game, buffers in OWN_BUFFERS.items() for reg, words in buffers.items()})},
+                                                resPredicates = {(0, "", "ownShader"): SKIPS})),
+           named("ownShader", FRB.ResRegCollect({(0, "", "ownShader"): K.Ps},
+                                                {"ownShaderSource": FRB.FileRefAdd(files = {shaderFile(game): S.getGameShader(game, FROM, required = True).encode("utf-8")
+                                                                                             for game in OWN_BUFFERS})},
+                                                resPredicates = {(0, "", "ownShader"): SKIPS}))] if OWN_BUFFERS else []),
 
         # ---- the files: the cleaned texcoords; her game textures, wherever a list or a mod's own line binds one
         named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMITexcoordReg for obj in SOURCE_OBJS}, {"texcoord": FRB.FileAddCreate(FILE_GRAPHS[0], files = "texcoordFile")},

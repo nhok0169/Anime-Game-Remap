@@ -558,6 +558,25 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         // and the same at 3.8)
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNormal"}, "ps-t0"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerDiffuse"}, "ps-t1"},
+        // ...and at 3.8 her sheer skirt's draw reads the game's sheer noise at t4 and her ramp at t5 (FrameAnalysis-JinhsiBlossomCB,
+        // draw 18: t5 is the ramp her body's draw set): her own sheer shader reads them there on Jinhsi
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNormal"}, "ps-t0"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerDiffuse"}, "ps-t1"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNoise"}, "ps-t4"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "ramp"}, "ps-t5"},
+        // JinhsiBlossom (2.3): RabbitFX's keys as <role>@rabbitfx (a mod that binds a part's textures through RabbitFX alone)
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component0", "bangsDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component1", "hairDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component2", "faceDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component2", "faceMask@rabbitfx"}, "Resource\\RabbitFX\\Lightmap"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "dressDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "dressNormal@rabbitfx"}, "Resource\\RabbitFX\\Normalmap"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "bodyDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "bodyMask@rabbitfx"}, "Resource\\RabbitFX\\Lightmap"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "bodyNormal@rabbitfx"}, "Resource\\RabbitFX\\Normalmap"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "sheerNormal@rabbitfx"}, "Resource\\RabbitFX\\Normalmap"},
         // ===== END KEPT BY HAND: Jinhsi <-> JinhsiBlossom =====
         // ===== KEPT BY HAND: Wuthering Waves 3.8 =====
         // The game's 3.8 update moved these roles: the texture the draw sets there now sits at another

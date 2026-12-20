@@ -159,6 +159,7 @@ def main():
     parser.add_argument("--threshold", type = float, default = 0.95, help = "image correlation needed to call a mod texture the game's own (default: %(default)s)")
     parser.add_argument("--live", help = "asset hash -> the hash the game binds at full texture quality (json); each kept or updated override gets a twin on the other hash")
     args = parser.parse_args()
+    sys.stdout.reconfigure(errors = "replace")     # a mod folder may be named in any script; the console's code page need not have it
 
     current = currentTextures(args.assets)
     if (not current):

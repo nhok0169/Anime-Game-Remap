@@ -38485,6 +38485,14 @@ class WWMIList:
         def gameOnly(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
         @property
+        def hiddenMeshes(self) -> list[str]:
+            """
+            :class:`list` [:class:`str`]: the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled
+            """
+        @hiddenMeshes.setter
+        def hiddenMeshes(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
         def influences(self) -> int:
             """
             :class:`int`: the target's blend width (0: the mod's own) -- no table yet

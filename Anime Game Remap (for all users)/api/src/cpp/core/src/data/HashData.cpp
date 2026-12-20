@@ -2491,6 +2491,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "cb4"}, "f02baf77"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "shapekey_offsets"}, "8fb7baf7"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "shapekey_scale"}, "4ae0a358"},
+        // her waist pouch, a mesh of its own she draws in the overworld only (JinhsiBlossom -> Jinhsi's hiddenMeshes; read off the
+        // 3.8 overworld dump, her model's hashes unmoved since 1.1)
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "waistPouch"}, "4570b426"},
         // JinhsiBlossom carries THREE (the lineage is the community wwmi_fix_23 hash_maps.json). 2.1: known from
         // mods only (JinhsiBlossom5 / 6), a narrower component 3
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "vb0"}, "493ff3b9"},
@@ -2582,6 +2585,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "ramp"}, "bdfd2bb4"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerDiffuse"}, "0cf861f8"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerNormal"}, "35fc907b"},
+        // the game's sheer noise her sheer skirt's shader dithers with (the same texture as ChangliNymph's)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerNoise"}, "308e6e5e"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsDiffuseLive"}, "e20f864a"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsStrandLive"}, "08d30ea7"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyDiffuseLive"}, "4d19d516"},

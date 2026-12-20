@@ -98,8 +98,6 @@ namespace AGRemapCore {
                            {K::StencilRef, "1"}, {K::StencilWriteMask, "1"}, {K::StencilReadMask, "0xff"},
                            {K::StencilFront, "always replace keep keep"}, {K::StencilBack, "always replace keep keep"}};
         const L::Ordered<KVPs> MARKS = {{"component3", MARK}, {"component4", plus(MARK, TWO_SIDED)}};
-        // Lynae's meshes the mod replaces: her black top under the shirt, drawn in the overworld only
-        const std::vector<std::string> HIDDEN_MESHES = {"blackShirt"};
 
         template <typename V>
         const V* lookup(const L::Ordered<V>& table, const std::string& key) {
@@ -143,6 +141,8 @@ namespace AGRemapCore {
         t.slots = {{"component0", "component0"}, {"component1", "component1"}, {"component2", "component2"}, {"component3", "component3"},
                    {"component4", "component4"}, {"component5", "component4"}, {"component6", "component4"}, {"component7", "component7"}};
         t.sameFile = {"component5", "component6"};
+        // Lynae's meshes the mod replaces: her black top under the shirt, drawn in the overworld only
+        t.hiddenMeshes = {"blackShirt"};
         const std::string S = "LynaePeppermint", T = "Lynae";
         t.main = {{"component0", {T, "component0", {"bangsMask", "bangsDiffuse", "hairShadeRamp", "bangsStrand"}}},
                   {"component1", {T, "component1", {"hairMask", "hairDiffuse", "hairRamp", "hairShadeRamp", "hairStrand"}}},
@@ -243,7 +243,6 @@ namespace AGRemapCore {
             for (const auto& [c, shader] : OWN_SHADERS) {
                 run.boundGraphs.emplace_back(0, "shader", c);
             }
-            run.fixGraphs.emplace_back(0, "", "hiddenMeshes");
             run.fixGraphs.emplace_back(0, "", "shaderBackups");
             for (const auto& [c, shader] : OWN_SHADERS) {
                 run.fixGraphs.emplace_back(0, "shader", c);
@@ -354,27 +353,13 @@ namespace AGRemapCore {
                 steps.push_back(named("textureListCalls", edit(std::move(lists))));
             };
 
-            // ---- Lynae's meshes the mod replaces, skipped; each draw her own shader draws: a list running it on the slot's pass
+            // ---- each draw her own shader draws: a list running it on the slot's pass
             //      (where the pass binds the G-buffer's base colour), saving and putting back what it sets, and drawing plainly
             //      elsewhere; a held-back one waits for its component's draws of the pass, with the registers of its own list
             //      carried to then; the list each awaited component's section runs before its cleanup list, once a game draw,
             //      running the draws held back for it; and the body's stencil mark: a draw with no pixel shader after the mod's
             //      own, on the slot's passes
             hooks.sections = [=, &run, &n, &T](L::Steps& steps) {
-                auto hidden = std::make_unique<GraphCreate<>>(GraphId(0, "", "hiddenMeshes"), nullptr);
-                hidden->z3 = z3;
-                hidden->onlyWith = n.sourceObjs;
-                hidden->sectionsOf = owned([&T, z3, fixName, TARGET, TO](std::size_t) {
-                    std::vector<std::unique_ptr<Section>> sections;
-                    for (std::size_t i = 0; i < HIDDEN_MESHES.size(); ++i) {
-                        sections.push_back(SectionText(*z3, fixName(K::TextureOverride + TARGET + "HiddenMesh" + std::to_string(i)))
-                            .prefix("; a mesh of " + TARGET + "'s own outfit the mod replaces: skipped").key(K::Hash, T.hashes->get({TARGET, HIDDEN_MESHES[i]}, TO, false).value_or(""))
-                            .open(K::WWMIModEnabled).key(K::Handling, K::Skip).close().build());
-                    }
-                    return sections;
-                });
-                steps.push_back(named("hiddenMeshes", std::move(hidden)));
-
                 for (const auto& [c, shader] : OWN_SHADERS) {
                     auto create = std::make_unique<GraphCreate<>>(GraphId(0, "shader", c), nullptr);
                     create->z3 = z3;

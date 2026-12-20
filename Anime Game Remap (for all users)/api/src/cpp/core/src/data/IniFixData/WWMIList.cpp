@@ -1079,6 +1079,9 @@ namespace AGRemapCore {
                     run.fixGraphs.emplace_back(0, "ref", role);
                 }
             }
+            if (!table.hiddenMeshes.empty()) {
+                run.fixGraphs.emplace_back(0, "", "hiddenMeshes");
+            }
             for (const auto& [c, slot] : table.slots) {
                 run.boundGraphs.emplace_back(0, "", c);
             }
@@ -1446,6 +1449,22 @@ namespace AGRemapCore {
                     return sections;
                 });
                 steps.push_back(named("textureLists", std::move(create)));
+            }
+            // ---- the target's own meshes the mod's outfit replaces (one drawn in the overworld only, say): skipped
+            if (!table.hiddenMeshes.empty()) {
+                auto hidden = std::make_unique<GraphCreate<>>(GraphId(0, "", "hiddenMeshes"), nullptr);
+                hidden->z3 = z3;
+                hidden->onlyWith = n.sourceObjs;
+                hidden->sectionsOf = owned([&T, &table, z3, fixName, TARGET, TO](std::size_t) {
+                    std::vector<std::unique_ptr<Section>> sections;
+                    for (std::size_t i = 0; i < table.hiddenMeshes.size(); ++i) {
+                        sections.push_back(SectionText(*z3, fixName(K::TextureOverride + TARGET + "HiddenMesh" + std::to_string(i)))
+                            .prefix("; a mesh of " + TARGET + "'s own outfit the mod replaces: skipped").key(K::Hash, T.hashes->get({TARGET, table.hiddenMeshes[i]}, TO, false).value_or(""))
+                            .open(K::WWMIModEnabled).key(K::Handling, K::Skip).close().build());
+                    }
+                    return sections;
+                });
+                steps.push_back(named("hiddenMeshes", std::move(hidden)));
             }
             if (hooks.sections) {
                 hooks.sections(steps);

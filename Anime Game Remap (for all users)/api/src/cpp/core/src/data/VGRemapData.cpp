@@ -2542,7 +2542,8 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
         // the finder's proposal, reviewed row by row (the reasoning per row is in its Comments column)
         // and NOT yet checked in game. A bone no vertex uses maps to 0. The reverse row reads
         // JinhsiBlossom's CURRENT numbering (2.2 on); her 2.1 skeleton is seven bones narrower in
-        // component 3, which renumbers every bone after it.
+        // component 3, which renumbers every bone after it. Her forearm twist bones 47 / 60 take the skin's 141 / 157
+        // (the reverse row's pairs: 144 / 160 put those vertices about 6 units off in a menu frame).
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "",
           "2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), ""},
          VGRemap({
@@ -2550,9 +2551,9 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
             {10, 0}, {11, 224}, {12, 225}, {13, 227}, {14, 229}, {15, 230}, {16, 231}, {17, 22}, {18, 22}, {19, 23},
             {20, 24}, {21, 21}, {22, 26}, {23, 14}, {24, 17}, {25, 19}, {26, 16}, {27, 15}, {28, 15}, {29, 22},
             {30, 22}, {31, 15}, {32, 15}, {33, 0}, {34, 12}, {35, 29}, {36, 0}, {37, 113}, {38, 113}, {39, 114},
-            {40, 171}, {41, 177}, {42, 179}, {43, 178}, {44, 181}, {45, 144}, {46, 143}, {47, 144}, {48, 145}, {49, 140},
+            {40, 171}, {41, 177}, {42, 179}, {43, 178}, {44, 181}, {45, 144}, {46, 143}, {47, 141}, {48, 145}, {49, 140},
             {50, 142}, {51, 53}, {52, 28}, {53, 30}, {54, 122}, {55, 124}, {56, 123}, {57, 136}, {58, 160}, {59, 159},
-            {60, 160}, {61, 161}, {62, 156}, {63, 158}, {64, 31}, {65, 32}, {66, 50}, {67, 59}, {68, 37}, {69, 243},
+            {60, 157}, {61, 161}, {62, 156}, {63, 158}, {64, 31}, {65, 32}, {66, 50}, {67, 59}, {68, 37}, {69, 243},
             {70, 172}, {71, 42}, {72, 37}, {73, 45}, {74, 42}, {75, 55}, {76, 63}, {77, 58}, {78, 63}, {79, 97},
             {80, 241}, {81, 245}, {82, 61}, {83, 253}, {84, 257}, {85, 209}, {86, 259}, {87, 258}, {88, 208}, {89, 210},
             {90, 235}, {91, 205}, {92, 207}, {93, 206}, {94, 239}, {95, 237}, {96, 238}, {97, 173}, {98, 234}, {99, 231},

@@ -352,11 +352,10 @@ def makeFixer(parser, toModName, modTypeId):
     z3 = iniFile.z3Ctx
     FROM, TO = iniFile.fromVersion, iniFile.toVersion       # the run's; none given: each table's newest row
     found = parser.parseData.variables()          # what the parser decided (the fixer files its own decisions here too)
-    # her passes drawn her own way: one her table draws on both sides of its faces (`<pass>.cull = none`) or with her own game
-    # shader (`<pass>.gameShader`); the names of the list each of such a component's draws runs and of the CustomShader per pass
-    twoSided = lambda c, p: S.getDrawPass(c, p + ".cull", FROM) == "none"
+    # her passes drawn with her own game shader (`<pass>.gameShader`); the names of the list each of such a component's draws
+    # runs and of the CustomShader per pass
     gameShader = lambda c, p: S.getDrawPass(c, p + ".gameShader", FROM)
-    OWN_PASSES = {c: passes for c in sorted(SLOTS) for passes in [[p for p in S.getDrawPassNames(c, "main", FROM) if twoSided(c, p) or gameShader(c, p)]] if passes}
+    OWN_PASSES = {c: passes for c in sorted(SLOTS) for passes in [[p for p in S.getDrawPassNames(c, "main", FROM) if gameShader(c, p)]] if passes}
     drawId = lambda value: "_".join("".join(ch if ch.isdigit() else " " for ch in value.strip()).split())
     ownList = lambda c, value: K.CommandList + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + "_" + drawId(value), TARGET)
     ownShader = lambda c, p, value: K.CustomShader + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + p[0].upper() + p[1:] + "_" + drawId(value), TARGET)
@@ -492,8 +491,6 @@ def makeFixer(parser, toModName, modTypeId):
                             assigned += [(at, "") for role in OVERLAY[c] for at in [S.getTextureRegister(c, role, FROM)] if at is not None]
                     if assigned:
                         runs = backups.wrap(runs, assigned)
-                    if twoSided(c, p):
-                        lines.append((K.Cull, "none"))
                     lines.append((K.DrawIndexed, value))
                     (text.open if i == 0 else text.orElseIf)(ownGuard(slot, p))
                     text.keys(runs)
@@ -596,11 +593,10 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- the set vertex colours, where setting them changed anything: bound after the section's own lists, in every remapped section
         *([named("vertexColours", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMIColorReg, COLOUR)], runIs(AFTER_SHARED), {}, False)]
                                                        for obj in SOURCE_OBJS}], onlyWhen = "colourFixed"))] if VERTEX_COLOURS else []),
-        # ---- a pass of hers drawn her own way on the target: one her table draws on both sides of its faces (`<pass>.cull =
-        #      none`) or with her own game shader (`<pass>.gameShader`). Each draw of such a component runs a list that, on the
-        #      target slot's pass of the same name (its vertex shaders' tags, and its pixel shader's `<pass>.psTag` where it has
-        #      one), draws it through a CustomShader: with `cull = none` where she draws both sides, with her shader where she
-        #      names one -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
+        # ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`). Each draw of such a component
+        #      runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its pixel shader's
+        #      `<pass>.psTag` where it has one), draws it through a CustomShader with her shader (the target slot's cull state
+        #      kept) -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
         #      target's registers moved to hers (`ref`), a role of hers the target has no register for bound by her overlay list
         #      -- and as it was on the slot's other passes. Every register a CustomShader assigns is saved before it runs and put
         #      back after (a later draw reads it)

@@ -1509,13 +1509,12 @@ namespace AGRemapCore {
                 steps.push_back(named("vertexColours", std::move(colours)));
             }
 
-            // ---- a pass of hers drawn her own way on the target: one her table draws on both sides of its faces
-            //      (`<pass>.cull = none`) or with her own game shader (`<pass>.gameShader`, a GameShaders row). Each draw of such a
-            //      component runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its
-            //      pixel shader's `<pass>.psTag` where it has one), draws it through a CustomShader: with `cull = none` where she
-            //      draws both sides, with her shader where she names one -- its code and constant buffers files beside the mod's
-            //      mesh, the textures the lists bound at the target's registers moved to hers (`ref`), a role of hers the target
-            //      has no register for bound by her overlay list (`overlayRoles`) -- and as it was on the slot's other passes.
+            // ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`, a GameShaders row). Each
+            //      draw of such a component runs a list that, on the target slot's pass of the same name (its vertex shaders'
+            //      tags, and its pixel shader's `<pass>.psTag` where it has one), draws it through a CustomShader with her
+            //      shader -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
+            //      target's registers moved to hers (`ref`), a role of hers the target has no register for bound by her overlay
+            //      list (`overlayRoles`) -- and as it was on the slot's other passes. The target slot's own cull state is kept.
             //      Every register a CustomShader assigns is saved before it runs and put back after (a later draw reads it)
             {
                 const auto drawId = [](const std::string& value) {
@@ -1540,9 +1539,6 @@ namespace AGRemapCore {
                 const auto shaderName = [fixName, drawId](const std::string& c, const std::string& pass, const std::string& value) {
                     return K::CustomShader + fixName("OwnShader" + upperFirst(c) + upperFirst(pass) + "_" + drawId(value));
                 };
-                const auto twoSided = [&S, FROM](const std::string& c, const std::string& pass) {
-                    return S.getDrawPass(c, pass + ".cull", FROM) == std::optional<std::string>("none");
-                };
                 const auto gameShader = [&S, FROM](const std::string& c, const std::string& pass) {
                     return S.getDrawPass(c, pass + ".gameShader", FROM);
                 };
@@ -1550,7 +1546,7 @@ namespace AGRemapCore {
                 std::map<std::string, std::vector<std::string>> ownPasses;
                 for (const auto& [c, slot] : table.slots) {
                     for (const std::string& pass : S.getDrawPassNames(c, "main", FROM)) {
-                        if (twoSided(c, pass) || gameShader(c, pass).has_value()) {
+                        if (gameShader(c, pass).has_value()) {
                             ownPasses[c].push_back(pass);
                         }
                     }
@@ -1658,7 +1654,7 @@ namespace AGRemapCore {
                 auto ownSections = std::make_unique<GraphCreate<>>(GraphId(0, "", "ownShader"), nullptr);
                 ownSections->z3 = z3;
                 ownSections->onlyWith = SOURCE_OBJS;
-                ownSections->sectionsOf = owned([z3, &S, FROM, &n, &table, &found, ownPasses, listName, shaderName, twoSided, gameShader, shaderFile, bufferName,
+                ownSections->sectionsOf = owned([z3, &S, FROM, &n, &table, &found, ownPasses, listName, shaderName, gameShader, shaderFile, bufferName,
                                                  backupName, buffersOf, guardOf, movesOf, MOVE](std::size_t) {
                     std::vector<std::unique_ptr<Section>> sections;
                     const L::Draws& draws = found.found<L::Draws>("draws");
@@ -1715,9 +1711,6 @@ namespace AGRemapCore {
                                 }
                                 if (!assigned.empty()) {
                                     runs = backups.wrap(runs, assigned);
-                                }
-                                if (twoSided(c, pass)) {
-                                    lines.emplace_back(K::Cull, "none");
                                 }
                                 lines.emplace_back(K::DrawIndexed, value);
                                 if (first) {

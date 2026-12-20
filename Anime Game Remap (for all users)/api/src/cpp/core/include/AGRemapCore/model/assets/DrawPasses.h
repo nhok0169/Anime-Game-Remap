@@ -36,8 +36,7 @@ namespace AGRemapCore {
      what is read of it: ``<pass>`` -- the vertex shaders the pass draws with, comma-separated; ``<pass>.ps`` -- its
      pixel shader; ``<pass>.tags`` -- the ``filter_index`` a fix tags each of those vertex shaders with, in the same
      order; ``<pass>.draw`` -- ``none`` where a remapped mesh must not be drawn on that pass (the fix keeps its
-     textures bound there and writes ``ib = null``); ``<pass>.cull`` -- ``none`` where the pass draws both sides of
-     its faces, so a remap onto a slot that culls back faces draws through a ``cull = none`` CustomShader;
+     textures bound there and writes ``ib = null``);
      ``<pass>.gameShader`` -- a ``GameShaders`` row a remap draws that pass of hers with, its constant buffers bound;
      ``<pass>.psTag`` -- the ``filter_index`` a fix tags the pass's pixel shader with, where two passes of one vertex
      shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more

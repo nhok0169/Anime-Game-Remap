@@ -499,14 +499,16 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- each component's texture lists: its lines, in the table's order, each the mod's binding of the role with the last
         #      word where the component draws -- the role's stand-in first (her game texture) where those do not cover every state
         #      (and in the game list, the stand-in alone) -- and a list running them on the passes of the slot it goes to; a list
-        #      with no line is none. A pass the skin's table says a remap does not draw on (`<pass>.draw = none`) is told so
+        #      with no line is none. A pass the skin's table says a remap does not draw on (`<pass>.draw = none`), or the source's
+        #      table says the component is not drawn on (her sheer, which has no outline: `other.remapDraw = none` on her slot), is told so
         FRB.GraphVarApply(["lines", "bindings", "drawnWhere", "flatLeft", "late"], lambda lines, bindings, drawnWhere, flatLeft, late: {(c, kind): [] if kind == "game" and not late.get(c) else [line
             for where in [drawnWhere.get(("", c))] if where is not None
             for c2, kind2, reg, role in lines if (c2, kind2) == (c, kind)
             for mod in [bindings.get((c, role), [])]
             for line in ([C.Row.conditioned(STAND_IN[role], None, reg)] if role in STAND_IN and (c, role) not in flatLeft and (kind == "game" or not C.covers(mod, where)) else [])
                         + (C.lastWord(mod, where, reg) if kind != "game" else [])]
-            + ([C.Row.conditioned("null", None, K.Ib)] if kind not in ("", "game") and T.getDrawPass(SLOTS[c], kind + ".draw", TO) == "none"
+            + ([C.Row.conditioned("null", None, K.Ib)] if kind not in ("", "game") and (T.getDrawPass(SLOTS[c], kind + ".draw", TO) == "none"
+                    or S.getDrawPass(c, kind + ".remapDraw", FROM) == "none")
                and drawnWhere.get(("", c)) is not None else [])
             for c, kind in LISTS}, "listLines"),
         *[named("textureLists", FRB.GraphCreate((0, "list" + kind, c), z3 = z3, onlyWith = ("", c), sectionsOf = lambda group, c = c, kind = kind: [

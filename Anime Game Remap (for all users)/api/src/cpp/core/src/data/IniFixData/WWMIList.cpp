@@ -1385,9 +1385,10 @@ namespace AGRemapCore {
             //      (and in the game list, which runs where the mod binds only after a draw, the stand-in alone), but nothing
             //      for a role whose flat file the mod leaves to the game -- and a list running them on the passes of the slot
             //      it goes to; a list with no line is none. A pass the target's table says a remap does not draw on
-            //      (`<pass>.draw = none`) is told so
+            //      (`<pass>.draw = none`), or the source's table says the component is not drawn on (her sheer, which has
+            //      no outline: `other.remapDraw = none` on her slot), is told so
             steps.push_back(apply(Apply::of<L::LineRegs, L::Bindings, L::Where, L::PairSet, L::ByComponent>({"lines", "bindings", "drawnWhere", "flatLeft", "late"},
-                    [&n, &run, &T, TO](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
+                    [&n, &run, &S, &T, FROM, TO](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
                 L::ListLines listLines;
                 for (const auto& [c, kind] : n.lists) {
                     Rows& out = listLines[{c, kind}];
@@ -1415,7 +1416,8 @@ namespace AGRemapCore {
                             }
                         }
                     }
-                    if (kind != "" && kind != "game" && T.getDrawPass(*lookup(n.slotOf, c), kind + ".draw", TO) == std::optional<std::string>("none") && where != nullptr) {
+                    const std::optional<std::string> NONE("none");
+                    if (kind != "" && kind != "game" && (T.getDrawPass(*lookup(n.slotOf, c), kind + ".draw", TO) == NONE || S.getDrawPass(src, kind + ".remapDraw", FROM) == NONE) && where != nullptr) {
                         out.push_back(Row::conditioned("null", std::nullopt, K::Ib));
                     }
                 }

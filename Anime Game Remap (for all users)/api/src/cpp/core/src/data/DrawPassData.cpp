@@ -476,6 +476,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         // her sheer skirt is drawn by her own see-through shader: through Jinhsi's opaque skirt shader it drew nothing at all
         // (reverse in-game audit epoch 1, 2026-12-20: her legs bare from the hip on four mods)
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.gameShader"}, "JinhsiBlossomSheer"},
+        // ...and, having no outline pass of her own, it is not drawn on Jinhsi's: through her outline shader it drew navy
+        // rectangles beside the ring and navy shards on the skirt (reverse in-game audit epoch 4, 2026-12-21; probe R16)
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "other.remapDraw"}, "none"},
         // ...and her dress and body by hers too: through Jinhsi's skirt and body shaders her garter drew silver-lavender
         // and a lavender cast lay over her sleeves (reverse in-game audit epoch 2, 2026-12-20; probe R4: hers match)
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.gameShader"}, "JinhsiBlossomDress"},

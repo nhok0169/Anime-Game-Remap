@@ -17,6 +17,8 @@
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiHairShader38.h"
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiSkirtShader38.h"
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.h"
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.h"
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h"
@@ -98,6 +100,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         // JinhsiBlossom's game shaders: her sheer skirt, a dithered see-through pass (`main.gameShader`)
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer"}, jinhsiBlossomSheerShader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer.ps-cb4"}, constantsOf(jinhsiBlossomSheerShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress"}, jinhsiBlossomDressShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress.ps-cb4"}, constantsOf(jinhsiBlossomDressShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody"}, jinhsiBlossomBodyShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody.ps-cb4"}, constantsOf(jinhsiBlossomBodyShader38(), "ps-cb4")},
         // Changli's game shaders (decompiled pixel shader, and the constants its draw read)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo"}, changliTattooShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo.ps-cb1"}, constantsOf(changliTattooShader(), "ps-cb1")},

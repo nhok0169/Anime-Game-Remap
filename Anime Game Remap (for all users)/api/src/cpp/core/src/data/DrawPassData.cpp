@@ -476,6 +476,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         // her sheer skirt is drawn by her own see-through shader: through Jinhsi's opaque skirt shader it drew nothing at all
         // (reverse in-game audit epoch 1, 2026-12-20: her legs bare from the hip on four mods)
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.gameShader"}, "JinhsiBlossomSheer"},
+        // ...and her dress and body by hers too: through Jinhsi's skirt and body shaders her garter drew silver-lavender
+        // and a lavender cast lay over her sleeves (reverse in-game audit epoch 2, 2026-12-20; probe R4: hers match)
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.gameShader"}, "JinhsiBlossomDress"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.gameShader"}, "JinhsiBlossomBody"},
         // what a character's own draws bind at ps-t0..t3 (DRAW_BINDINGS: read off her frame dumps)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "component0", "main.ps-t0"}, "997e0a9a"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Lynae), "component0", "main.ps-t1"}, "7d044e58"},
@@ -902,6 +906,12 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "main.gameShader"}, "JinhsiBody"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main"}, "900d344b25860cbd"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.ps"}, "ea94eea95757453f"},
+        // her body's and skirt's main pixel shaders get a tag each (`ps == <tag>`): near the camera the game swaps them for
+        // dithered ones to fade her out, and a pass drawn with another character's own shader must leave those draws to the
+        // game, or that part stays solid (the fade dumps FadeJinhsi{Normal,Near}, 2026-12-20: 353240a0 -> 62616073,
+        // ea94eea9 -> 0741ab25 / 066e0022; no constant buffer value moves)
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "main.psTag"}, "3381.7611"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.psTag"}, "3381.5111"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.tags"}, "3381.511"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "other"}, "dbdb95c333b4f8eb"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "other.ps"}, "e6f500bc78ede40e"},

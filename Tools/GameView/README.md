@@ -31,6 +31,80 @@ ends with `helper stop` or at logoff. Commands that do not touch the game (`stat
 `helper start` pops a UAC prompt that the user must approve. If nobody is there to click it, the
 command fails after 60 s. The alternative is `py -3 main.py helper serve` in an admin terminal.
 
+## Taking turns: the scheduler
+
+There is one foreground window, one cursor and one keyboard, so agents cannot use the game in
+parallel, not even two different games. They take turns. **Every command that touches the game, the
+desktop or the loaded mods needs a turn** and is refused (exit code 75) without one. `status`, `log`,
+`crop`, `pair`, `windows`, `clean`, `mods IMP list` and `mods IMP scan` never do.
+
+```bash
+py -3 main.py task register --agent citlali-remap --game GIMI --about "Citlali5 in the shop"   # -> T7
+py -3 main.py task acquire T7                 # waits up to 9 min; exit 75 = not yet, run it again
+py -3 main.py --task T7 do "key c; wait 2; screenshot"
+py -3 main.py task done T7                    # as soon as you are finished
+```
+
+| command | what it does |
+| --- | --- |
+| `task register --agent NAME --game IMP [--priority 0-31] [--estimate 12m] [--about TEXT]` | join the queue. One open task per agent. `--game` is what later commands drive when they have no `-i` |
+| `task acquire ID [--wait 9m]` | wait for the turn. It reports who used the machine since your last turn, and puts your mods back |
+| `task yield ID` | end the turn but keep the task: last in its queue, same level |
+| `task done ID` | close the task |
+| `task list` | who has the machine, who waits, at which level |
+
+`--task ID` goes before or after the command. A script that calls GameView many times can set
+`AGREMAP_GAMEVIEW_TASK=ID` instead.
+
+**The rules** (a multilevel feedback queue; `GameView/scheduler.py`):
+
+1. 32 priorities, 0 (low) to 31 (high), default 16. Each is a FIFO queue served round-robin, and the
+   highest non-empty one goes first. A higher arrival waits for the running turn to end.
+2. A normal task is cut after `T_1`.
+3. A task registered with `--estimate` (at most `T_2`, where `T_2 > a * T_1`) is cut at `T_2 + b`
+   instead, counted over the whole task. After that it is a normal task, and its agent cannot
+   register another estimate until it has been off the machine for the boost time.
+4. Every `T_1` of game time an agent uses while others wait lowers it one level.
+5. A task that has waited the boost time takes its next turn from the top queue, and an agent off the
+   machine for that long gets its levels back. So no priority starves.
+6. A cut needs somebody waiting at the same or a higher level. Otherwise the turn is renewed.
+7. A turn with no command for the idle time goes to whoever waits. It costs no level.
+
+Game time is charged to the AGENT, so many small tasks get no more than one long one: the level
+carries over to the next task, and a new task that starts with nobody in between continues the same
+slice.
+
+**Settings**, in seconds, under `"scheduler"` in `config.json` (these are the defaults):
+
+| setting | default | |
+| --- | --- | --- |
+| `sliceSeconds` | 600 | `T_1` |
+| `estimateRatio` | 2 | `a`, must be more than 1 |
+| `estimateSeconds` | 1500 | `T_2`, must be more than `a * T_1` |
+| `toleranceSeconds` | 120 | `b` |
+| `boostSeconds` | 1800 | rule 5 |
+| `idleSeconds` | 180 | rule 7 |
+| `forgetSeconds` | 21600 | a task not heard from for this long is dropped |
+
+**What a cut does.** The running command stops at its next wait, releases its keys, puts `d3dx.ini`
+back, and exits 75 with a `CUT` message. Nobody else starts until it has. A command that does not
+stop within 60 s has its process ended.
+
+**What is switched.** The agent's last screenshot (so `view` coordinates are always from its own
+picture, and refused after a switch until it takes a new one) and which mod folders it had loaded.
+The game's own state is not: the screen, the character, the camera, mod toggles and hunting are however
+the last agent left them.
+
+**How it runs.** There is no daemon. The queue is `~/.claude/gameview/schedule.json`, changed under a
+file lock, and every command applies whatever is due. `machine.lock` is held by the process that is
+driving, and Windows frees it if that process dies. `schedule.log` records every register, grant, cut
+and `done`, with time used against the estimate.
+
+**Limits.** An agent is whoever it says it is: the scheduler cannot tell a new `--agent` name from a
+new agent. A checkout whose GameView predates the scheduler ignores it, and so does everything sent
+through a helper started from one: merge this into every worktree in use, and restart the helper from
+an updated checkout.
+
 ## Where things go
 
 | what | where |
@@ -40,6 +114,7 @@ command fails after 60 s. The alternative is `py -3 main.py helper serve` in an 
 | config (edit when discovery guesses wrong) | `~/.claude/gameview/config.json` |
 | frame dumps | the importer folder, as 3DMigoto writes them, renamed `FrameAnalysis-<label>-<timestamp>` |
 | mod moves journal | `~/.claude/gameview/mods-journal-<IMPORTER>.json` |
+| the queue, and its history | `~/.claude/gameview/schedule.json`, `schedule.log` |
 
 Override the scratch folder with `AGREMAP_GAMEVIEW_HOME`.
 
@@ -51,7 +126,7 @@ landed at (400, 250).
 
 ## Commands
 
-Everything that touches the game takes `-i GIMI|WWMI` (default: whichever game is running), and
+Everything that touches the game takes `-i GIMI|WWMI` (default: the game of your task), and
 `--stay` to leave the game in front afterwards. By default the previous foreground window gets
 focus back.
 

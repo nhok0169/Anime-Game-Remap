@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from . import config as cfg
+from . import clock
 from . import win32
 from .game import GameViewError
 
@@ -105,7 +106,7 @@ def waitLog(folder, offset, until=None, quiet=1.5, minimum=1.0, maximum=30.0):
                 break
         if elapsed >= maximum:
             break
-        time.sleep(0.25)
+        clock.sleep(0.25)
     return readLogFrom(folder, offset)
 
 
@@ -261,13 +262,13 @@ def waitForDump(folder, before, offset, press, hwnd, appearTimeout, settle, tota
             newName = sorted(new)[-1]
             break
         if DUMP_START.search(readLogFrom(folder, offset, cap=1024 * 1024)):
-            time.sleep(0.5)
+            clock.sleep(0.5)
             continue
         if retries > 0 and time.time() - lastPress >= retryAfter:
             press()
             retries -= 1
             lastPress = time.time()
-        time.sleep(0.5)
+        clock.sleep(0.5)
     if not newName:
         return None
 
@@ -275,7 +276,7 @@ def waitForDump(folder, before, offset, press, hwnd, appearTimeout, settle, tota
     last = None
     stableSince = time.time()
     while time.time() - start < totalTimeout:
-        time.sleep(2.0)
+        clock.sleep(2.0)
         saved = DUMP_SAVED.search(readLogFrom(folder, offset))
         stats = folderStats(path)
         if progress and stats != last:
@@ -304,7 +305,7 @@ def labelDump(folder, name, label):
             os.rename(os.path.join(folder, name), os.path.join(folder, newName))
             return newName
         except OSError:
-            time.sleep(0.5)
+            clock.sleep(0.5)
     return name
 
 
@@ -385,7 +386,7 @@ def _move(importer, src, dst, entries):
             os.rename(src, dst)
             break
         except PermissionError:
-            time.sleep(0.5)
+            clock.sleep(0.5)
     else:
         raise GameViewError("could not move {} (in use?)".format(src))
     entries.append({"from": src, "to": dst, "time": time.strftime("%Y-%m-%d %H:%M:%S")})
@@ -479,6 +480,38 @@ def restoreMods(importer):
     return undone, failed
 
 
+def snapshotMods(importer, folder):
+    """{mod folder loaded now: where parking it would put it}"""
+    entries = _journal(importer)
+    return {name: _origin(entries, os.path.join(folder, "Mods", name), os.path.join(folder, name))
+            for name in listMods(folder)[0]}
+
+
+def applySnapshot(importer, folder, snapshot, protected):
+    """Load what ``snapshot`` had loaded and park the rest. (parked, loaded, failed): one folder
+    that cannot be moved does not stop the others."""
+    entries = _journal(importer)
+    current = listMods(folder)[0]
+    parked, loaded, failed = [], [], []
+    for name in current:
+        if name in snapshot or any(fnmatch.fnmatch(name.lower(), p.lower()) for p in protected):
+            continue
+        try:
+            _park(importer, folder, name, entries)
+            parked.append(name)
+        except (GameViewError, OSError) as e:
+            failed.append("could not park {}: {}".format(name, e))
+    for name, home in snapshot.items():
+        if name in current:
+            continue
+        try:
+            _move(importer, home, os.path.join(folder, "Mods", name), entries)
+            loaded.append(name)
+        except (GameViewError, OSError) as e:
+            failed.append("could not load {}: {}".format(name, e))
+    return parked, loaded, failed
+
+
 _OVERRIDE = re.compile(r"^\s*\[\s*TextureOverride([A-Za-z]+?)(?=[A-Z0-9_]|\])", re.MULTILINE)
 _HASH = re.compile(r"^\s*hash\s*=\s*([0-9a-fA-F]{8})\b", re.MULTILINE)
 _FIXED = re.compile(r"(?i)remap|RemapFix")
@@ -540,7 +573,7 @@ def launchLoader(folder, gameExe):
         raise GameViewError("game exe not found: {} (fix gameExe in {})".format(gameExe,
                                                                               cfg.CONFIG_FILE))
     subprocess.Popen([loader], cwd=folder, creationflags=0x00000010)  # CREATE_NEW_CONSOLE
-    time.sleep(3.0)
+    time.sleep(3.0)  # not the clock's: a loader left waiting with no game started is worse
     subprocess.Popen([gameExe], cwd=os.path.dirname(gameExe))
 
 

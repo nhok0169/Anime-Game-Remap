@@ -128,6 +128,21 @@ def save(config):
     _writeJson(CONFIG_FILE, config)
 
 
+def useTask(taskId):
+    """Keep the last-shot state per task: 'view' coordinates are pixels of the picture THIS agent
+    looked at, and another agent's screenshot must not change what they mean."""
+    global STATE_FILE
+    STATE_FILE = SCRATCH / "state-{}.json".format(taskId)
+
+
+def staleShot():
+    """Another agent has used the machine: the last shot still crops, but no longer aims a click."""
+    state = loadState()
+    if state.get("lastShot"):
+        state["lastShot"]["stale"] = True
+        saveState(state)
+
+
 def loadState():
     return _readJson(STATE_FILE, {})
 

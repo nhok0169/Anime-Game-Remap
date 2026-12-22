@@ -77,6 +77,9 @@ fix fetches downloads from `master` at run time, so until then every download 40
 they name: `mods <IMP> only <mod> --from <folder>` swaps one in, and the previous one goes back
 where it came from. On WuWa, a frame dump with XXMI's WWMI call/debug logging on froze the game long
 enough for Unreal's watchdog to kill it, and turning that logging off is the maintainer's switch.
+**Agents share the machine through a scheduler (2026-12-22):** GameView refuses any command that touches the
+game or `Mods/` until you `task register`, `task acquire` and pass `--task <ID>` -- read Game View's "YOU SHARE THE
+MACHINE" first.
 **No screenshot may show the player's game UID** (bottom right in both games). GameView cuts the
 bottom of every capture for that, and an image from anywhere else is cropped the same way before it
 is kept or shown. See [Game View](AI%20Agent%20Help/GameView/CLAUDE.md).

@@ -79,7 +79,7 @@ where it came from. On WuWa, a frame dump with XXMI's WWMI call/debug logging on
 enough for Unreal's watchdog to kill it, and turning that logging off is the maintainer's switch.
 **Agents share the machine through a scheduler (2026-12-22):** GameView refuses any command that touches the
 game or `Mods/` until you `task register`, `task acquire` and pass `--task <ID>` -- read Game View's "YOU SHARE THE
-MACHINE" first.
+MACHINE" first. For in-game remap work, also Creating Remaps' "AN EPOCH IS MANY TURNS".
 **No screenshot may show the player's game UID** (bottom right in both games). GameView cuts the
 bottom of every capture for that, and an image from anywhere else is cropped the same way before it
 is kept or shown. See [Game View](AI%20Agent%20Help/GameView/CLAUDE.md).
@@ -432,7 +432,7 @@ summary counters do not mean the same thing**, so compare hashed artifacts, neve
 counts.
 
 **Whatever your task is, read [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "Working a
-feature or bug request here: the habits that pay" first.** It is over a hundred short habits (144 as of 2026-12-17), none of
+feature or bug request here: the habits that pay" first.** It is over a hundred short habits (149 as of 2026-12-22), none of
 them about the domain, all of them about how *this* codebase fails --- and the failure mode it opens with
 is the one that has cost the most time by far: **code that runs, logs success, and does nothing.**
 "The run was clean" is never evidence here. It also covers the two test trees (grep both, or you

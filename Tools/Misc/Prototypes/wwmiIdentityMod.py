@@ -457,21 +457,24 @@ def iniText(name: str, author: str, metadata: dict, components, vertexCount: int
     for n, (fileName, textureHash) in enumerate(textures):
         L += [f"[ResourceTexture{n}]", f"filename = Textures/{fileName}", "", f"[TextureOverrideTexture{n}]", f"hash = {textureHash}", "match_priority = 0",
               "if $object_detected", f"    this = ResourceTexture{n}", "endif", ""]
-    L += ["; Skinning: Shape Keys Override -------------------------", "", "[TextureOverrideShapeKeyOffsets]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0",
-          "override_byte_stride = 24", "override_vertex_count = $mesh_vertex_count", "", "[TextureOverrideShapeKeyScale]", f"hash = {sk.get('scale_hash', '')}", "match_priority = 0",
-          "override_byte_stride = 4", "override_vertex_count = $mesh_vertex_count", ""]
-    L += batchedShapeKeyIni(batches) if batches else ["[CommandListSetupShapeKeys]", f"$\\WWMIv1\\shapekey_checksum = {sk.get('checksum', 0)}", "cs-t33 = ResourceShapeKeyOffsetBuffer", "cs-u5 = ResourceCustomShapeKeyValuesRW",
-          "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyOverrider", "",
-          "[CommandListLoadShapeKeys]", "$\\WWMIv1\\shapekey_vertex_count = $shapekey_vertex_count", "cs-t0 = ResourceShapeKeyVertexIdBuffer", "cs-t1 = ResourceShapeKeyVertexOffsetBuffer",
-          "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyLoader", ""]
-    L += ["[TextureOverrideShapeKeyLoaderCallback]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0", "if $mod_enabled",
-          "    if cs == 3381.3333 && ResourceMergedSkeleton !== null", "        handling = skip", f"        run = CommandListSetupShapeKeys{batchSuffix}", f"        run = CommandListLoadShapeKeys{batchSuffix}",
-          "    endif", "endif", ""]
-    L += ["[CommandListMultiplyShapeKeys]", "$\\WWMIv1\\custom_vertex_count = $mesh_vertex_count", "run = CustomShader\\WWMIv1\\ShapeKeyMultiplier", ""]
-    L += ["[TextureOverrideShapeKeyMultiplierCallback]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0", "if $mod_enabled",
-          "    if cs == 3381.4444 && ResourceMergedSkeleton !== null", "        handling = skip", "        run = CommandListMultiplyShapeKeys", "    endif", "endif", ""]
-    L += ["; Resources: Shape Keys Override -------------------------", "", "[ResourceShapeKeyCBRW]", "type = RWBuffer", "format = R32G32B32A32_UINT", "array = 66", "",
-          "[ResourceCustomShapeKeyValuesRW]", "type = RWBuffer", "format = R32G32B32A32_FLOAT", f"array = {32 * max(len(batches), 1)}", ""]
+    # a mesh of its own beside the body (Carlotta's hair) may have no shape keys, and then its mod has no
+    #   shape key section at all: an empty hash is not one 3DMigoto can match
+    if (shapeKeyCount):
+        L += ["; Skinning: Shape Keys Override -------------------------", "", "[TextureOverrideShapeKeyOffsets]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0",
+              "override_byte_stride = 24", "override_vertex_count = $mesh_vertex_count", "", "[TextureOverrideShapeKeyScale]", f"hash = {sk.get('scale_hash', '')}", "match_priority = 0",
+              "override_byte_stride = 4", "override_vertex_count = $mesh_vertex_count", ""]
+        L += batchedShapeKeyIni(batches) if batches else ["[CommandListSetupShapeKeys]", f"$\\WWMIv1\\shapekey_checksum = {sk.get('checksum', 0)}", "cs-t33 = ResourceShapeKeyOffsetBuffer", "cs-u5 = ResourceCustomShapeKeyValuesRW",
+              "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyOverrider", "",
+              "[CommandListLoadShapeKeys]", "$\\WWMIv1\\shapekey_vertex_count = $shapekey_vertex_count", "cs-t0 = ResourceShapeKeyVertexIdBuffer", "cs-t1 = ResourceShapeKeyVertexOffsetBuffer",
+              "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyLoader", ""]
+        L += ["[TextureOverrideShapeKeyLoaderCallback]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0", "if $mod_enabled",
+              "    if cs == 3381.3333 && ResourceMergedSkeleton !== null", "        handling = skip", f"        run = CommandListSetupShapeKeys{batchSuffix}", f"        run = CommandListLoadShapeKeys{batchSuffix}",
+              "    endif", "endif", ""]
+        L += ["[CommandListMultiplyShapeKeys]", "$\\WWMIv1\\custom_vertex_count = $mesh_vertex_count", "run = CustomShader\\WWMIv1\\ShapeKeyMultiplier", ""]
+        L += ["[TextureOverrideShapeKeyMultiplierCallback]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0", "if $mod_enabled",
+              "    if cs == 3381.4444 && ResourceMergedSkeleton !== null", "        handling = skip", "        run = CommandListMultiplyShapeKeys", "    endif", "endif", ""]
+        L += ["; Resources: Shape Keys Override -------------------------", "", "[ResourceShapeKeyCBRW]", "type = RWBuffer", "format = R32G32B32A32_UINT", "array = 66", "",
+              "[ResourceCustomShapeKeyValuesRW]", "type = RWBuffer", "format = R32G32B32A32_FLOAT", f"array = {32 * max(len(batches), 1)}", ""]
     # 256 bones, 3 float4s each; 512 with a blend remap
     skeletonArray = 1536 if remaps else 768
     L += ["; Resources: Skeleton Override -------------------------", "", "[ResourceMergedSkeleton]", "", "[ResourceMergedSkeletonRW]", "type = RWBuffer",
@@ -480,9 +483,10 @@ def iniText(name: str, author: str, metadata: dict, components, vertexCount: int
     L += ["; Resources: Buffers -------------------------", "", "[ResourceBypassVB0]", ""]
     resources = [("ResourceIndexBuffer", "DXGI_FORMAT_R32_UINT", 12, "Index"), ("ResourcePositionBuffer", "DXGI_FORMAT_R32G32B32_FLOAT", 12, "Position"),
                  ("ResourceBlendBuffer", "DXGI_FORMAT_R8_UINT", blendStride, "Blend"), ("ResourceVectorBuffer", "DXGI_FORMAT_R8G8B8A8_SNORM", 8, "Vector"),
-                 ("ResourceColorBuffer", "DXGI_FORMAT_R8G8B8A8_UNORM", 4, "Color"), ("ResourceTexCoordBuffer", "DXGI_FORMAT_R16G16_FLOAT", 16, "TexCoord"),
-                 ("ResourceShapeKeyOffsetBuffer", "DXGI_FORMAT_R32G32B32A32_UINT", 16, "ShapeKeyOffset"), ("ResourceShapeKeyVertexIdBuffer", "DXGI_FORMAT_R32_UINT", 4, "ShapeKeyVertexId"),
-                 ("ResourceShapeKeyVertexOffsetBuffer", "DXGI_FORMAT_R16_FLOAT", 2, "ShapeKeyVertexOffset")]
+                 ("ResourceColorBuffer", "DXGI_FORMAT_R8G8B8A8_UNORM", 4, "Color"), ("ResourceTexCoordBuffer", "DXGI_FORMAT_R16G16_FLOAT", 16, "TexCoord")]
+    if (shapeKeyCount):
+        resources += [("ResourceShapeKeyOffsetBuffer", "DXGI_FORMAT_R32G32B32A32_UINT", 16, "ShapeKeyOffset"), ("ResourceShapeKeyVertexIdBuffer", "DXGI_FORMAT_R32_UINT", 4, "ShapeKeyVertexId"),
+                      ("ResourceShapeKeyVertexOffsetBuffer", "DXGI_FORMAT_R16_FLOAT", 2, "ShapeKeyVertexOffset")]
     if (remaps):
         # no stride on these: a compute shader cannot address a Buffer declared with one
         resources += [("ResourceBlendRemapVertexVGBuffer", "DXGI_FORMAT_R16_UINT", None, "BlendRemapVertexVG"),
@@ -558,10 +562,11 @@ def main():
         write("BlendRemapReverse", reverse.tobytes())
 
     offsets, vertexIds, deltas, counts = buildShapeKeys(components)
-    write("ShapeKeyOffset", offsets.tobytes())
-    write("ShapeKeyVertexId", vertexIds.tobytes())
-    write("ShapeKeyVertexOffset", deltas.tobytes())
     shapeKeyCount = int(vertexIds.size)
+    if (shapeKeyCount):
+        write("ShapeKeyOffset", offsets.tobytes())
+        write("ShapeKeyVertexId", vertexIds.tobytes())
+        write("ShapeKeyVertexOffset", deltas.tobytes())
 
     textures = []
     if (not args.noTextures):
@@ -600,9 +605,12 @@ def main():
     print(f"  blend: {weightsPerVertex} bones a vertex ({blendStride} B), highest merged bone {int(boneIds.max())}; "
           + (f"blend remaps for components {', '.join(f'{i} (remap {r}, {n} bones)' for i, r, n in remaps)}" if remaps else "no blend remap needed"))
     keys = [k for k, c in enumerate(counts) if c]
-    print(f"  shape keys: {len(keys)} keys ({f'{keys[0]}-{keys[-1]}' if keys else 'none'}), {shapeKeyCount} (key, vertex) entries; first offsets {offsets[:4].tolist()} sum {checksum} "
-          f"vs Metadata checksum {sk.get('checksum')} ({'OK' if checksum == sk.get('checksum') else 'MISMATCH'}); dispatch_y {dispatchY} vs {sk.get('dispatch_y')} "
-          f"({'OK' if dispatchY == sk.get('dispatch_y') else 'MISMATCH'}); entries vs Metadata {sk.get('vertex_count')}")
+    if (not keys):
+        print(f"  shape keys: none (Metadata checksum {sk.get('checksum')}, {'OK' if not sk.get('checksum') else 'MISMATCH'})")
+    else:
+        print(f"  shape keys: {len(keys)} keys ({keys[0]}-{keys[-1]}), {shapeKeyCount} (key, vertex) entries; first offsets {offsets[:4].tolist()} sum {checksum} "
+              f"vs Metadata checksum {sk.get('checksum')} ({'OK' if checksum == sk.get('checksum') else 'MISMATCH'}); dispatch_y {dispatchY} vs {sk.get('dispatch_y')} "
+              f"({'OK' if dispatchY == sk.get('dispatch_y') else 'MISMATCH'}); entries vs Metadata {sk.get('vertex_count')}")
     print(f"  textures: {len(textures)}" + ("" if textures else " (none)"))
     print(f"  written to {modFolder}")
 

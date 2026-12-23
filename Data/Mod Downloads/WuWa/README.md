@@ -362,5 +362,49 @@ being small or written as a `.jpg`. Every one is set by a draw of the character:
 
 Left out because other characters bind them too: `3e171584`, `99527ecc` and `6bf7a371`.
 
+**`Carlotta/4_0` and `CarlottaSummer/4_0` (2026-12-23)** are WWMI-Assets' `CarlottaBody`, `CarlottaHairNormal` and
+`CarlottaHairCrystal`, and `CarlottaSkin1Body` and `CarlottaSkin1HairNormal` (the Splashing Summer outfit; all last
+updated there at 2.7), built by `wwmiDownloadFolder.py`. **Each outfit is SEVERAL meshes, as Zani's
+are**: the body and the hair are separate models with their own `vb0`, buffers and bone numbering, and Carlotta
+swaps her hair for a crystal one during her Resonance Liberation. One folder holds them all: the body's files are
+`<Name>*`, a hair's are `<Name>Hair*` / `CarlottaHairCrystal*`, each with its own `Metadata.json` and
+`TextureUsage.json`, and the textures are shared as `<Name>Texture<hash>.dds`. A hair has no shape keys, so it has no
+`ShapeKey*` buffers.
+
+| mesh | `vb0` | `ib` | components | highest bone | weights |
+| --- | --- | --- | --- | --- | --- |
+| `Carlotta` | `4ba716ae` (`vb1=a5a9807e`, `vb2=7cf4cfbb`, `vb3=4d3a8a35`) | `27e3f331` | 5, 40130 vertices | 187 | 4 (8-byte `Blend.buf`) |
+| `CarlottaHair` | `15885f04` (`vb1=ff093d9c`, `vb2=0fb6e759`, `vb3=a1a32900`) | `b3f4c2da` | 2, 11175 vertices | 58 | 4 |
+| `CarlottaHairCrystal` | `873457db` (`vb1=74e5e575`, `vb2=06837f7d`, `vb3=679589fe`) | `9fcdd523` | 2, 14196 vertices | 58 | 4 |
+| `CarlottaSummer` | `98ec10c8` (`vb1=6fa71f16`, `vb2=c08df272`, `vb3=f4ef068c`) | `814a4651` | 6, 43313 vertices | 176 | **8 (16-byte `Blend.buf`)** |
+| `CarlottaSummerHair` | `fef960d0` (`vb1=4e0cf300`, `vb2=633d9911`, `vb3=2acd7ca9`) | `226a7807` | 2, 11175 vertices | 58 | 4 |
+
+Every index buffer is `R16_UINT` in the game (`R32_UINT` here), every mesh binds skeleton `cb4` `f02baf77`, none needs a
+blend remap, and both bodies' shape-key checksum is 2408. Proved current at WuWa 4.0 with LOD bias `2` and no Carlotta
+mod installed, against `FrameAnalysis-Full40Carlotta-2026-12-23-045741` and
+`FrameAnalysis-Full40CarlottaSummer-2026-12-23-045836` (Resonator Outfits in the character menu; Splashing Summer is a
+preview, not owned) and `FrameAnalysis-World40CarlottaCrystal-2026-12-23-052253` (combat: only the Liberation draws the
+crystal hair). No model moved since 2.7: WWMI Tools' extraction of each mesh rebuilds every buffer and `Metadata.json`
+byte-identical to the asset build, and `wwmiCheckDownload.py` finds `Position`, `Vector`, `Color`, `Texcoord` and
+`Index` among the slots the draws bound, 0 unexplained, for all five. **Not seen**: a third Carlotta hair,
+`vb0=40227c57`, that one installed mod overrides; no dump and no asset folder has it. Whether Splashing Summer's
+Liberation draws the same `873457db` is not proved either (one of its mods overrides that hash, so probably).
+
+The textures are WWMI-Assets' under the asset hashes; `<Name>LiveHashes.json` beside the version folder maps each to
+the live hash the game binds at LOD bias `2` (the file's `_` says which are missing and why). **A streamed texture has
+one hash per size**: the combat frame bound seven of Carlotta's body textures under other hashes, six at 1024 x 1024
+and `21f813ba` at 512 x 512, so a menu dump's hashes are the full-size ones only. Added beside the textures, each a
+byte copy of a dump's own `.dds`:
+
+| character | added | what |
+| --- | --- | --- |
+| `Carlotta` | `0e895fa3`, `5f75d45c` | the normal maps `27abb610` and `ee96e964` as the game redrew them: the same colour, with skin detail in the alpha. The asset files stay for mods that reference them |
+| | `4e6f1f5a`, `f1efbf6d` | small `ps-t1` maps of the `ff3baf9f` and `a9b46b50` passes |
+| `CarlottaSummer` | `54eb97ae` | the normal map `71ef9c36` as the game redrew it |
+| | `4e6f1f5a`, `f1efbf6d` | as Carlotta's |
+| | `24d13e57`, `308e6e5e` | `ps-t4` of the `aa079784` pass and `ps-t6` of the `20d4e06f` pass, both shared with ChangliNymph |
+| both | `bb73967a` | a shared 512 x 512 noise: `ps-t4` of `fd0bebd8`, `ps-t3` / `ps-t4` of `06a23ca7` and `20d4e06f` |
+| | `1cb0d573` | the 512 x 25 subsurface lookup most of their passes bind at `ps-t3` - `ps-t6` (a `.jpg` in a default dump; from a `dump_tex dds` one, `FrameAnalysis-TexDDS40Carlotta-2026-12-23-061540`) |
+
 Not yet wired into a parser: `DownloadTools::urlPath` composes `GI/<char>/<version>/...` and needs
 a game folder before a WuWa fixer can fetch these (2026-09-19).

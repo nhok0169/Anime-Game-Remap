@@ -180,6 +180,8 @@ namespace AGRemapCore {
                 for (std::size_t table = 1; table < tables; ++table) {
                     remap.keys({{IniKeywords::WWMIBlendRemapId, std::to_string(table)},
                                 {IniKeywords::WWMIVgCount, std::to_string(skeleton.blendRemapTables[table])},
+                                // the remapper unbinds its output after every run
+                                {IniKeywords::WWMIRemapperOutReg, std::get<2>(cb)},
                                 {IniKeywords::Run, IniKeywords::WWMISkeletonRemapper},
                                 {gathered(std::get<3>(cb), table), IniKeywords::Copy + " " + std::get<2>(cb)}});
                 }

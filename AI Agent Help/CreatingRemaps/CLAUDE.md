@@ -7681,6 +7681,22 @@ allows, so the mod looked right on her. The fix caps alpha at 111 (0 is too dark
 two characters' game diffuses with the mod's before blaming a mask: an all-255 code map in the same mod was blamed first, and
 one test with a flat map disproved it.
 
+### ONE PART'S COLOUR CAN COME FROM ANOTHER SLOT'S MAP: MORNYE'S COAT (2026-12-23)
+
+Three faults on Plush Dream looked like three causes, and none was where it showed:
+
+* **Pale, washed-out stockings** were the coat's GLOW map (`lowerGlow` -> `coatGlow`, `ps-t9`), which holds a thin line down each
+  leg. The skin's coat shader draws it many times brighter than Mornye's. The fix scales the map (x0.06). The stocking's own
+  shader was blamed first; a probe of its constants changed nothing. Test a cause by switching it off, on, off and on again.
+* **A pale brown coat** was the coat's code map. Material 0 is plain cloth on Mornye and LEATHER on the skin, so every code that is
+  not metal becomes the skin's cloth (1). The same number means a different thing per SLOT as well as per character: the upper
+  body has a table of its own.
+* **A brown skirt on two mods only** was the fix overwriting its own file. A mod may bind ONE texture file for two roles
+  (Mornye12 and Mornye14 use one code map for the bodice and the coat). Two edits of that file were written to one path,
+  and the last one won. The `.ini` looked right: two resources, two names, one `filename`. **Give `TexReplace` a `modObj`
+  whenever a list has more than one texture edit**; its file name then carries the edit as well as the source. Check a fixed
+  folder by grouping the fix's `RemapTex` resources by `filename`: two edits on one file is this fault.
+
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 
 Reported on ChisaParfait1 after the geometry was fixed: "a second body like a shadow, very close to

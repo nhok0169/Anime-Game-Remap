@@ -127,6 +127,7 @@ pybind11_add_module(core
     src/data/PyGIMICharBuilders.cpp
     src/data/PyGIMIFixTools.cpp
     src/data/PyWWMILists.cpp
+    src/data/PyZZMILists.cpp
     src/data/PyWWMISections.cpp
     src/model/PyIniNamingTools.cpp
     src/model/strategies/iniFixers/PyGIMIObjPartFilter.cpp

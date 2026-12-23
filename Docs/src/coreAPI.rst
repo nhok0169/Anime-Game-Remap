@@ -2019,6 +2019,28 @@ ChangliNymphList
 
 :raw-html:`<br />`
 
+ZZMIList
+--------
+
+.. cppattributetable:: AGRemapCore::ZZMIList
+
+.. doxygenclass:: AGRemapCore::ZZMIList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
+MiyabiList
+----------
+
+.. cppattributetable:: AGRemapCore::MiyabiList
+
+.. doxygenclass:: AGRemapCore::MiyabiList
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 ChangliSteps
 ------------
 
@@ -2333,12 +2355,6 @@ WWMIParseObjs
 
 :raw-html:`<br />`
 
-makeZZMIParser
---------------
-
-.. doxygenfunction:: AGRemapCore::makeZZMIParser
-
-:raw-html:`<br />`
 :raw-html:`<br />`
 
 Ini Removers

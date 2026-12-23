@@ -13,10 +13,10 @@ fix of a real mod moves past its simplest paths. Each folder below is that mod w
   <Name>RecolourBelow      the same `Recolour.ini` one folder down, which a fix reads as the game does
   <Name>RecolourDisabled   the same in a `DISABLED` folder, which the game does not load
   <Name>AccessorySkip      the extra objects the fix adds (--accessories: the ib hashes of the objects the
-                           character's ZZMIFixerConfig::Component::extraObjects names) hidden behind `$acc == 0`
+                           character's ZZMIList::Table::extras names) hidden behind `$acc == 0`
   <Name>AccessorySkipElse  the same, hidden in the `else` branch of an `if` that sets another variable
   <Name>Cross              the Body pre-skinned into a buffer of its own (`= copy so0`) and drawn again from the
-                           Legs section with the Body's ib -- the shape ZZMIFixerConfig::crossSlotDraws moves
+                           Legs section with the Body's ib -- the shape ZZMIList::Table::cross moves
   <Name>CrossRanges        the same, the Body's own draw split into two halves under two toggles
 
 None is a real mod: they cover the reading, not what a real author writes. `--list` writes the folders, one

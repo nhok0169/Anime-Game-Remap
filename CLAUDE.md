@@ -45,7 +45,10 @@ WuWa (2026-12-16)**: every WuWa builder row is a `<Source>List` (the shared `WWM
 pair's own steps), identical by file to the Python `Tools/Misc/Prototypes/<source>ListTarget.py` on all 72 real mods.
 `WWMIFixerConfig`, `WWMIParserConfig`, `makeWWMIFixer` / `makeWWMIParser`, `WWMITextureFacts`, `LynaeData`, the per-pair
 `*Fixer` / `*Parser` / `*Textures` files and `genWWMIAssetData.py` are GONE -- every older note below that names them is
-history. The WWMI data tables are kept by hand, and `WWMIFixer` / `WWMIParser` hold only WWMI's facts. See
+history. The WWMI data tables are kept by hand, and `WWMIFixer` / `WWMIParser` hold only WWMI's facts. **And ZZZ (2026-12-17)**:
+Miyabi -> MiyabiBlossom is `MiyabiList`, the shared `ZZMIList` over her `Table` (one fixer factory for every target
+component), identical by file to `Tools/Misc/Prototypes/miyabiList.py` on her 12 real and 8 synthetic mods;
+`ZZMIFixerConfig`, `makeZZMIFixer` / `makeZZMIParser`, `ZZMIModObjs` and `MiyabiFixer` / `MiyabiParser` are GONE. See
 [`RemapFixerShape.md`](AI%20Agent%20Help/Design/RemapFixerShape.md)'s "The swap and the retirement". **A `GraphVarApply`
 step whose value may be none returns `std::optional<std::optional<T>>`** (an outer `nullopt` files nothing, and the
 next step's read throws): it bit twice in the WuWa port.
@@ -74,6 +77,9 @@ fix fetches downloads from `master` at run time, so until then every download 40
 they name: `mods <IMP> only <mod> --from <folder>` swaps one in, and the previous one goes back
 where it came from. On WuWa, a frame dump with XXMI's WWMI call/debug logging on froze the game long
 enough for Unreal's watchdog to kill it, and turning that logging off is the maintainer's switch.
+**Agents share the machine through a scheduler (2026-12-22):** GameView refuses any command that touches the
+game or `Mods/` until you `task register`, `task acquire` and pass `--task <ID>` -- read Game View's "YOU SHARE THE
+MACHINE" first. For in-game remap work, also Creating Remaps' "AN EPOCH IS MANY TURNS".
 **No screenshot may show the player's game UID** (bottom right in both games). GameView cuts the
 bottom of every capture for that, and an image from anywhere else is cropped the same way before it
 is kept or shown. See [Game View](AI%20Agent%20Help/GameView/CLAUDE.md).
@@ -426,7 +432,7 @@ summary counters do not mean the same thing**, so compare hashed artifacts, neve
 counts.
 
 **Whatever your task is, read [Overview](AI%20Agent%20Help/Overview/CLAUDE.md)'s "Working a
-feature or bug request here: the habits that pay" first.** It is over a hundred short habits (144 as of 2026-12-17), none of
+feature or bug request here: the habits that pay" first.** It is over a hundred short habits (149 as of 2026-12-22), none of
 them about the domain, all of them about how *this* codebase fails --- and the failure mode it opens with
 is the one that has cost the most time by far: **code that runs, logs success, and does nothing.**
 "The run was clean" is never evidence here. It also covers the two test trees (grep both, or you

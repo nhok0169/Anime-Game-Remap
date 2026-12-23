@@ -135,10 +135,8 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/Changli/ChangliUpperShader.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp
-    src/data/IniFixData/Miyabi/MiyabiFixer.cpp
-    src/data/IniFixData/ZZMIFixer.cpp
-    src/data/IniParseData/ZZMIParser.cpp
-    src/data/IniParseData/Miyabi/MiyabiParser.cpp
+    src/data/IniFixData/Miyabi/MiyabiList.cpp
+    src/data/IniFixData/ZZMIList.cpp
     src/data/IniFixData/WWMIList.cpp
     src/data/IniFixData/Lynae/LynaeList.cpp
     src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp

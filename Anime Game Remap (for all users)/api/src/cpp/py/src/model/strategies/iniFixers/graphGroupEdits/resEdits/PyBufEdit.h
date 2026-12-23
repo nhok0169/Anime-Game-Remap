@@ -13,11 +13,14 @@
 #define AGRemapPyBind_PyBufEdit_H
 
 #include <string>
+#include <unordered_map>
 
 #include <pybind11/pybind11.h>
 
 #include "PyResEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/BufEdit.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/BufRestrideEdit.h"
+#include "AGRemapCore/model/iniresources/RemapFileResource.h"
 
 namespace py = pybind11;
 namespace AGRC = AGRemapCore;
@@ -37,6 +40,30 @@ class PyBufReplace: public PyResEditMixin<AGRC::BufReplace<std::string, std::str
         void buildResModel(const std::string &resType, const std::string &srcPath, const std::string &fixedPath,
                             const std::string &modName, const std::string &fileKey, Context &ctx) override;
 };
+
+/**
+ * @brief
+ @rst
+ The `pybind11`_-facing ``BufRestrideReplace`` -- names one of a mod's buffers by its kind and builds a
+ :class:`RemapBufRestrideResource` that writes it in another layout
+ @endrst
+ */
+class PyBufRestrideReplace: public PyResEditMixin<AGRC::BufRestrideReplace<std::string, std::string>> {
+    public:
+        PyBufRestrideReplace(py::object resModObj, std::string kind, const py::object &fromElements, const py::object &toElements,
+                             std::unordered_map<std::string, std::string> fillFrom, const py::object &resSubType);
+
+        py::object pySelf() const override;
+        void buildResModel(const std::string &resType, const std::string &srcPath, const std::string &fixedPath,
+                            const std::string &modName, const std::string &fileKey, Context &ctx) override;
+};
+
+// Their layouts are vectors of unique_ptr, which std::vector's copy constructor does not say: pybind11 would otherwise
+// instantiate a copy of each
+namespace pybind11::detail {
+    template <> struct is_copy_constructible<PyBufRestrideReplace>: std::false_type {};
+    template <> struct is_copy_constructible<AGRemapCore::RemapBufRestrideResource>: std::false_type {};
+}
 
 void initCppBufReplace(pybind11::module_ &m);
 

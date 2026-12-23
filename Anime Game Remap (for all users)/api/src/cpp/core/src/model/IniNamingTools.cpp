@@ -307,6 +307,16 @@ namespace AGRemapCore {
         return name + remapName;
     }
 
+    std::string IniNamingTools::getRunOrderName(const std::string& name, const std::string& fixed) {
+        const std::string prefix = IniKeywords::TextureOverride;
+        if (fixed.size() < name.size() || fixed.compare(0, name.size(), name) != 0
+                || name.compare(0, prefix.size(), prefix) != 0) {
+            return fixed;
+        }
+        return prefix + fixed.substr(name.size()) + name.substr(prefix.size());
+    }
+
+
     std::string IniNamingTools::getRemapFixName(const std::string& name, const std::string& modName) {
         return getModSuffixedName(name, IniKeywords::RemapFix, modName);
     }

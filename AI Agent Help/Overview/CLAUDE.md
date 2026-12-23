@@ -2422,6 +2422,34 @@ again. Say which installed mods the change reaches, and re-fix them only on the 
    `...NotFound` token.
 4. Then look in game, in every scene the change reaches (Game View).
 
+**145. A TEST THAT "NOBODY GAINS BY CHEATING" MUST BE RUN WITH THE RULE TAKEN OUT (2026-12-22).** GameView's scheduler
+charges game time to the agent, so that splitting a job into small tasks buys nothing. The first tests of that
+compared a splitter with an honest agent, and passed. They also passed on a scratch copy that charged time per TASK:
+in those scenarios splitting never paid, rule or no rule. The test that counts is a case where the cheat WORKS without
+the rule (three agents, tasks one second under the slice: a lasting half of the machine instead of a third). Copy the
+module to scratch, remove the one rule, and require the new test to fail there. Habit 34 is the same check for a bug
+fix. Here there is no broken build to run against, so you make one.
+
+**146. BEFORE EDITING A TOOL THAT RUNS FROM THIS CHECKOUT, CHECK THAT NO AGENT IS USING IT (2026-12-22).** The helper
+re-runs `Tools/GameView/main.py` from disk for every command, so a half-finished edit is live for everyone at once.
+`helper status` and the end of `~/.claude/gameview/helper.log` say whether anyone is there. If somebody is, edit a copy
+and install it when its tests pass. And a rule added to a shared tool binds only the checkouts that have it: worktrees
+carry their own copy, so say in the report that it has to be merged into them.
+
+**147. WHEN AGENTS COLLIDE OVER A TOOL, LIST EVERYTHING IT SHARES, NOT ONLY THE THING THEY FIGHT OVER (2026-12-22).** The
+request was about who holds the keyboard. The tool also shared one `state.json` (one agent's screenshot changed where
+another's click landed), one set of loaded mods, and "whichever game is running" as the default target. A lock on the
+keyboard alone would have left all three. Grep the tool for every file it writes and every default it guesses.
+
+**148. WHAT A `finally` UNDOES MUST BE DONE INSIDE ITS `try` (2026-12-22).** `dump --options` rewrote `d3dx.ini` and
+waited for a reload just BEFORE the `try` whose `finally` restores it. That was harmless until a command could be
+interrupted during that wait. When you make something interruptible, read every wait and ask what is changed at that
+moment and who puts it back.
+
+**149. TWO COMMANDS THAT WASTE MINUTES HERE (2026-12-22).** A repo-wide `git grep` ran past two minutes: name the
+folders (habit 125). And `py -3 -m unittest tests.test_x` fails with `No module named 'tests.test_x'` where some
+installed package also ships a `tests` folder: run it from inside the folder (`cd tests; py -3 -m unittest test_x`).
+
 ## "MAKE THIS FASTER": the recipe, and what it has cost to skip a step (2026-09-20)
 
 Four separate speed-ups landed in one day --- startup, the texture decode, the gamma pass, the mod

@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::Extra</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1a0d0917b26db376a34aa6a24d91554e90" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Extra::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Extra::name</qualifiedname>
+        <briefdescription>
+<para>its name in the download folder, after the source&apos;s </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="157" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1aff6f5c2d50c11b34578c7de9d791fa86" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::Extra::ib</definition>
+        <argsstring></argsstring>
+        <name>ib</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Extra::ib</qualifiedname>
+        <briefdescription>
+<para>the ib the game draws it with: the hash a mod skips it by </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="158" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1abbd95bfd96deae54e75e01ed92949075" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::ZZMIList::Extra::vertices</definition>
+        <argsstring></argsstring>
+        <name>vertices</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Extra::vertices</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>its vertex count </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="159" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1a61f73c7db85fb273c8df51e2022cc97d" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::ZZMIList::Extra::indices</definition>
+        <argsstring></argsstring>
+        <name>indices</name>
+        <qualifiedname>AGRemapCore::ZZMIList::Extra::indices</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+<para>its index count </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="160" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An object the source&apos;s game draws for its own outfit only, which the target never draws. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="156" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="156" bodyend="161"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1aff6f5c2d50c11b34578c7de9d791fa86" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Extra</scope><name>ib</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1a61f73c7db85fb273c8df51e2022cc97d" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Extra</scope><name>indices</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1a0d0917b26db376a34aa6a24d91554e90" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Extra</scope><name>name</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_extra_1abbd95bfd96deae54e75e01ed92949075" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::Extra</scope><name>vertices</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

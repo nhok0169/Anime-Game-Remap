@@ -289,8 +289,8 @@ namespace AGRemapCore {
              * @brief
              @rst
              ``Miyabi -> MiyabiBlossom`` at game version ``3.2``, onto the skin's ``Dress``: Miyabi's
-             ``Body`` (her outfit), built by :cpp:func:`makeZZMIFixer`. See
-             ``data/IniFixData/Miyabi/MiyabiFixer.cpp``
+             ``Body`` (her outfit), the shared :cpp:class:`ZZMIList` over her table. See
+             ``data/IniFixData/Miyabi/MiyabiList.cpp``
              @endrst
              */
             static IniFixBuilder::Factory miyabiBlossomDress3_2();

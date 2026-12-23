@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::ZZMIList::GameTexture</compoundname>
+    <includes refid="_z_z_m_i_list_8h" local="no">ZZMIList.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture_1ab7e293be2ad02f8a2bb42027aad859d8" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::GameTexture::role</definition>
+        <argsstring></argsstring>
+        <name>role</name>
+        <qualifiedname>AGRemapCore::ZZMIList::GameTexture::role</qualifiedname>
+        <briefdescription>
+<para>its role, eg. <computeroutput>matcap</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="186" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture_1aaaf9cf923f9e0f460f45d3298e8ee28d" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::ZZMIList::GameTexture::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>AGRemapCore::ZZMIList::GameTexture::reg</qualifiedname>
+        <briefdescription>
+<para>the register her shaders read it at, eg. <computeroutput>ps-t7</computeroutput> </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="187" column="29" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="187" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+A game texture of the source&apos;s that every draw of hers reads and that the target&apos;s draws read their own of (her
+matcap): bound at its register in each drawn copy of a component, from her download ``&lt;source&gt;&lt;Role&gt;.dds`` in the
+extras&apos; version folder
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="185" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="185" bodyend="188"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture_1aaaf9cf923f9e0f460f45d3298e8ee28d" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::GameTexture</scope><name>reg</name></member>
+      <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_game_texture_1ab7e293be2ad02f8a2bb42027aad859d8" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::GameTexture</scope><name>role</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

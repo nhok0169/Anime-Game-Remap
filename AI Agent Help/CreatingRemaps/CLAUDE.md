@@ -2027,6 +2027,32 @@ What the order is for:
 
 <br>
 
+## AN EPOCH IS MANY TURNS: remap work while other agents remap too (2026-12-22)
+
+Several remaps now run at once on one machine, and GameView's scheduler shares it out: about 10 minutes at a time, then
+somebody else's turn ([Game View](../GameView/CLAUDE.md)'s "YOU SHARE THE MACHINE" has the commands). An in-game step
+(6, 7b, 10, 11b) therefore has to survive being interrupted between any two commands. What that changes for a remap:
+
+- **Do everything that is not the game off-turn.** Fixing the mods, THE PRE-FLIGHT, the static A/B, cropping, measuring and
+  writing the report need no turn. Fix copies in a staging folder on the importer's drive, not in `Mods/`, where
+  another agent's `mods only` can move them while the fix runs. Acquire only when the mods are ready to load.
+- **The unit of work is ONE COMPARISON, not one mod and not one epoch.** Original and remap at the same angle, pose and
+  toggle state belong in the same turn, as one `do`. A switch keeps your loaded mods, but not the card, camera, pose
+  or toggles, so a pair whose halves come from two turns is not the same frame and can show a fault that is not there.
+- **Keep a checklist in a file** (mod, variant, angle, scene, shot), ticked as each shot is saved. After a `CUT`, redo the
+  unticked unit from the start: `reload`, card, angle, toggles, then the shot.
+- **Set toggles by value, never by key presses counted from memory** (the `global persist` rewrite in "THE IN-GAME AUDIT").
+  Between two of your turns another agent may have driven the same game.
+- **A timed series or a full frame dump gets `--estimate`** of its own, up to 25 minutes. An epoch does not fit in one, and
+  is a normal task.
+- **Plan epochs in wall-clock time with the queue in mind** (`task list`): with one other agent waiting, the same epoch
+  takes about twice as long. That is another reason to batch fixes, and to run the checks that need no game first.
+
+These rules come from how the scheduler works and from earlier epochs. No epoch has been run through it yet, so
+correct this section after the first one.
+
+<br>
+
 ## THE CODE REVIEW EPOCHS: step 12, a review agent until one finds nothing (the maintainer's rule, 2026-12-17)
 
 **What it is for.** The 2026 refactor exists to bring back the 4.x API's SIMPLICITY and TRANSPARENCY: a fix is a short
@@ -2117,7 +2143,8 @@ the API fix on all the mods"): testing the compiled fix on every mod in game IS 
 
 1. **Spin up a GAME SUBAGENT** (the Agent tool) whose only job is what the maintainer does at the final check. One
    game, one driver: while it runs, the remap agent does not touch the game, `WWMI/Mods` / `GIMI/Mods`, or
-   `d3dx.ini`. Hand it: the mod folder, the list of test mods and where each lives, [Game View](../GameView/CLAUDE.md)
+   `d3dx.ini`. Close your own GameView task first (`task done`); the subagent registers its own, under its own
+   `--agent` name ("AN EPOCH IS MANY TURNS" below). Hand it: the mod folder, the list of test mods and where each lives, [Game View](../GameView/CLAUDE.md)
    (it reads that first), the rules (never click anything that spends or sends, never press Enter in the
    overworld, never show the UID, move anything out of `ShaderFixes` at once, restore every mod and config it
    moved), and how to select each outfit card (selecting a card only previews it; never "Wear Outfit").
@@ -2148,7 +2175,7 @@ the API fix on all the mods"): testing the compiled fix on every mod in game IS 
    the worn outfit as the epoch expects them.
    **Fix EVERY issue an epoch flags before the next one, not the headline ones** (the maintainer, 2026-10-14). An
    epoch is EXPENSIVE: on LynaePeppermint a game agent took 3-4 hours (up to ~8) to verify ~20 mods, during which
-   nothing else can use the game -- and each item left for "the next epoch to re-measure" buys another one. On
+   every other agent gets the game only in turns -- and each item left for "the next epoch to re-measure" buys another one. On
    LynaePeppermint epochs 2-4 each carried 8-10 small items forward (a tint, a frosting, a pale ornament) while
    the big ones were chased, and two of those "small residuals" turned out to have one real cause (the reverse
    upper body drawn by the target's shader: a flat bikini, a pale starfish and seam lines on bare skin, gone

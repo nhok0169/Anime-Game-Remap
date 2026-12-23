@@ -167,7 +167,7 @@ namespace AGRemapCore {
                 {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph)}, ChangliNymphList::parser()},
 
                 // ===== Miyabi (2026-10-27), the first ZZZ character =====
-                // Built by makeZZMIParser from data/IniFixData/Miyabi/MiyabiFixer.cpp's config.
+                // The shared ZZMIList over her table (data/IniFixData/Miyabi/MiyabiList.cpp).
                 {{"3.2", ModTypeIdTools::getName(ModTypeId::Miyabi)}, IniParseBuilderFuncs::miyabi3_2()},
 
                 // ===== Jinhsi and JinhsiBlossom (2026-10-27) =====

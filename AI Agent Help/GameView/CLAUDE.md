@@ -630,8 +630,13 @@ This is the maintainer's real account, and the tool presses real keys.
   between your rounds (one interrupted a Lynae epoch to collect an echo). Before driving the game
   after a pause, ask. If a screenshot shows a scene your script did not put there, stop and ask. Never
   fight them for focus.
-- **"Application Hang Detected": click nothing, and ask.** It is Unreal's watchdog. Either button can
-  end the session and lose state that only the maintainer can judge.
+- **"Application Hang Detected" on WuWa: press OK, then look (the maintainer, 2026-12-23).** It is Unreal's
+  watchdog, and it comes up while a mod reload stalls the game. It used to be "click nothing, and ask"; the maintainer
+  found the game carried on each time they pressed OK. It is a window of its own, so a capture of the game may not show
+  it: `main.py windows` lists it, and `--window "Application Hang Detected"` captures and clicks it. Look at the dialog
+  first and press only its OK, then take one screenshot of the game before any other input. **If the game crashed or
+  closed, stop and tell the maintainer.** This covers that one dialog: one that looks different or has no OK, and any
+  other dialog you did not expect, is still "click nothing, and ask".
 - **Stopping a script does not stop what it started.** `TaskStop` on a wrapper leaves its child
   `compare` / `shot` / `main.py` processes running, and they keep moving mods and pressing keys. Kill them by
   command line, then check `Mods` and the persisted `.ini` lines before the next run.

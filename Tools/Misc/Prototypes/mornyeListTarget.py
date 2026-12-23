@@ -27,6 +27,7 @@ R, W, WS = FRB.WWMIParser, FRB.WWMIFixer, FRB.WWMISections
 named = FRB.BaseIniGraphGroupEdit.named      # a step's name, the compiled list's
 ROWS, DECLARED, THIS, LINKED, OVERRIDES, ALL = FRB.IniParseRows.Objs, FRB.IniParseRows.Declared, "this", "linked", "overrides", "all"
 LINKED_SECTIONS = "linkedSections"
+LINKED_THIS = "linkedThis"
 TEXTURE = FRB.IniGraphModObjKeywords.Texture
 VERTEX_COUNT = K.Global + " " + K.WWMIMeshVertexCount
 
@@ -173,6 +174,12 @@ def makeParser(iniFile, modTypeId):
         path = usableFile(iniFile, resource)
         return path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
 
+    def playedRole(this, c, role, resource):
+        """the role a file plays on component 'c' at the register of 'role': that one, unless the mod's own overrides name the
+        file for one other role of the component (a line written for an older layout of her registers)"""
+        named = {ro for d, ro in ROLES if d == c and any(iniFile.resourceNamed(r.value) == resource for r in C.rowsOf(this, (TEXTURE, ro), K.This))}
+        return named.pop() if len(named) == 1 else role
+
     parser = R(iniFile, modObjs = classifier.objects, objTargetFuncs = [classifier], disjointModObjs = False, modTypeId = modTypeId,
                keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount}, commandEdits = [
         # ---- what the mod writes: each resource's declaration (its vertex count, and [Present]'s reset); every override's hash,
@@ -186,6 +193,7 @@ def makeParser(iniFile, modTypeId):
         named("collect", C({(0, *obj): lambda key: True for obj in SOURCE_OBJS}, into = ROWS, withConditions = True)),
         named("collect", C({(0, *obj): lambda key: True for obj in SOURCE_OBJS}, into = LINKED, linked = True, withConditions = True)),
         named("collect", C({(0, TEXTURE, role): [K.Hash, K.MatchPriority, K.This] for role in ROLE_NAMES}, into = THIS, withConditions = True)),
+        named("collect", C({(0, TEXTURE, role): [K.Hash, K.This] for role in ROLE_NAMES}, into = LINKED_THIS, linked = True, withConditions = True)),
         *[step for n, linkedIni in enumerate(iniFile.linkedInis()) for step in [
             named("linkedSections", FRB.GraphCreate((0, "linkedGlobal", str(n)), z3 = z3, sectionsOf = lambda group, linkedIni = linkedIni:
                   list(linkedIni.getIfTemplates().values()) if group == 0 else [])),
@@ -264,11 +272,14 @@ def makeParser(iniFile, modTypeId):
         #   .ini binds at a register of the role, showing at its start
         FRB.GraphVarApply([], lambda: {linkedIni.file: parser.parseData.startingValues(LINKED_SECTIONS + str(n), z3)
                                        for n, linkedIni in enumerate(iniFile.linkedInis())}, "linkedStart"),
-        FRB.GraphVarApply([LINKED, "linkedStart", "sourceRegs"], lambda rows, start, regsOf: dict(reversed([((c, role), os.path.relpath(path, iniFile.folder))
+        FRB.GraphVarApply([LINKED, LINKED_THIS, "linkedStart", "sourceRegs"], lambda rows, this, start, regsOf: dict(reversed([*[((c, role), os.path.relpath(path, iniFile.folder))
             for c, regs in regsOf.items() for reg, role in regs.items() if (c, role) in ROLES
             for row in C.rowsOf(rows, ("", c), reg) if row.iniFile is not None for path in [usableFile(row.iniFile, row.value)]
             if path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
-            and C.anyUnder([row], start.get(row.iniFile.file), z3)])), "linkedFiles"),
+            and C.anyUnder([row], start.get(row.iniFile.file), z3)], *[((c, role), os.path.relpath(path, iniFile.folder))
+            for c, role in ROLES for row in C.rowsOf(this, (TEXTURE, role), K.This) if row.iniFile is not None for path in [usableFile(row.iniFile, row.value)]
+            if path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
+            and C.anyUnder([row], start.get(row.iniFile.file), z3)]])), "linkedFiles"),
         #   identified: a file that IS one of her game textures by its pixels -- of a texture override of a hash none of her roles
         #   is, or a .dds the mod declares and no line names: (that texture's role, the resource, its condition)
         FRB.GraphVarApply([OVERRIDES, THIS, ALL], lambda rows, this, everything: [(key[1], resource, condition) for resource, condition in
@@ -285,10 +296,17 @@ def makeParser(iniFile, modTypeId):
             for stage, tag in passTags[c] or [(K.WWMIObjectDetected, "1")]]))
             for r in (sorted(C.rowsOf(this, (TEXTURE, role), K.This),
                 key = lambda r: (-S.hashes.age(SOURCE, next((h.value.strip() for h in C.rowsOf(this, (TEXTURE, role), K.Hash) if h.section == r.section), "")),
-                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if any(t.value.strip().lower().startswith(K.TexRegPrefix) for t in C.rowsOf(rows, ("", c), K.CheckTextureOverride)) else []) + C.rowsOf(rows, ("", c), [reg for reg, ro in regsOf[c].items() if ro == role])
+                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if any(t.value.strip().lower().startswith(K.TexRegPrefix) for t in C.rowsOf(rows, ("", c), K.CheckTextureOverride)) else []) + [r for r in C.rowsOf(rows, ("", c), list(regsOf[c]))
+                 if playedRole(this, c, regsOf[c].get(r.key.strip().lower(), regsOf[c].get(r.key.strip())), iniFile.resourceNamed(r.value)) == role]
             for resource in [iniFile.resourceNamed(r.value)] if usable(role, resource)]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role and usable(role, resource)]
             or ([C.Row.conditioned(REF_NAME[role], None)] if (c, role) in linked else []) for c, role in ROLES}, "bindings"),
+        #   strayLines: per (component, register), the files its own lines bind there that the fix's list does not: a file that
+        #   plays another role, and a flat mask
+        FRB.GraphVarApply([ROWS, THIS, "sourceRegs"], lambda rows, this, regsOf: {(c, reg): {r.value.strip() for r in C.rowsOf(rows, ("", c), reg)
+            for resource in [iniFile.resourceNamed(r.value)] if usableFile(iniFile, resource) is not None
+            and (playedRole(this, c, role, resource) != role or not usable(role, resource))}
+            for c in SLOTS for reg, role in regsOf[c].items() if reg.lower().startswith(K.TexRegPrefix)}, "strayLines"),
         #   flatLeft: no role of hers is left to the game for a flat file
         FRB.GraphVarApply([], lambda: set(), "flatLeft"),
         *[named("linkedFiles", FRB.GraphCreate((0, "ref", role), z3 = z3, sectionsOf = lambda group, role = role: [
@@ -653,8 +671,9 @@ def makeFixer(parser, toModName, modTypeId):
             FRB.RegRemove(UNDO),
             FRB.RegPartEdit(FRB.RegRemove([*[(reg, None) for reg in FRB.RabbitFX.TextureKeys], (K.Run, FRB.RegRemove.valueStartsWith(K.RabbitFXSetTexturesPath.lower()))]),
                             lambda section: True),
+            FRB.RegRemove([(reg, lambda ind, value, stray = stray: value.strip() in stray) for (c2, reg), stray in found["strayLines"].items() if c2 == c and stray]),
             FRB.RegRemove([(reg, None) for reg in found["texKeys"][c] if reg not in MOVE[c]
-                           and (reg in found["sourceRegs"][c] or any(c2 == c and r == reg for c2, _, r, _ in found["lines"]))]),
+                           and (reg in found["sourceRegs"][c] or S.getTextureRole(c, reg.lower(), found["modVersion"]) is not None or any(c2 == c and r == reg for c2, _, r, _ in found["lines"]))]),
             FRB.RegRemap({reg: [to] for reg, to in MOVE[c].items()})] for c in SLOTS}], everyGroup = True)),
         named("slotValues", FRB.GraphGroupEdit([{TARGET_OBJ[c]: [FRB.RegNewVals({key: str(table.get([TARGET, "", SLOTS[c]], TO)) for key, table in
             [(K.MatchFirstIndex, T.indices), (K.MatchIndexCount, T.indexCounts), (K.WWMIVgOffset, T.vgOffsets), (K.WWMIVgCount, T.vgCounts)]})]

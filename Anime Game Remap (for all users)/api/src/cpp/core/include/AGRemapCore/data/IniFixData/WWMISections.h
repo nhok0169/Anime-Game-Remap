@@ -88,6 +88,13 @@ namespace AGRemapCore {
                 bool currentPoseInCb3Only = false;
 
                 /**
+                 * @brief Whether `vs-cb3` takes the previous pose only on a draw that reads bones there. A see-through pass reads
+                 * its camera from `vs-cb3`, and bones bound over it move the whole draw off the screen; otherwise it is bound on
+                 * every draw
+                 */
+                bool extraPoseWhereMarked = false;
+
+                /**
                  * @brief The blend remap's bone count, for the remap
                  */
                 std::size_t blendRemapBones = 0;

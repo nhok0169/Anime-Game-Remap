@@ -64,6 +64,10 @@ Each builder fills a fixed template with the values it is given. Every name goes
                        ":class:`bool`: Whether the remap runs once a frame from a latch elsewhere; otherwise each merge list runs it first")
         .def_readwrite("currentPoseInCb3Only", &Sections::Skeleton::currentPoseInCb3Only,
                        ":class:`bool`: Whether a draw with its current pose in ``vs-cb3`` alone merges into the MAIN skeleton")
+        .def_readwrite("extraPoseWhereMarked", &Sections::Skeleton::extraPoseWhereMarked,
+                       ":class:`bool`: Whether ``vs-cb3`` takes the previous pose only on a draw that reads bones there. A see-through "
+                       "pass reads its camera from ``vs-cb3``, and bones bound over it move the whole draw off the screen; otherwise "
+                       "it is bound on every draw")
         .def_readwrite("blendRemapBones", &Sections::Skeleton::blendRemapBones,
                        ":class:`int`: The blend remap's bone count, for the remap")
         .def_readwrite("blendRemapTables", &Sections::Skeleton::blendRemapTables,

@@ -327,7 +327,9 @@ def makeFixer(parser, toModName, modTypeId):
     TABLES = FRB.WWMIBlend.remapTables(iniFile.resourcePath(K.WWMIBlendBuffer), VERTEX_VG or "", POSITION, ROW, INDEX, {n: draws for n, draws in DRAWS.items() if draws},
                                        LEGACY) if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION and INDEX else {}
     TABLE = {c: list(TABLES).index(NUMBER[c]) if NUMBER[c] in TABLES else 0 for c in SLOTS}
+    # her see-through passes: the depth ones read the current pose from cb3 alone, the coloured ones their camera
     SKELETON = WS.Skeleton(name = lambda name: N.getRemapFixName(name, TARGET), cb4Hash = T.hashes.get([TARGET, "cb4"], TO),
+        currentPoseInCb3Only = True, extraPoseWhereMarked = True,
         mergedSkeletonSlots = FRB.WWMIFixer.mergedSkeletonSlotsFor(T.getMergedBoneCount(FRB.WWMINames.SlotPrefix, TO)), remapped = True,
         latched = found["resets"], blendRemapBones = len(set(ROW.remap.values())), blendRemapTables = [len(bones) for bones in TABLES.values()],
         blendRemapForward = N.getRemapFixName(K.WWMIBlendRemapForwardBuffer, TARGET),

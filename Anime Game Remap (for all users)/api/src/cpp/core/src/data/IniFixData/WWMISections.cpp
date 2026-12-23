@@ -294,7 +294,12 @@ namespace AGRemapCore {
             // motion vectors; both clear the smear in game, and this one does not flatten
             // the character's motion blur to zero. On a pass that does carry the marker the
             // guarded block above has already bound the same resource, so this is a no-op.
-            if (skeleton.currentPoseInCb3Only) {
+            //
+            // NOT on a target with a see-through pass (extraPoseWhereMarked): such a pass keeps
+            // its CAMERA in cb3, unmarked, and bones over it draw nothing (Mornye's legs).
+            if (skeleton.extraPoseWhereMarked) {
+                // the guarded block above has bound it
+            } else if (skeleton.currentPoseInCb3Only) {
                 mergeList.open(Cb3Only + " == 0")
                          .key(IniKeywords::WWMIExtraBoneDataCb, skeleton.remapped ? extraRemapped : extra)
                          .close();

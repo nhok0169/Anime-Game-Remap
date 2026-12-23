@@ -95,7 +95,53 @@ colours** -- then "did it switch" is a colour, not a statistic.
    uses) and `analyse_frame` (F8, the dump) only work while it is **1**. WWMI ships `2`
    (soft-off); `dump` toggles it for itself, and `toggle` does it by hand.
 
+4. **Get a turn.** Other agents share this machine, so every command below that touches the game or
+   the loaded mods is refused without one. See the next section.
+
+## YOU SHARE THE MACHINE: REGISTER A TASK AND TAKE TURNS (2026-12-22)
+
+Several agents run remaps at once, on the same game or different ones, and there is one keyboard, one
+cursor and one foreground window. A scheduler decides who has them. The rules and settings are in
+[the tool's README](../../Tools/GameView/README.md) ("Taking turns"). What to do:
+
+```bash
+py -3 main.py task register --agent <you> --game WWMI --about "Lynae5 on the skin, studio angles"   # -> T7
+py -3 main.py task acquire T7           # exit 75 = not yet: run it again (your place is kept)
+py -3 main.py --task T7 <command>       # every command in this guide that touches the game or Mods
+py -3 main.py task done T7
+```
+
+- **Prepare before you acquire, and look at the results after `done`.** Fix the mods, write the `do`
+  sequence and choose the crops first. Reading images, `crop`, `pair` and `log` need no turn. After 3
+  minutes without a command, the turn goes to whoever is waiting.
+- **You get 10 minutes, then you are switched out if somebody is waiting.** Every command prints the
+  time left. Work in units that fit: one mod loaded, reloaded and shot. If the next unit does not fit,
+  `task yield`.
+- **A job that would be ruined by a switch gets `--estimate`** (at most 25 minutes): a full frame dump,
+  or a timed series that must share one camera. Estimate the whole task honestly. A task that runs past
+  the limit is cut at 27 minutes, and its agent then loses the right to estimate for a while. Do not add
+  an estimate just to get a longer turn: `schedule.log` keeps the time used next to the estimate.
+- **Splitting work into small tasks is welcome, and buys no extra time.** Each `done` is a clean place
+  to switch. Time is charged to your `--agent` name, so keep the SAME name for all your tasks. A game
+  subagent takes its own name, and registers its own task.
+- **Leave `--priority` alone** unless the maintainer gave you one.
+- **After every `acquire`, read what it printed.** If somebody else had the machine, the game may be on
+  another screen, with another character and other toggles. Take a screenshot before any input, and
+  `reload` if it says it put your mods back. The same goes for exit code 75 with `CUT`: that command did
+  not finish.
+- **While you wait, another agent may move your mod out of `Mods/`** (it comes back with your turn). Run
+  a fix on a mod only during your turn, or on a copy outside `Mods/`.
+- **"Is the game free" is not "may I use it".** The scheduler shares the machine between agents. The
+  maintainer is not in the queue, so the rule about asking before you drive the game still stands.
+- A script that calls `main.py` itself (`cardSeries.py`, `wwmiOrbit.py`) works unchanged with
+  `AGREMAP_GAMEVIEW_TASK=T7` in its environment.
+- **`needs a turn` never appears, or `unrecognized arguments: --task`:** that checkout, or the one the helper
+  was started from, predates the scheduler. Merge it in, and ask for the helper to be restarted from
+  the updated checkout.
+
 ## The loop, per mod under test
+
+(With `--task <ID>` on each command that touches the game or `Mods/`.)
 
 ```bash
 py -3 main.py mods GIMI only CitlaliWhisper5          # park everything else; libraries stay

@@ -479,6 +479,13 @@ Its usage lives in [Game View](../GameView/CLAUDE.md); what matters when CHANGIN
   window: a 20-line Tk window that logs its key and mouse events (see the README's verification
   notes) proves a change before it touches the game. Then prove it against the game, since UIPI and
   raw input only show up there.
+- **Agents take turns through `GameView/scheduler.py`** (2026-12-22). A new command that touches the game or
+  `Mods/` goes in `INTERACTIVE` / `_needsTurn`, and it waits with `clock.sleep`, never `time.sleep`: a
+  sleep is where a command can be cut, and whatever it changed must be put back in a `finally` that
+  already covers that sleep. The rules are a pure state machine on an injected clock. A change to them needs
+  a test that FAILS without it: two of the first splitting tests passed against a scheduler that
+  charged time per task. Run the tests with
+  `py -3 -m unittest discover -s tests` from `Tools/GameView`.
 - **The helper re-runs `main.py` in a fresh child per request**, so an edit takes effect without
   restarting it. A change to `helper.py` itself does need a `helper stop` + `helper start`, and the
   start needs the user's UAC click.

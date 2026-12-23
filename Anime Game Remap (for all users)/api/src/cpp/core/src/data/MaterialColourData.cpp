@@ -35,7 +35,6 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component6", "stockingSnow.none"}, MaterialColours::valueOf(Colour(18, 18, 18, 255))},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component2", "faceMask.skin"}, MaterialColours::valueOf(Colour(255, 0, 129, 255))},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component2", "faceMask.cloth"}, MaterialColours::valueOf(Colour(255, 0, 129, 0))},
-        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperGlow.none"}, MaterialColours::valueOf(Colour(0, 0, 0, 0))},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component2", "faceMask.skin"}, MaterialColours::valueOf(Colour(255, 26, 0, 255))},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component2", "faceMask.cloth"}, MaterialColours::valueOf(Colour(0, 77, 0, 255))},
     };

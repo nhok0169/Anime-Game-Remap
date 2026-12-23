@@ -2852,6 +2852,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "upperDiffuse"}, "e1ee87e6"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "matcap"}, "4bee4070"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "upperFur"}, "2a41ff4b"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "sheerNoise"}, "308e6e5e"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "lowerDetail"}, "ab5b6718"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "lowerMask"}, "c814f835"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "lowerCells"}, "29fbcb4d"},

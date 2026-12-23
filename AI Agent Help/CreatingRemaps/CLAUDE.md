@@ -7723,6 +7723,27 @@ Found by a read-only review of the two prototypes, after every mod had looked ri
 * **A `RegRemove` check takes `(index, value)`.** One taking only the value fails when a line first matches it, not before:
   `chisaParfaitListTarget.py`'s `flatLines` step still has that form.
 
+### FUR MADE OF LOOSE CARDS NEEDS THE SOURCE'S OWN SHADER, ON THREE COUNTS (MornyePlush -> Mornye, 2026-12-23)
+
+On Mornye, Plush Dream's hat, cuffs and boots were flat tiles with gaps, and her gold halo, earrings and tie were dull. Her fur is
+separate little cards of geometry, which only her own pixel shader cuts into strands (`upperFur`, `lowerCloud`). Her body, boots
+and gloves are drawn with her own shaders now (`main.gameShader`), and each of these was needed as well:
+
+1. **Two-sided.** Her frames share no rasterizer state with Mornye's body slot, which culls back faces, so half the cards were
+   missing: `main.cull = none`.
+2. **The OUTLINE pass drew the cards' square edges.** Her outline shader skips a vertex whose COLOUR has an alpha under a third.
+   Mornye's vertex shader passes no vertex colour on, so the fix writes that alpha in a texture coordinate nothing else reads (the
+   first value of the fourth UV set, on those parts only) and draws a copy of Mornye's outline shader that tests it
+   (`other.gameShader`). Reading the code map instead worked on the game's own model and failed on a real mod, whose repacked atlas
+   carries other codes on its hat.
+3. **An input the target's vertex shader does not give** (`COLOR0` here) comes out of the copied shader's inputs, and every later one
+   moves up. `SV_Position` then needs `linear noperspective centroid`, or `fxc` stops with X8000. The samplers sit at other
+   registers too: match them by their handle in two dumps of ONE session, never by number.
+
+**Working on such a shader in game:** 3DMigoto compiles it after the reload, which took over 9 s; wait about 17 s after F10, or the
+picture is of the state before. And `AGREMAP_DOWNLOAD_FOLDER` takes a `file:///` URL: given a plain path, every download fails, the run
+goes on, and the fault looks like the shader's.
+
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 
 Reported on ChisaParfait1 after the geometry was fixed: "a second body like a shadow, very close to

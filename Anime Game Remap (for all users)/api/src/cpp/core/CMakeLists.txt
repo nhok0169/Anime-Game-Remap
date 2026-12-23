@@ -153,6 +153,9 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp
     src/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.cpp
     src/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.cpp
+    src/data/IniFixData/MornyePlush/MornyePlushLowerShader40.cpp
+    src/data/IniFixData/MornyePlush/MornyePlushOutlineShader40.cpp
+    src/data/IniFixData/MornyePlush/MornyePlushUpperShader40.cpp
     src/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphList.cpp
     src/data/IniFixData/Chisa/ChisaList.cpp

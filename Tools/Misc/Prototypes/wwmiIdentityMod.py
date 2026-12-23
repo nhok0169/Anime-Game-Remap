@@ -568,7 +568,7 @@ def main():
     print(f"  blend: {weightsPerVertex} bones a vertex ({blendStride} B), highest merged bone {int(boneIds.max())}; "
           + (f"blend remaps for components {', '.join(f'{i} (remap {r}, {n} bones)' for i, r, n in remaps)}" if remaps else "no blend remap needed"))
     keys = [k for k, c in enumerate(counts) if c]
-    print(f"  shape keys: {len(keys)} keys ({keys[0]}-{keys[-1]}), {shapeKeyCount} (key, vertex) entries; first offsets {offsets[:4].tolist()} sum {checksum} "
+    print(f"  shape keys: {len(keys)} keys ({f'{keys[0]}-{keys[-1]}' if keys else 'none'}), {shapeKeyCount} (key, vertex) entries; first offsets {offsets[:4].tolist()} sum {checksum} "
           f"vs Metadata checksum {sk.get('checksum')} ({'OK' if checksum == sk.get('checksum') else 'MISMATCH'}); dispatch_y {dispatchY} vs {sk.get('dispatch_y')} "
           f"({'OK' if dispatchY == sk.get('dispatch_y') else 'MISMATCH'}); entries vs Metadata {sk.get('vertex_count')}")
     print(f"  textures: {len(textures)}" + ("" if textures else " (none)"))

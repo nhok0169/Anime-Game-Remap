@@ -201,5 +201,31 @@ Chisa, ChisaParfait) binds:
 | | `d3f918c9` | the eye pass's (`e04f4df8`) `ps-t1` |
 | | `05c4ee5b` | a small `ps-t1` map of the `021a95ef` pass |
 
+**`Mornye/4_0` and `MornyePlush/4_0` (2026-12-23)** come from frame dumps at WuWa 4.0 with LOD bias `2` and no Mornye mod
+installed: WWMI-Assets has neither. The account owns neither, so the base outfit was dumped from Gallery -> Crossing Stars
+(`FrameAnalysis-Full40Mornye-2026-12-23-044051`) and Plush Dream from its Outfit Store preview
+(`FrameAnalysis-Full40MornyePlush-2026-12-23-044358`). `wwmiExtractDump.py --only <vb0>` dropped the draws that bind the scene's
+`cb4` (`4785ce09`), and `wwmiCheckDownload.py` finds `Position`, `Vector`, `Color`, `Texcoord` and `Index` among the slots the draws
+bound, 0 unexplained.
+
+| character | `vb0` | `ib` | components | merged skeleton | blend remap | weights |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Mornye` | `691e4f5f` (`vb1=7aabe134`, `vb2=c1367cb8`, `vb3=d4fada68`) | `a88c9399` | 8, 65538 vertices | 501 slots, highest bone 484 | components 3, 4, 5, 7 | 8 (16-byte `Blend.buf`) |
+| `MornyePlush` | `ba8bd56f` (`vb1=53530fca`, `vb2=4c5c6c5a`, `vb3=3a9e065d`) | `50ac93ef` | 8, 103307 vertices | 431 slots, highest bone 428 | components 4, 5, 6 | 8 (16-byte `Blend.buf`) |
+
+Both bind skeleton `cb4` `f02baf77`, and both shape-key checksums match `Metadata.json` (3389 and 2161; `shapekey_offsets`
+`fd462f84` / `de81638d`, `shapekey_scale` `fbbbfeab` / `21678d01`).
+
+The textures (40 and 45) are under the live hashes the game binds at LOD bias `2`. The extractor wrote 25 and 28 of them; the other
+15 and 17 are ones its 256 KB floor or 3DMigoto's `.jpg` previews left out (the `R8_UNORM` detail / code maps, ramps, subsurface
+lookups and small eye and face maps), each a byte copy of the `.dds` in a second pair of dumps with
+`analyse_options = dump_tex dds` (`FrameAnalysis-TexDDS40MornyePlush-2026-12-23-044659`, `FrameAnalysis-TexDDS40Mornye-2026-12-23-044915`).
+All 85 are byte-identical to the second dump's. Left out on purpose, though the draws bind them:
+
+* textures both outfits bind alike and other characters bind too: `308e6e5e`, `30bf03f4`, `3e171584`, `4e25834d`, `552762e7`,
+  `7a9915c5`, `99527ecc`, `3b7bb80a`;
+* the frame's own targets, whose contents change within a dump or between two: `7a11ab4c`, `8cf41b68`, `a1332656`, and the depth buffer
+  `2c25c841`. The extractor does write that last one as a texture, so `TextureUsage.json` lists it and a `--check` reports it.
+
 Not yet wired into a parser: `DownloadTools::urlPath` composes `GI/<char>/<version>/...` and needs
 a game folder before a WuWa fixer can fetch these (2026-09-19).

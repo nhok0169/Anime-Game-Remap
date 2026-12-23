@@ -78,11 +78,14 @@ CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none")}
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both skins
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
 
-# the texture edits: her role -> the edit's name in the file it writes. Her face mask is packed the skin's way; her upper body's
-# code map is numbered the skin's way (her cloth is the skin's fur); and her diffuses' alpha is capped: past her normal band it
-# glows on the skin, where Mornye's own shaders glow only where her glow map says so
-EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "upperDiffuse": "AlphaClamp", "veilDiffuse": "AlphaClamp", "propsDiffuse": "AlphaClamp"}
+# the texture edits: her role -> the edit's name, which its file carries (one file of a mod can play two roles that are edited
+# differently). Her face mask is packed the skin's way; her upper body's code map is numbered the skin's way (her cloth is the skin's
+# fur), and so is her coat's (her plain cloth is the skin's leather); her diffuses' alpha is capped, since past her normal band it
+# glows on the skin, where Mornye's own shaders glow only where her glow map says so; and her coat's glow map (her crystals, the line
+# down each stocking) is dimmed, since the skin's coat shader draws it many times brighter
+EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "lowerDetail": "CoatCodes", "lowerGlow": "GlowDim", "upperDiffuse": "AlphaClamp", "veilDiffuse": "AlphaClamp", "propsDiffuse": "AlphaClamp"}
 ALPHA_MAX = 111     # the top of the band both characters' body diffuses fill -- NO TABLE YET
+GLOW_SCALE = 0.06   # measured in game against her own card -- NO TABLE YET
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
 INFLUENCES = 8
@@ -480,9 +483,17 @@ def makeFixer(parser, toModName, modTypeId):
     TARGET_CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
     CODES = FRB.ChannelMapFilter(data = True)
     CODES.setChannel(0, 0, [TARGET_CLOTH if code & MATERIAL == CLOTH or code & MATERIAL > METAL else code & MATERIAL for code in range(256)])
+    # her coat's: whatever is not metal is the skin's cloth, no flags
+    COAT, *METALS = (S.getMaterialCode("component5", "lowerDetail.material" + part, FROM, required = True) for part in ("", ".metal", ".darkMetal"))
+    COAT_CLOTH = T.getMaterialCode("component5", "coatDetail.material.cloth", TO, required = True)
+    COAT_CODES = FRB.ChannelMapFilter(data = True)
+    COAT_CODES.setChannel(0, 0, [code & COAT if code & COAT in METALS else COAT_CLOTH for code in range(256)])
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
-    FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "AlphaClamp": ALPHA}
+    GLOW = FRB.ChannelMapFilter(data = True)
+    for channel in range(3):
+        GLOW.setChannel(channel, channel, [round(v * GLOW_SCALE) for v in range(256)])
+    FILTER = {"GlowDim": GLOW, "FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "AlphaClamp": ALPHA}
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
     EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
                           **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}
@@ -617,7 +628,7 @@ def makeFixer(parser, toModName, modTypeId):
                                                                                for reg in regs})]
                                                    for graph, regs in OWN_EDITED.items()}])),
         *[named("texEdits", FRB.ResRegCollect(regs,
-            {"texEdit": FRB.TexReplace((0, "", "texEdit" + edited), FRB.TexEditor(filters = [FILTER[EDITS[edited]]]), resSubType = EDITS[edited])},
+            {"texEdit": FRB.TexReplace((0, "", "texEdit" + edited), FRB.TexEditor(filters = [FILTER[EDITS[edited]]]), resSubType = EDITS[edited], modObj = EDITS[edited])},
             resPredicates = {graph: SKIPS if graph[1] else lambda reg, value, d: namesFile(value) for graph in regs}))
           for edited, regs in EDIT_REGS.items() if regs],
         named("shapeKeys", FRB.GraphGroupEdit([{("", "shapekeyOffsets"): [FRB.RegNewVals({reg: K.Resource + N.getRemapFixName(name + "Buffer", TARGET)

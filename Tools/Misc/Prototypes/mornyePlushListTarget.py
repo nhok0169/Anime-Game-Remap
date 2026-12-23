@@ -73,6 +73,10 @@ CREATED = {"NoGlow": (16, 16, "component3", "upperGlow.none")}
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both characters
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
 
+# the texture edits: her role -> the edit's name in the file it writes. Her face mask is packed Mornye's way; the code maps of her
+# body, her boots and gloves and her coat are numbered Mornye's way
+EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "lowerDetail": "LowerCodes", "coatDetail": "CoatCodes"}
+
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
 INFLUENCES = 8
 BLEND_STRIDE = 2 * INFLUENCES
@@ -107,7 +111,7 @@ TEXCOORD = K.Resource + N.getRemapFixName("TexcoordNoNaN", TARGET)
 SHAPE_KEYS = [("ShapeKeyVertexId", "DXGI_FORMAT_R32_UINT", "4", "vertexIds", K.WWMIShapeKeyVertexIdReg),
               ("ShapeKeyVertexOffset", "DXGI_FORMAT_R16_FLOAT", "2", "vertexOffsets", K.WWMIShapeKeyVertexOffsetReg),
               ("ShapeKeyOffset", "DXGI_FORMAT_R32G32B32A32_UINT", "16", "offsets", K.WWMIShapeKeyOffsetReg)]
-FILE_GRAPHS = [(0, "", "texcoordFile"), (0, "", "shapeKeyFiles"), (0, "", "texEditFaceMask")]
+FILE_GRAPHS = [(0, "", "texcoordFile"), (0, "", "shapeKeyFiles"), *[(0, "", "texEdit" + role) for role in EDITS]]
 
 
 def usableFile(iniFile, resource):
@@ -463,9 +467,22 @@ def makeFixer(parser, toModName, modTypeId):
     FACE_MASK = FRB.ChannelMapFilter(data = True)
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
         FACE_MASK.setChannel(channel, 3, [round(other + (skin - other) * alpha / 255) for alpha in range(256)])
-    # where it is bound: the lists' lines, and the mod's own that bind a file there
-    MASK_REGS = {**{(0, "list" + kind, c): [reg] for c, kind, reg, role in found["lines"] if role == "faceMask"},
-                 **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == "faceMask"]] if regs}}
+    # the code maps of her body and of her boots and gloves: whatever is not skin is Mornye's cloth; no flags, which mean other
+    # effects on Mornye
+    CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
+    FILTER = {"FaceMaskRepack": FACE_MASK}
+    for component, role in [("component3", "upperDetail"), ("component4", "lowerDetail")]:
+        MATERIAL = S.getMaterialCode(component, role + ".material", FROM, required = True)
+        FILTER[EDITS[role]] = FRB.ChannelMapFilter(data = True)
+        FILTER[EDITS[role]].setChannel(0, 0, [CLOTH if code & MATERIAL else 0 for code in range(256)])
+    # her coat's: a cloth texel is numbered as Mornye's plain cloth
+    COAT, COAT_CLOTH, LAST = (S.getMaterialCode("component5", "coatDetail.material" + part, FROM, required = True) for part in ("", ".cloth", ".last"))
+    FILTER["CoatCodes"] = FRB.ChannelMapFilter(data = True)
+    FILTER["CoatCodes"].setChannel(0, 0, [0 if code & COAT == COAT_CLOTH or code & COAT > LAST else code & COAT for code in range(256)])
+    # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
+    EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
+                          **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}
+    OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITS]] if regs}
     HAS_KEYS = all(parser.parseData.firstCollected(DECLARED, K.Resource + n + "Buffer", K.Filename) for n, *_ in SHAPE_KEYS)
 
     fixer = W(parser, modsToFix = [toModName], copyPreamble = FRB.IniComments.GIMIObjMergerPreamble, hiddenModObjs = None, graphGroupEdits = [
@@ -592,12 +609,13 @@ def makeFixer(parser, toModName, modTypeId):
                                         files = {MADE[role]: N.getModSuffixedName(role, K.RemapTex, TARGET) + FRB.FileExt.DDS})},
               resPredicates = {(0, "list" + kind, c): lambda key, value, d, role = role: value.strip() == MADE[role] for c, kind in LISTS}))
           for role, (width, height, slot, colour) in CREATED.items()],
-        named("ownMaskLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: iniFile.resourceNamed(old) if namesFile(old) else old)
+        named("ownEditedLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: iniFile.resourceNamed(old) if namesFile(old) else old)
                                                                                for reg in regs})]
-                                                   for graph, regs in MASK_REGS.items() if graph[1] == ""}])),
-        named("texEdits", FRB.ResRegCollect(MASK_REGS,
-            {"texEdit": FRB.TexReplace((0, "", "texEditFaceMask"), FRB.TexEditor(filters = [FACE_MASK]), resSubType = "FaceMaskRepack")},
-            resPredicates = {graph: SKIPS if graph[1] else lambda reg, value, d: namesFile(value) for graph in MASK_REGS})),
+                                                   for graph, regs in OWN_EDITED.items()}])),
+        *[named("texEdits", FRB.ResRegCollect(regs,
+            {"texEdit": FRB.TexReplace((0, "", "texEdit" + edited), FRB.TexEditor(filters = [FILTER[EDITS[edited]]]), resSubType = EDITS[edited], modObj = EDITS[edited])},
+            resPredicates = {graph: SKIPS if graph[1] else lambda reg, value, d: namesFile(value) for graph in regs}))
+          for edited, regs in EDIT_REGS.items() if regs],
         named("shapeKeys", FRB.GraphGroupEdit([{("", "shapekeyOffsets"): [FRB.RegNewVals({reg: K.Resource + N.getRemapFixName(name + "Buffer", TARGET)
                                                                                          for name, *_, reg in SHAPE_KEYS})]}], onlyWhen = "shapeKeysReordered")),
         named("shapeKeys", FRB.ResRegCollect({(0, "", "shapekeyOffsets"): [reg for *_, reg in SHAPE_KEYS]},

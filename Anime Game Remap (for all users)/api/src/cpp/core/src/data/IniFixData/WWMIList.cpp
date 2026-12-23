@@ -1268,7 +1268,8 @@ namespace AGRemapCore {
                 skeleton->z3 = z3;
                 skeleton->onlyWith = SOURCE_OBJS;
                 skeleton->sectionsOf = owned([z3, SKELETON, PAST_256, &found](std::size_t) {
-                    return PAST_256 || !found.found<bool>("merged") ? WWMISections::skeletonSections(*z3, SKELETON) : std::vector<std::unique_ptr<Section>>{};
+                    const bool legacy = !found.found<bool>("merged");
+                    return PAST_256 || legacy ? WWMISections::skeletonSections(*z3, SKELETON, legacy) : std::vector<std::unique_ptr<Section>>{};
                 });
                 steps.push_back(named("skeleton", std::move(skeleton)));
 
@@ -1881,6 +1882,7 @@ namespace AGRemapCore {
                     hide.vgCount = T.vgCounts->get({TARGET, "", slot}, TO, false).value_or("None");
                     hide.slot = std::to_string(i);
                     hide.legacyMergeList = found.found<bool>("merged") ? "" : WWMISections::mergeListName(SKELETON, static_cast<int>(i));
+                    hide.gameBones = WWMISections::gameBones(SKELETON);
                     hide.mergeWindowList = PAST_256 ? fixName(WWMINames::MergeWindowList) : "";
                     hide.mergeSkeletonList = fixName(WWMINames::MergeSkeletonList);
                     const auto stashed = run.stashedOf.find(slot);

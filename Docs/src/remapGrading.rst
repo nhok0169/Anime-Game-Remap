@@ -435,6 +435,10 @@ Grading
        | - **Limitation:** a merged mod whose variants each have their OWN mesh buffers behind a toggle is left as it
        | is, as in the pair above.
        |
+       | - **Limitation:** a mod whose own export cut its bone numbers off at 255 (the skin has more than 256 bones)
+       | keeps that fault: part of its sheer skirt follows the hair, and its edges look wavy. The numbers are wrong in
+       | the mod's own files, so the author has to export it again.
+       |
        | - **Update risk:** six of her game shaders ship with the fix (her dress, her body, her sheer skirt, her hair
        | and two for her bangs). A game update that rewrites those shader families can miscolour those parts, or hide
        | the sheer skirt, until the fix is updated.

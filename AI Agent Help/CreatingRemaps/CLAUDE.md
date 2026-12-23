@@ -1511,6 +1511,16 @@ hip, navy shards, flying panels, folds. What to take from it:
 
 - **`WWMIList`'s bypass step parks and restores the bone buffers** wherever a target under 257 bones has a second section on a draw
   (`sameFile`, or a reroute). Past 256 bones the merge only takes a buffer carrying the game's marker, so it cannot happen.
+- **The second section can be in ANOTHER `.ini` of the same mod (JinhsiBlossom6, 2026-12-23).** Its dress is in a file with a
+  merged skeleton and its sheer skirt in an older-style one, which HIDES the slots it does not use. Those hide sections merged
+  their bones and left the fix's own skeleton bound, so the dress file's next merge copied the wrong bones and the dress flew
+  apart. A hide section that runs an older-style merge list parks the game's bone data and puts it back now
+  (`WWMISections::gameBones`, every WuWa pair). Still open: a section that DRAWS on a target under 257 bones parks them only when
+  its pair has a second section on a draw (`BONE_DATA` in `WWMIList`), so two files of one mod on one slot are safe on Jinhsi and
+  not proven on the other small targets.
+- **Two files or one: test it by leaving parts out.** Three copies on one card settled it in three minutes: without the hide
+  sections (clean), without the skirt's own draw (still broken), with the bone data put back (clean). JinhsiBlossom2 has the
+  same two-file shape and never showed it, so one clean mod of a shape does not clear the shape.
 - **Prove a skeleton by comparing bone WINDOWS, not by looking at the picture**: dump the constants, and compare each slot's
   window of the merged skeleton with that slot's own bones -- and with every OTHER slot's. A window equal to another slot's is
   this bug. "The skeleton matches" was once reported from the first section's draw alone.

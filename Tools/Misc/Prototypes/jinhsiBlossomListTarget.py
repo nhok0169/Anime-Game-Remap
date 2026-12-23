@@ -491,7 +491,7 @@ def makeFixer(parser, toModName, modTypeId):
             *WS.bypassSections(z3, [park for parks in PARKED.values() for park in parks],
                                WS.restoreListName(TARGET))])),
         named("skeleton", FRB.GraphCreate((0, "", "skeleton"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group:
-              WS.skeletonSections(z3, SKELETON) if not found["merged"] else [])),
+              WS.skeletonSections(z3, SKELETON, not found["merged"]) if not found["merged"] else [])),
 
         # ---- each component's texture lists: its lines, in the table's order, each the mod's binding of the role with the last
         #      word where the component draws -- the role's stand-in first (her game texture) where those do not cover every state
@@ -607,7 +607,7 @@ def makeFixer(parser, toModName, modTypeId):
                   comment = "; nothing of the mod is drawn through " + TARGET + "'s " + TARGET_LABELS[slot] + " slot: the skin's own geometry is skipped and its bones still merged",
                   vb0Hash = T.hashes.get([TARGET, K.Vb0], TO), indexOffset = str(T.indices.get([TARGET, "", slot], TO)), indexCount = str(T.indexCounts.get([TARGET, "", slot], TO)),
                   vgOffset = str(T.vgOffsets.get([TARGET, "", slot], TO)), vgCount = str(T.vgCounts.get([TARGET, "", slot], TO)), slot = str(n),
-                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n),
+                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n), gameBones = WS.gameBones(SKELETON),
                   mergeWindowList = "",
                   mergeSkeletonList = N.getRemapFixName(FRB.WWMINames.MergeSkeletonList, TARGET), stashed = []))]))
           for n, slot in enumerate(TARGET_SLOTS)],

@@ -277,6 +277,25 @@ class PythonParityTest(unittest.TestCase):
                      "handling = skip", "$object_detected = 1"):
             self.assertIn(line, text)
 
+    def test_wwmiSections_hideLegacyMerge_putsTheGamesBoneDataBack(self):
+        z3 = FRB.Z3Context()
+        skeleton = FRB.WWMISections.Skeleton()
+        skeleton.name = lambda name: name + "XRemapFix"
+        skeleton.slotWindows = [("0", "10")]
+        bones = FRB.WWMISections.gameBones(skeleton)
+        self.assertEqual([reg for reg, _ in bones], ["vs-cb4", "vs-cb3"])
+
+        hide = FRB.WWMISections.Hide()
+        hide.name, hide.legacyMergeList, hide.gameBones = "TextureOverrideXComponent0RemapHide", FRB.WWMISections.mergeListName(skeleton, 0), bones
+        lines = [line.strip() for line in FRB.WWMISections.hideSection(z3, hide).toStr().split("\n")]
+        merge = lines.index("run = " + hide.legacyMergeList)
+        for reg, resource in bones:
+            self.assertLess(lines.index(f"{resource} = ref {reg}"), merge)
+            self.assertGreater(lines.index(f"{reg} = ref {resource}"), merge)
+
+        names = lambda parks: {section.name for section in FRB.WWMISections.skeletonSections(z3, skeleton, parks)}
+        self.assertEqual(names(True) - names(False), {resource for _, resource in bones})
+
     def test_wwmiSections_mergeListNameGoesThroughTheSkeletonsName(self):
         skeleton = FRB.WWMISections.Skeleton()
         skeleton.name = lambda name: name + "RemapFix"

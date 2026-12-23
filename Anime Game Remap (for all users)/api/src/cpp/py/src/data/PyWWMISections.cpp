@@ -94,6 +94,10 @@ Each builder fills a fixed template with the values it is given. Every name goes
         .def_readwrite("legacyMergeList", &Sections::Hide::legacyMergeList,
                        ":class:`str`: For a mod from before WWMI's merged skeleton: the list that merges the slot's bones "
                        "(:meth:`WWMISections.mergeListName`), run before the draw is skipped -- or empty for a mod with a merged skeleton")
+        .def_readwrite("gameBones", &Sections::Hide::gameBones,
+                       "List[Tuple[:class:`str`, :class:`str`]]: The game's bone data (:meth:`WWMISections.gameBones`), parked before "
+                       ":attr:`legacyMergeList` and put back after it: that list leaves the merged skeleton bound, and another "
+                       "``.ini`` of the mod may merge its own bones from the same draw")
         .def_readwrite("mergeWindowList", &Sections::Hide::mergeWindowList,
                        ":class:`str`: For a target past 256 bones: the list that merges the slot's window into the fix's own skeleton, "
                        "run on every draw -- or empty, which runs :attr:`mergeSkeletonList` once a frame through the slot's latch")
@@ -149,7 +153,20 @@ Returns
 -------
 :class:`str`
     The list's name)doc"))
-       .def_static("skeletonSections", &Sections::skeletonSections, py::arg("z3"), py::arg("skeleton"), py::doc(R"doc(
+       .def_static("gameBones", &Sections::gameBones, py::arg("skeleton"), py::doc(R"doc(
+The game's two bone-data buffers, each with the resource (declared by :meth:`skeletonSections`) a merge list's caller
+parks it in -- see :attr:`Hide.gameBones`
+
+Parameters
+----------
+skeleton: :class:`WWMISections.Skeleton`
+    What the resources are named by
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    Each register with its resource)doc"))
+       .def_static("skeletonSections", &Sections::skeletonSections, py::arg("z3"), py::arg("skeleton"), py::arg("parksGameBones") = false, py::doc(R"doc(
 The skeleton's sections: the merged skeleton and its read-write copies, the marker on the game's bone-data constant
 buffer, the remapped skeleton with the list that remaps it and the merge a hidden slot runs (for
 :attr:`Skeleton.remapped`), and one merge list per slot (:meth:`mergeListName`)
@@ -161,6 +178,12 @@ z3: :class:`Z3Context`
 
 skeleton: :class:`WWMISections.Skeleton`
     What to write
+
+parksGameBones: :class:`bool`
+    Whether the resources of :meth:`gameBones` are declared too: for a mod from before WWMI's merged skeleton, whose hidden
+    slots park the game's bone data :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``False``
 
 Returns
 -------

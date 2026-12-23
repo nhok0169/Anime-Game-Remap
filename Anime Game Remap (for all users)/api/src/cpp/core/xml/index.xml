@@ -3156,10 +3156,10 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ae1837ebfdd8e2b72c16554bb3607b6b8" kind="variable"><name>vgCount</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a01373cd283828a706b8d833c2a25e166" kind="variable"><name>slot</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a679634e22841ce3ffce009b86f21756f" kind="variable"><name>legacyMergeList</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a25e3ddd6bfcfb57702ab1101cdbd974a" kind="variable"><name>gameBones</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8d3a3d6d8716404179ad1e044925bf91" kind="variable"><name>mergeWindowList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8e6140f513e903ac6a027f8b69d13761" kind="variable"><name>mergeSkeletonList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1aa5499cb3b4b6d8bb055131f166230736" kind="variable"><name>stashed</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ad68228d7ea957441c204951c8f10f866" kind="variable"><name>mergeOnly</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_highlight_shadow" kind="class"><name>AGRemapCore::HighlightShadow</name>
     <member refid="class_a_g_remap_core_1_1_highlight_shadow_1a6d22ff4eb640fdf09a3081bb185cf2ff" kind="variable"><name>highlight</name></member>
@@ -9914,6 +9914,7 @@
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a902ca300858490200701b029fc708436" kind="function"><name>skeletonSections</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1aef39983921cb45eeeb5081f15584be3c" kind="function"><name>blendRemapInitList</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a222ab79b197ea72f8bfca829330a61b3" kind="function"><name>blendRemapSections</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1afb3b51abed8a3d0c89661e5c43443991" kind="function"><name>gameBones</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a93d88ac338e299123684f8652e1e3fe1" kind="function"><name>hideSection</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a19be270374ab1430312e4d261f13bc10" kind="function"><name>bypasses</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a896d348b30ddb329f43fe1f8d2cd8fe8" kind="function"><name>restoreListName</name></member>

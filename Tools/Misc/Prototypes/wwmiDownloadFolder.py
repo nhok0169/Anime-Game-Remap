@@ -14,6 +14,12 @@
 #
 #   py -3.11 wwmiDownloadFolder.py <asset folder> <download folder> --name Chisa
 #   py -3.11 wwmiDownloadFolder.py <asset folder> <download folder> --name Sanhua --check
+#   py -3.11 wwmiDownloadFolder.py <hair asset folder> <same download folder> --name CarlottaHair --texturesAs Carlotta
+#
+# --texturesAs is for a character of SEVERAL MESHES (Carlotta: a body and two hairs, each a vb0 and an
+# asset folder of its own): every mesh writes its buffers under its own --name into one folder, and all
+# of them write their textures under the character's, so a texture two meshes bind is one file. A shared
+# hash whose pixels differ between two of the meshes stops the build.
 #
 # --check writes nothing: it builds into a temporary folder and compares every file against the
 # download folder that is already there, which is how the pipeline is proved on a character whose
@@ -35,15 +41,16 @@ IdentityMod = os.path.join(Here, "wwmiIdentityMod.py")
 
 # identity mod Meshes/ file -> download folder suffix (the download folder spells Texcoord with a small c)
 Buffers = {"Index.buf": "Index.buf", "Position.buf": "Position.buf", "Blend.buf": "Blend.buf", "Vector.buf": "Vector.buf", "Color.buf": "Color.buf",
-           "TexCoord.buf": "Texcoord.buf", "ShapeKeyOffset.buf": "ShapeKeyOffset.buf", "ShapeKeyVertexId.buf": "ShapeKeyVertexId.buf",
-           "ShapeKeyVertexOffset.buf": "ShapeKeyVertexOffset.buf"}
-# only a character whose merged skeleton passes 256 bones has these (WWMI's blend remap; wwmiIdentityMod.py)
-OptionalBuffers = {"BlendRemapVertexVG.buf": "BlendRemapVertexVG.buf", "BlendRemapForward.buf": "BlendRemapForward.buf", "BlendRemapReverse.buf": "BlendRemapReverse.buf"}
+           "TexCoord.buf": "Texcoord.buf"}
+# only a mesh with shape keys has the ShapeKey three (Carlotta's hair meshes have none), and only a character
+#   whose merged skeleton passes 256 bones the BlendRemap three (WWMI's blend remap; wwmiIdentityMod.py)
+OptionalBuffers = {"ShapeKeyOffset.buf": "ShapeKeyOffset.buf", "ShapeKeyVertexId.buf": "ShapeKeyVertexId.buf", "ShapeKeyVertexOffset.buf": "ShapeKeyVertexOffset.buf",
+                   "BlendRemapVertexVG.buf": "BlendRemapVertexVG.buf", "BlendRemapForward.buf": "BlendRemapForward.buf", "BlendRemapReverse.buf": "BlendRemapReverse.buf"}
 Manifests = ("Metadata.json", "TextureUsage.json")
 TexturePattern = re.compile(r"^Components-[0-9-]+ t=(?P<hash>[0-9a-fA-F]{8})\.dds$")
 
 
-def build(assets: str, out: str, name: str, texturesFrom: str = None):
+def build(assets: str, out: str, name: str, texturesFrom: str = None, texturesAs: str = None):
     os.makedirs(out, exist_ok = True)
     with tempfile.TemporaryDirectory() as tmp:
         r = subprocess.run([sys.executable, IdentityMod, assets, tmp, "--name", name, "--noTextures"], capture_output = True, text = True)
@@ -67,7 +74,11 @@ def build(assets: str, out: str, name: str, texturesFrom: str = None):
     for fileName in sorted(os.listdir(textureSource)):
         match = TexturePattern.match(fileName)
         if (match is not None):
-            shutil.copyfile(os.path.join(textureSource, fileName), os.path.join(out, f"{name}Texture{match.group('hash').lower()}.dds"))
+            source = os.path.join(textureSource, fileName)
+            target = os.path.join(out, f"{texturesAs or name}Texture{match.group('hash').lower()}.dds")
+            if (texturesAs is not None and os.path.isfile(target) and not filecmp.cmp(source, target, shallow = False)):
+                raise SystemExit(f"'{fileName}' differs from the '{os.path.basename(target)}' another mesh wrote")
+            shutil.copyfile(source, target)
             textures += 1
     return textures
 
@@ -79,15 +90,16 @@ def main():
     parser.add_argument("--name", required = True, help = "the character's ModType name, the prefix of every file")
     parser.add_argument("--check", action = "store_true", help = "write nothing; build into a temporary folder and compare it with the existing 'out'")
     parser.add_argument("--texturesFrom", default = None, help = "take the textures and TextureUsage.json from this asset folder instead (a second dump of the same character, at a higher texture LOD)")
+    parser.add_argument("--texturesAs", default = None, help = "the prefix of the texture files, when it is not --name: a mesh beside the character's body shares the character's textures")
     args = parser.parse_args()
 
     if (not args.check):
-        textures = build(args.assets, args.out, args.name, args.texturesFrom)
-        print(f"wrote {len(Buffers)} buffers (+ blend remap buffers if any), {len(Manifests)} manifests and {textures} textures to {args.out}")
+        textures = build(args.assets, args.out, args.name, args.texturesFrom, args.texturesAs)
+        print(f"wrote {len(Buffers)} buffers (+ shape key and blend remap buffers if any), {len(Manifests)} manifests and {textures} textures to {args.out}")
         return
 
     with tempfile.TemporaryDirectory() as tmp:
-        build(args.assets, tmp, args.name, args.texturesFrom)
+        build(args.assets, tmp, args.name, args.texturesFrom, args.texturesAs)
         built, shipped = set(os.listdir(tmp)), set(os.listdir(args.out))
         same = [f for f in sorted(built & shipped) if filecmp.cmp(os.path.join(tmp, f), os.path.join(args.out, f), shallow = False)]
         differ = sorted((built & shipped) - set(same))

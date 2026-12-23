@@ -7,7 +7,7 @@ per archive -- ``<Name>1``, ``<Name>2``, ...
 Read README.md before using it. In short:
 
 - ``.zip`` is read with Python's ``zipfile``; ``.rar`` with WinRAR's ``UnRAR.exe`` / ``Rar.exe``
-  when installed, else 7-Zip's ``7z.exe``; ``.7z`` / ``.tar*`` (and ``.rar`` without either) go
+  when installed, else 7-Zip's ``7z.exe``, which reads ``.7z`` too; ``.tar*`` (and either without it) go
   through ``tar`` -- Windows 10+ ships bsdtar, which reads most of them.
 - Numbering never reuses an index: it continues after the highest ``<Name><i>`` already present in
   the mods folder, in its parent (where parked mods live), and under any ``--check`` folder, counting
@@ -169,7 +169,8 @@ def findWinRar():
 
 
 def findSevenZip():
-    """7-Zip reads every .rar bsdtar rejects with "empty or unreadable filename" (three Lynae mods)."""
+    """7-Zip reads every .rar and .7z bsdtar rejects with "empty or unreadable filename" (three Lynae
+    mods, and a Carlotta .7z whose file names are not in the ANSI code page)."""
     for exe in [shutil.which("7z")] + [
             os.path.join(os.environ.get(v, ""), "7-Zip", "7z.exe")
             for v in ("ProgramFiles", "ProgramFiles(x86)", "ProgramW6432")]:
@@ -313,6 +314,8 @@ def install(args) -> int:
                 extractZip(path, tmp, args.zipEncoding)
             elif ext == ".rar":
                 extractRar(path, tmp)
+            elif ext == ".7z" and findSevenZip() is not None:
+                extractSevenZip(findSevenZip(), path, tmp)
             else:
                 extractTar(path, tmp)
             removeJunk(tmp)

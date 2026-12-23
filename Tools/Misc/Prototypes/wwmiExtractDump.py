@@ -65,7 +65,100 @@ def importAddon(addonPath: str, droppedCalls = frozenset()):
     sys.modules[PackageName] = package
     extractor = importlib.import_module(f"{PackageName}.extract_frame_data.extract_frame_data")
     skipSubCalls(importlib.import_module(f"{PackageName}.migoto_io.dump_parser.dump_parser"), droppedCalls)
+    readShapeKeyBatches(importlib.import_module(f"{PackageName}.extract_frame_data.data_extractor"),
+                        importlib.import_module(f"{PackageName}.extract_frame_data.shapekey_builder"), extractor)
     return extractor
+
+
+# The shape key loader's constant buffer: 128 uint32 offsets (each batch's own, from 0), and at this
+# index the entry the batch starts at in the shared vertex id / offset buffers
+ShapeKeySlots = 128
+BatchStartIndex = 261
+
+# offsets hash -> [{checksum, dispatch_y, vertex_offset, vertex_count}], of the meshes with several batches
+shapeKeyBatches = {}
+
+
+def readShapeKeyBatches(dataExtractor, shapeKeyBuilder, extractor):
+    """Lets the addon read a character with more than 128 shape key slots (Hiyuki and HiyukiNoire,
+    2026-12-23). The game loads such a character in several dispatches of one shader over the same
+    buffers; WWMI Tools 1.3.3 expects one and raises 'dispatch params mismatch for SHAPEKEY_CS_1'.
+    Slot k of batch b becomes shape key 128 * b + k, which is how a mod's ShapeKeyOffset.buf lays them
+    out (WWMI Tools 1.9.4). A mesh of one batch goes through the addon's own code."""
+    raw = dataExtractor.AbstractSemantic(dataExtractor.Semantic.RawData)
+    dispatches = {}
+
+    def handleLoader(self, callBranches):
+        for branch in callBranches:
+            if (branch.shader_id != "SHAPEKEY_CS_1"):
+                continue
+            for branchCall in branch.calls:
+                try:
+                    self.verify_shader_hash(branchCall.call, branch.shader_id, 1)
+                    self.handle_shapekey_cs_2(branch.nested_branches)
+                except Exception:
+                    print(f"Warning! Failed to process Shape Key CS call {branchCall.call}, data may end up missing! (safe to ignore if no fatal errors)")
+                    continue
+                data = dataExtractor.ShapeKeyData(
+                    shapekey_hash = branchCall.resources["SHAPEKEY_OUTPUT"].hash,
+                    shapekey_scale_hash = branchCall.resources["SHAPEKEY_SCALE_OUTPUT"].hash,
+                    dispatch_y = branchCall.call.parameters[dataExtractor.CallParameters.Dispatch].ThreadGroupCountY,
+                    shapekey_offset_buffer = branchCall.resources["SHAPEKEY_OFFSET_BUFFER"],
+                    shapekey_vertex_id_buffer = branchCall.resources["SHAPEKEY_VERTEX_ID_BUFFER"],
+                    shapekey_vertex_offset_buffer = branchCall.resources["SHAPEKEY_VERTEX_OFFSET_BUFFER"])
+                self.shape_key_data.setdefault(data.shapekey_hash, data)
+                values = data.shapekey_offset_buffer.get_values(raw)
+                batches = dispatches.setdefault(data.shapekey_hash, {})
+                start = int(values[BatchStartIndex])
+                if (start in batches and batches[start][0] != data.dispatch_y):
+                    raise ValueError(f"two shape key dispatches of {data.shapekey_hash} start at entry {start} with different sizes")
+                batches[start] = (data.dispatch_y, [int(v) for v in values[:ShapeKeySlots]])
+
+    ownInit = shapeKeyBuilder.ShapeKeyBuilder.__post_init__
+
+    def buildShapeKeys(self):
+        single = {h: d for h, d in self.shapekey_data.items() if len(dispatches.get(h, ())) <= 1}
+        several = {h: d for h, d in self.shapekey_data.items() if h not in single}
+        self.shapekey_data = single
+        ownInit(self)
+        for offsetsHash, data in several.items():
+            vertexIds = data.shapekey_vertex_id_buffer.get_values(raw)
+            vertexOffsets = data.shapekey_vertex_offset_buffer.get_values(raw)
+            keys, byVertex, expected = [], {}, 0
+            for batch, (start, (dispatchY, offsets)) in enumerate(sorted(dispatches[offsetsHash].items())):
+                if (start != expected):
+                    raise ValueError(f"shape key batch {batch} of {offsetsHash} starts at entry {start}, not {expected} where the batch before it ends")
+                for slot in range(ShapeKeySlots):
+                    end = offsets[slot + 1] if slot + 1 < ShapeKeySlots else offsets[slot]
+                    entries = {}
+                    for entry in range(start + offsets[slot], start + end):
+                        entries[vertexIds[entry]] = vertexOffsets[entry * 6:entry * 6 + 3]
+                        byVertex.setdefault(vertexIds[entry], {})[batch * ShapeKeySlots + slot] = entries[vertexIds[entry]]
+                    keys.append(entries)
+                expected = start + offsets[-1]
+                shapeKeyBatches.setdefault(offsetsHash, []).append(
+                    {"checksum": sum(offsets[:4]), "dispatch_y": dispatchY, "vertex_offset": start, "vertex_count": offsets[-1]})
+            first = dispatches[offsetsHash][0]
+            self.shapekeys[offsetsHash] = shapeKeyBuilder.ShapeKeys(
+                offsets_hash = data.shapekey_hash, scale_hash = data.shapekey_scale_hash, dispatch_y = first[0],
+                shapekey_offsets = first[1], shapekeys_index = keys, indexed_shapekeys = byVertex)
+
+    dataExtractor.DataExtractor.handle_shapekey_cs_1 = handleLoader
+    shapeKeyBuilder.ShapeKeyBuilder.__post_init__ = buildShapeKeys
+
+
+def writeShapeKeyBatches(outputFolder: str):
+    """Records the batches in the Metadata.json of every mesh that has several: 'checksum' and
+    'dispatch_y' stay the first batch's, 'vertex_count' covers them all (one short, as the addon writes it)"""
+    import json
+    for path in sorted(Path(outputFolder).glob("*/Metadata.json")):
+        metadata = json.loads(path.read_text(encoding = "utf-8"))
+        batches = shapeKeyBatches.get((metadata.get("shapekeys") or {}).get("offsets_hash"))
+        if (batches):
+            metadata["shapekeys"]["vertex_count"] = sum(b["vertex_count"] for b in batches) - 1
+            metadata["shapekeys"]["batches"] = batches
+            path.write_text(json.dumps(metadata, indent = 4), encoding = "utf-8")
+            print(f"  {path.parent.name}: shape keys in {len(batches)} batches: " + ", ".join(f"{b['vertex_count']} entries from {b['vertex_offset']}" for b in batches))
 
 
 # a dump's own files start with the six-digit call id, then '-'. A mod whose command list runs under
@@ -206,6 +299,7 @@ def main():
     )
     extractor.extract_frame_data(cfg)
     recoverHashlessTextures(cfg.extract_output_folder, cfg.frame_dump_folder)
+    writeShapeKeyBatches(cfg.extract_output_folder)
 
     for folder in sorted(Path(cfg.extract_output_folder).iterdir()):
         if (folder.is_dir()):

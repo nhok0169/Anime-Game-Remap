@@ -77,13 +77,18 @@ def currentTextures(folder):
 
 
 def loadMaps(paths):
-    """every old -> new pair of the community tables, whatever their nesting"""
+    """every old -> new pair of the community tables, whatever their nesting, and of a lineage file
+    (Tools/Misc/Diagnostics/wwmiAssetLineage.py: `old hash -> {..., "current": the hash today}`)"""
     pairs = {}
 
     def walk(node):
         if (isinstance(node, dict)):
             for k, v in node.items():
-                if (isinstance(v, str)):
+                if (isinstance(v, dict) and isinstance(v.get("current"), str) and re.fullmatch(r"[0-9a-f]{8}", k.strip().lower())
+                        and re.fullmatch(r"[0-9a-f]{8}", v["current"].strip().lower())):
+                    if (k.strip().lower() != v["current"].strip().lower()):
+                        pairs[k.strip().lower()] = v["current"].strip().lower()
+                elif (isinstance(v, str)):
                     a, b = re.sub(r"^hash = ", "", k).strip().lower(), re.sub(r"^hash = ", "", v).strip().lower()
                     if (re.fullmatch(r"[0-9a-f]{8}", a) and re.fullmatch(r"[0-9a-f]{8}", b)):
                         pairs[a] = b
@@ -154,6 +159,7 @@ def main():
     parser.add_argument("--threshold", type = float, default = 0.95, help = "image correlation needed to call a mod texture the game's own (default: %(default)s)")
     parser.add_argument("--live", help = "asset hash -> the hash the game binds at full texture quality (json); each kept or updated override gets a twin on the other hash")
     args = parser.parse_args()
+    sys.stdout.reconfigure(errors = "replace")     # a mod folder may be named in any script; the console's code page need not have it
 
     current = currentTextures(args.assets)
     if (not current):
@@ -257,6 +263,8 @@ def main():
                         else:
                             print(f"  [{sec}] {fn} is MISSING from the mod and {new} has no current texture to fill it")
             # the other side of each asset / live pair, unless the file already overrides it
+            # every section of a hash gets its own twin: a mod overriding one hash in several toggled sections
+            # (`if $stocking == 0` / `== 1`) needs each branch twinned, or only the first branch reaches the game
             twins = []
             for sec, s, e, k, h in resolvedSecs:
                 other = twinOf[h]
@@ -265,7 +273,6 @@ def main():
                 twinName = sec + ("Live" if (other in isLive) else "Asset")
                 if (twinName in sections):
                     continue
-                overridden.add(other)
                 twins.append((sec, s, e, k, other, twinName))
                 print(f"  [{sec}] {h}: twin [{twinName}] on {other}, the hash the game binds at the "
                       + ("full" if (other in isLive) else "asset repo's") + " texture quality")

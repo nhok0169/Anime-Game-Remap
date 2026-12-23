@@ -299,6 +299,7 @@ def main():
     p.add_argument("--cpp")
     p.add_argument("--json")
     p.add_argument("--rabbitfx", help="carry RabbitFX's routing and glow into the shader: group=register:occurrence,...")
+    p.add_argument("--texcoord", default="v2", help="the input register holding the UV RabbitFX's glow reads (default v2)")
     args = p.parse_args()
 
     if args.fromJson:
@@ -317,7 +318,7 @@ def main():
         cbs = [readCb(spec) for spec in args.cb]
         carried = None
     if args.rabbitfx:
-        hlsl = applyRabbitFX(hlsl, parseRabbitFXSites(args.rabbitfx))
+        hlsl = applyRabbitFX(hlsl, parseRabbitFXSites(args.rabbitfx), args.texcoord)
         carried = args.rabbitfx
     if args.cpp:
         open(args.cpp, "wb").write(cppText(args, hlsl, cbs).replace("\n", "\r\n").encode("utf-8"))

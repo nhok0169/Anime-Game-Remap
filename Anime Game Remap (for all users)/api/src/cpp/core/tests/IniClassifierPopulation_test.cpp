@@ -245,7 +245,9 @@ static void testWuWaTypesClassifyByVb0Hash() {
                           Case{"Chisa", ModTypeId::Chisa, "afa1587c"}, Case{"ChisaParfait", ModTypeId::ChisaParfait, "e611d493"},
                           // Lynae by BOTH her vb0s: 3.7 moved it, and most of her mods carry the older one
                           Case{"Lynae", ModTypeId::Lynae, "0c33d628"}, Case{"Lynae", ModTypeId::Lynae, "7e400733"},
+                          // LynaePeppermint by both of hers: 4.0 gave her a new model
                           Case{"LynaePeppermint", ModTypeId::LynaePeppermint, "ebbfa346"},
+                          Case{"LynaePeppermint", ModTypeId::LynaePeppermint, "67364e36"},
                           // Changli by all THREE of her mesh generations' vb0s (1.1, 1.2, 1.4 on)
                           Case{"Changli", ModTypeId::Changli, "77975500"}, Case{"Changli", ModTypeId::Changli, "5f8aac45"},
                           Case{"Changli", ModTypeId::Changli, "d14bed8b"},

@@ -278,6 +278,28 @@ that changes.
   Check the written `.dds` first. If the file is right and the game is not, `close --force` then
   `launch` settles it.
 
+## DUMP ONLY ONE CHARACTER IN THE OVERWORLD (Zani, 2026-12-23)
+
+A character may be drawn from several models: Zani has one in the menu, a torso and legs in the overworld, and another
+torso in her Resonance Liberation. A full overworld dump is ~10 GB and can kill the game. A dump of only her draws is small
+(1.3 GB with the textures) and safe:
+
+* Set the GLOBAL `analyse_options = log` in `d3dx.ini` (back the file up first), and put a temporary mod in `Mods`.
+* The mod has one `TextureOverride` per component (`hash` = the vb0, `match_first_index`, `match_index_count`), each with
+  `analyse_options = dump_rt dump_tex dds dump_cb dump_vb dump_ib buf txt`.
+* It also has one `ShaderOverride` per shape-key compute shader with the same line and `allow_duplicate_hash = overrule`:
+  `cfa3cff14d6c4072`, `54d648ecf7b56c38`, `d819c651f98505d6`, `9bf4420c82102011`, `7a8396180d416117`, `6e746cde9da98965`,
+  `6187b41fd4f9859a` (WuWa 4.0). Without `dump_rt`, or without the first of them, the extractor stops with a `KeyError`.
+* `reload` once, `toggle` hunting on, then F8. Later dumps need no reload. Afterwards restore the ini, delete the mod, `reload`.
+
+For a model that appears only in an ultimate, use the character's own Resonance Liberation tutorial, where the ultimate is
+ready at once; the maintainer can press F8 there. If `wwmiExtractDump.py` raises `IndexError` in `shapekey_builder`, two
+models with shape keys were in the frame and the wanted one ran second: take a dump where it runs first.
+
+**Another session's test programs can take the focus.** Console windows opened by a `core/tests` run came to the front every
+second or two, so keys and clicks only hovered, and a check for a moving picture passed on the console text. If input seems
+ignored, look for a `*_test` window in `main.py windows` and act once there is none.
+
 ## `dump --options` DOES NOT RESTORE THE SETTING IF THE HELPER TIMES OUT (2026-10-02)
 
 `--options` narrows `analyse_options` for one dump and restores it afterwards -- but the restore is

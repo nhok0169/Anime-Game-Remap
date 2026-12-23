@@ -21,6 +21,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getShapeKey
         {{"1.4", ModTypeIdTools::getName(ModTypeId::Changli), "", "dispatchY"}, "1097"},
         // JinhsiBlossom (2.3): her Metadata.json's dispatch_y (a batched export of Jinhsi's carries 1274)
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "dispatchY"}, "1112"},
+        // Jinhsi (1.1): her Metadata.json's dispatch_y
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "dispatchY"}, "1274"},
     };
     return rows;
 }

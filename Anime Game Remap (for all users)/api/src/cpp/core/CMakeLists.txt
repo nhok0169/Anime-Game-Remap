@@ -144,7 +144,16 @@ add_library(AGRemapCore STATIC
     src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp
     src/data/IniFixData/Changli/ChangliSteps.cpp
     src/data/IniFixData/Changli/ChangliList.cpp
+    src/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.cpp
+    src/data/IniFixData/Jinhsi/JinhsiBangsShader38.cpp
+    src/data/IniFixData/Jinhsi/JinhsiBodyShader38.cpp
+    src/data/IniFixData/Jinhsi/JinhsiHairShader38.cpp
     src/data/IniFixData/Jinhsi/JinhsiList.cpp
+    src/data/IniFixData/Jinhsi/JinhsiSkirtShader38.cpp
+    src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp
+    src/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.cpp
+    src/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.cpp
+    src/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.cpp
     src/data/IniFixData/ChangliNymph/ChangliNymphList.cpp
     src/data/IniFixData/Chisa/ChisaList.cpp
     src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp
@@ -305,6 +314,7 @@ add_library(AGRemapCore STATIC
     src/model/files/BlendFile.cpp
     src/model/files/PositionFile.cpp
     src/model/files/TexcoordFile.cpp
+    src/model/files/VertexColourFile.cpp
     src/model/files/IbFile.cpp
     src/model/files/VbFile.cpp
     src/model/strategies/bufEditors/BaseBufEditor.cpp

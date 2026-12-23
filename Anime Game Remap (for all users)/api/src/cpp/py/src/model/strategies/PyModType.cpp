@@ -588,7 +588,8 @@ component: :class:`str`
 
 type: :class:`str`
     The pass and what is read of it: ``<pass>`` (its vertex shaders, comma-separated), ``<pass>.ps`` (its pixel
-    shader) or ``<pass>.tags`` (each vertex shader's ``filter_index``) -- eg. ``main``, ``other.ps``
+    shader), ``<pass>.tags`` (each vertex shader's ``filter_index``), ``<pass>.draw`` (``none``: a remap draws nothing
+    on the pass), ``<pass>.gameShader`` (a ``GameShaders`` row: on another character, that pass is drawn with it) or ``<pass>.psTag`` (its pixel shader's ``filter_index``, where two passes of one vertex shader need telling apart) -- eg. ``main``, ``other.ps``
 
 version: Optional[:class:`Version`]
     The game version wanted -- the slot's rows at the newest version at or below it that has any (its oldest when every

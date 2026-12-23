@@ -42,8 +42,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getShapeKey
         {{"1.2", ModTypeIdTools::getName(ModTypeId::Changli), "", "shapekeys"}, "2156"},
         {{"2.4", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "shapekeys"}, "1863"},
         // Jinhsi (1.1 on: the same sum in every WWMI-Assets Metadata.json since 1.3) and JinhsiBlossom
-        // (2.2 at 35f167aa, 2.3 on at 8a382bf1)
+        // (2.1 at 493ff3b9, read off JinhsiBlossom5's ShapeKeyOffset.buf; 2.2 at 35f167aa, 2.3 on at 8a382bf1)
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "shapekeys"}, "2305"},
+        {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "shapekeys"}, "2008"},
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "shapekeys"}, "1360"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "shapekeys"}, "2010"},
     };

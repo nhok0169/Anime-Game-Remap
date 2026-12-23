@@ -1,0 +1,327 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_vertex_colour_file" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::VertexColourFile</compoundname>
+    <includes refid="_vertex_colour_file_8h" local="no">VertexColourFile.h</includes>
+    <innerclass refid="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite" prot="public">AGRemapCore::VertexColourFile::Overwrite</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" prot="public" static="no">
+        <type>std::array&lt; std::optional&lt; std::uint8_t &gt;, 4 &gt;</type>
+        <definition>using AGRemapCore::VertexColourFile::Channels = std::array&lt;std::optional&lt;std::uint8_t&gt;, 4&gt;</definition>
+        <argsstring></argsstring>
+        <name>Channels</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::Channels</qualifiedname>
+        <briefdescription>
+<para>A value for each channel, R G B A; <computeroutput>std::nullopt</computeroutput> for none. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="47" column="13" bodyfile="include/AGRemapCore/model/files/VertexColourFile.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_vertex_colour_file_1a5432094e11924298c562d37f2b4c3491" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t AGRemapCore::VertexColourFile::Stride</definition>
+        <argsstring></argsstring>
+        <name>Stride</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::Stride</qualifiedname>
+        <initializer>= 4</initializer>
+        <briefdescription>
+<para>The bytes of one vertex: four 8-bit channels, R G B A. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="42" column="49" bodyfile="include/AGRemapCore/model/files/VertexColourFile.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_vertex_colour_file_1a46224ec37315714fdbfd2ec438a6d24f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::size_t &gt;</type>
+        <definition>std::vector&lt; std::size_t &gt; AGRemapCore::VertexColourFile::verticesOf</definition>
+        <argsstring>(const std::vector&lt; long long &gt; &amp;indices, const std::vector&lt; std::pair&lt; long long, long long &gt; &gt; &amp;ranges)</argsstring>
+        <name>verticesOf</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::verticesOf</qualifiedname>
+        <param>
+          <type>const std::vector&lt; long long &gt; &amp;</type>
+          <declname>indices</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::pair&lt; long long, long long &gt; &gt; &amp;</type>
+          <declname>ranges</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The vertices the triangles of some draws reach, each once, in ascending order
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>indices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mesh&apos;s index list <ndash/> see :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ib_file_1ab4a6017550fa30ba1a6d4e552ae5d384" kindref="member">IbFile::getIndices</ref></computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ranges</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Each draw&apos;s <computeroutput>(index count, first index)</computeroutput>. A range past the list&apos;s end is cut at it</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The vertices </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="68" column="32" bodyfile="src/model/files/VertexColourFile.cpp" bodystart="24" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_vertex_colour_file_1ab29ba61d88cf1d67c19bda9375befafa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" kindref="member">Channels</ref></type>
+        <definition>VertexColourFile::Channels AGRemapCore::VertexColourFile::constantChannels</definition>
+        <argsstring>(const std::vector&lt; std::uint8_t &gt; &amp;bytes, const std::vector&lt; std::size_t &gt; &amp;vertices)</argsstring>
+        <name>constantChannels</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::constantChannels</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::uint8_t &gt; &amp;</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::size_t &gt; &amp;</type>
+          <declname>vertices</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+For each channel, the value every one of &apos;vertices&apos; holds in &apos;bytes&apos; -- ``std::nullopt`` where two differ, or
+where no vertex is listed. A vertex past the buffer&apos;s end is skipped
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The buffer, <ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1a5432094e11924298c562d37f2b4c3491" kindref="member">Stride</ref> bytes a vertex </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vertices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vertices</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The value of each channel </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="82" column="29" bodyfile="src/model/files/VertexColourFile.cpp" bodystart="40" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_vertex_colour_file_1aa50dda88eca94a5d8670f39ecd19b404" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" kindref="member">Channels</ref></type>
+        <definition>VertexColourFile::Channels AGRemapCore::VertexColourFile::commonChannels</definition>
+        <argsstring>(const std::vector&lt; std::uint8_t &gt; &amp;bytes, const std::vector&lt; std::size_t &gt; &amp;vertices)</argsstring>
+        <name>commonChannels</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::commonChannels</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::uint8_t &gt; &amp;</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; std::size_t &gt; &amp;</type>
+          <declname>vertices</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+For each channel, the value most of &apos;vertices&apos; hold in &apos;bytes&apos; (the lowest of a tie) -- ``std::nullopt`` when no
+vertex is listed. A vertex past the buffer&apos;s end is skipped
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The buffer, <ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1a5432094e11924298c562d37f2b4c3491" kindref="member">Stride</ref> bytes a vertex </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vertices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vertices</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The value of each channel </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="96" column="29" bodyfile="src/model/files/VertexColourFile.cpp" bodystart="61" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_vertex_colour_file_1a5a64c16ed5c9b8df190f5b400dbcb39e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" kindref="member">Channels</ref></type>
+        <definition>VertexColourFile::Channels AGRemapCore::VertexColourFile::agreed</definition>
+        <argsstring>(const Channels &amp;held, const Channels &amp;common)</argsstring>
+        <name>agreed</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::agreed</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" kindref="member">Channels</ref> &amp;</type>
+          <declname>held</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" kindref="member">Channels</ref> &amp;</type>
+          <declname>common</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The channels where &apos;held&apos; (a component&apos;s #constantChannels on its own character) and &apos;common&apos; (the slot&apos;s
+#commonChannels on the other character) give the same value -- that value; ``std::nullopt`` elsewhere
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>held</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The values one character holds </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>common</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The values the other mostly holds</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The agreed values </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="110" column="29" bodyfile="src/model/files/VertexColourFile.cpp" bodystart="84" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_vertex_colour_file_1ae1c6766d62aa3a7a2516eece40353395" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::vector&lt; std::uint8_t &gt; &gt;</type>
+        <definition>std::optional&lt; std::vector&lt; std::uint8_t &gt; &gt; AGRemapCore::VertexColourFile::overwritten</definition>
+        <argsstring>(const std::vector&lt; std::uint8_t &gt; &amp;bytes, const std::vector&lt; Overwrite &gt; &amp;overwrites)</argsstring>
+        <name>overwritten</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::overwritten</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::uint8_t &gt; &amp;</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_vertex_colour_file_1_1_overwrite" kindref="compound">Overwrite</ref> &gt; &amp;</type>
+          <declname>overwrites</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A copy of &apos;bytes&apos; with each overwrite&apos;s values written over its vertices -- or ``std::nullopt`` when no byte
+changes. A vertex past the buffer&apos;s end is skipped
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>bytes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The buffer, <ref refid="class_a_g_remap_core_1_1_vertex_colour_file_1a5432094e11924298c562d37f2b4c3491" kindref="member">Stride</ref> bytes a vertex </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>overwrites</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The overwrites, applied in order</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The changed buffer, or <computeroutput>std::nullopt</computeroutput> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="124" column="34" bodyfile="src/model/files/VertexColourFile.cpp" bodystart="95" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_vertex_colour_file_1a0129772a6475443098291a7bdfb6a32e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::vector&lt; std::uint8_t &gt; &gt;</type>
+        <definition>std::optional&lt; std::vector&lt; std::uint8_t &gt; &gt; AGRemapCore::VertexColourFile::readBytes</definition>
+        <argsstring>(const std::string &amp;path)</argsstring>
+        <name>readBytes</name>
+        <qualifiedname>AGRemapCore::VertexColourFile::readBytes</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+<para>The bytes of the file at &apos;path&apos;, or <computeroutput>std::nullopt</computeroutput> when it cannot be read. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The file </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="131" column="34" bodyfile="src/model/files/VertexColourFile.cpp" bodystart="118" bodyend="128"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+Reads and edits a vertex colour buffer (a WWMI mesh&apos;s ``Color.buf``): 4 bytes a vertex, one 8-bit channel each
+(``R8G8B8A8_UNORM``) :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+A character&apos;s shader may read a channel of it the other character&apos;s shader ignores. A mod authored for the second
+often leaves that channel at its authoring tool&apos;s default (white), which the first then reads as a material input.
+#constantChannels over the game&apos;s own mesh says which channels a component holds at one value, #commonChannels
+what another character&apos;s slot mostly holds, and #agreed the values both agree on -- which #overwritten writes over
+a mod&apos;s buffer
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/files/VertexColourFile.h" line="37" column="5" bodyfile="include/AGRemapCore/model/files/VertexColourFile.h" bodystart="37" bodyend="132"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a5a64c16ed5c9b8df190f5b400dbcb39e" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>agreed</name></member>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa62aac28278ac70e7d22372f216720bd" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>Channels</name></member>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1aa50dda88eca94a5d8670f39ecd19b404" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>commonChannels</name></member>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1ab29ba61d88cf1d67c19bda9375befafa" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>constantChannels</name></member>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1ae1c6766d62aa3a7a2516eece40353395" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>overwritten</name></member>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a0129772a6475443098291a7bdfb6a32e" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>readBytes</name></member>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a5432094e11924298c562d37f2b4c3491" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>Stride</name></member>
+      <member refid="class_a_g_remap_core_1_1_vertex_colour_file_1a46224ec37315714fdbfd2ec438a6d24f" prot="public" virt="non-virtual"><scope>AGRemapCore::VertexColourFile</scope><name>verticesOf</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

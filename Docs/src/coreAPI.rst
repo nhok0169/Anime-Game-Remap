@@ -552,6 +552,17 @@ VbFile
 
 :raw-html:`<br />`
 
+VertexColourFile
+----------------
+
+.. cppattributetable:: AGRemapCore::VertexColourFile
+
+.. doxygenclass:: AGRemapCore::VertexColourFile
+    :members:
+    :protected-members:
+
+:raw-html:`<br />`
+
 VGComponentBuffers
 ------------------
 

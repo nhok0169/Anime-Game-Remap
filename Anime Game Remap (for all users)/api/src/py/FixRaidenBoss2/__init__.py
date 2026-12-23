@@ -128,6 +128,7 @@ from .core import VGRemap
 from .core import BlendFile
 from .core import PositionFile
 from .core import TexcoordFile
+from .core import VertexColourFile
 from .core import IbFile
 from .core import WWMIBlend
 from .core import WWMISections
@@ -213,6 +214,7 @@ from .core import LynaeList
 from .core import LynaePeppermintList
 from .core import ChangliList
 from .core import JinhsiList
+from .core import JinhsiBlossomList
 from .core import ChangliNymphList
 from .core import ZZMIList
 from .core import MiyabiList
@@ -424,7 +426,7 @@ from .main import remapMain
 
 __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA", "CppAlgo",
            "OrderedMultiMap", "OrderedMultiMapSqrt", "RemappedKeyData", "KeyRemapData", "ReplaceList", "ReplaceIf", "FromOldVal", "OrderedMultiMapIterator", "OrderedMultiMapSqrtIterator", "IOrderedMultiMap", "appendAllToOrderedMultiMap", "IfTemplatePart", "IfPredPart", "Z3Context", "Z3Predicate", "LogicTools", "IfContentPart", "IfContentPartColourChange", "IfContentPartColouring", "Hash64", "Hash128", "CppHashTools", "Token", "ParseContext", "BaseTokenizer", "FilteredTokenizer", "IfPredTokenizer", "SympyTokenizer", "GameTypeId", "GameTypeIdTools", "DownloadMode", "DownloadModeTools", "RegFillMissingMode", "IniGraphReplaceMode", "IfPredPartType", "IfPredPartTypeTools", "LineUse", "IniKeywords", "IniGraphModObjKeywords", "FileExt", "FilePrefixes", "FileTypes", "ModTypeId", "ModTypeIdTools", "ModTypeIdData", "CppGlobalModTypes", "GlobalIniClassifiers", "CppStrategyOverrides", "IniClassifyStats", "BaseIniClassifier", "IniClassifier", "IniFile", "IniSharedState", "BaseLogger", "Logger", "Version", "VersionSet", "ModDictAssets", "ModMappedAssets", "ModAssets", "Hashes", "Indices", "VertexCounts", "VGRemaps", "IndexCounts", "VGOffsets", "VGCounts", "ShapeKeyChecksums", "DrawPasses", "TextureRegisters", "GameShaders", "ShapeKeyDispatchSizes", "BoneCentroids", "ShapeKeyRemaps", "MaterialCodes", "MaterialColours", "TextureDescs", "TextureThumbprints", "TextureKinds",
-           "CppBufFile", "BlendFile", "PositionFile", "TexcoordFile", "IbFile", "WWMIBlend", "WWMISections", "WWMIShapeKeys", "SkeletonNumberingProbe", "RabbitFX", "TexThumbprint", "DownloadTools", "IniComments", "DrawUVCoverage", "VbFile", "BaseBufEditor", "BufEditor",
+           "CppBufFile", "BlendFile", "PositionFile", "TexcoordFile", "VertexColourFile", "IbFile", "WWMIBlend", "WWMISections", "WWMIShapeKeys", "SkeletonNumberingProbe", "RabbitFX", "TexThumbprint", "DownloadTools", "IniComments", "DrawUVCoverage", "VbFile", "BaseBufEditor", "BufEditor",
            "CppColour", "CppColourRange", "Colours", "ColourRanges", "CppTextureFile",
            "CppBasePixelTransform", "CppCorrectGamma", "CppColourReplace", "CppHighlightShadow", "CppInvertAlpha", "CppTempControl", "CppTintTransform", "CppTransparency",
            "CppBaseTexFilter", "CppGammaFilter", "CppColourReplaceFilter", "CppTransparencyAdjustFilter", "CppInvertAlphaFilter", "CppMaterialBandRemapFilter", "ChannelMapFilter", "CoolGlowFilter", "GuidedScaleFilter", "RegionFilter", "CppHueAdjust", "CppPixelFilter",
@@ -434,7 +436,7 @@ __all__ = ["CppListTools", "IntTools", "Ranges", "CppTrie", "CppAhoCorasickDFA",
            "GIMIObjPartFilter", "IniNamingTools",
            "GIMIClassicFixer", "GIMIClassicParser", "GIMISteps", "TexRegLayout", "RegValChecks",
            "SideMeshes", "TexFxLayout",
-           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "JinhsiList", "ZZMIList", "MiyabiList", "CppIniFixFactory", "CppIniParseFactory",
+           "WWMINames", "WWMIList", "SanhuaList", "SanhuaExorcistList", "ChisaList", "ChisaParfaitList", "LynaeList", "LynaePeppermintList", "ChangliList", "ChangliNymphList", "JinhsiList", "JinhsiBlossomList", "ZZMIList", "MiyabiList", "CppIniFixFactory", "CppIniParseFactory",
            "BaseIniGraphEdit", "GraphRename", "GraphVarRename", "RegFillMissing",
            "GraphRemove", "GraphInherit", "GraphGroupRemap", "GraphGroupEdit", "RegPartEdit", "IterGraphGroupEdit",
            "BaseResEdit", "ResIdentity", "ResReplace", "ResCreate", "RemapBlendReplace", "TexCreate", "TexReplace", "FileAddCreate", "FileRefAdd", "FileDownloadCreate", "VGRemapBlendReplace", "ResRegCollect", "GraphCollect", "ResGroupCollect", "BaseIniGraphGroupEdit",

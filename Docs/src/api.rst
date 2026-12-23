@@ -1260,6 +1260,17 @@ ChangliNymphList
 
 :raw-html:`<br />`
 
+JinhsiBlossomList
+=================
+
+.. attributetable:: FixRaidenBoss2.JinhsiBlossomList
+
+.. autoclass:: FixRaidenBoss2.JinhsiBlossomList
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
 JinhsiList
 ==========
 
@@ -2995,6 +3006,17 @@ VersionSet
 .. attributetable:: FixRaidenBoss2.VersionSet
 
 .. autoclass:: FixRaidenBoss2.VersionSet
+    :members:
+    :private-members:
+
+:raw-html:`<br />`
+
+VertexColourFile
+================
+
+.. attributetable:: FixRaidenBoss2.VertexColourFile
+
+.. autoclass:: FixRaidenBoss2.VertexColourFile
     :members:
     :private-members:
 

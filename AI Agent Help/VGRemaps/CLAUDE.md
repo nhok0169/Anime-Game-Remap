@@ -1436,6 +1436,15 @@ compiled path learned after this section was written (a file plays every role it
 the mod has no file for is bound to the source's own texture, downloaded). The maintainer moves the
 test mods between `WWMI/Mods` and its parent between turns: `find` by name before trusting a path.
 
+## A game update can RENUMBER a skeleton: LynaePeppermint at 4.0 (2026-12-22)
+
+4.0 dropped two of her bones no vertex used (128 and 158), so 129-157 are one lower and 159-182 two lower. The shapes did
+not move, so pair the old and new bones by the vertices they carry, not by index. A renumbering is `VGRemapData` rows:
+the character onto herself from each older version to the new one AND the new one's identity row (without it the
+newest-at-or-below lookup hands a new mod the old renumbering), her component maps, and the remaps both ways at the new
+version; plus `BoneCentroids` at the new numbering (the mean position of the vertices a bone carries over half of), which
+is what recognises an older mod by its geometry.
+
 ## Mechanics that cost time once
 
 - **Patching `VGRemapData.cpp`**: CRLF; named regex groups end to end; re-parse and assert

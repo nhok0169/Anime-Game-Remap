@@ -461,7 +461,7 @@ namespace AGRemapCore {
         }
 
         std::error_code copyError;
-        std::filesystem::copy_file(FileService::strToPath(*source), resolvedFilename, std::filesystem::copy_options::overwrite_existing, copyError);
+        std::filesystem::copy_file(FileService::strToPath(*source), FileService::strToPath(resolvedFilename), std::filesystem::copy_options::overwrite_existing, copyError);
 
         if (copyError) {
             // The remembered file is gone (or unreadable). Go to the network and re-remember --

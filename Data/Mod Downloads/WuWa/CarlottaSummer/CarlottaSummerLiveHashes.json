@@ -1,0 +1,20 @@
+{
+  "_": "CarlottaSummer's textures (the Splashing Summer outfit; body and hair): the hash WWMI-Assets (2.7, PlayerCharacterData/CarlottaSkin1Body, CarlottaSkin1HairNormal) and this download folder file them under -> the hash the game binds with its texture quality (LOD bias, ImageDetail) at its maximum, 2. Paired by pixel correlation over every channel that varies (over 0.999 each) off a character-menu frame dump at WuWa 4.0, FrameAnalysis-Full40CarlottaSummer-2026-12-23-045836 (the outfit's preview, no Carlotta mod installed). One by hand: the game redrew 71ef9c36 (a normal map; colour over 0.997 the same, the alpha carries skin detail now). Missing: 581a4846, 75bd903e and 83141b71, which no draw of that frame binds. Feed it to Tools/Misc/Diagnostics/wwmiTextureFix.py as --live.",
+  "05824707": "3674bae1",
+  "21f813ba": "742c5c7b",
+  "2fae5fc8": "bf556800",
+  "30bc60f3": "b1245e44",
+  "38d5560d": "79ec3745",
+  "4b1c9555": "4f55ee89",
+  "71ef9c36": "54eb97ae",
+  "8383cbbf": "a506a70d",
+  "8cb532af": "28b70112",
+  "8dc9c2be": "a891b786",
+  "9c97599c": "3229abd2",
+  "9ec0b80f": "5be8371d",
+  "c7918746": "d9a09450",
+  "e7520ca5": "00e0f918",
+  "ea549e9a": "69cca045",
+  "f8ab33e2": "f46479d8",
+  "fc76838a": "abe03def"
+}

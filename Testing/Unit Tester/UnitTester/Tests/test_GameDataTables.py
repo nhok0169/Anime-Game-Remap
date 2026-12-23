@@ -17,7 +17,7 @@ class GameDataTablesTest(BaseUnitTest):
     those configs carried
     """
 
-    V36, V37, V38 = FRB.Version.parse("3.6"), FRB.Version.parse("3.7"), FRB.Version.parse("3.8")
+    V36, V37, V38, V40 = (FRB.Version.parse(v) for v in ("3.6", "3.7", "3.8", "4.0"))
 
     def modType(self, name):
         return FRB.ModTypes[name].value
@@ -37,7 +37,7 @@ class GameDataTablesTest(BaseUnitTest):
 
     def test_drawPasses_aLaterVersionReadsTheNewestRowBelowIt(self):
         target = self.modType("LynaePeppermint")
-        self.assertEqual(target.getDrawPass("component3", "main", FRB.Version.parse("9.9")), target.getDrawPass("component3", "main", self.V38))
+        self.assertEqual(target.getDrawPass("component3", "main", FRB.Version.parse("9.9")), target.getDrawPass("component3", "main", self.V40))
         self.assertEqual(target.getDrawPass("component3", "main", FRB.Version.parse("3.7.5")), target.getDrawPass("component3", "main", self.V37))
 
     def test_drawPasses_theGame38UpdateIsANewerRow(self):
@@ -45,6 +45,57 @@ class GameDataTablesTest(BaseUnitTest):
         target = self.modType("LynaePeppermint")
         self.assertEqual(target.getDrawPass("component3", "main", self.V37), "1f324d354402418c")
         self.assertEqual(target.getDrawPass("component3", "main", self.V38), "2b1664133319ac36")
+
+    def test_drawPasses_theGame40UpdateMovedTheBodyShaders(self):
+        # 4.0 gave these slots new shaders, and Changli's coat one more in the team menu than anywhere else
+        for name, component, old, new in (("SanhuaExorcist", "component3", "88953c56c837b113", ["79b8181d73bca299"]),
+                                          ("Changli", "component3", "a443567ab211f857", ["f1442df3d750085f", "f789f9c698d66d4b"]),
+                                          ("Changli", "component4", "d27247ff8ef85007", ["ed0ccdbb5d9c1503"]),
+                                          ("Jinhsi", "component3", "efb5cf2898511e80", ["76a30b95d1edcc16"]),
+                                          ("JinhsiBlossom", "component4", "efb5cf2898511e80", ["76a30b95d1edcc16"])):
+            target = self.modType(name)
+            self.assertEqual(list(target.getDrawPassShaders(component, "main", self.V38)), [old])
+            self.assertEqual(list(target.getDrawPassShaders(component, "main", self.V40)), new)
+            self.assertEqual(set(target.getDrawPassTags(component, "main", self.V40)), set(target.getDrawPassTags(component, "main", self.V38)))
+
+    def test_drawPasses_aSharedVertexShaderHasOneTagAtAVersion(self):
+        # two characters' fixes may be installed together, and each writes the tag of every vertex shader it gates on
+        tags = {}
+        for name in ("Sanhua", "SanhuaExorcist", "Chisa", "ChisaParfait", "Lynae", "LynaePeppermint", "Changli", "ChangliNymph", "Jinhsi", "JinhsiBlossom"):
+            target = self.modType(name)
+            for c in range(target.getComponentCount("component", self.V40)):
+                for prefix in ("main", "other"):
+                    for drawPass in target.getDrawPassNames(f"component{c}", prefix, self.V40):
+                        for shader, tag in zip(target.getDrawPassShaders(f"component{c}", drawPass, self.V40), target.getDrawPassTags(f"component{c}", drawPass, self.V40)):
+                            tags.setdefault(shader, {}).setdefault(tag, f"{name} component{c} {drawPass}")
+        self.assertEqual({s: t for s, t in tags.items() if len(t) > 1}, {})
+
+    def test_textureRegisters_changlisUpperBodyMovedAt40(self):
+        target = self.modType("Changli")
+        at = lambda version: [target.getTextureRegister("component3", role, version) for role in ("upperDiffuse", "upperShared", "upperDetail", "upperRamp", "upperSubsurface")]
+        self.assertEqual(at(self.V38), ["ps-t2", "ps-t6", "ps-t4", "ps-t5", "ps-t7"])
+        self.assertEqual(at(self.V40), ["ps-t2", "ps-t4", "ps-t5", "ps-t6", "ps-t7"])
+
+    # =========================== LynaePeppermint's 4.0 skeleton ===========================
+
+    def test_skeletonNumberings_peppermintsMovedAt40(self):
+        target = self.modType("LynaePeppermint")
+        self.assertEqual([n.version for n in target.getSkeletonNumberings(self.V38)], ["3.7"])
+        old, new = target.getSkeletonNumberings(self.V40)
+        self.assertEqual((old.version, new.version, dict(new.toReference)), ("3.7", "4.0", {}))
+        self.assertEqual(dict(old.toReference), {**{i: i - 1 for i in range(129, 158)}, **{i: i - 2 for i in range(159, 183) if i in dict(old.toReference)}})
+        self.assertGreater(len(target.getBoneCentroids(self.V40)), 200)
+
+    def test_vgRemaps_peppermints40RowsAreThe37OnesRenumbered(self):
+        lynae, skin = self.modType("Lynae"), self.modType("LynaePeppermint")
+        renumber = dict(skin.getVGRemap("LynaePeppermint", self.V37, self.V40, "", "").remap)
+        for source in (self.V36, self.V37):
+            old = dict(lynae.getVGRemap("LynaePeppermint", source, self.V38).remap)
+            new = dict(lynae.getVGRemap("LynaePeppermint", source, self.V40).remap)
+            self.assertEqual(new, {bone: renumber[to] for bone, to in old.items()})
+        old = dict(skin.getVGRemap("Lynae", self.V37, self.V40).remap)
+        new = dict(skin.getVGRemap("Lynae", self.V40, self.V40).remap)
+        self.assertEqual({b: new[renumber[b]] for b in old if old[b]}, {b: to for b, to in old.items() if to})
 
     def test_drawPasses_noRowIsNone(self):
         self.assertIsNone(self.modType("LynaePeppermint").getDrawPass("component3", "noSuchPass", self.V37))
@@ -133,6 +184,33 @@ class GameDataTablesTest(BaseUnitTest):
     def test_gameShaders_anOlderVersionReadsTheOldestRow(self):
         lynae = self.modType("Lynae")
         self.assertEqual(lynae.getGameShader("LynaeUpper", self.V36), lynae.getGameShader("LynaeUpper", self.V37))
+
+    def test_gameShaders_atFourPointZeroReadTheMovedRows(self):
+        # 4.0 put a row at 20 of cb3; 3.7's code also reads cb0's row one later since 3.8
+        shaders = {"Lynae": ["LynaeBangs", "LynaeFilm", "LynaeHair", "LynaeLower", "LynaeUpper"],
+                   "LynaePeppermint": ["LynaePeppermint" + part for part in ("Lower", "SheerCoat", "Sheer", "Solid", "Upper")],
+                   "Jinhsi": ["JinhsiBody", "JinhsiSkirt", "JinhsiHair", "JinhsiBangs", "JinhsiBangs2"],
+                   "JinhsiBlossom": ["JinhsiBlossomSheer", "JinhsiBlossomDress", "JinhsiBlossomBody"],
+                   "Changli": ["ChangliTattoo", "ChangliUpper"], "ChangliNymph": ["ChangliNymphShawl", "ChangliNymphSheer"]}
+        for name, games in shaders.items():
+            modType = self.modType(name)
+            for game in games:
+                old, new = modType.getGameShader(game, self.V38), modType.getGameShader(game, self.V40)
+                self.assertNotIn("cb3[23]", new, game)
+                self.assertNotIn("cb3[42]", new, game)
+                self.assertEqual(old.count("cb3[23]"), new.count("cb3[24]"), game)
+                self.assertEqual(old.count("cb3[42]"), new.count("cb3[43]"), game)
+                self.assertNotIn("cb0[285]", new, game)
+                self.assertIn("float4 cb0[287]", new, game)
+                self.assertEqual(modType.getGameShaderBuffers(game, self.V40), modType.getGameShaderBuffers(game, self.V38), game)
+
+    def test_gameShaders_atFourPointZeroSampleTheirPassesRegisters(self):
+        changli = self.modType("Changli")
+        old, new = changli.getGameShader("ChangliUpper", self.V38), changli.getGameShader("ChangliUpper", self.V40)
+        for role, was in (("upperDetail", 3), ("upperRamp", 4), ("upperShared", 5), ("upperSubsurface", 6)):
+            now = changli.getTextureRegister("component3", role, self.V40).removeprefix("ps-t")
+            self.assertEqual(old.count(f" t{was}.Sample"), new.count(f" t{now}.Sample"), role)
+        self.assertNotIn("register(t3)", new)
 
     # =========================== ShapeKeyDispatchSizes ===========================
 

@@ -206,6 +206,7 @@ pybind11_add_module(core
     src/model/files/PyBlendFile.cpp
     src/model/files/PyPositionFile.cpp
     src/model/files/PyTexcoordFile.cpp
+    src/model/files/PyVertexColourFile.cpp
     src/model/files/PyIbFile.cpp
     src/model/files/PyVbFile.cpp
     src/model/strategies/bufEditors/PyBaseBufEditor.cpp

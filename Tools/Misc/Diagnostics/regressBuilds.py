@@ -1,6 +1,7 @@
 """Old build vs new build over a corpus of real mod folders: which folders does a change move?
 
     py -3 regressBuilds.py <corpus.txt> <workDir> --a <pkgA> --b <pkgB> [--jobs 3] [--download disabled]
+        [--from-version 3.8] [--to-version 3.8]
 
 <pkgA> / <pkgB> are folders that each CONTAIN a `FixRaidenBoss2` package (the built `.pyd` and its DLLs
 included). Make <pkgA> by copying `Anime Game Remap (for all users)/api/src/py/FixRaidenBoss2` into a
@@ -27,6 +28,10 @@ with the comment lines right above it and without trailing blank lines, the prea
 section kept in place. For a change that only moves where the fix writes its sections, which 3dmigoto does
 not care about -- a SAME then still says every section's text is the same, and nothing else moved.
 
+`--from-version` / `--to-version` fix every mod at those game versions (the script's `--fromVersion` / `--version`) in place of
+each table's newest. After adding a game update's rows, a sweep at the version BEFORE it must be all SAME: the new rows may
+only be read by a fix made for the new version.
+
 Read every DIFF; a SAME is proof. Then run the Integration Tester too (habit 119): its hand-written
 fixtures hold shapes no real library has.
 """
@@ -42,7 +47,8 @@ RUN = r'''
 import os, sys
 sys.path.insert(0, sys.argv[1]); os.add_dll_directory(os.path.join(sys.argv[1], "FixRaidenBoss2"))
 import FixRaidenBoss2 as FRB
-s = FRB.RemapService(path = sys.argv[2], downloadMode = sys.argv[3], keepBackups = False)
+s = FRB.RemapService(path = sys.argv[2], downloadMode = sys.argv[3], keepBackups = False,
+                      **{k: FRB.Version.parse(v) for k, v in (("fromVersion", sys.argv[4]), ("toVersion", sys.argv[5])) if v})
 s.fix()
 print("fixed", len(s.stats.ini.fixed), "skipped", len(s.stats.ini.skipped))
 '''
@@ -94,7 +100,7 @@ def tree(folder, iniUnordered = False):
     return result
 
 
-def one(src, work, pkgs, download, iniUnordered = False):
+def one(src, work, pkgs, download, iniUnordered = False, versions = ("", "")):
     name = os.path.basename(src.rstrip("/\\"))
     if not os.path.isdir(src):
         return f"MISSING {src}"
@@ -104,7 +110,7 @@ def one(src, work, pkgs, download, iniUnordered = False):
         dst = os.path.join(work, side, name)
         shutil.rmtree(dst, ignore_errors = True)
         shutil.copytree(src, dst)
-        run = subprocess.run([sys.executable, "-c", RUN, pkgs[side], dst, download],
+        run = subprocess.run([sys.executable, "-c", RUN, pkgs[side], dst, download, *versions],
                              capture_output = True, text = True, timeout = 4 * 3600)
         if run.returncode != 0:
             err = run.stderr.strip().splitlines()
@@ -133,6 +139,8 @@ def main():
     parser.add_argument("--download", default = "disabled", choices = ["disabled", "normal", "always"])
     parser.add_argument("--ini-unordered", action = "store_true",
                         help = "compare an .ini as the multiset of its sections, ignoring where each one is written")
+    parser.add_argument("--from-version", default = "", help = "the game version the mods are read at (default: the newest)")
+    parser.add_argument("--to-version", default = "", help = "the game version the mods are fixed to (default: the newest)")
     args = parser.parse_args()
 
     pkgs = {"A": os.path.abspath(args.a), "B": os.path.abspath(args.b)}
@@ -145,7 +153,8 @@ def main():
 
     os.makedirs(args.work, exist_ok = True)
     with cf.ThreadPoolExecutor(args.jobs) as pool:
-        for line in pool.map(lambda folder: one(folder, args.work, pkgs, args.download, args.ini_unordered), folders):
+        for line in pool.map(lambda folder: one(folder, args.work, pkgs, args.download, args.ini_unordered,
+                                                (args.from_version, args.to_version)), folders):
             print(line, flush = True)
 
 

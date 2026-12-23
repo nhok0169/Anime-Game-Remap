@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="196" column="17" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="196" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="197" column="17" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="197" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a1f3e0e3507c7e9c46515e795b817980c" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="201" column="17" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="201" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="202" column="17" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="202" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1ab473448c6f9febc57c430e315cb7a8f8" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="206" column="25" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="206" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="207" column="25" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="207" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a0267edf6016a68bc78f70755ea3f48cf" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="211" column="25" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="211" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="212" column="25" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="212" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a11133f17bbe9ff1be9a3dcba15c8658b" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_hashes" kindref="compound">Hashes</ref> &gt;</type>
@@ -96,7 +96,7 @@ A :cpp:class:`ModType` constructed without one gets a **fully-populated**
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="236" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="236" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="237" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="237" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a0c90fb4f4d2fa375c20939d5876311ee" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_indices" kindref="compound">Indices</ref> &gt;</type>
@@ -122,7 +122,7 @@ Same default as #hashes: a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="253" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="253" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="254" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="254" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1aee3f46205d85109676c1b811c00d3813" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_vertex_counts" kindref="compound">VertexCounts</ref> &gt;</type>
@@ -148,7 +148,7 @@ A :cpp:class:`ModType` constructed without one gets a **fully-populated**
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="270" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="270" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="271" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="271" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1acbd757691022d5649aba339426735e57" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_v_g_remaps" kindref="compound">VGRemaps</ref> &gt;</type>
@@ -178,7 +178,7 @@ groups onto another mod&apos;s :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="291" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="291" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="292" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="292" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1ab588f4c8673e52fb290d5d93fab53e1e" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_index_counts" kindref="compound">IndexCounts</ref> &gt;</type>
@@ -201,7 +201,7 @@ which for a GI mod type holds no row of its own and remaps onto nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="305" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="305" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="306" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="306" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1ad20ace4118cefe037427bde84b2e49b0" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_v_g_offsets" kindref="compound">VGOffsets</ref> &gt;</type>
@@ -216,7 +216,7 @@ which for a GI mod type holds no row of its own and remaps onto nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="310" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="310" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="311" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="311" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1ac485835e75b73c79fb5ac598ee3608fa" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_v_g_counts" kindref="compound">VGCounts</ref> &gt;</type>
@@ -231,7 +231,7 @@ which for a GI mod type holds no row of its own and remaps onto nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="315" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="315" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="316" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="316" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a715bcadb0825c6aa32c2eae58ba40dd5" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_shape_key_checksums" kindref="compound">ShapeKeyChecksums</ref> &gt;</type>
@@ -246,7 +246,7 @@ which for a GI mod type holds no row of its own and remaps onto nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="320" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="320" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="321" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="321" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1aeae846fc644e81dd1d4094c6a8ed85e0" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_draw_passes" kindref="compound">DrawPasses</ref> &gt;</type>
@@ -268,7 +268,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="333" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="333" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="334" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="334" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a41a57e853440edfe50c56067d663476d" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_texture_registers" kindref="compound">TextureRegisters</ref> &gt;</type>
@@ -283,7 +283,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="338" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="338" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="339" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="339" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a8dd7836bb611d0c0b8f4fd546cdb10ff" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_game_shaders" kindref="compound">GameShaders</ref> &gt;</type>
@@ -298,7 +298,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="343" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="343" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="344" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="344" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a2882043ebf66d3cb8849b1fab823333c" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_shape_key_dispatch_sizes" kindref="compound">ShapeKeyDispatchSizes</ref> &gt;</type>
@@ -313,7 +313,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="348" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="348" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="349" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="349" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a05570c51660707c24c40f82f21b4b549" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_bone_centroids" kindref="compound">BoneCentroids</ref> &gt;</type>
@@ -328,7 +328,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="353" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="353" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="354" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="354" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a67aa2d7314ce5ecc3245e8d946912a23" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_shape_key_remaps" kindref="compound">ShapeKeyRemaps</ref> &gt;</type>
@@ -343,7 +343,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="358" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="358" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="359" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="359" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1af8cddded53801013f210418e44edc54f" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_material_codes" kindref="compound">MaterialCodes</ref> &gt;</type>
@@ -358,7 +358,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="363" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="363" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="364" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="364" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a8c35390c2a8302f0887f48df252b203e" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_material_colours" kindref="compound">MaterialColours</ref> &gt;</type>
@@ -373,7 +373,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="368" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="368" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="369" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="369" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1ac5548998ed57eaa840b31a04ac035ef7" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_texture_descs" kindref="compound">TextureDescs</ref> &gt;</type>
@@ -388,7 +388,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="373" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="373" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="374" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="374" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a45379cb3646f3ee9b14fd8fba6adcf1b" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_texture_thumbprints" kindref="compound">TextureThumbprints</ref> &gt;</type>
@@ -403,7 +403,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="379" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="379" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="380" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="380" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a3bc24f2c4a4fdbae9b4d34a6a2539ed1" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_texture_kinds" kindref="compound">TextureKinds</ref> &gt;</type>
@@ -418,7 +418,7 @@ than carrying it: this, #textureRegisters, #gameShaders, #shapeKeyDispatchSizes,
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="384" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="384" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="385" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="385" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1aa1d960bce38e6359ce8a2c0a76d7b6cc" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_parse_builder" kindref="compound">IniParseBuilder</ref> &gt;</type>
@@ -451,7 +451,7 @@ mod type can use a different parser for a 4.0-era ``.ini`` file than for a 5.7-e
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="408" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="408" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="409" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="409" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1ad77ee6688dca467d4903c664313dc4e2" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_fix_builder" kindref="compound">IniFixBuilder</ref> &gt;</type>
@@ -483,7 +483,7 @@ different fixer for a 4.0-era ``.ini`` file than for a 5.7-era one -- see
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="431" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="431" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="432" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="432" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_mod_type_1a5ae1f49b122b982681775c277450ab0b" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_remove_builder" kindref="compound">IniRemoveBuilder</ref> &gt;</type>
@@ -514,7 +514,7 @@ one back already bound to that file :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="453" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="453" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="454" column="29" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="454" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -815,7 +815,7 @@ instead -- note that this is a *shared* builder, not a fresh one per :cpp:class:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="169" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="34" bodyend="150"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="170" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="34" bodyend="150"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1ab293ef707209c7c00a703728ddc8a9a3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -849,7 +849,7 @@ Compared case-insensitively against #name and every entry in #aliases
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="465" column="18" bodyfile="src/model/strategies/ModType.cpp" bodystart="153" bodyend="167"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="466" column="18" bodyfile="src/model/strategies/ModType.cpp" bodystart="153" bodyend="167"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a839dc152e85bbaf69e506885f3ea45eb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -873,7 +873,7 @@ Read from the remap targets that actually exist in the asset tables
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="479" column="32" bodyfile="src/model/strategies/ModType.cpp" bodystart="169" bodyend="193"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="480" column="32" bodyfile="src/model/strategies/ModType.cpp" bodystart="169" bodyend="193"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a053254c5865f1b39ba2a9e1683651bcd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; int &gt;</type>
@@ -911,7 +911,7 @@ type has no row for it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="496" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="195" bodyend="208"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="497" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="195" bodyend="208"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1ad0de2f5252c8c84c48e6e00e0e403e32" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_v_g_remap" kindref="compound">VGRemap</ref> &gt;</type>
@@ -996,7 +996,7 @@ The component being fixed from. ``std::nullopt`` leaves the column unconstrained
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="512" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="210" bodyend="222"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="513" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="210" bodyend="222"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1aa0cd6a4b82cec469c399c93c4cba5c27" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1058,7 +1058,7 @@ the ``.ini`` carries, as :cpp:class:`Indices` values are
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="533" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="226" bodyend="228"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="534" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="226" bodyend="228"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1aedfb661ef1f101e08e256e0a981af6c9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1087,7 +1087,7 @@ the ``.ini`` carries, as :cpp:class:`Indices` values are
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="539" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="230" bodyend="232"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="540" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="230" bodyend="232"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1aaf1034c01a7ec43d3d6a2c160e5a3c7c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1116,7 +1116,7 @@ the ``.ini`` carries, as :cpp:class:`Indices` values are
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="545" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="234" bodyend="236"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="546" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="234" bodyend="236"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a8d858a7adbfd16b93816041d15572061" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1146,7 +1146,7 @@ the ``.ini`` carries, as :cpp:class:`Indices` values are
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="551" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="238" bodyend="240"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="552" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="238" bodyend="240"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a3cc3a8bda524e44a6ad85d737a449051" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -1193,7 +1193,7 @@ How many components the mod has (WuWa): ``&lt;prefix&gt;0``, ``&lt;prefix&gt;1``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="565" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="382" bodyend="388"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="566" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="382" bodyend="388"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a6258cbc93ea30bb6942f611c47e26be8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>long long</type>
@@ -1241,7 +1241,7 @@ How many bones the mod&apos;s merged skeleton holds: the furthest any of its com
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="579" column="23" bodyfile="src/model/strategies/ModType.cpp" bodystart="390" bodyend="401"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="580" column="23" bodyfile="src/model/strategies/ModType.cpp" bodystart="390" bodyend="401"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a1e104739863ce9c21163ae794e0ed929" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1302,7 +1302,7 @@ included (``other2`` with no ``other``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="595" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="404" bodyend="428"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="596" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="404" bodyend="428"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a5b9f3a8683818b4e4273e92e56ee9f5b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1360,7 +1360,7 @@ A pass&apos;s vertex shaders (:cpp:func:`getDrawPass`&apos;s ``&lt;pass&gt;``), 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="610" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="430" bodyend="433"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="611" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="430" bodyend="433"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a6832b722db39e759b9d0343f11905889" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1419,7 +1419,7 @@ Each of a pass&apos;s vertex shaders&apos; ``filter_index`` (:cpp:func:`getDrawP
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="626" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="435" bodyend="438"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="627" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="435" bodyend="438"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a90148344dc84b1937cb439f4f12f643d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1445,8 +1445,9 @@ Each of a pass&apos;s vertex shaders&apos; ``filter_index`` (:cpp:func:`getDrawP
         <detaileddescription>
 <para><verbatim>embed:rst 
 One of #drawPasses&apos; values for a draw slot: ``&lt;pass&gt;`` (its vertex shaders, comma-separated),
-``&lt;pass&gt;.ps`` (its pixel shader), ``&lt;pass&gt;.tags`` (each vertex shader&apos;s ``filter_index``) or
-``&lt;pass&gt;.&lt;register&gt;`` (the texture its draw binds there) -- #getDrawPassNames, #getDrawPassShaders and
+``&lt;pass&gt;.ps`` (its pixel shader), ``&lt;pass&gt;.tags`` (each vertex shader&apos;s ``filter_index``),
+``&lt;pass&gt;.&lt;register&gt;`` (the texture its draw binds there), ``&lt;pass&gt;.draw`` (``none``: a remap draws nothing on
+the pass), ``&lt;pass&gt;.gameShader`` (a ``GameShaders`` row: on another character, that pass is drawn with it) or ``&lt;pass&gt;.psTag`` (its pixel shader&apos;s ``filter_index``, where two passes of one vertex shader need telling apart) -- #getDrawPassNames, #getDrawPassShaders and
 #getDrawPassTags read the lists typed
 
 A slot&apos;s rows are read as ONE list per version: the newest version at or below the one wanted that has
@@ -1484,7 +1485,7 @@ even where an older version has it -- so a version that moves one pass restates 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="649" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="295" bodyend="302"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="651" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="295" bodyend="302"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1aa2ac8d62c466be33e9111e991bdee266" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1548,7 +1549,7 @@ that version does not list is not bound on that pass there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="672" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="305" bodyend="311"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="674" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="305" bodyend="311"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1add99b32e20b16a76ec2a751924c7413a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1621,7 +1622,7 @@ it carries (no ``@rabbitfx``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="692" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="313" bodyend="363"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="694" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="313" bodyend="363"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1ad0ecdda832ececfdfa3bd1a88647e18c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1666,7 +1667,7 @@ it carries (no ``@rabbitfx``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="704" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="500" bodyend="502"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="706" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="500" bodyend="502"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a95ed5ed78e3ace4aaa12a36f4896ff50" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::vector&lt; std::uint32_t &gt; &gt;</type>
@@ -1724,7 +1725,7 @@ A constant buffer a game shader&apos;s draw read (:cpp:func:`getGameShader`&apos
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="718" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="440" bodyend="451"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="720" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="440" bodyend="451"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1ad3ced0d7e2077fa50ab5e15f1dce87ca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::map&lt; std::string, std::vector&lt; std::uint32_t &gt; &gt;</type>
@@ -1771,7 +1772,7 @@ Every constant buffer a game shader&apos;s draw read (:cpp:func:`getGameShaderBu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="733" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="453" bodyend="465"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="735" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="453" bodyend="465"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a6b507d72243c5239fbf790da34c3decc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_skeleton_numbering_probe_1_1_numbering" kindref="compound">SkeletonNumberingProbe::Numbering</ref> &gt;</type>
@@ -1808,7 +1809,7 @@ which :cpp:class:`SkeletonNumberingProbe` reads off its geometry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="750" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="467" bodyend="498"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="752" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="467" bodyend="498"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a5e1fa41256e945041eaf24161d245af4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -1840,7 +1841,7 @@ which :cpp:class:`SkeletonNumberingProbe` reads off its geometry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="759" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="504" bodyend="506"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="761" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="504" bodyend="506"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1ad65b0ad2a4d67d26a848efd2a99340a3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::map&lt; long long, std::array&lt; double, 3 &gt; &gt;</type>
@@ -1872,7 +1873,7 @@ which :cpp:class:`SkeletonNumberingProbe` reads off its geometry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="768" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="508" bodyend="537"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="770" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="508" bodyend="537"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1abff7d5f32671d7b3cf9145fe42909595" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::vector&lt; long long &gt; &gt;</type>
@@ -1929,7 +1930,7 @@ which :cpp:class:`SkeletonNumberingProbe` reads off its geometry
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="779" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="636" bodyend="656"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="781" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="636" bodyend="656"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a45d137bdc190d127919ce7ebb9560904" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; long long &gt;</type>
@@ -1988,7 +1989,7 @@ occupies (``propsDetail.flags.film``), ``&lt;role&gt;.&lt;field&gt;.&lt;name&gt;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="795" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="539" bodyend="548"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="797" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="539" bodyend="548"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a5bfe8fc2d279a90565aee15e55b06645" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_colour" kindref="compound">Colour</ref> &gt;</type>
@@ -2045,7 +2046,7 @@ occupies (``propsDetail.flags.film``), ``&lt;role&gt;.&lt;field&gt;.&lt;name&gt;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="807" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="550" bodyend="559"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="809" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="550" bodyend="559"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a5f19a765ecf4ce28f79bf2942504782e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::tuple&lt; std::string, std::uint32_t, std::uint32_t, std::uint32_t &gt; &gt;</type>
@@ -2089,7 +2090,7 @@ occupies (``propsDetail.flags.film``), ``&lt;role&gt;.&lt;field&gt;.&lt;name&gt;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="819" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="561" bodyend="583"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="821" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="561" bodyend="583"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a95c3a825300419c25f0e08932d36e986" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_map&lt; std::string, std::vector&lt; std::uint8_t &gt; &gt;</type>
@@ -2121,7 +2122,7 @@ occupies (``propsDetail.flags.film``), ``&lt;role&gt;.&lt;field&gt;.&lt;name&gt;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="829" column="32" bodyfile="src/model/strategies/ModType.cpp" bodystart="612" bodyend="634"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="831" column="32" bodyfile="src/model/strategies/ModType.cpp" bodystart="612" bodyend="634"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1afeb0ed4c90b45434b2fa4c39308f7deb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; std::string &gt;</type>
@@ -2180,7 +2181,7 @@ the slot, else its row with no slot (``&quot;&quot;``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="845" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="585" bodyend="591"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="847" column="27" bodyfile="src/model/strategies/ModType.cpp" bodystart="585" bodyend="591"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a230906fbab07d06a6aa46f8e112656f3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -2212,7 +2213,80 @@ the slot, else its row with no slot (``&quot;&quot;``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="855" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="593" bodyend="610"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="857" column="22" bodyfile="src/model/strategies/ModType.cpp" bodystart="593" bodyend="610"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a318d8ff9abc7dd43feb251615799ed6c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename R</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>P</declname>
+            <defname>P</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>A</declname>
+            <defname>A</defname>
+          </param>
+        </templateparamlist>
+        <type>R</type>
+        <definition>R AGRemapCore::ModType::required</definition>
+        <argsstring>(std::optional&lt; R &gt;(ModType::*getter)(P...) const, const std::string &amp;getterName, const A &amp;... args) const</argsstring>
+        <name>required</name>
+        <qualifiedname>AGRemapCore::ModType::required</qualifiedname>
+        <param>
+          <type>std::optional&lt; R &gt;(ModType::*)(P...) const</type>
+          <declname>getter</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>getterName</declname>
+        </param>
+        <param>
+          <type>const A &amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The row &apos;getter&apos; answers for &apos;args&apos;, or an error naming the row it lacks (``std::out_of_range``) -- for a table
+a fix cannot do without. The C++ side of each getter&apos;s ``required`` argument in Python
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>getter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The getter, eg. <computeroutput>&amp;<ref refid="class_a_g_remap_core_1_1_mod_type_1aa2ac8d62c466be33e9111e991bdee266" kindref="member">ModType::getTextureRegister</ref></computeroutput> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>getterName</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The getter&apos;s name, for the error </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The getter&apos;s arguments</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The row </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="873" column="15" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="873" bodyend="881"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a521fa433e2e2b94c70f182c568873dc1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2230,7 +2304,7 @@ the slot, else its row with no slot (``&quot;&quot;``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="862" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="658" bodyend="682"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="888" column="25" bodyfile="src/model/strategies/ModType.cpp" bodystart="658" bodyend="682"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a7efb7c18eec1a75d4724a64c6a8eef93" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2291,7 +2365,7 @@ Returns nothing: the fix it produces is written out by
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="878" column="18" bodyfile="src/model/strategies/ModType.cpp" bodystart="684" bodyend="701"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="904" column="18" bodyfile="src/model/strategies/ModType.cpp" bodystart="684" bodyend="701"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1ad6dab03cb8c6d73e5d22248fc8e4ed7e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ranges" kindref="compound">Ranges</ref>&lt; long long &gt;</type>
@@ -2354,7 +2428,121 @@ wanted -- see :cpp:func:`ModMappedAssets::hasFrom`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/ModType.h" line="897" column="20" bodyfile="src/model/strategies/ModType.cpp" bodystart="703" bodyend="716"/>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="923" column="20" bodyfile="src/model/strategies/ModType.cpp" bodystart="703" bodyend="716"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a157c3cbcc590b15908739155de67036d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>static std::string AGRemapCore::ModType::describeArg</definition>
+        <argsstring>(const char *value)</argsstring>
+        <name>describeArg</name>
+        <qualifiedname>AGRemapCore::ModType::describeArg</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="929" column="32" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="929" bodyend="929"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1ab3edacd5dee3c53f3dc7c22bb3b718f7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>static std::string AGRemapCore::ModType::describeArg</definition>
+        <argsstring>(const std::string &amp;value)</argsstring>
+        <name>describeArg</name>
+        <qualifiedname>AGRemapCore::ModType::describeArg</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="930" column="32" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="930" bodyend="930"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1adae5992bace20a9050ffc06a963ed069" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>static std::string AGRemapCore::ModType::describeArg</definition>
+        <argsstring>(const std::optional&lt; std::string &gt; &amp;value)</argsstring>
+        <name>describeArg</name>
+        <qualifiedname>AGRemapCore::ModType::describeArg</qualifiedname>
+        <param>
+          <type>const std::optional&lt; std::string &gt; &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="931" column="32" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="931" bodyend="931"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a02ace751f6ee55c3f6497ad65824ab86" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>static std::string AGRemapCore::ModType::describeArg</definition>
+        <argsstring>(const Version &amp;value)</argsstring>
+        <name>describeArg</name>
+        <qualifiedname>AGRemapCore::ModType::describeArg</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="932" column="32" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="932" bodyend="932"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1a82ba7e9ef3274a6e9c1079922ff97a99" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>static std::string AGRemapCore::ModType::describeArg</definition>
+        <argsstring>(const std::optional&lt; Version &gt; &amp;value)</argsstring>
+        <name>describeArg</name>
+        <qualifiedname>AGRemapCore::ModType::describeArg</qualifiedname>
+        <param>
+          <type>const std::optional&lt; <ref refid="class_a_g_remap_core_1_1_version" kindref="compound">Version</ref> &gt; &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="933" column="32" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="933" bodyend="933"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_type_1aeee596df6ccb2d0677848508b8e765b0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>static std::string AGRemapCore::ModType::describeArg</definition>
+        <argsstring>(const T &amp;)</argsstring>
+        <name>describeArg</name>
+        <qualifiedname>AGRemapCore::ModType::describeArg</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/ModType.h" line="935" column="32" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="935" bodyend="935"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2368,10 +2556,16 @@ Meant to carry the full C++-side representation of a mod type -- contrast with t
 Exposed to Python as ``ModType``.
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/strategies/ModType.h" line="75" column="5" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="75" bodyend="900"/>
+    <location file="include/AGRemapCore/model/strategies/ModType.h" line="76" column="5" bodyfile="include/AGRemapCore/model/strategies/ModType.h" bodystart="76" bodyend="936"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a0267edf6016a68bc78f70755ea3f48cf" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>aliases</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a05570c51660707c24c40f82f21b4b549" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>boneCentroids</name></member>
+      <member refid="class_a_g_remap_core_1_1_mod_type_1a157c3cbcc590b15908739155de67036d" prot="private" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>describeArg</name></member>
+      <member refid="class_a_g_remap_core_1_1_mod_type_1ab3edacd5dee3c53f3dc7c22bb3b718f7" prot="private" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>describeArg</name></member>
+      <member refid="class_a_g_remap_core_1_1_mod_type_1adae5992bace20a9050ffc06a963ed069" prot="private" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>describeArg</name></member>
+      <member refid="class_a_g_remap_core_1_1_mod_type_1a02ace751f6ee55c3f6497ad65824ab86" prot="private" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>describeArg</name></member>
+      <member refid="class_a_g_remap_core_1_1_mod_type_1a82ba7e9ef3274a6e9c1079922ff97a99" prot="private" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>describeArg</name></member>
+      <member refid="class_a_g_remap_core_1_1_mod_type_1aeee596df6ccb2d0677848508b8e765b0" prot="private" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>describeArg</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1aeae846fc644e81dd1d4094c6a8ed85e0" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>drawPasses</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a7efb7c18eec1a75d4724a64c6a8eef93" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>fixIni</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a8dd7836bb611d0c0b8f4fd546cdb10ff" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>gameShaders</name></member>
@@ -2418,6 +2612,7 @@ Exposed to Python as ``ModType``.
       <member refid="class_a_g_remap_core_1_1_mod_type_1a8b8419091537d5cfc6f589ac69fddab1" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>ModType</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a1f3e0e3507c7e9c46515e795b817980c" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>modTypeId</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1ab473448c6f9febc57c430e315cb7a8f8" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>name</name></member>
+      <member refid="class_a_g_remap_core_1_1_mod_type_1a318d8ff9abc7dd43feb251615799ed6c" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>required</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a715bcadb0825c6aa32c2eae58ba40dd5" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>shapeKeyChecksums</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a2882043ebf66d3cb8849b1fab823333c" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>shapeKeyDispatchSizes</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_type_1a67aa2d7314ce5ecc3245e8d946912a23" prot="public" virt="non-virtual"><scope>AGRemapCore::ModType</scope><name>shapeKeyRemaps</name></member>

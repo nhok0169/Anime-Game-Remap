@@ -1383,6 +1383,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other.ps"}, "9b4b2d7158e99785"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other.tags"}, "3381.73,3381.731"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.gameShader"}, "JinhsiBlossomDress"},
+        // her dress, body and sheer skirt are drawn two-sided since 4.0 (her frames share a rasterizer state Jinhsi's slots do not),
+        // where Jinhsi's slots cull back faces: a thigh ring modelled inside-out vanished on them
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.cull"}, "none"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main"}, "76a30b95d1edcc16"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.ps"}, "7a80af2c6c9dc341"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.tags"}, "3381.761"},
@@ -1391,6 +1394,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other.ps"}, "9b4b2d7158e99785"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other.tags"}, "3381.73,3381.731"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.gameShader"}, "JinhsiBlossomBody"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.cull"}, "none"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "main"}, "b8bdb2649e98400c,4f13cf6f8ba1f4a9"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "main.ps"}, "40c69c0bc4420bf1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "main.tags"}, "3381.615,3381.615"},
@@ -1404,6 +1408,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.ps"}, "b49f625c7722745f"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.tags"}, "3381.511"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.gameShader"}, "JinhsiBlossomSheer"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.cull"}, "none"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "other.remapDraw"}, "none"},
         // ===== END KEPT BY HAND: Wuthering Waves 4.0 =====
         // ===== KEPT BY HAND: Zenless Zone Zero =====

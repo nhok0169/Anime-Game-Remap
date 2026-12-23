@@ -427,6 +427,9 @@ def makeFixer(parser, toModName, modTypeId):
                         assigned += [(S.getTextureRegister(c, role, FROM, required = True), "") for role in OVERLAY[c]]
                     if assigned:
                         runs = backups.wrap(runs, assigned)
+                    cull = S.getDrawPass(c, p + ".cull", FROM)      # the faces her pass culls, where the slot's differ
+                    if cull is not None:
+                        lines += [(K.RasterizerStateMerge, "true"), (K.Cull, cull)]
                     lines.append((K.DrawIndexed, value))
                     (text.open if i == 0 else text.orElseIf)(ownGuard(slot, p))
                     text.keys(runs)
@@ -530,11 +533,11 @@ def makeFixer(parser, toModName, modTypeId):
 
         # ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`). Each draw of such a component
         #      runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its pixel shader's
-        #      `<pass>.psTag` where it has one), draws it through a CustomShader with her shader (the target slot's cull state
-        #      kept) -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
-        #      target's registers moved to hers (`ref`), a role of hers the target has no register for bound by her overlay list
-        #      -- and as it was on the slot's other passes. Every register a CustomShader assigns is saved before it runs and put
-        #      back after (a later draw reads it)
+        #      `<pass>.psTag` where it has one), draws it through a CustomShader with her shader (culling the target slot's faces, or
+        #      hers where the two differ: `<pass>.cull`) -- its code and constant buffers files beside the mod's mesh, the textures
+        #      the lists bound at the target's registers moved to hers (`ref`), a role of hers the target has no register for bound
+        #      by her overlay list -- and as it was on the slot's other passes. Every register a CustomShader assigns is saved before
+        #      it runs and put back after (a later draw reads it)
         named("ownShader", FRB.GraphGroupEdit([{("", c): [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value, c = c: replaceDraw(c, value.strip()), FRB.RegAnchorAdd.Placement.Replace)]
                                                 for c in OWN_PASSES}])),
         named("ownShader", FRB.GraphCreate((0, "", "ownShader"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: ownSections())),

@@ -1424,7 +1424,8 @@ namespace AGRemapCore {
             //      tags, and its pixel shader's `<pass>.psTag` where it has one), draws it through a CustomShader with her
             //      shader -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
             //      target's registers moved to hers (`ref`), a role of hers the target has no register for bound by her overlay
-            //      list (`overlayRoles`) -- and as it was on the slot's other passes. The target slot's own cull state is kept.
+            //      list (`overlayRoles`) -- and as it was on the slot's other passes. The faces it culls are the target slot's, or her
+            //      own where the two characters' passes differ (`<pass>.cull`).
             //      Every register a CustomShader assigns is saved before it runs and put back after (a later draw reads it)
             {
                 const auto drawId = [](const std::string& value) {      // a draw's value, spelled as a section name can be
@@ -1608,6 +1609,9 @@ namespace AGRemapCore {
                                 }
                                 if (!assigned.empty()) {
                                     runs = backups.wrap(runs, assigned);
+                                }
+                                if (const std::optional<std::string> cull = S.getDrawPass(c, pass + ".cull", FROM)) {
+                                    lines.insert(lines.end(), {{K::RasterizerStateMerge, "true"}, {K::Cull, *cull}});
                                 }
                                 lines.emplace_back(K::DrawIndexed, value);
                                 if (first) {

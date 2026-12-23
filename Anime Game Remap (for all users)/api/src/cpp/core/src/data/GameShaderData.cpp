@@ -36,6 +36,8 @@
 #include <cstdio>
 #include <map>
 #include <optional>
+#include <regex>
+#include <stdexcept>
 #include <utility>
 
 namespace {
@@ -114,6 +116,20 @@ namespace {
         Moves moves = From37;
         moves.textures = std::move(textures);
         return moves;
+    }
+
+    // The code of a one-sided pass whose material a later version made two-sided: on a back face the game's shader turns
+    // round the normal its main light reads, and only that one (the reflections, the rim and the surface's own normal
+    // output keep theirs), or the face is lit as if from behind
+    std::string twoSided(const std::string& code) {
+        static const std::regex FaceInput(R"(uint (v\d+) : SV_IsFrontFace)");
+        static const std::regex LightNormal(R"(  r0\.xyz = -r0\.xyz \* r1\.(?:www|zzz) \+ v1\.xyz;\n  r0\.xyz = (cb4\[\d+\]\.www) \* r0\.xyz \+ (r\d+\.xyz);)");
+        std::smatch face, normal;
+        if (!std::regex_search(code, face, FaceInput) || !std::regex_search(code, normal, LightNormal)) {
+            throw std::logic_error("GameShaderData: no light normal found to make two-sided");
+        }
+        const std::string turned = "(" + face[1].str() + ".x ? " + normal[2].str() + " : -" + normal[2].str() + ")";
+        return normal.prefix().str() + "  r0.xyz = lerp(" + turned + ", v1.xyz, " + normal[1].str() + ");" + normal.suffix().str();
     }
 }
 // Kept by hand: a game shader is captured by Tools/Misc/Diagnostics/wwmiShaderData.py into a GameShaderCode function
@@ -211,9 +227,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiHair"}, moved(jinhsiHairShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs"}, moved(jinhsiBangsShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2"}, moved(jinhsiBangs2Shader38().ps, From38)},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer"}, moved(jinhsiBlossomSheerShader38().ps, From38)},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress"}, moved(jinhsiBlossomDressShader38().ps, From38)},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody"}, moved(jinhsiBlossomBodyShader38().ps, From38)},
+        // (her sheer skirt, dress and body are drawn two-sided since 4.0: `main.cull` in DrawPassData.cpp)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer"}, twoSided(moved(jinhsiBlossomSheerShader38().ps, From38))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress"}, twoSided(moved(jinhsiBlossomDressShader38().ps, From38))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody"}, twoSided(moved(jinhsiBlossomBodyShader38().ps, From38))},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomHair"}, moved(jinhsiBlossomHairShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs"}, moved(jinhsiBlossomBangsShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs2"}, moved(jinhsiBlossomBangs2Shader38().ps, From38)},

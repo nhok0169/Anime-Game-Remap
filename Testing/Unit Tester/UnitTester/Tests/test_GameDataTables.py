@@ -61,7 +61,7 @@ class GameDataTablesTest(BaseUnitTest):
     def test_drawPasses_aSharedVertexShaderHasOneTagAtAVersion(self):
         # two characters' fixes may be installed together, and each writes the tag of every vertex shader it gates on
         tags = {}
-        for name in ("Sanhua", "SanhuaExorcist", "Chisa", "ChisaParfait", "Lynae", "LynaePeppermint", "Changli", "ChangliNymph", "Jinhsi", "JinhsiBlossom"):
+        for name in ("Sanhua", "SanhuaExorcist", "Chisa", "ChisaParfait", "Lynae", "LynaePeppermint", "Changli", "ChangliNymph", "Jinhsi", "JinhsiBlossom", "Mornye", "MornyePlush"):
             target = self.modType(name)
             for c in range(target.getComponentCount("component", self.V40)):
                 for prefix in ("main", "other"):

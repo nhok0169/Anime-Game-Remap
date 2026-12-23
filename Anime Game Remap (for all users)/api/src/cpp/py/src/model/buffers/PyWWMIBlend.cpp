@@ -160,12 +160,24 @@ files: :class:`WWMIBlend.RemapFiles`
 
 legacy: Optional[:class:`WWMIBlend.LegacyLift`]
     The mod's legacy lift, for a mod from before WWMI's merged skeleton. **Default**: ``None``
+
+tables: Dict[:class:`int`, List[:class:`int`]]
+    The remap's tables (:meth:`WWMIBlend.remapTables`); none for one table over the whole row. **Default**: ``{}``
+
+indexPath: :class:`str`
+    The mod's index buffer, read with ``tables``. **Default**: ``""``
+
+drawRanges: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]
+    source component -> the (index count, first index) of each of its draws, read with ``tables``. **Default**: ``{}``
     )doc")
         .def(py::init([](std::string positionPath, std::string vertexVGPath, AGRC::VGRemap row, AGRC::WWMIBlend::RemapFiles files,
-                         std::optional<AGRC::WWMIBlend::LegacyLift> legacy) {
+                         std::optional<AGRC::WWMIBlend::LegacyLift> legacy, AGRC::WWMIBlend::RemapTables tables, std::string indexPath,
+                         std::map<int, std::vector<std::pair<long long, long long>>> drawRanges) {
             return AGRC::WWMIBlend::RemapInputs{std::move(positionPath), std::move(vertexVGPath), std::move(row), std::move(files),
-                                                std::move(legacy)};
-        }), py::arg("positionPath"), py::arg("vertexVGPath"), py::arg("row"), py::arg("files"), py::arg("legacy") = py::none())
+                                                std::move(legacy), std::move(tables), std::move(indexPath), std::move(drawRanges)};
+        }), py::arg("positionPath"), py::arg("vertexVGPath"), py::arg("row"), py::arg("files"), py::arg("legacy") = py::none(),
+            py::arg("tables") = AGRC::WWMIBlend::RemapTables(), py::arg("indexPath") = "",
+            py::arg("drawRanges") = std::map<int, std::vector<std::pair<long long, long long>>>())
         .def_readwrite("positionPath", &AGRC::WWMIBlend::RemapInputs::positionPath, ":class:`str`: The mod's ``Position.buf``")
         .def_readwrite("vertexVGPath", &AGRC::WWMIBlend::RemapInputs::vertexVGPath,
                        ":class:`str`: The mod's own ``BlendRemapVertexVG.buf``, or ``\"\"`` for none")
@@ -173,11 +185,18 @@ legacy: Optional[:class:`WWMIBlend.LegacyLift`]
         .def_readwrite("files", &AGRC::WWMIBlend::RemapInputs::files,
                        ":class:`WWMIBlend.RemapFiles`: The remap's three buffers, each relative to the ``.ini`` file")
         .def_readwrite("legacy", &AGRC::WWMIBlend::RemapInputs::legacy,
-                       "Optional[:class:`WWMIBlend.LegacyLift`]: The mod's legacy lift, for a mod from before WWMI's merged skeleton");
+                       "Optional[:class:`WWMIBlend.LegacyLift`]: The mod's legacy lift, for a mod from before WWMI's merged skeleton")
+        .def_readwrite("tables", &AGRC::WWMIBlend::RemapInputs::tables,
+                       "Dict[:class:`int`, List[:class:`int`]]: The remap's tables (:meth:`WWMIBlend.remapTables`); none for one table over the whole row")
+        .def_readwrite("indexPath", &AGRC::WWMIBlend::RemapInputs::indexPath, ":class:`str`: The mod's index buffer, read with :attr:`tables`")
+        .def_readwrite("drawRanges", &AGRC::WWMIBlend::RemapInputs::drawRanges,
+                       "Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]: source component -> the (index count, first index) of each of "
+                       "its draws, read with :attr:`tables`");
 
     wwmiBlend.attr("PositionStride") = AGRC::WWMIBlend::PositionStride;
     wwmiBlend.attr("MaxByteBone") = AGRC::WWMIBlend::MaxByteBone;
     wwmiBlend.attr("RemapSize") = AGRC::WWMIBlend::RemapSize;
+    wwmiBlend.attr("LocalIds") = AGRC::WWMIBlend::LocalIds;
 
     wwmiBlend.def_static("blendElements", [](std::size_t influences) {
         return elementsToPy(AGRC::WWMIBlend::blendElements(influences));
@@ -405,10 +424,14 @@ Tuple[:class:`bytes`, List[:class:`int`]]
     wwmiBlend.def_static("writeRemap", [](const std::string& blendPath, const std::string& fixedPath,
                                           const std::string& srcVertexVGPath, const std::string& positionPath,
                                           const py::object& row, const AGRC::WWMIBlend::RemapFiles& out,
-                                          const std::optional<AGRC::WWMIBlend::LegacyLift>& legacy) {
-        AGRC::WWMIBlend::writeRemap(blendPath, fixedPath, srcVertexVGPath, positionPath, vgRemapFromPy(row), out, legacy);
+                                          const std::optional<AGRC::WWMIBlend::LegacyLift>& legacy,
+                                          const AGRC::WWMIBlend::RemapTables& tables, const std::string& indexPath,
+                                          const std::map<int, std::vector<std::pair<long long, long long>>>& drawRanges) {
+        AGRC::WWMIBlend::writeRemap(blendPath, fixedPath, srcVertexVGPath, positionPath, vgRemapFromPy(row), out, legacy, tables,
+                                    indexPath, drawRanges);
     }, py::arg("blendPath"), py::arg("fixedPath"), py::arg("srcVertexVGPath"), py::arg("positionPath"), py::arg("row"),
-       py::arg("out"), py::arg("legacy") = py::none(), R"doc(
+       py::arg("out"), py::arg("legacy") = py::none(), py::arg("tables") = AGRC::WWMIBlend::RemapTables(), py::arg("indexPath") = "",
+       py::arg("drawRanges") = std::map<int, std::vector<std::pair<long long, long long>>>(), R"doc(
 Remaps a blend ONTO a character whose merged skeleton passes 256 bones, writing WWMI's blend remap for it
 
 One remap serves the whole mesh, over the distinct targets ``row`` names, so a caller can declare the
@@ -442,10 +465,66 @@ legacy: Optional[:class:`WWMIBlend.LegacyLift`]
 
     **Default**: ``None``
 
+tables: Dict[:class:`int`, List[:class:`int`]]
+    The remap's tables (:meth:`WWMIBlend.remapTables`); none for one table over the whole row. **Default**: ``{}``
+
+indexPath: :class:`str`
+    The mod's index buffer, read with ``tables``. **Default**: ``""``
+
+drawRanges: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]
+    source component -> the (index count, first index) of each of its draws, read with ``tables``. **Default**: ``{}``
+
 Raises
 ------
 :class:`RuntimeError`
     Also when ``row`` maps to a bone a remap of :attr:`RemapSize` entries cannot name
+    )doc");
+
+    wwmiBlend.def_static("remapTables", [](const std::string& blendPath, const std::string& srcVertexVGPath,
+                                           const std::string& positionPath, const py::object& row, const std::string& indexPath,
+                                           const std::map<int, std::vector<std::pair<long long, long long>>>& drawRanges,
+                                           const std::optional<AGRC::WWMIBlend::LegacyLift>& legacy) {
+        return AGRC::WWMIBlend::remapTables(blendPath, srcVertexVGPath, positionPath, vgRemapFromPy(row), indexPath, drawRanges, legacy);
+    }, py::arg("blendPath"), py::arg("srcVertexVGPath"), py::arg("positionPath"), py::arg("row"), py::arg("indexPath"),
+       py::arg("drawRanges"), py::arg("legacy") = py::none(), R"doc(
+The tables a blend remap over ``row`` needs: none where one table serves the whole mesh, else one per source component, over
+the target bones the vertices of its draws reach
+
+A vertex names its bones by one byte, so a table serves at most :attr:`LocalIds` target bones. A row onto more would wrap the
+ids past that onto other bones, so each component gets a table of its own and its draw binds the skeleton gathered for it
+
+Parameters
+----------
+blendPath: :class:`str`
+    The mod's ``Blend.buf``
+
+srcVertexVGPath: :class:`str`
+    The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
+
+positionPath: :class:`str`
+    Its ``Position.buf``
+
+row: Union[:class:`VGRemap`, Dict[:class:`int`, :class:`int`]]
+    The vertex group remap
+
+indexPath: :class:`str`
+    The mod's index buffer
+
+drawRanges: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]
+    source component -> the (index count, first index) of each of its draws
+
+legacy: Optional[:class:`WWMIBlend.LegacyLift`]
+    The mod's legacy lift, for a mod from before WWMI's merged skeleton. **Default**: ``None``
+
+Raises
+------
+:class:`RuntimeError`
+    When a buffer cannot be read, or one component alone reaches more than :attr:`LocalIds` target bones
+
+Returns
+-------
+Dict[:class:`int`, List[:class:`int`]]
+    source component -> its table's target bones, in ascending order
     )doc");
 
 }

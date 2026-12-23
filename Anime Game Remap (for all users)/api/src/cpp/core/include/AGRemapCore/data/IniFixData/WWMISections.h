@@ -48,6 +48,11 @@ namespace AGRemapCore {
             using Section = IfTemplate<std::string, std::string>;
 
             /**
+             * @brief `KVPs`_, in order
+             */
+            using KVPs = std::vector<std::pair<std::string, std::string>>;
+
+            /**
              * @brief What skeletonSections writes
              */
             struct Skeleton {
@@ -88,6 +93,12 @@ namespace AGRemapCore {
                 std::size_t blendRemapBones = 0;
 
                 /**
+                 * @brief The bone count of each table of a blend remap of several (WWMIBlend::remapTables): the remap then gathers
+                 * one skeleton per table, and a draw picks its own (skeletonTable). Empty for one table of #blendRemapBones
+                 */
+                std::vector<std::size_t> blendRemapTables;
+
+                /**
                  * @brief The resource of the blend remap's forward ids, for the remap
                  */
                 std::string blendRemapForward;
@@ -104,6 +115,14 @@ namespace AGRemapCore {
              * @param slot The slot
              */
             static std::string mergeListName(const Skeleton& skeleton, int slot);
+
+            /**
+             * @brief The lines pointing the remapped skeleton the merge lists bind at the one gathered for a table of the blend
+             * remap, for a draw to run before its slot's merge list. None where the remap has one table
+             * @param skeleton What the sections are named by
+             * @param table The table
+             */
+            static KVPs skeletonTable(const Skeleton& skeleton, std::size_t table);
 
             /**
              * @brief The skeleton's sections: the merged skeleton and its read-write copies, the marker on the game's
@@ -148,13 +167,19 @@ namespace AGRemapCore {
                  * @brief The register the remapped blend is bound at
                  */
                 std::string blendReg;
+
+                /**
+                 * @brief How many tables the remap has (WWMIBlend::remapTables), each with a list and a remapped blend of its own
+                 */
+                std::size_t tables = 1;
             };
 
             /**
              * @brief The list blendRemapSections runs WWMI's `BlendRemapper` from
              * @param blendRemap What the sections are named by
+             * @param table The table of the remap, where it has several
              */
-            static std::string blendRemapInitList(const BlendRemap& blendRemap);
+            static std::string blendRemapInitList(const BlendRemap& blendRemap, std::size_t table = 0);
 
             /**
              * @brief The blend remap's resources and the one-time run of WWMI's `BlendRemapper` (#blendRemapInitList), guarded
@@ -280,10 +305,6 @@ namespace AGRemapCore {
             static std::vector<std::unique_ptr<Section>> bypassSections(Z3Context& z3, const Bypasses& bypasses,
                                                                          const std::string& restoreList);
 
-            /**
-             * @brief `KVPs`_, in order
-             */
-            using KVPs = std::vector<std::pair<std::string, std::string>>;
 
             /**
              * @brief What shaderDrawSections writes

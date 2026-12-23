@@ -66,6 +66,10 @@ Each builder fills a fixed template with the values it is given. Every name goes
                        ":class:`bool`: Whether a draw with its current pose in ``vs-cb3`` alone merges into the MAIN skeleton")
         .def_readwrite("blendRemapBones", &Sections::Skeleton::blendRemapBones,
                        ":class:`int`: The blend remap's bone count, for the remap")
+        .def_readwrite("blendRemapTables", &Sections::Skeleton::blendRemapTables,
+                       "List[:class:`int`]: The bone count of each table of a blend remap of several (:meth:`WWMIBlend.remapTables`): the "
+                       "remap then gathers one skeleton per table, and a draw picks its own (:meth:`WWMISections.skeletonTable`). Empty for "
+                       "one table of :attr:`blendRemapBones`")
         .def_readwrite("blendRemapForward", &Sections::Skeleton::blendRemapForward,
                        ":class:`str`: The resource of the blend remap's forward ids, for the remap")
         .def_readwrite("slotWindows", &Sections::Skeleton::slotWindows,
@@ -79,7 +83,9 @@ Each builder fills a fixed template with the values it is given. Every name goes
                        "Callable[[:class:`str`], :class:`str`]: The files of the remap's three id buffers: ``VertexVG``, ``Forward`` and ``Reverse``")
         .def_readwrite("blendStride", &Sections::BlendRemap::blendStride, ":class:`int`: The blend's stride")
         .def_readwrite("influences", &Sections::BlendRemap::influences, ":class:`int`: How many influences each vertex of the blend carries")
-        .def_readwrite("blendReg", &Sections::BlendRemap::blendReg, ":class:`str`: The register the remapped blend is bound at");
+        .def_readwrite("blendReg", &Sections::BlendRemap::blendReg, ":class:`str`: The register the remapped blend is bound at")
+        .def_readwrite("tables", &Sections::BlendRemap::tables,
+                       ":class:`int`: How many tables the remap has (:meth:`WWMIBlend.remapTables`), each with a list and a remapped blend of its own");
 
     py::class_<Sections::Hide>(cls, "Hide", "What :meth:`WWMISections.hideSection` writes -- each field can be given as a keyword argument")
         .def(py::init([](const py::kwargs& kwargs) { return fromKwargs<Sections::Hide>(kwargs); }))
@@ -166,13 +172,34 @@ Returns
 -------
 List[:class:`IfTemplate`]
     The sections, in order)doc"))
-       .def_static("blendRemapInitList", &Sections::blendRemapInitList, py::arg("blendRemap"), py::doc(R"doc(
+       .def_static("skeletonTable", &Sections::skeletonTable, py::arg("skeleton"), py::arg("table"), py::doc(R"doc(
+The lines pointing the remapped skeleton the merge lists bind at the one gathered for a table of the blend remap, for a
+draw to run before its slot's merge list. None where the remap has one table
+
+Parameters
+----------
+skeleton: :class:`WWMISections.Skeleton`
+    What the sections are named by
+
+table: :class:`int`
+    The table
+
+Returns
+-------
+List[Tuple[:class:`str`, :class:`str`]]
+    The lines)doc"))
+       .def_static("blendRemapInitList", &Sections::blendRemapInitList, py::arg("blendRemap"), py::arg("table") = 0, py::doc(R"doc(
 The list :meth:`blendRemapSections` runs WWMI's ``BlendRemapper`` from
 
 Parameters
 ----------
 blendRemap: :class:`WWMISections.BlendRemap`
     What the sections are named by
+
+table: :class:`int`
+    The table of the remap, where it has several :raw-html:`<br />` :raw-html:`<br />`
+
+    **Default**: ``0``
 
 Returns
 -------

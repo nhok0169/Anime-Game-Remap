@@ -322,16 +322,26 @@ def makeFixer(parser, toModName, modTypeId):
     MESH_FOLDER = posixpath.dirname(BLEND_FILE.replace("\\", "/"))
     # the WWMI runtime's values: her merged skeleton, remapped into the skin's numbering (once a frame on a latch where the mod
     # resets detection); the merge lists; the blend remap; the list after which a section's own lists run
+    # the blend remap's tables: one byte of a vertex names a bone, so where her row reaches more than 256 of the target's, each
+    # component's draws get a table (and a gathered skeleton) of their own; else one table serves the mesh
+    INDEX = iniFile.resourcePath(K.WWMIIndexBuffer)
+    DRAWS = {NUMBER[c]: [r for row in C.rowsOf(parser.parseData.collected(ROWS), ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())]
+                         if r is not None] for c in SLOTS}
+    LEGACY = None if found["merged"] or not INDEX else FRB.WWMIBlend.LegacyLift(INDEX, DRAWS,
+        {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.items())] for c in SLOTS})
+    TABLES = FRB.WWMIBlend.remapTables(iniFile.resourcePath(K.WWMIBlendBuffer), VERTEX_VG or "", POSITION, ROW, INDEX, {n: draws for n, draws in DRAWS.items() if draws},
+                                       LEGACY) if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION and INDEX else {}
+    TABLE = {c: list(TABLES).index(NUMBER[c]) if NUMBER[c] in TABLES else 0 for c in SLOTS}
     SKELETON = WS.Skeleton(name = lambda name: N.getRemapFixName(name, TARGET), cb4Hash = T.hashes.get([TARGET, "cb4"], TO),
         mergedSkeletonSlots = FRB.WWMIFixer.mergedSkeletonSlotsFor(T.getMergedBoneCount(FRB.WWMINames.SlotPrefix, TO)), remapped = True,
-        latched = found["resets"], blendRemapBones = len(set(ROW.remap.values())),
+        latched = found["resets"], blendRemapBones = len(set(ROW.remap.values())), blendRemapTables = [len(bones) for bones in TABLES.values()],
         blendRemapForward = N.getRemapFixName(K.WWMIBlendRemapForwardBuffer, TARGET),
         slotWindows = [(str(T.vgOffsets.get([TARGET, "", slot], TO)), str(T.vgCounts.get([TARGET, "", slot], TO))) for slot in TARGET_SLOTS])
     MERGE_LISTS = {N.getRemapFixName(FRB.WWMINames.MergeWindowList, TARGET)} | {WS.mergeListName(SKELETON, n) for n in range(len(TARGET_SLOTS))}
     BLEND_REMAP = WS.BlendRemap(name = lambda name: N.getRemapFixName(name, TARGET), blendFile = N.getFixedBlendFile(BLEND_FILE, TARGET),
         remapFile = lambda which: posixpath.join(MESH_FOLDER, N.getRemapElementName("", "BlendRemap" + which, TARGET) + ".buf"),
-        blendStride = BLEND_STRIDE, influences = INFLUENCES, blendReg = K.WWMIBlendReg)
-    AFTER_SHARED = WS.blendRemapInitList(BLEND_REMAP)
+        blendStride = BLEND_STRIDE, influences = INFLUENCES, blendReg = K.WWMIBlendReg, tables = max(len(TABLES), 1))
+    AFTER_SHARED = {c: WS.blendRemapInitList(BLEND_REMAP, TABLE[c]) for c in SLOTS}
     # where the shared list parks what the game bound: each buffer it rebinds, and the game's bone data
     BONE_DATA = [K.WWMIBoneDataCb, K.WWMIExtraBoneDataCb]
     PARKED = {reg: [(r, K.Resource + N.getRemapFixName("Bypass" + "".join(r.split("-")).capitalize(), TARGET)) for r in ([reg, *BONE_DATA] if reg == K.Ib else [reg])]
@@ -480,16 +490,14 @@ def makeFixer(parser, toModName, modTypeId):
                 for n in ("ShapeKeyOffset", "ShapeKeyVertexId", "ShapeKeyVertexOffset")]), S.getShapeKeyRemap(TARGET, FROM, TO, required = True)), field))
             for name, fmt, stride, field, _ in SHAPE_KEYS} if HAS_KEYS else {}, "shapeKeyFiles"),
         FRB.GraphVarApply(["shapeKeyFiles"], bool, "shapeKeysReordered"),
-        FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: FRB.WWMIBlend.RemapInputs(
+        FRB.GraphVarApply([], lambda: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
-            None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {NUMBER[c]: [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
-                {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.items())] for c in SLOTS}))
+            LEGACY, TABLES, INDEX or "", DRAWS)
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 
-        # ---- per source component, after the shared list: its slot's merge and the blend remap
+        # ---- per source component, after the shared list: the skeleton of its table, its slot's merge and the blend remap
         named("textureListCalls", FRB.GraphGroupEdit([{obj: [
-            FRB.RegSurroundedAdd([(K.Run, WS.mergeListName(SKELETON, NUMBER[SLOTS[obj[1]]])), (K.Run, WS.blendRemapInitList(BLEND_REMAP))],
+            FRB.RegSurroundedAdd([*WS.skeletonTable(SKELETON, TABLE[obj[1]]), (K.Run, WS.mergeListName(SKELETON, NUMBER[SLOTS[obj[1]]])), (K.Run, AFTER_SHARED[obj[1]])],
                                  runIs(FRB.WWMINames.OverrideSharedResourcesList), {}, False)]
             for obj in SOURCE_OBJS}])),
 
@@ -546,11 +554,11 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- each list runs from its component: the main list first thing, the others after the section's own lists
         *[named("textureListCalls", FRB.GraphGroupEdit([{("", c): [FRB.RegSurroundedAdd([(K.Run, LIST_NAME[(c, "")])], beforeRegs = {K.MatchFirstIndex: lambda value: True})]}],
                                                        onlyWith = ("list", c))) for c in MAIN],
-        *[named("textureListCalls", FRB.GraphGroupEdit([{("", c): [FRB.RegSurroundedAdd([(K.Run, LIST_NAME[(c, kind)])], runIs(AFTER_SHARED), {}, False)]}],
+        *[named("textureListCalls", FRB.GraphGroupEdit([{("", c): [FRB.RegSurroundedAdd([(K.Run, LIST_NAME[(c, kind)])], runIs(AFTER_SHARED[c]), {}, False)]}],
               onlyWith = ("list" + kind, c))) for c, kind in LISTS if kind and kind != "Overlay"],
 
         # ---- the cleaned texcoords, where the clean changed anything: bound after the section's own lists, in every remapped section
-        named("cleanTexcoords", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMITexcoordReg, TEXCOORD)], runIs(AFTER_SHARED), {}, False)]
+        named("cleanTexcoords", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMITexcoordReg, TEXCOORD)], runIs(AFTER_SHARED[obj[1]]), {}, False)]
                                                      for obj in SOURCE_OBJS}], onlyWhen = "texcoordCleaned")),
         # ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`). Each draw of such a component
         #      runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its pixel shader's

@@ -125,6 +125,12 @@ namespace AGRemapCore {
             };
 
             /**
+             * @brief The tables of a blend remap no single table can hold: source component -> the merged target bones its
+             * vertices reach, in ascending order. The table of the n-th component is WWMI's blend remap id ``n``
+             */
+            using RemapTables = std::map<int, std::vector<std::uint16_t>>;
+
+            /**
              * @brief
              @rst
              What a WWMI blend remap reads of a mod besides its ``Blend.buf``, and where it writes the remap -- the
@@ -160,6 +166,24 @@ namespace AGRemapCore {
                  * @brief The mod's legacy lift, for a mod from before WWMI's merged skeleton
                  */
                 std::optional<LegacyLift> legacy;
+
+                /**
+                 * @brief
+                 @rst
+                 The remap's tables (:cpp:func:`remapTables`); none for one table over the whole row
+                 @endrst
+                 */
+                RemapTables tables;
+
+                /**
+                 * @brief The mod's index buffer, read with \ref tables
+                 */
+                std::string indexPath;
+
+                /**
+                 * @brief source component -> the (index count, first index) of each of its draws, read with \ref tables
+                 */
+                std::map<int, std::vector<std::pair<long long, long long>>> drawRanges;
             };
 
             /**
@@ -176,6 +200,11 @@ namespace AGRemapCore {
              * @brief The entries in one WWMI blend remap
              */
             static constexpr std::size_t RemapSize = 512;
+
+            /**
+             * @brief The local ids a one-byte blend id can name, so the most target bones one table of a blend remap serves
+             */
+            static constexpr std::size_t LocalIds = 256;
 
             /**
              * @brief
@@ -313,6 +342,10 @@ namespace AGRemapCore {
              * @param row The vertex group remap
              * @param out Where the remap's three buffers are written
              * @param legacy The mod's legacy lift, for a mod from before WWMI's merged skeleton
+             * @param tables The remap's tables (:cpp:func:`remapTables`), each written after the other into the forward and
+             *      reverse maps; none for the one table over the whole row
+             * @param indexPath The mod's index buffer, read with 'tables'
+             * @param drawRanges source component -> the (index count, first index) of each of its draws, read with 'tables'
              *
              * @throws std::runtime_error also when 'row' maps to a bone a remap of
              *      :cpp:member:`RemapSize` entries cannot name
@@ -320,7 +353,38 @@ namespace AGRemapCore {
             static void writeRemap(const std::string& blendPath, const std::string& fixedPath,
                                    const std::string& srcVertexVGPath, const std::string& positionPath,
                                    const VGRemap& row, const RemapFiles& out,
-                                   const std::optional<LegacyLift>& legacy = std::nullopt);
+                                   const std::optional<LegacyLift>& legacy = std::nullopt, const RemapTables& tables = {},
+                                   const std::string& indexPath = "",
+                                   const std::map<int, std::vector<std::pair<long long, long long>>>& drawRanges = {});
+
+            /**
+             * @brief
+             @rst
+             The tables a blend remap over 'row' needs: none where one table serves the whole mesh, else one per source
+             component, over the target bones the vertices of its draws reach :raw-html:`<br />` :raw-html:`<br />`
+
+             A vertex names its bones by one byte, so a table serves at most :cpp:member:`LocalIds` target bones. A row onto more
+             would wrap the ids past that onto other bones, so each component gets a table of its own and its draw binds
+             the skeleton gathered for it
+             @endrst
+             *
+             * @param blendPath The mod's ``Blend.buf``
+             * @param srcVertexVGPath The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
+             * @param positionPath Its ``Position.buf``
+             * @param row The vertex group remap
+             * @param indexPath The mod's index buffer
+             * @param drawRanges source component -> the (index count, first index) of each of its draws
+             * @param legacy The mod's legacy lift, for a mod from before WWMI's merged skeleton
+             *
+             * @return source component -> its table's target bones, for every component of 'drawRanges'
+             *
+             * @throws std::runtime_error When a buffer cannot be read, or one component alone reaches more than
+             *      :cpp:member:`LocalIds` target bones
+             */
+            static RemapTables remapTables(const std::string& blendPath, const std::string& srcVertexVGPath,
+                                           const std::string& positionPath, const VGRemap& row, const std::string& indexPath,
+                                           const std::map<int, std::vector<std::pair<long long, long long>>>& drawRanges,
+                                           const std::optional<LegacyLift>& legacy = std::nullopt);
 
             /**
              * @brief

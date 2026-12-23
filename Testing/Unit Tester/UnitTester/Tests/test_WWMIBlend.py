@@ -139,6 +139,46 @@ class WWMIBlendTest(BaseUnitTest):
         self.assertEqual(forward[:3], (300, 400, 0))
         self.assertEqual((reverse[300], reverse[400]), (0, 1))
 
+    # two components of 200 bones each, onto 400 bones of the target: more than one byte names
+    def _twoComponents(self):
+        ids = [[c * 200 + n, c * 200 + n + 1] for c in range(2) for n in range(0, 200, 2)]
+        blend = self._write("Blend.buf", b"".join(_blendLine([i % 256 for i in line], [200, 55]) for line in ids))
+        vg = self._write("SrcVG.buf", b"".join(struct.pack("<2H", *line) for line in ids))
+        index = self._write("Index.buf", struct.pack("<204I", *range(100), 0, 0, *range(100, 200), 100, 100))
+        return blend, vg, self._position(200), {n: n + 50 for n in range(400)}, index, {3: [(102, 0)], 5: [(60, 102), (42, 162)]}
+
+    def test_remapTables_rowOneByteNames_none(self):
+        blend, vg, position, _, index, draws = self._twoComponents()
+        self.assertEqual(FRB.WWMIBlend.remapTables(blend, vg, position, {n: n % 256 for n in range(400)}, index, draws), {})
+
+    def test_remapTables_rowPastOneByte_eachComponentsBones(self):
+        blend, vg, position, row, index, draws = self._twoComponents()
+        self.assertEqual(FRB.WWMIBlend.remapTables(blend, vg, position, row, index, draws),
+                         {3: list(range(50, 250)), 5: list(range(250, 450))})
+
+    def test_remapTables_oneComponentPastOneByte_raises(self):
+        blend, vg, position, row, index, _ = self._twoComponents()
+        with self.assertRaises(RuntimeError):
+            FRB.WWMIBlend.remapTables(blend, vg, position, row, index, {0: [(204, 0)]})
+
+    def test_writeRemap_tables_everyVertexReachesItsBoneThroughItsOwnTable(self):
+        blend, vg, position, row, index, draws = self._twoComponents()
+        tables = FRB.WWMIBlend.remapTables(blend, vg, position, row, index, draws)
+        out = FRB.WWMIBlend.RemapFiles(*[os.path.join(self.folder, name) for name in ("VG.buf", "Fwd.buf", "Rev.buf")])
+        FRB.WWMIBlend.writeRemap(blend, os.path.join(self.folder, "Fixed.buf"), vg, position, row, out, None, tables, index, draws)
+
+        size = FRB.WWMIBlend.RemapSize
+        forward = struct.unpack("<" + str(size * 2) + "H", self._read("Fwd.buf"))
+        reverse = struct.unpack("<" + str(size * 2) + "H", self._read("Rev.buf"))
+        full = struct.unpack("<400H", self._read("VG.buf"))
+        fixed = self._read("Fixed.buf")
+        for vertex in range(200):
+            table = vertex // 100 * size
+            for b in range(2):
+                bone = 50 + vertex * 2 + b
+                local = fixed[vertex * 4 + b]
+                self.assertEqual((full[vertex * 2 + b], forward[table + local], reverse[table + bone]), (bone, bone, local))
+
     # ================================================
     # ======= one component's own mesh blend =========
 

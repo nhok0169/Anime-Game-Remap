@@ -1223,8 +1223,8 @@ namespace AGRemapCore {
                 steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"colourFile"},
                     [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "colourFixed")));
             }
-            steps.push_back(apply(Apply::of<bool, L::Draws>({"merged", "draws"}, [&S, &n, iniFile, POSITION, VERTEX_VG, ROW, PAST_256, BLEND_REMAP, NUMBERING, SOURCE, table](
-                    bool merged, const L::Draws& draws) -> std::optional<WWMIBlend::RemapInputs> {
+            steps.push_back(apply(Apply::of<bool, Rows>({"merged", Rows_}, [&S, &n, iniFile, POSITION, VERTEX_VG, ROW, PAST_256, BLEND_REMAP, NUMBERING, SOURCE, table](
+                    bool merged, const Rows& objRows) -> std::optional<WWMIBlend::RemapInputs> {
                 if (!iniFile->resourcePath(K::WWMIBlendBuffer).has_value() || !POSITION.has_value()) {
                     return std::nullopt;
                 }
@@ -1241,8 +1241,8 @@ namespace AGRemapCore {
                     lift.indexPath = *index;
                     for (const auto& [c, slot] : table.slots) {
                         auto& ranges = lift.drawRanges[n.number.at(c)];
-                        for (const std::string& v : draws.at(ModObj("", c))) {
-                            if (const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(v)) {
+                        for (const Row* r : C::rowsOf(objRows, ModObj("", c), K::DrawIndexed)) {      // in a list it calls too: whose vertices these are
+                            if (const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(stripped(r->value))) {
                                 ranges.push_back(*range);
                             }
                         }

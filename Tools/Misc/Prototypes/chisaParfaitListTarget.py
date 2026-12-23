@@ -329,10 +329,10 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- what the blend remap reads besides the blend: the mod's own merged ids (its BlendRemapVertexVG.buf) where it has
         #      them, else -- a mod from before the merged skeleton -- its components lifted into her merged skeleton (VGRemaps
         #      component -> ""); the blend remap's files
-        FRB.GraphVarApply(["merged", "draws"], lambda merged, draws: FRB.WWMIBlend.RemapInputs(
+        FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
+                {NUMBER[c]: [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
                 {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 

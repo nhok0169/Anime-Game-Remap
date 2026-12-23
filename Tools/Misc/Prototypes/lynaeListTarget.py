@@ -357,11 +357,11 @@ def makeFixer(parser, toModName, modTypeId):
         FRB.GraphVarApply(["texcoordFile"], bool, "texcoordCleaned"),
         #   ...the vertex group row of the mod's numbering, and -- a mod from before the merged skeleton -- its components lifted
         #   into her merged skeleton (VGRemaps component -> "", at the mod's numbering)
-        FRB.GraphVarApply(["merged", "draws", "boneNumbering"], lambda merged, draws, numbering: FRB.WWMIBlend.RemapInputs(
+        FRB.GraphVarApply(["merged", ROWS, "boneNumbering"], lambda merged, rows, numbering: FRB.WWMIBlend.RemapInputs(
             iniFile.resourcePath(K.WWMIPositionBuffer), iniFile.resourcePath(K.Resource + "BlendRemapVertexVGBuffer") or "", S.getVGRemap(TARGET, numbering, TO, required = True),
             FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
+                {NUMBER[c]: [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
                 {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, numbering, numbering, c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and iniFile.resourcePath(K.WWMIPositionBuffer) else None, "blendInputs"),
         FRB.GraphVarApply([], lambda: FRB.CustomShaderBackups(lambda reg: K.Resource + N.getRemapFixName("ShaderBackup" + N.getRegTag(reg), TARGET)), "backups"),

@@ -333,7 +333,7 @@ def makeFixer(parser, toModName, modTypeId):
     LINE = S.getMaterialCode("component2", "faceMask.line", FROM, required = True)
     UNTINTED = FRB.ChannelMapFilter(data = True)
     UNTINTED.setChannel(1, 1, [code if code < LINE else 0 for code in range(256)])
-    # where it is bound: the lists' lines, and the mod's own
+    # where it is bound: the lists' lines, and the mod's own, by `ref` or not
     MASK_REGS = {**{(0, "list" + kind, c): [reg] for c, kind, reg, role in found["lines"] if role == "faceMask"},
                  **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == "faceMask"]] if regs}}
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
@@ -449,10 +449,10 @@ def makeFixer(parser, toModName, modTypeId):
             for cleaned in [FRB.TexcoordFile.cleanedBytes(iniFile.resourcePath(K.WWMITexcoordBuffer), int(stride), iniFile.resourcePath(K.WWMIIndexBuffer))]
             if cleaned is not None} if iniFile.resourcePath(K.WWMITexcoordBuffer) and iniFile.resourcePath(K.WWMIIndexBuffer) else {}, "texcoordFile"),
         FRB.GraphVarApply(["texcoordFile"], bool, "texcoordCleaned"),
-        FRB.GraphVarApply(["merged", "draws"], lambda merged, draws: FRB.WWMIBlend.RemapInputs(
+        FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles("", "", ""),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {NUMBER[c]: [r for v in draws[("", c)] for r in [FRB.IniParseData.drawRangeOf(v)] if r is not None] for c in SLOTS},
+                {NUMBER[c]: [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
                 {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 
@@ -555,6 +555,8 @@ def makeFixer(parser, toModName, modTypeId):
                   url = FRB.DownloadTools.url("WuWa", SOURCE, FOLDER[role], SOURCE, "Texture" + h, FRB.FileExt.DDS))})},
               resPredicates = {graph: lambda key, value, d, role = role: value.strip() == DOWNLOAD[role] for graph in BOUND_GRAPHS}))
           for role, h in HASH.items()],
+        named("ownMaskLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: N.removeRefPrefix(old)) for reg in regs})]
+                                                   for graph, regs in MASK_REGS.items() if graph[1] == ""}])),
         named("texEdits", FRB.ResRegCollect(MASK_REGS,
             {"texEdit": FRB.TexReplace((0, "", "texEditFaceMask"), FRB.TexEditor(filters = [UNTINTED]), resSubType = "FaceMaskUntinted")},
             resPredicates = {graph: SKIPS for graph in MASK_REGS})),

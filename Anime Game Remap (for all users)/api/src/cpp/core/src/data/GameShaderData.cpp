@@ -167,7 +167,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs.ps-cb4"}, constantsOf(jinhsiBangsShader38(), "ps-cb4")},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2"}, jinhsiBangs2Shader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2.ps-cb4"}, constantsOf(jinhsiBangs2Shader38(), "ps-cb4")},
-        // JinhsiBlossom's game shaders: her sheer skirt, a dithered see-through pass (`main.gameShader`)
+        // JinhsiBlossom's game shaders: her sheer skirt (a dithered see-through pass), her dress and her body
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer"}, jinhsiBlossomSheerShader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer.ps-cb4"}, constantsOf(jinhsiBlossomSheerShader38(), "ps-cb4")},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress"}, jinhsiBlossomDressShader38().ps},

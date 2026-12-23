@@ -1527,6 +1527,22 @@ shader DOES with each channel, and tally the codes under the faulty part, before
 **A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
 buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
 
+**The pair's code review epochs (step 12): what four of them found.** Every bug was in code the A/B could not question, because the
+C++ and the Python twin had it alike:
+
+- **A mod draws from a list its section CALLS, and three steps read only the section's own `drawindexed` lines** (epochs 1 and 4).
+  The own-shader section of such a draw was run and never declared, so a body part vanished; a mod from before the merged
+  skeleton had those vertices left in the component's local bones. Read draws with `GraphCollect::rowsOf(rows, obj,
+  drawindexed)`, and keep `section == rootSection` only where the step writes into that section.
+- **An edit of a texture must reach every line that binds it**: the fix's lists, the mod's own lines (epoch 2), and the mod's
+  own lines written `ref ResourceX` (epoch 4) -- `ResRegCollect::skipsKeywords` passes over those, so strip the `ref` first.
+- A copied shader needs RabbitFX's routing and glow (epoch 3; `wwmiShaderData.py --rabbitfx`), since RabbitFX patches only the
+  game's own shaders. A bone map is indexed by its keys, never by the order a hash map gives them (epoch 2).
+- **The synthetic mod is the test**: take a real mod, say the same thing another way (its draw moved into a called list, its
+  texture bound by `ref`), and require the output not to move. Each of these failed on the old build in a minute.
+- Open, for the maintainer: a mod's own `ps-tN` lines are read at its `vb0`'s version, and Jinhsi's has not moved since 1.1, so a
+  ramp a newer mod binds itself is not recognised.
+
 <br>
 
 ## A GAME UPDATE THAT REHASHES SHADERS: WUTHERING WAVES 3.8 (2026-11-12)

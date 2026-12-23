@@ -2699,7 +2699,7 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
         // ===== WuWa: Jinhsi <-> JinhsiBlossom (2026-10-27) =====
         // Both directions in the merged skeleton, transcribed from Data/RemapDrafts/JinhsiRemapDraft.xlsx:
         // the finder's proposal, reviewed row by row (the reasoning per row is in its Comments column)
-        // and NOT yet checked in game. A bone no vertex uses maps to 0. The reverse row reads
+        // and corrected in game, both ways. A bone no vertex uses maps to 0. The reverse row reads
         // JinhsiBlossom's CURRENT numbering (2.2 on); her 2.1 skeleton is seven bones narrower in
         // component 3, which renumbers every bone after it. Her forearm twist bones 47 / 60 take the skin's 141 / 157
         // (the reverse row's pairs: 144 / 160 put those vertices about 6 units off in a menu frame). Her upper

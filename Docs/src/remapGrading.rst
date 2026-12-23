@@ -412,6 +412,9 @@ Grading
        | (``ResourcePositionBuffer_0``, ``ResourcePositionBuffer_1``, ...) is left as it is. Fix the variants on
        | their own instead.
        |
+       | - **Limitation:** mods made with the alpha versions of WWMI Tools (``required_wwmi_version`` below ``0.7``)
+       | match her model by another hash and are left as they are.
+       |
        | - **Update risk:** five of Jinhsi's game shaders ship with the fix (her body, her skirt, her hair and two for
        | her bangs). A game update that rewrites those shader families can miscolour those parts until the fix is
        | updated.
@@ -430,6 +433,9 @@ Grading
        | reads the skin's code for them as a lilac tint.
        |
        | - Jinhsi's waist pouch, drawn in the overworld only, is hidden: the skin has none.
+       |
+       | - **Limitation:** a merged mod whose variants each have their OWN mesh buffers behind a toggle is left as it
+       | is, as in the pair above.
        |
        | - **Update risk:** three of her game shaders ship with the fix (her dress, her body and her sheer skirt). A
        | game update that rewrites those shader families can miscolour those parts, or hide the sheer skirt, until

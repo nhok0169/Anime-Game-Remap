@@ -14,8 +14,12 @@
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h"
 
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
+#include "AGRemapCore/model/IniNamingTools.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResRegCollect.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/TexEdit.h"
+#include "AGRemapCore/model/strategies/iniFixers/regEdits/RegNewVals.h"
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
 
@@ -97,15 +101,19 @@ namespace AGRemapCore {
                         edit->resPredicates[list] = ResRegCollect<>::skipsKeywords();
                     }
                 }
-                for (const auto& [c, regs] : run.found<L::SourceRegs>("sourceRegs")) {      // ...and where the mod's own lines bind it
+                GraphGroupEdit<>::IniEdits unref;
+                for (const auto& [c, regs] : run.found<L::SourceRegs>("sourceRegs")) {      // ...and where the mod's own lines bind it, by `ref` or not
                     for (const auto& [reg, role] : regs) {
                         if (role == "faceMask" && run.move.at(c).count(reg)) {
                             const L::GraphId own(0, "", c);
                             edit->extraSrcRegs[own].push_back(reg);
-                            edit->resPredicates[own] = ResRegCollect<>::skipsKeywords();
+                            unref.edits[{"", c}].push_back(run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::make_unique<RegNewVals<>>(
+                                std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>>{{reg, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
+                                    [](const std::string& old, const ModType*) { return IniNamingTools::removeRefPrefix(old); }))}})))));
                         }
                     }
                 }
+                steps.push_back(run.named("ownMaskLines", std::make_unique<GraphGroupEdit<>>(std::vector<GraphGroupEdit<>::IniEdits>{std::move(unref)})));
                 steps.push_back(run.named("texEdits", std::move(edit)));
             };
             return hooks;

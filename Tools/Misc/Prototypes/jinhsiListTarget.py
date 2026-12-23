@@ -512,10 +512,10 @@ def makeFixer(parser, toModName, modTypeId):
         #      the first texture the slot's main draw binds (none with downloads disabled); only where that changes something
         *([FRB.GraphVarApply(["draws"], lambda draws: vertexColourFile(iniFile, parser, MESH_FOLDER, draws), "colourFile"),
            FRB.GraphVarApply(["colourFile"], bool, "colourFixed")] if VERTEX_COLOURS else []),
-        FRB.GraphVarApply(["merged", "draws"], lambda merged, draws: FRB.WWMIBlend.RemapInputs(
+        FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {NUMBER[c]: [r for v in draws[("", c)] for r in [FRB.IniParseData.drawRangeOf(v)] if r is not None] for c in SLOTS},
+                {NUMBER[c]: [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
                 {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 

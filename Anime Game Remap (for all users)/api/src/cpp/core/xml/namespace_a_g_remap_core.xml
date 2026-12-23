@@ -259,6 +259,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_jean_sea_fixer" prot="public">AGRemapCore::JeanSeaFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_jean_sea_parser" prot="public">AGRemapCore::JeanSeaParser</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_jean_shading" prot="public">AGRemapCore::JeanShading</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_jinhsi_blossom_list" prot="public">AGRemapCore::JinhsiBlossomList</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_jinhsi_list" prot="public">AGRemapCore::JinhsiList</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_kaeya_fixer" prot="public">AGRemapCore::KaeyaFixer</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_kaeya_parser" prot="public">AGRemapCore::KaeyaParser</innerclass>
@@ -433,6 +434,7 @@
     <innerclass refid="class_a_g_remap_core_1_1_vb_file" prot="public">AGRemapCore::VbFile</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_version" prot="public">AGRemapCore::Version</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_version_set" prot="public">AGRemapCore::VersionSet</innerclass>
+    <innerclass refid="class_a_g_remap_core_1_1_vertex_colour_file" prot="public">AGRemapCore::VertexColourFile</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_vertex_counts" prot="public">AGRemapCore::VertexCounts</innerclass>
     <innerclass refid="struct_a_g_remap_core_1_1_v_g_component_buffers" prot="public">AGRemapCore::VGComponentBuffers</innerclass>
     <innerclass refid="class_a_g_remap_core_1_1_v_g_component_merge" prot="public">AGRemapCore::VGComponentMerge</innerclass>
@@ -2274,6 +2276,177 @@ passes no colour
         <inbodydescription>
         </inbodydescription>
         <location file="src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp" line="25" column="20" bodyfile="src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp" bodystart="25" bodyend="87" declfile="include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h" declline="38" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a7c07bbfad61d2a47ed007523136d22b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiBangs2Shader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiBangs2Shader38</name>
+        <qualifiedname>AGRemapCore::jinhsiBangs2Shader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Jinhsi&apos;s bangs&apos; second main pixel shader at Wuthering Waves 3.8 (``06d66af85b87f627``) and the material constants that draw reads at
+``ps-cb4`` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``JinhsiBangs2`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8), and carries RabbitFX&apos;s routing and glow (RabbitFX patches only the game&apos;s
+own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.cpp" bodystart="25" bodyend="89" declfile="include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.h" declline="34" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1acac169ae959886361bf95aa3c3a6f28c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiBangsShader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiBangsShader38</name>
+        <qualifiedname>AGRemapCore::jinhsiBangsShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Jinhsi&apos;s bangs&apos; main pixel shader at Wuthering Waves 3.8 (``50cb1327d6f93afe``) and the material constants that draw reads at
+``ps-cb4`` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``JinhsiBangs`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8), and carries RabbitFX&apos;s routing and glow (RabbitFX patches only the game&apos;s
+own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Jinhsi/JinhsiBangsShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Jinhsi/JinhsiBangsShader38.cpp" bodystart="25" bodyend="88" declfile="include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangsShader38.h" declline="34" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1ae3ec67f77406b77430b1f07ea8ae30a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiBodyShader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiBodyShader38</name>
+        <qualifiedname>AGRemapCore::jinhsiBodyShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Jinhsi&apos;s body pixel shader at Wuthering Waves 3.8 (``353240a01013717a``) and the material constants her body&apos;s draw reads at
+``ps-cb4`` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``JinhsiBody`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8), shades a back face as her own draw does (``SV_IsFrontFace``), and
+carries RabbitFX&apos;s routing and glow (RabbitFX patches only the game&apos;s own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Jinhsi/JinhsiBodyShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Jinhsi/JinhsiBodyShader38.cpp" bodystart="25" bodyend="89" declfile="include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBodyShader38.h" declline="34" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1aa305dbf2e195e9afe65069328012b550" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiHairShader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiHairShader38</name>
+        <qualifiedname>AGRemapCore::jinhsiHairShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Jinhsi&apos;s hair pixel shader at Wuthering Waves 3.8 (``5d363490c1cca062``) and the material constants that draw reads at
+``ps-cb4`` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``JinhsiHair`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8), and carries RabbitFX&apos;s routing and glow (RabbitFX patches only the game&apos;s
+own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Jinhsi/JinhsiHairShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Jinhsi/JinhsiHairShader38.cpp" bodystart="25" bodyend="88" declfile="include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiHairShader38.h" declline="34" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a0d2a9b263d0787a339fdf4abf9ae51e2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiSkirtShader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiSkirtShader38</name>
+        <qualifiedname>AGRemapCore::jinhsiSkirtShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Jinhsi&apos;s skirt pixel shader at Wuthering Waves 3.8 (``ea94eea95757453f``) and the material constants her skirt&apos;s draw reads at
+``ps-cb4`` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``JinhsiSkirt`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8), shades a back face as her own draw does (``SV_IsFrontFace``), and
+carries RabbitFX&apos;s routing and glow (RabbitFX patches only the game&apos;s own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/Jinhsi/JinhsiSkirtShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/Jinhsi/JinhsiSkirtShader38.cpp" bodystart="25" bodyend="89" declfile="include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiSkirtShader38.h" declline="34" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a7b14fe4be59840a5797ad5d5a2f859c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiBlossomBodyShader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiBlossomBodyShader38</name>
+        <qualifiedname>AGRemapCore::jinhsiBlossomBodyShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+JinhsiBlossom&apos;s body pixel shader at Wuthering Waves 3.8 (``a5d7d88d714f5ee3``) and the material constants its draw reads at
+``ps-cb4``: the ``GameShaders`` row ``JinhsiBlossomBody`` at 3.8. It carries RabbitFX&apos;s routing and glow
+(RabbitFX patches only the game&apos;s own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.cpp" bodystart="25" bodyend="88" declfile="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.h" declline="31" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1aba9b468465ffb0323afbdf8b50662efe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiBlossomDressShader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiBlossomDressShader38</name>
+        <qualifiedname>AGRemapCore::jinhsiBlossomDressShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+JinhsiBlossom&apos;s dress pixel shader at Wuthering Waves 3.8 (``51423b6981cf967e``) and the material constants its draw reads at
+``ps-cb4``: the ``GameShaders`` row ``JinhsiBlossomDress`` at 3.8. It carries RabbitFX&apos;s routing and glow
+(RabbitFX patches only the game&apos;s own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.cpp" bodystart="25" bodyend="89" declfile="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.h" declline="31" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_a_g_remap_core_1a64a4cb61128286446f37e6cbae051519" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>
+        <definition>GameShaderCode AGRemapCore::jinhsiBlossomSheerShader38</definition>
+        <argsstring>()</argsstring>
+        <name>jinhsiBlossomSheerShader38</name>
+        <qualifiedname>AGRemapCore::jinhsiBlossomSheerShader38</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+JinhsiBlossom&apos;s sheer skirt pixel shader at Wuthering Waves 3.8 (``f8013af64434cee3``) and the material constants her sheer
+skirt&apos;s draw reads at ``ps-cb4`` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+
+The ``GameShaders`` row ``JinhsiBlossomSheer`` at 3.8. It reads its textures at the registers her own 3.8 draw binds them
+(her ``TextureRegisters`` rows at 3.8: the game&apos;s sheer noise it dithers with at ``ps-t4``, her ramp at ``ps-t5``), and
+discards the pixels its dither leaves out, so the skirt shows the legs through it. It carries RabbitFX&apos;s routing and
+glow (RabbitFX patches only the game&apos;s own shaders)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.cpp" line="25" column="20" bodyfile="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.cpp" bodystart="25" bodyend="89" declfile="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.h" declline="35" declcolumn="20"/>
       </memberdef>
       <memberdef kind="function" id="namespace_a_g_remap_core_1a7dab36d9ea06e034e9eea8c9bdec3a49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_game_shader_code" kindref="compound">GameShaderCode</ref></type>

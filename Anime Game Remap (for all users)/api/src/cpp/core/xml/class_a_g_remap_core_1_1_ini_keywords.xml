@@ -1754,6 +1754,24 @@ The vertex stream a WWMI mesh&apos;s texcoords are bound at (``vb2``)
         </inbodydescription>
         <location file="include/AGRemapCore/constants/IniKeywords.h" line="829" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="829" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a4f2b4b1c9918c7d11b9e747cdea15466" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::IniKeywords::WWMIColorReg</definition>
+        <argsstring></argsstring>
+        <name>WWMIColorReg</name>
+        <qualifiedname>AGRemapCore::IniKeywords::WWMIColorReg</qualifiedname>
+        <initializer>= &quot;vb3&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The vertex stream a WWMI mesh&apos;s vertex colours are bound at (``vb3``)
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="837" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="837" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a005776511c7c73a424d27bcab63fce5f" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
         <definition>const std::string AGRemapCore::IniKeywords::WWMIBlendReg</definition>
@@ -1770,7 +1788,7 @@ The vertex stream a WWMI mesh&apos;s blend is bound at (``vb4``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="837" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="837" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="845" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="845" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1af84e085d63bdc7955acf3960393f580c" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1784,12 +1802,12 @@ The vertex stream a WWMI mesh&apos;s blend is bound at (``vb4``)
         <detaileddescription>
 <para><verbatim>embed:rst 
 The register a WuWa draw reads the game&apos;s live shape-key offsets from, by vertex id -- the stream a
-remapped draw rebinds to zeros (:cpp:member:`WWMIFixerConfig::zeroShapeKeyStream`)
+remapped draw rebinds to zeros (its own step in :cpp:class:`ChisaParfaitList`)
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="846" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="846" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="854" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="854" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a5a86982b0ee14d17327f300b1f26c9a3" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1807,7 +1825,7 @@ The render target a WWMI character&apos;s draw writes its colour to (``o3``): bo
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="854" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="854" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="862" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="862" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a4cfc8aa1a36db4b545d2bc8bb3ba4e8d" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1825,7 +1843,7 @@ A resource&apos;s ``type`` for a buffer a compute shader writes
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="862" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="862" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="870" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="870" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a27b6ff694d27c70ff94fccff73344488" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1843,7 +1861,7 @@ A resource&apos;s ``format`` of four 32-bit floats an element -- eg. a merged sk
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="870" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="870" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="878" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="878" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a2c22a5da97ede379eefbe860b9d8664e" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1861,7 +1879,7 @@ A resource&apos;s ``format`` of one unsigned byte an element
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="878" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="878" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="886" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="886" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1adf4743d9b471c1ea4d22e2c082dc51ab" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1879,7 +1897,7 @@ A resource&apos;s ``format`` of one unsigned 16-bit integer an element
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="886" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="886" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="894" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="894" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a450471175e104199518ab99d1ab37b4d" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1897,7 +1915,7 @@ A resource&apos;s ``format`` of one unsigned 32-bit integer an element -- eg. an
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="894" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="894" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="902" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="902" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1acb1f15525f2daeba48c2d2fda768b3a3" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1915,7 +1933,7 @@ A resource&apos;s ``format`` of three 32-bit floats an element
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="902" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="902" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="910" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="910" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a96d3714086ecdba54c931ea363a00e84" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1933,7 +1951,7 @@ A resource&apos;s ``format`` of two 16-bit floats an element
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="910" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="910" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="918" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="918" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a4e8a90dd7c7377f40f9f51c7a5644b71" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1951,7 +1969,7 @@ A resource&apos;s ``format`` of four 32-bit floats an element, spelled with ``DX
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="918" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="918" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="926" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="926" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a90d5d173ca0c3eb2fa69d50d88318cd3" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1969,7 +1987,7 @@ The prefix of a `section`_ that draws with shaders of its own
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="926" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="926" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="934" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="934" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a39e743f3f67d3d4e1c8e17246d14b3be" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -1987,7 +2005,7 @@ A `section`_&apos;s pixel shader file (in a ``[CustomShader...]``), or the pixel
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="934" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="934" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="942" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="942" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1af4b5594292d565744400a82dbaf2b3ff" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2005,7 +2023,7 @@ A `section`_&apos;s vertex shader file (in a ``[CustomShader...]``), or the vert
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="942" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="942" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="950" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="950" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a2fecbe5ebdbbc0201f2dbd5e5e798595" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2023,7 +2041,7 @@ A ``[CustomShader...]``&apos;s blend state
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="950" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="950" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="958" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="958" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a1820784cf0ac91c48c0841853a80be08" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2041,7 +2059,7 @@ A ``[CustomShader...]``&apos;s alpha blend state of one render target, keyed ``a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="958" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="958" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="966" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="966" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a1b81e6231d93f1ee9f9fe7e9d057bb6f" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2059,7 +2077,7 @@ A ``[CustomShader...]``&apos;s blend factor of one channel, keyed ``blend_factor
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="966" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="966" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="974" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="974" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ab16ae33c2b099e17f84a343ccd1d96ce" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2077,7 +2095,7 @@ A blend state (:cpp:member:`BlendState`) that mixes a draw into its render targe
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="974" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="974" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="982" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="982" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a8e9a79c5a160e3302a90b3603c9ac2e1" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2095,7 +2113,7 @@ A blend state (:cpp:member:`BlendState`) that leaves its render target as it was
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="982" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="982" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="990" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="990" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a8b5e1a917e7333734da9f01a3ef79da6" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2113,7 +2131,7 @@ The render target a GI character&apos;s draw writes its colour to (``o1``, the G
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="990" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="990" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="998" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="998" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1afd06efb3988d179784059a98937fea20" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2131,7 +2149,7 @@ A ``[CustomShader...]``&apos;s cull mode
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="998" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="998" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1006" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1006" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1afb4b40d73c79b528536a1423ba08a0d4" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2149,7 +2167,7 @@ Whether a ``[CustomShader...]`` merges its rasterizer keys into the game&apos;s 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1006" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1006" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1014" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1014" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ad6f8395e7da70f7687014f796d0e5a4b" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2167,7 +2185,7 @@ Whether a ``[CustomShader...]`` merges its depth and stencil keys into the game&
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1014" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1014" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1022" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1022" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ae5965800170f3fc83682100ecd6d61d5" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2185,7 +2203,7 @@ A ``[CustomShader...]``&apos;s depth test
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1022" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1022" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1030" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1030" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1aca37ab1fd8feed8d582ee0c6a0915b93" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2203,7 +2221,7 @@ Whether a ``[CustomShader...]`` writes depth
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1030" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1030" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1038" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1038" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a1f65fda814ca91a5e00ed0d89dc7f262" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2221,7 +2239,7 @@ Whether a ``[CustomShader...]`` tests the stencil
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1038" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1038" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1046" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1046" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a08f42889db4760e2917b24716a30b64e" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2239,7 +2257,7 @@ A ``[CustomShader...]``&apos;s stencil reference value
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1046" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1046" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1054" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1054" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a076e50def6bab30c34c041af1cee9d86" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2257,7 +2275,7 @@ A ``[CustomShader...]``&apos;s stencil read mask
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1054" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1054" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1062" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1062" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a7849f50831c9f2150c9e7815b807080b" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2275,7 +2293,7 @@ A ``[CustomShader...]``&apos;s stencil write mask
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1062" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1062" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1070" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1070" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a1fd21d6be2879d326fd14ad6645f17e3" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2293,7 +2311,7 @@ A ``[CustomShader...]``&apos;s stencil operations on front faces
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1070" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1070" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1078" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1078" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a2ded4e6fade245553e43df9907a51e5b" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2311,7 +2329,7 @@ A ``[CustomShader...]``&apos;s stencil operations on back faces
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1078" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1078" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1086" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1086" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a838a24be9da3b50a674e53e8318ddf47" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2329,7 +2347,7 @@ A ``[CustomShader...]``&apos;s colour write mask of one render target, keyed ``m
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1086" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1086" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1094" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1094" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a7e18c43878eee8ec1eb637fa9bf652dc" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2347,7 +2365,7 @@ The flag every `section`_ of a WWMI mod sets when its character is drawn, and it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1094" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1094" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1102" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1102" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a18662ec539ff2169a820cc676e0c79ec" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2365,7 +2383,7 @@ The flag a WWMI mod draws under once WWMI has registered it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1102" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1102" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1110" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1110" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a58f14160cdb490c1059d78ecd99f6a71" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2383,7 +2401,7 @@ The ``global`` a WWMI mod declares its mesh&apos;s vertex count in
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1110" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1110" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1118" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1118" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a3a7dcf1323d49dcf8ce45a3cc944a8a8" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2401,7 +2419,7 @@ WWMI&apos;s per-frame state counter, which a mod compares to run a merge once a 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1118" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1118" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1126" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1126" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a9d1c74eb9e762fb5de1750770f5a6bef" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2419,7 +2437,7 @@ A WWMI Tools export&apos;s ``Blend.buf`` resource
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1126" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1126" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1134" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1aa6611396a1149f2aeef45e6b8c50b2ac" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2437,7 +2455,7 @@ A WWMI Tools export&apos;s ``BlendRemapVertexVG.buf`` resource: a mod past 256 b
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1134" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1134" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1142" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1142" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a906314eec1fc164ef48f7b47f6e655ff" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2455,7 +2473,7 @@ A WWMI Tools export&apos;s ``BlendRemapForward.buf`` resource: the blend remap&a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1142" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1142" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1150" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1150" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1aa2d2840c041bfcf8455dd769d30e906e" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2473,7 +2491,7 @@ A WWMI Tools export&apos;s ``BlendRemapReverse.buf`` resource: the blend remap&a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1150" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1150" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1158" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1158" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a32e353032d26a969398bb2da843a1154" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2491,7 +2509,7 @@ The resource WWMI&apos;s ``BlendRemapper`` fills with a mod&apos;s remapped blen
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1158" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1158" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1166" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1166" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a32d5dc0cb1f4b6c6106aa07d0477db9d" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2509,7 +2527,7 @@ A WWMI mod&apos;s override of the merged skeleton a draw reads (``ResourceMerged
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1166" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1166" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1174" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1174" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ac9009635001065546ba32bb9fcabc06f" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2527,7 +2545,7 @@ A WWMI mod&apos;s override of the merged skeleton a draw reads (``ResourceMerged
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1174" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1174" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1182" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1182" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ac727f606d96db7c4adc6ffaf03475d0b" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2543,7 +2561,7 @@ A WWMI mod&apos;s override of the merged skeleton a draw reads (``ResourceMerged
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1179" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1179" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1187" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1aa385c3022da02e22dedf8d927a5859d3" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2559,7 +2577,7 @@ A WWMI mod&apos;s override of the merged skeleton a draw reads (``ResourceMerged
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1184" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1184" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1192" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1192" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a79cc87ea387221064c61977663053aef" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2577,7 +2595,7 @@ A WWMI Tools export&apos;s index buffer resource
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1192" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1192" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1200" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1200" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ace168d3fc6733d1fe9281d0a8294bde3" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2595,7 +2613,7 @@ A WWMI Tools export&apos;s ``Position.buf`` resource
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1200" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1200" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1208" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1208" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a0dd7cb82814abfbfb020b9af5b90d448" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2613,7 +2631,25 @@ A WWMI Tools export&apos;s ``Texcoord.buf`` resource
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1208" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1208" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1216" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1216" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a66a1dc58093f9381b5860b2565544278" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::IniKeywords::WWMIColorBuffer</definition>
+        <argsstring></argsstring>
+        <name>WWMIColorBuffer</name>
+        <qualifiedname>AGRemapCore::IniKeywords::WWMIColorBuffer</qualifiedname>
+        <initializer>= &quot;ResourceColorBuffer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+A WWMI Tools export&apos;s ``Color.buf`` resource
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1224" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1224" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a860ea33450dae15491e45fdcc005779e" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2631,7 +2667,7 @@ A WWMI Tools export&apos;s ``Vector.buf`` resource: each vertex&apos;s normal an
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1216" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1216" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1232" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1232" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a0d6e7fc2d569d505963261bb8855a63d" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2649,7 +2685,7 @@ A WWMI Tools export&apos;s shape-key offsets: the first entry of each key slot -
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1224" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1224" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1240" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1240" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1adddf98f965ae7ea1c914c2d2a8843718" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2667,7 +2703,7 @@ A WWMI Tools export&apos;s shape-key vertex ids -- see :cpp:class:`WWMIShapeKeys
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1232" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1232" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1248" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1248" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ae76627933544c90da67d7ce432c876d1" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2685,7 +2721,7 @@ A WWMI Tools export&apos;s shape-key vertex offsets -- see :cpp:class:`WWMIShape
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1240" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1240" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1256" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1256" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1ab7f7a0013a6328bf07f080f5216c0fcd" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2703,7 +2739,7 @@ RabbitFX&apos;s command list that binds the maps a mod hands it and sets its rou
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1248" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1248" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1264" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1264" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_keywords_1a9df35889425e39120d2d54bfd13ea836" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -2721,7 +2757,7 @@ The folder RabbitFX&apos;s resources live under -- a mod hands RabbitFX its maps
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1256" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1256" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/IniKeywords.h" line="1272" column="45" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="1272" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2734,7 +2770,7 @@ Bound to `Python`_ as ``IniKeywords``, each member a plain string. Add a member 
 either side needs a keyword, rather than spelling the literal out where it is used
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/constants/IniKeywords.h" line="33" column="5" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="33" bodyend="1257"/>
+    <location file="include/AGRemapCore/constants/IniKeywords.h" line="33" column="5" bodyfile="include/AGRemapCore/constants/IniKeywords.h" bodystart="33" bodyend="1273"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1a1820784cf0ac91c48c0841853a80be08" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>Alpha</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1aa913c2a35a21fcebd01e4d40698b3499" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>Array</name></member>
@@ -2847,6 +2883,8 @@ either side needs a keyword, rather than spelling the literal out where it is us
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1aa2d2840c041bfcf8455dd769d30e906e" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMIBlendRemapReverseBuffer</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1aa6611396a1149f2aeef45e6b8c50b2ac" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMIBlendRemapVertexVGBuffer</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1abc425029795536c7b3dc82a51de9f700" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMIBoneDataCb</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_keywords_1a66a1dc58093f9381b5860b2565544278" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMIColorBuffer</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_keywords_1a4f2b4b1c9918c7d11b9e747cdea15466" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMIColorReg</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1a5a86982b0ee14d17327f300b1f26c9a3" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMIColourTarget</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1a59214c9787296db3553286a6c08d72b0" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMICustomMeshScale</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_keywords_1a04b91f747cb6d612b0b312ee9dde0769" prot="public" virt="non-virtual"><scope>AGRemapCore::IniKeywords</scope><name>WWMICustomVertexCount</name></member>

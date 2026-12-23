@@ -117,6 +117,15 @@ the dump's `.dds` like the 53 before it (`179ec8b9` checked identical across the
 The `R8_UNORM` ones are legacy 8-bit luminance `.dds` files, which `TextureFile` cannot decode yet
 (`hasImage` stays false). A fix only fetches and binds them, so nothing here needs the decode.
 
+**`LynaePeppermint/4_0` (2026-12-22)** is her model since WuWa 4.0, the only one of the ten characters' that update moved
+(every other `vb0`, index range and shape-key hash is unchanged). It comes from a character-menu dump at 4.0,
+`FrameAnalysis-Full40LynaePeppermint-2026-12-22-174540`; `wwmiCheckDownload.py` finds the five geometry buffers byte-identical
+to the slots the draws bound (`vb1=aa3741bc`, `vb2=fb2dfbad`, `vb3=332f8b07`, `ib=f22d6f27`), 0 unexplained. `vb0` is
+`67364e36`, `shapekey_offsets` `12e1d5da`, `shapekey_scale` `16368ef1`; one vertex fewer (71602), the index ranges the
+same. **Its merged skeleton is renumbered**: 129 - 157 moved down by one and 159 - 182 by two, so a 3.7 blend on it (or a 4.0
+one on the old rows) deforms -- `VGRemapData.cpp` has the renumbering. It holds no textures: hers did not change, so a fix
+still fetches them from `3_7`, the folder of their hash rows.
+
 **`Changli/3_7` and `ChangliNymph/3_7` (2026-10-20)** are WWMI-Assets' `Changli` and `ChangliSkin1` (the
 Laurel Nymph outfit, both last updated there at 2.7), built by `wwmiDownloadFolder.py`, and proved current
 against two character-menu dumps at WuWa 3.7.1 with LOD bias `2` and no Changli mod installed:

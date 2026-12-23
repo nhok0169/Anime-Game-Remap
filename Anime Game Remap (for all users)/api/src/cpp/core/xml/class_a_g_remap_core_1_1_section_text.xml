@@ -192,20 +192,6 @@
         </inbodydescription>
         <location file="include/AGRemapCore/model/IniSectionText.h" line="60" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="60" bodyend="64"/>
       </memberdef>
-      <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1a1f083657c80797aba4464bda7f2d1186" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type><ref refid="class_a_g_remap_core_1_1_section_text_1a726847307f8b2dae85f2d761c5b24d28" kindref="member">SectionText</ref> &amp;</type>
-        <definition>SectionText &amp; AGRemapCore::SectionText::orElse</definition>
-        <argsstring>()</argsstring>
-        <name>orElse</name>
-        <qualifiedname>AGRemapCore::SectionText::orElse</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionText.h" line="67" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="67" bodyend="70"/>
-      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1a0151eac0862828beef009071df1cef57" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_section_text_1a726847307f8b2dae85f2d761c5b24d28" kindref="member">SectionText</ref> &amp;</type>
         <definition>SectionText &amp; AGRemapCore::SectionText::orElseIf</definition>
@@ -216,6 +202,20 @@
           <type>const std::string &amp;</type>
           <declname>predicate</declname>
         </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/IniSectionText.h" line="67" column="25" bodyfile="include/AGRemapCore/model/IniSectionText.h" bodystart="67" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_section_text_1a1f083657c80797aba4464bda7f2d1186" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_section_text_1a726847307f8b2dae85f2d761c5b24d28" kindref="member">SectionText</ref> &amp;</type>
+        <definition>SectionText &amp; AGRemapCore::SectionText::orElse</definition>
+        <argsstring>()</argsstring>
+        <name>orElse</name>
+        <qualifiedname>AGRemapCore::SectionText::orElse</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>

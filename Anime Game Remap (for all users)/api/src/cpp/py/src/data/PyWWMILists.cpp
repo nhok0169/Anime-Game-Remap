@@ -16,6 +16,7 @@
 
 #include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h"
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 #include "AGRemapCore/data/IniFixData/Chisa/ChisaList.h"
 #include "AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h"
@@ -99,7 +100,7 @@ is a list of ``(key, value)`` pairs
         .def_readwrite("sameFile", &L::Table::sameFile, "List[:class:`str`]: a second section on its slot, in the mod's own file")
         .def_readwrite("main", &L::Table::main, "List[Tuple[:class:`str`, :class:`WWMIList.MainList`]]: each target section's list on its slot's main pass")
         .def_readwrite("other", &L::Table::other, "List[Tuple[:class:`str`, List[Tuple[:class:`str`, List[:class:`WWMIList.Role`]]]]]: its lists on the slot's other passes, by pass")
-        .def_readwrite("overlayRoles", &L::Table::overlayRoles, "List[Tuple[:class:`str`, List[:class:`str`]]]: a component's roles bound for a draw of hers over its own")
+        .def_readwrite("overlayRoles", &L::Table::overlayRoles, "List[Tuple[:class:`str`, List[:class:`str`]]]: a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them")
         .def_readwrite("created", &L::Table::created, "List[Tuple[:class:`str`, :class:`WWMIList.Created`]]: the roles the fix makes")
         .def_readwrite("gameOnly", &L::Table::gameOnly, "List[:class:`str`]: roles left to the game whatever the mod binds")
         .def_readwrite("gameLeft", &L::Table::gameLeft, "List[:class:`str`]: roles with no stand-in (the target draws its own)")
@@ -109,6 +110,8 @@ is a list of ``(key, value)`` pairs
         .def_readwrite("influences", &L::Table::influences, ":class:`int`: the target's blend width (0: the mod's own) -- no table yet")
         .def_readwrite("anchorChains", &L::Table::anchorChains, "Dict[:class:`int`, List[:class:`int`]]: source bones whose chain is pinned to its root")
         .def_readwrite("currentPoseInCb3Only", &L::Table::currentPoseInCb3Only, ":class:`bool`: the target's draws read the current pose only from cb3 -- no table yet")
+        .def_readwrite("vertexColours", &L::Table::vertexColours, ":class:`list` [:class:`str`]: the source components whose vertex colours are set where both characters' game meshes agree (:class:`VertexColourFile`)")
+        .def_readwrite("hiddenMeshes", &L::Table::hiddenMeshes, ":class:`list` [:class:`str`]: the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled")
         .def_readwrite("targetLabels", &L::Table::targetLabels, "Dict[:class:`str`, :class:`str`]: each target slot's name in a hide section's comment");
 
     list.def_static("parser", [](L::Table table) { return PyIniParseFactory{L::parser(std::move(table))}; }, py::arg("table"),
@@ -135,6 +138,10 @@ ChangliNymph -> Changli as the shared WWMI list over her table, with the Changli
     bindList<AGRC::JinhsiList>(m, "JinhsiList", R"doc(
 Jinhsi -> JinhsiBlossom as the shared WWMI list over her table (``JinhsiList.cpp``).
 ``Tools/Misc/Prototypes/jinhsiListTarget.py`` is the same list in Python
+    )doc");
+    bindList<AGRC::JinhsiBlossomList>(m, "JinhsiBlossomList", R"doc(
+JinhsiBlossom -> Jinhsi as the shared WWMI list over her table (``JinhsiBlossomList.cpp``).
+``Tools/Misc/Prototypes/jinhsiBlossomListTarget.py`` is the same list in Python
     )doc");
     bindList<AGRC::ChisaList>(m, "ChisaList", R"doc(
 Chisa -> ChisaParfait as the shared WWMI list over her table, with her own steps (``ChisaList.cpp``).

@@ -189,7 +189,7 @@ Returns
         .def("orElse", &AGRC::SectionText::orElse, py::return_value_policy::reference_internal,
              "Adds the ``else`` of the innermost open ``if``. Returns this builder")
         .def("orElseIf", &AGRC::SectionText::orElseIf, py::arg("predicate"), py::return_value_policy::reference_internal,
-             "Adds an ``else if <predicate>`` of the innermost open ``if``. Returns this builder")
+             "Adds an ``else if <predicate>`` branch to the innermost open ``if``. Returns this builder")
         .def("close", &AGRC::SectionText::close, py::return_value_policy::reference_internal,
              "Closes the innermost open ``if`` with an ``endif``. Returns this builder")
         .def("prefix", &AGRC::SectionText::prefix, py::arg("text"), py::return_value_policy::reference_internal,

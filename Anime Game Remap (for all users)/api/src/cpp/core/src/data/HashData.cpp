@@ -1959,6 +1959,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "cb4"}, "f02baf77"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_offsets"}, "44a7eaed"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_scale"}, "f4d1692b"},
+        // LynaePeppermint (4.0): one vertex fewer and a renumbered skeleton; her cb4, windows and textures are 3.7's
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "vb0"}, "67364e36"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_offsets"}, "12e1d5da"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_scale"}, "16368ef1"},
 
         // ===== WuWa: Changli and ChangliNymph (2026-10-20) =====
         // Changli carries THREE mesh generations, each a mod may still declare (the lineage is the
@@ -2222,6 +2226,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceMaskLive"}, "bf16c0c7"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceDiffuseLive"}, "280300b0"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoNormalLive"}, "773ed913"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoNormalLive"}, "80f85429"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoMaskLive"}, "bc4f430b"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoDiffuseLive"}, "2dad4dfe"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "lowerNormalLive"}, "83b34054"},
@@ -2303,10 +2309,14 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerDiffuseLive"}, "0a1ba232"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerMaskLive"}, "f3245be3"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerNormalLive"}, "7f609046"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "lowerNormalLive"}, "9ff8ebdf"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDetailLive"}, "cce7a5fa"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDiffuseLive"}, "90aaf120"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperMaskLive"}, "9e3e0ad8"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperNormalLive"}, "f27be670"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "upperNormalLive"}, "48b4d2f5"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperRamp"}, "2ce995ee"},
         // ChangliNymph
         {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsDiffuse"}, "45938ff1"},
@@ -2491,6 +2501,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "cb4"}, "f02baf77"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "shapekey_offsets"}, "8fb7baf7"},
         {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "shapekey_scale"}, "4ae0a358"},
+        // her waist pouch, a mesh of its own she draws in the overworld only (JinhsiBlossom -> Jinhsi's hiddenMeshes; read off the
+        // 3.8 overworld dump, her model's hashes unmoved since 1.1)
+        {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), "waistPouch"}, "4570b426"},
         // JinhsiBlossom carries THREE (the lineage is the community wwmi_fix_23 hash_maps.json). 2.1: known from
         // mods only (JinhsiBlossom5 / 6), a narrower component 3
         {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "vb0"}, "493ff3b9"},
@@ -2531,6 +2544,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyDiffuseLive"}, "c435fc2b"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyMaskLive"}, "5b48c9c5"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyNormalLive"}, "fee2b7db"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyNormalLive"}, "0c35e2c5"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "eyeDiffuseLive"}, "8cf0eb6f"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "eyeMaskLive"}, "a506a70d"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "faceDiffuseLive"}, "b499688d"},
@@ -2557,6 +2572,66 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "napeGlowOld"}, "c864a274"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "skirtDiffuseOld"}, "64bbdb18"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "skirtNormalOld"}, "70b95d89"},
+        // JinhsiBlossom's textures (WWMI-Assets' 2.7 hashes, the download folder JinhsiBlossom/3_7): each role's asset hash, the
+        // hash the game binds at Ultra High texture quality (<role>Live, JinhsiBlossomLiveHashes.json) and her older hashes
+        // her mods carry (<role>Old: WWMI-Assets' renames, wwmiAssetLineage.py --folder JinshiSkin1; <role>Old2: a 2.1 mod's
+        // file pixel-identical to today's, wwmiTextureFix.py on JinhsiBlossom5). The eye mask, the iris and the nape mark's
+        // glow are Jinhsi's textures too
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsDiffuse"}, "420bc474"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsStrand"}, "83b787db"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyDiffuse"}, "11c042bc"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyMask"}, "3db825ca"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormal"}, "94e015b4"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressDiffuse"}, "3973960b"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressNormal"}, "67787504"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeDiffuse"}, "ec8277c1"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeHighlight"}, "d3f918c9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeIris"}, "6bf7a371"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeMask"}, "8383cbbf"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "faceDiffuse"}, "301efc44"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "faceMask"}, "697a05d5"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "faceShadow"}, "05c4ee5b"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "hairDiffuse"}, "2eb74e79"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "hairStrand"}, "44a33623"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "napeGlow"}, "913631e7"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "ramp"}, "bdfd2bb4"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerDiffuse"}, "0cf861f8"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerNormal"}, "35fc907b"},
+        // the game's sheer noise her sheer skirt's shader dithers with (the same texture as ChangliNymph's)
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerNoise"}, "308e6e5e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsDiffuseLive"}, "e20f864a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsStrandLive"}, "08d30ea7"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyDiffuseLive"}, "4d19d516"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyMaskLive"}, "eac2c53a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormalLive"}, "c84c7caf"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormalLive"}, "d676f9a8"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressDiffuseLive"}, "98c553cf"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressNormalLive"}, "4909768a"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeDiffuseLive"}, "1ddc1957"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeMaskLive"}, "a506a70d"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "faceDiffuseLive"}, "13074157"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "faceMaskLive"}, "f73d7577"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "hairDiffuseLive"}, "52f8d8c1"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "hairStrandLive"}, "8a791cab"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "napeGlowLive"}, "ab9067bf"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerDiffuseLive"}, "8a915c62"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerNormalLive"}, "61645b16"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsDiffuseOld"}, "ef3cbf99"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bangsStrandOld"}, "f08bbd4e"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyDiffuseOld"}, "5523c61b"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormalOld"}, "d7753a6c"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressDiffuseOld"}, "ffe3eb56"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressNormalOld"}, "7fd16705"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeDiffuseOld"}, "5a2462f9"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "faceDiffuseOld"}, "43d2d155"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "hairDiffuseOld"}, "1ccb4d01"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "hairStrandOld"}, "a12dd42b"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "napeGlowOld"}, "c864a274"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerDiffuseOld"}, "9d116cf8"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerNormalOld"}, "2fa7e169"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyDiffuseOld2"}, "17f46e6f"},
+        {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormalOld2"}, "ec98aed8"},
     };
     return rows;
 }

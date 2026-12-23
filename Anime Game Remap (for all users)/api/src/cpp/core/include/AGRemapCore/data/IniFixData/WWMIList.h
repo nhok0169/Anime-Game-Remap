@@ -137,7 +137,7 @@ namespace AGRemapCore {
                 std::vector<std::string> sameFile;      //!< a second section on its slot, in the mod's own file
                 Ordered<MainList> main;                 //!< each target section's list on its slot's main pass
                 Ordered<Ordered<std::vector<Role>>> other;   //!< its lists on the slot's other passes, by pass
-                Ordered<std::vector<std::string>> overlayRoles;  //!< a component's roles bound for a draw of hers over its own
+                Ordered<std::vector<std::string>> overlayRoles;  //!< a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them
                 Ordered<Created> created;               //!< the roles the fix makes
                 std::vector<std::string> gameOnly;      //!< roles left to the game whatever the mod binds
                 std::vector<std::string> gameLeft;      //!< roles with no stand-in (the target draws its own)
@@ -147,6 +147,8 @@ namespace AGRemapCore {
                 int influences = 0;                     //!< the target's blend width (0: the mod's own) -- no table yet
                 std::map<long long, std::vector<long long>> anchorChains;   //!< source bones whose chain is pinned to its root
                 bool currentPoseInCb3Only = false;      //!< the target's draws read the current pose only from cb3 -- no table yet
+                std::vector<std::string> vertexColours;  //!< the source components whose vertex colours are set where both characters' game meshes agree (VertexColourFile)
+                std::vector<std::string> hiddenMeshes;   //!< the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled
                 std::map<std::string, std::string> targetLabels;   //!< each target slot's name in a hide section's comment
             };
 
@@ -184,6 +186,7 @@ namespace AGRemapCore {
                 Ordered<std::string> download;
                 std::map<std::string, std::string> made;
                 std::string texcoord;
+                std::string colour;                     //!< the mod's vertex colours set where both game meshes agree
                 std::vector<GraphId> fileGraphs;        //!< the fix's files beside the mod's mesh
                 std::map<std::string, std::string> ownShaderOf;     //!< a component a pair's step draws with her own game shader
             };

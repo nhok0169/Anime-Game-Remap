@@ -1620,6 +1620,14 @@ by `Tools/Misc/Diagnostics/wwmiCheckDownload.py`, against the dump's own bytes r
 that built it. See [Game View](AI%20Agent%20Help/GameView/CLAUDE.md)'s dump rules and
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "Proving a NEW download folder".
 
+**WUTHERING WAVES 4.0 (2026-12-22) MOVED THE GAME'S CONSTANT-BUFFER ROWS, SO EVERY COPIED GAME SHADER WAS LIT WRONGLY WITH
+EVERY HASH RIGHT.** One row inserted at 20 of `cb3` turned silver Jinhsi blue on Peach Blossom and Lynae's blonde hair
+grey-brown. The 4.0 `GameShaders` rows are the earlier captures with the rows moved. It also rehashed pass shaders
+(`wwmiUpdateFromTables.py` derives the rows with no old dump), rebuilt LynaePeppermint (new `vb0`, renumbered bones) and redrew
+five normal maps. **After an update, diff the shaders, the registers AND the buffer rows, and judge each remap beside its
+source's own card in one sheet**: the brown hair had been passed as right on its own. See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "WUTHERING WAVES 4.0".
+
 **WUTHERING WAVES 3.8 (2026-11-11) MOVED NO MODEL AND BROKE EVERY REMAP'S TEXTURES: IT REHASHED THE SHADERS (2026-11-12).**
 Every pass shader of the eight characters has a new hash, so every `if vs == <tag>` gate a fix writes matched nothing; and
 six characters' material shaders gained one texture (`99527ecc`), which moved every register after it one on. The fix is

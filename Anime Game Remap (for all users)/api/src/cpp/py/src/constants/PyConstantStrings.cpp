@@ -540,6 +540,9 @@ The register a draw reads its previous frame's bones from (``vs-cb3``), the extr
         .def_readonly_static("WWMITexcoordReg", &AGRC::IniKeywords::WWMITexcoordReg, py::doc(R"doc(
 :class:`str`: The vertex stream a WWMI mesh's texcoords are bound at (``vb2``)
         )doc"))
+        .def_readonly_static("WWMIColorReg", &AGRC::IniKeywords::WWMIColorReg, py::doc(R"doc(
+:class:`str`: The vertex stream a WWMI mesh's vertex colours are bound at (``vb3``)
+        )doc"))
         .def_readonly_static("WWMIBlendReg", &AGRC::IniKeywords::WWMIBlendReg, py::doc(R"doc(
 :class:`str`: The vertex stream a WWMI mesh's blend is bound at (``vb4``)
         )doc"))
@@ -684,6 +687,9 @@ A WWMI Tools export's ``Position.buf`` resource
         )doc"))
         .def_readonly_static("WWMITexcoordBuffer", &AGRC::IniKeywords::WWMITexcoordBuffer, py::doc(R"doc(
 A WWMI Tools export's ``Texcoord.buf`` resource
+        )doc"))
+        .def_readonly_static("WWMIColorBuffer", &AGRC::IniKeywords::WWMIColorBuffer, py::doc(R"doc(
+A WWMI Tools export's ``Color.buf`` resource
         )doc"))
         .def_readonly_static("WWMIVectorBuffer", &AGRC::IniKeywords::WWMIVectorBuffer, py::doc(R"doc(
 A WWMI Tools export's ``Vector.buf`` resource: each vertex's normal and tangent

@@ -36,7 +36,10 @@ namespace AGRemapCore {
      what is read of it: ``<pass>`` -- the vertex shaders the pass draws with, comma-separated; ``<pass>.ps`` -- its
      pixel shader; ``<pass>.tags`` -- the ``filter_index`` a fix tags each of those vertex shaders with, in the same
      order; ``<pass>.draw`` -- ``none`` where a remapped mesh must not be drawn on that pass (the fix keeps its
-     textures bound there and writes ``ib = null``). The passes are ``main`` (``main2``, ... for a slot drawn more
+     textures bound there and writes ``ib = null``);
+     ``<pass>.gameShader`` -- a ``GameShaders`` row a remap draws that pass of hers with, its constant buffers bound;
+     ``<pass>.psTag`` -- the ``filter_index`` a fix tags the pass's pixel shader with, where two passes of one vertex
+     shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more
      than once) and ``other`` (an outline, a second pass) :raw-html:`<br />` :raw-html:`<br />`
 
      A fix gates what it binds on its target slot's passes. A game update that changes a pass's shader is a new

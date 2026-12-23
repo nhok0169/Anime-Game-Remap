@@ -388,6 +388,60 @@ Grading
        | **JeanSea --> JeanCN**
      - | :greenBold:`4.8`
      - |
+   * - | **Jinhsi --> JinhsiBlossom**
+     - | :greenBold:`4`
+     - | Proposed; the grade is the maintainer's to set. Both characters are ONE mesh drawn as several
+       | components over a merged skeleton, and JinhsiBlossom's is past 256 bones, so the fix writes Wuthering
+       | Waves' blend-remap buffers itself.
+       |
+       | - Her bangs, hair, body and skirt are drawn on the skin by her OWN game shaders: through the skin's
+       | shaders her hair comes out paler and her cloth takes the skin's material.
+       |
+       | - The skin's sheer skirt takes nothing of Jinhsi's and is hidden.
+       |
+       | - **Limitation:** her front coat panels hang from the skin's dress bones, which hold them wider than her own.
+       | The panels flare more than on Jinhsi, can turn their lining to the front while she idles, and part over her
+       | knee when she walks.
+       |
+       | - **Limitation:** the skin's hair tails end higher than Jinhsi's, so very long back hair is shorter.
+       |
+       | - **Limitation:** a merged mod whose variants each have their OWN mesh buffers behind a toggle
+       | (``ResourcePositionBuffer_0``, ``ResourcePositionBuffer_1``, ...) is left as it is. Fix the variants on
+       | their own instead.
+       |
+       | - **Limitation:** mods made with the alpha versions of WWMI Tools (``required_wwmi_version`` below ``0.7``)
+       | match her model by another hash and are left as they are.
+       |
+       | - **Update risk:** five of Jinhsi's game shaders ship with the fix (her body, her skirt, her hair and two for
+       | her bangs). A game update that rewrites those shader families can miscolour those parts until the fix is
+       | updated.
+   * - | **JinhsiBlossom --> Jinhsi**
+     - | :greenBold:`4`
+     - | Proposed; the grade is the maintainer's to set. The inverse of the pair above, and NOT its mirror
+       | image.
+       |
+       | - Her dress goes on Jinhsi's skirt slot and her body on Jinhsi's body slot. Her sheer skirt, which Jinhsi
+       | has no part for, is drawn as a second section on the skirt slot.
+       |
+       | - Her dress, body, sheer skirt, hair and bangs are drawn by her OWN game shaders. Jinhsi has no see-through
+       | shader, her cloth shaders lay a lavender cast over the skin's, and her hair shaders dull the red of the skin's
+       | hair ornaments.
+       |
+       | - The part of her face mask that marks her brows, lashes and lip line is rewritten: Jinhsi's face shader
+       | reads the skin's code for them as a lilac tint.
+       |
+       | - Jinhsi's waist pouch, drawn in the overworld only, is hidden: the skin has none.
+       |
+       | - **Limitation:** a merged mod whose variants each have their OWN mesh buffers behind a toggle is left as it
+       | is, as in the pair above.
+       |
+       | - **Limitation:** a mod whose own export cut its bone numbers off at 255 (the skin has more than 256 bones)
+       | keeps that fault: part of its sheer skirt follows the hair, and its edges look wavy. The numbers are wrong in
+       | the mod's own files, so the author has to export it again.
+       |
+       | - **Update risk:** six of her game shaders ship with the fix (her dress, her body, her sheer skirt, her hair
+       | and two for her bangs). A game update that rewrites those shader families can miscolour those parts, or hide
+       | the sheer skirt, until the fix is updated.
    * - | **Kaeya --> KaeyaSailwind**
      - | :greenBold:`4.9`
      - | 

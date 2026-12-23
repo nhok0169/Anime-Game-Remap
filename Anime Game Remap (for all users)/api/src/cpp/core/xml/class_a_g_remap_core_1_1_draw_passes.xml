@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="56" column="22" bodyfile="src/model/assets/DrawPasses.cpp" bodystart="48" bodyend="51"/>
+        <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="57" column="22" bodyfile="src/model/assets/DrawPasses.cpp" bodystart="48" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_mapped_assets_1a6e95cdb3162613cf5bb5530cea603d1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -906,6 +906,7 @@ pixel shader; ``&lt;pass&gt;.tags`` -- the ``filter_index`` a fix tags each of t
 order; ``&lt;pass&gt;.draw`` -- ``none`` where a remapped mesh must not be drawn on that pass (the fix keeps its
 textures bound there and writes ``ib = null``);
 ``&lt;pass&gt;.gameShader`` -- a ``GameShaders`` row a remap draws that pass of hers with, its constant buffers bound;
+``&lt;pass&gt;.cull`` -- the faces that draw culls (``none``, ``back``, ``front``), where the target slot&apos;s differ from hers;
 ``&lt;pass&gt;.psTag`` -- the ``filter_index`` a fix tags the pass&apos;s pixel shader with, where two passes of one vertex
 shader need telling apart. The passes are ``main`` (``main2``, ... for a slot drawn more
 than once) and ``other`` (an outline, a second pass) :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
@@ -945,7 +946,7 @@ row at the new version; a fix asked for an older version still reads that versio
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="49" column="5" bodyfile="include/AGRemapCore/model/assets/DrawPasses.h" bodystart="49" bodyend="57"/>
+    <location file="include/AGRemapCore/model/assets/DrawPasses.h" line="50" column="5" bodyfile="include/AGRemapCore/model/assets/DrawPasses.h" bodystart="50" bodyend="58"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1af01ebd5fb65cfaa3e967c46d84aa450e" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawPasses</scope><name>addMap</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1a6e95cdb3162613cf5bb5530cea603d1a" prot="public" virt="non-virtual"><scope>AGRemapCore::DrawPasses</scope><name>addRepoRows</name></member>

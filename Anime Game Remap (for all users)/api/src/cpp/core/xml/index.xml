@@ -3156,10 +3156,10 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ae1837ebfdd8e2b72c16554bb3607b6b8" kind="variable"><name>vgCount</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a01373cd283828a706b8d833c2a25e166" kind="variable"><name>slot</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a679634e22841ce3ffce009b86f21756f" kind="variable"><name>legacyMergeList</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a25e3ddd6bfcfb57702ab1101cdbd974a" kind="variable"><name>gameBones</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8d3a3d6d8716404179ad1e044925bf91" kind="variable"><name>mergeWindowList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8e6140f513e903ac6a027f8b69d13761" kind="variable"><name>mergeSkeletonList</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1aa5499cb3b4b6d8bb055131f166230736" kind="variable"><name>stashed</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ad68228d7ea957441c204951c8f10f866" kind="variable"><name>mergeOnly</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_highlight_shadow" kind="class"><name>AGRemapCore::HighlightShadow</name>
     <member refid="class_a_g_remap_core_1_1_highlight_shadow_1a6d22ff4eb640fdf09a3081bb185cf2ff" kind="variable"><name>highlight</name></member>
@@ -5048,6 +5048,17 @@
     <member refid="class_a_g_remap_core_1_1_jean_shading_1a76b62850aac529c1964368a5af4a7cbe" kind="variable"><name>LowAlpha</name></member>
     <member refid="class_a_g_remap_core_1_1_jean_shading_1af805d28805ee98508b9119be89fda2e6" kind="function"><name>JeanShading</name></member>
     <member refid="class_a_g_remap_core_1_1_jean_shading_1a9b8ab794d54fd9bafd58bfdca3415f85" kind="function"><name>liftLowAlpha</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_jinhsi_blossom_list" kind="class"><name>AGRemapCore::JinhsiBlossomList</name>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a94eb68fbef2c326ed99f4574d4516225" kind="function"><name>table</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a49faf6ab0109dec397924edee3f4b30c" kind="function"><name>own</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a9de72806e5f085ae0f193afc03205c57" kind="function"><name>parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a12af6d22b3c4915bf2acd49d3d98903e" kind="function"><name>fixer</name></member>
+  </compound>
+  <compound refid="class_a_g_remap_core_1_1_jinhsi_list" kind="class"><name>AGRemapCore::JinhsiList</name>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_list_1a41c80024f327f010de42d84dc09aef51" kind="function"><name>table</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_list_1a12cc5104893b7657f2a4e9fe2d5e1e92" kind="function"><name>parser</name></member>
+    <member refid="class_a_g_remap_core_1_1_jinhsi_list_1ae8ddfcc0ae7669d7747e9d275b296cae" kind="function"><name>fixer</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_kaeya_fixer" kind="class"><name>AGRemapCore::KaeyaFixer</name>
     <member refid="class_a_g_remap_core_1_1_kaeya_fixer_1ab8f60baf1082c597234aa2d68183e3b9" kind="function"><name>KaeyaFixer</name></member>
@@ -8330,7 +8341,7 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa53b696d94fa243bb6fe25ebac5d8c98" kind="variable"><name>influences</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a2fba3d448d01bf5956409966cd903515" kind="variable"><name>anchorChains</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a034362b560f53761b784d6a5a3324497" kind="variable"><name>currentPoseInCb3Only</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1adff090f34c8bb6265ad3e0217e03539e" kind="variable"><name>vertexColours</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aec3ceb1955a6e7124e4c62e8e2952782" kind="variable"><name>hiddenMeshes</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a0acb1ba2eaff7501e0f7279d24044abf" kind="variable"><name>targetLabels</name></member>
   </compound>
   <compound refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_table" kind="struct"><name>AGRemapCore::ZZMIList::Table</name>
@@ -9903,6 +9914,7 @@
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a902ca300858490200701b029fc708436" kind="function"><name>skeletonSections</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1aef39983921cb45eeeb5081f15584be3c" kind="function"><name>blendRemapInitList</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a222ab79b197ea72f8bfca829330a61b3" kind="function"><name>blendRemapSections</name></member>
+    <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1afb3b51abed8a3d0c89661e5c43443991" kind="function"><name>gameBones</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a93d88ac338e299123684f8652e1e3fe1" kind="function"><name>hideSection</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a19be270374ab1430312e4d261f13bc10" kind="function"><name>bypasses</name></member>
     <member refid="class_a_g_remap_core_1_1_w_w_m_i_sections_1a896d348b30ddb329f43fe1f8d2cd8fe8" kind="function"><name>restoreListName</name></member>
@@ -10239,6 +10251,14 @@
     <member refid="namespace_a_g_remap_core_1a11a7a544bb1a1d672ac5089c00cef782" kind="function"><name>changliUpperShader</name></member>
     <member refid="namespace_a_g_remap_core_1a869f87605a1a109de96925dce4ffa4f2" kind="function"><name>changliNymphShawlShader</name></member>
     <member refid="namespace_a_g_remap_core_1a473d722ac80faf1e8061ddea91be8fab" kind="function"><name>changliNymphSheerShader</name></member>
+    <member refid="namespace_a_g_remap_core_1a7c07bbfad61d2a47ed007523136d22b9" kind="function"><name>jinhsiBangs2Shader38</name></member>
+    <member refid="namespace_a_g_remap_core_1acac169ae959886361bf95aa3c3a6f28c" kind="function"><name>jinhsiBangsShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1ae3ec67f77406b77430b1f07ea8ae30a8" kind="function"><name>jinhsiBodyShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1aa305dbf2e195e9afe65069328012b550" kind="function"><name>jinhsiHairShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1a0d2a9b263d0787a339fdf4abf9ae51e2" kind="function"><name>jinhsiSkirtShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1a7b14fe4be59840a5797ad5d5a2f859c5" kind="function"><name>jinhsiBlossomBodyShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1aba9b468465ffb0323afbdf8b50662efe" kind="function"><name>jinhsiBlossomDressShader38</name></member>
+    <member refid="namespace_a_g_remap_core_1a64a4cb61128286446f37e6cbae051519" kind="function"><name>jinhsiBlossomSheerShader38</name></member>
     <member refid="namespace_a_g_remap_core_1a7dab36d9ea06e034e9eea8c9bdec3a49" kind="function"><name>lynaeBangsShader</name></member>
     <member refid="namespace_a_g_remap_core_1ae68ab46a31560c6e4292c6547fbe3f01" kind="function"><name>lynaeBangsShader38</name></member>
     <member refid="namespace_a_g_remap_core_1a0dc0595b504bd3f07810037e576bd5b0" kind="function"><name>lynaeFilmShader</name></member>
@@ -10688,6 +10708,26 @@
   <compound refid="_jean_sea_fixer_8h" kind="file"><name>JeanSeaFixer.h</name>
   </compound>
   <compound refid="_jean_shading_8h" kind="file"><name>JeanShading.h</name>
+  </compound>
+  <compound refid="_jinhsi_bangs2_shader38_8h" kind="file"><name>JinhsiBangs2Shader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_bangs_shader38_8h" kind="file"><name>JinhsiBangsShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_body_shader38_8h" kind="file"><name>JinhsiBodyShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_hair_shader38_8h" kind="file"><name>JinhsiHairShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_list_8h" kind="file"><name>JinhsiList.h</name>
+  </compound>
+  <compound refid="_jinhsi_skirt_shader38_8h" kind="file"><name>JinhsiSkirtShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_body_shader38_8h" kind="file"><name>JinhsiBlossomBodyShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_dress_shader38_8h" kind="file"><name>JinhsiBlossomDressShader38.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_list_8h" kind="file"><name>JinhsiBlossomList.h</name>
+  </compound>
+  <compound refid="_jinhsi_blossom_sheer_shader38_8h" kind="file"><name>JinhsiBlossomSheerShader38.h</name>
   </compound>
   <compound refid="_kaeya_fixer_8h" kind="file"><name>KaeyaFixer.h</name>
   </compound>

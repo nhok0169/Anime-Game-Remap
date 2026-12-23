@@ -147,7 +147,6 @@ namespace AGRemapCore {
                 int influences = 0;                     //!< the target's blend width (0: the mod's own) -- no table yet
                 std::map<long long, std::vector<long long>> anchorChains;   //!< source bones whose chain is pinned to its root
                 bool currentPoseInCb3Only = false;      //!< the target's draws read the current pose only from cb3 -- no table yet
-                std::vector<std::string> vertexColours;  //!< the source components whose vertex colours are set where both characters' game meshes agree (VertexColourFile)
                 std::vector<std::string> hiddenMeshes;   //!< the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled
                 std::map<std::string, std::string> targetLabels;   //!< each target slot's name in a hide section's comment
             };
@@ -186,7 +185,6 @@ namespace AGRemapCore {
                 Ordered<std::string> download;
                 std::map<std::string, std::string> made;
                 std::string texcoord;
-                std::string colour;                     //!< the mod's vertex colours set where both game meshes agree
                 std::vector<GraphId> fileGraphs;        //!< the fix's files beside the mod's mesh
                 std::map<std::string, std::string> ownShaderOf;     //!< a component a pair's step draws with her own game shader
             };
@@ -213,7 +211,7 @@ namespace AGRemapCore {
 
             /**
              * @brief What a step of the fixer list is built from: the run, the tables, the names, the parser's decisions
-             * and the fixer's registries a pair's #Own::fixerSetup may change
+             * and the fixer's registries a pair's #Own::fixer may change
              */
             struct FixerRun {
                 IniFile* iniFile = nullptr;
@@ -271,12 +269,6 @@ namespace AGRemapCore {
                 std::vector<std::pair<GraphId, std::vector<GraphId>>> moreRemaps;   //!< further slot remap entries
             };
 
-            /**
-             * @brief
-             @rst
-             A pair's own steps, each inserted at one named place of the shared list -- empty, none
-             @endrst
-             */
             /**
              * @brief A pair's own fixer steps, each inserted at one named place of the shared list -- empty, none
              */

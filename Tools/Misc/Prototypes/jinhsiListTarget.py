@@ -9,7 +9,7 @@
 # The Python twin of the compiled JinhsiList (WWMIList over its table): the same steps, in the same order, so the two can be
 # A/B'd file by file. The skin's merged skeleton is past 256 bones, so her merged skeleton is remapped once a frame and the
 # blend goes through a blend remap. Her body and her skirt swap slots on the skin; the skin's sheer skirt takes nothing.
-# Both characters shade through their OWN colour ramp at t3 / t4, so every list binds HER ramp where the skin's draw binds its
+# Both characters shade through their OWN colour ramp, so every list binds HER ramp where the skin's draw binds its
 # own.
 #
 #   py -3 jinhsiListTarget.py <mod folder> [--fromVersion X] [--version Y] [--download normal]
@@ -20,8 +20,8 @@ import functools
 import operator
 import os
 import posixpath
+import re
 import struct
-import tempfile
 
 import FixRaidenBoss2 as FRB
 
@@ -44,24 +44,24 @@ SLOTS = {"component0": "component0", "component1": "component1", "component2": "
          "component4": "component3", "component5": "component5", "component6": "component6"}
 
 # each component's texture list on the skin's main pass: (the mod's role, the skin's name for that register's role)
-MAIN = {"component0": [("bangsDiffuse", "bangsDiffuse"), ("bangsStrand", "bangsStrand"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")],
-        "component1": [("hairDiffuse", "hairDiffuse"), ("hairStrand", "hairStrand"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")],
-        "component2": [("faceMask", "faceMask"), ("faceDiffuse", "faceDiffuse"), ("ramp", "t4Ramp")],
-        "component3": [("bodyNormal", "bodyNormal"), ("bodyMask", "bodyMask"), ("bodyDiffuse", "bodyDiffuse"), ("ramp", "t4Ramp")],
-        "component4": [("skirtNormal", "dressNormal"), ("skirtDiffuse", "dressDiffuse"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")],
+MAIN = {"component0": [("bangsDiffuse", "bangsDiffuse"), ("bangsStrand", "bangsStrand"), ("ramp", "ramp"), ("ramp", "rampSpare")],
+        "component1": [("hairDiffuse", "hairDiffuse"), ("hairStrand", "hairStrand"), ("ramp", "ramp"), ("ramp", "rampSpare")],
+        "component2": [("faceMask", "faceMask"), ("faceDiffuse", "faceDiffuse"), ("ramp", "ramp")],
+        "component3": [("bodyNormal", "bodyNormal"), ("bodyMask", "bodyMask"), ("bodyDiffuse", "bodyDiffuse"), ("ramp", "ramp")],
+        "component4": [("skirtNormal", "dressNormal"), ("skirtDiffuse", "dressDiffuse"), ("ramp", "ramp"), ("ramp", "rampSpare")],
         "component5": [("eyeIris", "eyeIris"), ("eyeMask", "eyeMask"), ("eyeDiffuse", "eyeDiffuse")],
-        "component6": [("napeGlow", "napeGlow"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")]}
+        "component6": [("napeGlow", "napeGlow"), ("ramp", "ramp"), ("ramp", "rampSpare")]}
 
 # ...and its lists for the skin's other passes of the slot: the outline pass (other), her bangs' eye-highlight pass and her
 # face's shadow pass (other2)
-OTHER = {"component0": {"other": [("hairOutline", "hairOutline"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")],
-                        "other2": [("eyeHighlight", "eyeHighlight"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")]},
-         "component1": {"other": [("hairOutline", "hairOutline"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")]},
-         "component2": {"other": [("faceDiffuse", "faceDiffuse"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")],
-                        "other2": [("faceShadow", "faceShadow"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")]},
-         "component3": {"other": [("bodyDiffuse", "bodyDiffuse"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")]},
-         "component4": {"other": [("skirtDiffuse", "dressDiffuse"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")]},
-         "component5": {"other": [("eyeHighlight", "eyeHighlight"), ("ramp", "t3Ramp"), ("ramp", "t4Ramp")]}}
+OTHER = {"component0": {"other": [("hairOutline", "hairOutline"), ("ramp", "ramp"), ("ramp", "rampSpare")],
+                        "other2": [("eyeHighlight", "eyeHighlight"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
+         "component1": {"other": [("hairOutline", "hairOutline"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
+         "component2": {"other": [("faceDiffuse", "faceDiffuse"), ("ramp", "ramp"), ("ramp", "rampSpare")],
+                        "other2": [("faceShadow", "faceShadow"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
+         "component3": {"other": [("bodyDiffuse", "bodyDiffuse"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
+         "component4": {"other": [("skirtDiffuse", "dressDiffuse"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
+         "component5": {"other": [("eyeMask", "eyeMask"), ("eyeHighlight", "eyeHighlight"), ("ramp", "ramp"), ("ramp", "rampSpare")]}}
 
 # her roles the skin's slot has no register for, bound at her own register for a draw with her own shader (her hair's
 # normal map, which her hair shader reads and the skin's does not)
@@ -73,11 +73,6 @@ GAME_LEFT = ["eyeMask", "eyeIris", "napeGlow"]
 # the influences a vertex the skin's draws read (both write 4) -- NO TABLE YET; the blend remap's stride is two bytes each
 INFLUENCES = 4
 BLEND_STRIDE = 2 * INFLUENCES
-
-# the skin's body and dress shaders read the colour stream's blue, which her mods of her body and skirt leave white: those
-# components' vertex colours are set where both characters' game meshes agree (VertexColourFile); her hair, face and eyes keep
-# the mod's colours (an author's streaks on the hair, the irises' tint)
-VERTEX_COLOURS = ["component3", "component4"]
 
 TARGET_LABELS = {"component0": "bangs", "component1": "hair", "component2": "face", "component3": "dress", "component4": "body",
                  "component5": "eyes", "component6": "nape mark", "component7": "sheer skirt"}
@@ -105,63 +100,7 @@ LINES_NAME = {(c, kind): N.getRemapFixName(K.CommandList + SOURCE + c[:1].upper(
 REF_NAME = {role: K.Resource + N.getModSuffixedName(role[:1].upper() + role[1:], K.RemapRef, TARGET) for role in ROLE_NAMES}
 DOWNLOAD = {role: N.getRemapDLResourceName(SOURCE + role[:1].upper() + role[1:]) for role in dict.fromkeys(role for *_, role in LINES)}
 TEXCOORD = K.Resource + N.getRemapFixName("TexcoordNoNaN", TARGET)
-COLOUR = K.Resource + N.getRemapFixName("VertexColour", TARGET)
-FILE_GRAPHS = [(0, "", "texcoordFile")] + ([(0, "", "colourFile")] if VERTEX_COLOURS else [])
-
-
-def gameMesh(modType, name, slot):
-    """A character's game mesh -- (its vertex colours, its indices, its version) -- fetched as a download is, from the folder of
-    the first texture the slot's main draw binds; None when it cannot be"""
-    version = next((modType.hashes.versionOf(h, [name, role]) for reg in range(16) for role in [modType.getTextureRole(slot, "ps-t" + str(reg))] if role
-                    for h in [modType.hashes.get([name, role], None, False)] if h is not None), None)
-    if version is None:
-        return None
-    folder = FRB.DownloadTools.versionFolder(version)
-    into = os.path.join(tempfile.gettempdir(), "AGRemapGameMeshes", name, folder)
-    try:
-        paths = [FRB.FileDownload(FRB.DownloadTools.url("WuWa", name, folder, name, kind, FRB.FileExt.Buf),
-                                  FRB.DownloadTools.fixedFileName(name, kind, FRB.FileExt.Buf)).get(into)[0] for kind in ("Color", "Index")]
-    except Exception:
-        return None
-    colours = FRB.VertexColourFile.readBytes(paths[0])
-    if colours is None or FRB.VertexColourFile.readBytes(paths[1]) is None:
-        return None
-    return colours, FRB.IbFile(paths[1]).getIndices(), version
-
-
-def gameVertices(modType, name, mesh, slot):
-    """The vertices a slot of a character's game mesh draws"""
-    first, count = modType.indices.get([name, "", slot], mesh[2], False), modType.indexCounts.get([name, "", slot], mesh[2], False)
-    return [] if first is None or count is None else FRB.VertexColourFile.verticesOf(mesh[1], [(int(count), int(first))])
-
-
-def vertexColourFile(iniFile, parser, meshFolder, draws):
-    """The mod's vertex colours set where both characters' game meshes agree, as the fix's file -- {} when nothing changes"""
-    colour, index = iniFile.resourcePath(K.WWMIColorBuffer), iniFile.resourcePath(K.WWMIIndexBuffer)
-    fmt = parser.parseData.firstCollected(DECLARED, K.WWMIColorBuffer, K.Format)
-    stride = parser.parseData.firstCollected(DECLARED, K.WWMIColorBuffer, K.Stride)
-    if (not colour or not index or fmt is None or iniFile.downloadMode == FRB.DownloadMode.Disabled
-            or (stride is not None and stride.value.strip() != str(FRB.VertexColourFile.Stride))):
-        return {}
-    modColours = FRB.VertexColourFile.readBytes(colour)
-    if modColours is None or not SLOTS:
-        return {}
-    ibFormat = parser.parseData.firstCollected(DECLARED, K.WWMIIndexBuffer, K.Format)
-    modIndices = FRB.IbFile(index, 4 if ibFormat is None else FRB.IbFile.bytesPerIndexOf(ibFormat.value.strip())).getIndices()
-    first = next(iter(SLOTS.items()))
-    source, target = gameMesh(S, SOURCE, first[0]), gameMesh(T, TARGET, first[1])
-    if source is None or target is None:
-        return {}
-    overwrites = [FRB.VertexColourFile.Overwrite(
-        FRB.VertexColourFile.verticesOf(modIndices, [r for v in draws.get(("", c), []) for r in [FRB.IniParseData.drawRangeOf(v)] if r is not None]),
-        FRB.VertexColourFile.agreed(FRB.VertexColourFile.constantChannels(source[0], gameVertices(S, SOURCE, source, c)),
-                                    FRB.VertexColourFile.commonChannels(target[0], gameVertices(T, TARGET, target, slot))))
-        for c, slot in SLOTS.items() if c in VERTEX_COLOURS]
-    changed = FRB.VertexColourFile.overwritten(modColours, overwrites)
-    if changed is None:
-        return {}
-    return {COLOUR: FRB.FileAddCreate.File(keys = [(K.Type, K.Buffer), (K.Format, fmt.value.strip()), (K.Stride, str(FRB.VertexColourFile.Stride))],
-                                           file = posixpath.join(meshFolder, TARGET + K.Remap + "Color.buf"), bytes = changed)}
+FILE_GRAPHS = [(0, "", "texcoordFile")]
 
 
 def usableFile(iniFile, resource):
@@ -178,7 +117,7 @@ def makeParser(iniFile, modTypeId):
     # the tables at the run's versions: each list line's register; which of her roles are masks (a flat one is refused); her
     # skeleton's numberings; her game textures' thumbprints
     AT = [(c, kind, S.getTextureRegister(slot, layoutRole, FROM, required = True) if kind == "Overlay" else T.getTextureRegister(slot, layoutRole, TO, required = True), role)
-          for c, kind, (slot, layoutRole), role in LINES]
+          for c, kind, (slot, layoutRole), role in LINES if kind != "Overlay" or S.getTextureRegister(slot, layoutRole, FROM) is not None]
     MASKS = {role for c, role in ROLES if S.getTextureKind(c, role, FROM) == "Mask"}
     NUMBERINGS = S.getSkeletonNumberings(FROM)
 
@@ -248,7 +187,7 @@ def makeParser(iniFile, modTypeId):
         # ---- facts off the .ini
         #   merged: written for WWMI's merged skeleton (a vg_offset); drawing: a component draws when a line of it draws, or runs
         #   a list this file does not hold; undrawn: draws nothing and skips the game's draw -- unless every component looks so;
-        #   draws: its own draws; roots: its sections; drawn: with a draw, not undrawn; texKeys: the texture registers its
+        #   draws: its own draws; texKeys: the texture registers its
         #   sections write; late: the texture registers its own sections bind only after one of them has drawn -- none where the
         #   mod replaces a texture by hash; bypassed: the buffers the shared list rebinds; resets: [Present] resets
         #   $object_detected; noMesh: sections of her components but no mesh
@@ -258,9 +197,7 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([ROWS, "drawing"], lambda rows, drawing: {obj for obj in SOURCE_OBJS if drawing and obj not in drawing
                                                                     and C.rowsOf(rows, obj, K.Handling, K.Skip)}, "undrawn"),
         FRB.GraphVarApply([ROWS], lambda rows: {obj: sorted({r.value.strip() for r in C.rowsOf(rows, obj, K.DrawIndexed) if r.section == r.rootSection},
-                                                            key = FRB.IniParseData.drawRangeOf) for obj in SOURCE_OBJS}, "draws"),
-        FRB.GraphVarApply([ROWS], lambda rows: {obj: {r.rootSection for r in C.rowsOf(rows, obj)} for obj in SOURCE_OBJS}, "roots"),
-        FRB.GraphVarApply(["draws", "undrawn"], lambda draws, undrawn: {obj for obj in SOURCE_OBJS if obj not in undrawn and draws[obj]}, "drawn"),
+                                                            key = lambda v: (FRB.IniParseData.drawRangeOf(v) or (), v)) for obj in SOURCE_OBJS}, "draws"),
         FRB.GraphVarApply([ROWS], lambda rows: {c: sorted({r.key.strip() for r in C.rowsOf(rows, ("", c)) if r.key.strip().lower().startswith(K.TexRegPrefix)})
                                                 for c in SLOTS}, "texKeys"),
         FRB.GraphVarApply([ROWS, OVERRIDES], lambda rows, overrides: {} if C.rowsOf(overrides, ("global", ""), K.This) else {c: list(dict.fromkeys(
@@ -308,7 +245,8 @@ def makeParser(iniFile, modTypeId):
                                        for n, linkedIni in enumerate(iniFile.linkedInis())}, "linkedStart"),
         FRB.GraphVarApply([LINKED, "linkedStart", "sourceRegs"], lambda rows, start, regsOf: dict(reversed([((c, role), os.path.relpath(path, iniFile.folder))
             for c, regs in regsOf.items() for reg, role in regs.items() if (c, role) in ROLES
-            for row in C.rowsOf(rows, ("", c), reg) if row.iniFile is not None for path in [row.iniFile.resourcePath(row.value)] if path is not None
+            for row in C.rowsOf(rows, ("", c), reg) if row.iniFile is not None for path in [usableFile(row.iniFile, row.value)]
+            if path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
             and C.anyUnder([row], start.get(row.iniFile.file), z3)])), "linkedFiles"),
         #   identified: a file that IS one of her game textures by its pixels -- of a texture override of a hash none of her roles
         #   is, or a .dds the mod declares and no line names: (that texture's role, the resource, its condition)
@@ -330,10 +268,6 @@ def makeParser(iniFile, modTypeId):
             for resource in [iniFile.resourceNamed(r.value)] if usable(role, resource)]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role and usable(role, resource)]
             or ([C.Row.conditioned(REF_NAME[role], None)] if (c, role) in linked else []) for c, role in ROLES}, "bindings"),
-        #   flatLines: per (component, register its own lines bind a mask at), the flat files they bind there
-        FRB.GraphVarApply([ROWS, "sourceRegs"], lambda rows, regsOf: {(c, reg): {r.value.strip() for r in C.rowsOf(rows, ("", c), reg)
-            for path in [usableFile(iniFile, iniFile.resourceNamed(r.value))] if path is not None and FRB.TexThumbprint.channelIsConstant(path, 0)}
-            for c in SLOTS for reg, role in regsOf[c].items() if role in MASKS and reg.lower().startswith(K.TexRegPrefix)}, "flatLines"),
         #   flatLeft: no role of hers is left to the game for a flat file
         FRB.GraphVarApply([], lambda: set(), "flatLeft"),
         *[named("linkedFiles", FRB.GraphCreate((0, "ref", role), z3 = z3, sectionsOf = lambda group, role = role: [
@@ -356,44 +290,43 @@ def makeFixer(parser, toModName, modTypeId):
     # runs and of the CustomShader per pass
     gameShader = lambda c, p: S.getDrawPass(c, p + ".gameShader", FROM)
     OWN_PASSES = {c: passes for c in sorted(SLOTS) for passes in [[p for p in S.getDrawPassNames(c, "main", FROM) if gameShader(c, p)]] if passes}
-    drawId = lambda value: "_".join("".join(ch if ch.isdigit() else " " for ch in value.strip()).split())
+    drawId = lambda value: re.sub("[^A-Za-z0-9_]+", " ", value.replace("-", "m")).strip().replace(" ", "_")      # spelled as a section name can be
     ownList = lambda c, value: K.CommandList + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + "_" + drawId(value), TARGET)
     ownShader = lambda c, p, value: K.CustomShader + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + p[0].upper() + p[1:] + "_" + drawId(value), TARGET)
     # the tables at the run's versions: the skin's slots; her vertex group row onto the skin's at the mod's numbering (the
-    # blend remap's) and at her newest (the blend's); whether the skin is past 256 bones
+    # blend remap's) and at her newest (the blend's)
     TARGET_SLOTS = [FRB.WWMINames.SlotPrefix + str(n) for n in range(T.getComponentCount(FRB.WWMINames.SlotPrefix, TO))]
     NUMBERINGS = S.getSkeletonNumberings(FROM)
     ROW = S.getVGRemap(TARGET, found["boneNumbering"], TO, required = True)
     NEWEST_ROW = S.getVGRemap(TARGET, FRB.Version.parse(NUMBERINGS[-1].version) if NUMBERINGS else FROM, TO, required = True)
-    BONES = set(ROW.remap.values())
-    PAST_256 = max(BONES, default = -1) > FRB.WWMIBlend.MaxByteBone and len(BONES) <= FRB.WWMIBlend.RemapSize
     # her game textures: each role's hash at the run's version, fetched from its hash row's version folder
     HASH = {role: h for role in DOWNLOAD if role not in GAME_LEFT for h in [S.hashes.get([SOURCE, role], FROM, False)] if h is not None}
     FOLDER = {role: FRB.DownloadTools.versionFolder(S.hashes.versionOf(h, [SOURCE, role])) for role, h in HASH.items()}
     STAND_IN = {role: DOWNLOAD[role] for role in HASH}
     POSITION, VERTEX_VG = iniFile.resourcePath(K.WWMIPositionBuffer), iniFile.resourcePath(K.Resource + "BlendRemapVertexVGBuffer")
     SKIPS = FRB.ResRegCollect.skipsKeywords()
+    namesFile = lambda value: iniFile.resourcePath(iniFile.resourceNamed(value)) is not None
     BLEND_FILE = next((r.value.strip() for r in [parser.parseData.firstCollected(DECLARED, K.WWMIBlendBuffer, K.Filename)] if r), "")
     MESH_FOLDER = posixpath.dirname(BLEND_FILE.replace("\\", "/"))
     # the WWMI runtime's values: her merged skeleton, remapped into the skin's numbering (once a frame on a latch where the mod
     # resets detection); the merge lists; the blend remap; the list after which a section's own lists run
     SKELETON = WS.Skeleton(name = lambda name: N.getRemapFixName(name, TARGET), cb4Hash = T.hashes.get([TARGET, "cb4"], TO),
-        mergedSkeletonSlots = FRB.WWMIFixer.mergedSkeletonSlotsFor(T.getMergedBoneCount(FRB.WWMINames.SlotPrefix, TO)), remapped = PAST_256,
-        latched = PAST_256 and found["resets"], blendRemapBones = len(BONES) if PAST_256 else 0,
-        blendRemapForward = N.getRemapFixName(K.WWMIBlendRemapForwardBuffer, TARGET) if PAST_256 else "",
+        mergedSkeletonSlots = FRB.WWMIFixer.mergedSkeletonSlotsFor(T.getMergedBoneCount(FRB.WWMINames.SlotPrefix, TO)), remapped = True,
+        latched = found["resets"], blendRemapBones = len(set(ROW.remap.values())),
+        blendRemapForward = N.getRemapFixName(K.WWMIBlendRemapForwardBuffer, TARGET),
         slotWindows = [(str(T.vgOffsets.get([TARGET, "", slot], TO)), str(T.vgCounts.get([TARGET, "", slot], TO))) for slot in TARGET_SLOTS])
     MERGE_LISTS = {N.getRemapFixName(FRB.WWMINames.MergeWindowList, TARGET)} | {WS.mergeListName(SKELETON, n) for n in range(len(TARGET_SLOTS))}
     BLEND_REMAP = WS.BlendRemap(name = lambda name: N.getRemapFixName(name, TARGET), blendFile = N.getFixedBlendFile(BLEND_FILE, TARGET),
         remapFile = lambda which: posixpath.join(MESH_FOLDER, N.getRemapElementName("", "BlendRemap" + which, TARGET) + ".buf"),
         blendStride = BLEND_STRIDE, influences = INFLUENCES, blendReg = K.WWMIBlendReg)
-    AFTER_SHARED = WS.blendRemapInitList(BLEND_REMAP) if PAST_256 else FRB.WWMINames.OverrideSharedResourcesList
+    AFTER_SHARED = WS.blendRemapInitList(BLEND_REMAP)
     runIs = lambda name: {K.Run: lambda value: value.strip().lower() == name.lower()}
     # each register the mod's own lines bind, onto the skin's register of its role on the slot's main pass (none: dropped)
     MOVE = {c: {reg: to for reg, role in found["sourceRegs"][c].items() if reg.lower().startswith(K.TexRegPrefix)
                 for to in [next((r for c2, kind, r, ro in found["lines"] if (c2, kind, ro) == (c, "", role)), None)] if to is not None} for c in SLOTS}
     # her game shaders' code and constant buffers, files beside the mod's mesh; the registers a CustomShader assigns are saved
     # before it runs and put back after; the resource a cycle of register moves goes through
-    OWN_BUFFERS = {game: S.getGameShaderBuffers(game, FROM) for game in sorted({gameShader(c, p) for c, passes in OWN_PASSES.items() for p in passes} - {None})}
+    OWN_BUFFERS = {game: S.getGameShaderBuffers(game, FROM) for game in sorted({gameShader(c, p) for c, passes in OWN_PASSES.items() for p in passes})}
     shaderFile = lambda game: posixpath.join(MESH_FOLDER, N.getRemapElementName("", game, TARGET) + ".hlsl")
     bufferName = lambda game, reg: K.Resource + N.getRemapFixName(game + N.getRegTag(reg), TARGET)
     backupName = lambda reg: K.Resource + N.getRemapFixName("Own" + FRB.WWMINames.ShaderBackup + N.getRegTag(reg), TARGET)
@@ -401,10 +334,9 @@ def makeFixer(parser, toModName, modTypeId):
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
                   *[(0, "download", role) for role in HASH], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
-                  *([(0, "", "ownShaderBuffers")] if OWN_BUFFERS else [])]
+                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else [])]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
-    UNDO = (W.removedLines() if PAST_256 else
-            [(key, FRB.RegRemove.valueStartsWith(K.Ref)) for key in (K.WWMIBlendBufferOverride, K.WWMIMergedSkeletonOverride, K.WWMIExtraMergedSkeletonOverride)])
+    UNDO = W.removedLines()
 
     def ownGuard(slot, p):
         """the guard of a target slot's pass: its vertex shaders' tags, and its pixel shader's tag where it has one (a pass the
@@ -458,39 +390,44 @@ def makeFixer(parser, toModName, modTypeId):
             pending.remove(free)
         return moves
 
+    OWN_DRAWN = {c: [] for c in OWN_PASSES}
+
+    def replaceDraw(c, value):
+        """the list a draw of hers becomes, noted for `ownSections` wherever the draw is written: a list the component's section
+        calls has draws too"""
+        if value.lower() == "auto":
+            return None
+        if ownList(c, value) not in [ownList(c, v) for v in OWN_DRAWN[c]]:
+            OWN_DRAWN[c].append(value)
+        return [(K.Run, ownList(c, value))]
+
     def ownSections():
-        sections, made, moved = [], set(), False
+        sections, moved = [], False
         backups = FRB.CustomShaderBackups(backupName)
         for c, passes in OWN_PASSES.items():
-            if ("", c) not in found["draws"]:
-                continue
             slot = SLOTS[c]
-            for value in [v.strip() for v in found["draws"][("", c)]]:
-                listName = ownList(c, value)
-                if value.lower() == "auto" or listName in made:
-                    continue
-                made.add(listName)
-                text, shaders = FRB.SectionText(z3, listName), []
+            for value in OWN_DRAWN[c]:
+                text, shaders = FRB.SectionText(z3, ownList(c, value)), []
                 for i, p in enumerate(passes):
-                    shader = ownShader(c, p, value)
-                    runs, lines, assigned = [(K.Run, shader)], [], []
-                    game = gameShader(c, p)
-                    if game:
-                        lines.append((K.Ps, shaderFile(game)))
-                        for reg in OWN_BUFFERS[game]:
-                            lines.append((reg, bufferName(game, reg)))
-                            assigned.append((reg, ""))
-                        for move in ownMoves(c, slot, game):
-                            lines.append(move)
-                            if move[0] == OWN_MOVE:
-                                moved = True
-                            else:
-                                assigned.append((move[0], ""))
-                        if c in OVERLAY:
-                            lines.append((K.Run, LIST_NAME[(c, "Overlay")]))
-                            assigned += [(at, "") for role in OVERLAY[c] for at in [S.getTextureRegister(c, role, FROM)] if at is not None]
+                    shader, game = ownShader(c, p, value), gameShader(c, p)
+                    runs, lines, assigned = [(K.Run, shader)], [(K.Ps, shaderFile(game))], []
+                    for reg in OWN_BUFFERS[game]:
+                        lines.append((reg, bufferName(game, reg)))
+                        assigned.append((reg, ""))
+                    for move in ownMoves(c, slot, game):
+                        lines.append(move)
+                        if move[0] == OWN_MOVE:
+                            moved = True
+                        else:
+                            assigned.append((move[0], ""))
+                    if c in OVERLAY:      # each bound at her register for the role
+                        lines.append((K.Run, LIST_NAME[(c, "Overlay")]))
+                        assigned += [(S.getTextureRegister(c, role, FROM, required = True), "") for role in OVERLAY[c]]
                     if assigned:
                         runs = backups.wrap(runs, assigned)
+                    cull = S.getDrawPass(c, p + ".cull", FROM)      # the faces her pass culls, where the slot's differ
+                    if cull is not None:
+                        lines += [(K.RasterizerStateMerge, "true"), (K.Cull, cull)]
                     lines.append((K.DrawIndexed, value))
                     (text.open if i == 0 else text.orElseIf)(ownGuard(slot, p))
                     text.keys(runs)
@@ -513,26 +450,18 @@ def makeFixer(parser, toModName, modTypeId):
             for cleaned in [FRB.TexcoordFile.cleanedBytes(iniFile.resourcePath(K.WWMITexcoordBuffer), int(stride), iniFile.resourcePath(K.WWMIIndexBuffer))]
             if cleaned is not None} if iniFile.resourcePath(K.WWMITexcoordBuffer) and iniFile.resourcePath(K.WWMIIndexBuffer) else {}, "texcoordFile"),
         FRB.GraphVarApply(["texcoordFile"], bool, "texcoordCleaned"),
-        # ---- the mod's vertex colours, set on each component to the value of every channel her game mesh holds at one value
-        #      that the target slot's game mesh mostly holds too; both game meshes fetched as downloads are, from the folder of
-        #      the first texture the slot's main draw binds (none with downloads disabled); only where that changes something
-        *([FRB.GraphVarApply(["draws"], lambda draws: vertexColourFile(iniFile, parser, MESH_FOLDER, draws), "colourFile"),
-           FRB.GraphVarApply(["colourFile"], bool, "colourFixed")] if VERTEX_COLOURS else []),
-        FRB.GraphVarApply(["merged", "draws"], lambda merged, draws: FRB.WWMIBlend.RemapInputs(
-            POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")])
-                if PAST_256 else FRB.WWMIBlend.RemapFiles("", "", ""),
+        FRB.GraphVarApply(["merged", ROWS], lambda merged, rows: FRB.WWMIBlend.RemapInputs(
+            POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
-                {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {NUMBER[c]: list(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.values()) for c in SLOTS}))
+                {NUMBER[c]: [r for row in C.rowsOf(rows, ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())] if r is not None] for c in SLOTS},
+                {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 
-        # ---- per source component, after the shared list: its slot's merge and (past 256 bones) the blend remap -- where the
-        #      skin is past 256 bones or the mod is from before the merged skeleton
-        FRB.GraphVarApply(["merged"], lambda merged: PAST_256 or not merged, "merging"),
+        # ---- per source component, after the shared list: its slot's merge and the blend remap
         named("textureListCalls", FRB.GraphGroupEdit([{obj: [
-            FRB.RegSurroundedAdd([(K.Run, WS.mergeListName(SKELETON, NUMBER[SLOTS[obj[1]]])), *([(K.Run, WS.blendRemapInitList(BLEND_REMAP))] if PAST_256 else [])],
+            FRB.RegSurroundedAdd([(K.Run, WS.mergeListName(SKELETON, NUMBER[SLOTS[obj[1]]])), (K.Run, WS.blendRemapInitList(BLEND_REMAP))],
                                  runIs(FRB.WWMINames.OverrideSharedResourcesList), {}, False)]
-            for obj in SOURCE_OBJS}], onlyWhen = "merging")),
+            for obj in SOURCE_OBJS}])),
 
         # ---- the shared list parks each buffer it rebinds before rebinding it, and the cleanup list puts them back
         FRB.GraphVarApply(["bypassed"], bool, "bypassing"),
@@ -546,8 +475,7 @@ def makeFixer(parser, toModName, modTypeId):
                                              for obj in SOURCE_OBJS}], onlyWhen = "bypassing")),
 
         # ---- the fix's own sections, when the mod draws any of her components: the pass shaders' tags, the parked buffers'
-        #      resources and their restore list; her merged skeleton (past 256 bones, or for a mod from before it) and the blend
-        #      remap (past 256 bones)
+        #      resources and their restore list; her merged skeleton and the blend remap
         named("fixSections", FRB.GraphCreate((0, "", "fixSections"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: [
             *[FRB.SectionText(z3, N.getRemapFixName("ShaderOverridePass" + str(i), TARGET)).keys([(K.Hash, vs), (K.FilterIndex, tag)]).build()
               for i, (vs, tag) in enumerate(W.passOverrides(T, TO))],
@@ -557,15 +485,15 @@ def makeFixer(parser, toModName, modTypeId):
             *WS.bypassSections(z3, [(reg, K.Resource + N.getRemapFixName("Bypass" + reg.lower().capitalize(), TARGET)) for reg in found["bypassed"]],
                                WS.restoreListName(TARGET))])),
         named("skeleton", FRB.GraphCreate((0, "", "skeleton"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group:
-              WS.skeletonSections(z3, SKELETON) if PAST_256 or not found["merged"] else [])),
+              WS.skeletonSections(z3, SKELETON, not found["merged"]))),
         named("blendRemap", FRB.GraphCreate((0, "", "blendRemap"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group:
-              WS.blendRemapSections(z3, BLEND_REMAP) if PAST_256 else [])),
+              WS.blendRemapSections(z3, BLEND_REMAP))),
 
         # ---- each component's texture lists: its lines, in the table's order, each the mod's binding of the role with the last
         #      word where the component draws -- the role's stand-in first (her game texture) where those do not cover every state
         #      (and in the game list, the stand-in alone) -- and a list running them on the passes of the slot it goes to; a list
         #      with no line is none. A pass the skin's table says a remap does not draw on (`<pass>.draw = none`), or the source's
-        #      table says the component is not drawn on (her sheer, which has no outline: `other.remapDraw = none` on her slot), is told so
+        #      table says the component is not drawn on (`<pass>.remapDraw = none`), is told so
         FRB.GraphVarApply(["lines", "bindings", "drawnWhere", "flatLeft", "late"], lambda lines, bindings, drawnWhere, flatLeft, late: {(c, kind): [] if kind == "game" and not late.get(c) else [line
             for where in [drawnWhere.get(("", c))] if where is not None
             for c2, kind2, reg, role in lines if (c2, kind2) == (c, kind)
@@ -592,18 +520,14 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- the cleaned texcoords, where the clean changed anything: bound after the section's own lists, in every remapped section
         named("cleanTexcoords", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMITexcoordReg, TEXCOORD)], runIs(AFTER_SHARED), {}, False)]
                                                      for obj in SOURCE_OBJS}], onlyWhen = "texcoordCleaned")),
-        # ---- the set vertex colours, where setting them changed anything: bound after the section's own lists, in every remapped section
-        *([named("vertexColours", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMIColorReg, COLOUR)], runIs(AFTER_SHARED), {}, False)]
-                                                       for obj in SOURCE_OBJS}], onlyWhen = "colourFixed"))] if VERTEX_COLOURS else []),
         # ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`). Each draw of such a component
         #      runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its pixel shader's
-        #      `<pass>.psTag` where it has one), draws it through a CustomShader with her shader (the target slot's cull state
-        #      kept) -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
-        #      target's registers moved to hers (`ref`), a role of hers the target has no register for bound by her overlay list
-        #      -- and as it was on the slot's other passes. Every register a CustomShader assigns is saved before it runs and put
-        #      back after (a later draw reads it)
-        named("ownShader", FRB.GraphGroupEdit([{("", c): [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value, c = c: None if value.strip().lower() == "auto"
-                                                          else [(K.Run, ownList(c, value))], FRB.RegAnchorAdd.Placement.Replace)]
+        #      `<pass>.psTag` where it has one), draws it through a CustomShader with her shader (culling the target slot's faces, or
+        #      hers where the two differ: `<pass>.cull`) -- its code and constant buffers files beside the mod's mesh, the textures
+        #      the lists bound at the target's registers moved to hers (`ref`), a role of hers the target has no register for bound
+        #      by her overlay list -- and as it was on the slot's other passes. Every register a CustomShader assigns is saved before
+        #      it runs and put back after (a later draw reads it)
+        named("ownShader", FRB.GraphGroupEdit([{("", c): [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value, c = c: replaceDraw(c, value.strip()), FRB.RegAnchorAdd.Placement.Replace)]
                                                 for c in OWN_PASSES}])),
         named("ownShader", FRB.GraphCreate((0, "", "ownShader"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: ownSections())),
         *([named("ownShader", FRB.ResRegCollect({(0, "", "ownShader"): list(dict.fromkeys(reg for buffers in OWN_BUFFERS.values() for reg in buffers))},
@@ -620,8 +544,6 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- the files: the cleaned texcoords; her game textures, wherever a list or a mod's own line binds one
         named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMITexcoordReg for obj in SOURCE_OBJS}, {"texcoord": FRB.FileAddCreate(FILE_GRAPHS[0], files = "texcoordFile")},
                                             resPredicates = {(0, *obj): lambda reg, value, d: value.strip() == TEXCOORD for obj in SOURCE_OBJS})),
-        *([named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMIColorReg for obj in SOURCE_OBJS}, {"colour": FRB.FileAddCreate((0, "", "colourFile"), files = "colourFile")},
-                                               resPredicates = {(0, *obj): lambda reg, value, d: value.strip() == COLOUR for obj in SOURCE_OBJS}))] if VERTEX_COLOURS else []),
         *[named("declareDownloads", FRB.ResRegCollect({graph: lambda key: True for graph in BOUND_GRAPHS},
               {"download": FRB.FileDownloadCreate((0, "download", role), {DOWNLOAD[role]: FRB.FileDownloadCreate.File(
                   file = FRB.DownloadTools.fixedFileName(SOURCE, role[:1].upper() + role[1:], FRB.FileExt.DDS),
@@ -668,13 +590,12 @@ def makeFixer(parser, toModName, modTypeId):
                   comment = "; nothing of the mod is drawn through " + TARGET + "'s " + TARGET_LABELS[slot] + " slot: the skin's own geometry is skipped and its bones still merged",
                   vb0Hash = T.hashes.get([TARGET, K.Vb0], TO), indexOffset = str(T.indices.get([TARGET, "", slot], TO)), indexCount = str(T.indexCounts.get([TARGET, "", slot], TO)),
                   vgOffset = str(T.vgOffsets.get([TARGET, "", slot], TO)), vgCount = str(T.vgCounts.get([TARGET, "", slot], TO)), slot = str(n),
-                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n),
-                  mergeWindowList = N.getRemapFixName(FRB.WWMINames.MergeWindowList, TARGET) if PAST_256 else "",
+                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n), gameBones = WS.gameBones(SKELETON),
+                  mergeWindowList = N.getRemapFixName(FRB.WWMINames.MergeWindowList, TARGET),
                   mergeSkeletonList = N.getRemapFixName(FRB.WWMINames.MergeSkeletonList, TARGET), stashed = []))]))
           for n, slot in enumerate(TARGET_SLOTS)],
 
-        # ---- past 256 bones, the frame's skeleton remap, latched on $object_detected where the mod's [Present] resets it
-        FRB.GraphVarApply(["resets"], lambda resets: PAST_256 and resets, "latching"),
+        # ---- the frame's skeleton remap, latched on $object_detected where the mod's [Present] resets it
         named("latch", FRB.GraphGroupEdit([{obj: [FRB.RegIfTemplateAdd(FRB.SectionText(z3, "").open(K.WWMIObjectDetected + " == 0")
                                                   .key(K.Run, N.getRemapFixName(K.CommandList + "RemapMergedSkeleton", TARGET)).close().build(),
                                                   FRB.RegIfTemplateAdd.Position.BeforeTopKey, K.WWMIObjectDetected, value = "1", everySection = True,
@@ -684,18 +605,23 @@ def makeFixer(parser, toModName, modTypeId):
                                                   .key(K.WWMIObjectDetected, "1").build(), FRB.RegIfTemplateAdd.Position.BeforeFirstIf, everySection = True,
                                                   sectionFilter = lambda name, section: section.firstVal(K.WWMIObjectDetected) is None
                                                       and bool(MERGE_LISTS & {c for cs in section.calledSubCommands.values() for c in cs}))]
-                                            for obj in TARGET_OBJS + [(TARGET, "hide" + slot) for slot in TARGET_SLOTS]}], everyGroup = True, onlyWhen = "latching")),
+                                            for obj in TARGET_OBJS + [(TARGET, "hide" + slot) for slot in TARGET_SLOTS]}], everyGroup = True, onlyWhen = "resets")),
 
-        # ---- the blend, through her vertex group row onto the skin's (past 256 bones her newest numbering,
-        #      the mod's own being the blend remap's; else the mod's own), at the skin's width, in every file -- past 256 bones in the remap's local ids
+        # ---- the blend, through her vertex group row onto the skin's (her newest numbering, the mod's own
+        #      being the blend remap's), at the skin's width, in every file, in the remap's local ids
+        # a line of the mod's that names a file is first written with the resource as it is declared: no `ref`, and in its own letter case;
+        # a line that names none is left as it is
+        named("blend", FRB.GraphGroupEdit([{obj: [FRB.RegNewVals({K.WWMIBlendReg: FRB.FromOldVal(lambda old, modType:
+            iniFile.resourceNamed(old) if namesFile(old) else old)})] for obj in TARGET_OBJS}], everyGroup = True)),
         named("blend", FRB.ResRegCollect({(0, *obj): K.WWMIBlendReg for obj in TARGET_OBJS},
-            {"blend": FRB.VGRemapBlendReplace((0, "", "blend"), S, FROM, TO, row = NEWEST_ROW if PAST_256 else ROW, influences = INFLUENCES, remapInputs = "blendInputs",
+            {"blend": FRB.VGRemapBlendReplace((0, "", "blend"), S, FROM, TO, row = NEWEST_ROW, influences = INFLUENCES, remapInputs = "blendInputs",
                                               elements = lambda srcPath: FRB.WWMIBlend.blendElements(FRB.WWMIBlend.influencesOf(os.path.join(iniFile.folder, srcPath), 0, POSITION or "")),
-                                              **({"pairedIds": lambda srcPath: [FRB.VGRemapBlendReplace.PairedIds(os.path.normpath(os.path.join(iniFile.folder, BLEND_REMAP.remapFile("VertexVG"))), 2)]}
-                                                 if PAST_256 else {}))},
-            resPredicates = {(0, *obj): SKIPS for obj in TARGET_OBJS}, everyGroup = True)),
+                                              pairedIds = lambda srcPath: [FRB.VGRemapBlendReplace.PairedIds(os.path.normpath(os.path.join(iniFile.folder, BLEND_REMAP.remapFile("VertexVG"))), 2)])},
+            resPredicates = {(0, *obj): lambda reg, value, d: SKIPS(reg, value, d) and namesFile(value) for obj in TARGET_OBJS}, everyGroup = True)),
         named("blend", FRB.GraphGroupRemap({(0, "", "blend"): [(0, "", "blend", lambda name: name, True)]})),
-        named("rebind", FRB.GraphGroupEdit([{obj: [FRB.RegPartEdit(FRB.RegNewVals({K.WWMIBlendReg: N.getRemapBlendResourceName("", TARGET) + "Buffer"}),
+        # WWMI's own line of the shared list that takes the source's blend remap binds the remapped blend; every other line keeps its own
+        named("rebind", FRB.GraphGroupEdit([{obj: [FRB.RegPartEdit(FRB.RegNewVals({K.WWMIBlendReg: FRB.FromOldVal(lambda old, modType:
+            N.getRemapBlendResourceName("", TARGET) + "Buffer" if iniFile.resourceNamed(old).lower() == K.WWMIBlendBufferOverride.lower() else old)}),
             lambda section: section.lower().startswith(FRB.WWMINames.OverrideSharedResourcesList.lower()))] for obj in TARGET_OBJS}], everyGroup = True)),
 
         # ---- the parser's texture graphs are not written; and nothing of hers found means nothing is written

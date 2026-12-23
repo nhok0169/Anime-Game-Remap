@@ -14,7 +14,7 @@
 // -----------------------------------------------------------------------------
 // Standalone test for AGRemapCore::VertexColourFile (model/files/VertexColourFile.h)
 //
-// The rule a WWMI list's vertexColours step runs: a channel one character's game mesh holds at one value on a
+// Reads the vertices a draw range uses and the channels they agree on: a channel one character's game mesh holds at one value on a
 // component, which the other's slot mostly holds too, is written over a mod's colours on that component -- and
 // nothing is written when nothing changes
 // -----------------------------------------------------------------------------

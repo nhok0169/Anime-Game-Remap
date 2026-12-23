@@ -137,9 +137,11 @@ namespace AGRemapCore {
              * runs (for Skeleton::remapped), and one merge list per slot (mergeListName)
              * @param z3 The Z3 context the `if` lines are parsed in
              * @param skeleton What to write
+             * @param parksGameBones Whether the resources of #gameBones are declared too: for a mod from before WWMI's merged
+             * skeleton, whose hidden slots park the game's bone data
              * @return The sections, in order
              */
-            static std::vector<std::unique_ptr<Section>> skeletonSections(Z3Context& z3, const Skeleton& skeleton);
+            static std::vector<std::unique_ptr<Section>> skeletonSections(Z3Context& z3, const Skeleton& skeleton, bool parksGameBones = false);
 
             /**
              * @brief What blendRemapSections writes
@@ -198,6 +200,19 @@ namespace AGRemapCore {
             static std::vector<std::unique_ptr<Section>> blendRemapSections(Z3Context& z3, const BlendRemap& blendRemap);
 
             /**
+             * @brief register -> the resource its previous binding is parked in -- see #bypasses and #gameBones
+             */
+            using Bypasses = std::vector<std::pair<std::string, std::string>>;
+
+            /**
+             * @brief The game's two bone-data buffers, each with the resource (declared by #skeletonSections) a merge list's
+             * caller parks it in -- see Hide::gameBones
+             * @param skeleton What the resources are named by
+             * @return The bypasses
+             */
+            static Bypasses gameBones(const Skeleton& skeleton);
+
+            /**
              * @brief What hideSection writes
              */
             struct Hide {
@@ -238,6 +253,12 @@ namespace AGRemapCore {
                 std::string legacyMergeList;
 
                 /**
+                 * @brief The game's bone data (#gameBones), parked before #legacyMergeList and put back after it: that list leaves
+                 * the merged skeleton bound, and another `.ini` of the mod may merge its own bones from the same draw
+                 */
+                Bypasses gameBones;
+
+                /**
                  * @brief For a target past 256 bones: the list that merges the slot's window into the fix's own skeleton, run on
                  * every draw -- or empty, which runs `CommandListMergeSkeleton` once a frame through the slot's latch
                  */
@@ -262,11 +283,6 @@ namespace AGRemapCore {
              * @return The section
              */
             static std::unique_ptr<Section> hideSection(Z3Context& z3, const Hide& hide);
-
-            /**
-             * @brief register -> the resource its previous binding is parked in -- see #bypasses
-             */
-            using Bypasses = std::vector<std::pair<std::string, std::string>>;
 
             /**
              * @brief

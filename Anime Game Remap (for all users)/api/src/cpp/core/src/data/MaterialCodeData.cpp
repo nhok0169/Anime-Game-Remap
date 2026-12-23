@@ -16,6 +16,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "component6", "propsDetail.flags.film"}, "0x10"},
         {{"3.6", ModTypeIdTools::getName(ModTypeId::Lynae), "component6", "propsDetail.material"}, "0x0f"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "component5", "pouchDetail.material.plain"}, "15"},
+        // the brows, lashes and lip line on her face mask: this green code and above (her skin is 77)
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component2", "faceMask.line"}, "128"},
         {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa), "component3", "upperMask.skin"}, "128"},
         {{"2.8", ModTypeIdTools::getName(ModTypeId::Chisa), "component4", "lowerMask.skin"}, "128"},
 

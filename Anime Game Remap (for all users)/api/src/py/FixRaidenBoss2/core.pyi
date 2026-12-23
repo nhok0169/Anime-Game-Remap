@@ -38811,14 +38811,6 @@ class WWMIList:
         @targetLabels.setter
         def targetLabels(self, arg0: collections.abc.Mapping[str, str]) -> None:
             ...
-        @property
-        def vertexColours(self) -> list[str]:
-            """
-            :class:`list` [:class:`str`]: the source components whose vertex colours are set where both characters' game meshes agree (:class:`VertexColourFile`)
-            """
-        @vertexColours.setter
-        def vertexColours(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
     @staticmethod
     def fixer(table: WWMIList.Table) -> CppIniFixFactory:
         """
@@ -39151,6 +39143,14 @@ class WWMISections:
             """
         @comment.setter
         def comment(self, arg0: str) -> None:
+            ...
+        @property
+        def gameBones(self) -> list[tuple[str, str]]:
+            """
+            List[Tuple[:class:`str`, :class:`str`]]: The game's bone data (:meth:`WWMISections.gameBones`), parked before :attr:`legacyMergeList` and put back after it: that list leaves the merged skeleton bound, and another ``.ini`` of the mod may merge its own bones from the same draw
+            """
+        @gameBones.setter
+        def gameBones(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
             ...
         @property
         def indexCount(self) -> str:
@@ -39498,6 +39498,22 @@ class WWMISections:
         -------
         List[Tuple[:class:`str`, :class:`str`]]
             ``(register, resource)`` for each
+        """
+    @staticmethod
+    def gameBones(skeleton: WWMISections.Skeleton) -> list[tuple[str, str]]:
+        """
+        The game's two bone-data buffers, each with the resource (declared by :meth:`skeletonSections`) a merge list's caller
+        parks it in -- see :attr:`Hide.gameBones`
+        
+        Parameters
+        ----------
+        skeleton: :class:`WWMISections.Skeleton`
+            What the resources are named by
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            Each register with its resource
         """
     @staticmethod
     def hideSection(z3: Z3Context, hide: WWMISections.Hide) -> IfTemplate:

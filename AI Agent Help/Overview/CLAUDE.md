@@ -2450,6 +2450,13 @@ moment and who puts it back.
 folders (habit 125). And `py -3 -m unittest tests.test_x` fails with `No module named 'tests.test_x'` where some
 installed package also ships a `tests` folder: run it from inside the folder (`cd tests; py -3 -m unittest test_x`).
 
+**150. AN A/B THAT DIFFERS ONCE IN SEVEN RUNS IS A RACE, AND RUNNING THINGS SIDE BY SIDE IS HOW YOU MEET IT (2026-12-22).**
+Jinhsi12 lost its vertex colours on one side of one run. Repeating it at the same time as itself showed why: every run
+downloads the game's mesh into one shared temporary folder, and `FileDownload` truncated the file in place, so a second
+run read half of it and skipped the `.ini`. It now writes beside the destination and moves the file into place, so
+several fixes can run at once. Before calling such a difference noise, run the ONE failing case several times in
+parallel, then write the race as a loop of its own: it failed 1 read in 5 there, and showed two mistakes in the first fix.
+
 ## "MAKE THIS FASTER": the recipe, and what it has cost to skip a step (2026-09-20)
 
 Four separate speed-ups landed in one day --- startup, the texture decode, the gamma pass, the mod

@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <filesystem>
 
 #include "AGRemapCore/constants/IniKeywords.h"
 #include "AGRemapCore/constants/WWMINames.h"
@@ -27,6 +28,7 @@
 #include "AGRemapCore/model/files/BufFile.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegSurroundedAdd.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h"
@@ -40,7 +42,9 @@
 #include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/RegionFilter.h"
+#include "AGRemapCore/model/textures/TexThumbprint.h"
 #include "AGRemapCore/tools/DownloadTools.h"
+#include "AGRemapCore/tools/files/FileService.h"
 #include "AGRemapCore/tools/StringTools.h"
 
 
@@ -138,6 +142,29 @@ namespace AGRemapCore {
 
         own.derive = [](L::Names& n) {
             n.fileGraphs.emplace_back(0, "", "zeroStreamFile");
+        };
+
+        // per (component, register its own lines bind a mask at), the flat files they bind there
+        own.parserEnd = [](L::ParserRun& run, L::Steps& steps) {
+            steps.push_back(run.named("flatLines", Apply::of<L::Rows, L::SourceRegs>({IniParseRows::Objs, "sourceRegs"},
+                    [&S = *run.source, FROM = run.from, iniFile = run.iniFile, table = run.table](const L::Rows& objRows, const L::SourceRegs& sourceRegs) {
+                L::FlatLines flat;
+                for (const auto& [c, slot] : table->slots) {
+                    for (const auto& [reg, role] : sourceRegs.at(c)) {
+                        if (S.getTextureKind(c, role, FROM) != std::optional<std::string>("Mask") || !StringTools::startsWith(StringTools::toLower(reg), K::TexRegPrefix)) {
+                            continue;
+                        }
+                        auto& found = flat[{c, reg}];
+                        for (const L::Row* r : GraphCollect<>::rowsOf(objRows, ModObj("", c), reg)) {
+                            const std::optional<std::string> path = iniFile->resourcePath(iniFile->resourceNamed(r->value));
+                            if (path.has_value() && std::filesystem::is_regular_file(FileService::strToPath(*path)) && TexThumbprint::channelIsConstant(*path, 0)) {
+                                found.insert(trim(r->value));
+                            }
+                        }
+                    }
+                }
+                return flat;
+            }, "flatLines")));
         };
 
         own.fixer = [](L::FixerRun& run) {

@@ -17,19 +17,83 @@
 #include <curl/curl.h>
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <mutex>
 #include <stdexcept>
 #include <thread>
 #include <utility>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <process.h>
+#else
+#include <unistd.h>
+#endif
+
 
 namespace AGRemapCore {
 
     namespace {
+        // A name beside 'path' that no other process or thread is writing. Short on purpose: it
+        // must not be what pushes a deep mod folder past Windows' path limit.
+        std::filesystem::path partFile(const std::filesystem::path& path) {
+            static std::atomic<unsigned> count{0};
+#ifdef _WIN32
+            const int process = _getpid();
+#else
+            const int process = static_cast<int>(getpid());
+#endif
+            return path.parent_path() / ("dl" + std::to_string(process) + "_" + std::to_string(count++) + ".part");
+        }
+
+        bool sameBytes(const std::filesystem::path& a, const std::filesystem::path& b) {
+            std::error_code error;
+            const std::uintmax_t size = std::filesystem::file_size(a, error);
+            if (error || std::filesystem::file_size(b, error) != size || error) {
+                return false;
+            }
+            std::ifstream first(a, std::ios::binary), second(b, std::ios::binary);
+            return first && second && std::equal(std::istreambuf_iterator<char>(first), std::istreambuf_iterator<char>(),
+                                                 std::istreambuf_iterator<char>(second), std::istreambuf_iterator<char>());
+        }
+
+        // Moves a finished transfer onto its destination in one step, so whoever else reads the
+        // destination (a second run sharing a temporary folder) sees a whole file, old or new. One
+        // that already holds these bytes is left alone: replacing it could only get in a reader's
+        // way. Windows refuses to replace a file somebody has open; that lasts milliseconds.
+        std::error_code moveIntoPlace(const std::filesystem::path& part, const std::filesystem::path& path) {
+            std::error_code error;
+            for (int i = 0; i < 50; ++i) {
+                if (sameBytes(part, path)) {
+                    std::filesystem::remove(part, error);
+                    return {};
+                }
+#ifdef _WIN32
+                // refuses to replace: when another run placed its copy first, look at that one again
+                if (MoveFileW(part.c_str(), path.c_str())) {
+                    return {};
+                }
+                if (sameBytes(part, path)) {
+                    continue;
+                }
+#endif
+                std::filesystem::rename(part, path, error);
+                if (!error) {
+                    return error;
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(20));
+            }
+            return error;
+        }
+
         // curl_easy_init() implicitly runs curl_global_init(CURL_GLOBAL_DEFAULT) on its own if
         // nothing has called it yet -- but libcurl's own docs are explicit that curl_global_init
         // itself is NOT thread-safe to have race across threads on that first, implicit call. A
@@ -298,7 +362,9 @@ namespace AGRemapCore {
 
             // strToPath rather than the raw string -- see IniFileFixContext::writeFixedFile.
             // A download into a mod folder with a non-ASCII name failed here for the same reason.
-            std::ofstream out(FileService::strToPath(path), std::ios::binary | std::ios::trunc);
+            const std::filesystem::path destination = FileService::strToPath(path);
+            const std::filesystem::path part = partFile(destination);
+            std::ofstream out(part, std::ios::binary | std::ios::trunc);
             if (!out) {
                 // A local problem. Asking the server again would not create the folder.
                 attempt.error = "unable to open destination file for writing: " + path;
@@ -350,14 +416,21 @@ namespace AGRemapCore {
 
             CURLcode result = curl_easy_perform(curl.get());
             out.close();
+            std::error_code removeError;
 
             if (result == CURLE_OK) {
-                attempt.ok = true;
+                const std::error_code moveError = moveIntoPlace(part, destination);
+                if (!moveError) {
+                    attempt.ok = true;
+                    return attempt;
+                }
+
+                std::filesystem::remove(part, removeError);
+                attempt.error = "unable to write destination file: " + path + " (" + moveError.message() + ")";
                 return attempt;
             }
 
-            std::error_code removeError;
-            std::filesystem::remove(FileService::strToPath(path), removeError);  // best-effort -- don't leave a partial file behind
+            std::filesystem::remove(part, removeError);  // best-effort -- don't leave a partial file behind
 
             attempt.error = errorBuffer[0] != '\0' ? errorBuffer : curl_easy_strerror(result);
             attempt.worthRetrying = isTransient(result);

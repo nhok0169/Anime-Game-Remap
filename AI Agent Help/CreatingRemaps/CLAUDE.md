@@ -1501,6 +1501,87 @@ The deleted `<Char>Skeleton.cpp` and `<Char>Thumbprints.cpp` are in git history.
 
 <br>
 
+## TWO SECTIONS ON ONE DRAW SHARE THE GAME'S BONE BUFFER: PUT IT BACK (Jinhsi, 2026-12-22)
+
+JinhsiBlossom -> Jinhsi draws two components (her dress and her sheer skirt) as two sections of ONE draw of Jinhsi's
+(`sameFile`). The first binds the merged skeleton over `vs-cb4` / `vs-cb3`, and nothing put the game's buffers back; the
+second section's merge then read the MERGED skeleton as the draw's own bones and wrote bones 0-48 (the bangs) over the skirt's
+153-201. It took five epochs to find, because it looked like many small faults: missing ribbons, a pink block at the back
+hip, navy shards, flying panels, folds. What to take from it:
+
+- **`WWMIList`'s bypass step parks and restores the bone buffers** wherever a target under 257 bones has a second section on a draw
+  (`sameFile`, or a reroute). Past 256 bones the merge only takes a buffer carrying the game's marker, so it cannot happen.
+- **The second section can be in ANOTHER `.ini` of the same mod (JinhsiBlossom6, 2026-12-23).** Its dress is in a file with a
+  merged skeleton and its sheer skirt in an older-style one, which HIDES the slots it does not use. Those hide sections merged
+  their bones and left the fix's own skeleton bound, so the dress file's next merge copied the wrong bones and the dress flew
+  apart. A hide section that runs an older-style merge list parks the game's bone data and puts it back now
+  (`WWMISections::gameBones`, every WuWa pair). Still open: a section that DRAWS on a target under 257 bones parks them only when
+  its pair has a second section on a draw (`BONE_DATA` in `WWMIList`), so two files of one mod on one slot are safe on Jinhsi and
+  not proven on the other small targets.
+- **Two files or one: test it by leaving parts out.** Three copies on one card settled it in three minutes: without the hide
+  sections (clean), without the skirt's own draw (still broken), with the bone data put back (clean). JinhsiBlossom2 has the
+  same two-file shape and never showed it, so one clean mod of a shape does not clear the shape.
+- **Prove a skeleton by comparing bone WINDOWS, not by looking at the picture**: dump the constants, and compare each slot's
+  window of the merged skeleton with that slot's own bones -- and with every OTHER slot's. A window equal to another slot's is
+  this bug. "The skeleton matches" was once reported from the first section's draw alone.
+- **A fault that moves when you change a vertex group row is not proof the row was wrong.** Three rounds of rows were
+  judged on corrupted bones. After a root cause is fixed, re-test every earlier fix made for its symptoms, old against new, on one
+  key: here the rows were still the better ones. **And test it for everything it does, not only for the symptom it was made
+  for**: the rule that keeps the sheer skirt off Jinhsi's outline pass (`remapDraw`) was removed because its navy shards were
+  gone without it, and the skirt then drew a hard edge, a coarse net and dark pleat lines on every mod. Peach Blossom draws
+  no outline on it. One key switching that single draw, A/B/A/B beside the original, settled it in a minute, and the rule is back.
+
+**The same pair: a mask code can mean another thing to the other shader.** Her brows and lashes came out lilac. Both face masks keep a
+part code in green, but Jinhsi's shader reads green as how much of the colour ramp to mix in, and the skin's code for
+brows and lashes is 128. Writing 0 there (`MaterialCodes`' `faceMask.line`) matched the original without a shader. Read what the target's
+shader DOES with each channel, and tally the codes under the faulty part, before capturing a shader.
+
+**A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
+buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
+
+**The pair's code review epochs (step 12): what ten of them found.** Every bug was in code the A/B could not question, because the
+C++ and the Python twin had it alike:
+
+- **A mod draws from a list its section CALLS, and three steps read only the section's own `drawindexed` lines** (epochs 1 and 4).
+  The own-shader section of such a draw was run and never declared, so a body part vanished; a mod from before the merged
+  skeleton had those vertices left in the component's local bones. Read draws with `GraphCollect::rowsOf(rows, obj,
+  drawindexed)`, and keep `section == rootSection` only where the step writes into that section.
+- **An edit of a texture must reach every line that binds it**: the fix's lists, the mod's own lines (epoch 2), and the mod's
+  own lines written `ref ResourceX` (epoch 4) -- `ResRegCollect::skipsKeywords` passes over those, so strip the `ref` first. **But only a line that names a FILE**
+  (`iniFile.resourcePath(iniFile.resourceNamed(value))`; epoch 5): `ps-t0 = ref ResourceMaskBackup` puts back what the mod saved, and
+  `null` or `ref ps-t5` names no resource. Edited, the first left the register empty and the last made the fix skip the whole `.ini`.
+- **Re-measure an old step once a later one replaces what it corrected** (2026-12-23): `vertexColours` set a colour channel only the
+  skin's body and skirt shaders read, and changed nothing in the studio, overworld or team menu once those parts drew with her own
+  shaders. It is gone. The A/B needs a third state that makes the part VANISH, or a dead toggle key reads as "no difference".
+- **A ribbon cut by a stepped edge is two drapes on bones that move apart, and it can be measured offline** (2026-12-23): skin the mod
+  with each dump's merged skeleton (normalised by the pelvis bone, menu AND overworld poses), take how far the strip sits in front of
+  what it hangs over, and try every bone on it. The skin's front ribbon sat 1 unit BEHIND the dress in each menu pose and in no
+  overworld one; its middle bones on Jinhsi's front hips (71 / 68) fixed it in one round in game. The same bones parted her two back
+  streamers, which crossed on the thighs (a thigh carries whatever hangs from it across the other leg in a walking pose).
+- **A pass drawn by a copied shader needs `<pass>.psTag` on the TARGET's row** (epoch 8): near the camera the game keeps the vertex
+  shader and swaps the pixel shader for a dithered one, so a guard on `vs` alone keeps that part solid while the rest fades.
+- **A mod may spell a resource in another letter case, or bind it by `ref`** (epochs 6 and 7): 3DMigoto takes both, and a resource
+  edit looks its section up by exact name. The face mask's line and then the shared `vb4` line made the fix skip the whole `.ini`, or
+  (`ref`) write no blend at all. Write the line as the resource is declared (`iniFile.resourceNamed`) before the edit. When one line
+  has such a bug, ask the same of every other line a resource edit reads.
+- **A step that writes ONE name over every line of a register loses what the mod said there** (epochs 9 and 10): `rebind` pointed
+  each `vb4` of the shared list at one blend, so a blend toggle drew its first state in both, and `vb4 = null` -- or a buffer with
+  no file -- was lost or made the fix skip the whole `.ini`. Rewrite only the value the step is about (WWMI's
+  `ResourceBlendBufferOverride`), and collect only lines that name a file. The proposed fix was to delete the step; the shared list
+  of every WWMI mod has that line, so ask what a step still does on an ordinary mod before removing it.
+- **Ask of a file from ANY source what you ask of the mod's own** (epoch 10): a texture a linked `.ini` binds was taken though its
+  file was gone, or was a flat mask, and the game texture that should have stood in was not bound.
+- A copied shader needs RabbitFX's routing and glow (epoch 3; `wwmiShaderData.py --rabbitfx`), since RabbitFX patches only the
+  game's own shaders. A bone map is indexed by its keys, never by the order a hash map gives them (epoch 2).
+- **The synthetic mod is the test**: take a real mod, say the same thing another way (its draw moved into a called list, its
+  texture bound by `ref`), and require the output not to move. Each of these failed on the old build in a minute.
+- Open, for the maintainer: a mod's own `ps-tN` lines are read at its `vb0`'s version, and Jinhsi's has not moved since 1.1, so a
+  ramp a newer mod binds itself is not recognised. And `cleanTexcoords` binds the cleaned `ResourceTexcoordBuffer` over whatever `vb2`
+  the shared list chose, so a mod that toggles between two texcoord buffers AND needs cleaning always draws the first (every WuWa
+  pair; a fix moves other pairs' output, so it needs their re-shoot).
+
+<br>
+
 ## A GAME UPDATE THAT REHASHES SHADERS: WUTHERING WAVES 3.8 (2026-11-12)
 
 The 2026-11-11 maintenance moved no model and no texture of the eight WuWa characters (`vb0`, `ib` and texture hashes are
@@ -1622,7 +1703,18 @@ unchanged (109 real mods, old build against new at `--from-version 3.8 --to-vers
    the menu, so never noticed) and take their pass's current texture registers, because the lists bind a copied shader's
    textures at the registers of ITS ROW'S version.
 
-**On the next update, check the buffers of a copied shader before looking at the game:**
+5. **THREE OF PEACH BLOSSOM'S PASSES BECAME TWO-SIDED, AND A COPIED SHADER HAS TO BE TOLD TWICE (2026-12-23).** Her dress, body and
+   sheer skirt share one rasterizer state with Jinhsi's slots at 3.8 and not at 4.0. A thigh ring modelled inside out (JinhsiBlossom2)
+   vanished on Jinhsi, whose slots cull back faces: the SOURCE's row `<pass>.cull = none` (`DrawPassData.cpp`) puts it back. The ring
+   then came back grey, because our copies are 3.8 code that never reads `SV_IsFrontFace`, and a back face was lit from behind.
+   `twoSided(...)` in `GameShaderData.cpp` turns the normal round for the MAIN LIGHT only. Turning it everywhere was the
+   first try and was wrong: the rim, the reflections and the surface's normal output keep the unturned one (read off
+   ChangliNymph's sheer shader, which was two-sided already), and it cost the white rim, the dark tassel metal and gave the back
+   cloth stripes. **The test that shows all of it is `cull = front` on both cards**: it draws the whole model from its back faces, so
+   the original and the remap can be compared over every part instead of on one ring.
+
+**On the next update, check the buffers of a copied shader before looking at the game** (and each pass's rasterizer state, old dump
+against new: two characters that shared one and no longer do is a cull row waiting):
 
 - Dump a character whose shader is copied with `dump_cb`, before and after, and compare each buffer row by row. Rows equal
   to the previous row's old value are an insertion.
@@ -2048,8 +2140,10 @@ somebody else's turn ([Game View](../GameView/CLAUDE.md)'s "YOU SHARE THE MACHIN
 - **Plan epochs in wall-clock time with the queue in mind** (`task list`): with one other agent waiting, the same epoch
   takes about twice as long. That is another reason to batch fixes, and to run the checks that need no game first.
 
-These rules come from how the scheduler works and from earlier epochs. No epoch has been run through it yet, so
-correct this section after the first one.
+- **After every load, park or `reload`, send ONE screenshot and look at it before any other input.** The first epoch run through
+  the scheduler (Jinhsi's reverse epoch 5) ended in an "Application Hang Detected" dialog that came up while a mod loaded,
+  with the next inputs already chained behind the reload.
+- **A turn lapses after 3 idle minutes, so prepare probes before `task acquire`** and read the pictures after `task done`.
 
 <br>
 
@@ -8677,7 +8771,7 @@ first. Read the report's WORDS against the left column before opening any code (
 | the remap shows the MOD's art (pink hair, a white shirt) where the maintainer's base screenshot shows the source character's own | the base is the broken one: every one of the mod's texture hashes is from an older game version, so on the source the mod's geometry draws with the GAME's textures, while the remap binds by register and shows what the author painted | grep a frame dump of today's game for each `TextureOverrideTexture` hash; then the mod's own preview image |
 | a garment PEARLY / iridescent -- pink-lavender highlights -- where the source's is matte | the SHEEN texture: the source's is packed grayscale sheen profiles, the target's slot is a holographic FOIL read as colour | translate it (`SheenTranslations`), never bind it raw -- see "THE SAME SHEEN SLOT HOLDS DIFFERENT KINDS OF DATA" |
 | a garment shiny or skin-shaded while the source's is matte, and bare skin fine | the mask repack's skin/cloth split: a code in the source's MATTE band read as skin, or rewritten to a target code that means something else | the source shader's R bands (a hunting-mode dump); `SourceMaskSkinAbove` / `SourceMaskFleshBand` |
-| a frill's INSIDE, a bow's back or a lining is missing or wrong on the remap (olive where black, a torn shard showing skin), every draw carried and no texture probe moving it | usually NOT the cull state, however much `cull = none` seems to fix it (Jinhsi -> JinhsiBlossom, 2026-12-18/19: `cull = none` brought Jinhsi7's bow back, shipped as `<pass>.cull = none` rows, and then turned out to be the cause of five other faults -- a chakram glowing from behind, a cape's pink front showing on its back, a lavender choker, a pink back-skirt panel) | **measure the source's cull state ON THE ORIGINAL before adding any**: force each candidate (`none`, `back`, `front`) on the ORIGINAL card's draws (a `[CustomShader]` per draw keeps the bound shaders) and keep only the one that leaves the original UNCHANGED. For Jinhsi none did (`none` reproduced the remap's faults on her own outfit, `back` turned her inside-out, `front` hid her cape from behind), and leaving the cull to the TARGET slot's own state matched her on the cape and the chakram -- the `<pass>.cull` rows and their code went (probes 9-11). Her bow and back panel are something else (skirt geometry, open). A part shaded wrong by the TARGET's shader is drawn with the source's own: capture it (`wwmiShaderData.py`, with the constant buffers of HER draw of that slot), file it as a `GameShaders` row and name it in `<pass>.gameShader`, and WWMIList's `ownShader` step draws that component with it on the target slot's pass of the same name (the slot's own cull state kept). **Give every copied shader its own draw's material `ps-cb4`**: a probe that gave her skirt shader none ran it on the skin's skirt material and turned the whole model red; with her own it put Jinhsi16's dress and Jinhsi5's tights back to the original (2026-12-19). **Two dump-file hashes equal is not two buffers equal**: both characters' hair draws name `ps-cb4=4785ce09`, and 60 of its rows differ (her hair shader on the skin's buffer drew the hair black). Compare the bytes. **A copied shader loses RabbitFX** (it patches only game shaders): Jinhsi5's halo glow went out until the shader was regenerated with `wwmiShaderData.py --rabbitfx <sites> --texcoord <the UV input>` (sites from `wwmiRabbitFXSites.py`). **A copied shader reads HER register layout**: on the skin's slot the lists bind her textures at the skin's registers, so the step moves each one onto hers (`ps-t1 = ref ps-t0`, a cycle through `ResourceOwnShaderMove`) at the shader row's version, and a role of hers the skin's slot has no register for (her hair's normal map) is bound by her overlay list (`Table::overlayRoles`). **Two passes of one vertex shader** (her bangs' `main` / `main2` on the skin) are told apart by their PIXEL shader: a `<pass>.psTag` row on the TARGET slot gates each pass on `ps == <tag>` too. Her hair and bangs on those terms put probe 8's hair saturation back to the original (0.435 against 0.438, the remap 0.409 before) |
+| a frill's INSIDE, a bow's back or a lining is missing or wrong on the remap (olive where black, a torn shard showing skin), every draw carried and no texture probe moving it | usually NOT the cull state, however much `cull = none` seems to fix it (Jinhsi -> JinhsiBlossom, 2026-12-18/19: `cull = none` brought Jinhsi7's bow back, shipped as `<pass>.cull = none` rows, and then turned out to be the cause of five other faults -- a chakram glowing from behind, a cape's pink front showing on its back, a lavender choker, a pink back-skirt panel) | **measure the source's cull state ON THE ORIGINAL before adding any**: force each candidate (`none`, `back`, `front`) on the ORIGINAL card's draws (a `[CustomShader]` per draw keeps the bound shaders) and keep only the one that leaves the original UNCHANGED. For Jinhsi none did (`none` reproduced the remap's faults on her own outfit, `back` turned her inside-out, `front` hid her cape from behind), and leaving the cull to the TARGET slot's own state matched her on the cape and the chakram -- the `<pass>.cull` rows and their code went (probes 9-11). **They came back for the other direction at 4.0, on that same measurement** (`none` left Peach Blossom's own card unchanged, `back` lost her thigh ring): see "WUTHERING WAVES 4.0", point 5. Her bow and back panel are something else (skirt geometry, open). A part shaded wrong by the TARGET's shader is drawn with the source's own: capture it (`wwmiShaderData.py`, with the constant buffers of HER draw of that slot), file it as a `GameShaders` row and name it in `<pass>.gameShader`, and WWMIList's `ownShader` step draws that component with it on the target slot's pass of the same name (the slot's own cull state kept). **Give every copied shader its own draw's material `ps-cb4`**: a probe that gave her skirt shader none ran it on the skin's skirt material and turned the whole model red; with her own it put Jinhsi16's dress and Jinhsi5's tights back to the original (2026-12-19). **Two dump-file hashes equal is not two buffers equal**: both characters' hair draws name `ps-cb4=4785ce09`, and 60 of its rows differ (her hair shader on the skin's buffer drew the hair black). Compare the bytes. **A copied shader loses RabbitFX** (it patches only game shaders): Jinhsi5's halo glow went out until the shader was regenerated with `wwmiShaderData.py --rabbitfx <sites> --texcoord <the UV input>` (sites from `wwmiRabbitFXSites.py`). **A copied shader reads HER register layout**: on the skin's slot the lists bind her textures at the skin's registers, so the step moves each one onto hers (`ps-t1 = ref ps-t0`, a cycle through `ResourceOwnShaderMove`) at the shader row's version, and a role of hers the skin's slot has no register for (her hair's normal map) is bound by her overlay list (`Table::overlayRoles`). **Two passes of one vertex shader** (her bangs' `main` / `main2` on the skin) are told apart by their PIXEL shader: a `<pass>.psTag` row on the TARGET slot gates each pass on `ps == <tag>` too. Her hair and bangs on those terms put probe 8's hair saturation back to the original (0.435 against 0.438, the remap 0.409 before) |
 | an accessory (mask, pins, a charm) is simply ABSENT, and its draw IS re-emitted | its bones were matched one at a time and it is smeared through the body -- or it is not a placement problem at all (a floating-bone probe shows nothing ANYWHERE) | `--standIn` a far bone to test placement first; then `--anchor`; the game's per-slot `vs-cb4` is NOT what a WWMI remap skins with |
 | ONE part wearing ANOTHER part's art, on one mod, right after a hash row was filed | the mod aliases one file under every hash it knows, and the new row aimed it at a role it does not serve. The row is right and the aliasing is not | the file's own `Components-<list>` name against the ROLE's component; the guard and its three conditions are below |
 | the remap's WHOLE SKIN (and whatever shares its component) black or near-black, the clothes and face right, on one mod | a command list copied from the mod binds a texture of NO known role -- a detail / code map the target has no input for -- on a register the target reads as the DIFFUSE, after the fix's own list. `CarriedTexRegs` drops such a line now; a black that survives it is the next such register | read the remapped section in execution order; then "A CARRIED LINE OF NO KNOWN ROLE ON A REGISTER THE PLAN BINDS" |

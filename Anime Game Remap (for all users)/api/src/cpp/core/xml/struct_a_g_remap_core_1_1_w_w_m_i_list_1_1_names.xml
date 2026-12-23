@@ -340,7 +340,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="158" column="26" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="137" bodyend="225"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="158" column="26" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="141" bodyend="229"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

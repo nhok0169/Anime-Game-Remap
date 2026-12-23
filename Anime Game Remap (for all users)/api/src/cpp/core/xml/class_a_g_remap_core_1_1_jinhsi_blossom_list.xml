@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="class_a_g_remap_core_1_1_jinhsi_blossom_list" kind="class" language="C++" prot="public">
+    <compoundname>AGRemapCore::JinhsiBlossomList</compoundname>
+    <includes refid="_jinhsi_blossom_list_8h" local="no">JinhsiBlossomList.h</includes>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a94eb68fbef2c326ed99f4574d4516225" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table" kindref="compound">WWMIList::Table</ref></type>
+        <definition>WWMIList::Table AGRemapCore::JinhsiBlossomList::table</definition>
+        <argsstring>()</argsstring>
+        <name>table</name>
+        <qualifiedname>AGRemapCore::JinhsiBlossomList::table</qualifiedname>
+        <briefdescription>
+<para>Her table: what the pair decides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h" line="33" column="36" bodyfile="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp" bodystart="28" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a49faf6ab0109dec397924edee3f4b30c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
+        <definition>WWMIList::Own AGRemapCore::JinhsiBlossomList::own</definition>
+        <argsstring>()</argsstring>
+        <name>own</name>
+        <qualifiedname>AGRemapCore::JinhsiBlossomList::own</qualifiedname>
+        <briefdescription>
+<para>Her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h" line="38" column="34" bodyfile="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp" bodystart="77" bodyend="122"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a9de72806e5f085ae0f193afc03205c57" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
+        <definition>IniParseBuilder::Factory AGRemapCore::JinhsiBlossomList::parser</definition>
+        <argsstring>()</argsstring>
+        <name>parser</name>
+        <qualifiedname>AGRemapCore::JinhsiBlossomList::parser</qualifiedname>
+        <briefdescription>
+<para>Her parser: the shared list over her table. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h" line="43" column="45" bodyfile="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp" bodystart="125" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a12af6d22b3c4915bf2acd49d3d98903e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
+        <definition>IniFixBuilder::Factory AGRemapCore::JinhsiBlossomList::fixer</definition>
+        <argsstring>()</argsstring>
+        <name>fixer</name>
+        <qualifiedname>AGRemapCore::JinhsiBlossomList::fixer</qualifiedname>
+        <briefdescription>
+<para>Her fixer: the shared list over her table, with her own steps. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h" line="48" column="43" bodyfile="src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp" bodystart="130" bodyend="132"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+JinhsiBlossom -&gt; Jinhsi (WuWa) as the shared :cpp:class:`WWMIList` over her table, with her own step: her face mask&apos;s code for
+the brows and lashes edited for Jinhsi&apos;s shader. ``Tools/Misc/Prototypes/jinhsiBlossomListTarget.py`` is the same in Python
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h" line="28" column="5" bodyfile="include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h" bodystart="28" bodyend="49"/>
+    <listofallmembers>
+      <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a12af6d22b3c4915bf2acd49d3d98903e" prot="public" virt="non-virtual"><scope>AGRemapCore::JinhsiBlossomList</scope><name>fixer</name></member>
+      <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a49faf6ab0109dec397924edee3f4b30c" prot="public" virt="non-virtual"><scope>AGRemapCore::JinhsiBlossomList</scope><name>own</name></member>
+      <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a9de72806e5f085ae0f193afc03205c57" prot="public" virt="non-virtual"><scope>AGRemapCore::JinhsiBlossomList</scope><name>parser</name></member>
+      <member refid="class_a_g_remap_core_1_1_jinhsi_blossom_list_1a94eb68fbef2c326ed99f4574d4516225" prot="public" virt="non-virtual"><scope>AGRemapCore::JinhsiBlossomList</scope><name>table</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

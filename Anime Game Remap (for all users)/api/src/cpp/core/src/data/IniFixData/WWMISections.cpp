@@ -13,6 +13,11 @@ namespace AGRemapCore {
         return skeleton.name("CommandListMergeSlot" + std::to_string(slot));
     }
 
+    WWMISections::Bypasses WWMISections::gameBones(const Skeleton& skeleton) {
+        return {{IniKeywords::WWMIBoneDataCb, skeleton.name(IniKeywords::Resource + std::string("GameBoneData"))},
+                {IniKeywords::WWMIExtraBoneDataCb, skeleton.name(IniKeywords::Resource + std::string("GameExtraBoneData"))}};
+    }
+
     std::unique_ptr<WWMISections::Section> WWMISections::hideSection(Z3Context& z3, const Hide& hide) {
         SectionText text(z3, hide.name);
         text.prefix(hide.comment)
@@ -23,7 +28,14 @@ namespace AGRemapCore {
         text.open(IniKeywords::WWMIModEnabled);
 
         if (!hide.legacyMergeList.empty()) {
-            text.keys({{IniKeywords::Run, hide.legacyMergeList}, {IniKeywords::Handling, IniKeywords::Skip}});
+            for (const auto& [reg, resource] : hide.gameBones) {
+                text.key(resource, IniKeywords::Ref + " " + reg);
+            }
+            text.key(IniKeywords::Run, hide.legacyMergeList);
+            for (const auto& [reg, resource] : hide.gameBones) {
+                text.key(reg, IniKeywords::Ref + " " + resource);
+            }
+            text.key(IniKeywords::Handling, IniKeywords::Skip);
         } else {
             if (!hide.mergeWindowList.empty()) {
                 // Unconditional: these mods keep no `$state_id`, so a latch never fires and a hidden slot's window
@@ -82,7 +94,8 @@ namespace AGRemapCore {
     // What a mod from before WWMI's merged skeleton has none of: the two skeleton buffers and their read-only copies,
     // the marker on the game's bone-data constant buffer, and one merge list per target slot -- each gated on the
     // marker, so a pass with something else in that slot cannot merge junk into the skeleton.
-    std::vector<std::unique_ptr<WWMISections::Section>> WWMISections::skeletonSections(Z3Context& z3, const Skeleton& skeleton) {
+    std::vector<std::unique_ptr<WWMISections::Section>> WWMISections::skeletonSections(Z3Context& z3, const Skeleton& skeleton,
+                                                                                        bool parksGameBones) {
         std::vector<std::unique_ptr<Section>> sections;
         const std::string merged = skeleton.name(IniKeywords::WWMIMergedSkeleton);
         const std::string mergedRW = skeleton.name(IniKeywords::WWMIMergedSkeleton + "RW");
@@ -90,6 +103,11 @@ namespace AGRemapCore {
         const std::string extraRW = skeleton.name(IniKeywords::WWMIExtraMergedSkeleton + "RW");
         sections.push_back(SectionText(z3, merged).build());
         sections.push_back(SectionText(z3, extra).build());
+        if (parksGameBones) {
+            for (const auto& bypass : gameBones(skeleton)) {
+                sections.push_back(SectionText(z3, bypass.second).build());
+            }
+        }
         for (const std::string& name : {mergedRW, extraRW}) {
             sections.push_back(SectionText(z3, name)
                        .keys({{IniKeywords::Type, IniKeywords::RWBuffer},

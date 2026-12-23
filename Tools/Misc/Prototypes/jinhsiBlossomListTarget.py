@@ -492,14 +492,16 @@ def makeFixer(parser, toModName, modTypeId):
         # ---- each component's texture lists: its lines, in the table's order, each the mod's binding of the role with the last
         #      word where the component draws -- the role's stand-in first (her game texture) where those do not cover every state
         #      (and in the game list, the stand-in alone) -- and a list running them on the passes of the slot it goes to; a list
-        #      with no line is none. A pass Jinhsi's table says a remap does not draw on (`<pass>.draw = none`) is told so
+        #      with no line is none. A pass Jinhsi's table says a remap does not draw on (`<pass>.draw = none`), or the source's
+        #      table says the component is not drawn on (`<pass>.remapDraw = none`), is told so
         FRB.GraphVarApply(["lines", "bindings", "drawnWhere", "flatLeft", "late"], lambda lines, bindings, drawnWhere, flatLeft, late: {(c, kind): [] if kind == "game" and not late.get(c) else [line
             for where in [drawnWhere.get(("", c))] if where is not None
             for c2, kind2, reg, role in lines if (c2, kind2) == (c, kind)
             for mod in [bindings.get((c, role), [])]
             for line in ([C.Row.conditioned(STAND_IN[role], None, reg)] if role in STAND_IN and (c, role) not in flatLeft and (kind == "game" or not C.covers(mod, where)) else [])
                         + (C.lastWord(mod, where, reg) if kind != "game" else [])]
-            + ([C.Row.conditioned("null", None, K.Ib)] if kind not in ("", "game") and T.getDrawPass(SLOTS[c], kind + ".draw", TO) == "none"
+            + ([C.Row.conditioned("null", None, K.Ib)] if kind not in ("", "game") and (T.getDrawPass(SLOTS[c], kind + ".draw", TO) == "none"
+                    or S.getDrawPass(c, kind + ".remapDraw", FROM) == "none")
                and drawnWhere.get(("", c)) is not None else [])
             for c, kind in LISTS}, "listLines"),
         *[named("textureLists", FRB.GraphCreate((0, "list" + kind, c), z3 = z3, onlyWith = ("", c), sectionsOf = lambda group, c = c, kind = kind: [
@@ -607,6 +609,9 @@ def makeFixer(parser, toModName, modTypeId):
           for n, slot in enumerate(TARGET_SLOTS)],
 
         # ---- the blend, through her vertex group row onto Jinhsi's, at her width, in every file
+        # a line of the mod's that names a file is first written with the resource as it is declared: no `ref`, and in its own letter case
+        named("blend", FRB.GraphGroupEdit([{obj: [FRB.RegNewVals({K.WWMIBlendReg: FRB.FromOldVal(lambda old, modType:
+            iniFile.resourceNamed(old) if iniFile.resourcePath(iniFile.resourceNamed(old)) is not None else old)})] for obj in TARGET_OBJS}], everyGroup = True)),
         named("blend", FRB.ResRegCollect({(0, *obj): K.WWMIBlendReg for obj in TARGET_OBJS},
             {"blend": FRB.VGRemapBlendReplace((0, "", "blend"), S, FROM, TO, row = ROW, influences = INFLUENCES, remapInputs = "blendInputs",
                                               elements = lambda srcPath: FRB.WWMIBlend.blendElements(FRB.WWMIBlend.influencesOf(os.path.join(iniFile.folder, srcPath), 0, POSITION or "")))},

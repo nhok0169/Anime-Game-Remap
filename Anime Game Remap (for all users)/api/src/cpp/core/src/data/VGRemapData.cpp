@@ -2744,7 +2744,7 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
             {50, 66}, {51, 67}, {52, 67}, {53, 51}, {54, 77}, {55, 77}, {56, 67}, {57, 78}, {58, 77}, {59, 67},
             {60, 182}, {61, 161}, {62, 192}, {63, 78}, {64, 51}, {65, 97}, {66, 83}, {67, 51}, {68, 66}, {69, 67},
             {70, 67}, {71, 97}, {72, 83}, {73, 83}, {74, 37}, {75, 39}, {76, 79}, {77, 175}, {78, 169}, {79, 174},
-            {80, 97}, {81, 52}, {82, 75}, {83, 74}, {84, 97}, {85, 97}, {86, 65}, {87, 73}, {88, 72}, {89, 83},
+            {80, 97}, {81, 52}, {82, 75}, {83, 71}, {84, 97}, {85, 97}, {86, 65}, {87, 73}, {88, 68}, {89, 83},
             {90, 83}, {91, 80}, {92, 81}, {93, 70}, {94, 97}, {95, 69}, {96, 97}, {97, 97}, {98, 97}, {99, 97},
             {100, 83}, {101, 83}, {102, 83}, {103, 83}, {104, 83}, {105, 97}, {106, 83}, {107, 70}, {108, 69}, {109, 64},
             {110, 83}, {111, 83}, {112, 53}, {113, 97}, {114, 97}, {115, 54}, {116, 56}, {117, 55}, {118, 139}, {119, 140},
@@ -2773,7 +2773,9 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
         // (on her thighs instead, it flared out as a flat panel). The tops of her red back panels (91 / 99, and 98 / 106 beside
         // them) ride Jinhsi's HIPS (70 / 69), so a panel moves as one piece with the thighs its lower half rides: on her skirt
         // chain (170 / 176, 166 / 162) the tops swung while the bottoms followed the legs, and the panels folded and tore across
-        // each other, the underskirt showing through as a pink patch
+        // each other, the underskirt showing through as a pink patch. The middle of her two long front ribbons (77 / 82) rides the front of
+        // Jinhsi's hips (71 / 68): on her front cloth (74 / 72) the left one sank behind the dress front in the menu's idle, and the
+        // dress cut across it with a stepped edge
         {{"2.2", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "",
           "1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi), ""},
          VGRemap({
@@ -2784,8 +2786,8 @@ const std::vector<std::pair<std::vector<std::string>, VGRemap>>& getVGRemapDataR
             {40, 97}, {41, 166}, {42, 67}, {43, 67}, {44, 161}, {45, 160}, {46, 160}, {47, 67}, {48, 67}, {49, 160},
             {50, 66}, {51, 67}, {52, 67}, {53, 51}, {54, 77}, {55, 77}, {56, 67}, {57, 78}, {58, 77}, {59, 67},
             {60, 182}, {61, 161}, {62, 192}, {63, 78}, {64, 51}, {65, 97}, {66, 83}, {67, 51}, {68, 66}, {69, 67},
-            {70, 67}, {71, 97}, {72, 83}, {73, 83}, {74, 97}, {75, 52}, {76, 75}, {77, 74}, {78, 97}, {79, 97},
-            {80, 65}, {81, 73}, {82, 72}, {83, 83}, {84, 83}, {85, 97}, {86, 97}, {87, 83}, {88, 83}, {89, 97},
+            {70, 67}, {71, 97}, {72, 83}, {73, 83}, {74, 97}, {75, 52}, {76, 75}, {77, 71}, {78, 97}, {79, 97},
+            {80, 65}, {81, 73}, {82, 68}, {83, 83}, {84, 83}, {85, 97}, {86, 97}, {87, 83}, {88, 83}, {89, 97},
             {90, 83}, {91, 70}, {92, 97}, {93, 80}, {94, 97}, {95, 97}, {96, 169}, {97, 79}, {98, 70}, {99, 69},
             {100, 83}, {101, 81}, {102, 83}, {103, 83}, {104, 174}, {105, 175}, {106, 69}, {107, 64}, {108, 83}, {109, 83},
             {110, 53}, {111, 97}, {112, 97}, {113, 37}, {114, 39}, {115, 51}, {116, 67}, {117, 67}, {118, 67}, {119, 67},

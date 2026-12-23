@@ -1516,8 +1516,10 @@ hip, navy shards, flying panels, folds. What to take from it:
   this bug. "The skeleton matches" was once reported from the first section's draw alone.
 - **A fault that moves when you change a vertex group row is not proof the row was wrong.** Three rounds of rows were
   judged on corrupted bones. After a root cause is fixed, re-test every earlier fix made for its symptoms, old against new, on one
-  key: here the rows were still the better ones, and a rule that kept the sheer skirt off the outline pass (`remapDraw`)
-  was no longer needed and went.
+  key: here the rows were still the better ones. **And test it for everything it does, not only for the symptom it was made
+  for**: the rule that keeps the sheer skirt off Jinhsi's outline pass (`remapDraw`) was removed because its navy shards were
+  gone without it, and the skirt then drew a hard edge, a coarse net and dark pleat lines on every mod. Peach Blossom draws
+  no outline on it. One key switching that single draw, A/B/A/B beside the original, settled it in a minute, and the rule is back.
 
 **The same pair: a mask code can mean another thing to the other shader.** Her brows and lashes came out lilac. Both face masks keep a
 part code in green, but Jinhsi's shader reads green as how much of the colour ramp to mix in, and the skin's code for
@@ -1527,7 +1529,7 @@ shader DOES with each channel, and tally the codes under the faulty part, before
 **A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
 buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
 
-**The pair's code review epochs (step 12): what five of them found.** Every bug was in code the A/B could not question, because the
+**The pair's code review epochs (step 12): what seven of them found.** Every bug was in code the A/B could not question, because the
 C++ and the Python twin had it alike:
 
 - **A mod draws from a list its section CALLS, and three steps read only the section's own `drawindexed` lines** (epochs 1 and 4).
@@ -1538,6 +1540,17 @@ C++ and the Python twin had it alike:
   own lines written `ref ResourceX` (epoch 4) -- `ResRegCollect::skipsKeywords` passes over those, so strip the `ref` first. **But only a line that names a FILE**
   (`iniFile.resourcePath(iniFile.resourceNamed(value))`; epoch 5): `ps-t0 = ref ResourceMaskBackup` puts back what the mod saved, and
   `null` or `ref ps-t5` names no resource. Edited, the first left the register empty and the last made the fix skip the whole `.ini`.
+- **Re-measure an old step once a later one replaces what it corrected** (2026-12-23): `vertexColours` set a colour channel only the
+  skin's body and skirt shaders read, and changed nothing in the studio, overworld or team menu once those parts drew with her own
+  shaders. It is gone. The A/B needs a third state that makes the part VANISH, or a dead toggle key reads as "no difference".
+- **A ribbon cut by a stepped edge is two drapes on bones that move apart, and it can be measured offline** (2026-12-23): skin the mod
+  with each dump's merged skeleton (normalised by the pelvis bone, menu AND overworld poses), take how far the strip sits in front of
+  what it hangs over, and try every bone on it. The skin's front ribbon sat 1 unit BEHIND the dress in each menu pose and in no
+  overworld one; its middle bones on Jinhsi's front hips (71 / 68) fixed it in one round in game.
+- **A mod may spell a resource in another letter case, or bind it by `ref`** (epochs 6 and 7): 3DMigoto takes both, and a resource
+  edit looks its section up by exact name. The face mask's line and then the shared `vb4` line made the fix skip the whole `.ini`, or
+  (`ref`) write no blend at all. Write the line as the resource is declared (`iniFile.resourceNamed`) before the edit. When one line
+  has such a bug, ask the same of every other line a resource edit reads.
 - A copied shader needs RabbitFX's routing and glow (epoch 3; `wwmiShaderData.py --rabbitfx`), since RabbitFX patches only the
   game's own shaders. A bone map is indexed by its keys, never by the order a hash map gives them (epoch 2).
 - **The synthetic mod is the test**: take a real mod, say the same thing another way (its draw moved into a called list, its

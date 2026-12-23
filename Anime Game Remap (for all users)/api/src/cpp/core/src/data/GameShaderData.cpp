@@ -19,6 +19,9 @@
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.h"
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.h"
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.h"
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomHairShader38.h"
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBangsShader38.h"
+#include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBangs2Shader38.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h"
@@ -167,13 +170,20 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs.ps-cb4"}, constantsOf(jinhsiBangsShader38(), "ps-cb4")},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2"}, jinhsiBangs2Shader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2.ps-cb4"}, constantsOf(jinhsiBangs2Shader38(), "ps-cb4")},
-        // JinhsiBlossom's game shaders: her sheer skirt (a dithered see-through pass), her dress and her body
+        // JinhsiBlossom's game shaders: her sheer skirt (a dithered see-through pass), her dress, her body, her hair and her bangs'
+        // two passes
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer"}, jinhsiBlossomSheerShader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer.ps-cb4"}, constantsOf(jinhsiBlossomSheerShader38(), "ps-cb4")},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress"}, jinhsiBlossomDressShader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress.ps-cb4"}, constantsOf(jinhsiBlossomDressShader38(), "ps-cb4")},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody"}, jinhsiBlossomBodyShader38().ps},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody.ps-cb4"}, constantsOf(jinhsiBlossomBodyShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomHair"}, jinhsiBlossomHairShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomHair.ps-cb4"}, constantsOf(jinhsiBlossomHairShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs"}, jinhsiBlossomBangsShader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs.ps-cb4"}, constantsOf(jinhsiBlossomBangsShader38(), "ps-cb4")},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs2"}, jinhsiBlossomBangs2Shader38().ps},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs2.ps-cb4"}, constantsOf(jinhsiBlossomBangs2Shader38(), "ps-cb4")},
         // Changli's game shaders (decompiled pixel shader, and the constants its draw read)
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo"}, changliTattooShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo.ps-cb1"}, constantsOf(changliTattooShader(), "ps-cb1")},
@@ -204,6 +214,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer"}, moved(jinhsiBlossomSheerShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress"}, moved(jinhsiBlossomDressShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody"}, moved(jinhsiBlossomBodyShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomHair"}, moved(jinhsiBlossomHairShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs"}, moved(jinhsiBlossomBangsShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBangs2"}, moved(jinhsiBlossomBangs2Shader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo"}, moved(changliTattooShader().ps, From37)},
         // upperDetail, upperRamp, upperShared, upperSubsurface
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliUpper"}, moved(changliUpperShader().ps, from37({{3, 5}, {4, 6}, {5, 4}, {6, 7}}))},

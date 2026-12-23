@@ -397,9 +397,6 @@ Grading
        | - Her bangs, hair, body and skirt are drawn on the skin by her OWN game shaders: through the skin's
        | shaders her hair comes out paler and her cloth takes the skin's material.
        |
-       | - The skin's body and dress shaders read a channel of the vertex colours that Jinhsi's do not. It is set to
-       | the value her game mesh holds wherever the skin's mesh mostly holds it too.
-       |
        | - The skin's sheer skirt takes nothing of Jinhsi's and is hidden.
        |
        | - **Limitation:** her front coat panels hang from the skin's dress bones, which hold them wider than her own.
@@ -426,8 +423,9 @@ Grading
        | - Her dress goes on Jinhsi's skirt slot and her body on Jinhsi's body slot. Her sheer skirt, which Jinhsi
        | has no part for, is drawn as a second section on the skirt slot.
        |
-       | - Her dress, body and sheer skirt are drawn by her OWN game shaders. Jinhsi has no see-through shader, and
-       | her cloth shaders lay a lavender cast over the skin's.
+       | - Her dress, body, sheer skirt, hair and bangs are drawn by her OWN game shaders. Jinhsi has no see-through
+       | shader, her cloth shaders lay a lavender cast over the skin's, and her hair shaders dull the red of the skin's
+       | hair ornaments.
        |
        | - The part of her face mask that marks her brows, lashes and lip line is rewritten: Jinhsi's face shader
        | reads the skin's code for them as a lilac tint.
@@ -437,9 +435,9 @@ Grading
        | - **Limitation:** a merged mod whose variants each have their OWN mesh buffers behind a toggle is left as it
        | is, as in the pair above.
        |
-       | - **Update risk:** three of her game shaders ship with the fix (her dress, her body and her sheer skirt). A
-       | game update that rewrites those shader families can miscolour those parts, or hide the sheer skirt, until
-       | the fix is updated.
+       | - **Update risk:** six of her game shaders ship with the fix (her dress, her body, her sheer skirt, her hair
+       | and two for her bangs). A game update that rewrites those shader families can miscolour those parts, or hide
+       | the sheer skirt, until the fix is updated.
    * - | **Kaeya --> KaeyaSailwind**
      - | :greenBold:`4.9`
      - | 

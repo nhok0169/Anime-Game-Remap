@@ -54,9 +54,6 @@ namespace AGRemapCore {
         t.gameLeft = {"eyeMask", "eyeIris", "napeGlow"};
         // the influences a vertex the skin's draws read (both write 4) -- no table yet
         t.influences = 4;
-        // the skin's body and dress shaders read the colour stream's blue, which Jinhsi's mods of her body and skirt leave white;
-        // her hair, face and eyes keep the mod's colours (an author's streaks on the hair, the irises' tint)
-        t.vertexColours = {"component3", "component4"};
         t.targetLabels = {{"component0", "bangs"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "dress"}, {"component4", "body"},
                           {"component5", "eyes"}, {"component6", "nape mark"}, {"component7", "sheer skirt"}};
         return t;

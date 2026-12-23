@@ -110,7 +110,6 @@ is a list of ``(key, value)`` pairs
         .def_readwrite("influences", &L::Table::influences, ":class:`int`: the target's blend width (0: the mod's own) -- no table yet")
         .def_readwrite("anchorChains", &L::Table::anchorChains, "Dict[:class:`int`, List[:class:`int`]]: source bones whose chain is pinned to its root")
         .def_readwrite("currentPoseInCb3Only", &L::Table::currentPoseInCb3Only, ":class:`bool`: the target's draws read the current pose only from cb3 -- no table yet")
-        .def_readwrite("vertexColours", &L::Table::vertexColours, ":class:`list` [:class:`str`]: the source components whose vertex colours are set where both characters' game meshes agree (:class:`VertexColourFile`)")
         .def_readwrite("hiddenMeshes", &L::Table::hiddenMeshes, ":class:`list` [:class:`str`]: the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled")
         .def_readwrite("targetLabels", &L::Table::targetLabels, "Dict[:class:`str`, :class:`str`]: each target slot's name in a hide section's comment");
 

@@ -147,7 +147,6 @@ namespace AGRemapCore {
                 int influences = 0;                     //!< the target's blend width (0: the mod's own) -- no table yet
                 std::map<long long, std::vector<long long>> anchorChains;   //!< source bones whose chain is pinned to its root
                 bool currentPoseInCb3Only = false;      //!< the target's draws read the current pose only from cb3 -- no table yet
-                std::vector<std::string> vertexColours;  //!< the source components whose vertex colours are set where both characters' game meshes agree (VertexColourFile)
                 std::vector<std::string> hiddenMeshes;   //!< the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled
                 std::map<std::string, std::string> targetLabels;   //!< each target slot's name in a hide section's comment
             };
@@ -186,7 +185,6 @@ namespace AGRemapCore {
                 Ordered<std::string> download;
                 std::map<std::string, std::string> made;
                 std::string texcoord;
-                std::string colour;                     //!< the mod's vertex colours set where both game meshes agree
                 std::vector<GraphId> fileGraphs;        //!< the fix's files beside the mod's mesh
                 std::map<std::string, std::string> ownShaderOf;     //!< a component a pair's step draws with her own game shader
             };

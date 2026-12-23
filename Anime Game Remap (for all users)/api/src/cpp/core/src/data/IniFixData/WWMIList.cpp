@@ -46,9 +46,7 @@
 #include "AGRemapCore/data/IniFixData/WWMISections.h"
 #include "AGRemapCore/data/RabbitFX.h"
 #include "AGRemapCore/model/buffers/WWMIBlend.h"
-#include "AGRemapCore/model/files/IbFile.h"
 #include "AGRemapCore/model/files/TexcoordFile.h"
-#include "AGRemapCore/model/files/VertexColourFile.h"
 #include "AGRemapCore/tools/files/FileDownload.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegSurroundedAdd.h"
@@ -228,10 +226,6 @@ namespace AGRemapCore {
         }
         texcoord = K::Resource + N::getRemapFixName("TexcoordNoNaN", target);
         fileGraphs = {GraphId(0, "", "texcoordFile")};
-        colour = K::Resource + N::getRemapFixName("VertexColour", target);
-        if (!table.vertexColours.empty()) {
-            fileGraphs.emplace_back(0, "", "colourFile");
-        }
     }
 
 
@@ -1124,105 +1118,6 @@ namespace AGRemapCore {
             steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"texcoordFile"},
                 [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "texcoordCleaned")));
 
-            // ---- the mod's vertex colours, set on each component to the value of every channel her game mesh holds at one
-            //      value that the target slot's game mesh mostly holds too: a channel her shader ignores and the target's
-            //      reads, which an author leaves at its default (white). Both game meshes are fetched as downloads are, from
-            //      the folder of the first texture the slot's main draw binds (none with downloads disabled); only where that
-            //      changes something
-            if (!table.vertexColours.empty()) {
-                steps.push_back(apply(Apply::of<L::Draws>({"draws"}, [iniFile, parser, &S, &T, &table, &n, join, MESH_FOLDER, SOURCE, TARGET](const L::Draws& draws) {
-                    std::unordered_map<std::string, FileAddCreate<>::File> files;
-                    const std::optional<std::string> colour = iniFile->resourcePath(K::WWMIColorBuffer), index = iniFile->resourcePath(K::WWMIIndexBuffer);
-                    const auto* format = parser->parseData().firstCollected(Declared, K::WWMIColorBuffer, K::Format);
-                    const auto* stride = parser->parseData().firstCollected(Declared, K::WWMIColorBuffer, K::Stride);
-                    if (!colour.has_value() || !index.has_value() || format == nullptr || iniFile->downloadMode == DownloadMode::Disabled
-                            || (stride != nullptr && stripped(stride->value) != std::to_string(VertexColourFile::Stride))) {
-                        return files;
-                    }
-                    struct GameMesh {
-                        std::vector<std::uint8_t> colours;
-                        std::vector<long long> indices;
-                        std::optional<Version> version;
-                    };
-                    const auto gameMesh = [](const ModType& type, const std::string& name, const std::string& slot) -> std::optional<GameMesh> {
-                        GameMesh mesh;
-                        for (int reg = 0; reg < 16 && !mesh.version.has_value(); ++reg) {
-                            const std::optional<std::string> role = type.getTextureRole(slot, "ps-t" + std::to_string(reg));
-                            const std::optional<std::string> h = role.has_value() ? type.hashes->get({name, *role}, std::nullopt, false) : std::nullopt;
-                            if (h.has_value()) {
-                                mesh.version = type.hashes->versionOf(*h, {name, *role});
-                            }
-                        }
-                        if (!mesh.version.has_value()) {
-                            return std::nullopt;
-                        }
-                        const std::string folder = DownloadTools::versionFolder(*mesh.version);
-                        const std::string into = FileService::pathToStr(std::filesystem::temp_directory_path() / "AGRemapGameMeshes" / name / folder);
-                        std::string paths[2];
-                        try {
-                            for (int i = 0; i < 2; ++i) {
-                                const std::string kind = i == 0 ? "Color" : "Index";
-                                FileDownload download(DownloadTools::url("WuWa", name, folder, name, kind, FileExt::Buf), DownloadTools::fixedFileName(name, kind, FileExt::Buf));
-                                paths[i] = std::get<0>(download.get(into));
-                            }
-                        } catch (const std::exception&) {
-                            return std::nullopt;
-                        }
-                        std::optional<std::vector<std::uint8_t>> colours = VertexColourFile::readBytes(paths[0]);
-                        if (!colours.has_value() || !VertexColourFile::readBytes(paths[1]).has_value()) {
-                            return std::nullopt;
-                        }
-                        mesh.colours = std::move(*colours);
-                        mesh.indices = IbFile(paths[1]).getIndices();
-                        return mesh;
-                    };
-                    const auto gameVertices = [](const ModType& type, const std::string& name, const GameMesh& mesh, const std::string& slot) {
-                        const std::optional<std::string> first = type.indices->get({name, "", slot}, mesh.version, false), count = type.indexCounts->get({name, "", slot}, mesh.version, false);
-                        if (!first.has_value() || !count.has_value()) {
-                            return std::vector<std::size_t>{};
-                        }
-                        return VertexColourFile::verticesOf(mesh.indices, {{std::stoll(*count), std::stoll(*first)}});
-                    };
-                    const std::optional<std::vector<std::uint8_t>> modColours = VertexColourFile::readBytes(*colour);
-                    if (!modColours.has_value() || table.slots.empty()) {
-                        return files;
-                    }
-                    const auto* ibFormat = parser->parseData().firstCollected(Declared, K::WWMIIndexBuffer, K::Format);
-                    const std::vector<long long> modIndices = IbFile(*index, ibFormat == nullptr ? 4 : IbFile::bytesPerIndexOf(stripped(ibFormat->value))).getIndices();
-                    std::optional<GameMesh> source = gameMesh(S, SOURCE, table.slots.front().first), target = gameMesh(T, TARGET, table.slots.front().second);
-                    if (!source.has_value() || !target.has_value()) {
-                        return files;
-                    }
-                    std::vector<VertexColourFile::Overwrite> overwrites;
-                    for (const auto& [c, slot] : table.slots) {
-                        if (std::find(table.vertexColours.begin(), table.vertexColours.end(), c) == table.vertexColours.end()) {
-                            continue;
-                        }
-                        const VertexColourFile::Channels values = VertexColourFile::agreed(
-                            VertexColourFile::constantChannels(source->colours, gameVertices(S, SOURCE, *source, c)),
-                            VertexColourFile::commonChannels(target->colours, gameVertices(T, TARGET, *target, slot)));
-                        std::vector<std::pair<long long, long long>> ranges;
-                        const auto drawsOf = draws.find(ModObj("", c));
-                        for (const std::string& v : drawsOf == draws.end() ? std::vector<std::string>{} : drawsOf->second) {
-                            if (const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(v); range.has_value()) {
-                                ranges.push_back(*range);
-                            }
-                        }
-                        overwrites.push_back({VertexColourFile::verticesOf(modIndices, ranges), values});
-                    }
-                    std::optional<std::vector<std::uint8_t>> changed = VertexColourFile::overwritten(*modColours, overwrites);
-                    if (changed.has_value()) {
-                        FileAddCreate<>::File file;
-                        file.keys = {{K::Type, K::Buffer}, {K::Format, stripped(format->value)}, {K::Stride, std::to_string(VertexColourFile::Stride)}};
-                        file.file = join(MESH_FOLDER, TARGET + K::Remap + "Color.buf");
-                        file.bytes = std::move(*changed);
-                        files[n.colour] = std::move(file);
-                    }
-                    return files;
-                }, "colourFile")));
-                steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"colourFile"},
-                    [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "colourFixed")));
-            }
             steps.push_back(apply(Apply::of<bool, Rows>({"merged", Rows_}, [&S, &n, iniFile, POSITION, VERTEX_VG, ROW, PAST_256, BLEND_REMAP, NUMBERING, SOURCE, table](
                     bool merged, const Rows& objRows) -> std::optional<WWMIBlend::RemapInputs> {
                 if (!iniFile->resourcePath(K::WWMIBlendBuffer).has_value() || !POSITION.has_value()) {
@@ -1392,9 +1287,10 @@ namespace AGRemapCore {
             //      (and in the game list, which runs where the mod binds only after a draw, the stand-in alone), but nothing
             //      for a role whose flat file the mod leaves to the game -- and a list running them on the passes of the slot
             //      it goes to; a list with no line is none. A pass the target's table says a remap does not draw on
-            //      (`<pass>.draw = none`) is told so
+            //      (`<pass>.draw = none`), or the source's table says the component is not drawn on (`<pass>.remapDraw = none`),
+            //      is told so
             steps.push_back(apply(Apply::of<L::LineRegs, L::Bindings, L::Where, L::PairSet, L::ByComponent>({"lines", "bindings", "drawnWhere", "flatLeft", "late"},
-                    [&n, &run, &T, TO](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
+                    [&n, &run, &S, &T, FROM, TO](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
                 L::ListLines listLines;
                 for (const auto& [c, kind] : n.lists) {
                     Rows& out = listLines[{c, kind}];
@@ -1422,7 +1318,9 @@ namespace AGRemapCore {
                             }
                         }
                     }
-                    if (kind != "" && kind != "game" && T.getDrawPass(*lookup(n.slotOf, c), kind + ".draw", TO) == std::optional<std::string>("none") && where != nullptr) {
+                    const std::optional<std::string> NONE("none");
+                    if (kind != "" && kind != "game" && where != nullptr
+                        && (T.getDrawPass(*lookup(n.slotOf, c), kind + ".draw", TO) == NONE || S.getDrawPass(src, kind + ".remapDraw", FROM) == NONE)) {
                         out.push_back(Row::conditioned("null", std::nullopt, K::Ib));
                     }
                 }
@@ -1520,19 +1418,6 @@ namespace AGRemapCore {
                 auto clean = objEdit(std::move(edits));
                 clean->onlyWhen = "texcoordCleaned";
                 steps.push_back(named("cleanTexcoords", std::move(clean)));
-            }
-
-            // ---- the set vertex colours, where setting them changed anything: bound after the section's own lists, in every
-            //      remapped section
-            if (!table.vertexColours.empty()) {
-                std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
-                for (const ModObj& obj : SOURCE_OBJS) {
-                    edits.push_back({obj, {graphEdit(std::make_unique<RegSurroundedAdd<>>(RegSurroundedAdd<>::Additions{{K::WWMIColorReg, n.colour}},
-                        runIs(AFTER_SHARED), RegSurroundedAdd<>::RegMap{}, false))}});
-                }
-                auto colours = objEdit(std::move(edits));
-                colours->onlyWhen = "colourFixed";
-                steps.push_back(named("vertexColours", std::move(colours)));
             }
 
             // ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`, a GameShaders row). Each
@@ -1803,17 +1688,6 @@ namespace AGRemapCore {
                 }
                 steps.push_back(named("fixFiles", std::move(collect)));
             }
-            if (!table.vertexColours.empty()) {
-                auto* add = keep(std::make_unique<FileAddCreate<>>(GraphId(0, "", "colourFile"), std::unordered_map<std::string, FileAddCreate<>::File>{}, TemplateFixer::resEditConfig()));
-                add->filesVariable = "colourFile";
-                auto collect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"colour", add}});
-                for (const ModObj& obj : SOURCE_OBJS) {
-                    const GraphId graph(0, obj.first, obj.second);
-                    collect->srcRegs[graph] = K::WWMIColorReg;
-                    collect->resPredicates[graph] = [colour = n.colour](const std::string&, const std::string& value, const auto&) { return stripped(value) == colour; };
-                }
-                steps.push_back(named("fixFiles", std::move(collect)));
-            }
             for (const auto& [role, resource] : n.download) {
                 if (run.fileOf.count(role) == 0) {
                     continue;
@@ -2055,8 +1929,21 @@ namespace AGRemapCore {
 
             // ---- the blend, through her vertex group row onto the target's (past 256 bones her newest numbering, the mod's
             //      own being the blend remap's; else the mod's own), at the target's width, in every file -- past 256 bones in the remap's local ids, the blend
-            //      remap's three buffers written beside it from `blendInputs`
+            //      remap's three buffers written beside it from `blendInputs`. A line of the mod's that names a file is first
+            //      written with the resource as it is declared: no `ref`, and in its own letter case
             {
+                GraphGroupEdit<>::IniEdits declared;
+                for (const ModObj& obj : n.targetObjs) {
+                    declared.edits[obj].push_back(keep(std::make_unique<RegPartEdit<>>(keep(std::make_unique<RegNewVals<>>(
+                        std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>>{{K::WWMIBlendReg, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
+                            [iniFile](const std::string& old, const ModType*) {
+                                const std::string name = iniFile->resourceNamed(old);
+                                return iniFile->resourcePath(name).has_value() ? name : old; }))}})))));
+                }
+                auto ownLines = std::make_unique<GraphGroupEdit<>>(std::vector<GraphGroupEdit<>::IniEdits>{std::move(declared)});
+                ownLines->everyGroup = true;
+                steps.push_back(named("blend", std::move(ownLines)));
+
                 auto* replace = keep(std::make_unique<VGRemapBlendReplace<>>(GraphId(0, "", "blend"), TemplateFixer::resEditConfig(), &S, FROM, TO));
                 replace->row = PAST_256 ? NEWEST_ROW : ROW;
                 replace->influences = static_cast<std::size_t>(table.influences);

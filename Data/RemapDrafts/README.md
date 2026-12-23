@@ -110,4 +110,16 @@ Rough work used for helping with finding out Vertex Group Remaps for different m
   palette lacks -- the skin's Body has no shoulder-helper or chest bones under the kimono -- and each says so in its
   comment. Even one physical bone's two meshes have centroids 1-18 cm apart, so the outfit rows are approximations by
   nature. Not checked in game, so the `About` mark stays.
+- **`MornyeRemapDraft.xlsx` is Mornye <-> MornyePlush** (2026-12-23, WuWa 4.0, the Plush Dream outfit), both directions, in
+  the merged-skeleton space, from `Data/Mod Downloads/WuWa/Mornye/4_0` and `MornyePlush/4_0`. Mornye is 485 vertex groups
+  (385 with vertices), MornyePlush 429 (341); the placeholder rows are 100 and 88. The finder proposed it and it was then
+  **reviewed row by row** against renders of every part -- 66 forward and 58 reverse rows changed, each saying `REVIEWED`
+  in column D with the finder's answer kept in brackets, and `Behaviour:` on the parts the other outfit lacks. The two
+  outfits share one rig, so trunk, arms, hands, skirt, legs, coat, back ribbons, front strap and short hair pair link for
+  link and are the same pairs in both directions. What the review found: finger bones crossed between neighbouring
+  fingers, forearm links crossed, ponytail locks sent to the COAT's back chain (Mornye's many locks a side now follow the
+  skin's one 7-bone chain at their own height), earring ribbons on the coat straps, and the flared sleeve against the
+  rolled cuff matched by distance rather than by side of the arm. Both directions were then posed offline on the other
+  character's live bone matrices, read from the menu frame dumps: no torn edge. Not checked in game, so the `About` mark
+  stays.
 - Not recorded here: the CN skins (Amber, Rosaria, Jean, Mona), whose remaps came from someone else, and Kirara, Raiden and Arlecchino.

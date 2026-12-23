@@ -333,7 +333,7 @@ def makeFixer(parser, toModName, modTypeId):
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
                 {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {NUMBER[c]: list(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.values()) for c in SLOTS}))
+                {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 
         # ---- per source component: its slot's merge and the blend remap after the shared list

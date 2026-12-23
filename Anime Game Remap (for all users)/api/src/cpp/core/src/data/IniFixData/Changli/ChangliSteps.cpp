@@ -13,6 +13,7 @@
 
 #include "AGRemapCore/data/IniFixData/Changli/ChangliSteps.h"
 
+#include <algorithm>
 #include <cctype>
 #include <filesystem>
 #include <sstream>
@@ -587,7 +588,8 @@ namespace AGRemapCore {
                         const std::optional<Version> oldest = Version::parse(S.getSkeletonNumberings(FROM).at(0).version);
                         std::vector<int> vgMap;
                         for (const auto& [from, to] : S.required(&ModType::getVGRemap, "getVGRemap", SOURCE, oldest, oldest, std::optional<std::string>(obj.second), std::optional<std::string>("")).getRemap()) {
-                            vgMap.push_back(static_cast<int>(to));
+                            vgMap.resize(std::max(vgMap.size(), static_cast<std::size_t>(from) + 1));      // the row has no order of its own
+                            vgMap[static_cast<std::size_t>(from)] = static_cast<int>(to);
                         }
                         const VGRemap row = S.required(&ModType::getVGRemap, "getVGRemap", TARGET, numbering, TO, std::optional<std::string>(), std::optional<std::string>());
                         std::string rel = FileService::pathToStr(std::filesystem::relative(FileService::strToPath(own.blendFile), FileService::strToPath(iniFile->getFolder())));

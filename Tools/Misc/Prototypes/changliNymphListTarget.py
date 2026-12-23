@@ -390,7 +390,7 @@ def makeFixer(parser, toModName, modTypeId):
             file = posixpath.join(posixpath.dirname(os.path.relpath(blendFile, iniFile.folder).replace(os.sep, "/")),
                                   TARGET + K.Remap + FRB.WWMINames.OwnMeshBlend + obj[1][len(FRB.WWMINames.SlotPrefix):] + ".buf"),
             makeBytes = lambda blendFile = blendFile, positionFile = positionFile, offset = offset, obj = obj, n = INFLUENCES: FRB.WWMIBlend.componentBlend(
-                blendFile, positionFile, offset, list(S.getVGRemap(SOURCE, FRB.Version.parse(oldest), FRB.Version.parse(oldest), obj[1], "", required = True).remap.values()),
+                blendFile, positionFile, offset, [to for _, to in sorted(S.getVGRemap(SOURCE, FRB.Version.parse(oldest), FRB.Version.parse(oldest), obj[1], "", required = True).remap.items())],
                 S.getVGRemap(TARGET, numbering, TO, required = True), n)[0])
             for obj, (_, _, blendFile, positionFile, offset) in OWN.items() for layout in [FRB.WWMIBlend.layoutOf(blendFile, positionFile)] if layout is not None
             for oldest in [S.getSkeletonNumberings(FROM)[0].version]}, "ownMeshFiles"),
@@ -401,7 +401,7 @@ def makeFixer(parser, toModName, modTypeId):
             FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
                 {NUMBER[c]: [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {NUMBER[c]: list(S.getVGRemap(SOURCE, numbering, numbering, c, "", required = True).remap.values()) for c in SLOTS}))
+                {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, numbering, numbering, c, "", required = True).remap.items())] for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
         FRB.GraphVarApply([], lambda: FRB.CustomShaderBackups(lambda reg: K.Resource + N.getRemapFixName("ShaderBackup" + N.getRegTag(reg), TARGET)), "backups"),
 

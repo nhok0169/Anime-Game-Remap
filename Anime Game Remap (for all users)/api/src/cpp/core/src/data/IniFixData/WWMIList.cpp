@@ -280,6 +280,9 @@ namespace AGRemapCore {
             }
             L::LineRegs at;
             for (const Names::Line& line : n.lines) {
+                if (line.kind == WWMINames::Overlay && !shaderAt.count(line.component) && !S.getTextureRegister(line.component, line.onDraw, FROM).has_value()) {
+                    continue;       // a version at which her draws do not read it, so nothing is drawn with that shader of hers
+                }
                 const std::string reg = line.who == SOURCE
                     ? S.required(&ModType::getTextureRegister, "getTextureRegister", line.component, line.onDraw, shaderAt.count(line.component) ? shaderAt[line.component] : FROM)
                     : T.required(&ModType::getTextureRegister, "getTextureRegister", line.component, line.onDraw, TO);
@@ -827,25 +830,6 @@ namespace AGRemapCore {
                 }
                 return bindings;
             }, "bindings")));
-            //   flatLines: per (component, register its own lines bind a mask at), the flat files they bind there
-            steps.push_back(apply(Apply::of<Rows, L::SourceRegs>({Rows_, "sourceRegs"}, [table, iniFile, masks](const Rows& objRows, const L::SourceRegs& sourceRegs) {
-                L::FlatLines flat;
-                for (const auto& [c, slot] : table.slots) {
-                    for (const auto& [reg, role] : sourceRegs.at(c)) {
-                        if (!masks.count(role) || !StringTools::startsWith(StringTools::toLower(reg), K::TexRegPrefix)) {
-                            continue;
-                        }
-                        auto& found = flat[{c, reg}];
-                        for (const Row* r : C::rowsOf(objRows, ModObj("", c), reg)) {
-                            const std::optional<std::string> path = existing(iniFile, iniFile->resourceNamed(r->value));
-                            if (path.has_value() && TexThumbprint::channelIsConstant(*path, 0)) {
-                                found.insert(stripped(r->value));
-                            }
-                        }
-                    }
-                }
-                return flat;
-            }, "flatLines")));
             //   flatLeft: the flatLeft roles the mod binds a flat file for, which the game draws in place of a stand-in
             steps.push_back(apply(Apply::of<Rows, Rows, L::SourceRegs>({Rows_, This, "sourceRegs"}, [&n, table, iniFile](const Rows& objRows, const Rows& textures, const L::SourceRegs& sourceRegs) {
                 L::PairSet flatLeft;
@@ -1258,11 +1242,14 @@ namespace AGRemapCore {
                     for (const auto& [c, slot] : table.slots) {
                         auto& ranges = lift.drawRanges[n.number.at(c)];
                         for (const std::string& v : draws.at(ModObj("", c))) {
-                            ranges.push_back(*IniParseData::drawRangeOf(v));
+                            if (const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(v)) {
+                                ranges.push_back(*range);
+                            }
                         }
                         auto& map = lift.vgMaps[n.number.at(c)];
                         for (const auto& [from, to] : S.required(&ModType::getVGRemap, "getVGRemap", SOURCE, NUMBERING, NUMBERING, std::optional<std::string>(c), std::optional<std::string>("")).getRemap()) {
-                            map.push_back(static_cast<int>(to));
+                            map.resize(std::max(map.size(), static_cast<std::size_t>(from) + 1));      // the row has no order of its own
+                            map[static_cast<std::size_t>(from)] = static_cast<int>(to);
                         }
                     }
                     inputs.legacy = std::move(lift);
@@ -1298,16 +1285,36 @@ namespace AGRemapCore {
             }
 
             // ---- the shared list parks each buffer it rebinds before rebinding it, and the cleanup list puts them back
+            //      -- and, where a second section draws on one slot in this file, the game's bone data too: that section merges
+            //      its slot's bones from the same draw, and from the merged skeleton the first one left bound it would copy the
+            //      wrong bones over them. Past 256 bones the merge takes only the game's own bone data
             const auto& bypassed = found.found<std::vector<std::string>>("bypassed");
+            const std::vector<std::string> BONE_DATA = !PAST_256 && !(table.sameFile.empty() && table.reroutes.empty())
+                ? std::vector<std::string>{K::WWMIBoneDataCb, K::WWMIExtraBoneDataCb} : std::vector<std::string>{};
+            // each buffer the shared list rebinds -> (register, where it is parked) of what is parked before it
+            std::vector<std::pair<std::string, WWMISections::Bypasses>> parked;
+            for (const std::string& reg : bypassed) {
+                std::vector<std::string> before{reg};
+                if (reg == K::Ib) {
+                    before.insert(before.end(), BONE_DATA.begin(), BONE_DATA.end());
+                }
+                WWMISections::Bypasses& parks = parked.emplace_back(reg, WWMISections::Bypasses{}).second;
+                for (const std::string& r : before) {
+                    parks.emplace_back(r, K::Resource + fixName("Bypass" + upperFirst(IniNamingTools::getRegTag(r))));
+                }
+            }
             steps.push_back(apply(Apply::of<std::vector<std::string>>({"bypassed"}, [](const std::vector<std::string>& b) { return !b.empty(); }, "bypassing")));
             {
                 std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
                 for (const ModObj& obj : SOURCE_OBJS) {
                     std::vector<GraphGroupEdit<>::PartEdit*> partEdits;
-                    for (const std::string& reg : bypassed) {
-                        const std::string park = K::Resource + fixName("Bypass" + upperFirst(StringTools::toLower(reg)));
+                    for (const auto& [reg, before] : parked) {
+                        std::vector<Pair> parks;
+                        for (const auto& [r, resource] : before) {
+                            parks.emplace_back(resource, K::Ref + " " + r);
+                        }
                         auto* anchor = keep(std::make_unique<RegAnchorAdd<>>(std::vector<std::string>{reg},
-                            [park, reg](const std::string&, const std::string&) { return std::optional<std::vector<Pair>>({{park, K::Ref + " " + reg}}); },
+                            [parks](const std::string&, const std::string&) { return std::optional<std::vector<Pair>>(parks); },
                             RegAnchorAdd<>::Placement::Before, nullptr, true, true));
                         partEdits.push_back(keep(std::make_unique<RegPartEdit<>>(anchor, [](const std::string& section) {
                             return StringTools::toLower(section) == StringTools::toLower(WWMINames::OverrideSharedResourcesList); })));
@@ -1329,7 +1336,7 @@ namespace AGRemapCore {
                 auto fixSections = std::make_unique<GraphCreate<>>(GraphId(0, "", "fixSections"), nullptr);
                 fixSections->z3 = z3;
                 fixSections->onlyWith = SOURCE_OBJS;
-                fixSections->sectionsOf = owned([z3, &T, TO, fixName, bypassed, TARGET](std::size_t) {
+                fixSections->sectionsOf = owned([z3, &T, TO, fixName, parked, TARGET](std::size_t) {
                     std::vector<std::unique_ptr<Section>> sections;
                     const auto passes = WWMIFixer::passOverrides(T, TO);
                     for (std::size_t i = 0; i < passes.size(); ++i) {
@@ -1353,8 +1360,8 @@ namespace AGRemapCore {
                         sections.push_back(SectionText(*z3, fixName("ShaderOverridePassPs" + std::to_string(i))).keys({{K::Hash, psTags[i].first}, {K::FilterIndex, psTags[i].second}}).build());
                     }
                     WWMISections::Bypasses bypasses;
-                    for (const std::string& reg : bypassed) {
-                        bypasses.emplace_back(reg, K::Resource + fixName("Bypass" + upperFirst(StringTools::toLower(reg))));
+                    for (const auto& [reg, before] : parked) {
+                        bypasses.insert(bypasses.end(), before.begin(), before.end());
                     }
                     for (auto& section : WWMISections::bypassSections(*z3, bypasses, WWMISections::restoreListName(TARGET))) {
                         sections.push_back(std::move(section));
@@ -1385,10 +1392,9 @@ namespace AGRemapCore {
             //      (and in the game list, which runs where the mod binds only after a draw, the stand-in alone), but nothing
             //      for a role whose flat file the mod leaves to the game -- and a list running them on the passes of the slot
             //      it goes to; a list with no line is none. A pass the target's table says a remap does not draw on
-            //      (`<pass>.draw = none`), or the source's table says the component is not drawn on (her sheer, which has
-            //      no outline: `other.remapDraw = none` on her slot), is told so
+            //      (`<pass>.draw = none`) is told so
             steps.push_back(apply(Apply::of<L::LineRegs, L::Bindings, L::Where, L::PairSet, L::ByComponent>({"lines", "bindings", "drawnWhere", "flatLeft", "late"},
-                    [&n, &run, &S, &T, FROM, TO](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
+                    [&n, &run, &T, TO](const L::LineRegs& lines, const L::Bindings& bindings, const L::Where& drawnWhere, const L::PairSet& flatLeft, const L::ByComponent& late) {
                 L::ListLines listLines;
                 for (const auto& [c, kind] : n.lists) {
                     Rows& out = listLines[{c, kind}];
@@ -1416,8 +1422,7 @@ namespace AGRemapCore {
                             }
                         }
                     }
-                    const std::optional<std::string> NONE("none");
-                    if (kind != "" && kind != "game" && (T.getDrawPass(*lookup(n.slotOf, c), kind + ".draw", TO) == NONE || S.getDrawPass(src, kind + ".remapDraw", FROM) == NONE) && where != nullptr) {
+                    if (kind != "" && kind != "game" && T.getDrawPass(*lookup(n.slotOf, c), kind + ".draw", TO) == std::optional<std::string>("none") && where != nullptr) {
                         out.push_back(Row::conditioned("null", std::nullopt, K::Ib));
                     }
                 }
@@ -1461,7 +1466,7 @@ namespace AGRemapCore {
                     std::vector<std::unique_ptr<Section>> sections;
                     for (std::size_t i = 0; i < table.hiddenMeshes.size(); ++i) {
                         sections.push_back(SectionText(*z3, fixName(K::TextureOverride + TARGET + "HiddenMesh" + std::to_string(i)))
-                            .prefix("; a mesh of " + TARGET + "'s own outfit the mod replaces: skipped").key(K::Hash, T.hashes->get({TARGET, table.hiddenMeshes[i]}, TO, false).value_or(""))
+                            .prefix("; a mesh of " + TARGET + "'s own outfit the mod replaces: skipped").key(K::Hash, *T.hashes->get({TARGET, table.hiddenMeshes[i]}, TO, true))
                             .open(K::WWMIModEnabled).key(K::Handling, K::Skip).close().build());
                     }
                     return sections;
@@ -1538,11 +1543,12 @@ namespace AGRemapCore {
             //      list (`overlayRoles`) -- and as it was on the slot's other passes. The target slot's own cull state is kept.
             //      Every register a CustomShader assigns is saved before it runs and put back after (a later draw reads it)
             {
-                const auto drawId = [](const std::string& value) {
+                const auto drawId = [](const std::string& value) {      // a draw's value, spelled as a section name can be
                     std::string id;
                     bool gap = false;
-                    for (const unsigned char ch : stripped(value)) {
-                        if (!std::isdigit(ch)) {
+                    for (unsigned char ch : stripped(value)) {
+                        ch = ch == '-' ? 'm' : ch;
+                        if (ch >= 128 || (!std::isalnum(ch) && ch != '_')) {
                             gap = true;
                             continue;
                         }
@@ -1651,20 +1657,26 @@ namespace AGRemapCore {
                 std::map<std::string, std::map<std::string, std::vector<std::uint32_t>>> buffersOf;      // her game shader -> register -> words
                 for (const auto& [c, passes] : ownPasses) {
                     for (const std::string& pass : passes) {
-                        if (const std::optional<std::string> game = gameShader(c, pass)) {
-                            buffersOf[*game] = S.getGameShaderBuffers(*game, FROM);
-                        }
+                        const std::string game = *gameShader(c, pass);
+                        buffersOf[game] = S.getGameShaderBuffers(game, FROM);
                     }
                     if (lookup(table.overlayRoles, c) != nullptr) {
                         run.guardOf[{c, WWMINames::Overlay}] = std::nullopt;
                     }
                 }
+                // the draws replaced, by component, wherever they are written: a list the component's section calls has them too
+                const auto ownDrawn = std::make_shared<std::map<std::string, std::vector<std::string>>>();
                 std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
                 for (const auto& [c, passes] : ownPasses) {
                     edits.push_back({ModObj("", c), {reg(std::make_unique<RegAnchorAdd<>>(std::vector<std::string>{K::DrawIndexed},
-                        [c = c, listName](const std::string&, const std::string& value) -> std::optional<std::vector<Pair>> {
-                            if (StringTools::toLower(stripped(value)) == "auto") {
+                        [c = c, listName, ownDrawn](const std::string&, const std::string& v) -> std::optional<std::vector<Pair>> {
+                            const std::string value = stripped(v);
+                            if (StringTools::toLower(value) == "auto") {
                                 return std::nullopt;
+                            }
+                            std::vector<std::string>& drawn = (*ownDrawn)[c];
+                            if (std::none_of(drawn.begin(), drawn.end(), [&](const std::string& v) { return listName(c, v) == listName(c, value); })) {
+                                drawn.push_back(value);
                             }
                             return std::vector<Pair>{{K::Run, listName(c, value)}};
                         }, RegAnchorAdd<>::Placement::Replace))}});
@@ -1675,59 +1687,39 @@ namespace AGRemapCore {
                 auto ownSections = std::make_unique<GraphCreate<>>(GraphId(0, "", "ownShader"), nullptr);
                 ownSections->z3 = z3;
                 ownSections->onlyWith = SOURCE_OBJS;
-                ownSections->sectionsOf = owned([z3, &S, FROM, &n, &table, &found, ownPasses, listName, shaderName, gameShader, shaderFile, bufferName,
+                ownSections->sectionsOf = owned([z3, &S, FROM, &n, &table, ownDrawn, ownPasses, listName, shaderName, gameShader, shaderFile, bufferName,
                                                  backupName, buffersOf, guardOf, movesOf, MOVE](std::size_t) {
                     std::vector<std::unique_ptr<Section>> sections;
-                    const L::Draws& draws = found.found<L::Draws>("draws");
-                    std::set<std::string> made;
                     bool moved = false;
                     CustomShaderBackups backups(backupName);
                     for (const auto& [c, passes] : ownPasses) {
-                        const auto drawn = draws.find(ModObj("", c));
-                        if (drawn == draws.end()) {
-                            continue;
-                        }
                         const std::string& slot = *lookup(table.slots, c);
-                        for (const std::string& v : drawn->second) {
-                            const std::string value = stripped(v);
-                            const std::string list = listName(c, value);
-                            if (StringTools::toLower(value) == "auto" || !made.insert(list).second) {
-                                continue;
-                            }
-                            SectionText text(*z3, list);
+                        for (const std::string& value : (*ownDrawn)[c]) {
+                            SectionText text(*z3, listName(c, value));
                             std::vector<std::unique_ptr<Section>> shaders;
                             bool first = true;
                             for (const std::string& pass : passes) {
                                 const std::string shader = shaderName(c, pass, value);
+                                const std::string game = *gameShader(c, pass);
                                 std::vector<Pair> runs = {{K::Run, shader}};
-                                std::vector<Pair> lines;
+                                std::vector<Pair> lines = {{K::Ps, shaderFile(game)}};
                                 std::vector<Pair> assigned;
-                                if (const std::optional<std::string> game = gameShader(c, pass)) {
-                                    lines.emplace_back(K::Ps, shaderFile(*game));
-                                    for (const auto& [reg, words] : buffersOf.at(*game)) {
-                                        lines.emplace_back(reg, bufferName(*game, reg));
-                                        assigned.emplace_back(reg, "");
+                                for (const auto& [reg, words] : buffersOf.at(game)) {
+                                    lines.emplace_back(reg, bufferName(game, reg));
+                                    assigned.emplace_back(reg, "");
+                                }
+                                for (const Pair& move : movesOf(c, slot, game)) {
+                                    lines.push_back(move);
+                                    if (move.first == MOVE) {
+                                        moved = true;
+                                    } else {
+                                        assigned.emplace_back(move.first, "");
                                     }
-                                    for (const Pair& move : movesOf(c, slot, *game)) {
-                                        lines.push_back(move);
-                                        if (move.first == MOVE) {
-                                            moved = true;
-                                        } else {
-                                            assigned.emplace_back(move.first, "");
-                                        }
-                                    }
-                                    if (lookup(table.overlayRoles, c) != nullptr) {
-                                        lines.emplace_back(K::Run, n.listName.at({c, WWMINames::Overlay}));
-                                        for (const std::string& role : *lookup(table.overlayRoles, c)) {
-                                            for (const auto& line : n.lines) {
-                                                if (line.section == c && line.kind == WWMINames::Overlay && line.role == role) {
-                                                    // the overlay list binds it at her register for the role
-                                                    if (const std::optional<std::string> at = S.getTextureRegister(c, role, FROM)) {
-                                                        assigned.emplace_back(*at, "");
-                                                    }
-                                                }
-                                            }
-                                        }
+                                }
+                                if (const auto* overlay = lookup(table.overlayRoles, c)) {      // each bound at her register for the role
+                                    lines.emplace_back(K::Run, n.listName.at({c, WWMINames::Overlay}));
+                                    for (const std::string& role : *overlay) {
+                                        assigned.emplace_back(S.required(&ModType::getTextureRegister, "getTextureRegister", c, role, FROM), "");
                                     }
                                 }
                                 if (!assigned.empty()) {
@@ -1783,6 +1775,7 @@ namespace AGRemapCore {
                             }
                         }
                     }
+                    run.fixGraphs.push_back(OWN);
                     run.fixGraphs.push_back(BUFFERS);
                     auto* buffers = keep(std::make_unique<FileAddCreate<>>(BUFFERS, std::move(files), TemplateFixer::resEditConfig()));
                     auto bufferCollect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"ownShaderBuffer", buffers}});

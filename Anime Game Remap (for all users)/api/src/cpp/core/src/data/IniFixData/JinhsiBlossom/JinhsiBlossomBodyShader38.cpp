@@ -84,6 +84,15 @@ cbuffer cb0 : register(b0)
 Texture1D<float4> IniParams : register(t120);
 
 
+Texture2D<float4> t50 : register(t50);
+Texture2D<float4> t51 : register(t51);
+Texture2D<float4> t60 : register(t60);
+Texture2D<float4> t61 : register(t61);
+Texture2D<float4> t62 : register(t62);
+Texture2D<float4> t63 : register(t63);
+Texture2D<float4> t64 : register(t64);
+Texture2D<float4> t65 : register(t65);
+
 void main(
   linear centroid float4 v0 : TEXCOORD10,
   linear centroid float4 v1 : TEXCOORD11,
@@ -104,6 +113,21 @@ void main(
   out float4 o5 : SV_Target5,
   out float4 o6 : SV_Target6)
 {
+  // ---- RabbitFX's routing (see wwmiShaderData.py --rabbitfx) ----
+  float4 rfxF = IniParams.Load(int2(187, 0));
+  int4 rfxT = (int4)rfxF;
+  bool rfxMany = 1.0 < dot(rfxF.xyz, 1);
+  uint rfxW, rfxH;
+  t60.GetDimensions(rfxW, rfxH); bool rfxB60 = (rfxW + rfxH) != 0;
+  t61.GetDimensions(rfxW, rfxH); bool rfxB61 = (rfxW + rfxH) != 0;
+  t62.GetDimensions(rfxW, rfxH); bool rfxB62 = (rfxW + rfxH) != 0;
+  t63.GetDimensions(rfxW, rfxH); bool rfxB63 = (rfxW + rfxH) != 0;
+  t64.GetDimensions(rfxW, rfxH); bool rfxB64 = (rfxW + rfxH) != 0;
+  t65.GetDimensions(rfxW, rfxH); bool rfxB65 = (rfxW + rfxH) != 0;
+  int rfxS_t0 = rfxT.x ? (rfxMany ? (rfxB62 ? 62 : 0) : (rfxB60 ? 60 : 0)) : (rfxB61 ? 61 : 0);
+  int rfxS_t1 = rfxT.y ? (rfxB60 ? 60 : 0) : (rfxB61 ? 61 : 0);
+  int rfxS_t2 = rfxT.z ? (rfxB60 ? 60 : 0) : (rfxT.w ? (rfxB61 ? 61 : 0) : 0);
+
   float4 r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15;
   uint4 bitmask, uiDest;
   float4 fDest;
@@ -120,7 +144,7 @@ void main(
   r0.w = dot(-r1.xyz, -r1.xyz);
   r0.w = rsqrt(r0.w);
   r3.xyz = -r1.xyz * r0.www;
-  r4.xyzw = t0.SampleBias(s1_s, v2.xy, cb0[149].y).xyzw;
+  r4.xyzw = (rfxS_t0 == 60 ? t60.SampleBias(s1_s, v2.xy, cb0[149].y) : (rfxS_t0 == 61 ? t61.SampleBias(s1_s, v2.xy, cb0[149].y) : (rfxS_t0 == 62 ? t62.SampleBias(s1_s, v2.xy, cb0[149].y) : t0.SampleBias(s1_s, v2.xy, cb0[149].y)))).xyzw;
   r4.xy = r4.xy * float2(2,2) + float2(-1,-1);
   r4.xy = cb4[67].zz * r4.xy;
   r0.xyz = r4.yyy * r0.xyz;
@@ -132,7 +156,7 @@ void main(
   r1.w = dot(r0.xyz, r0.xyz);
   r1.w = rsqrt(r1.w);
   r5.xyz = r1.www * r0.xyz;
-  r4.xy = t1.SampleLevel(s2_s, v2.xy, cb0[149].y).xy;
+  r4.xy = (rfxS_t1 == 60 ? t60.SampleLevel(s2_s, v2.xy, cb0[149].y) : (rfxS_t1 == 61 ? t61.SampleLevel(s2_s, v2.xy, cb0[149].y) : t1.SampleLevel(s2_s, v2.xy, cb0[149].y))).xy;
   r6.xyzw = cmp(r4.xxxx >= float4(0.0500000007,0.300000012,0.5,0.899999976));
   r6.xyzw = r6.xyzw ? float4(1,1,1,1) : 0;
   r7.xyzw = cmp(float4(0.0500000007,0.300000012,0.5,0.899999976) >= r4.xxxx);
@@ -150,7 +174,7 @@ void main(
   r4.x = cb4[68].z * r5.w + r4.x;
   r6.xyw = float3(-1,-1,-1) + cb4[8].xyz;
   r6.xyw = r4.xxx * r6.xyw + float3(1,1,1);
-  r7.xyzw = t2.SampleBias(s3_s, v2.xy, cb0[149].y).xyzw;
+  r7.xyzw = (rfxS_t2 == 60 ? t60.SampleBias(s3_s, v2.xy, cb0[149].y) : (rfxS_t2 == 61 ? t61.SampleBias(s3_s, v2.xy, cb0[149].y) : (rfxS_t2 == 63 ? t63.SampleBias(s3_s, v2.xy, cb0[149].y) : t2.SampleBias(s3_s, v2.xy, cb0[149].y)))).xyzw;
   r7.xyz = cb4[10].xyz * r7.xyz;
   r8.xyz = r7.xyz * r6.xyw;
   r5.w = cb4[68].w * r4.z;
@@ -385,7 +409,8 @@ void main(
   r3.w = r4.z * r3.w;
   r14.xyz = r10.www * r8.xyz;
   r14.xyz = cb4[12].xyz * r14.xyz;
-  r13.xyz = r3.www * r13.xyz + r14.xyz;
+  r13.xyz = r3.www *)hlsl";
+        shader.ps += R"hlsl( r13.xyz + r14.xyz;
   r13.xyz = v7.yyy * cb4[47].xyz + r13.xyz;
   r14.xyz = cb4[48].xyz + -r13.xyz;
   r14.xyz = cb4[89].zzz * r14.xyz + r13.xyz;
@@ -433,8 +458,7 @@ void main(
   r0.w = 0.5 + r0.w;
   r6.x = saturate(r0.w + -r1.w);
   r0.w = 0.100000001 + -cb4[92].x;
-  r6.y = r4.x * r0.w + cb)hlsl";
-        shader.ps += R"hlsl(4[92].x;
+  r6.y = r4.x * r0.w + cb4[92].x;
   r6.xyw = t5.SampleBias(s5_s, r6.xy, cb0[149].y).xyz;
   r0.w = cmp(cb3[1].w >= 0.0500000007);
   r0.w = r0.w ? 1.000000 : 0;
@@ -615,6 +639,39 @@ void main(
   o5.xyzw = v9.zzzz;
   o6.xyw = r2.xyz;
   o6.z = 0;
+  // ---- RabbitFX's glow (CommandList\RabbitFX\Run), see wwmiShaderData.py --rabbitfx ----
+  {
+    float4 rfxIni = IniParams.Load(int2(172, 0));
+    if (rfxIni.y != 0) {
+      uint rfxGW, rfxGH;
+      t51.GetDimensions(rfxGW, rfxGH);
+      if (rfxGW + rfxGH != 0) {
+        float4 rfxMask = t51.Load(int3((int2)(float2(rfxGW, rfxGH) * frac(v2.xy)), 0), int2(1, 1));
+        if (rfxMask.w == 0) rfxMask = t51.Sample(s0_s, v2.xy);
+        if (rfxMask.w < 1.0) discard;
+      }
+      t50.GetDimensions(rfxGW, rfxGH);
+      if (rfxGW + rfxGH != 0) {
+        float4 rfxC = t50.Load(int3((int2)(float2(rfxGW, rfxGH) * frac(v2.xy)), 0), int2(1, 1));
+        if (rfxC.w == 0) rfxC = t50.Sample(s0_s, v2.xy);
+        float4 rfxShift = IniParams.Load(int2(217, 0));
+        if (rfxC.w != 0) {
+          float4 p = (rfxC.y < rfxC.z) ? float4(rfxC.z, rfxC.y, -1.0, 0.666667) : float4(rfxC.y, rfxC.z, 0.0, -0.333333);
+          float4 q = (rfxC.x < p.x) ? float4(p.x, p.y, p.w, rfxC.x) : float4(rfxC.x, p.y, p.z, p.x);
+          float chroma = q.x - min(q.y, q.w);
+          float hue = q.z + (q.w - q.y) / (chroma * 6.0);
+          float shifted = rfxShift.x + abs(hue);
+          shifted = (shifted >= -shifted) ? frac(abs(shifted)) : -frac(abs(shifted));
+          float3 rgb = saturate(abs(frac(shifted + float3(1.0, 0.666667, 0.333333)) * 6.0 - 3.0) - 1.0) - 1.0;
+          float value = max(q.x + rfxShift.z, 0.0);
+          float sat = max(chroma / q.x + rfxShift.y, 0.0);
+          float3 colour = (sat * rgb + 1.0) * value;
+          o3.xyz = colour;
+          o0.xyz = colour * rfxC.w * rfxShift.w;
+        }
+      }
+    }
+  }
   return;
 }
 )hlsl";

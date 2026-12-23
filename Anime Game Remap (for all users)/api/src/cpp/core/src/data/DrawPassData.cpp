@@ -452,12 +452,14 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main"}, "900d344b25860cbd"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.ps"}, "51423b6981cf967e"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.tags"}, "3381.511"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.psTag"}, "3381.5112"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other"}, "099489fc7a743808,1103e04cd33fc4bf"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other.ps"}, "9b4b2d7158e99785"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other.tags"}, "3381.73,3381.731"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main"}, "efb5cf2898511e80"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.ps"}, "a5d7d88d714f5ee3"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.tags"}, "3381.761"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.psTag"}, "3381.7612"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other"}, "099489fc7a743808,1103e04cd33fc4bf"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other.ps"}, "9b4b2d7158e99785"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other.tags"}, "3381.73,3381.731"},
@@ -473,14 +475,9 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main"}, "900d344b25860cbd"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.ps"}, "f8013af64434cee3"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.tags"}, "3381.511"},
-        // her sheer skirt is drawn by her own see-through shader: through Jinhsi's opaque skirt shader it drew nothing at all
-        // (reverse in-game audit epoch 1, 2026-12-20: her legs bare from the hip on four mods)
+        // her sheer skirt is drawn by her own see-through shader: Jinhsi's opaque skirt shader draws nothing of it
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.gameShader"}, "JinhsiBlossomSheer"},
-        // ...and, having no outline pass of her own, it is not drawn on Jinhsi's: through her outline shader it drew navy
-        // rectangles beside the ring and navy shards on the skirt (reverse in-game audit epoch 4, 2026-12-21; probe R16)
-        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "other.remapDraw"}, "none"},
-        // ...and her dress and body by hers too: through Jinhsi's skirt and body shaders her garter drew silver-lavender
-        // and a lavender cast lay over her sleeves (reverse in-game audit epoch 2, 2026-12-20; probe R4: hers match)
+        // ...and her dress and body by hers too: Jinhsi's shaders lay a lavender cast over her garter and sleeves
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.gameShader"}, "JinhsiBlossomDress"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.gameShader"}, "JinhsiBlossomBody"},
         // what a character's own draws bind at ps-t0..t3 (DRAW_BINDINGS: read off her frame dumps)
@@ -880,8 +877,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.ps"}, "5d363490c1cca062"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.tags"}, "3381.91"},
         // her hair and bangs are shaded by her own hair shaders too: the skin's hair shader has no input for her hair's
-        // normal map and drew her hair paler, and pink / white in the overworld (in-game probe round 8, 2026-12-19: hair
-        // saturation and lightness back to the original's on four mods)
+        // normal map and draws her hair paler
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main.gameShader"}, "JinhsiBangs"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main2.gameShader"}, "JinhsiBangs2"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.gameShader"}, "JinhsiHair"},
@@ -904,15 +900,13 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "other.ps"}, "9b4b2d7158e99785"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "other.tags"}, "3381.731"},
         // drawn on another character, her body and skirt are shaded by her own game shader (its GameShaders row): the
-        // target's shader shades her textures with its own material (in-game probe rounds 5-6, 2026-12-19: Jinhsi16's dress
-        // and Jinhsi5's tights back to the original)
+        // target's shader shades her textures with its own material
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "main.gameShader"}, "JinhsiBody"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main"}, "900d344b25860cbd"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.ps"}, "ea94eea95757453f"},
         // her body's and skirt's main pixel shaders get a tag each (`ps == <tag>`): near the camera the game swaps them for
         // dithered ones to fade her out, and a pass drawn with another character's own shader must leave those draws to the
-        // game, or that part stays solid (the fade dumps FadeJinhsi{Normal,Near}, 2026-12-20: 353240a0 -> 62616073,
-        // ea94eea9 -> 0741ab25 / 066e0022; no constant buffer value moves)
+        // game, or that part stays solid. The skin's dress and body have one each for the same reason
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "main.psTag"}, "3381.7611"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.psTag"}, "3381.5111"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.tags"}, "3381.511"},
@@ -1282,10 +1276,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "component7", "main.tags"}, "3381.511"},
         // Jinhsi
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main"}, "eab843cc0de7396a"},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main.ps"}, "8f3cfb56122868bd"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main.ps"}, "8a2eb9f3afac52ec"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main.tags"}, "3381.91"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main2"}, "eab843cc0de7396a"},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main2.ps"}, "8a2eb9f3afac52ec"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main2.ps"}, "8f3cfb56122868bd"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main2.tags"}, "3381.91"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "other2"}, "217f3b35123be297"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "other2.ps"}, "d916c061b6be4b23"},
@@ -1367,6 +1361,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main"}, "900d344b25860cbd"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.ps"}, "bc4b7d34c640f989"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.tags"}, "3381.511"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "main.psTag"}, "3381.5112"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other"}, "099489fc7a743808,1103e04cd33fc4bf"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other.ps"}, "9b4b2d7158e99785"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component3", "other.tags"}, "3381.73,3381.731"},
@@ -1374,6 +1369,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main"}, "76a30b95d1edcc16"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.ps"}, "7a80af2c6c9dc341"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.tags"}, "3381.761"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "main.psTag"}, "3381.7612"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other"}, "099489fc7a743808,1103e04cd33fc4bf"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other.ps"}, "9b4b2d7158e99785"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "other.tags"}, "3381.73,3381.731"},
@@ -1391,7 +1387,6 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.ps"}, "b49f625c7722745f"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.tags"}, "3381.511"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "main.gameShader"}, "JinhsiBlossomSheer"},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component7", "other.remapDraw"}, "none"},
         // ===== END KEPT BY HAND: Wuthering Waves 4.0 =====
         // ===== KEPT BY HAND: Zenless Zone Zero =====
         // A ZZZ component draws its slots as ZZMI's objects (BodyA, HairB, ...), each in a main pass and an outline pass:

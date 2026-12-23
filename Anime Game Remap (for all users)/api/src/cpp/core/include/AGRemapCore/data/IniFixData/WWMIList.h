@@ -213,7 +213,7 @@ namespace AGRemapCore {
 
             /**
              * @brief What a step of the fixer list is built from: the run, the tables, the names, the parser's decisions
-             * and the fixer's registries a pair's #Own::fixerSetup may change
+             * and the fixer's registries a pair's #Own::fixer may change
              */
             struct FixerRun {
                 IniFile* iniFile = nullptr;
@@ -271,12 +271,6 @@ namespace AGRemapCore {
                 std::vector<std::pair<GraphId, std::vector<GraphId>>> moreRemaps;   //!< further slot remap entries
             };
 
-            /**
-             * @brief
-             @rst
-             A pair's own steps, each inserted at one named place of the shared list -- empty, none
-             @endrst
-             */
             /**
              * @brief A pair's own fixer steps, each inserted at one named place of the shared list -- empty, none
              */

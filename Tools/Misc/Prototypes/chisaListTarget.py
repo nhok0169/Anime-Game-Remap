@@ -282,7 +282,7 @@ def makeFixer(parser, toModName, modTypeId):
             FRB.WWMIBlend.RemapFiles("", "", ""),
             None if merged or not iniFile.resourcePath(K.WWMIIndexBuffer) else FRB.WWMIBlend.LegacyLift(iniFile.resourcePath(K.WWMIIndexBuffer),
                 {FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix): [FRB.IniParseData.drawRangeOf(v) for v in draws[("", c)]] for c in SLOTS},
-                {FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix): list(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.values())
+                {FRB.WWMIParser.slotWithPrefix(("", c), FRB.WWMINames.SlotPrefix): [to for _, to in sorted(S.getVGRemap(SOURCE, FROM, FROM, c, "", required = True).remap.items())]
                  for c in SLOTS}))
             if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
 

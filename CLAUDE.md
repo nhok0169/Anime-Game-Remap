@@ -1628,6 +1628,13 @@ five normal maps. **After an update, diff the shaders, the registers AND the buf
 source's own card in one sheet**: the brown hair had been passed as right on its own. See
 [Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "WUTHERING WAVES 4.0".
 
+**MANY SMALL FAULTS ON ONE PART CAN BE ONE CORRUPTED BONE WINDOW (Jinhsi <-> JinhsiBlossom, 2026-12-22).** Two remapped sections on
+one draw share the game's bone buffers: the first left the merged skeleton bound, so the second's merge wrote the bangs' bones over the
+skirt's. Five epochs reported it as missing ribbons, navy shards, a pink block and folds, and vertex group rows were tuned
+against it. `WWMIList` parks and restores those buffers now. Compare each slot's bone window with every slot's own bones, and once
+a root cause is fixed, re-test every earlier fix made for its symptoms. See
+[Creating Remaps](AI%20Agent%20Help/CreatingRemaps/CLAUDE.md)'s "TWO SECTIONS ON ONE DRAW SHARE THE GAME'S BONE BUFFER".
+
 **WUTHERING WAVES 3.8 (2026-11-11) MOVED NO MODEL AND BROKE EVERY REMAP'S TEXTURES: IT REHASHED THE SHADERS (2026-11-12).**
 Every pass shader of the eight characters has a new hash, so every `if vs == <tag>` gate a fix writes matched nothing; and
 six characters' material shaders gained one texture (`99527ecc`), which moved every register after it one on. The fix is

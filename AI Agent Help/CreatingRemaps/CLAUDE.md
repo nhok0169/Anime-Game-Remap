@@ -1501,6 +1501,34 @@ The deleted `<Char>Skeleton.cpp` and `<Char>Thumbprints.cpp` are in git history.
 
 <br>
 
+## TWO SECTIONS ON ONE DRAW SHARE THE GAME'S BONE BUFFER: PUT IT BACK (Jinhsi, 2026-12-22)
+
+JinhsiBlossom -> Jinhsi draws two components (her dress and her sheer skirt) as two sections of ONE draw of Jinhsi's
+(`sameFile`). The first binds the merged skeleton over `vs-cb4` / `vs-cb3`, and nothing put the game's buffers back; the
+second section's merge then read the MERGED skeleton as the draw's own bones and wrote bones 0-48 (the bangs) over the skirt's
+153-201. It took five epochs to find, because it looked like many small faults: missing ribbons, a pink block at the back
+hip, navy shards, flying panels, folds. What to take from it:
+
+- **`WWMIList`'s bypass step parks and restores the bone buffers** wherever a target under 257 bones has a second section on a draw
+  (`sameFile`, or a reroute). Past 256 bones the merge only takes a buffer carrying the game's marker, so it cannot happen.
+- **Prove a skeleton by comparing bone WINDOWS, not by looking at the picture**: dump the constants, and compare each slot's
+  window of the merged skeleton with that slot's own bones -- and with every OTHER slot's. A window equal to another slot's is
+  this bug. "The skeleton matches" was once reported from the first section's draw alone.
+- **A fault that moves when you change a vertex group row is not proof the row was wrong.** Three rounds of rows were
+  judged on corrupted bones. After a root cause is fixed, re-test every earlier fix made for its symptoms, old against new, on one
+  key: here the rows were still the better ones, and a rule that kept the sheer skirt off the outline pass (`remapDraw`)
+  was no longer needed and went.
+
+**The same pair: a mask code can mean another thing to the other shader.** Her brows and lashes came out lilac. Both face masks keep a
+part code in green, but Jinhsi's shader reads green as how much of the colour ramp to mix in, and the skin's code for
+brows and lashes is 128. Writing 0 there (`MaterialCodes`' `faceMask.line`) matched the original without a shader. Read what the target's
+shader DOES with each channel, and tally the codes under the faulty part, before capturing a shader.
+
+**A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
+buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
+
+<br>
+
 ## A GAME UPDATE THAT REHASHES SHADERS: WUTHERING WAVES 3.8 (2026-11-12)
 
 The 2026-11-11 maintenance moved no model and no texture of the eight WuWa characters (`vb0`, `ib` and texture hashes are
@@ -2048,8 +2076,10 @@ somebody else's turn ([Game View](../GameView/CLAUDE.md)'s "YOU SHARE THE MACHIN
 - **Plan epochs in wall-clock time with the queue in mind** (`task list`): with one other agent waiting, the same epoch
   takes about twice as long. That is another reason to batch fixes, and to run the checks that need no game first.
 
-These rules come from how the scheduler works and from earlier epochs. No epoch has been run through it yet, so
-correct this section after the first one.
+- **After every load, park or `reload`, send ONE screenshot and look at it before any other input.** The first epoch run through
+  the scheduler (Jinhsi's reverse epoch 5) ended in an "Application Hang Detected" dialog that came up while a mod loaded,
+  with the next inputs already chained behind the reload.
+- **A turn lapses after 3 idle minutes, so prepare probes before `task acquire`** and read the pictures after `task done`.
 
 <br>
 

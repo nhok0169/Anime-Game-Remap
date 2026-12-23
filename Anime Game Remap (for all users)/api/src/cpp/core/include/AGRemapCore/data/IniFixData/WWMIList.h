@@ -36,6 +36,7 @@
 
 namespace AGRemapCore {
     class IniFile;
+    class TextureFile;
     class TemplateParser;
     class TemplateFixer;
     class Z3Context;
@@ -124,6 +125,20 @@ namespace AGRemapCore {
                 bool gameMap = false;       //!< whether her game code map stands in for a mod without one
             };
 
+            struct FixerRun;
+
+            /**
+             * @brief An edit of one of her textures, wherever a list or a line of the mod's binds it
+             */
+            struct TexEdit {
+                std::string name;           //!< the edit's name, in its resource and its file: a file two roles share is edited once for each
+
+                /**
+                 * @brief The edit's filter, built from the run's tables
+                 */
+                std::function<std::function<void(TextureFile&)>(const FixerRun&)> filter;
+            };
+
             template <typename V>
             using Ordered = std::vector<std::pair<std::string, V>>;      //!< a table keyed in its written order
 
@@ -147,6 +162,9 @@ namespace AGRemapCore {
                 int influences = 0;                     //!< the target's blend width (0: the mod's own) -- no table yet
                 std::map<long long, std::vector<long long>> anchorChains;   //!< source bones whose chain is pinned to its root
                 bool currentPoseInCb3Only = false;      //!< the target's draws read the current pose only from cb3 -- no table yet
+                bool extraPoseWhereMarked = false;      //!< the target has a see-through pass whose ``vs-cb3`` is its camera: a pose is bound there only over one (:cpp:member:`WWMISections::Skeleton::extraPoseWhereMarked`) -- no table yet
+                Ordered<TexEdit> texEdits;              //!< her texture edits, by role
+                bool shapeKeysReordered = false;        //!< her shape keys are written in the target's order (``ShapeKeyRemaps``): the game drives them by slot
                 std::vector<std::string> hiddenMeshes;   //!< the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled
                 std::map<std::string, std::string> targetLabels;   //!< each target slot's name in a hide section's comment
             };
@@ -233,6 +251,11 @@ namespace AGRemapCore {
                 const T& found(const std::string& name) const;
 
                 /**
+                 * @brief The list after which the own lists of component 'c''s section run
+                 */
+                const std::string& afterSharedList(const std::string& c) const;
+
+                /**
                  * @brief 'step', owned by the fixer, named 'name'
                  */
                 Step* named(const std::string& name, std::unique_ptr<Step> step);
@@ -253,6 +276,7 @@ namespace AGRemapCore {
                 std::string blendFile;
                 std::string meshFolder;
                 std::string afterShared;                            //!< the list after which a section's own lists run
+                std::map<std::string, std::string> afterSharedOf;   //!< ...of a component whose blend remap has a table of its own
                 std::map<int, std::string> mergeList;               //!< each target slot's merge list, by its number
                 std::map<std::string, std::map<std::string, std::string>> move;   //!< a mod line's register -> the target's
 

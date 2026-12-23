@@ -30,6 +30,8 @@
 #include "AGRemapCore/data/IniFixData/Changli/ChangliList.h"
 #include "AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h"
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h"
+#include "AGRemapCore/data/IniFixData/Mornye/MornyeList.h"
+#include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h"
 
 
@@ -177,9 +179,9 @@ namespace AGRemapCore {
                 {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, JinhsiList::parser()},
                 {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, JinhsiBlossomList::parser()},
 
-                // ===== Mornye and MornyePlush (2026-12-23), STUBS =====
-                {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye)}, IniParseBuilderFuncs::wwmiStub()},
-                {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush)}, IniParseBuilderFuncs::wwmiStub()},
+                // ===== Mornye and MornyePlush (2026-12-23) =====
+                {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye)}, MornyeList::parser()},
+                {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush)}, MornyePlushList::parser()},
 
                 // ===== Bennett (2026-09-15) =====
                 // Two drawn objects, where every character above has three or four, and a

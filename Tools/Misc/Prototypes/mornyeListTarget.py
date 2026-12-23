@@ -122,7 +122,7 @@ TEXCOORD = K.Resource + N.getRemapFixName("TexcoordNoNaN", TARGET)
 SHAPE_KEYS = [("ShapeKeyVertexId", "DXGI_FORMAT_R32_UINT", "4", "vertexIds", K.WWMIShapeKeyVertexIdReg),
               ("ShapeKeyVertexOffset", "DXGI_FORMAT_R16_FLOAT", "2", "vertexOffsets", K.WWMIShapeKeyVertexOffsetReg),
               ("ShapeKeyOffset", "DXGI_FORMAT_R32G32B32A32_UINT", "16", "offsets", K.WWMIShapeKeyOffsetReg)]
-FILE_GRAPHS = [(0, "", "texcoordFile"), (0, "", "shapeKeyFiles"), *[(0, "", "texEdit" + role) for role in EDITS]]
+FILE_GRAPHS = [(0, "", "texcoordFile")]
 
 
 def usableFile(iniFile, resource):
@@ -387,9 +387,9 @@ def makeFixer(parser, toModName, modTypeId):
     backupName = lambda reg: K.Resource + N.getRemapFixName("Own" + FRB.WWMINames.ShaderBackup + N.getRegTag(reg), TARGET)
     OWN_MOVE = K.Resource + N.getRemapFixName("OwnShaderMove", TARGET)
     # the graphs the remap writes into every file, and those a game texture may be bound in
-    FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "created", role) for role in CREATED], *[(0, "list" + kind, c) for c, kind in LISTS],
-                  *[(0, "download", role) for role in HASH], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
-                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else [])]
+    FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
+                  *[(0, "download", role) for role in HASH], *[(0, "created", role) for role in CREATED], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
+                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else []), *[(0, "", "texEdit" + role) for role in EDITS], (0, "", "shapeKeyFiles")]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = W.removedLines()
 
@@ -572,7 +572,7 @@ def makeFixer(parser, toModName, modTypeId):
             *WS.bypassSections(z3, [park for parks in PARKED.values() for park in parks],
                                WS.restoreListName(TARGET))])),
         named("skeleton", FRB.GraphCreate((0, "", "skeleton"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group:
-              WS.skeletonSections(z3, SKELETON))),
+              WS.skeletonSections(z3, SKELETON, not found["merged"]))),
         named("blendRemap", FRB.GraphCreate((0, "", "blendRemap"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group:
               WS.blendRemapSections(z3, BLEND_REMAP))),
 
@@ -694,7 +694,7 @@ def makeFixer(parser, toModName, modTypeId):
                   comment = "; nothing of the mod is drawn through " + TARGET + "'s " + TARGET_LABELS[slot] + " slot: the skin's own geometry is skipped and its bones still merged",
                   vb0Hash = T.hashes.get([TARGET, K.Vb0], TO), indexOffset = str(T.indices.get([TARGET, "", slot], TO)), indexCount = str(T.indexCounts.get([TARGET, "", slot], TO)),
                   vgOffset = str(T.vgOffsets.get([TARGET, "", slot], TO)), vgCount = str(T.vgCounts.get([TARGET, "", slot], TO)), slot = str(n),
-                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n),
+                  legacyMergeList = "" if found["merged"] else WS.mergeListName(SKELETON, n), gameBones = WS.gameBones(SKELETON),
                   mergeWindowList = N.getRemapFixName(FRB.WWMINames.MergeWindowList, TARGET),
                   mergeSkeletonList = N.getRemapFixName(FRB.WWMINames.MergeSkeletonList, TARGET), stashed = []))]))
           for n, slot in enumerate(TARGET_SLOTS)],

@@ -17,6 +17,7 @@
 #include <cctype>
 #include <filesystem>
 #include <functional>
+#include <iterator>
 #include <set>
 
 #include "AGRemapCore/constants/IniGraphModObjKeywords.h"
@@ -46,6 +47,7 @@
 #include "AGRemapCore/data/IniFixData/WWMISections.h"
 #include "AGRemapCore/data/RabbitFX.h"
 #include "AGRemapCore/model/buffers/WWMIBlend.h"
+#include "AGRemapCore/model/buffers/WWMIShapeKeys.h"
 #include "AGRemapCore/model/files/TexcoordFile.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegSurroundedAdd.h"
@@ -65,6 +67,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemap.h"
 #include "AGRemapCore/model/strategies/iniFixers/regEdits/RegRemove.h"
 #include "AGRemapCore/model/strategies/texEditors/TexCreator.h"
+#include "AGRemapCore/model/strategies/texEditors/TexEditor.h"
 #include "AGRemapCore/tools/DownloadTools.h"
 #include <type_traits>
 
@@ -85,7 +88,7 @@ namespace AGRemapCore {
 
         const std::string Rows_ = IniParseRows::Objs, Declared = IniParseRows::Declared;
         const std::string Overrides = "overrides", All = "all", This = "this", Linked = "linked";
-        const std::string LinkedSections = "linkedSections", VertexCount = "global $mesh_vertex_count";
+        const std::string LinkedThis = "linkedThis", LinkedSections = "linkedSections", VertexCount = "global $mesh_vertex_count";
         const std::string& Texture = IniGraphModObjKeywords::Texture;
 
         std::string upperFirst(const std::string& name) {
@@ -122,6 +125,49 @@ namespace AGRemapCore {
                 }
                 return sections;
             };
+        }
+
+        // the role the source's draws read at a register, in any letter case
+        const std::string* roleAt(const std::vector<Pair>& regs, const std::string& key) {
+            const std::string name = StringTools::toLower(stripped(key));
+            for (const auto& [reg, role] : regs) {
+                if (StringTools::toLower(reg) == name) {
+                    return &role;
+                }
+            }
+            return nullptr;
+        }
+
+        // the role a file plays on component 'c' at the register of 'role': that one, unless the mod's own overrides (the rows
+        // 'textures') name the file for one other role of the component -- a line written for an older layout of her registers
+        std::string playedRole(const L::Names& n, const Rows& textures, IniFile* ini, const std::string& c, const std::string& role,
+                               const std::string& resource) {
+            std::set<std::string> named;
+            for (const auto& [component, other] : n.roles) {
+                if (component != c) {
+                    continue;
+                }
+                for (const Row* r : C::rowsOf(textures, ModObj(Texture, other), K::This)) {
+                    if (ini->resourceNamed(r->value) == resource) {
+                        named.insert(other);
+                    }
+                }
+            }
+            return named.size() == 1 ? *named.begin() : role;
+        }
+
+        // a buffer of WWMI's shape keys: its name, how it is declared, the register its section binds it at, and its place in
+        // WWMIShapeKeys' files and bytes
+        struct ShapeKeyBuffer {
+            std::string name, format, stride, reg;
+            std::string WWMIShapeKeys::Files::* path;
+            std::vector<std::uint8_t> WWMIShapeKeys::Bytes::* bytes;
+        };
+
+        std::vector<ShapeKeyBuffer> shapeKeyBuffers() {
+            return {{"ShapeKeyVertexId", K::FormatR32UInt, "4", K::WWMIShapeKeyVertexIdReg, &WWMIShapeKeys::Files::vertexIds, &WWMIShapeKeys::Bytes::vertexIds},
+                    {"ShapeKeyVertexOffset", "DXGI_FORMAT_R16_FLOAT", "2", K::WWMIShapeKeyVertexOffsetReg, &WWMIShapeKeys::Files::vertexOffsets, &WWMIShapeKeys::Bytes::vertexOffsets},
+                    {"ShapeKeyOffset", "DXGI_FORMAT_R32G32B32A32_UINT", "16", K::WWMIShapeKeyOffsetReg, &WWMIShapeKeys::Files::offsets, &WWMIShapeKeys::Bytes::offsets}};
         }
 
         // the file a binding names exists, beside the .ini that binds it
@@ -244,6 +290,12 @@ namespace AGRemapCore {
     }
 
 
+    const std::string& WWMIList::FixerRun::afterSharedList(const std::string& c) const {
+        const auto own = afterSharedOf.find(c);
+        return own == afterSharedOf.end() ? afterShared : own->second;
+    }
+
+
     // ======================================================================================================== the parser
 
     IniParseBuilder::Factory WWMIList::parser(Table table, Own own) {
@@ -360,6 +412,12 @@ namespace AGRemapCore {
                 }
                 textures->withConditions = true;
                 steps.push_back(collect("collect", std::move(textures)));
+                auto linkedTextures = std::make_unique<C>(C::ByGraph<std::vector<std::string>>{}, C::ByGraph<std::vector<std::string>>{}, LinkedThis);
+                for (const auto& [c, role] : n.roles) {
+                    linkedTextures->keys[GraphId(0, Texture, role)] = {K::Hash, K::This};
+                }
+                linkedTextures->withConditions = linkedTextures->linked = true;
+                steps.push_back(collect("collect", std::move(linkedTextures)));
 
                 const std::vector<IniFile*> linkedInis = iniFile->linkedInis();
                 for (std::size_t i = 0; i < linkedInis.size(); ++i) {
@@ -678,25 +736,38 @@ namespace AGRemapCore {
                 }
                 return starts;
             }, "linkedStart")));
-            steps.push_back(apply(Apply::of<Rows, L::Starts, L::SourceRegs>({Linked, "linkedStart", "sourceRegs"},
-                    [&n, table, iniFile, z3, masks](const Rows& linked, const L::Starts& start, const L::SourceRegs& sourceRegs) {
+            //   linkedFiles: per (component, role), the file a linked .ini binds at a register of the role on the component's
+            //   draw, else the one its override of the role's hash binds, showing at that file's starting values
+            steps.push_back(apply(Apply::of<Rows, Rows, L::Starts, L::SourceRegs>({Linked, LinkedThis, "linkedStart", "sourceRegs"},
+                    [&n, table, iniFile, z3, masks](const Rows& linked, const Rows& linkedThis, const L::Starts& start, const L::SourceRegs& sourceRegs) {
                 L::LinkedFiles files;
+                const auto take = [&](const Row* row, const std::string& c, const std::string& role) {
+                    if (row->iniFile == nullptr || files.count({c, role})) {
+                        return;
+                    }
+                    const std::optional<std::string> path = existing(row->iniFile, row->value);
+                    const auto found = start.find(row->iniFile->getFile().value_or(""));
+                    if (path.has_value() && !(masks.count(role) && TexThumbprint::channelIsConstant(*path, 0))
+                            && C::anyUnder({*row}, found == start.end() ? std::nullopt : found->second, z3)) {
+                        files[{c, role}] = FileService::pathToIniStr(std::filesystem::relative(FileService::strToPath(*path), FileService::strToPath(iniFile->getFolder())));
+                    }
+                };
                 for (const auto& [c, regs] : sourceRegs) {
                     for (const auto& [reg, role] : regs) {
                         if (!contains(n.roles, Pair(c, role)) || contains(table.gameOnly, role)) {
                             continue;
                         }
                         for (const Row* row : C::rowsOf(linked, ModObj("", c), reg)) {
-                            if (row->iniFile == nullptr) {
-                                continue;
-                            }
-                            const std::optional<std::string> path = existing(row->iniFile, row->value);
-                            const auto found = start.find(row->iniFile->getFile().value_or(""));
-                            if (path.has_value() && !(masks.count(role) && TexThumbprint::channelIsConstant(*path, 0)) && C::anyUnder({*row}, found == start.end() ? std::nullopt : found->second, z3)
-                                    && files.count({c, role}) == 0) {
-                                files[{c, role}] = FileService::pathToIniStr(std::filesystem::relative(FileService::strToPath(*path), FileService::strToPath(iniFile->getFolder())));
-                            }
+                            take(row, c, role);
                         }
+                    }
+                }
+                for (const auto& [c, role] : n.roles) {
+                    if (contains(table.gameOnly, role)) {
+                        continue;
+                    }
+                    for (const Row* row : C::rowsOf(linkedThis, ModObj(Texture, role), K::This)) {
+                        take(row, c, role);
                     }
                 }
                 return files;
@@ -750,6 +821,9 @@ namespace AGRemapCore {
                     const std::optional<std::string> path = existing(iniFile, resource);
                     return path.has_value() && !(masks.count(role) && TexThumbprint::channelIsConstant(*path, 0));
                 };
+                const auto played = [&](const Row* r, const std::string& c) {
+                    return playedRole(n, textures, iniFile, c, *roleAt(sourceRegs.at(c), r->key), iniFile->resourceNamed(r->value));
+                };
                 L::Bindings bindings;
                 for (const auto& [c, role] : n.roles) {
                     Rows& found = bindings[{c, role}];
@@ -758,11 +832,10 @@ namespace AGRemapCore {
                     }
                     std::vector<std::string> regs;
                     for (const auto& [reg, ro] : sourceRegs.at(c)) {
-                        if (ro == role) {
-                            regs.push_back(reg);
-                        }
+                        regs.push_back(reg);
                     }
                     std::vector<const Row*> ordered = C::rowsOf(objRows, {ModObj("", c)}, regs);
+                    ordered.erase(std::remove_if(ordered.begin(), ordered.end(), [&, c = c, role = role](const Row* r) { return played(r, c) != role; }), ordered.end());
                     // an override of a texture hash fires on a draw only where the draw checks its textures
                     // (CheckTextureOverride = ps-tN): WWMI skips the game's draw, so a component that checks none draws only
                     // what it binds itself
@@ -823,6 +896,27 @@ namespace AGRemapCore {
                 }
                 return bindings;
             }, "bindings")));
+            //   strayLines: per (component, register), the files its own lines bind there that the fix's list does not: a file
+            //   that plays another role, and a flat mask
+            steps.push_back(apply(Apply::of<Rows, Rows, L::SourceRegs>({Rows_, This, "sourceRegs"}, [&n, iniFile, masks](const Rows& objRows, const Rows& textures, const L::SourceRegs& sourceRegs) {
+                L::FlatLines stray;
+                for (const auto& [c, regs] : sourceRegs) {
+                    for (const auto& [reg, role] : regs) {
+                        if (!StringTools::startsWith(StringTools::toLower(reg), K::TexRegPrefix)) {
+                            continue;
+                        }
+                        for (const Row* r : C::rowsOf(objRows, ModObj("", c), reg)) {
+                            const std::string resource = iniFile->resourceNamed(r->value);
+                            const std::optional<std::string> path = existing(iniFile, resource);
+                            if (path.has_value() && (playedRole(n, textures, iniFile, c, role, resource) != role
+                                    || (masks.count(role) && TexThumbprint::channelIsConstant(*path, 0)))) {
+                                stray[{c, reg}].insert(stripped(r->value));
+                            }
+                        }
+                    }
+                }
+                return stray;
+            }, "strayLines")));
             //   flatLeft: the flatLeft roles the mod binds a flat file for, which the game draws in place of a stand-in
             steps.push_back(apply(Apply::of<Rows, Rows, L::SourceRegs>({Rows_, This, "sourceRegs"}, [&n, table, iniFile](const Rows& objRows, const Rows& textures, const L::SourceRegs& sourceRegs) {
                 L::PairSet flatLeft;
@@ -987,6 +1081,46 @@ namespace AGRemapCore {
             // frame on a latch where the mod resets detection); the lists a drawing section runs to merge its bones (the
             // merge window, each slot's list); the blend remap; the list after which a section's own lists run (the blend
             // remap's past 256 bones, else the shared list)
+            // (past 256 bones) the blend remap's tables: one byte of a vertex names a bone, so where her row reaches more of
+            // the target's than that, each component's draws get a table, and a skeleton gathered for it, of their own
+            std::map<int, std::vector<std::pair<long long, long long>>> DRAWS;
+            for (const auto& [c, slot] : table.slots) {
+                auto& ranges = DRAWS[n.number.at(c)];
+                for (const Row* r : C::rowsOf(parser->parseData().collected(Rows_), ModObj("", c), K::DrawIndexed)) {      // in a list it calls too: whose vertices these are
+                    if (const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(stripped(r->value))) {
+                        ranges.push_back(*range);
+                    }
+                }
+            }
+            const std::optional<std::string> INDEX = iniFile->resourcePath(K::WWMIIndexBuffer);
+            std::optional<WWMIBlend::LegacyLift> LEGACY;
+            if (!found.found<bool>("merged") && INDEX.has_value()) {
+                LEGACY.emplace();
+                LEGACY->indexPath = *INDEX;
+                LEGACY->drawRanges = DRAWS;
+                for (const auto& [c, slot] : table.slots) {
+                    auto& map = LEGACY->vgMaps[n.number.at(c)];
+                    for (const auto& [from, to] : S.required(&ModType::getVGRemap, "getVGRemap", SOURCE, NUMBERING, NUMBERING, std::optional<std::string>(c), std::optional<std::string>("")).getRemap()) {
+                        map.resize(std::max(map.size(), static_cast<std::size_t>(from) + 1));      // the row has no order of its own
+                        map[static_cast<std::size_t>(from)] = static_cast<int>(to);
+                    }
+                }
+            }
+            WWMIBlend::RemapTables TABLES;
+            const std::optional<std::string> BLEND = iniFile->resourcePath(K::WWMIBlendBuffer);
+            if (PAST_256 && BLEND.has_value() && POSITION.has_value() && INDEX.has_value()) {
+                std::map<int, std::vector<std::pair<long long, long long>>> drawn;
+                for (const auto& [number, ranges] : DRAWS) {
+                    if (!ranges.empty()) {
+                        drawn[number] = ranges;
+                    }
+                }
+                TABLES = WWMIBlend::remapTables(*BLEND, VERTEX_VG.value_or(""), *POSITION, ROW, *INDEX, drawn, LEGACY);
+            }
+            const auto tableOf = [&TABLES, &n](const std::string& c) -> std::size_t {
+                const auto at = TABLES.find(n.number.at(c));
+                return at == TABLES.end() ? 0 : static_cast<std::size_t>(std::distance(TABLES.begin(), at));
+            };
             WWMISections::Skeleton SKELETON;
             SKELETON.name = fixName;
             SKELETON.cb4Hash = T.hashes->get({TARGET, "cb4"}, TO, false).value_or("");
@@ -994,6 +1128,10 @@ namespace AGRemapCore {
             SKELETON.remapped = PAST_256;
             SKELETON.latched = PAST_256 && found.found<bool>("resets");
             SKELETON.currentPoseInCb3Only = table.currentPoseInCb3Only;
+            SKELETON.extraPoseWhereMarked = table.extraPoseWhereMarked;
+            for (const auto& [number, bones] : TABLES) {
+                SKELETON.blendRemapTables.push_back(bones.size());
+            }
             SKELETON.blendRemapBones = PAST_256 ? remapBones : 0;
             SKELETON.blendRemapForward = PAST_256 ? fixName(K::WWMIBlendRemapForwardBuffer) : "";
             for (const std::string& slot : run.targetSlots) {
@@ -1011,8 +1149,13 @@ namespace AGRemapCore {
             BLEND_REMAP.blendStride = 2 * static_cast<std::size_t>(table.influences);
             BLEND_REMAP.influences = static_cast<std::size_t>(table.influences);
             BLEND_REMAP.blendReg = K::WWMIBlendReg;
+            BLEND_REMAP.tables = std::max<std::size_t>(TABLES.size(), 1);
             run.afterShared = PAST_256 ? WWMISections::blendRemapInitList(BLEND_REMAP) : WWMINames::OverrideSharedResourcesList;
-            const std::string& AFTER_SHARED = run.afterShared;
+            if (PAST_256) {
+                for (const auto& [c, slot] : table.slots) {
+                    run.afterSharedOf[c] = WWMISections::blendRemapInitList(BLEND_REMAP, tableOf(c));
+                }
+            }
 
             // each register the mod's own lines bind, onto the target's register of its role on the slot's main pass (a
             // register of no role there: dropped)
@@ -1117,9 +1260,8 @@ namespace AGRemapCore {
             steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"texcoordFile"},
                 [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "texcoordCleaned")));
 
-            steps.push_back(apply(Apply::of<bool, Rows>({"merged", Rows_}, [&S, &n, iniFile, POSITION, VERTEX_VG, ROW, PAST_256, BLEND_REMAP, NUMBERING, SOURCE, table](
-                    bool merged, const Rows& objRows) -> std::optional<WWMIBlend::RemapInputs> {
-                if (!iniFile->resourcePath(K::WWMIBlendBuffer).has_value() || !POSITION.has_value()) {
+            steps.push_back(apply(Apply::of<>({}, [BLEND, POSITION, VERTEX_VG, INDEX, ROW, PAST_256, BLEND_REMAP, LEGACY, TABLES, DRAWS]() -> std::optional<WWMIBlend::RemapInputs> {
+                if (!BLEND.has_value() || !POSITION.has_value()) {
                     return std::nullopt;
                 }
                 WWMIBlend::RemapInputs inputs;
@@ -1129,32 +1271,42 @@ namespace AGRemapCore {
                 if (PAST_256) {
                     inputs.files = {BLEND_REMAP.remapFile("VertexVG"), BLEND_REMAP.remapFile("Forward"), BLEND_REMAP.remapFile("Reverse")};
                 }
-                const std::optional<std::string> index = iniFile->resourcePath(K::WWMIIndexBuffer);
-                if (!merged && index.has_value()) {
-                    WWMIBlend::LegacyLift lift;
-                    lift.indexPath = *index;
-                    for (const auto& [c, slot] : table.slots) {
-                        auto& ranges = lift.drawRanges[n.number.at(c)];
-                        for (const Row* r : C::rowsOf(objRows, ModObj("", c), K::DrawIndexed)) {      // in a list it calls too: whose vertices these are
-                            if (const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(stripped(r->value))) {
-                                ranges.push_back(*range);
-                            }
-                        }
-                        auto& map = lift.vgMaps[n.number.at(c)];
-                        for (const auto& [from, to] : S.required(&ModType::getVGRemap, "getVGRemap", SOURCE, NUMBERING, NUMBERING, std::optional<std::string>(c), std::optional<std::string>("")).getRemap()) {
-                            map.resize(std::max(map.size(), static_cast<std::size_t>(from) + 1));      // the row has no order of its own
-                            map[static_cast<std::size_t>(from)] = static_cast<int>(to);
-                        }
-                    }
-                    inputs.legacy = std::move(lift);
-                }
+                inputs.legacy = LEGACY;
+                inputs.tables = TABLES;
+                inputs.indexPath = INDEX.value_or("");
+                inputs.drawRanges = DRAWS;
                 return inputs;
             }, "blendInputs")));
+            if (table.shapeKeysReordered) {
+                steps.push_back(apply(Apply::of<>({}, [iniFile, parser, &S, fixName, join, MESH_FOLDER, TARGET, FROM, TO]() {
+                    std::unordered_map<std::string, FileAddCreate<>::File> files;
+                    WWMIShapeKeys::Files keys;
+                    for (const ShapeKeyBuffer& buffer : shapeKeyBuffers()) {
+                        if (parser->parseData().firstCollected(Declared, K::Resource + buffer.name + "Buffer", K::Filename) == nullptr) {
+                            return files;
+                        }
+                        keys.*buffer.path = iniFile->resourcePath(K::Resource + buffer.name + "Buffer").value_or("");
+                    }
+                    for (const ShapeKeyBuffer& buffer : shapeKeyBuffers()) {
+                        FileAddCreate<>::File file;
+                        file.keys = {{K::Type, K::Buffer}, {K::Format, buffer.format}, {K::Stride, buffer.stride}};
+                        file.file = join(MESH_FOLDER, N::getRemapElementName("", buffer.name, TARGET) + ".buf");
+                        file.makeBytes = [keys, bytes = buffer.bytes, &S, TARGET, FROM, TO]() {
+                            return WWMIShapeKeys::reordered(keys, S.required(&ModType::getShapeKeyRemap, "getShapeKeyRemap", TARGET, FROM, TO)).*bytes;
+                        };
+                        files[K::Resource + fixName(buffer.name + "Buffer")] = std::move(file);
+                    }
+                    return files;
+                }, "shapeKeyFiles")));
+                steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"shapeKeyFiles"},
+                    [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "shapeKeysReordered")));
+            }
             if (hooks.files) {
                 hooks.files(steps);
             }
 
-            // ---- per source component, after the shared list: its slot's merge and (past 256 bones) the blend remap --
+            // ---- per source component, after the shared list: the skeleton of its table (where the blend remap has several),
+            //      its slot's merge and (past 256 bones) the blend remap --
             //      where the target is past 256 bones or the mod is from before the merged skeleton, whose merge the mod's
             //      own lists do not do (a component drawn from its own mesh: a pair's own step)
             steps.push_back(apply(Apply::of<bool>({"merged"}, [PAST_256](bool merged) { return PAST_256 || !merged; }, "merging")));
@@ -1164,9 +1316,13 @@ namespace AGRemapCore {
                     if (run.ownMeshes.count(obj)) {
                         continue;
                     }
-                    RegSurroundedAdd<>::Additions added{{K::Run, WWMISections::mergeListName(SKELETON, n.number.at(*lookup(table.slots, obj.second)))}};
+                    RegSurroundedAdd<>::Additions added;
+                    for (const auto& [key, value] : WWMISections::skeletonTable(SKELETON, tableOf(obj.second))) {
+                        added.emplace_back(key, value);
+                    }
+                    added.emplace_back(K::Run, WWMISections::mergeListName(SKELETON, n.number.at(*lookup(table.slots, obj.second))));
                     if (PAST_256) {
-                        added.emplace_back(K::Run, WWMISections::blendRemapInitList(BLEND_REMAP));
+                        added.emplace_back(K::Run, run.afterSharedList(obj.second));
                     }
                     edits.push_back({obj, {graphEdit(std::make_unique<RegSurroundedAdd<>>(added, runIs(WWMINames::OverrideSharedResourcesList), RegSurroundedAdd<>::RegMap{}, false))}});
                 }
@@ -1181,9 +1337,10 @@ namespace AGRemapCore {
             // ---- the shared list parks each buffer it rebinds before rebinding it, and the cleanup list puts them back
             //      -- and, where a second section draws on one slot in this file, the game's bone data too: that section merges
             //      its slot's bones from the same draw, and from the merged skeleton the first one left bound it would copy the
-            //      wrong bones over them. Past 256 bones the merge takes only the game's own bone data
+            //      wrong bones over them. Past 256 bones the merge takes only the game's own bone data, so nothing is parked --
+            //      but where the blend remap has several tables, whose second section must bind its own skeleton in turn
             const auto& bypassed = found.found<std::vector<std::string>>("bypassed");
-            const std::vector<std::string> BONE_DATA = !PAST_256 && !(table.sameFile.empty() && table.reroutes.empty())
+            const std::vector<std::string> BONE_DATA = (!PAST_256 || TABLES.size() > 1) && !(table.sameFile.empty() && table.reroutes.empty())
                 ? std::vector<std::string>{K::WWMIBoneDataCb, K::WWMIExtraBoneDataCb} : std::vector<std::string>{};
             // each buffer the shared list rebinds -> (register, where it is parked) of what is parked before it
             std::vector<std::pair<std::string, WWMISections::Bypasses>> parked;
@@ -1397,7 +1554,7 @@ namespace AGRemapCore {
                 }
                 RegSurroundedAdd<>::RegMap after = ownMesh != run.ownMeshes.end()
                     ? RegSurroundedAdd<>::RegMap{{K::WWMIBlendReg, [ownBlends](const std::string& value) { return ownBlends.count(stripped(value)) != 0; }}}
-                    : runIs(AFTER_SHARED);
+                    : runIs(run.afterSharedList(c));
                 auto calls = objEdit({{ModObj("", c), {graphEdit(std::make_unique<RegSurroundedAdd<>>(RegSurroundedAdd<>::Additions{{K::Run, n.listName.at({c, kind})}},
                     after, RegSurroundedAdd<>::RegMap{}, false))}}});
                 calls->onlyWith = {ModObj("list" + kind, c)};
@@ -1413,7 +1570,7 @@ namespace AGRemapCore {
                 std::vector<std::pair<ModObj, std::vector<GraphGroupEdit<>::PartEdit*>>> edits;
                 for (const ModObj& obj : SOURCE_OBJS) {
                     edits.push_back({obj, {graphEdit(std::make_unique<RegSurroundedAdd<>>(RegSurroundedAdd<>::Additions{{K::WWMITexcoordReg, n.texcoord}},
-                        runIs(AFTER_SHARED), RegSurroundedAdd<>::RegMap{}, false))}});
+                        runIs(run.afterSharedList(obj.second)), RegSurroundedAdd<>::RegMap{}, false))}});
                 }
                 auto clean = objEdit(std::move(edits));
                 clean->onlyWhen = "texcoordCleaned";
@@ -1458,9 +1615,11 @@ namespace AGRemapCore {
                 // her passes drawn her own way, by component
                 std::map<std::string, std::vector<std::string>> ownPasses;
                 for (const auto& [c, slot] : table.slots) {
-                    for (const std::string& pass : S.getDrawPassNames(c, "main", FROM)) {
-                        if (gameShader(c, pass).has_value()) {
-                            ownPasses[c].push_back(pass);
+                    for (const std::string kind : {"main", "other"}) {
+                        for (const std::string& pass : S.getDrawPassNames(c, kind, FROM)) {
+                            if (gameShader(c, pass).has_value()) {
+                                ownPasses[c].push_back(pass);
+                            }
                         }
                     }
                 }
@@ -1474,8 +1633,8 @@ namespace AGRemapCore {
                 // the guard of a target slot's pass: its vertex shaders' tags, and its pixel shader's tag where it has one (a
                 // pass the slot does not have: all its main passes)
                 const auto guardOf = [&T, TO](const std::string& slot, const std::string& pass) {
-                    const std::vector<std::string> names = T.getDrawPassNames(slot, "main", TO);
-                    if (std::find(names.begin(), names.end(), pass) == names.end()) {
+                    const std::vector<std::string> names = T.getDrawPassNames(slot, StringTools::startsWith(pass, "main") ? "main" : "other", TO);
+                    if (!contains(names, pass)) {
                         return WWMIFixer::passGuard(T, slot, "main", TO);
                     }
                     std::string vs;
@@ -1594,7 +1753,9 @@ namespace AGRemapCore {
                                     lines.emplace_back(reg, bufferName(game, reg));
                                     assigned.emplace_back(reg, "");
                                 }
-                                for (const Pair& move : movesOf(c, slot, game)) {
+                                // (an other pass's shader reads what its own list bound there)
+                                const bool main = StringTools::startsWith(pass, "main");
+                                for (const Pair& move : main ? movesOf(c, slot, game) : std::vector<Pair>{}) {
                                     lines.push_back(move);
                                     if (move.first == MOVE) {
                                         moved = true;
@@ -1602,7 +1763,7 @@ namespace AGRemapCore {
                                         assigned.emplace_back(move.first, "");
                                     }
                                 }
-                                if (const auto* overlay = lookup(table.overlayRoles, c)) {      // each bound at her register for the role
+                                if (const auto* overlay = main ? lookup(table.overlayRoles, c) : nullptr) {      // each bound at her register for the role
                                     lines.emplace_back(K::Run, n.listName.at({c, WWMINames::Overlay}));
                                     for (const std::string& role : *overlay) {
                                         assigned.emplace_back(S.required(&ModType::getTextureRegister, "getTextureRegister", c, role, FROM), "");
@@ -1721,6 +1882,71 @@ namespace AGRemapCore {
                 }
                 steps.push_back(named("createdTextures", std::move(collect)));
             }
+            // ---- her texture edits, on the lists' lines and on the mod's own that bind a file there -- by `ref` or not: a line
+            //      that puts back what it saved names none
+            if (!table.texEdits.empty()) {
+                const auto namesFile = [iniFile](const std::string& value) { return iniFile->resourcePath(iniFile->resourceNamed(value)).has_value(); };
+                GraphGroupEdit<>::IniEdits ownEdited;
+                for (const auto& [c, slot] : table.slots) {
+                    std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>> vals;
+                    for (const auto& [reg, role] : sourceRegs.at(c)) {
+                        if (run.move.at(c).count(reg) && lookup(table.texEdits, role) != nullptr) {
+                            vals.emplace_back(reg, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
+                                [namesFile, iniFile](const std::string& old, const ModType*) { return namesFile(old) ? iniFile->resourceNamed(old) : old; })));
+                        }
+                    }
+                    if (!vals.empty()) {
+                        ownEdited.edits[ModObj("", c)].push_back(reg(std::make_unique<RegNewVals<>>(std::move(vals))));
+                    }
+                }
+                steps.push_back(named("ownEditedLines", std::make_unique<GraphGroupEdit<>>(std::vector<GraphGroupEdit<>::IniEdits>{std::move(ownEdited)})));
+                for (const auto& [edited, edit] : table.texEdits) {
+                    const GraphId made(0, "", "texEdit" + edited);
+                    run.fixGraphs.push_back(made);
+                    auto* replace = keep(std::make_unique<TexReplace<>>(made, std::make_shared<TexEditor>(std::vector<TexEditor::Filter>{edit.filter(run)}),
+                                                                        TemplateFixer::resEditConfig(), "resourceRemapTexEdit", edit.name));
+                    replace->modObj = edit.name;
+                    auto collect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"texEdit", replace}});
+                    for (const auto& [c, kind, reg, role] : lines) {
+                        if (role == edited) {
+                            const GraphId list(0, "list" + kind, c);
+                            collect->extraSrcRegs[list].push_back(reg);
+                            collect->resPredicates[list] = SKIPS;
+                        }
+                    }
+                    for (const auto& [c, slot] : table.slots) {
+                        for (const auto& [reg, role] : sourceRegs.at(c)) {
+                            if (role == edited && run.move.at(c).count(reg)) {
+                                const GraphId own(0, "", c);
+                                collect->extraSrcRegs[own].push_back(reg);
+                                collect->resPredicates[own] = [namesFile](const std::string&, const std::string& value, const auto&) { return namesFile(value); };
+                            }
+                        }
+                    }
+                    steps.push_back(named("texEdits", std::move(collect)));
+                }
+            }
+
+            // ---- her shape keys in the target's order: the game drives them by slot, and the two characters number them
+            //      differently
+            if (table.shapeKeysReordered) {
+                const GraphId made(0, "", "shapeKeyFiles");
+                run.fixGraphs.push_back(made);
+                std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>> vals;
+                std::vector<std::string> regs;
+                for (const ShapeKeyBuffer& buffer : shapeKeyBuffers()) {
+                    vals.emplace_back(buffer.reg, RegNewVals<>::NewVal(K::Resource + fixName(buffer.name + "Buffer")));
+                    regs.push_back(buffer.reg);
+                }
+                auto rebind = objEdit({{ModObj("", "shapekeyOffsets"), {reg(std::make_unique<RegNewVals<>>(std::move(vals)))}}});
+                rebind->onlyWhen = "shapeKeysReordered";
+                steps.push_back(named("shapeKeys", std::move(rebind)));
+                auto* add = keep(std::make_unique<FileAddCreate<>>(made, std::unordered_map<std::string, FileAddCreate<>::File>{}, TemplateFixer::resEditConfig()));
+                add->filesVariable = "shapeKeyFiles";
+                auto collect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"shapeKeys", add}});
+                collect->extraSrcRegs[GraphId(0, "", "shapekeyOffsets")] = regs;
+                steps.push_back(named("shapeKeys", std::move(collect)));
+            }
             if (hooks.resources) {
                 hooks.resources(steps);
             }
@@ -1772,7 +1998,7 @@ namespace AGRemapCore {
             //      merge too: the fix merges it; under 256 the mod's merge stays) and RabbitFX's routing (kept where a pair
             //      keeps it); its own texture lines move onto the target's registers of their roles, and a line the fix's
             //      would collide with -- a source role with no place on the target, or a register the fix binds there -- is
-            //      dropped; its numbers are its slot's
+            //      dropped, as is a file the fix's list does not take (`strayLines`); its numbers are its slot's
             {
                 std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> undo;
                 if (PAST_256) {
@@ -1790,6 +2016,8 @@ namespace AGRemapCore {
                 }
                 rabbitFX.emplace_back(K::Run, RegRemove<>::valueStartsWith(StringTools::toLower(K::RabbitFXSetTexturesPath)));
                 const auto& texKeys = found.found<L::ByComponent>("texKeys");
+                const auto& strayLines = found.found<L::FlatLines>("strayLines");
+                const std::optional<Version> MOD_VERSION = found.found<std::optional<Version>>("modVersion");
 
                 GraphGroupEdit<>::IniEdits perObj;
                 for (const auto& [c, slot] : n.slotOf) {
@@ -1798,7 +2026,8 @@ namespace AGRemapCore {
                     std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> colliding;
                     for (const std::string& reg : texKeys.at(src)) {
                         const auto& regs = sourceRegs.at(src);
-                        const bool sourceRole = std::any_of(regs.begin(), regs.end(), [&](const Pair& e) { return e.first == reg; });
+                        const bool sourceRole = std::any_of(regs.begin(), regs.end(), [&](const Pair& e) { return e.first == reg; })
+                            || S.getTextureRole(src, StringTools::toLower(reg), MOD_VERSION).has_value();
                         const bool fixBinds = std::any_of(lines.begin(), lines.end(), [&](const auto& line) { return std::get<0>(line) == src && std::get<2>(line) == reg; });
                         if (move.count(reg) == 0 && (sourceRole || fixBinds)) {
                             colliding.emplace_back(reg, std::nullopt);
@@ -1812,6 +2041,13 @@ namespace AGRemapCore {
                     edits.push_back(reg(std::make_unique<RegRemove<>>(undo)));
                     edits.push_back(keep(std::make_unique<RegPartEdit<>>(keep(std::make_unique<RegRemove<>>(rabbitFX)),
                         [keeps = run.keepsRabbitFX.count(c) != 0](const std::string&) { return !keeps; })));
+                    std::vector<std::pair<std::string, std::optional<RegRemove<>::RemoveKeyCheck>>> strays;
+                    for (const auto& [at, values] : strayLines) {
+                        if (at.first == src) {
+                            strays.emplace_back(at.second, RegRemove<>::RemoveKeyCheck([values = values](const auto&, const std::string& value) { return values.count(stripped(value)) != 0; }));
+                        }
+                    }
+                    edits.push_back(reg(std::make_unique<RegRemove<>>(std::move(strays))));
                     edits.push_back(reg(std::make_unique<RegRemove<>>(std::move(colliding))));
                     edits.push_back(reg(std::make_unique<RegRemap<>>(std::move(moves))));
                 }

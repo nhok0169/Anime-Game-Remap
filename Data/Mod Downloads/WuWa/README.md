@@ -201,5 +201,52 @@ Chisa, ChisaParfait) binds:
 | | `d3f918c9` | the eye pass's (`e04f4df8`) `ps-t1` |
 | | `05c4ee5b` | a small `ps-t1` map of the `021a95ef` pass |
 
+**`RoverF/4_0` and `RoverFSpark/4_0` (2026-12-23)** -- the female Rover's Wandering Traveler (her original outfit) and
+Perpetual Spark -- come from character-menu dumps at WuWa 4.0 with LOD bias `2` and no Rover mod loaded:
+`FrameAnalysis-Full40RoverF-2026-12-23-043506` and `FrameAnalysis-Full40RoverFSpark-2026-12-23-043311` (each outfit's card
+selected in Resonator Outfits), extracted with `wwmiExtractDump.py --only <vb0>`. `wwmiCheckDownload.py` finds `Position`,
+`Vector`, `Color`, `Texcoord` and `Index` among the slots the draws bound, 0 unexplained.
+
+| character | `vb0` | `ib` | components | merged skeleton | blend remap | weights |
+| --- | --- | --- | --- | --- | --- | --- |
+| `RoverF` | `06fb2903` (`vb1=87f9fef3`, `vb2=b9183a78`, `vb3=5722cab6`) | `f06093fa` (**`R16_UINT`**) | 7, 41562 vertices | 194 slots, highest bone 189 | none | 8 (16-byte `Blend.buf`) |
+| `RoverFSpark` | `3b03a370` (`vb1=f0dc8026`, `vb2=949a5a41`, `vb3=d20fcdc4`) | `8d00c9a3` (**`R16_UINT`**) | 6, 56523 vertices | 304 slots, highest bone 302 | component 4 | 8 (16-byte `Blend.buf`) |
+
+Both bind skeleton `cb4` `f02baf77`, and both have **two batches of shape keys** (161 keys), so `<Name>ShapeKeyOffset.buf` is
+1024 bytes: 128 offsets per batch, each batch counted from 0. `<Name>Metadata.json`'s `shapekeys` lists them under
+`batches`; its `checksum` and `dispatch_y` are batch 0's. Every key was compared with the game's raw loader buffers
+(`cs-t0`, `cs-t1`): 0 entries differ.
+
+| character | shape key offsets / scale | batch | checksum | `dispatch_y` | first entry | entries |
+| --- | --- | --- | --- | --- | --- | --- |
+| `RoverF` | `cfd1b528` / `de97705a` | 0 / 1 | 1398 / 705 | 1685 / 554 | 0 / 53918 | 53918 / 17708 |
+| `RoverFSpark` | `55089a35` / `c2dc3697` | 0 / 1 | 1398 / 705 | 1649 / 497 | 0 / 52750 | 52750 / 15887 |
+
+**WWMI-Assets' `RoverFemale` (2.7, `vb0` `3533a957`, 31790 vertices) is an older model of her**, and most of her textures were
+redrawn since: only 2 of its 22 pair with the 4.0 dump by pixels (`1dcc0f1d` -> `5764478b`, `8383cbbf` -> `a506a70d`), so there
+is no `RoverFLiveHashes.json`. It has no `RoverFSpark`. Mods made before 4.0 name other `vb0`s: `3533a957`, `e8b5a730`,
+`bd26f515`, `06482222`, `be84b775`, `25a5716a`, `a38211d3` and `b7b6abd9` for RoverF, `aa9d9edb` for RoverFSpark.
+
+The textures are the dumps', under the hashes the game binds. The extractor's own (16 and 17) are identical in a second dump
+of each outfit; added beside them, byte copies of that second (`dump_tex dds`) dump's files, are the ones it leaves out for
+being small or written as a `.jpg`. Every one is set by a draw of the character:
+
+| character | added | what |
+| --- | --- | --- |
+| both | `028039ba`, `4eaa9816` | the 512 x 4 `ps-t4` and the `ps-t3` of components 0 and 1 |
+| | `30bf03f4`, `7a9915c5` | `ps-t1` / `ps-t2` of RoverF's component 6, `ps-t6` / `ps-t5` of the skin's 4 |
+| | `8c3518c5` | component 5's `ps-t1` |
+| `RoverF` | `f813702e`, `e40b43c4` | the 2048 x 2048 8-bit `ps-t2` maps of components 3 and 4 |
+| | `8ef5ec6e`, `2962a6b5` | `ps-t2` of components 0 and 1 |
+| | `a67a0753`, `b1cc2f76` | `ps-t0` of components 0 and 1 |
+| | `6b6f11c4` | component 2's `ps-t1` |
+| | `e9e73331` | the 512 x 25 subsurface lookup |
+| `RoverFSpark` | `82837e0d`, `f73250e5` | the 2048 x 2048 8-bit `ps-t2` maps of components 3 and 4 |
+| | `e48ec485`, `f2c6ceb0` | `ps-t2` of components 0 and 1 |
+| | `8711becc`, `3409f0dc` | component 2's `ps-t0` and `ps-t1` |
+| | `839361fe` | the 512 x 25 subsurface lookup |
+
+Left out because other characters bind them too: `3e171584`, `99527ecc` and `6bf7a371`.
+
 Not yet wired into a parser: `DownloadTools::urlPath` composes `GI/<char>/<version>/...` and needs
 a game folder before a WuWa fixer can fetch these (2026-09-19).

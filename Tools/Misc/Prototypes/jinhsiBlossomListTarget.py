@@ -242,7 +242,8 @@ def makeParser(iniFile, modTypeId):
                                        for n, linkedIni in enumerate(iniFile.linkedInis())}, "linkedStart"),
         FRB.GraphVarApply([LINKED, "linkedStart", "sourceRegs"], lambda rows, start, regsOf: dict(reversed([((c, role), os.path.relpath(path, iniFile.folder))
             for c, regs in regsOf.items() for reg, role in regs.items() if (c, role) in ROLES
-            for row in C.rowsOf(rows, ("", c), reg) if row.iniFile is not None for path in [row.iniFile.resourcePath(row.value)] if path is not None
+            for row in C.rowsOf(rows, ("", c), reg) if row.iniFile is not None for path in [usableFile(row.iniFile, row.value)]
+            if path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
             and C.anyUnder([row], start.get(row.iniFile.file), z3)])), "linkedFiles"),
         #   identified: a file that IS one of her game textures by its pixels -- of a texture override of a hash none of her roles
         #   is, or a .dds the mod declares and no line names: (that texture's role, the resource, its condition)
@@ -618,7 +619,9 @@ def makeFixer(parser, toModName, modTypeId):
                                               elements = lambda srcPath: FRB.WWMIBlend.blendElements(FRB.WWMIBlend.influencesOf(os.path.join(iniFile.folder, srcPath), 0, POSITION or "")))},
             resPredicates = {(0, *obj): lambda reg, value, d: SKIPS(reg, value, d) and namesFile(value) for obj in TARGET_OBJS}, everyGroup = True)),
         named("blend", FRB.GraphGroupRemap({(0, "", "blend"): [(0, "", "blend", lambda name: name, True)]})),
-        named("rebind", FRB.GraphGroupEdit([{obj: [FRB.RegPartEdit(FRB.RegNewVals({K.WWMIBlendReg: N.getRemapBlendResourceName("", TARGET) + "Buffer"}),
+        # WWMI's own line of the shared list that takes the source's blend remap binds the remapped blend; every other line keeps its own
+        named("rebind", FRB.GraphGroupEdit([{obj: [FRB.RegPartEdit(FRB.RegNewVals({K.WWMIBlendReg: FRB.FromOldVal(lambda old, modType:
+            N.getRemapBlendResourceName("", TARGET) + "Buffer" if iniFile.resourceNamed(old).lower() == K.WWMIBlendBufferOverride.lower() else old)}),
             lambda section: section.lower().startswith(FRB.WWMINames.OverrideSharedResourcesList.lower()))] for obj in TARGET_OBJS}], everyGroup = True)),
 
         # ---- the parser's texture graphs are not written; and nothing of hers found means nothing is written

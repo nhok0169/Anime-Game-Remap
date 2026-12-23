@@ -679,7 +679,7 @@ namespace AGRemapCore {
                 return starts;
             }, "linkedStart")));
             steps.push_back(apply(Apply::of<Rows, L::Starts, L::SourceRegs>({Linked, "linkedStart", "sourceRegs"},
-                    [&n, table, iniFile, z3](const Rows& linked, const L::Starts& start, const L::SourceRegs& sourceRegs) {
+                    [&n, table, iniFile, z3, masks](const Rows& linked, const L::Starts& start, const L::SourceRegs& sourceRegs) {
                 L::LinkedFiles files;
                 for (const auto& [c, regs] : sourceRegs) {
                     for (const auto& [reg, role] : regs) {
@@ -690,9 +690,9 @@ namespace AGRemapCore {
                             if (row->iniFile == nullptr) {
                                 continue;
                             }
-                            const std::optional<std::string> path = row->iniFile->resourcePath(row->value);
+                            const std::optional<std::string> path = existing(row->iniFile, row->value);
                             const auto found = start.find(row->iniFile->getFile().value_or(""));
-                            if (path.has_value() && C::anyUnder({*row}, found == start.end() ? std::nullopt : found->second, z3)
+                            if (path.has_value() && !(masks.count(role) && TexThumbprint::channelIsConstant(*path, 0)) && C::anyUnder({*row}, found == start.end() ? std::nullopt : found->second, z3)
                                     && files.count({c, role}) == 0) {
                                 files[{c, role}] = FileService::pathToIniStr(std::filesystem::relative(FileService::strToPath(*path), FileService::strToPath(iniFile->getFolder())));
                             }
@@ -1970,10 +1970,14 @@ namespace AGRemapCore {
                 target.everyGroup = true;
                 steps.push_back(named("blend", std::make_unique<GraphGroupRemap<>>(GraphGroupRemap<>::RemapList{{GraphId(0, "", "blend"), {target}}})));
 
+                // WWMI's own line of the shared list that takes the source's blend remap (`ref ResourceBlendBufferOverride`)
+                // binds the remapped blend; every other line keeps what the collect gave it
                 GraphGroupEdit<>::IniEdits perObj;
                 for (const ModObj& obj : n.targetObjs) {
                     auto* rebind = keep(std::make_unique<RegNewVals<>>(std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>>{
-                        {K::WWMIBlendReg, RegNewVals<>::NewVal(N::getRemapBlendResourceName("", TARGET) + "Buffer")}}));
+                        {K::WWMIBlendReg, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
+                            [iniFile, blend = N::getRemapBlendResourceName("", TARGET) + "Buffer"](const std::string& old, const ModType*) {
+                                return StringTools::toLower(iniFile->resourceNamed(old)) == StringTools::toLower(K::WWMIBlendBufferOverride) ? blend : old; }))}}));
                     perObj.edits[obj].push_back(keep(std::make_unique<RegPartEdit<>>(rebind, [&run](const std::string& section) {
                         return StringTools::startsWith(StringTools::toLower(section), StringTools::toLower(WWMINames::OverrideSharedResourcesList))
                             && run.ownLists.count(StringTools::toLower(section)) == 0; })));

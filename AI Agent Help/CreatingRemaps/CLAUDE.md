@@ -7697,6 +7697,17 @@ Three faults on Plush Dream looked like three causes, and none was where it show
   whenever a list has more than one texture edit**; its file name then carries the edit as well as the source. Check a fixed
   folder by grouping the fix's `RemapTex` resources by `filename`: two edits on one file is this fault.
 
+### THE REFERENCE PICTURE CAN BE THE WRONG ONE: CHECK WHICH SLOTS THE ORIGINAL READS (2026-12-23)
+
+After a rehash, an original mod is a reference only once its texture overrides fire again, and a twin of each old hash is not
+enough. Most WWMI mods check `ps-t0` to `ps-t7` in `CommandListTriggerResourceOverrides`; at 4.0 Mornye's veil diffuse is at
+`ps-t8` and her props diffuse at `ps-t9`. So Mornye1's and Mornye6's hose looked wrong on the skin, in opposite directions, while
+the remap drew the author's art and the REFERENCE drew the game's hose texture at the mod's UVs. The sign was gold and navy
+patches that are in no texture of the mod. In a restored copy, check every `ps-t` slot (0 to 19) as well as twinning the hashes.
+
+And a thing drawn at the same place on EVERY mod is the target's, not the mod's: Plush Dream has a snowflake and gold spark
+effect attached to her legs, which shows on trousers and bare skin alike.
+
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 
 Reported on ChisaParfait1 after the geometry was fixed: "a second body like a shadow, very close to

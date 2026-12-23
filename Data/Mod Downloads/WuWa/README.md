@@ -201,5 +201,53 @@ Chisa, ChisaParfait) binds:
 | | `d3f918c9` | the eye pass's (`e04f4df8`) `ps-t1` |
 | | `05c4ee5b` | a small `ps-t1` map of the `021a95ef` pass |
 
+**`Hiyuki/4_0` and `HiyukiNoire/4_0` (2026-12-23)** (Soundless Prayer, her original outfit, and Lune Noire). WWMI-Assets
+has neither, so both come from character-menu dumps at WuWa 4.0 with LOD bias `2`, no Hiyuki mod and no RabbitFX
+loaded: `FrameAnalysis-Hiyuki40Menu-2026-12-23-041705` and `FrameAnalysis-HiyukiNoire40Menu-2026-12-23-040900`
+(each outfit's card selected in Resonator Outfits), extracted with `wwmiExtractDump.py --only <vb0>`.
+`wwmiCheckDownload.py` finds `Position`, `Vector`, `Color`, `Texcoord` and `Index` among the slots the draws bound, 0
+unexplained.
+
+| character | `vb0` | `ib` | components | merged skeleton | blend remap | weights |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Hiyuki` | `91cff509` (`vb1=34d6b3a7`, `vb2=962731b5`, `vb3=e32b087a`) | `747112b3` (`R32_UINT`) | 7, 86322 vertices | 379 slots, highest bone 353 | components 4, 5 | 8 (16-byte `Blend.buf`) |
+| `HiyukiNoire` | `150e8122` (`vb1=e090e02a`, `vb2=0e622b5b`, `vb3=5b3002bd`) | `266090fa` (**`R16_UINT`**) | 8, 65511 vertices | 390 slots, highest bone 380 | components 4, 5, 6 | 8 (16-byte `Blend.buf`) |
+
+Both bind skeleton `cb4` `f02baf77`. **They are the first folders here with TWO BATCHES of shape keys** (161 keys each,
+past the 128 slots of one). The game dispatches its shape key loader once per batch over the same buffers, and each
+batch has 128 offsets of its own, counted from 0. So `<Name>ShapeKeyOffset.buf` is 1024 bytes rather than 512 (batch 0's
+128 offsets, then batch 1's), the layout WWMI Tools 1.9.4 writes into a mod, and `<Name>Metadata.json`'s `shapekeys` has
+a `batches` list; its `checksum` and `dispatch_y` are batch 0's.
+
+| character | batch | checksum | `dispatch_y` | first entry | entries |
+| --- | --- | --- | --- | --- | --- |
+| `Hiyuki` | 0 / 1 | 926 / 825 | 1644 / 542 | 0 / 52582 | 52582 / 17340 |
+| `HiyukiNoire` | 0 / 1 | 4638 / 4713 | 1687 / 479 | 0 / 53956 | 53956 / 15317 |
+
+Hiyuki's numbers are the ones real mods of hers declare (`shapekey_checksum_batch0`, ...), and every key of both was
+compared with the game's raw loader buffers (`cs-t0`, `cs-t1`): 0 differ.
+
+The textures are the dumps', under the hashes the game binds at LOD bias `2`. Beside the extractor's (22 and 23, each
+identical in a second dump of the same outfit) are the ones it leaves out for being small or written as a `.jpg`, each a
+byte copy of a `dump_tex dds` dump's `.dds` (`FrameAnalysis-Hiyuki40TexDDS-2026-12-23-042014`,
+`FrameAnalysis-HiyukiNoire40TexDDSb-2026-12-23-042328`). Every one is set by a draw of the character:
+
+| character | added | what |
+| --- | --- | --- |
+| both | `30bf03f4`, `7a9915c5` | `ps-t6` / `ps-t5` maps of Hiyuki's component 4 and the skin's 6 |
+| | `4eaa9816` | `ps-t3` of the component 1 pass |
+| | `2d7c5726`, `b0f668d2` | the last component's `ps-t0`, and component 2's `ps-t1` |
+| `Hiyuki` | `88cf890d`, `d683f054`, `d74a92b4` | the 2048 x 2048 8-bit `ps-t2` maps of components 3, 4, 5 |
+| | `4153da70`, `12bfce6f`, `5e57f594` | `ps-t2` of components 0 and 1, and component 1's 512 x 4 `ps-t4` |
+| | `19beda7b` | the 512 x 25 subsurface lookup |
+| | `8c3518c5` | component 6's `ps-t1` |
+| `HiyukiNoire` | `879eb40e`, `71028248`, `68098441` | the 2048 x 2048 8-bit `ps-t2` maps of components 3, 4, and 5 with 6 |
+| | `25b1565e`, `2f703a04`, `bea51129` | `ps-t2` of components 0 and 1, and component 1's 512 x 4 `ps-t4` |
+| | `5c290276` | the 512 x 25 subsurface lookup, the one Changli binds |
+| | `031bd594` | a 256 x 256 map of components 3 and 6 |
+| | `8f4cd91d`, `f0fdf572` | component 7's two `ps-t1` maps |
+
+Left out because other characters' dumps bind them too: `3e171584`, `99527ecc`, `308e6e5e` and, for Hiyuki, `6bf7a371`.
+
 Not yet wired into a parser: `DownloadTools::urlPath` composes `GI/<char>/<version>/...` and needs
 a game folder before a WuWa fixer can fetch these (2026-09-19).

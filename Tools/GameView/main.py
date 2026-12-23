@@ -6,6 +6,13 @@ longer needs the maintainer at the keyboard.
     py -3 main.py screenshot --name CitlaliFront
     py -3 main.py do "key c; wait 2; drag 700 400 900 400; screenshot --name Turned"
 
+Agents share the one machine, so anything that touches the game or the loaded mods needs a turn:
+
+    py -3 main.py task register --agent <you> --game GIMI --about "check Citlali5"
+    py -3 main.py task acquire T1
+    py -3 main.py --task T1 screenshot
+    py -3 main.py task done T1
+
 Read README.md (and AI Agent Help/GameView/CLAUDE.md) before using it.
 """
 
@@ -17,7 +24,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from GameView import capture, keys, migoto, win32  # noqa: E402
+from GameView import capture, clock, keys, migoto, scheduler, turns, win32  # noqa: E402
 from GameView import config as cfg  # noqa: E402
 from GameView import helper  # noqa: E402
 from GameView.game import (UID_STRIP, GameViewError, Session, findTarget, gameProcesses,  # noqa: E402
@@ -27,6 +34,13 @@ from GameView.game import (UID_STRIP, GameViewError, Session, findTarget, gamePr
 # ELEVATED when the game is.
 INTERACTIVE = {"screenshot", "compare", "key", "hold", "type", "click", "move", "drag", "look",
                "scroll", "reload", "dump", "close", "do", "toggle"}
+
+
+def _needsTurn(args):
+    """Whether a command uses what agents share: the game, the desktop, or the loaded mods."""
+    if args.command == "mods":
+        return args.action not in ("scan", "list")
+    return args.command in INTERACTIVE or args.command == "launch"
 
 
 class Context:
@@ -93,13 +107,13 @@ def cmdScreenshot(args, ctx):
         if args.method != "print" or args.original:
             session.ensureFocus()
         if args.settle:
-            time.sleep(args.settle)
+            clock.sleep(args.settle)
         if args.original:
             vks = _hotkey(ctx, "show_original", "f9")
             for vk in vks:
                 session.keyDown(vk)
             try:
-                time.sleep(0.35)
+                clock.sleep(0.35)
                 image, method = session.grab(args.method)
             finally:
                 for vk in reversed(vks):
@@ -163,13 +177,13 @@ def cmdCompare(args, ctx):
     session = ctx.session
     session.ensureFocus()
     if args.settle:
-        time.sleep(args.settle)
+        clock.sleep(args.settle)
     modded, _ = session.grab(args.method)
     vks = _hotkey(ctx, "show_original", "f9")
     for vk in vks:
         session.keyDown(vk)
     try:
-        time.sleep(0.35)
+        clock.sleep(0.35)
         original, _ = session.grab(args.method)
     finally:
         for vk in reversed(vks):
@@ -219,7 +233,7 @@ def _similar(a, b):
 def cmdKey(args, ctx):
     for i, chord in enumerate(args.chords):
         if i:
-            time.sleep(args.gap / 1000.0)
+            clock.sleep(args.gap / 1000.0)
         ctx.session.chord(_vks(chord), hold=args.hold / 1000.0, forceVk=args.vk)
     print("pressed {}".format(" ".join(args.chords)))
 
@@ -263,7 +277,7 @@ def cmdScroll(args, ctx):
 
 
 def cmdWait(args, ctx):
-    time.sleep(args.seconds)
+    clock.sleep(args.seconds)
 
 
 # ---------------------------------------------------------------- 3DMigoto commands
@@ -380,9 +394,6 @@ def cmdDump(args, ctx):
     session = ctx.session
     session.ensureFocus()
     original = None
-    if args.options:
-        original = migoto.setAnalyseOptions(folder, args.options)
-        _reload(ctx)
     toggled = False
     dumpKey = _hotkey(ctx, "analyse_frame", "f8")
 
@@ -392,6 +403,9 @@ def cmdDump(args, ctx):
     progress = (lambda s: print("  ... {} files, {:.0f} MB".format(s[0], s[1] / 1e6),
                                 flush=True)) if args.verbose else None
     try:
+        if args.options:
+            original = migoto.setAnalyseOptions(folder, args.options)
+            _reload(ctx)
         before = migoto.dumpFolders(folder)
         offset = migoto.logSize(folder)
         press()
@@ -403,7 +417,7 @@ def cmdDump(args, ctx):
                 cfg.huntingMode(folder)))
             session.chord(_hotkey(ctx, "toggle_hunting", "num0"), hold=0.15)
             toggled = True
-            time.sleep(1.0)
+            clock.sleep(1.0)
             offset = migoto.logSize(folder)
             press()
             name = migoto.waitForDump(folder, before, offset, press, session.target.hwnd,
@@ -470,7 +484,7 @@ def cmdLaunch(args, ctx):
                 print("It is probably still on a loading / login screen: screenshot it and click "
                       "through (Genshin: click anywhere on the door screen).")
                 return
-        time.sleep(2.0)
+        clock.sleep(2.0)
     raise GameViewError("no {} window after {}s".format(importer, args.wait))
 
 
@@ -571,6 +585,15 @@ def cmdMods(args, ctx):
             print("available: {} folders parked in {} (--all lists them)".format(len(available),
                                                                                 folder))
         return
+    try:
+        _moveMods(args, ctx, importer, folder, source)
+    finally:  # a move that stopped halfway still changed what is loaded
+        turns.rememberMods(args.task, importer, folder)
+    print("Now `reload` (F10) for the game to see it. `mods {} restore` undoes every move.".format(
+        importer))
+
+
+def _moveMods(args, ctx, importer, folder, source):
     if args.action == "restore":
         undone, failed = migoto.restoreMods(importer)
         print("moved back: {}".format(", ".join(undone) or "nothing"))
@@ -589,8 +612,6 @@ def cmdMods(args, ctx):
         print("parked: {}".format(", ".join(parked) or "nothing"))
         print("loaded: {}".format(", ".join(loaded) or "nothing"))
         print("kept (libraries): {}".format(", ".join(kept) or "none"))
-    print("Now `reload` (F10) for the game to see it. `mods {} restore` undoes every move.".format(
-        importer))
 
 
 def cmdClean(args, ctx):
@@ -620,6 +641,104 @@ def cmdHelper(args, ctx):
         print("running: {}".format(reply) if reply else "not running")
 
 
+def _seconds(text):
+    """90, 90s or 12m."""
+    text = text.strip().lower()
+    scale = {"s": 1, "m": 60}.get(text[-1:], None)
+    try:
+        value = float(text[:-1] if scale else text) * (scale or 1)
+    except ValueError:
+        value = 0
+    if not 0 < value < float("inf"):
+        raise argparse.ArgumentTypeError("{!r} is not a duration such as 90s or 12m".format(text))
+    return value
+
+
+def cmdTaskRegister(args, ctx):
+    games = ctx.config.get("importers", {})
+    if args.game not in games:
+        raise GameViewError("unknown game {}; configured: {}".format(args.game, ", ".join(games)))
+    with scheduler.transaction() as s:
+        task = s.register(args.agent, args.game, args.priority, args.estimate, args.about)
+        level, slice_ = s.level(task), s.settings["sliceSeconds"]
+    print("registered {} for {} on {}, level {}".format(task["id"], task["agent"], task["game"],
+                                                        level))
+    print("  py -3 main.py task acquire {0}      wait for your turn\n"
+          "  py -3 main.py --task {0} <command>  every command that touches the game\n"
+          "  py -3 main.py task done {0}         as soon as you are finished".format(task["id"]))
+    if not args.estimate:
+        print("You may be switched out {} into a turn.".format(scheduler.duration(slice_)))
+
+
+def cmdTaskAcquire(args, ctx):
+    deadline = time.time() + args.wait
+    while True:
+        with scheduler.transaction() as s:
+            mine = s.poll(args.id)
+            ready = mine and s.state["turn"]["ready"]
+            holder, ahead = s.holder(), [t["id"] for t in s.ready()]
+        if mine or time.time() >= deadline:
+            break
+        time.sleep(1.0)
+    if not mine:
+        print("NOT YOUR TURN YET: {} has the machine, {} of {} waiting. Your place is kept, but only "
+              "while you ask: run `task acquire {}` again.".format(
+                  "{} ({})".format(holder["id"], holder["agent"]) if holder else "nobody",
+                  ahead.index(args.id) + 1, len(ahead), args.id))
+        return turns.RC_NOT_YOUR_TURN
+    cfg.useTask(args.id)
+    lines = [] if ready else turns.switchIn(args.id, ctx.config)
+    with scheduler.transaction() as s:
+        if s.begin(args.id) is None:
+            raise turns.NotYourTurn("the turn ended before it could start; `task acquire` again")
+        left = s.deadline() - time.time()
+    print("YOUR TURN: {} for {}".format(args.id, scheduler.duration(left)))
+    for line in lines:
+        print(line)
+
+
+def cmdTaskEnd(args, ctx):
+    done = args.action == "done"
+    with scheduler.transaction() as s:
+        task = s.giveUp(args.id, done)
+    if done:
+        cfg.useTask(args.id)
+        if os.path.isfile(cfg.STATE_FILE):
+            os.remove(cfg.STATE_FILE)
+        print("{} done after {} of game time{}".format(
+            args.id, scheduler.duration(task["used"]),
+            " (estimated {})".format(scheduler.duration(task["estimate"])) if task["estimate"]
+            else ""))
+    else:
+        print("{} gave up its turn; it keeps its level and is last in its queue".format(args.id))
+
+
+def cmdTaskList(args, ctx):
+    with scheduler.transaction() as s:
+        s.tick()
+        holder, ready, now = s.holder(), s.ready(), s.now
+        rows = ([holder] if holder else []) + ready
+        rows += [t for t in s.state["tasks"].values() if t not in rows]
+        left = s.deadline() - now if holder else 0
+        if holder:  # the turn in progress is only charged when it ends
+            holder = rows[0] = dict(holder, used=holder["used"] + now - s.state["turn"]["since"])
+        levels = {t["id"]: s.level(t) for t in rows}
+    if not rows:
+        print("no tasks: the machine is free")
+    for task in rows:
+        if task is holder:
+            state = "HAS THE MACHINE, {} left".format(scheduler.duration(left))
+        elif task in ready:
+            state = "waiting {}".format(scheduler.duration(now - task["waitingSince"]))
+        else:
+            state = "away {} (not asking for a turn)".format(scheduler.duration(now - task["seen"]))
+        print("{:5s} {:20.20s} {:5s} level {:2d} (priority {:2d})  used {:>7s}{}  {}  {}".format(
+            task["id"], task["agent"], task["game"], levels[task["id"]], task["priority"],
+            scheduler.duration(task["used"]),
+            " of ~" + scheduler.duration(task["estimate"]) if task["estimate"] else "", state,
+            task["about"]))
+
+
 def cmdDo(args, ctx):
     """Several steps in ONE invocation: one focus, one round trip through the helper, and the
     game is not handed back to the desktop between a key press and the screenshot after it."""
@@ -632,9 +751,10 @@ def cmdDo(args, ctx):
     parser = buildParser()
     for i, step in enumerate(steps, 1):
         argv = shlex.split(step)
-        if argv and argv[0] in ("do", "helper", "launch"):
+        if argv and argv[0] in ("do", "helper", "launch", "task"):
             raise GameViewError("step {} ({}) is not allowed inside `do`".format(i, argv[0]))
         stepArgs = parser.parse_args(argv)
+        stepArgs.task = args.task
         print("[{}/{}] {}".format(i, len(steps), step), flush=True)
         result = stepArgs.func(stepArgs, ctx)
         if result:
@@ -647,6 +767,9 @@ def cmdDo(args, ctx):
 def buildParser():
     parser = argparse.ArgumentParser(prog="main.py", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--task", default=os.environ.get(turns.TASK_ENV) or None, metavar="ID",
+                        help="the task whose turn it is, from `task register` (default: ${}). Goes "
+                        "before or after the command".format(turns.TASK_ENV))
     sub = parser.add_subparsers(dest="command", required=True)
 
     target = argparse.ArgumentParser(add_help=False)
@@ -831,6 +954,39 @@ def buildParser():
     p.add_argument("steps", nargs="?")
     p.add_argument("--file", help="one step per line")
     p.set_defaults(func=cmdDo)
+
+    for p in sub.choices.values():
+        # SUPPRESS: a subparser's default would overwrite a --task given before the command.
+        p.add_argument("--task", default=argparse.SUPPRESS, metavar="ID", help=argparse.SUPPRESS)
+
+    p = sub.add_parser("task", help="your turn on the machine: register / acquire / yield / done / "
+                       "list")
+    actions = p.add_subparsers(dest="action", required=True)
+    p = actions.add_parser("register", help="join the queue; prints the task id")
+    p.add_argument("--agent", required=True, help="who you are: the SAME name for all your tasks")
+    p.add_argument("-g", "--game", "-i", "--importer", required=True,
+                   help="GIMI / WWMI / ZZMI ...: what your commands drive unless they say otherwise")
+    p.add_argument("--priority", type=int, default=scheduler.DEFAULT_PRIORITY,
+                   help="0 (low) to 31 (high), default {}. Leave it unless the user set one".format(
+                       scheduler.DEFAULT_PRIORITY))
+    p.add_argument("--estimate", type=_seconds, metavar="DURATION",
+                   help="an HONEST estimate of the whole task (90s, 12m), to not be switched out at "
+                   "the normal slice. Running far past it costs you the right to estimate")
+    p.add_argument("--about", default="", help="what it is for, shown to the others")
+    p.set_defaults(func=cmdTaskRegister)
+    p = actions.add_parser("acquire", help="wait for your turn (exit {}: not yet, ask again)".format(
+        turns.RC_NOT_YOUR_TURN))
+    p.add_argument("id")
+    p.add_argument("--wait", type=_seconds, default=540.0,
+                   help="most time to wait before giving the shell back (default 9m)")
+    p.set_defaults(func=cmdTaskAcquire)
+    for name, text in (("yield", "let the others go first, and stay in the queue"),
+                       ("done", "finished: close the task")):
+        p = actions.add_parser(name, help=text)
+        p.add_argument("id")
+        p.set_defaults(func=cmdTaskEnd)
+    p = actions.add_parser("list", help="who has the machine and who is waiting")
+    p.set_defaults(func=cmdTaskList)
     return parser
 
 
@@ -847,6 +1003,14 @@ def _needsHelper(args, config):
     return win32.isProcessElevated(target.pid) is not False
 
 
+def _run(args):
+    ctx = Context(args)
+    try:
+        return args.func(args, ctx) or 0
+    finally:
+        ctx.close()
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     win32.setDpiAware()
@@ -857,16 +1021,38 @@ def main(argv=None):
     args = buildParser().parse_args(argv)
     try:
         config = cfg.load()
+        if args.command != "task" and args.task:
+            with scheduler.transaction() as s:
+                game = s.task(args.task)["game"]
+            cfg.useTask(args.task)
+            # Two games may be running: without -i, drive the one the task is for.
+            if hasattr(args, "importer") and not args.importer and not args.window:
+                args.importer = game
+        if _needsTurn(args) and not args.task:
+            raise turns.NotYourTurn(
+                "`{}` needs a turn on the machine, which other agents may be using. Register a task, "
+                "acquire it, then pass --task:\n"
+                "    py -3 main.py task register --agent <you> --game <GIMI|WWMI|ZZMI> --about "
+                "\"...\"\n    py -3 main.py task acquire <ID>\n"
+                "    py -3 main.py --task <ID> {}".format(args.command, args.command))
         if _needsHelper(args, config):
             timeout = getattr(args, "timeout", None) or 900.0
             if args.command == "launch":
                 timeout = args.wait + 60
-            return helper.forward(argv, timeout)
-        ctx = Context(args)
-        try:
-            return args.func(args, ctx) or 0
-        finally:
-            ctx.close()
+            # "=": a helper from before the scheduler then names the argument it does not know.
+            return helper.forward(["--task=" + args.task] + argv, timeout)
+        if _needsTurn(args):
+            with turns.Turn(args.task):
+                return _run(args)
+        return _run(args)
+    except turns.Cut:
+        sys.stderr.write("CUT: {0}'s turn ended while `{1}` was running, so it did not finish. Run "
+                         "`task acquire {0}`, take a screenshot, and pick up from there.\n".format(
+                             getattr(args, "id", None) or args.task, args.command))
+        return turns.RC_NOT_YOUR_TURN
+    except turns.NotYourTurn as e:
+        sys.stderr.write("error: {}\n".format(e))
+        return turns.RC_NOT_YOUR_TURN
     except GameViewError as e:
         sys.stderr.write("error: {}\n".format(e))
         return 2

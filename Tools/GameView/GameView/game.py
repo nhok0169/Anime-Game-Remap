@@ -2,9 +2,9 @@
 
 import fnmatch
 import re
-import time
 from datetime import datetime
 
+from . import clock
 from . import config as cfg
 from . import keys
 from . import win32
@@ -168,6 +168,9 @@ class Session:
             if not shot:
                 raise GameViewError("'view' coordinates are pixels of the last screenshot, and "
                                     "there is none yet: take one, or pass --space client/frac")
+            if shot.get("stale"):
+                raise GameViewError("another agent has used the machine since your last "
+                                    "screenshot: take a new one before clicking by its pixels")
             if tuple(shot.get("clientSize", ())) != (cw, ch):
                 raise GameViewError("the window is {}x{} but the last screenshot was of {}x{}: "
                                     "take a new one before clicking by its pixels".format(
@@ -193,12 +196,12 @@ class Session:
             for vk in vks:
                 self.keyDown(vk, forceVk)
                 pressed.append(vk)
-                time.sleep(0.02)
-            time.sleep(hold)
+                clock.sleep(0.02)
+            clock.sleep(hold)
         finally:
             for vk in reversed(pressed):
                 self.keyUp(vk, forceVk)
-                time.sleep(0.02)
+                clock.sleep(0.02)
 
     def holdKeys(self, vks, seconds):
         self.chord(vks, hold=seconds)
@@ -215,25 +218,25 @@ class Session:
 
     def click(self, x, y, space="view", button="left", count=1, hold=0.05):
         sx, sy = self.moveTo(x, y, space)
-        time.sleep(0.05)
+        clock.sleep(0.05)
         for _ in range(count):
             win32.mouseButton(button, True)
-            time.sleep(hold)
+            clock.sleep(hold)
             win32.mouseButton(button, False)
-            time.sleep(0.08)
+            clock.sleep(0.08)
         return sx, sy
 
     def drag(self, x1, y1, x2, y2, space="view", button="left", duration=0.6, steps=30):
         """Press, glide, release -- e.g. to turn a character on the character screen."""
         sx1, sy1 = self.moveTo(x1, y1, space)
         sx2, sy2 = self.toScreen(x2, y2, space)
-        time.sleep(0.05)
+        clock.sleep(0.05)
         win32.mouseButton(button, True)
         try:
             for i in range(1, steps + 1):
                 t = i / steps
                 win32.mouseMoveAbs(sx1 + (sx2 - sx1) * t, sy1 + (sy2 - sy1) * t)
-                time.sleep(duration / steps)
+                clock.sleep(duration / steps)
         finally:
             win32.mouseButton(button, False)
         return (sx1, sy1), (sx2, sy2)
@@ -248,7 +251,7 @@ class Session:
             tx, ty = int(round(dx * i / steps)), int(round(dy * i / steps))
             win32.mouseMoveRel(tx - doneX, ty - doneY)
             doneX, doneY = tx, ty
-            time.sleep(duration / steps)
+            clock.sleep(duration / steps)
 
     def scroll(self, notches, x=None, y=None, space="view"):
         if x is not None and y is not None:
@@ -258,7 +261,7 @@ class Session:
         step = 1 if notches > 0 else -1
         for _ in range(abs(int(notches))):
             win32.mouseWheel(step)
-            time.sleep(0.06)
+            clock.sleep(0.06)
 
     # ---------------------------------------------------------- capture
 

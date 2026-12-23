@@ -251,4 +251,9 @@ def forward(argv, timeout):
         sys.stdout.write(result["out"])
     if result.get("err"):
         sys.stderr.write(result["err"])
+        if "unrecognized arguments: --task" in result["err"]:
+            sys.stderr.write("The helper was started from a checkout whose GameView predates the "
+                             "scheduler. Ask the user to restart it from this one:\n"
+                             "    py -3 \"{0}\" helper stop\n    py -3 \"{0}\" helper start\n"
+                             .format(cfg.MAIN_PY))
     return int(result.get("rc", 1))

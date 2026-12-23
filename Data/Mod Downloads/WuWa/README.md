@@ -241,5 +241,126 @@ unexplained. Zani's menu buffers and `Metadata.json` are also byte-identical to 
   are those no other character's dump binds: `358cb48c` (Zani) and `6594e301` (ZaniDowntown), their 512 x 25 subsurface lookups;
   `23b99a44` and `7d7e5763` (both); `2a41ff4b` and `7a3b35a7` (ZaniDowntown).
 
+**`Hiyuki/4_0` and `HiyukiNoire/4_0` (2026-12-23)** (Soundless Prayer, her original outfit, and Lune Noire). WWMI-Assets
+has neither, so both come from character-menu dumps at WuWa 4.0 with LOD bias `2`, no Hiyuki mod and no RabbitFX
+loaded: `FrameAnalysis-Hiyuki40Menu-2026-12-23-041705` and `FrameAnalysis-HiyukiNoire40Menu-2026-12-23-040900`
+(each outfit's card selected in Resonator Outfits), extracted with `wwmiExtractDump.py --only <vb0>`.
+`wwmiCheckDownload.py` finds `Position`, `Vector`, `Color`, `Texcoord` and `Index` among the slots the draws bound, 0
+unexplained.
+
+| character | `vb0` | `ib` | components | merged skeleton | blend remap | weights |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Hiyuki` | `91cff509` (`vb1=34d6b3a7`, `vb2=962731b5`, `vb3=e32b087a`) | `747112b3` (`R32_UINT`) | 7, 86322 vertices | 379 slots, highest bone 353 | components 4, 5 | 8 (16-byte `Blend.buf`) |
+| `HiyukiNoire` | `150e8122` (`vb1=e090e02a`, `vb2=0e622b5b`, `vb3=5b3002bd`) | `266090fa` (**`R16_UINT`**) | 8, 65511 vertices | 390 slots, highest bone 380 | components 4, 5, 6 | 8 (16-byte `Blend.buf`) |
+
+Both bind skeleton `cb4` `f02baf77`. **They are the first folders here with TWO BATCHES of shape keys** (161 keys each,
+past the 128 slots of one). The game dispatches its shape key loader once per batch over the same buffers, and each
+batch has 128 offsets of its own, counted from 0. So `<Name>ShapeKeyOffset.buf` is 1024 bytes rather than 512 (batch 0's
+128 offsets, then batch 1's), the layout WWMI Tools 1.9.4 writes into a mod, and `<Name>Metadata.json`'s `shapekeys` has
+a `batches` list; its `checksum` and `dispatch_y` are batch 0's.
+
+| character | batch | checksum | `dispatch_y` | first entry | entries |
+| --- | --- | --- | --- | --- | --- |
+| `Hiyuki` | 0 / 1 | 926 / 825 | 1644 / 542 | 0 / 52582 | 52582 / 17340 |
+| `HiyukiNoire` | 0 / 1 | 4638 / 4713 | 1687 / 479 | 0 / 53956 | 53956 / 15317 |
+
+Hiyuki's numbers are the ones real mods of hers declare (`shapekey_checksum_batch0`, ...), and every key of both was
+compared with the game's raw loader buffers (`cs-t0`, `cs-t1`): 0 differ.
+
+The textures are the dumps', under the hashes the game binds at LOD bias `2`. Beside the extractor's (22 and 23, each
+identical in a second dump of the same outfit) are the ones it leaves out for being small or written as a `.jpg`, each a
+byte copy of a `dump_tex dds` dump's `.dds` (`FrameAnalysis-Hiyuki40TexDDS-2026-12-23-042014`,
+`FrameAnalysis-HiyukiNoire40TexDDSb-2026-12-23-042328`). Every one is set by a draw of the character:
+
+| character | added | what |
+| --- | --- | --- |
+| both | `30bf03f4`, `7a9915c5` | `ps-t6` / `ps-t5` maps of Hiyuki's component 4 and the skin's 6 |
+| | `4eaa9816` | `ps-t3` of the component 1 pass |
+| | `2d7c5726`, `b0f668d2` | the last component's `ps-t0`, and component 2's `ps-t1` |
+| `Hiyuki` | `88cf890d`, `d683f054`, `d74a92b4` | the 2048 x 2048 8-bit `ps-t2` maps of components 3, 4, 5 |
+| | `4153da70`, `12bfce6f`, `5e57f594` | `ps-t2` of components 0 and 1, and component 1's 512 x 4 `ps-t4` |
+| | `19beda7b` | the 512 x 25 subsurface lookup |
+| | `8c3518c5` | component 6's `ps-t1` |
+| `HiyukiNoire` | `879eb40e`, `71028248`, `68098441` | the 2048 x 2048 8-bit `ps-t2` maps of components 3, 4, and 5 with 6 |
+| | `25b1565e`, `2f703a04`, `bea51129` | `ps-t2` of components 0 and 1, and component 1's 512 x 4 `ps-t4` |
+| | `5c290276` | the 512 x 25 subsurface lookup, the one Changli binds |
+| | `031bd594` | a 256 x 256 map of components 3 and 6 |
+| | `8f4cd91d`, `f0fdf572` | component 7's two `ps-t1` maps |
+
+Left out because other characters' dumps bind them too: `3e171584`, `99527ecc`, `308e6e5e` and, for Hiyuki, `6bf7a371`.
+
+**`Mornye/4_0` and `MornyePlush/4_0` (2026-12-23)** come from frame dumps at WuWa 4.0 with LOD bias `2` and no Mornye mod
+installed: WWMI-Assets has neither. The account owns neither, so the base outfit was dumped from Gallery -> Crossing Stars
+(`FrameAnalysis-Full40Mornye-2026-12-23-044051`) and Plush Dream from its Outfit Store preview
+(`FrameAnalysis-Full40MornyePlush-2026-12-23-044358`). `wwmiExtractDump.py --only <vb0>` dropped the draws that bind the scene's
+`cb4` (`4785ce09`), and `wwmiCheckDownload.py` finds `Position`, `Vector`, `Color`, `Texcoord` and `Index` among the slots the draws
+bound, 0 unexplained.
+
+| character | `vb0` | `ib` | components | merged skeleton | blend remap | weights |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Mornye` | `691e4f5f` (`vb1=7aabe134`, `vb2=c1367cb8`, `vb3=d4fada68`) | `a88c9399` | 8, 65538 vertices | 501 slots, highest bone 484 | components 3, 4, 5, 7 | 8 (16-byte `Blend.buf`) |
+| `MornyePlush` | `ba8bd56f` (`vb1=53530fca`, `vb2=4c5c6c5a`, `vb3=3a9e065d`) | `50ac93ef` | 8, 103307 vertices | 431 slots, highest bone 428 | components 4, 5, 6 | 8 (16-byte `Blend.buf`) |
+
+Both bind skeleton `cb4` `f02baf77`, and both shape-key checksums match `Metadata.json` (3389 and 2161; `shapekey_offsets`
+`fd462f84` / `de81638d`, `shapekey_scale` `fbbbfeab` / `21678d01`).
+
+The textures (40 and 45) are under the live hashes the game binds at LOD bias `2`. The extractor wrote 25 and 28 of them; the other
+15 and 17 are ones its 256 KB floor or 3DMigoto's `.jpg` previews left out (the `R8_UNORM` detail / code maps, ramps, subsurface
+lookups and small eye and face maps), each a byte copy of the `.dds` in a second pair of dumps with
+`analyse_options = dump_tex dds` (`FrameAnalysis-TexDDS40MornyePlush-2026-12-23-044659`, `FrameAnalysis-TexDDS40Mornye-2026-12-23-044915`).
+All 85 are byte-identical to the second dump's. Left out on purpose, though the draws bind them:
+
+* textures both outfits bind alike and other characters bind too: `308e6e5e`, `30bf03f4`, `3e171584`, `4e25834d`, `552762e7`,
+  `7a9915c5`, `99527ecc`, `3b7bb80a`;
+* the frame's own targets, whose contents change within a dump or between two: `7a11ab4c`, `8cf41b68`, `a1332656`, and the depth buffer
+  `2c25c841`. The extractor does write that last one as a texture, so `TextureUsage.json` lists it and a `--check` reports it.
+
+**`RoverF/4_0` and `RoverFSpark/4_0` (2026-12-23)** -- the female Rover's Wandering Traveler (her original outfit) and
+Perpetual Spark -- come from character-menu dumps at WuWa 4.0 with LOD bias `2` and no Rover mod loaded:
+`FrameAnalysis-Full40RoverF-2026-12-23-043506` and `FrameAnalysis-Full40RoverFSpark-2026-12-23-043311` (each outfit's card
+selected in Resonator Outfits), extracted with `wwmiExtractDump.py --only <vb0>`. `wwmiCheckDownload.py` finds `Position`,
+`Vector`, `Color`, `Texcoord` and `Index` among the slots the draws bound, 0 unexplained.
+
+| character | `vb0` | `ib` | components | merged skeleton | blend remap | weights |
+| --- | --- | --- | --- | --- | --- | --- |
+| `RoverF` | `06fb2903` (`vb1=87f9fef3`, `vb2=b9183a78`, `vb3=5722cab6`) | `f06093fa` (**`R16_UINT`**) | 7, 41562 vertices | 194 slots, highest bone 189 | none | 8 (16-byte `Blend.buf`) |
+| `RoverFSpark` | `3b03a370` (`vb1=f0dc8026`, `vb2=949a5a41`, `vb3=d20fcdc4`) | `8d00c9a3` (**`R16_UINT`**) | 6, 56523 vertices | 304 slots, highest bone 302 | component 4 | 8 (16-byte `Blend.buf`) |
+
+Both bind skeleton `cb4` `f02baf77`, and both have **two batches of shape keys** (161 keys), so `<Name>ShapeKeyOffset.buf` is
+1024 bytes: 128 offsets per batch, each batch counted from 0. `<Name>Metadata.json`'s `shapekeys` lists them under
+`batches`; its `checksum` and `dispatch_y` are batch 0's. Every key was compared with the game's raw loader buffers
+(`cs-t0`, `cs-t1`): 0 entries differ.
+
+| character | shape key offsets / scale | batch | checksum | `dispatch_y` | first entry | entries |
+| --- | --- | --- | --- | --- | --- | --- |
+| `RoverF` | `cfd1b528` / `de97705a` | 0 / 1 | 1398 / 705 | 1685 / 554 | 0 / 53918 | 53918 / 17708 |
+| `RoverFSpark` | `55089a35` / `c2dc3697` | 0 / 1 | 1398 / 705 | 1649 / 497 | 0 / 52750 | 52750 / 15887 |
+
+**WWMI-Assets' `RoverFemale` (2.7, `vb0` `3533a957`, 31790 vertices) is an older model of her**, and most of her textures were
+redrawn since: only 2 of its 22 pair with the 4.0 dump by pixels (`1dcc0f1d` -> `5764478b`, `8383cbbf` -> `a506a70d`), so there
+is no `RoverFLiveHashes.json`. It has no `RoverFSpark`. Mods made before 4.0 name other `vb0`s: `3533a957`, `e8b5a730`,
+`bd26f515`, `06482222`, `be84b775`, `25a5716a`, `a38211d3` and `b7b6abd9` for RoverF, `aa9d9edb` for RoverFSpark.
+
+The textures are the dumps', under the hashes the game binds. The extractor's own (16 and 17) are identical in a second dump
+of each outfit; added beside them, byte copies of that second (`dump_tex dds`) dump's files, are the ones it leaves out for
+being small or written as a `.jpg`. Every one is set by a draw of the character:
+
+| character | added | what |
+| --- | --- | --- |
+| both | `028039ba`, `4eaa9816` | the 512 x 4 `ps-t4` and the `ps-t3` of components 0 and 1 |
+| | `30bf03f4`, `7a9915c5` | `ps-t1` / `ps-t2` of RoverF's component 6, `ps-t6` / `ps-t5` of the skin's 4 |
+| | `8c3518c5` | component 5's `ps-t1` |
+| `RoverF` | `f813702e`, `e40b43c4` | the 2048 x 2048 8-bit `ps-t2` maps of components 3 and 4 |
+| | `8ef5ec6e`, `2962a6b5` | `ps-t2` of components 0 and 1 |
+| | `a67a0753`, `b1cc2f76` | `ps-t0` of components 0 and 1 |
+| | `6b6f11c4` | component 2's `ps-t1` |
+| | `e9e73331` | the 512 x 25 subsurface lookup |
+| `RoverFSpark` | `82837e0d`, `f73250e5` | the 2048 x 2048 8-bit `ps-t2` maps of components 3 and 4 |
+| | `e48ec485`, `f2c6ceb0` | `ps-t2` of components 0 and 1 |
+| | `8711becc`, `3409f0dc` | component 2's `ps-t0` and `ps-t1` |
+| | `839361fe` | the 512 x 25 subsurface lookup |
+
+Left out because other characters bind them too: `3e171584`, `99527ecc` and `6bf7a371`.
+
 Not yet wired into a parser: `DownloadTools::urlPath` composes `GI/<char>/<version>/...` and needs
 a game folder before a WuWa fixer can fetch these (2026-09-19).

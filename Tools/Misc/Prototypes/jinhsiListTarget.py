@@ -62,7 +62,7 @@ OTHER = {"component0": {"other": [("hairOutline", "hairOutline"), ("ramp", "ramp
                         "other2": [("faceShadow", "faceShadow"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
          "component3": {"other": [("bodyDiffuse", "bodyDiffuse"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
          "component4": {"other": [("skirtDiffuse", "dressDiffuse"), ("ramp", "ramp"), ("ramp", "rampSpare")]},
-         "component5": {"other": [("eyeHighlight", "eyeHighlight"), ("ramp", "ramp"), ("ramp", "rampSpare")]}}
+         "component5": {"other": [("eyeMask", "eyeMask"), ("eyeHighlight", "eyeHighlight"), ("ramp", "ramp"), ("ramp", "rampSpare")]}}
 
 # her roles the skin's slot has no register for, bound at her own register for a draw with her own shader (her hair's
 # normal map, which her hair shader reads and the skin's does not)

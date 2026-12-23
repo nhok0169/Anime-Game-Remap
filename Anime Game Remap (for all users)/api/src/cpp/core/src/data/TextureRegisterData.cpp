@@ -468,6 +468,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeIris"}, "ps-t0"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeMask"}, "ps-t1"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeDiffuse"}, "ps-t2"},
+        // her eye-highlight pass reads the eye mask beside the highlight: every 3.8 and 4.0 dump, and WWMI-Assets' TextureUsage.json for the earlier shader
+        {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeMask@other"}, "ps-t0"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeHighlight@other"}, "ps-t1"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "ramp@other"}, "ps-t3"},
         {{"2.3", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "rampSpare@other"}, "ps-t4"},
@@ -517,6 +519,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "bodyDiffuse@other"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "ramp@other"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component4", "rampSpare@other"}, "ps-t5"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeMask@other"}, "ps-t0"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "eyeHighlight@other"}, "ps-t1"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "ramp@other"}, "ps-t4"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "component5", "rampSpare@other"}, "ps-t5"},

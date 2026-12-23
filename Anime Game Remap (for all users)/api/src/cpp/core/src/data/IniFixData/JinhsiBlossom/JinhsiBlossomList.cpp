@@ -14,7 +14,7 @@
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h"
 
 #include "AGRemapCore/data/IniFixData/TemplateFixer.h"
-#include "AGRemapCore/model/IniNamingTools.h"
+#include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupPartEdits.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResRegCollect.h"
@@ -112,7 +112,7 @@ namespace AGRemapCore {
                             edit->resPredicates[own] = [namesFile](const std::string&, const std::string& value, const auto&) { return namesFile(value); };
                             unref.edits[{"", c}].push_back(run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::make_unique<RegNewVals<>>(
                                 std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>>{{reg, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
-                                    [namesFile](const std::string& old, const ModType*) { return namesFile(old) ? IniNamingTools::removeRefPrefix(old) : old; }))}})))));
+                                    [namesFile, iniFile = run.iniFile](const std::string& old, const ModType*) { return namesFile(old) ? iniFile->resourceNamed(old) : old; }))}})))));
                         }
                     }
                 }

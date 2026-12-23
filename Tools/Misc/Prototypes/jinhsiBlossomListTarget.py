@@ -555,7 +555,7 @@ def makeFixer(parser, toModName, modTypeId):
                   url = FRB.DownloadTools.url("WuWa", SOURCE, FOLDER[role], SOURCE, "Texture" + h, FRB.FileExt.DDS))})},
               resPredicates = {graph: lambda key, value, d, role = role: value.strip() == DOWNLOAD[role] for graph in BOUND_GRAPHS}))
           for role, h in HASH.items()],
-        named("ownMaskLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: N.removeRefPrefix(old) if namesFile(old) else old)
+        named("ownMaskLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: iniFile.resourceNamed(old) if namesFile(old) else old)
                                                                                for reg in regs})]
                                                    for graph, regs in MASK_REGS.items() if graph[1] == ""}])),
         named("texEdits", FRB.ResRegCollect(MASK_REGS,

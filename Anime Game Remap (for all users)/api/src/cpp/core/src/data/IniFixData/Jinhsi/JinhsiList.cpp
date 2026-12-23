@@ -46,7 +46,7 @@ namespace AGRemapCore {
                    {"component2", {{"other", {"faceDiffuse", "ramp", SPARE}}, {"other2", {"faceShadow", "ramp", SPARE}}}},
                    {"component3", {{"other", {"bodyDiffuse", "ramp", SPARE}}}},
                    {"component4", {{"other", {{"skirtDiffuse", "dressDiffuse"}, "ramp", SPARE}}}},
-                   {"component5", {{"other", {"eyeHighlight", "ramp", SPARE}}}}};
+                   {"component5", {{"other", {"eyeMask", "eyeHighlight", "ramp", SPARE}}}}};
         // her hair is drawn by her own hair shader (her DrawPasses' `main.gameShader`), which reads her hair's normal map: the
         // skin's hair has no register for it, so it is bound at hers, the mod's file else her game texture
         t.overlayRoles = {{"component1", {"hairMap"}}};

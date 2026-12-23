@@ -49,8 +49,8 @@ namespace AGRemapCore {
                   {"component6", {T, "component6", {"napeGlow"}}},
                   {"component7", {T, "component4", {{"sheerNormal", "skirtNormal"}, {"sheerDiffuse", "skirtDiffuse"}, "ramp"}}}};
         // Jinhsi's outline pass (other) reads a diffuse (her hair's own outline map), her face's shadow pass (other2) its shadow
-        // map and her eyes' highlight pass the mask and the highlight. Jinhsi's bangs have no outline
-        // pass, and their eye-highlight pass (other2) reads the shadow map her face's draw left bound: left to the game
+        // map and her eyes' highlight pass the mask and the highlight. Jinhsi's bangs' last draw
+        // sets no texture, and their eye-highlight pass (other2) reads the shadow map her face's draw left bound: left to the game
         t.other = {{"component1", {{"other", {{"hairDiffuse", "hairOutline"}}}}},
                    {"component2", {{"other", {"faceDiffuse"}}, {"other2", {"faceShadow"}}}},
                    {"component3", {{"other", {{"dressDiffuse", "skirtDiffuse"}}}}},

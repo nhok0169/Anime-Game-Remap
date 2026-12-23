@@ -54,7 +54,7 @@ MAIN = {"component0": [("bangsDiffuse", "bangsDiffuse"), ("bangsStrand", "bangsS
         "component7": [("sheerNormal", "skirtNormal"), ("sheerDiffuse", "skirtDiffuse"), ("ramp", "ramp")]}
 
 # ...and its lists for Jinhsi's other passes of the slot: the outline pass (other), her face's shadow pass (other2).
-# Jinhsi's bangs have no outline pass, and their eye-highlight pass (other2) reads the shadow map her face's draw left bound: left
+# Jinhsi's bangs' last draw sets no texture, and their eye-highlight pass (other2) reads the shadow map her face's draw left bound: left
 # to the game
 OTHER = {"component1": {"other": [("hairDiffuse", "hairOutline")]},
          "component2": {"other": [("faceDiffuse", "faceDiffuse")], "other2": [("faceShadow", "faceShadow")]},

@@ -47,7 +47,6 @@
 #include "AGRemapCore/data/RabbitFX.h"
 #include "AGRemapCore/model/buffers/WWMIBlend.h"
 #include "AGRemapCore/model/files/TexcoordFile.h"
-#include "AGRemapCore/tools/files/FileDownload.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegIfTemplateAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphEdits/RegSurroundedAdd.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupEdit.h"

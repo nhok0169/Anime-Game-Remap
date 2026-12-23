@@ -883,6 +883,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main"}, "eab843cc0de7396a"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.ps"}, "5d363490c1cca062"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.tags"}, "3381.91"},
+        {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.psTag"}, "3381.913"},
         // her hair and bangs are shaded by her own hair shaders too: the skin's hair shader has no input for her hair's
         // normal map and draws her hair paler
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component0", "main.gameShader"}, "JinhsiBangs"},
@@ -914,7 +915,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "main.gameShader"}, "JinhsiBody"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main"}, "900d344b25860cbd"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component4", "main.ps"}, "ea94eea95757453f"},
-        // her body's and skirt's main pixel shaders get a tag each (`ps == <tag>`): near the camera the game swaps them for
+        // her hair's, body's and skirt's main pixel shaders get a tag each (`ps == <tag>`): near the camera the game swaps them for
         // dithered ones to fade her out, and a pass drawn with another character's own shader must leave those draws to the
         // game, or that part stays solid. The skin's dress and body have one each for the same reason
         {{"3.8", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component3", "main.psTag"}, "3381.7611"},
@@ -1301,6 +1302,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main"}, "eab843cc0de7396a"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.ps"}, "f7d2006a750f5222"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.tags"}, "3381.91"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.psTag"}, "3381.913"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "main.gameShader"}, "JinhsiHair"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "other"}, "099489fc7a743808"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "component1", "other.ps"}, "9b4b2d7158e99785"},

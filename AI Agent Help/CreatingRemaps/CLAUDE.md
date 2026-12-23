@@ -1529,7 +1529,7 @@ shader DOES with each channel, and tally the codes under the faulty part, before
 **A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
 buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
 
-**The pair's code review epochs (step 12): what seven of them found.** Every bug was in code the A/B could not question, because the
+**The pair's code review epochs (step 12): what eight of them found.** Every bug was in code the A/B could not question, because the
 C++ and the Python twin had it alike:
 
 - **A mod draws from a list its section CALLS, and three steps read only the section's own `drawindexed` lines** (epochs 1 and 4).
@@ -1546,7 +1546,10 @@ C++ and the Python twin had it alike:
 - **A ribbon cut by a stepped edge is two drapes on bones that move apart, and it can be measured offline** (2026-12-23): skin the mod
   with each dump's merged skeleton (normalised by the pelvis bone, menu AND overworld poses), take how far the strip sits in front of
   what it hangs over, and try every bone on it. The skin's front ribbon sat 1 unit BEHIND the dress in each menu pose and in no
-  overworld one; its middle bones on Jinhsi's front hips (71 / 68) fixed it in one round in game.
+  overworld one; its middle bones on Jinhsi's front hips (71 / 68) fixed it in one round in game. The same bones parted her two back
+  streamers, which crossed on the thighs (a thigh carries whatever hangs from it across the other leg in a walking pose).
+- **A pass drawn by a copied shader needs `<pass>.psTag` on the TARGET's row** (epoch 8): near the camera the game keeps the vertex
+  shader and swaps the pixel shader for a dithered one, so a guard on `vs` alone keeps that part solid while the rest fades.
 - **A mod may spell a resource in another letter case, or bind it by `ref`** (epochs 6 and 7): 3DMigoto takes both, and a resource
   edit looks its section up by exact name. The face mask's line and then the shared `vb4` line made the fix skip the whole `.ini`, or
   (`ref`) write no blend at all. Write the line as the resource is declared (`iniFile.resourceNamed`) before the edit. When one line

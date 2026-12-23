@@ -5766,7 +5766,6 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a92e28d73f27060ae2170bccc204e0020" kind="variable"><name>download</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a33e930ca33d0e21334ad9838f26e6006" kind="variable"><name>made</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1ad79a133e73a5ac8d479e078ebbad33c4" kind="variable"><name>texcoord</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1aff2871330f43efe75497b769a2f04ebc" kind="variable"><name>colour</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1ae0306bf0f1d3409cab5f76895bcac95e" kind="variable"><name>fileGraphs</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a284a39aece20c6103f9b92c22d70d87c" kind="variable"><name>ownShaderOf</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a862309c8eb8ec4653867d79dc9c37534" kind="function"><name>Names</name></member>
@@ -8342,7 +8341,6 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa53b696d94fa243bb6fe25ebac5d8c98" kind="variable"><name>influences</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a2fba3d448d01bf5956409966cd903515" kind="variable"><name>anchorChains</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a034362b560f53761b784d6a5a3324497" kind="variable"><name>currentPoseInCb3Only</name></member>
-    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1adff090f34c8bb6265ad3e0217e03539e" kind="variable"><name>vertexColours</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aec3ceb1955a6e7124e4c62e8e2952782" kind="variable"><name>hiddenMeshes</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a0acb1ba2eaff7501e0f7279d24044abf" kind="variable"><name>targetLabels</name></member>
   </compound>

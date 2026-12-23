@@ -304,6 +304,7 @@ def makeFixer(parser, toModName, modTypeId):
     STAND_IN = {role: DOWNLOAD[role] for role in HASH}
     POSITION, VERTEX_VG = iniFile.resourcePath(K.WWMIPositionBuffer), iniFile.resourcePath(K.Resource + "BlendRemapVertexVGBuffer")
     SKIPS = FRB.ResRegCollect.skipsKeywords()
+    namesFile = lambda value: iniFile.resourcePath(iniFile.resourceNamed(value)) is not None
     BLEND_FILE = next((r.value.strip() for r in [parser.parseData.firstCollected(DECLARED, K.WWMIBlendBuffer, K.Filename)] if r), "")
     MESH_FOLDER = posixpath.dirname(BLEND_FILE.replace("\\", "/"))
     # the WWMI runtime's values: her merged skeleton, remapped into the skin's numbering (once a frame on a latch where the mod
@@ -604,14 +605,15 @@ def makeFixer(parser, toModName, modTypeId):
 
         # ---- the blend, through her vertex group row onto the skin's (her newest numbering, the mod's own
         #      being the blend remap's), at the skin's width, in every file, in the remap's local ids
-        # a line of the mod's that names a file is first written with the resource as it is declared: no `ref`, and in its own letter case
+        # a line of the mod's that names a file is first written with the resource as it is declared: no `ref`, and in its own letter case;
+        # a line that names none is left as it is
         named("blend", FRB.GraphGroupEdit([{obj: [FRB.RegNewVals({K.WWMIBlendReg: FRB.FromOldVal(lambda old, modType:
-            iniFile.resourceNamed(old) if iniFile.resourcePath(iniFile.resourceNamed(old)) is not None else old)})] for obj in TARGET_OBJS}], everyGroup = True)),
+            iniFile.resourceNamed(old) if namesFile(old) else old)})] for obj in TARGET_OBJS}], everyGroup = True)),
         named("blend", FRB.ResRegCollect({(0, *obj): K.WWMIBlendReg for obj in TARGET_OBJS},
             {"blend": FRB.VGRemapBlendReplace((0, "", "blend"), S, FROM, TO, row = NEWEST_ROW, influences = INFLUENCES, remapInputs = "blendInputs",
                                               elements = lambda srcPath: FRB.WWMIBlend.blendElements(FRB.WWMIBlend.influencesOf(os.path.join(iniFile.folder, srcPath), 0, POSITION or "")),
                                               pairedIds = lambda srcPath: [FRB.VGRemapBlendReplace.PairedIds(os.path.normpath(os.path.join(iniFile.folder, BLEND_REMAP.remapFile("VertexVG"))), 2)])},
-            resPredicates = {(0, *obj): SKIPS for obj in TARGET_OBJS}, everyGroup = True)),
+            resPredicates = {(0, *obj): lambda reg, value, d: SKIPS(reg, value, d) and namesFile(value) for obj in TARGET_OBJS}, everyGroup = True)),
         named("blend", FRB.GraphGroupRemap({(0, "", "blend"): [(0, "", "blend", lambda name: name, True)]})),
         named("rebind", FRB.GraphGroupEdit([{obj: [FRB.RegPartEdit(FRB.RegNewVals({K.WWMIBlendReg: N.getRemapBlendResourceName("", TARGET) + "Buffer"}),
             lambda section: section.lower().startswith(FRB.WWMINames.OverrideSharedResourcesList.lower()))] for obj in TARGET_OBJS}], everyGroup = True)),

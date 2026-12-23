@@ -1929,7 +1929,7 @@ namespace AGRemapCore {
             // ---- the blend, through her vertex group row onto the target's (past 256 bones her newest numbering, the mod's
             //      own being the blend remap's; else the mod's own), at the target's width, in every file -- past 256 bones in the remap's local ids, the blend
             //      remap's three buffers written beside it from `blendInputs`. A line of the mod's that names a file is first
-            //      written with the resource as it is declared: no `ref`, and in its own letter case
+            //      written with the resource as it is declared: no `ref`, and in its own letter case; a line that names none is left as it is
             {
                 GraphGroupEdit<>::IniEdits declared;
                 for (const ModObj& obj : n.targetObjs) {
@@ -1960,8 +1960,8 @@ namespace AGRemapCore {
                 for (const ModObj& obj : n.targetObjs) {
                     const GraphId graph(0, obj.first, obj.second);
                     collect->srcRegs[graph] = K::WWMIBlendReg;
-                    collect->resPredicates[graph] = [SKIPS, &run](const std::string& reg, const std::string& value, const auto& data) {
-                        return SKIPS(reg, value, data) && run.ownBlends.count(StringTools::toLower(stripped(value))) == 0; };
+                    collect->resPredicates[graph] = [SKIPS, iniFile, &run](const std::string& reg, const std::string& value, const auto& data) {
+                        return SKIPS(reg, value, data) && iniFile->resourcePath(iniFile->resourceNamed(value)).has_value() && run.ownBlends.count(StringTools::toLower(stripped(value))) == 0; };
                 }
                 collect->everyGroup = true;
                 steps.push_back(named("blend", std::move(collect)));

@@ -609,13 +609,14 @@ def makeFixer(parser, toModName, modTypeId):
           for n, slot in enumerate(TARGET_SLOTS)],
 
         # ---- the blend, through her vertex group row onto Jinhsi's, at her width, in every file
-        # a line of the mod's that names a file is first written with the resource as it is declared: no `ref`, and in its own letter case
+        # a line of the mod's that names a file is first written with the resource as it is declared: no `ref`, and in its own letter case;
+        # a line that names none is left as it is
         named("blend", FRB.GraphGroupEdit([{obj: [FRB.RegNewVals({K.WWMIBlendReg: FRB.FromOldVal(lambda old, modType:
-            iniFile.resourceNamed(old) if iniFile.resourcePath(iniFile.resourceNamed(old)) is not None else old)})] for obj in TARGET_OBJS}], everyGroup = True)),
+            iniFile.resourceNamed(old) if namesFile(old) else old)})] for obj in TARGET_OBJS}], everyGroup = True)),
         named("blend", FRB.ResRegCollect({(0, *obj): K.WWMIBlendReg for obj in TARGET_OBJS},
             {"blend": FRB.VGRemapBlendReplace((0, "", "blend"), S, FROM, TO, row = ROW, influences = INFLUENCES, remapInputs = "blendInputs",
                                               elements = lambda srcPath: FRB.WWMIBlend.blendElements(FRB.WWMIBlend.influencesOf(os.path.join(iniFile.folder, srcPath), 0, POSITION or "")))},
-            resPredicates = {(0, *obj): SKIPS for obj in TARGET_OBJS}, everyGroup = True)),
+            resPredicates = {(0, *obj): lambda reg, value, d: SKIPS(reg, value, d) and namesFile(value) for obj in TARGET_OBJS}, everyGroup = True)),
         named("blend", FRB.GraphGroupRemap({(0, "", "blend"): [(0, "", "blend", lambda name: name, True)]})),
         named("rebind", FRB.GraphGroupEdit([{obj: [FRB.RegPartEdit(FRB.RegNewVals({K.WWMIBlendReg: N.getRemapBlendResourceName("", TARGET) + "Buffer"}),
             lambda section: section.lower().startswith(FRB.WWMINames.OverrideSharedResourcesList.lower()))] for obj in TARGET_OBJS}], everyGroup = True)),

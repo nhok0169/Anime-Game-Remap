@@ -1529,7 +1529,7 @@ shader DOES with each channel, and tally the codes under the faulty part, before
 **A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
 buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
 
-**The pair's code review epochs (step 12): what eight of them found.** Every bug was in code the A/B could not question, because the
+**The pair's code review epochs (step 12): what ten of them found.** Every bug was in code the A/B could not question, because the
 C++ and the Python twin had it alike:
 
 - **A mod draws from a list its section CALLS, and three steps read only the section's own `drawindexed` lines** (epochs 1 and 4).
@@ -1554,12 +1554,21 @@ C++ and the Python twin had it alike:
   edit looks its section up by exact name. The face mask's line and then the shared `vb4` line made the fix skip the whole `.ini`, or
   (`ref`) write no blend at all. Write the line as the resource is declared (`iniFile.resourceNamed`) before the edit. When one line
   has such a bug, ask the same of every other line a resource edit reads.
+- **A step that writes ONE name over every line of a register loses what the mod said there** (epochs 9 and 10): `rebind` pointed
+  each `vb4` of the shared list at one blend, so a blend toggle drew its first state in both, and `vb4 = null` -- or a buffer with
+  no file -- was lost or made the fix skip the whole `.ini`. Rewrite only the value the step is about (WWMI's
+  `ResourceBlendBufferOverride`), and collect only lines that name a file. The proposed fix was to delete the step; the shared list
+  of every WWMI mod has that line, so ask what a step still does on an ordinary mod before removing it.
+- **Ask of a file from ANY source what you ask of the mod's own** (epoch 10): a texture a linked `.ini` binds was taken though its
+  file was gone, or was a flat mask, and the game texture that should have stood in was not bound.
 - A copied shader needs RabbitFX's routing and glow (epoch 3; `wwmiShaderData.py --rabbitfx`), since RabbitFX patches only the
   game's own shaders. A bone map is indexed by its keys, never by the order a hash map gives them (epoch 2).
 - **The synthetic mod is the test**: take a real mod, say the same thing another way (its draw moved into a called list, its
   texture bound by `ref`), and require the output not to move. Each of these failed on the old build in a minute.
 - Open, for the maintainer: a mod's own `ps-tN` lines are read at its `vb0`'s version, and Jinhsi's has not moved since 1.1, so a
-  ramp a newer mod binds itself is not recognised.
+  ramp a newer mod binds itself is not recognised. And `cleanTexcoords` binds the cleaned `ResourceTexcoordBuffer` over whatever `vb2`
+  the shared list chose, so a mod that toggles between two texcoord buffers AND needs cleaning always draws the first (every WuWa
+  pair; a fix moves other pairs' output, so it needs their re-shoot).
 
 <br>
 

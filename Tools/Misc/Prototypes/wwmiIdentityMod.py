@@ -93,6 +93,7 @@ BufferFiles = {"Index": "Index.buf", "Position": "Position.buf", "Blend": "Blend
 # written only for a character whose merged skeleton needs WWMI's blend remap (see buildBlendRemaps)
 BlendRemapFiles = {"BlendRemapVertexVG": "BlendRemapVertexVG.buf", "BlendRemapForward": "BlendRemapForward.buf", "BlendRemapReverse": "BlendRemapReverse.buf"}
 BufferFiles.update(BlendRemapFiles)
+# (a character with more keys has several BATCHES of them, each with its own 128 offsets from 0)
 ShapeKeySlots = 128
 TexturePattern = re.compile(r"^Components-[0-9-]+ t=(?P<hash>[0-9a-fA-F]{8})\.dds$")
 
@@ -314,12 +315,16 @@ def buildShapeKeys(components):
     for component in components:
         for key, (used, deltas) in component.shapeKeys().items():
             perKey.setdefault(key, []).append((used.astype(np.uint32) + np.uint32(component.vertexOffset), deltas))
-    if (perKey and max(perKey) >= ShapeKeySlots - 1):
-        raise SystemExit(f"shape key {max(perKey)} does not fit WWMI's {ShapeKeySlots} slots")
+    batches = max(perKey, default = 0) // ShapeKeySlots + 1
+    for key in perKey:
+        if (key % ShapeKeySlots == ShapeKeySlots - 1):
+            raise SystemExit(f"shape key {key} is the last slot of its batch, which WWMI reads as where the batch ends")
+    if (batches > 2):
+        raise SystemExit(f"{batches} batches of shape keys, and WWMI has two")
 
     ids = []
     deltas = []
-    counts = [0] * ShapeKeySlots
+    counts = [0] * (ShapeKeySlots * batches)
     for key in sorted(perKey):
         keyIds = np.concatenate([u for u, _ in perKey[key]])
         keyDeltas = np.concatenate([d for _, d in perKey[key]])
@@ -329,9 +334,11 @@ def buildShapeKeys(components):
         counts[key] = int(keyIds.size)
 
     total = sum(counts)
-    offsets = np.zeros(ShapeKeySlots, dtype = "<u4")
+    offsets = np.zeros(len(counts), dtype = "<u4")
     running = 0
-    for key in range(ShapeKeySlots):
+    for key in range(len(counts)):
+        if (key % ShapeKeySlots == 0):
+            running = 0
         offsets[key] = running
         running += counts[key]
     vertexIds = np.concatenate(ids).astype("<u4") if (ids) else np.zeros(0, dtype = "<u4")
@@ -366,14 +373,31 @@ def blendRemapIni(remaps, weightsPerVertex: int):
     return L + [""]
 
 
+def batchedShapeKeyIni(batches):
+    """The setup / load command lists of a character with several batches of shape keys (WWMI Tools
+    1.9.4, WWMI 1.1.0+). This mod's own offsets are the game's, so custom and original are equal"""
+    L = ["[CommandListSetupShapeKeysBatch]"]
+    for i, batch in enumerate(batches):
+        L += [f"$\\WWMIv1\\shapekey_checksum_batch{i} = {batch['checksum']}", f"$\\WWMIv1\\shapekey_vertex_offset_original_batch{i} = {batch['vertex_offset']}",
+              f"$\\WWMIv1\\shapekey_vertex_offset_custom_batch{i} = $shapekey_vertex_offset_batch{i}"]
+    L += ["cs-t33 = ResourceShapeKeyOffsetBuffer", "cs-u5 = ResourceCustomShapeKeyValuesRW", "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyBatchOverrider", ""]
+    L += ["[CommandListLoadShapeKeysBatch]"]
+    for i, batch in enumerate(batches):
+        L += [f"$\\WWMIv1\\shapekey_dispatch_size_y_original_batch{i} = {batch['dispatch_y']}", f"$\\WWMIv1\\shapekey_vertex_count_batch{i} = $shapekey_vertex_count_batch{i}"]
+    return L + ["cs-t0 = ResourceShapeKeyVertexIdBuffer", "cs-t1 = ResourceShapeKeyVertexOffsetBuffer", "cs-u6 = ResourceShapeKeyCBRW", "run = CommandList\\WWMIv1\\LoadShapeKeysBatch", ""]
+
+
 def iniText(name: str, author: str, metadata: dict, components, vertexCount: int, indexCount: int, shapeKeyCount: int, textures,
             blendStride: int = 8, remaps = (), weightsPerVertex: int = 4) -> str:
     sk = metadata.get("shapekeys") or {}
+    batches = sk.get("batches") or []
+    batchSuffix = "Batch" if batches else ""
+    batchGlobals = [f"global $shapekey_vertex_{field}_batch{i} = {batch['vertex_' + field]}" for i, batch in enumerate(batches) for field in ("offset", "count")]
     remapped = {i for i, _, _ in remaps}
     L = []
     L += ["; WWMI BETA-2 INI", "", "; Mod State -------------------------", "", "[Constants]",
-          "global $required_wwmi_version = 0.91", f"global $object_guid = {indexCount}", f"global $mesh_vertex_count = {vertexCount}",
-          f"global $shapekey_vertex_count = {shapeKeyCount}", "global $mod_id = -1000", "global $state_id = 0", "global $mod_enabled = 0", "global $object_detected = 0", ""]
+          f"global $required_wwmi_version = {'1.10' if batches else '0.91'}", f"global $object_guid = {indexCount}", f"global $mesh_vertex_count = {vertexCount}",
+          f"global $shapekey_vertex_count = {shapeKeyCount}"] + batchGlobals + ["global $mod_id = -1000", "global $state_id = 0", "global $mod_enabled = 0", "global $object_detected = 0", ""]
     L += ["[Present]", "if $object_detected", "    if $mod_enabled", "        post $object_detected = 0"] + (["        run = CommandListInitializeBlendRemaps"] if remaps else []) + [
           "        run = CommandListUpdateMergedSkeleton", "    else",
           "        if $mod_id == -1000", "            run = CommandListRegisterMod", "        endif", "    endif", "endif", ""]
@@ -436,18 +460,18 @@ def iniText(name: str, author: str, metadata: dict, components, vertexCount: int
     L += ["; Skinning: Shape Keys Override -------------------------", "", "[TextureOverrideShapeKeyOffsets]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0",
           "override_byte_stride = 24", "override_vertex_count = $mesh_vertex_count", "", "[TextureOverrideShapeKeyScale]", f"hash = {sk.get('scale_hash', '')}", "match_priority = 0",
           "override_byte_stride = 4", "override_vertex_count = $mesh_vertex_count", ""]
-    L += ["[CommandListSetupShapeKeys]", f"$\\WWMIv1\\shapekey_checksum = {sk.get('checksum', 0)}", "cs-t33 = ResourceShapeKeyOffsetBuffer", "cs-u5 = ResourceCustomShapeKeyValuesRW",
-          "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyOverrider", ""]
-    L += ["[CommandListLoadShapeKeys]", "$\\WWMIv1\\shapekey_vertex_count = $shapekey_vertex_count", "cs-t0 = ResourceShapeKeyVertexIdBuffer", "cs-t1 = ResourceShapeKeyVertexOffsetBuffer",
+    L += batchedShapeKeyIni(batches) if batches else ["[CommandListSetupShapeKeys]", f"$\\WWMIv1\\shapekey_checksum = {sk.get('checksum', 0)}", "cs-t33 = ResourceShapeKeyOffsetBuffer", "cs-u5 = ResourceCustomShapeKeyValuesRW",
+          "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyOverrider", "",
+          "[CommandListLoadShapeKeys]", "$\\WWMIv1\\shapekey_vertex_count = $shapekey_vertex_count", "cs-t0 = ResourceShapeKeyVertexIdBuffer", "cs-t1 = ResourceShapeKeyVertexOffsetBuffer",
           "cs-u6 = ResourceShapeKeyCBRW", "run = CustomShader\\WWMIv1\\ShapeKeyLoader", ""]
     L += ["[TextureOverrideShapeKeyLoaderCallback]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0", "if $mod_enabled",
-          "    if cs == 3381.3333 && ResourceMergedSkeleton !== null", "        handling = skip", "        run = CommandListSetupShapeKeys", "        run = CommandListLoadShapeKeys",
+          "    if cs == 3381.3333 && ResourceMergedSkeleton !== null", "        handling = skip", f"        run = CommandListSetupShapeKeys{batchSuffix}", f"        run = CommandListLoadShapeKeys{batchSuffix}",
           "    endif", "endif", ""]
     L += ["[CommandListMultiplyShapeKeys]", "$\\WWMIv1\\custom_vertex_count = $mesh_vertex_count", "run = CustomShader\\WWMIv1\\ShapeKeyMultiplier", ""]
     L += ["[TextureOverrideShapeKeyMultiplierCallback]", f"hash = {sk.get('offsets_hash', '')}", "match_priority = 0", "if $mod_enabled",
           "    if cs == 3381.4444 && ResourceMergedSkeleton !== null", "        handling = skip", "        run = CommandListMultiplyShapeKeys", "    endif", "endif", ""]
     L += ["; Resources: Shape Keys Override -------------------------", "", "[ResourceShapeKeyCBRW]", "type = RWBuffer", "format = R32G32B32A32_UINT", "array = 66", "",
-          "[ResourceCustomShapeKeyValuesRW]", "type = RWBuffer", "format = R32G32B32A32_FLOAT", "array = 32", ""]
+          "[ResourceCustomShapeKeyValuesRW]", "type = RWBuffer", "format = R32G32B32A32_FLOAT", f"array = {32 * max(len(batches), 1)}", ""]
     # 256 bones, 3 float4s each; 512 with a blend remap
     skeletonArray = 1536 if remaps else 768
     L += ["; Resources: Skeleton Override -------------------------", "", "[ResourceMergedSkeleton]", "", "[ResourceMergedSkeletonRW]", "type = RWBuffer",
@@ -558,6 +582,14 @@ def main():
     sk = metadata.get("shapekeys") or {}
     checksum = int(offsets[:4].sum())
     dispatchY = -(-shapeKeyCount // 32)
+    batches = sk.get("batches") or []
+    if (batches):
+        dispatchY = -(-batches[0]["vertex_count"] // 32)
+        for i, batch in enumerate(batches):
+            own = offsets[i * ShapeKeySlots:(i + 1) * ShapeKeySlots]
+            built = (int(own[:4].sum()), -(-int(own[-1]) // 32), int(own[-1]))
+            print(f"  shape key batch {i}: checksum, dispatch_y, entries {built} vs Metadata "
+                  f"{'OK' if built == (batch['checksum'], batch['dispatch_y'], batch['vertex_count']) else 'MISMATCH ' + str(batch)}")
     print(f"{name}: {len(components)} components, {vertexCount} vertices, {indexCount} indices ({indexCount // 3} triangles), hash {metadata['vb0_hash']}, skeleton cb4 {metadata['cb4_hash']}")
     for component in components:
         vgMap = component.entry.get("vg_map") or {}

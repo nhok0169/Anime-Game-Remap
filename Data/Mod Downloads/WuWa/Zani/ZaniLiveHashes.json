@@ -1,0 +1,19 @@
+{
+  "_": "Zani's textures: the hash WWMI-Assets (2.7, PlayerCharacterData/ZaniArchive) files them under -> the hash the game binds in the character menu at WuWa 4.0 with its texture quality (LOD bias, ImageDetail) at its maximum, 2, which is the hash this download folder uses. Paired by mean colour difference of 64 x 64 thumbnails off FrameAnalysis-Full40Zani-2026-12-23-030737 (original outfit, no Zani mod installed): under 1.1 of 255 on 14 of 16. 612a235b and 18a76e47 pair at 4.3 and 4.1 (next candidate 21): the game's texture is no longer quite the asset's. Not paired: 8383cbbf (not decodable by Pillow) and 83141b71 (no menu draw binds its art). 7a411663's runner-up was close (1.5). Feed it to Tools/Misc/Diagnostics/wwmiTextureFix.py as --live.",
+  "1133b076": "7d64bf19",
+  "5bcca6de": "ebc2bf7b",
+  "6df52af4": "1b46da49",
+  "85371f27": "6a36128b",
+  "002ba82f": "bd24084a",
+  "de4463e0": "9c4d3033",
+  "2bf706b8": "3d742ace",
+  "5fe6e3f5": "fd05a178",
+  "612a235b": "2f953c59",
+  "17d03603": "ebb57b91",
+  "2ba75c9c": "8edc6680",
+  "7a411663": "d2b98bac",
+  "ac687edd": "f2338b4a",
+  "18a76e47": "2a2afdf7",
+  "67316edd": "15113ce7",
+  "726c6138": "5a073662"
+}

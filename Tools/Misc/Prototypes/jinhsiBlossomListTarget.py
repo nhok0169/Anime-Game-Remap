@@ -189,7 +189,7 @@ def makeParser(iniFile, modTypeId):
         # ---- facts off the .ini
         #   merged: written for WWMI's merged skeleton (a vg_offset); drawing: a component draws when a line of it draws, or runs
         #   a list this file does not hold; undrawn: draws nothing and skips the game's draw -- unless every component looks so;
-        #   draws: its own draws; texKeys: the texture registers its
+        #   texKeys: the texture registers its
         #   sections write; late: the texture registers its own sections bind only after one of them has drawn -- none where the
         #   mod replaces a texture by hash; bypassed: the buffers the shared list rebinds; noMesh: sections of her components but no mesh
         FRB.GraphVarApply([ROWS], lambda rows: bool(C.rowsOf(rows, SOURCE_OBJS, K.WWMIVgOffset)), "merged"),
@@ -197,8 +197,6 @@ def makeParser(iniFile, modTypeId):
             iniFile.getSection(r.value.strip()) is None and not R.isWWMICall(r.value) for r in C.rowsOf(rows, obj, K.Run))}, "drawing"),
         FRB.GraphVarApply([ROWS, "drawing"], lambda rows, drawing: {obj for obj in SOURCE_OBJS if drawing and obj not in drawing
                                                                     and C.rowsOf(rows, obj, K.Handling, K.Skip)}, "undrawn"),
-        FRB.GraphVarApply([ROWS], lambda rows: {obj: sorted({r.value.strip() for r in C.rowsOf(rows, obj, K.DrawIndexed) if r.section == r.rootSection},
-                                                            key = lambda v: (FRB.IniParseData.drawRangeOf(v) or (), v)) for obj in SOURCE_OBJS}, "draws"),
         FRB.GraphVarApply([ROWS], lambda rows: {c: sorted({r.key.strip() for r in C.rowsOf(rows, ("", c)) if r.key.strip().lower().startswith(K.TexRegPrefix)})
                                                 for c in SLOTS}, "texKeys"),
         FRB.GraphVarApply([ROWS, OVERRIDES], lambda rows, overrides: {} if C.rowsOf(overrides, ("global", ""), K.This) else {c: list(dict.fromkeys(
@@ -333,7 +331,9 @@ def makeFixer(parser, toModName, modTypeId):
     LINE = S.getMaterialCode("component2", "faceMask.line", FROM, required = True)
     UNTINTED = FRB.ChannelMapFilter(data = True)
     UNTINTED.setChannel(1, 1, [code if code < LINE else 0 for code in range(256)])
-    # where it is bound: the lists' lines, and the mod's own, by `ref` or not
+    # where it is bound: the lists' lines, and the mod's own that bind a file there, by `ref` or not (one that puts back what it saved
+    # names none)
+    namesFile = lambda value: iniFile.resourcePath(iniFile.resourceNamed(value)) is not None
     MASK_REGS = {**{(0, "list" + kind, c): [reg] for c, kind, reg, role in found["lines"] if role == "faceMask"},
                  **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == "faceMask"]] if regs}}
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
@@ -555,11 +555,12 @@ def makeFixer(parser, toModName, modTypeId):
                   url = FRB.DownloadTools.url("WuWa", SOURCE, FOLDER[role], SOURCE, "Texture" + h, FRB.FileExt.DDS))})},
               resPredicates = {graph: lambda key, value, d, role = role: value.strip() == DOWNLOAD[role] for graph in BOUND_GRAPHS}))
           for role, h in HASH.items()],
-        named("ownMaskLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: N.removeRefPrefix(old)) for reg in regs})]
+        named("ownMaskLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: N.removeRefPrefix(old) if namesFile(old) else old)
+                                                                               for reg in regs})]
                                                    for graph, regs in MASK_REGS.items() if graph[1] == ""}])),
         named("texEdits", FRB.ResRegCollect(MASK_REGS,
             {"texEdit": FRB.TexReplace((0, "", "texEditFaceMask"), FRB.TexEditor(filters = [UNTINTED]), resSubType = "FaceMaskUntinted")},
-            resPredicates = {graph: SKIPS for graph in MASK_REGS})),
+            resPredicates = {graph: SKIPS if graph[1] else lambda reg, value, d: namesFile(value) for graph in MASK_REGS})),
 
         # 1. THE REMAP: each component onto its target slot; the hash-only objects onto themselves (the shape keys in the mod's
         #    own file only); the fix's own graphs into every file

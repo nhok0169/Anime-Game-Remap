@@ -101,15 +101,18 @@ namespace AGRemapCore {
                         edit->resPredicates[list] = ResRegCollect<>::skipsKeywords();
                     }
                 }
+                // ...and where the mod's own lines bind a file there, by `ref` or not: a line that puts back what it saved names none
+                const auto namesFile = [iniFile = run.iniFile](const std::string& value) { return iniFile->resourcePath(iniFile->resourceNamed(value)).has_value(); };
                 GraphGroupEdit<>::IniEdits unref;
-                for (const auto& [c, regs] : run.found<L::SourceRegs>("sourceRegs")) {      // ...and where the mod's own lines bind it, by `ref` or not
+                for (const auto& [c, regs] : run.found<L::SourceRegs>("sourceRegs")) {
                     for (const auto& [reg, role] : regs) {
                         if (role == "faceMask" && run.move.at(c).count(reg)) {
                             const L::GraphId own(0, "", c);
                             edit->extraSrcRegs[own].push_back(reg);
+                            edit->resPredicates[own] = [namesFile](const std::string&, const std::string& value, const auto&) { return namesFile(value); };
                             unref.edits[{"", c}].push_back(run.keep(std::make_unique<RegPartEdit<>>(run.keep(std::make_unique<RegNewVals<>>(
                                 std::vector<std::pair<std::string, RegNewVals<>::NewValSpec>>{{reg, RegNewVals<>::NewVal(RegNewVals<>::OldValProducer(
-                                    [](const std::string& old, const ModType*) { return IniNamingTools::removeRefPrefix(old); }))}})))));
+                                    [namesFile](const std::string& old, const ModType*) { return namesFile(old) ? IniNamingTools::removeRefPrefix(old) : old; }))}})))));
                         }
                     }
                 }

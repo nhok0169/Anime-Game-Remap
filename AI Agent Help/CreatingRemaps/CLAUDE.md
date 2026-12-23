@@ -1527,7 +1527,7 @@ shader DOES with each channel, and tally the codes under the faulty part, before
 **A copied shader's `ps-cb4` belongs to one shader version.** The rows a shader reads there can move in a game update while the
 buffer's size stays the same: 3.8's constants under 4.0's face shader turned her face blue-grey.
 
-**The pair's code review epochs (step 12): what four of them found.** Every bug was in code the A/B could not question, because the
+**The pair's code review epochs (step 12): what five of them found.** Every bug was in code the A/B could not question, because the
 C++ and the Python twin had it alike:
 
 - **A mod draws from a list its section CALLS, and three steps read only the section's own `drawindexed` lines** (epochs 1 and 4).
@@ -1535,7 +1535,9 @@ C++ and the Python twin had it alike:
   skeleton had those vertices left in the component's local bones. Read draws with `GraphCollect::rowsOf(rows, obj,
   drawindexed)`, and keep `section == rootSection` only where the step writes into that section.
 - **An edit of a texture must reach every line that binds it**: the fix's lists, the mod's own lines (epoch 2), and the mod's
-  own lines written `ref ResourceX` (epoch 4) -- `ResRegCollect::skipsKeywords` passes over those, so strip the `ref` first.
+  own lines written `ref ResourceX` (epoch 4) -- `ResRegCollect::skipsKeywords` passes over those, so strip the `ref` first. **But only a line that names a FILE**
+  (`iniFile.resourcePath(iniFile.resourceNamed(value))`; epoch 5): `ps-t0 = ref ResourceMaskBackup` puts back what the mod saved, and
+  `null` or `ref ps-t5` names no resource. Edited, the first left the register empty and the last made the fix skip the whole `.ini`.
 - A copied shader needs RabbitFX's routing and glow (epoch 3; `wwmiShaderData.py --rabbitfx`), since RabbitFX patches only the
   game's own shaders. A bone map is indexed by its keys, never by the order a hash map gives them (epoch 2).
 - **The synthetic mod is the test**: take a real mod, say the same thing another way (its draw moved into a called list, its

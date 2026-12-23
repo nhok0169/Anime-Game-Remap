@@ -210,23 +210,32 @@ Liberation swaps in another torso. Each model has its own buffers, prefixed by i
 | --- | --- | --- | --- | --- | --- | --- |
 | `Zani` (menu) | `3d7098cb` | `3a2a0c93` (`R16_UINT`) | 7, 37939 vertices | highest bone 251 | 4 | here |
 | `ZaniTorso` (overworld) | `616f86d7` | `465455e0` (`R16_UINT`) | 4, 27772 vertices | highest bone 194 | 4 | here |
-| `ZaniLegs` (overworld) | `c99c5635` | `372f611b` (`R16_UINT`) | 3, 10165 vertices | highest bone 56 | 4 | here, **without shape keys** |
-| Zani's Liberation torso | `dbc0a3d1` | | 4 | | | **missing**: not dumped at 4.0 |
+| `ZaniLegs` (overworld) | `c99c5635` | `372f611b` (`R16_UINT`) | 3, 10165 vertices | highest bone 56 | 4 | here |
+| `ZaniTorsoLiberation` | `dbc0a3d1` | `385e9a96` (`R16_UINT`) | 4, 29925 vertices | highest bone 249 | 8 | here |
 | `ZaniDowntown` (menu) | `2737b653` | `19ccadc1` (`R32_UINT`) | 8, 74918 vertices | highest bone 221 | 8 | here |
 | ZaniDowntown's overworld torso, legs, Liberation torso | `b1b33d74`, `b3820c07`, `f401cdcf` | | 5, 3, 5 | | | **missing**: needs an account that owns the outfit (hashes read off a mod) |
 
 All bind skeleton `cb4` `f02baf77`, and none needs the blend remap. The dumps are `FrameAnalysis-Menu40Zani-2026-12-23-031132`,
 `FrameAnalysis-Menu40ZaniDowntown-2026-12-23-031031` (the outfit's preview in Resonator Outfits) and
 `FrameAnalysis-World40ZaniB-2026-12-23-031917`; the last dumped only her own draws, through `analyse_options` in
-`TextureOverride` / `ShaderOverride` sections, so an overworld dump stayed at 1.3 GB and did not hang the game.
-`wwmiCheckDownload.py` finds `Position`, `Vector`, `Color`, `Texcoord` and `Index` of all four among the slots the draws bound, 0
+`TextureOverride` / `ShaderOverride` sections, so an overworld dump stayed at 1.3 GB and did not hang the game. The Liberation torso
+(`FrameAnalysis-2026-12-23-053313`) and the legs with their shape keys running (`-053222`) were dumped the same way in her Resonance
+Liberation tutorial, where the ultimate is ready at once.
+`wwmiCheckDownload.py` finds `Position`, `Vector`, `Color`, `Texcoord` and `Index` of all five among the slots the draws bound, 0
 unexplained. Zani's menu buffers and `Metadata.json` are also byte-identical to WWMI-Assets' `ZaniArchive` (2.7).
 
-- **Her legs' shape keys were not running in the dumped frame** (she stood idle), so `ZaniLegsMetadata.json` records none and no
-  `ZaniLegsShapeKey*.buf` is here. Mods name `85dd5748` / `fded94c3` for them.
+- **Her legs' shape keys ran in her Liberation** (`85dd5748` / `fded94c3`) and not while she stood idle. Two models with shape keys in
+  one frame confuse WWMI Tools' extractor: the second one's reads the first one's buffers (`IndexError`). Use a dump where the wanted
+  model's dispatch comes first.
+- **The Liberation torso has its own textures**, at the size the overworld streamed: 1024 x 1024 or less, where the asset's are mostly
+  2048 x 2048. Against WWMI-Assets' own copy (`ZaniTorsoLiberation`, removed from its `PlayerCharacterData` since, in its git history)
+  the mesh differs in vertex colours only and 64 x 64 thumbnails match under 2 of 255: `3c1567ae` -> `0b8803ea`, `c28372b3` ->
+  `4f72c012`, `f005294b` -> `580f5fa2`, `c235c6a7` -> `742c5c7b`, `4fb245db` -> `7d7c6edb`, `5261a986` -> `97c6f45a`, `ac0a77cf` ->
+  `a98669ce`, `34774f22` -> `c6452fb0` (asset hash -> 4.0 overworld hash). It also binds `bb73967a`, which is under `Zani`.
 - **The overworld parts are the menu mesh's components**: legs = 2, 4, 6 with identical positions; torso = 0, 1, 3, 5 within
-  0.00005 units (component 1 has two vertices fewer). They have no textures of their own here: the overworld binds the same art at
-  half the size, under other hashes.
+  0.00005 units (component 1 has two vertices fewer). Their textures are not repeated here: the overworld binds the same art at
+  half the size, under other hashes. The one exception is `ZaniLegsTexture7576372b`, the red art her last component takes in her
+  Liberation in place of `5a073662`.
 - **The textures are the 4.0 dump's, under the hashes the game binds**, not WWMI-Assets' (two of those no longer quite match);
   `ZaniLiveHashes.json` maps the asset hashes. Added past the extractor's own set, byte copies of a `dump_tex dds` dump's files,
   are those no other character's dump binds: `358cb48c` (Zani) and `6594e301` (ZaniDowntown), their 512 x 25 subsurface lookups;

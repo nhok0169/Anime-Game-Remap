@@ -7660,6 +7660,27 @@ table 60% of her coat was skinned by the wrong bones (thrown sideways, no error 
 component its own table when a row needs it; a row that fits writes the same bytes as before. WWMI's `SkeletonRemapper`
 unbinds its output (`cs-u5 = null`) after every run, so each table's run binds it again.
 
+### A PART MISSING OR CUT INTO HOLES: THE CODE MAP'S MATERIAL NUMBERS MEAN OTHER MATERIALS ON THE SKIN (2026-12-23)
+
+Mornye6's dress front was invisible on Plush Dream with the right mesh, bones and textures. Both characters read a code map
+(the `*Detail` role, one byte a texel: low four bits the material, high four bits effect flags), and they NUMBER the
+materials differently: Mornye's 1 is cloth, Plush Dream's 1 is FUR, which her shader cuts out by a fur map.
+
+* Print one picture per code: the diffuse masked to the texels of that code, for the source and for the target, and name the
+  material of each by eye. It takes minutes, and it is done for EVERY slot with a code map, not only the one reported.
+* The numbering belongs to the SLOT, not the character: 0 is skin on both upper bodies and plain cloth on both coats.
+* The fix is one `ChannelMapFilter` over the red channel, its numbers `MaterialCodes` rows (`<role>.material`, a mask, and
+  `<role>.material.<name>`). Drop the flags, which mean other effects on the target, and send a number the source does not
+  use to plain cloth.
+
+### A PART GLOWS ON THE SKIN AND NOT ON HER: THE DIFFUSE'S ALPHA IS PAST HER NORMAL BAND (2026-12-23)
+
+Mornye2's body shone on Plush Dream. Its diffuse is saved with alpha 255, as any image editor writes it. Both characters' game
+diffuses keep alpha at 96-111; above that Plush Dream's body glows, while Mornye's own shader glows only where her glow map
+allows, so the mod looked right on her. The fix caps alpha at 111 (0 is too dark). Compare the alpha histograms of the
+two characters' game diffuses with the mod's before blaming a mask: an all-255 code map in the same mod was blamed first, and
+one test with a flat map disproved it.
+
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 
 Reported on ChisaParfait1 after the geometry was fixed: "a second body like a shadow, very close to

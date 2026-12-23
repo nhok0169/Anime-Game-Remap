@@ -7637,6 +7637,29 @@ patch.
 the file it names. That is the prototype's per-slot table, and it remains the instrument for any WuWa
 texture report.
 
+### A PART THAT IS THERE AS A FAINT SHADOW: A SEE-THROUGH PASS KEEPS ITS CAMERA IN `vs-cb3` (2026-12-23)
+
+Mornye's legs, tie and halo were drawn through Plush Dream's see-through stockings slot and came out as a dark, colourless
+silhouette. Swapping every texture, even for the skin's own, changed nothing: the coloured pass was not reaching the screen.
+In a vanilla dump its `vs-cb3` is the camera buffer (`358d62cb`), and the merge list bound the previous pose over it on every
+draw (the ghost-body fix below), which moves the whole draw off the screen. The see-through DEPTH passes are the other way
+round: bones in `vs-cb3` alone, the camera in `vs-cb4`.
+
+* `WWMISections::Skeleton::extraPoseWhereMarked` binds `vs-cb3` only where it carries the bone marker, and
+  `currentPoseInCb3Only` handles the depth passes. A target with a see-through slot wants both.
+* Decide it from the target's vanilla dump: list `vs-cb3` / `vs-cb4` per vertex shader. Bones are the target's `cb4` hash.
+* Three tests in the game settled it: draw nothing (the silhouette goes), drop one pass at a time (nothing changes, so the
+  coloured pass adds nothing), then a dump of the MODDED frame, whose log prints each `if vs-cb3 == ...` answer.
+* A toggle key made for such a test needs its own control. `F7` never reached the mod, and two rounds of identical pictures
+  meant nothing until the variant was set in the file.
+
+### A TARGET REACHED THROUGH MORE THAN 256 BONES NEEDS A BLEND REMAP TABLE PER COMPONENT (2026-12-23)
+
+A vertex names its bone with one byte, so one table serves at most 256 target bones. Mornye's row reaches 341, and with one
+table 60% of her coat was skinned by the wrong bones (thrown sideways, no error anywhere). `WWMIBlend::remapTables` gives each
+component its own table when a row needs it; a row that fits writes the same bytes as before. WWMI's `SkeletonRemapper`
+unbinds its output (`cs-u5 = null`) after every run, so each table's run binds it again.
+
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 
 Reported on ChisaParfait1 after the geometry was fixed: "a second body like a shadow, very close to

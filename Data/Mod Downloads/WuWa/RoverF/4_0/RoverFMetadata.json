@@ -1,0 +1,421 @@
+{
+    "vb0_hash": "06fb2903",
+    "cb4_hash": "f02baf77",
+    "vertex_count": 41562,
+    "index_count": 174225,
+    "components": [
+        {
+            "vertex_offset": 0,
+            "vertex_count": 5002,
+            "index_offset": 0,
+            "index_count": 18831,
+            "vg_offset": 0,
+            "vg_count": 28,
+            "vg_map": {
+                "0": 0,
+                "1": 1,
+                "2": 2,
+                "3": 3,
+                "4": 4,
+                "5": 5,
+                "6": 6,
+                "7": 7,
+                "8": 8,
+                "9": 9,
+                "10": 10,
+                "11": 11,
+                "12": 12,
+                "13": 13,
+                "14": 14,
+                "15": 15,
+                "16": 16,
+                "17": 17,
+                "18": 18,
+                "19": 19,
+                "20": 20,
+                "21": 21,
+                "22": 22,
+                "23": 23,
+                "24": 24,
+                "25": 25,
+                "26": 26,
+                "27": 27
+            }
+        },
+        {
+            "vertex_offset": 5002,
+            "vertex_count": 6242,
+            "index_offset": 18831,
+            "index_count": 22875,
+            "vg_offset": 28,
+            "vg_count": 23,
+            "vg_map": {
+                "0": 0,
+                "1": 29,
+                "2": 30,
+                "3": 31,
+                "4": 32,
+                "5": 33,
+                "6": 34,
+                "7": 35,
+                "8": 36,
+                "9": 37,
+                "10": 38,
+                "11": 39,
+                "12": 40,
+                "13": 41,
+                "14": 42,
+                "15": 43,
+                "16": 44,
+                "17": 45,
+                "18": 46,
+                "19": 47,
+                "20": 48,
+                "21": 49,
+                "22": 50
+            }
+        },
+        {
+            "vertex_offset": 11244,
+            "vertex_count": 3412,
+            "index_offset": 41706,
+            "index_count": 14676,
+            "vg_offset": 51,
+            "vg_count": 1,
+            "vg_map": {
+                "0": 0
+            }
+        },
+        {
+            "vertex_offset": 14656,
+            "vertex_count": 14911,
+            "index_offset": 56382,
+            "index_count": 63762,
+            "vg_offset": 52,
+            "vg_count": 99,
+            "vg_map": {
+                "0": 52,
+                "1": 53,
+                "2": 54,
+                "3": 0,
+                "4": 56,
+                "5": 57,
+                "6": 58,
+                "7": 59,
+                "8": 60,
+                "9": 61,
+                "10": 62,
+                "11": 63,
+                "12": 64,
+                "13": 65,
+                "14": 66,
+                "15": 67,
+                "16": 68,
+                "17": 69,
+                "18": 70,
+                "19": 71,
+                "20": 40,
+                "21": 73,
+                "22": 74,
+                "23": 75,
+                "24": 76,
+                "25": 77,
+                "26": 78,
+                "27": 79,
+                "28": 80,
+                "29": 81,
+                "30": 82,
+                "31": 83,
+                "32": 84,
+                "33": 85,
+                "34": 86,
+                "35": 87,
+                "36": 88,
+                "37": 89,
+                "38": 90,
+                "39": 91,
+                "40": 92,
+                "41": 93,
+                "42": 94,
+                "43": 95,
+                "44": 96,
+                "45": 97,
+                "46": 98,
+                "47": 99,
+                "48": 100,
+                "49": 101,
+                "50": 102,
+                "51": 103,
+                "52": 8,
+                "53": 15,
+                "54": 16,
+                "55": 107,
+                "56": 108,
+                "57": 109,
+                "58": 110,
+                "59": 111,
+                "60": 39,
+                "61": 42,
+                "62": 114,
+                "63": 115,
+                "64": 116,
+                "65": 117,
+                "66": 118,
+                "67": 119,
+                "68": 120,
+                "69": 121,
+                "70": 122,
+                "71": 123,
+                "72": 124,
+                "73": 125,
+                "74": 126,
+                "75": 127,
+                "76": 128,
+                "77": 129,
+                "78": 130,
+                "79": 131,
+                "80": 132,
+                "81": 133,
+                "82": 134,
+                "83": 135,
+                "84": 136,
+                "85": 137,
+                "86": 138,
+                "87": 139,
+                "88": 140,
+                "89": 141,
+                "90": 142,
+                "91": 143,
+                "92": 144,
+                "93": 145,
+                "94": 146,
+                "95": 147,
+                "96": 148,
+                "97": 149,
+                "98": 150
+            }
+        },
+        {
+            "vertex_offset": 29567,
+            "vertex_count": 11493,
+            "index_offset": 120144,
+            "index_count": 52410,
+            "vg_offset": 151,
+            "vg_count": 39,
+            "vg_map": {
+                "0": 151,
+                "1": 152,
+                "2": 153,
+                "3": 154,
+                "4": 155,
+                "5": 86,
+                "6": 75,
+                "7": 158,
+                "8": 159,
+                "9": 160,
+                "10": 71,
+                "11": 162,
+                "12": 163,
+                "13": 164,
+                "14": 165,
+                "15": 166,
+                "16": 167,
+                "17": 168,
+                "18": 169,
+                "19": 170,
+                "20": 171,
+                "21": 172,
+                "22": 173,
+                "23": 174,
+                "24": 175,
+                "25": 176,
+                "26": 177,
+                "27": 178,
+                "28": 179,
+                "29": 180,
+                "30": 181,
+                "31": 182,
+                "32": 183,
+                "33": 184,
+                "34": 185,
+                "35": 186,
+                "36": 187,
+                "37": 188,
+                "38": 189
+            }
+        },
+        {
+            "vertex_offset": 41060,
+            "vertex_count": 467,
+            "index_offset": 172554,
+            "index_count": 1542,
+            "vg_offset": 190,
+            "vg_count": 1,
+            "vg_map": {
+                "0": 0
+            }
+        },
+        {
+            "vertex_offset": 41527,
+            "vertex_count": 35,
+            "index_offset": 174096,
+            "index_count": 129,
+            "vg_offset": 191,
+            "vg_count": 3,
+            "vg_map": {
+                "0": 65,
+                "1": 64,
+                "2": 66
+            }
+        }
+    ],
+    "shapekeys": {
+        "offsets_hash": "cfd1b528",
+        "scale_hash": "de97705a",
+        "vertex_count": 71625,
+        "dispatch_y": 1685,
+        "checksum": 1398,
+        "batches": [
+            {
+                "checksum": 1398,
+                "dispatch_y": 1685,
+                "vertex_offset": 0,
+                "vertex_count": 53918
+            },
+            {
+                "checksum": 705,
+                "dispatch_y": 554,
+                "vertex_offset": 53918,
+                "vertex_count": 17708
+            }
+        ]
+    },
+    "export_format": {
+        "Index": {
+            "semantics": [
+                {
+                    "name": "INDEX",
+                    "index": 0,
+                    "format": "R32_UINT",
+                    "stride": 12
+                }
+            ]
+        },
+        "Position": {
+            "semantics": [
+                {
+                    "name": "POSITION",
+                    "index": 0,
+                    "format": "R32G32B32_FLOAT",
+                    "stride": 12
+                }
+            ]
+        },
+        "Blend": {
+            "semantics": [
+                {
+                    "name": "BLENDINDICES",
+                    "index": 0,
+                    "format": "R8_UINT",
+                    "stride": 8
+                },
+                {
+                    "name": "BLENDWEIGHT",
+                    "index": 0,
+                    "format": "R8_UINT",
+                    "stride": 8
+                }
+            ]
+        },
+        "Vector": {
+            "semantics": [
+                {
+                    "name": "TANGENT",
+                    "index": 0,
+                    "format": "R8G8B8A8_SNORM",
+                    "stride": 4
+                },
+                {
+                    "name": "NORMAL",
+                    "index": 0,
+                    "format": "R8G8B8_SNORM",
+                    "stride": 3
+                },
+                {
+                    "name": "BITANGENTSIGN",
+                    "index": 0,
+                    "format": "R8_SNORM",
+                    "stride": 1
+                }
+            ]
+        },
+        "Color": {
+            "semantics": [
+                {
+                    "name": "COLOR",
+                    "index": 0,
+                    "format": "R8G8B8A8_UNORM",
+                    "stride": 4
+                }
+            ]
+        },
+        "TexCoord": {
+            "semantics": [
+                {
+                    "name": "TEXCOORD",
+                    "index": 0,
+                    "format": "R16G16_FLOAT",
+                    "stride": 4
+                },
+                {
+                    "name": "COLOR",
+                    "index": 1,
+                    "format": "R16G16_UNORM",
+                    "stride": 4
+                },
+                {
+                    "name": "TEXCOORD",
+                    "index": 1,
+                    "format": "R16G16_FLOAT",
+                    "stride": 4
+                },
+                {
+                    "name": "TEXCOORD",
+                    "index": 2,
+                    "format": "R16G16_FLOAT",
+                    "stride": 4
+                }
+            ]
+        },
+        "ShapeKeyOffset": {
+            "semantics": [
+                {
+                    "name": "SHAPEKEY",
+                    "index": 0,
+                    "format": "R32G32B32A32_UINT",
+                    "stride": 16
+                }
+            ]
+        },
+        "ShapeKeyVertexId": {
+            "semantics": [
+                {
+                    "name": "SHAPEKEY",
+                    "index": 1,
+                    "format": "R32_UINT",
+                    "stride": 4
+                }
+            ]
+        },
+        "ShapeKeyVertexOffset": {
+            "semantics": [
+                {
+                    "name": "SHAPEKEY",
+                    "index": 2,
+                    "format": "R16_FLOAT",
+                    "stride": 2
+                }
+            ]
+        }
+    }
+}

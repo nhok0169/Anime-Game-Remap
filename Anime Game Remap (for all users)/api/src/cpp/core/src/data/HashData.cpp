@@ -2632,6 +2632,18 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "sheerNormalOld"}, "2fa7e169"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyDiffuseOld2"}, "17f46e6f"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormalOld2"}, "ec98aed8"},
+
+        // ===== WuWa: Mornye and MornyePlush (2026-12-23) =====
+        // Mornye (3.0 on): from MornyeMetadata.json (a WuWa 4.0 frame dump); mods made from January 2026 on carry the same hashes and windows, so she has had one mesh
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "vb0"}, "691e4f5f"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "cb4"}, "f02baf77"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "shapekey_offsets"}, "fd462f84"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "shapekey_scale"}, "fbbbfeab"},
+        // MornyePlush (4.0): from MornyePlushMetadata.json (a WuWa 4.0 frame dump)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "vb0"}, "ba8bd56f"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "cb4"}, "f02baf77"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "shapekey_offsets"}, "de81638d"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "shapekey_scale"}, "21678d01"},
     };
     return rows;
 }

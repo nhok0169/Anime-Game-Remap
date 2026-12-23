@@ -177,6 +177,10 @@ namespace AGRemapCore {
                 {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, JinhsiList::parser()},
                 {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, JinhsiBlossomList::parser()},
 
+                // ===== Mornye and MornyePlush (2026-12-23), STUBS =====
+                {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye)}, IniParseBuilderFuncs::wwmiStub()},
+                {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush)}, IniParseBuilderFuncs::wwmiStub()},
+
                 // ===== Bennett (2026-09-15) =====
                 // Two drawn objects, where every character above has three or four, and a
                 // Texcoord of stride 12.

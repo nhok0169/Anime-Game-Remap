@@ -170,6 +170,8 @@ namespace AGRemapCore {
                 {{"3.2", ModTypeIdTools::getName(ModTypeId::MiyabiBlossom)}, IniRemoveBuilderFuncs::zzmiStub()},
                 {{"1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, IniRemoveBuilderFuncs::wwmiStub()},
                 {{"2.1", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom)}, IniRemoveBuilderFuncs::wwmiStub()},
+                {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye)}, IniRemoveBuilderFuncs::wwmiStub()},
+                {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush)}, IniRemoveBuilderFuncs::wwmiStub()},
             };
         }
     }

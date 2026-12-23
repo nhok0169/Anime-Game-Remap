@@ -698,7 +698,28 @@ namespace AGRemapCore {
          passes 256 bones (308), so a mod of hers carries WWMI's blend remap
          @endrst
          */
-        JinhsiBlossom
+        JinhsiBlossom,
+
+        /**
+         * @brief
+         @rst
+         Mornye from WuWa (Wuthering Waves), a WWMI mod type -- see :cpp:enumerator:`Sanhua` for what a WWMI
+         mod type is :raw-html:`<br />` :raw-html:`<br />`
+
+         Her merged skeleton passes 256 bones (485), so a mod of hers carries WWMI's blend remap
+         @endrst
+         */
+        Mornye,
+
+        /**
+         * @brief
+         @rst
+         Mornye's Plush Dream skin from WuWa -- see :cpp:enumerator:`Mornye` :raw-html:`<br />` :raw-html:`<br />`
+
+         Her merged skeleton passes 256 bones too (429)
+         @endrst
+         */
+        MornyePlush
     };
 
     /**

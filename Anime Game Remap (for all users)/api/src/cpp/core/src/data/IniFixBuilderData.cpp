@@ -386,6 +386,12 @@ namespace AGRemapCore {
                 {{"1.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom),
                   "1.1", ModTypeIdTools::getName(ModTypeId::Jinhsi)}, JinhsiBlossomList::fixer()},
 
+                // ===== Mornye <-> MornyePlush (2026-12-23), STUBS =====
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::Mornye),
+                  "4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush)}, IniFixBuilderFuncs::wwmiStub()},
+                {{"1.0", ModTypeIdTools::getName(ModTypeId::MornyePlush),
+                  "3.0", ModTypeIdTools::getName(ModTypeId::Mornye)}, IniFixBuilderFuncs::wwmiStub()},
+
                 // ===== YelanTranquil @ toVersion 6.1 (2026-09-14) =====
                 //
                 // ONE row where the direction above needs three: a skin of several components onto

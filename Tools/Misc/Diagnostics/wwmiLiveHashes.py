@@ -15,6 +15,10 @@
 # accepted at --threshold with a --margin to the runner-up (of several equal pictures, the one of the asset's size); everything else is printed and left out for you
 # to judge, and so is every dump texture no asset claims (a texture the download folder lacks, or a redraw).
 #
+# --pair <asset>=<live> files a pair you judged yourself: a texture the game REDREW (WuWa 4.0 put skin detail in
+# the alpha of several normal maps, their colour unchanged) is the same texture under a new hash, and does not
+# correlate on the channel that changed.
+#
 # Pillow reads BC1 / BC3 / BC4 / BC5 / BC7 .dds; an sRGB format is read as its UNORM twin, which changes
 # both sides alike. Needs Pillow and numpy (`py -3.11` here), not the API.
 #
@@ -91,6 +95,7 @@ def main():
     parser.add_argument("--prefix", required = True, help = "the prefix of the download folder's texture files")
     parser.add_argument("--threshold", type = float, default = 0.97)
     parser.add_argument("--margin", type = float, default = 0.05)
+    parser.add_argument("--pair", action = "append", default = [], help = "<asset hash>=<live hash>: a pair judged by hand, eg. a texture the game redrew")
     parser.add_argument("--note", default = "", help = "the file's `_` entry: which dump, which version, what is missing and why")
     parser.add_argument("--out", help = "the json to write (default: print only)")
     args = parser.parse_args()
@@ -121,8 +126,21 @@ def main():
             taken.setdefault(h, []).append(asset)
 
     for h, owners in taken.items():
-        if (len(owners) > 1):
+        sameSize = [asset for asset in owners if assets[asset][0] == live[h][0]]
+        if (len(owners) > 1 and len(sameSize) == 1):
+            dropped = [asset for asset in owners if asset != sameSize[0]]
+            print(f"  {h} is {sameSize[0]}; the same picture at another size is left out: {', '.join(dropped)}")
+            for asset in dropped:
+                del pairs[asset]
+        elif (len(owners) > 1):
             print(f"  ! {h} is claimed by {len(owners)}: {', '.join(owners)}")
+    for judged in args.pair:
+        asset, h = judged.lower().split("=")
+        if (asset not in assets or h not in live or asset in pairs or h in taken):
+            raise SystemExit(f"--pair {judged}: the asset hash must be in the folder, the live one in the dump, and neither paired already")
+        print(f"  judged {asset} -> {h}")
+        pairs[asset] = h
+        taken[h] = [asset]
     for h in sorted(set(live) - set(taken)):
         print(f"  unclaimed in the dump: {h} {live[h][0][0]}x{live[h][0][1]}")
     print(f"{len(pairs)} of {len(assets)} paired")

@@ -1,8 +1,8 @@
 {
-  "_": "Jinhsi's textures: the hash WWMI-Assets (2.7, PlayerCharacterData/Jinshi) and this download folder file them under -> the hash the game binds with its texture quality (LOD bias, ImageDetail) at its maximum, 2. Paired by pixel correlation over every channel that varies (0.998 - 1.0000 on 15 of 16, each with a margin of over 0.37 to the next candidate) off a character-menu frame dump at WuWa 3.7, FrameAnalysis-Jinhsi-2026-10-27-133822 (Abyssal Ascension, the original outfit, no Jinhsi mod installed). d2715d43 pairs with 46715aa7 at 0.96 only: the frame bound a 512 x 512 copy of the 1024 x 1024 asset (BC1, a low-contrast hair map), visually identical. Feed it to Tools/Misc/Diagnostics/wwmiTextureFix.py as --live.",
+  "_": "Jinhsi's textures: the hash WWMI-Assets (2.7, PlayerCharacterData/Jinshi) and this download folder file them under -> the hash the game binds with its texture quality (LOD bias, ImageDetail) at its maximum, 2. Paired by pixel correlation over every channel that varies (0.998 - 1.0000 on 15 of 16, each with a margin of over 0.37 to the next candidate) off a character-menu frame dump at WuWa 3.7, FrameAnalysis-Jinhsi-2026-10-27-133822 (Abyssal Ascension, the original outfit, no Jinhsi mod installed). d2715d43 pairs with 46715aa7 at 0.96 only: the frame bound a 512 x 512 copy of the 1024 x 1024 asset (BC1, a low-contrast hair map), visually identical. Feed it to Tools/Misc/Diagnostics/wwmiTextureFix.py as --live. At WuWa 4.0 the game redrew 5b14639e (its alpha carries skin detail now) and so binds it under a new hash, 0c35e2c5; at 3.8 and before it was fee2b7db. Read off the full-resolution menu dump FrameAnalysis-Upd40JinhsiMenu-2026-12-22-163627.",
   "188f9150": "ea3281f1",
   "439ed7f4": "8cf0eb6f",
-  "5b14639e": "fee2b7db",
+  "5b14639e": "0c35e2c5",
   "7031d19e": "b499688d",
   "81bc8818": "401813e0",
   "829180c8": "323acfe7",

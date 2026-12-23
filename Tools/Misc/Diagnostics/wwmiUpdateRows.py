@@ -24,6 +24,8 @@
 #   3. MOVE a `TextureRegisters` role only where the draw SETS its texture at the old register and the new draw sets
 #      (else binds) the same texture somewhere else. A register a draw only inherits is assumed unmoved.
 #
+# With no dump from before the update, use wwmiUpdateFromTables.py.
+#
 # What it cannot do: a pass no dump draws stays UNRESOLVED (listed; it keeps its old row, which no longer fires), and
 # a menu dump does not draw everything the overworld does. Use mod-free CHARACTER-MENU dumps of the same scene before
 # and after the update (Game View's dump rules), at Ultra High texture quality.

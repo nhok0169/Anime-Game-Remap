@@ -693,6 +693,20 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"3.8", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "component5", "panelDiffuse@other2"}, "ps-t3"},
         {{"3.8", ModTypeIdTools::getName(ModTypeId::ChisaParfait), "component5", "panelMatcap@other"}, "ps-t5"},
         // ===== END KEPT BY HAND: Wuthering Waves 3.8 =====
+        // ===== KEPT BY HAND: Wuthering Waves 4.0 =====
+        // The game's 4.0 update gave Changli's upper body a new shader, which reads its shared map before her detail map and
+        // ramp. A version's rows of a slot's pass are that pass's WHOLE layout (ModType::getTextureRegister), so it is restated
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperNormal"}, "ps-t0"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperNormal@rabbitfx"}, "Resource\\RabbitFX\\Normalmap"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperMask"}, "ps-t1"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperMask@rabbitfx"}, "Resource\\RabbitFX\\Lightmap"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperDiffuse"}, "ps-t2"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperShared"}, "ps-t4"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperDetail"}, "ps-t5"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperRamp"}, "ps-t6"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "component3", "upperSubsurface"}, "ps-t7"},
+        // ===== END KEPT BY HAND: Wuthering Waves 4.0 =====
     };
     return rows;
 }

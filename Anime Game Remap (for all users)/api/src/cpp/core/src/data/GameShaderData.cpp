@@ -28,8 +28,12 @@
 #include "AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h"
 #include "AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h"
+#include <cctype>
 #include <cstdint>
 #include <cstdio>
+#include <map>
+#include <optional>
+#include <utility>
 
 namespace {
     // A constant buffer as the table holds it: its 32-bit words in hex, comma-separated
@@ -41,6 +45,72 @@ namespace {
             out += (out.empty() ? "" : ",") + std::string(text);
         }
         return out;
+    }
+
+    // What a game version moved under a captured shader: in each buffer the GAME supplies, the rows from `first` on sit
+    // `by` rows later, and a texture register reads what another one now holds. (The material constants, `ps-cb4` /
+    // `ps-cb5`, are the capture's own and never move.)
+    struct Moves {
+        struct Rows {
+            int first;
+            int by;
+        };
+        std::map<std::string, Rows> rows;       // the buffer's name in the code, eg. "cb3"
+        std::map<int, int> textures;            // register in the code -> register of the version
+    };
+
+    // A captured shader's code with those moves applied, all at once: `cb3[42]` -> `cb3[43]` (the buffer's declared size
+    // too, being one past its last row), `t3` -> `t5`
+    std::string moved(const std::string& code, const Moves& moves) {
+        const auto isWord = [](char c) { return std::isalnum(static_cast<unsigned char>(c)) != 0 || c == '_'; };
+        const auto numberAt = [&code](std::size_t& at) {
+            const std::size_t start = at;
+            while (at < code.size() && std::isdigit(static_cast<unsigned char>(code[at])) != 0) {
+                ++at;
+            }
+            return at == start ? std::optional<int>() : std::optional<int>(std::stoi(code.substr(start, at - start)));
+        };
+        std::string out;
+        out.reserve(code.size());
+        for (std::size_t i = 0; i < code.size();) {
+            if (!isWord(code[i])) {
+                out += code[i++];
+                continue;
+            }
+            std::size_t end = i;
+            while (end < code.size() && isWord(code[end])) {
+                ++end;
+            }
+            std::string word = code.substr(i, end - i);
+            if (const auto buffer = moves.rows.find(word); buffer != moves.rows.end() && end < code.size() && code[end] == '[') {
+                std::size_t at = end + 1;
+                if (const std::optional<int> row = numberAt(at); row.has_value() && at < code.size() && code[at] == ']') {
+                    word += "[" + std::to_string(*row >= buffer->second.first ? *row + buffer->second.by : *row);
+                    end = at;
+                }
+            } else if (word[0] == 't') {
+                std::size_t at = i + 1;
+                const std::optional<int> reg = numberAt(at);
+                if (const auto texture = reg.has_value() && at == end ? moves.textures.find(*reg) : moves.textures.end(); texture != moves.textures.end()) {
+                    word = "t" + std::to_string(texture->second);
+                }
+            }
+            out += word;
+            i = end;
+        }
+        return out;
+    }
+
+    // Wuthering Waves 4.0 added a row to the per-character lighting buffer (cb3) at 20, and 3.8 one to the scene buffer
+    // (cb0) after 276
+    const Moves From38 = {{{"cb3", {20, 1}}}, {}};
+    const Moves From37 = {{{"cb3", {20, 1}}, {"cb0", {277, 1}}}, {}};
+
+    // 3.7's code, on a pass whose texture registers have moved since as well
+    Moves from37(std::map<int, int> textures) {
+        Moves moves = From37;
+        moves.textures = std::move(textures);
+        return moves;
     }
 }
 // Kept by hand: a game shader is captured by Tools/Misc/Diagnostics/wwmiShaderData.py into a GameShaderCode function
@@ -114,6 +184,32 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphShawl.ps-cb5"}, constantsOf(changliNymphShawlShader(), "ps-cb5")},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphSheer"}, changliNymphSheerShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphSheer.ps-cb5"}, constantsOf(changliNymphSheerShader(), "ps-cb5")},
+        // 4.0: the same shaders where 4.0 keeps what they read (their constants are the rows above, which serve 4.0 too).
+        // Each reads its textures at the registers TextureRegisters gives its pass at 4.0
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeBangs"}, moved(lynaeBangsShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeFilm"}, moved(lynaeFilmShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeHair"}, moved(lynaeHairShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeLower"}, moved(lynaeLowerShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeUpper"}, moved(lynaeUpperShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintLower"}, moved(lynaePeppermintLowerShader().ps, From37)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintSheerCoat"}, moved(lynaePeppermintSheerCoatShader().ps, From37)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintSheer"}, moved(lynaePeppermintSheerShader().ps, From37)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintSolid"}, moved(lynaePeppermintSolidShader().ps, From37)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "", "LynaePeppermintUpper"}, moved(lynaePeppermintUpperShader().ps, From37)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBody"}, moved(jinhsiBodyShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiSkirt"}, moved(jinhsiSkirtShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiHair"}, moved(jinhsiHairShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs"}, moved(jinhsiBangsShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "", "JinhsiBangs2"}, moved(jinhsiBangs2Shader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomSheer"}, moved(jinhsiBlossomSheerShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomDress"}, moved(jinhsiBlossomDressShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "", "JinhsiBlossomBody"}, moved(jinhsiBlossomBodyShader38().ps, From38)},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliTattoo"}, moved(changliTattooShader().ps, From37)},
+        // upperDetail, upperRamp, upperShared, upperSubsurface
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "", "ChangliUpper"}, moved(changliUpperShader().ps, from37({{3, 5}, {4, 6}, {5, 4}, {6, 7}}))},
+        // sheerDetail, sheerNoise, sheerRamp
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphShawl"}, moved(changliNymphShawlShader().ps, from37({{2, 3}, {3, 4}, {4, 5}}))},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphSheer"}, moved(changliNymphSheerShader().ps, from37({{2, 3}, {3, 4}, {4, 5}}))},
     };
     return rows;
 }

@@ -1412,7 +1412,10 @@ source, `config.plan[c].slot`. To prototype a new pair, copy the literal lists (
   - the overworld: log-only, `dump --options "log"`;
   - the team menu: log-only (`esc` -> Team, plus the "Select the Resonator(s)" preview).
 - Derive the rows with `wwmiUpdateRows.py`. A menu dump is paired with an old menu dump. An overworld or team dump
-  is given with NO old dump (`<Char>=<new>:`): pairing it with a menu dump assigns the wrong tags.
+  is given with NO old dump (`<Char>=<new>:`): pairing it with a menu dump assigns the wrong tags. With no old dumps at
+  all, `wwmiUpdateFromTables.py` derives them from the tables.
+- Compare the game's CONSTANT BUFFERS row by row: 4.0 inserted one lighting row, and every copied game shader drew wrong
+  colours with every hash right (the 4.0 section below).
 - Every remap a player already installed is stale until it is fixed again.
 
 **Every in-game epoch on WuWa covers three scenes.** The character studio, the overworld, and the TEAM MENU. Since
@@ -1596,6 +1599,44 @@ it reads 1.2 mods; to SEE the original, a copy needed its hashes, `match_first_i
 against an original that renders.
 
 <br>
+
+## WUTHERING WAVES 4.0: NEW SHADERS, ONE REBUILT MODEL, AND MOVED CONSTANT-BUFFER ROWS (2026-12-22)
+
+4.0 broke the fix in four ways. Every row is in a `4.0` block of its table (`KEPT BY HAND`); a fix made for 3.8 is
+unchanged (109 real mods, old build against new at `--from-version 3.8 --to-version 3.8`: all SAME).
+
+1. **Pass shaders were rehashed again** (nearly every pixel shader, and a few vertex shaders), so five directions had a
+   dead gate. `wwmiUpdateFromTables.py` derives the `DrawPasses` rows from the tables plus the new dumps; no dump from
+   before the update is needed. Its header holds the 4.0 command. Changli's `component3` texture registers moved too.
+2. **LynaePeppermint's model was rebuilt**: `vb0` `67364e36`, new shape-key hashes, 71602 vertices, and a skeleton
+   without two unused bones, so 129-157 moved down by one and 159-182 by two. That needs `HashData`,
+   `VertexCountData`, `BoneCentroids`, the component maps, the remaps both ways and the self-rows `3.7 -> 4.0` and
+   `4.0 -> 4.0` in `VGRemapData`. Her textures did not change: `4_0` holds buffers only, and the fix still downloads
+   from `3_7`.
+3. **Five normal maps were redrawn** (new `...NormalLive` hashes: Changli x2, Jinhsi, JinhsiBlossom, SanhuaExorcist).
+4. **THE GAME'S CONSTANT BUFFERS CHANGED LAYOUT, AND EVERY COPIED GAME SHADER WAS LIT WRONGLY.** 4.0 inserted a row at 20
+   of the per-character lighting buffer (`cb3`), so `cb3[23]` and `cb3[42]`, which all of the copied shaders but Changli's
+   tattoo read, are `[24]` and `[43]`. Silver Jinhsi rendered BLUE on Peach Blossom and Lynae's blonde hair grey-brown,
+   with every hash, gate, register and file right. `GameShaderData.cpp`'s 4.0 rows are the earlier captures with those
+   rows moved (`moved(code, From38)`). The 3.7 captures also move `cb0[285]` to `[286]` (moved at 3.8, and equal in
+   the menu, so never noticed) and take their pass's current texture registers, because the lists bind a copied shader's
+   textures at the registers of ITS ROW'S version.
+
+**On the next update, check the buffers of a copied shader before looking at the game:**
+
+- Dump a character whose shader is copied with `dump_cb`, before and after, and compare each buffer row by row. Rows equal
+  to the previous row's old value are an insertion.
+- Capture her shader by hunting marks (section above) and compare the rows it reads (`cb[0-3]\[N\]`) with the copy's.
+  `cb4` / `cb5`, the material, is the copy's own and may differ freely.
+- Compare each remap WITH ITS SOURCE CHARACTER ON THE NEXT OUTFIT CARD, in one sheet. Lynae's grey-brown hair was
+  passed as right on its own, and was obvious beside her base card.
+
+**Two traps of this check.** A click that misses leaves the base outfit on: the worn mark is on the card, so read it before
+judging. And a mod can look wrong on its OWN character (Lynae1 draws the game's atlas on her base outfit, its texture
+hashes being old) while its remap is right: the mod's own textures settle which picture was meant.
+
+Not covered: the shapes no mod-free 4.0 dump drew keep their 3.8 rows (the tool lists them), and `getGameShader` is asked at
+the mod's version, so `--fromVersion 3.7` on the 4.0 game still gets 3.7's shader code.
 
 ## CHANGLI'S TWO ACCEPTANCE TESTS, AND WHAT A LITERAL LIST HAS TO GET RIGHT (2026-11-08)
 

@@ -147,8 +147,10 @@ void testPrePopulated() {
     // +7 on 2026-12-17: Jinhsi's components onto her merged skeleton (component<N> -> ""), from her Metadata.json vg_maps.
     // +11 the same day: JinhsiBlossom's skeleton numberings (2.2 onto itself, 2.1 -> 2.2), her components onto her
     //    merged skeleton at 2.2 (component<N> -> "", which her 2.1 mods share), and the 2.1 cross row onto Jinhsi.
-    check(Data::getVGRemapDataRows().size() == 200,
-          "200 rows -- this table's own count, 148 ahead of the Python builder's 52");
+    // +13 on 2026-12-22: LynaePeppermint's 4.0 skeleton -- both directions with Lynae (her 3.6 and 3.7 ids onto it, it onto
+    //    her), its numberings (4.0 onto itself, 3.7 -> 4.0) and its 8 components onto it.
+    check(Data::getVGRemapDataRows().size() == 213,
+          "213 rows -- this table's own count, 161 ahead of the Python builder's 52");
 }
 
 void testRealLookups() {

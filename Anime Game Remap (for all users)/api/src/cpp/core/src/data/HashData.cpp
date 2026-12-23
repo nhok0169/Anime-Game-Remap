@@ -1959,6 +1959,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "cb4"}, "f02baf77"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_offsets"}, "44a7eaed"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_scale"}, "f4d1692b"},
+        // LynaePeppermint (4.0): one vertex fewer and a renumbered skeleton; her cb4, windows and textures are 3.7's
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "vb0"}, "67364e36"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_offsets"}, "12e1d5da"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::LynaePeppermint), "shapekey_scale"}, "16368ef1"},
 
         // ===== WuWa: Changli and ChangliNymph (2026-10-20) =====
         // Changli carries THREE mesh generations, each a mod may still declare (the lineage is the
@@ -2222,6 +2226,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceMaskLive"}, "bf16c0c7"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "faceDiffuseLive"}, "280300b0"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoNormalLive"}, "773ed913"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoNormalLive"}, "80f85429"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoMaskLive"}, "bc4f430b"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "torsoDiffuseLive"}, "2dad4dfe"},
         {{"2.5", ModTypeIdTools::getName(ModTypeId::SanhuaExorcist), "lowerNormalLive"}, "83b34054"},
@@ -2303,10 +2309,14 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerDiffuseLive"}, "0a1ba232"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerMaskLive"}, "f3245be3"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "lowerNormalLive"}, "7f609046"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "lowerNormalLive"}, "9ff8ebdf"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDetailLive"}, "cce7a5fa"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperDiffuseLive"}, "90aaf120"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperMaskLive"}, "9e3e0ad8"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperNormalLive"}, "f27be670"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Changli), "upperNormalLive"}, "48b4d2f5"},
         {{"2.7", ModTypeIdTools::getName(ModTypeId::Changli), "upperRamp"}, "2ce995ee"},
         // ChangliNymph
         {{"2.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "bangsDiffuse"}, "45938ff1"},
@@ -2534,6 +2544,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyDiffuseLive"}, "c435fc2b"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyMaskLive"}, "5b48c9c5"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyNormalLive"}, "fee2b7db"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Jinhsi), "bodyNormalLive"}, "0c35e2c5"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "eyeDiffuseLive"}, "8cf0eb6f"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "eyeMaskLive"}, "a506a70d"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::Jinhsi), "faceDiffuseLive"}, "b499688d"},
@@ -2592,6 +2604,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyDiffuseLive"}, "4d19d516"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyMaskLive"}, "eac2c53a"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormalLive"}, "c84c7caf"},
+        // (4.0: the game redrew this normal map, whose alpha now carries skin detail)
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "bodyNormalLive"}, "d676f9a8"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressDiffuseLive"}, "98c553cf"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "dressNormalLive"}, "4909768a"},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::JinhsiBlossom), "eyeDiffuseLive"}, "1ddc1957"},

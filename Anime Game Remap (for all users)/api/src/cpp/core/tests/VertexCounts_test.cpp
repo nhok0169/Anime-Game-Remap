@@ -125,7 +125,8 @@ void testPrePopulated() {
     // +3 on 2026-10-20: Changli at 1.2 and 1.4 (her mesh grew at 1.4) and ChangliNymph at 2.4.
     // +1 on 2026-10-24: Aether at 4.0.
     // +2 on 2026-10-27: Jinhsi at 1.1 and JinhsiBlossom at 2.2.
-    check(counts.size() == 62, "62 rows -- this table's own count, nineteen ahead of the Python dict's 43");
+    // +1 on 2026-12-22: LynaePeppermint at 4.0, whose new model has one vertex fewer.
+    check(counts.size() == 63, "63 rows -- this table's own count, twenty ahead of the Python dict's 43");
 
     // Same depth as Hashes now (3), one shallower than Indices (4).
     check(counts.getTotalIndices() == 3, "3 index columns (version, name, component)");

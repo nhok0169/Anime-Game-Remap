@@ -1,5 +1,5 @@
 {
-  "_": "JinhsiBlossom's textures (the Peach Blossom outfit): the hash WWMI-Assets (2.7, PlayerCharacterData/JinshiSkin1) and this download folder file them under -> the hash the game binds with its texture quality (LOD bias, ImageDetail) at its maximum, 2. Paired by pixel correlation over every channel that varies (0.994 - 1.0000 on all 17, each with a margin of over 0.57 to the next candidate) off a character-menu frame dump at WuWa 3.7, FrameAnalysis-JinhsiBlossom-2026-10-27-133642 (the Peach Blossom card selected, no Jinhsi mod installed). Feed it to Tools/Misc/Diagnostics/wwmiTextureFix.py as --live.",
+  "_": "JinhsiBlossom's textures (the Peach Blossom outfit): the hash WWMI-Assets (2.7, PlayerCharacterData/JinshiSkin1) and this download folder file them under -> the hash the game binds with its texture quality (LOD bias, ImageDetail) at its maximum, 2. Paired by pixel correlation over every channel that varies (0.994 - 1.0000 on all 17, each with a margin of over 0.57 to the next candidate) off a character-menu frame dump at WuWa 3.7, FrameAnalysis-JinhsiBlossom-2026-10-27-133642 (the Peach Blossom card selected, no Jinhsi mod installed). Feed it to Tools/Misc/Diagnostics/wwmiTextureFix.py as --live. At WuWa 4.0 the game redrew 94e015b4 (its alpha carries skin detail now) and so binds it under a new hash, d676f9a8; at 3.8 and before it was c84c7caf. Read off the full-resolution menu dump FrameAnalysis-Upd40JinhsiBlossomMenuHi (2026-12-22).",
   "0cf861f8": "8a915c62",
   "11c042bc": "4d19d516",
   "2eb74e79": "52f8d8c1",
@@ -15,6 +15,6 @@
   "8383cbbf": "a506a70d",
   "83b787db": "08d30ea7",
   "913631e7": "ab9067bf",
-  "94e015b4": "c84c7caf",
+  "94e015b4": "d676f9a8",
   "ec8277c1": "1ddc1957"
 }

@@ -51,7 +51,7 @@ MAIN = {"component0": [(role, role) for role in ("bangsMask", "bangsDiffuse", "b
         "component4": [("veilNormal", "stockingNormal"), ("veilMask", "stockingMask"), ("veilDiffuse", "stockingDiffuse"), ("matcap", "matcap"),
                        ("NoSnow", "stockingSnow")],
         "component5": [("lowerNormal", "coatNormal"), ("lowerMask", "coatMask"), ("lowerDetail", "coatDetail"), ("lowerDiffuse", "coatDiffuse"),
-                       ("matcap", "matcap"), ("lowerGlow", "coatGlow"), ("ramp", "ramp")],
+                       ("matcap", "matcap"), ("NoGlow", "coatGlow"), ("ramp", "ramp")],
         "component6": [(role, role) for role in ("eyeIris", "eyeMask", "eyeDiffuse")],
         "component7": [("propsNormal", "stockingNormal"), ("propsMask", "stockingMask"), ("propsDiffuse", "stockingDiffuse"), ("matcap", "matcap"),
                        ("NoSnow", "stockingSnow")]}
@@ -73,8 +73,8 @@ OTHER = {"component0": {"other": [("bangsDiffuse", "bangsDiffuse")]},
 OVERLAY = {}
 
 # the textures the fix makes: role -> (width, height, the skin's slot, its colour): no snow on her veil and accessories, whose UVs
-# are not the stockings'
-CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none")}
+# are not the stockings'; no glow on her coat, whose glow map her own shader lights only in a state of hers and the skin's always
+CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none"), "NoGlow": (16, 16, "component5", "coatGlow.none")}
 
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both skins
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
@@ -82,11 +82,9 @@ GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap",
 # the texture edits: her role -> the edit's name, which its file carries (one file of a mod can play two roles that are edited
 # differently). Her face mask is packed the skin's way; her upper body's code map is numbered the skin's way (her cloth is the skin's
 # fur), and so is her coat's (her plain cloth is the skin's leather); her diffuses' alpha is capped, since past her normal band it
-# glows on the skin, where Mornye's own shaders glow only where her glow map says so; and her coat's glow map (her crystals, the line
-# down each stocking) is dimmed, since the skin's coat shader draws it many times brighter
-EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "lowerDetail": "CoatCodes", "lowerGlow": "GlowDim", "upperDiffuse": "AlphaClamp", "veilDiffuse": "AlphaClamp", "propsDiffuse": "AlphaClamp"}
+# glows on the skin, where Mornye's own shaders glow only where her glow map says so
+EDITS = {"faceMask": "FaceMaskRepack", "upperDetail": "MaterialCodes", "lowerDetail": "CoatCodes", "upperDiffuse": "AlphaClamp", "veilDiffuse": "AlphaClamp", "propsDiffuse": "AlphaClamp"}
 ALPHA_MAX = 111     # the top of the band both characters' body diffuses fill -- NO TABLE YET
-GLOW_SCALE = 0.06   # measured in game against her own card -- NO TABLE YET
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
 INFLUENCES = 8
@@ -496,12 +494,13 @@ def makeFixer(parser, toModName, modTypeId):
     FACE_MASK = FRB.ChannelMapFilter(data = True)
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
         FACE_MASK.setChannel(channel, 0, [round(other + (skin - other) * red / 255) for red in range(256)])
-    # her upper body's code map: a cloth texel, or one of a material she has not, is the skin's cloth; no flags, which mean
-    # other effects on the skin
-    MATERIAL, CLOTH, METAL = (S.getMaterialCode("component3", "upperDetail.material" + part, FROM, required = True) for part in ("", ".cloth", ".metal"))
+    # her upper body's code map: a cloth texel, or one of a material she has not, is the skin's cloth, and so is a skin
+    # texel -- skin is told by the mask on both, while the skin's shader warms cloth of its skin code; no flags, which mean other effects on
+    # the skin
+    MATERIAL, SKIN, CLOTH, METAL = (S.getMaterialCode("component3", "upperDetail.material" + part, FROM, required = True) for part in ("", ".skin", ".cloth", ".metal"))
     TARGET_CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
     CODES = FRB.ChannelMapFilter(data = True)
-    CODES.setChannel(0, 0, [TARGET_CLOTH if code & MATERIAL == CLOTH or code & MATERIAL > METAL else code & MATERIAL for code in range(256)])
+    CODES.setChannel(0, 0, [TARGET_CLOTH if code & MATERIAL in (SKIN, CLOTH) or code & MATERIAL > METAL else code & MATERIAL for code in range(256)])
     # her coat's: whatever is not metal is the skin's cloth, no flags
     COAT, *METALS = (S.getMaterialCode("component5", "lowerDetail.material" + part, FROM, required = True) for part in ("", ".metal", ".darkMetal"))
     COAT_CLOTH = T.getMaterialCode("component5", "coatDetail.material.cloth", TO, required = True)
@@ -509,10 +508,7 @@ def makeFixer(parser, toModName, modTypeId):
     COAT_CODES.setChannel(0, 0, [code & COAT if code & COAT in METALS else COAT_CLOTH for code in range(256)])
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
-    GLOW = FRB.ChannelMapFilter(data = True)
-    for channel in range(3):
-        GLOW.setChannel(channel, channel, [round(v * GLOW_SCALE) for v in range(256)])
-    FILTER = {"GlowDim": GLOW, "FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "AlphaClamp": ALPHA}
+    FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "AlphaClamp": ALPHA}
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
     EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
                           **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}

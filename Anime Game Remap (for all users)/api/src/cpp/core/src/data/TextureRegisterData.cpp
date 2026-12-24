@@ -753,6 +753,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperNormal@rabbitfx"}, "Resource\\RabbitFX\\Normalmap"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperMask@rabbitfx"}, "Resource\\RabbitFX\\Lightmap"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail@rabbitfx"}, "Resource\\RabbitFX\\Materialmap"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component4", "veilNormal"}, "ps-t6"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component4", "veilMask"}, "ps-t7"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component4", "veilDiffuse"}, "ps-t8"},
@@ -780,6 +781,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerNormal@rabbitfx"}, "Resource\\RabbitFX\\Normalmap"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerMask@rabbitfx"}, "Resource\\RabbitFX\\Lightmap"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail@rabbitfx"}, "Resource\\RabbitFX\\Materialmap"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component6", "eyeDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component6", "eyeIris"}, "ps-t0"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component6", "eyeMask"}, "ps-t2"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component6", "eyeShape"}, "ps-t3"},
@@ -896,6 +899,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureR
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component7", "eyeDiffuse"}, "ps-t4"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component7", "eyeShape@other"}, "ps-t0"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component7", "eyeHighlight@other"}, "ps-t1"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component7", "eyeDiffuse@rabbitfx"}, "Resource\\RabbitFX\\Diffuse"},
         // ===== END KEPT BY HAND: Mornye <-> MornyePlush =====
     };
     return rows;

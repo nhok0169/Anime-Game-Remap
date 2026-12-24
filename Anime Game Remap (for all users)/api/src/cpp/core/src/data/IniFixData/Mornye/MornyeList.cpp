@@ -28,26 +28,24 @@ namespace AGRemapCore {
         // the top of the band both characters' body diffuses fill -- no table yet
         constexpr int AlphaMax = 111;
 
-        // her coat's glow map on the skin's coat shader, measured in game against her own card -- no table yet
-        constexpr double GlowScale = 0.06;
-
         std::function<void(TextureFile&)> run(ChannelMapFilter filter) {
             return [filter](TextureFile& tex) mutable { filter.transform(tex); };
         }
 
         // her upper body's code map: a cloth texel, or one of a material she has not, is the skin's cloth (her cloth is the skin's
-        // fur); no flags, which mean other effects on the skin
+        // fur), and so is a skin texel -- skin is told by the mask on both, while the skin's shader warms cloth of its skin code,
+        // which a mod's all-0 map gives; no flags, which mean other effects on the skin
         std::function<void(TextureFile&)> upperCodes(const L::FixerRun& fix) {
             const auto code = [&fix](const std::string& part) {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material" + part, fix.from); };
-            const long long bits = code(""), cloth = code(".cloth"), metal = code(".metal");
+            const long long bits = code(""), skin = code(".skin"), cloth = code(".cloth"), metal = code(".metal");
             const long long targetCloth = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.to);
             ChannelMapFilter filter;
             filter.data = true;
             filter.channels[0].source = 0;
             for (long long v = 0; v < 256; ++v) {
                 const long long material = v & bits;
-                filter.channels[0].table.push_back(static_cast<std::uint8_t>(material == cloth || material > metal ? targetCloth : material));
+                filter.channels[0].table.push_back(static_cast<std::uint8_t>(material == skin || material == cloth || material > metal ? targetCloth : material));
             }
             return run(filter);
         }
@@ -64,18 +62,6 @@ namespace AGRemapCore {
             for (long long v = 0; v < 256; ++v) {
                 const long long material = v & bits;
                 filter.channels[0].table.push_back(static_cast<std::uint8_t>(material == metal || material == darkMetal ? material : cloth));
-            }
-            return run(filter);
-        }
-
-        std::function<void(TextureFile&)> glowDim(const L::FixerRun&) {
-            ChannelMapFilter filter;
-            filter.data = true;
-            for (int channel = 0; channel < 3; ++channel) {
-                filter.channels[channel].source = channel;
-                for (int v = 0; v < 256; ++v) {
-                    filter.channels[channel].table.push_back(static_cast<std::uint8_t>(std::nearbyint(v * GlowScale)));
-                }
             }
             return run(filter);
         }
@@ -128,7 +114,7 @@ namespace AGRemapCore {
                   {"component4", {T, "component6", {{"veilNormal", "stockingNormal"}, {"veilMask", "stockingMask"}, {"veilDiffuse", "stockingDiffuse"}, "matcap",
                                                     {"NoSnow", "stockingSnow"}}}},
                   {"component5", {T, "component5", {{"lowerNormal", "coatNormal"}, {"lowerMask", "coatMask"}, {"lowerDetail", "coatDetail"},
-                                                    {"lowerDiffuse", "coatDiffuse"}, "matcap", {"lowerGlow", "coatGlow"}, "ramp"}}},
+                                                    {"lowerDiffuse", "coatDiffuse"}, "matcap", {"NoGlow", "coatGlow"}, "ramp"}}},
                   {"component6", {T, "component7", {"eyeIris", "eyeMask", "eyeDiffuse"}}},
                   {"component7", {T, "component6", {{"propsNormal", "stockingNormal"}, {"propsMask", "stockingMask"}, {"propsDiffuse", "stockingDiffuse"}, "matcap",
                                                     {"NoSnow", "stockingSnow"}}}}};
@@ -145,13 +131,13 @@ namespace AGRemapCore {
                    {"component7", {{"other", {{"propsDiffuse", "stockingDiffuse"}}},
                                    {"other2", {{"propsNormal", "stockingNormal"}, {"propsMask", "stockingMask"}, {"propsDiffuse", "stockingDiffuse"}, "matcap"}}}}};
         // no snow on her veil and accessories, whose UVs are not the stockings'
-        t.created = {{"NoSnow", {16, 16, "component6", "stockingSnow.none"}}};
+        // no glow on her coat: her own shader lights its glow map only in a state of hers, the skin's always
+        t.created = {{"NoSnow", {16, 16, "component6", "stockingSnow.none"}}, {"NoGlow", {16, 16, "component5", "coatGlow.none"}}};
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
-        // her diffuses' alpha glows on the skin past her normal band, where Mornye's own shaders glow only where her glow map says so;
-        // the skin's coat shader draws that map (her crystals, the line down each stocking) many times brighter
+        // her diffuses' alpha glows on the skin past her normal band, where Mornye's own shaders glow only where her glow map says so
         t.texEdits = {{"faceMask", {"FaceMaskRepack", [](const L::FixerRun& fix) { return faceMaskRepack(fix, 0); }}},
-                      {"upperDetail", {"MaterialCodes", upperCodes}}, {"lowerDetail", {"CoatCodes", coatCodes}}, {"lowerGlow", {"GlowDim", glowDim}},
+                      {"upperDetail", {"MaterialCodes", upperCodes}}, {"lowerDetail", {"CoatCodes", coatCodes}},
                       {"upperDiffuse", {"AlphaClamp", alphaClamp}}, {"veilDiffuse", {"AlphaClamp", alphaClamp}}, {"propsDiffuse", {"AlphaClamp", alphaClamp}}};
         t.shapeKeysReordered = true;
         // the influences a vertex the skin's draws read (both write 8) -- no table yet

@@ -24,6 +24,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         // Mornye and MornyePlush number the materials of their upper body's code map differently: her cloth is the skin's fur,
         // which the skin's shader cuts out by a fur map
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material"}, "0x0f"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.skin"}, "0"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.cloth"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.metal"}, "4"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component3", "upperDetail.material"}, "0x0f"},

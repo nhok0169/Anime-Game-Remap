@@ -7780,8 +7780,11 @@ one test with a flat map disproved it.
 Three faults on Plush Dream looked like three causes, and none was where it showed:
 
 * **Pale, washed-out stockings** were the coat's GLOW map (`lowerGlow` -> `coatGlow`, `ps-t9`), which holds a thin line down each
-  leg. The skin's coat shader draws it many times brighter than Mornye's. The fix scales the map (x0.06). The stocking's own
-  shader was blamed first; a probe of its constants changed nothing. Test a cause by switching it off, on, off and on again.
+  leg. Mornye's coat shader multiplies the map by a colour that is ZERO on her card (`cb4[80]`, a state of hers lights it); the
+  skin's always lights it. The fix binds a black map (`NoGlow`). Its first version scaled the map to x0.06 "to match", which
+  hid the stocking line and left Mornye3's coat with cream crystal shapes on its back, the game's glow map at the mod's own UVs.
+  **Read what the source's shader multiplies a glow by before tuning its strength**: an effect that is off has no strength to
+  match. The stocking's own shader was blamed first; test a cause by switching it off, on, off and on again.
 * **A pale brown coat** was the coat's code map. Material 0 is plain cloth on Mornye and LEATHER on the skin, so every code that is
   not metal becomes the skin's cloth (1). The same number means a different thing per SLOT as well as per character: the upper
   body has a table of its own.
@@ -11182,7 +11185,9 @@ it is why the prototype had it right and the compiled fix did not.)
 `ps-t`-keyed `sourceRegisterRoles` finds nothing. Those three lines are just more keys for the same
 table, so it is a config row; what the TEMPLATE needed is that the key match **without regard to
 case or slash**, because an exact-key lookup that misses is indistinguishable from a mod that really
-binds nothing. RabbitFX's "lightmap" is what this fix calls the mask.
+binds nothing. RabbitFX's "lightmap" is what this fix calls the mask. **Its `Materialmap` is the material CODE map** (the third texture of
+a body shader): Mornye3 sets an all-0 one, and with no `<role>@rabbitfx` row for it the fix bound the game's codes at the
+mod's UVs. Only Mornye has the row so far (`TextureRegisterData.cpp`, 2026-12-23); add it for any pair whose mods set the key.
 
 **A ROLE THE PLAN DOES NOT NAME WAS NEVER RESOLVED TO THE MOD'S OWN FILE.** The resolution loop
 walked `config_.plan`, so a role bound only by a slot's other passes (`extraPassRegs`) or by a

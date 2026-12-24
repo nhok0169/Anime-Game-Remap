@@ -58,14 +58,25 @@ namespace AGRemapCore {
             static inline const std::string GlowMapKey = std::string("Resource") + char(92) + "RabbitFX" + char(92) + "GlowMap";
 
             /**
+             * @brief The key a mod sets a part's diffuse with
+             */
+            static inline const std::string DiffuseKey = std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Diffuse";
+
+            /**
+             * @brief The key a mod sets a part's cut-out map with, which RabbitFX reads in place of the game's wherever #DiffuseKey
+             *     is set -- nothing where the mod sets none
+             */
+            static inline const std::string CutoutKey = std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Cutoutmap";
+
+            /**
              * @brief The keys RabbitFX's ``SetTextures`` reads a part's textures from (``Resource\RabbitFX\Diffuse``, ...)
              */
             static inline const std::array<std::string, 6> TextureKeys = {
-                std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Diffuse",
+                DiffuseKey,
                 std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Lightmap",
                 std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Normalmap",
                 std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Materialmap",
-                std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Cutoutmap",
+                CutoutKey,
                 std::string("Resource") + char(92) + "RabbitFX" + char(92) + "Specialmap"};
 
             /**

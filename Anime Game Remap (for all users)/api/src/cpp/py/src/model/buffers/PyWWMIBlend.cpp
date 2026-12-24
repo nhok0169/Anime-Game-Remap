@@ -771,6 +771,8 @@ so the flags the source's draw would have had are worked out from the source's t
     rabbitFX.attr("TextureKeys") = py::cast(AGRC::RabbitFX::TextureKeys);
     rabbitFX.attr("Name") = py::str(AGRC::RabbitFX::Name);
     rabbitFX.attr("GlowMapKey") = py::str(AGRC::RabbitFX::GlowMapKey);
+    rabbitFX.attr("DiffuseKey") = py::str(AGRC::RabbitFX::DiffuseKey);
+    rabbitFX.attr("CutoutKey") = py::str(AGRC::RabbitFX::CutoutKey);
 
     rabbitFX.def_static("textureTag", &AGRC::RabbitFX::textureTag, py::arg("path"), R"doc(
 The tag RabbitFX's texture overrides give the texture at ``path``, from its ``.dds`` header: ``3`` for

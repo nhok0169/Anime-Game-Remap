@@ -31,8 +31,6 @@
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseRows.h"
-#include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
-#include "AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h"
 #include "AGRemapCore/tools/StringTools.h"
 
 
@@ -41,58 +39,6 @@ namespace AGRemapCore {
         using L = WWMIList;
         using K = IniKeywords;
         using Files = std::unordered_map<std::string, FileAddCreate<>::File>;
-
-        long long code(const ModType* mod, const std::string& name, const std::optional<Version>& version) {
-            return mod->required(&ModType::getMaterialCode, "getMaterialCode", "component5", name, version);
-        }
-
-        // the number on Mornye of each of her coat's 16 materials: her cloth is Mornye's plain cloth. Every other number stays
-        std::vector<std::uint8_t> coatMaterials(const L::FixerRun& fix) {
-            const long long cloth = code(fix.source, "coatDetail.material.cloth", fix.from), plain = code(fix.target, "lowerDetail.material.cloth", fix.to);
-            std::vector<std::uint8_t> table;
-            for (long long material = 0; material < 16; ++material) {
-                table.push_back(static_cast<std::uint8_t>(material == cloth ? plain : material));
-            }
-            return table;
-        }
-
-        std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
-            return [filter = ChannelMapFilter::codeMap(coatMaterials(fix))](TextureFile& tex) mutable { filter.transform(tex); };
-        }
-
-        std::function<void(TextureFile&)> coatMetalness(const L::FixerRun& fix) {
-            return fix.carryMetalness("component5", "coatMask", "coatDetail", coatMaterials(fix));
-        }
-
-        std::function<void(TextureFile&)> coatRoughness(const L::FixerRun& fix) {
-            return fix.carryRoughness("component5", "coatNormal", "coatMask", "coatDetail", coatMaterials(fix));
-        }
-
-        // her coat's shader warms its leather by a colour overlaid on the diffuse, stronger to its edges, which Mornye's does not:
-        // the overlay's average goes into the colour. Every channel of it is over a half, where an overlay is a screen
-        std::function<void(TextureFile&)> coatWarmth(const L::FixerRun& fix) {
-            const long long leather = code(fix.source, "coatDetail.material.leather", fix.from);
-            const auto [r, g, b, a] = fix.source->required(&ModType::getMaterialColour, "getMaterialColour", "component5", "coatDiffuse.leather", fix.from).getTuple();
-            const std::array<double, 3> screened{2 * r / 255.0 - 1, 2 * g / 255.0 - 1, 2 * b / 255.0 - 1};
-            GuidedScaleFilter filter;
-            filter.read = ChannelMapFilter::Read::ShaderCode;
-            filter.linear = true;
-            for (int v = 0; v < 256; ++v) {
-                const auto [x, y, z] = (v & 15) == leather ? screened : std::array<double, 3>{0, 0, 0};
-                filter.factors.push_back({1 - x, 1 - y, 1 - z});
-                filter.offsets.push_back({255 * x, 255 * y, 255 * z, 0});
-            }
-            return [filter, codesOf = fix.besides("component5", "coatDiffuse", "coatDetail")](TextureFile& tex) mutable {
-                filter.guide = codesOf(tex.getSrc());
-                filter.transform(tex);
-            };
-        }
-
-        // Mornye's coat shader shades cloth mid grey where hers shades it dark brown: the row of her ramp it reads darkens it
-        std::function<void(TextureFile&)> coatRamp(const L::FixerRun& fix) {
-            const long long leather = code(fix.source, "coatDetail.material.leather", fix.from);
-            return fix.carryShade("component5", "coatDetail", leather, coatMaterials(fix).at(static_cast<std::size_t>(leather)));
-        }
 
         // the value of the fourth UV set the cut outlines read, which nothing else that draws those parts does
         constexpr std::size_t ColourAlphaValue = 6;
@@ -195,17 +141,13 @@ namespace AGRemapCore {
                    {"component6", {{"other", {{"stockingDiffuse", "veilDiffuse"}}},
                                    {"other2", {{"stockingNormal", "veilNormal"}, {"stockingMask", "veilMask"}, {"stockingDiffuse", "veilDiffuse"}, "matcap"}}}},
                    {"component7", {{"other", {"eyeHighlight"}}}}};
-        // her body and her boots and gloves are drawn by her own shaders (her DrawPasses' `main.gameShader`): their fur is loose cards
-        // those cut into strands, and their gold glows. What Mornye's slot has no register for is bound at hers
-        t.overlayRoles = {{"component3", {"sparkle", "foil", "upperFur", "sheerNoise"}}, {"component4", {"lowerCells", "lowerFlow", "lowerCloud", "sheerNoise"}}};
+        // her body, her boots and gloves and her coat are drawn by her own shaders (her DrawPasses' `main.gameShader`): their fur is
+        // loose cards those cut into strands, their gold glows, and Mornye's coat shader shades the brown leather grey. What Mornye's slot has no register for is bound at hers
+        t.overlayRoles = {{"component3", {"sparkle", "foil", "upperFur", "sheerNoise"}}, {"component4", {"lowerCells", "lowerFlow", "lowerCloud", "sheerNoise"}},
+                          {"component5", {"sparkle", "foil", "coatNoise", "sheerNoise"}}};
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
-        t.texEdits = {{"faceMask", {"FaceMaskRepack", MornyeList::faceMaskRepack}},
-                      {"coatDetail", {"CoatCodes", coatCodes}},
-                      {"coatMask", {"CoatMetalness", coatMetalness}},
-                      {"coatNormal", {"CoatRoughness", coatRoughness}},
-                      {"coatDiffuse", {"CoatWarmth", coatWarmth}},
-                      {"ramp", {"CoatRamp", coatRamp, "component5"}}};
+        t.texEdits = {{"faceMask", {"FaceMaskRepack", MornyeList::faceMaskRepack}}};
         t.shapeKeysReordered = true;
         // the influences a vertex Mornye's draws read (both write 8) -- no table yet
         t.influences = 8;

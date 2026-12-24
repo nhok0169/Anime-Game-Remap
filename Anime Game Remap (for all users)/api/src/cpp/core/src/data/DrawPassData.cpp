@@ -1611,6 +1611,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "main"}, "5377d6e964d7be81"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "main.ps"}, "17bb13b482db57ee"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "main.tags"}, "3381.666"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "main.gameShader"}, "MornyePlushCoat"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "other"}, "231efe666184aaac,886e95f4262399e7"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "other.ps"}, "bfa370f40f0996d7"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "other.tags"}, "3381.715,3381.618"},

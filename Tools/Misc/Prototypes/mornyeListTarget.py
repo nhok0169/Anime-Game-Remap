@@ -82,7 +82,7 @@ GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap",
 # differently --, the one component whose binding it edits, or ""). Her face mask is packed the skin's way; the code map of her
 # accessories is numbered the skin's way, and their diffuse's alpha is capped, since past her normal band it glows on the skin's
 # boots, where her own shader glows only where her glow map says so. (Her veil's alpha means the same on both)
-EDITS = [("faceMask", "FaceMaskRepack", ""), ("propsDetail", "PropsCodes", ""), ("propsDiffuse", "AlphaClamp", "")]
+EDITS = {"faceMask": "FaceMaskRepack", "propsDetail": "PropsCodes", "propsDiffuse": "AlphaClamp"}
 ALPHA_MAX = 111     # the top of the band both characters' body diffuses fill -- NO TABLE YET
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
@@ -293,11 +293,13 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([ROWS, THIS, "linkedFiles", "identified", "passTags", "sourceRegs"], lambda rows, this, linked, identified, passTags, regsOf: {(c, role): [C.Row.conditioned(resource,
             r.condition if r.condition is None else functools.reduce(operator.or_, [r.condition.withValue(K.WWMIObjectDetected, "1").withValue(stage, tag)
             for stage, tag in passTags[c] or [(K.WWMIObjectDetected, "1")]]))
-            for r in (sorted(C.rowsOf(this, (TEXTURE, role), K.This),
+            for r, none in ([(r, False) for r in sorted(C.rowsOf(this, (TEXTURE, role), K.This),
                 key = lambda r: (-S.hashes.age(SOURCE, next((h.value.strip() for h in C.rowsOf(this, (TEXTURE, role), K.Hash) if h.section == r.section), "")),
-                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if checksTextures(rows, c) else []) + [r for r in C.rowsOf(rows, ("", c), list(regsOf[c]))
-                 if regsOf[c].get(r.key.strip().lower(), regsOf[c].get(r.key.strip())) == role]
-            for resource in [iniFile.resourceNamed(r.value)] if usable(role, resource)]
+                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if checksTextures(rows, c)]
+                # RabbitFX reads its Cutoutmap in place of a role wherever its Diffuse is set, none there being no texture at all
+                + [(r, True) for r in C.rowsOf(rows, ("", c), FRB.RabbitFX.DiffuseKey) if regsOf[c].get(FRB.RabbitFX.CutoutKey) == role]
+                + [(r, False) for r in C.rowsOf(rows, ("", c), list(regsOf[c])) if regsOf[c].get(r.key.strip().lower(), regsOf[c].get(r.key.strip())) == role])
+            for resource in ["null" if none else iniFile.resourceNamed(r.value)] if none or usable(role, resource)]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role and usable(role, resource)]
             or ([C.Row.conditioned(REF_NAME[role], None)] if (c, role) in linked else []) for c, role in ROLES}, "bindings"),
         #   strayLines: per (component, register), the files its own lines bind there that the fix's list does not: a flat mask
@@ -386,7 +388,7 @@ def makeFixer(parser, toModName, modTypeId):
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
                   *[(0, "download", role) for role in HASH], *[(0, "created", role) for role in CREATED], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
-                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else []), *[(0, "", "texEdit" + role + component) for role, _, component in EDITS], (0, "", "shapeKeyFiles")]
+                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else []), *[(0, "", "texEdit" + role) for role in EDITS], (0, "", "shapeKeyFiles")]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = W.removedLines()
 
@@ -505,14 +507,12 @@ def makeFixer(parser, toModName, modTypeId):
     PROPS_CODES = FRB.ChannelMapFilter.codeMap([BOOT_METAL if material in PROPS_METALS else material if material > PROPS_LAST else BOOT_CLOTH for material in range(16)])
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
-    FILTER = {"FaceMaskRepack": FACE_MASK, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA}
+    FILTER = {"faceMask": FACE_MASK, "propsDetail": PROPS_CODES, "propsDiffuse": ALPHA}
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
-    EDIT_REGS = {edit: {**{(0, "list" + kind, c): regs for c, kind in LISTS if c == (edit[2] or c)
-                           for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edit[0])]] if regs},
-                        **{(0, "", c): regs for c in SLOTS if c == (edit[2] or c)
-                           for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edit[0]]] if regs}} for edit in EDITS}
-    EDITED = {role for role, *_ in EDITS}
-    OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITED]] if regs}
+    EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS
+                             for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
+                          **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}
+    OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITS]] if regs}
     # her shape keys are reordered where the mod's buffers are ones the order applies to; else its own stay
     KEY_ORDER = S.getShapeKeyRemap(TARGET, FROM, TO, required = True)
     KEY_FILES = FRB.WWMIShapeKeys.Files(*[iniFile.resourcePath(K.Resource + n + "Buffer") or "" for n in ("ShapeKeyOffset", "ShapeKeyVertexId", "ShapeKeyVertexOffset")])
@@ -647,9 +647,9 @@ def makeFixer(parser, toModName, modTypeId):
                                                                                for reg in regs})]
                                                    for graph, regs in OWN_EDITED.items()}])),
         *[named("texEdits", FRB.ResRegCollect(regs,
-            {"texEdit": FRB.TexReplace((0, "", "texEdit" + role + component), FRB.TexEditor(filters = [FILTER[name]]), resSubType = name, modObj = name)},
+            {"texEdit": FRB.TexReplace((0, "", "texEdit" + role), FRB.TexEditor(filters = [FILTER[role]]), resSubType = EDITS[role], modObj = EDITS[role])},
             resPredicates = {graph: SKIPS if graph[1] else lambda reg, value, d: namesFile(value) for graph in regs}))
-          for (role, name, component), regs in EDIT_REGS.items() if regs],
+          for role, regs in EDIT_REGS.items() if regs],
         named("shapeKeys", FRB.GraphGroupEdit([{("", "shapekeyOffsets"): [FRB.RegNewVals({reg: K.Resource + N.getRemapFixName(name + "Buffer", TARGET)
                                                                                          for name, *_, reg in SHAPE_KEYS})]}], onlyWhen = "shapeKeysReordered")),
         named("shapeKeys", FRB.ResRegCollect({(0, "", "shapekeyOffsets"): [reg for *_, reg in SHAPE_KEYS]},

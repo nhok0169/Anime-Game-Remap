@@ -994,11 +994,16 @@ namespace AGRemapCore {
                     });
                     // the section's own lines have the last word, as 3DMigoto runs them: one after the check overwrites what
                     // an override bound, and one before it leaves a texture of the mod's bound, which no override's hash matches
+                    // RabbitFX reads its Cutoutmap in place of a role wherever its Diffuse is set, none there being no texture at all
+                    const std::string* cutOutRole = roleAt(sourceRegs.at(c), RabbitFX::CutoutKey);
+                    std::vector<const Row*> cutOut = cutOutRole != nullptr && *cutOutRole == role ? C::rowsOf(objRows, ModObj("", c), RabbitFX::DiffuseKey) : std::vector<const Row*>{};
+                    ordered.insert(ordered.begin(), cutOut.begin(), cutOut.end());
                     ordered.insert(ordered.begin(), overriding.begin(), overriding.end());
                     const std::vector<Pair>& tags = passTags.at(c);
                     for (const Row* r : ordered) {
-                        const std::string resource = iniFile->resourceNamed(r->value);
-                        if (!usable(role, resource)) {
+                        const bool none = contains(cutOut, r);
+                        const std::string resource = none ? "null" : iniFile->resourceNamed(r->value);
+                        if (!none && !usable(role, resource)) {
                             continue;
                         }
                         std::optional<Z3Predicate> condition;

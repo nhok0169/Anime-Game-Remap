@@ -24,6 +24,7 @@
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBangs2Shader38.h"
 #include "AGRemapCore/data/IniFixData/Mornye/MornyeLowerShader40.h"
 #include "AGRemapCore/data/IniFixData/Mornye/MornyeUpperShader40.h"
+#include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushCoatShader40.h"
 #include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushLowerShader40.h"
 #include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushOutlineShader40.h"
 #include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushUpperShader40.h"
@@ -225,6 +226,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushUpper.ps-cb4"}, constantsOf(mornyePlushUpperShader40(), "ps-cb4")},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushLower"}, mornyePlushLowerShader40().ps},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushLower.ps-cb4"}, constantsOf(mornyePlushLowerShader40(), "ps-cb4")},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushCoat"}, mornyePlushCoatShader40().ps},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushCoat.ps-cb4"}, constantsOf(mornyePlushCoatShader40(), "ps-cb4")},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushOutline"}, mornyePlushOutlineShader40().ps},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeBangs"}, moved(lynaeBangsShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeFilm"}, moved(lynaeFilmShader38().ps, From38)},

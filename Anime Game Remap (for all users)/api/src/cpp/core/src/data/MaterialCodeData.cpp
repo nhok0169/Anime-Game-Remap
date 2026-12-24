@@ -23,21 +23,18 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
 
         // Mornye and MornyePlush number the materials of their upper body's code map differently: her cloth is the skin's fur,
         // which the skin's shader cuts out by a fur map
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material"}, "0x0f"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.skin"}, "0"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.cloth"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component3", "upperDetail.material.cloth"}, "2"},
         // ...and their coats' too: 0 is plain cloth on hers and leather, which tints it pale brown, on the skin's
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.material"}, "0x0f"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.material.cloth"}, "0"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.material.metal"}, "2"},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.material.darkMetal"}, "4"},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material"}, "0x0f"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.cloth"}, "1"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.plain"}, "15"},
         // her accessories, and the skin's boots and gloves, where they go
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material"}, "0x0f"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material.gold"}, "2"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material.silver"}, "3"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material.last"}, "4"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component4", "lowerDetail.material.cloth"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component4", "lowerDetail.material.metal"}, "2"},
     };

@@ -1136,6 +1136,7 @@
     <member refid="class_a_g_remap_core_1_1_channel_map_filter_1aade91ab11f1f2a77ba29dcf8ba7078aa" kind="function"><name>codeMap</name></member>
     <member refid="class_a_g_remap_core_1_1_channel_map_filter_1a293accbeed1e218e4b584b6da2418ad7" kind="function"><name>transform</name></member>
     <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" kind="function"><name>operator()</name></member>
+    <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" kind="function"><name>setGuide</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_charlotte_fixer" kind="class"><name>AGRemapCore::CharlotteFixer</name>
     <member refid="class_a_g_remap_core_1_1_charlotte_fixer_1a280ad1997868f928fd32353ca2900924" kind="function"><name>CharlotteFixer</name></member>
@@ -11417,6 +11418,8 @@
   <compound refid="_tex_editor_8h" kind="file"><name>TexEditor.h</name>
   </compound>
   <compound refid="_base_tex_filter_8h" kind="file"><name>BaseTexFilter.h</name>
+  </compound>
+  <compound refid="_channel_map_filter_8h" kind="file"><name>ChannelMapFilter.h</name>
   </compound>
   <compound refid="_colour_replace_filter_8h" kind="file"><name>ColourReplaceFilter.h</name>
   </compound>

@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="36" column="36" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="110" bodyend="161"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="36" column="36" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="124" bodyend="175"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_list_1a47b6afa33f176d46cb391dfef2b2ec0d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::function&lt; void(<ref refid="class_a_g_remap_core_1_1_texture_file" kindref="compound">TextureFile</ref> &amp;)&gt;</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="44" column="34" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="86" bodyend="107"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="44" column="34" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="100" bodyend="121"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_list_1a684668ee99bf2a07ce55ec162c946b1d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="49" column="45" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="164" bodyend="166"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="49" column="45" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="178" bodyend="180"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_list_1a59d9ca1bde9fee1169ddb9d86a8c76c3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -78,15 +78,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="54" column="43" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="169" bodyend="171"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="54" column="43" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="183" bodyend="185"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
 <para><verbatim>embed:rst 
-Mornye -&gt; MornyePlush (WuWa) as the shared :cpp:class:`WWMIList` over her table: her veil and her see-through accessories
-share the skin&apos;s stockings slot. ``Tools/Misc/Prototypes/mornyeListTarget.py`` is the same in Python
+Mornye -&gt; MornyePlush (WuWa) as the shared :cpp:class:`WWMIList` over her table: her veil goes on the skin&apos;s
+stockings slot, and her accessories on its boots and gloves slot. ``Tools/Misc/Prototypes/mornyeListTarget.py`` is the same in Python
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="31" column="5" bodyfile="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" bodystart="31" bodyend="55"/>

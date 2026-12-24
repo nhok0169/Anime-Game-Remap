@@ -24,8 +24,8 @@ namespace AGRemapCore {
     /**
      * @brief
      @rst
-     Mornye -> MornyePlush (WuWa) as the shared :cpp:class:`WWMIList` over her table: her veil and her see-through accessories
-     share the skin's stockings slot. ``Tools/Misc/Prototypes/mornyeListTarget.py`` is the same in Python
+     Mornye -> MornyePlush (WuWa) as the shared :cpp:class:`WWMIList` over her table: her veil goes on the skin's
+     stockings slot, and her accessories on its boots and gloves slot. ``Tools/Misc/Prototypes/mornyeListTarget.py`` is the same in Python
      @endrst
      */
     class MornyeList {

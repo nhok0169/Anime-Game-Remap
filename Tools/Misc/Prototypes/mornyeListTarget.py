@@ -391,20 +391,22 @@ def makeFixer(parser, toModName, modTypeId):
     # her upper body's code map: a cloth texel is the skin's cloth, and so is every texel of a map with no material but skin:
     # its author marked nothing, and the skin's shader warms cloth of its skin code. Any other map keeps
     # its skin: as cloth, skin shines where the mod's normal map is smooth. Every other material keeps its number: one neither
-    # character has gets no highlight from either shader, so it stays matte. No flags, which mean other effects on the skin
-    MATERIAL, BARE, CLOTH = (S.getMaterialCode("component3", "upperDetail.material" + part, FROM, required = True) for part in ("", ".skin", ".cloth"))
+    # character has gets no highlight from either shader, so it stays matte
+    BARE, CLOTH = (S.getMaterialCode("component3", "upperDetail.material" + part, FROM, required = True) for part in (".skin", ".cloth"))
     TARGET_CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
-    MARKED = FRB.ChannelMapFilter.codeMap([TARGET_CLOTH if code & MATERIAL == CLOTH else code & MATERIAL for code in range(256)])
-    UNMARKED = FRB.ChannelMapFilter.codeMap([TARGET_CLOTH] * 256)
-    CODES = lambda tex: (UNMARKED if all(code & MATERIAL == BARE for code in set(tex.shaderChannel(0))) else MARKED).transform(tex)
-    # her coat's: her cloths are the skin's cloth; her metals, and a number neither character has, keep theirs; no flags
-    COAT, COAT_METAL, DARK_METAL = (S.getMaterialCode("component5", "lowerDetail.material" + part, FROM, required = True) for part in ("", ".metal", ".darkMetal"))
-    COAT_CLOTH = T.getMaterialCode("component5", "coatDetail.material.cloth", TO, required = True)
-    COAT_CODES = FRB.ChannelMapFilter.codeMap([code & COAT if code & COAT == COAT_METAL or code & COAT >= DARK_METAL else COAT_CLOTH for code in range(256)])
-    # her accessories', on the skin's boots: her gold and silver are its metal, whatever else its cloth; no flags
-    PROPS, *PROPS_METALS = (S.getMaterialCode("component7", "propsDetail.material" + part, FROM, required = True) for part in ("", ".gold", ".silver"))
+    MARKED = FRB.ChannelMapFilter.codeMap([TARGET_CLOTH if material == CLOTH else material for material in range(16)])
+    UNMARKED = FRB.ChannelMapFilter.codeMap([TARGET_CLOTH] * 16)
+    CODES = lambda tex: (UNMARKED if all(code == BARE for code in set(tex.shaderChannel(0))) else MARKED).transform(tex)
+    # her coat's: her cloths, every number below her metal, reflect the matcap's rainbow, where the skin's coat reflects the matcap's
+    # grey for each number it has: they take one it has not. Every other number stays
+    COAT_METAL = S.getMaterialCode("component5", "lowerDetail.material.metal", FROM, required = True)
+    COAT_PLAIN = T.getMaterialCode("component5", "coatDetail.material.plain", TO, required = True)
+    COAT_CODES = FRB.ChannelMapFilter.codeMap([COAT_PLAIN if material < COAT_METAL else material for material in range(16)])
+    # her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte on
+    # both, as on her coat), whatever else is its cloth
+    PROPS_LAST, *PROPS_METALS = (S.getMaterialCode("component7", "propsDetail.material" + part, FROM, required = True) for part in (".last", ".gold", ".silver"))
     BOOT_CLOTH, BOOT_METAL = (T.getMaterialCode("component4", "lowerDetail.material" + part, TO, required = True) for part in (".cloth", ".metal"))
-    PROPS_CODES = FRB.ChannelMapFilter.codeMap([BOOT_METAL if code & PROPS in PROPS_METALS else BOOT_CLOTH for code in range(256)])
+    PROPS_CODES = FRB.ChannelMapFilter.codeMap([BOOT_METAL if material in PROPS_METALS else material if material > PROPS_LAST else BOOT_CLOTH for material in range(16)])
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
     FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA}

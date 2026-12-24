@@ -26,6 +26,14 @@ namespace AGRemapCore {
     }
 
     ChannelMapFilter ChannelMapFilter::codeMap(std::vector<std::uint8_t> table) {
+        if (table.size() == 16) {
+            const std::vector<std::uint8_t> materials = std::move(table);
+            table.clear();
+            for (int code = 0; code < 256; ++code) {
+                const int second = code >> 4;
+                table.push_back(static_cast<std::uint8_t>((materials[code & 15] & 15) | (second == 0 ? 0 : (materials[second] & 15) << 4)));
+            }
+        }
         ChannelMapFilter filter;
         filter.read = Read::ShaderCode;
         filter.data = true;

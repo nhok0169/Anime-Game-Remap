@@ -1249,8 +1249,6 @@ namespace AGRemapCore {
                 }
                 return files;
             }, "texcoordFile")));
-            steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"texcoordFile"},
-                [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "texcoordCleaned")));
 
             steps.push_back(apply(Apply::of<>({}, [BLEND, POSITION, VERTEX_VG, INDEX, ROW, PAST_256, BLEND_REMAP, LEGACY, TABLES, DRAWS]() -> std::optional<WWMIBlend::RemapInputs> {
                 if (!BLEND.has_value() || !POSITION.has_value()) {
@@ -1299,6 +1297,8 @@ namespace AGRemapCore {
             if (hooks.files) {
                 hooks.files(steps);
             }
+            steps.push_back(apply(Apply::of<std::unordered_map<std::string, FileAddCreate<>::File>>({"texcoordFile"},
+                [](const std::unordered_map<std::string, FileAddCreate<>::File>& files) { return !files.empty(); }, "texcoordCleaned")));
 
             // ---- per source component, after the shared list: the skeleton of its table (where the blend remap has several),
             //      its slot's merge and (past 256 bones) the blend remap --

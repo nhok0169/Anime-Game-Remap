@@ -7757,14 +7757,15 @@ unbinds its output (`cs-u5 = null`) after every run, so each table's run binds i
 ### A PART MISSING OR CUT INTO HOLES: THE CODE MAP'S MATERIAL NUMBERS MEAN OTHER MATERIALS ON THE SKIN (2026-12-23)
 
 Mornye6's dress front was invisible on Plush Dream with the right mesh, bones and textures. Both characters read a code map
-(the `*Detail` role, one byte a texel: low four bits the material, high four bits effect flags), and they NUMBER the
+(the `*Detail` role, one byte a texel: low four bits the material, high four bits a SECOND material the mask's alpha blends in, 0 being none), and they NUMBER the
 materials differently: Mornye's 1 is cloth, Plush Dream's 1 is FUR, which her shader cuts out by a fur map.
 
 * Print one picture per code: the diffuse masked to the texels of that code, for the source and for the target, and name the
   material of each by eye. It takes minutes, and it is done for EVERY slot with a code map, not only the one reported.
 * The numbering belongs to the SLOT, not the character: 0 is skin on both upper bodies and plain cloth on both coats.
 * The fix is one `ChannelMapFilter::codeMap` (read from red, written to all three colours), its numbers `MaterialCodes` rows (`<role>.material`, a mask, and
-  `<role>.material.<name>`). Drop the flags, which mean other effects on the target.
+  `<role>.material.<name>`). Give it the 16 materials: `codeMap` maps both numbers. (Until 2026-12-24 the high four bits were taken
+  for effect flags and dropped, which on Mornye8 is most of her coat: read what a shader DOES with a field before naming it.)
 * **Leave a number NEITHER character has as it is.** The shader takes each material's highlight strength from a small table (codes 0
   to 4), and a number past it gets none. Mornye12's white dress is material 11, matte on her; sent to the skin's cloth it came
   out as satin.
@@ -7805,14 +7806,29 @@ Three faults on Plush Dream looked like three causes, and none was where it show
   hid the stocking line and left Mornye3's coat with cream crystal shapes on its back, the game's glow map at the mod's own UVs.
   **Read what the source's shader multiplies a glow by before tuning its strength**: an effect that is off has no strength to
   match. The stocking's own shader was blamed first; test a cause by switching it off, on, off and on again.
-* **A pale brown coat** was the coat's code map. Material 0 is plain cloth on Mornye and LEATHER on the skin, so every code that is
-  not metal becomes the skin's cloth (1). The same number means a different thing per SLOT as well as per character: the upper
-  body has a table of its own.
+* **A pale brown coat, then a flat grey one,** was the coat's code map. Material 0 is plain cloth on Mornye and LEATHER on the
+  skin. Sending it to the skin's cloth (1) cured the brown and lost her coat's purple and teal sheen: see the next section for
+  the number it gets now. The same number means a different thing per SLOT as well as per character: the upper body has a table
+  of its own.
 * **A brown skirt on two mods only** was the fix overwriting its own file. A mod may bind ONE texture file for two roles
   (Mornye12 and Mornye14 use one code map for the bodice and the coat). Two edits of that file were written to one path,
   and the last one won. The `.ini` looked right: two resources, two names, one `filename`. **Give `TexReplace` a `modObj`
   whenever a list has more than one texture edit**; its file name then carries the edit as well as the source. Check a fixed
   folder by grouping the fix's `RemapTex` resources by `filename`: two edits on one file is this fault.
+
+### A MATERIAL NUMBER ALSO PICKS THE REFLECTION: RAINBOW OR GREY (Mornye's coat, 2026-12-24)
+
+Mornye1's coat has a purple and teal sheen on her and was plain grey on Plush Dream, with the same textures. Both coat shaders
+read ONE reflection texture (`4bee4070`: `ps-t5` on her, `ps-t7` on the skin) that holds two pictures: a rainbow in its colour and
+a grey metal ball in its alpha. A RANGE of material numbers gets the grey one: 2 to 4 on Mornye's coat, 0 to 4 on the skin's. So no
+number the skin itself uses can reflect the rainbow, and a number PAST her last (15, the `.material.plain` row) does. Her cloth goes
+there; her metals keep their numbers.
+
+* **How it was found:** bind one flat, loud texture at a time on ONE register, on both characters, and see which register the
+  sheen follows (write the texture, F10, wait 16 seconds, photograph). Two causes read out of the disassembly
+  first (a gate on the mask's blue, a metalness offset per material) were both real code and both wrong for this pixel.
+* **Then rewrite the code map live**, one column per candidate table, before changing any code: five candidates in one game turn.
+* The price of a number past the table is its highlight: it gets none.
 
 ### THE REFERENCE PICTURE CAN BE THE WRONG ONE: CHECK WHICH SLOTS THE ORIGINAL READS (2026-12-23)
 
@@ -7878,6 +7894,24 @@ say which numbers they keep. **Open, the maintainer's to decide:** the reverse w
 in a function of its own, which wants a bound `TexcoordFile` capability; the alpha ceiling (111 here, 119 on ChisaParfait) wants a
 versioned table and one shared filter; `influences`, `currentPoseInCb3Only` and `extraPoseWhereMarked` are target facts with no
 table; `JinhsiBlossomList`'s own `ownMaskLines` / `texEdits` steps can move onto the shared `Table::texEdits`.
+
+**Epoch 2 (2026-12-23), one wrong rule and dead code.** Fixed: the forward list wrote its own copy of a code-map filter where
+`ChannelMapFilter::codeMap` exists; a body map with one number throughout was read as "unmarked" whatever the number, where only
+an all-SKIN map is; the face mask's channel search ran off the end on a wrong table row (it throws now); the forward twin still
+carried the own-shader steps only the reverse needs. **Open, the maintainer's to decide:** a `TexEditor::Filter` built straight
+from a filter object, so that a table row needs no lambda around `transform`.
+
+**Epoch 3 (2026-12-24), one rule applied to two maps of three.** Fixed: the accessories' map still sent a number neither character
+has to cloth, where the body's and the coat's keep it (each slot has a `.last` material row now, in place of an ordering); the
+class comment still named the accessories' old slot; `texcoordCleaned` was filed twice, and is filed once after the pair's own
+file steps now. **Open, the maintainer's to decide:** Python runs an edited table through `WWMIList.fixer(table)`, which has no
+steps of the pair's own, so an edited MornyePlush table loses `outlineAlpha`. All ten WWMI lists with an `own()` have the gap; a
+pair's `parser` / `fixer` taking an optional table would close it.
+
+**A REFERENCE COPY CAN BE THE ONE THAT IS WRONG (2026-12-24).** Mornye2's bracelet was gold on the "original" and silver on the
+remap. The mod ships two files for that texture, under two old hashes, and only the newer one is recoloured; the script that gave
+the original its current hash had taken the untouched one. The remap was right. Before calling a colour a remap fault, look at
+every file the mod ships for that role and at which one the reference copy binds.
 
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 

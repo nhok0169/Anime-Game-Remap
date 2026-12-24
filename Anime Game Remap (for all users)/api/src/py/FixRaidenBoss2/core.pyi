@@ -13660,9 +13660,8 @@ class GuidedScaleFilter(CppBaseTexFilter):
     alpha which shading band it sits in :raw-html:`<br />` :raw-html:`<br />`
     
     With :attr:`linear` the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB, and
-    the result is encoded back. Results are rounded and clamped to 0-255. :attr:`offsets` then adds to each channel, alpha
-    included, of the value a shader reads (decoded, where stored sRGB). A guide that is not there (:attr:`guide` empty, or a file that does not open) leaves the
-    texture as it is
+    the result is encoded back. Results are rounded and clamped to 0-255. Alpha is untouched. A guide that is not there
+    (:attr:`guide` empty, or a file that does not open) leaves the texture as it is
     
     Parameters
     ----------
@@ -13690,36 +13689,9 @@ class GuidedScaleFilter(CppBaseTexFilter):
         Whether to scale the colour decoded from sRGB, for a texture stored sRGB :raw-html:`<br />` :raw-html:`<br />`
     
         **Default**: ``False``
-    
-    offsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
-        The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing :raw-html:`<br />` :raw-html:`<br />`
-    
-        **Default**: empty
-    
-    opaqueOffsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
-        The amounts of a texel whose own alpha is 128 or more, in place of 'offsets': 256 entries, or empty for 'offsets' on every texel.
-        For a guide whose value names two materials and a texture whose alpha says which of them a texel is :raw-html:`<br />` :raw-html:`<br />`
-    
-        **Default**: empty
         
     """
-    @staticmethod
-    def byMaterial(amounts: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]]) -> GuidedScaleFilter:
-        """
-        A filter whose guide is a WuWa material code map (:meth:`ChannelMapFilter.codeMap`): each texel gets the amount of its
-        material, the map's second one where the texel's own alpha says so and the map has one
-        
-        Parameters
-        ----------
-        amounts: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
-            The RGBA amount of each of the 16 material numbers, in 255ths
-        
-        Returns
-        -------
-        :class:`GuidedScaleFilter`
-            The filter, its guide still empty
-        """
-    def __init__(self, guide: str = '', channel: typing.SupportsInt | typing.SupportsIndex = 0, factors: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]] = [], read: ChannelMapFilter.Read = ..., linear: bool = False, offsets: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]] = [], opaqueOffsets: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]] = []) -> None:
+    def __init__(self, guide: str = '', channel: typing.SupportsInt | typing.SupportsIndex = 0, factors: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]] = [], read: ChannelMapFilter.Read = ..., linear: bool = False) -> None:
         ...
     def transform(self, texFile: typing.Any) -> None:
         """
@@ -13761,22 +13733,6 @@ class GuidedScaleFilter(CppBaseTexFilter):
         """
     @linear.setter
     def linear(self, arg0: bool) -> None:
-        ...
-    @property
-    def offsets(self) -> list[typing.Annotated[list[float], "FixedSize(4)"]]:
-        """
-        List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing
-        """
-    @offsets.setter
-    def offsets(self, arg0: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]]) -> None:
-        ...
-    @property
-    def opaqueOffsets(self) -> list[typing.Annotated[list[float], "FixedSize(4)"]]:
-        """
-        List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]: The amounts of a texel whose own alpha is 128 or more, in place of :attr:`offsets`: 256 entries, or empty for :attr:`offsets` on every texel
-        """
-    @opaqueOffsets.setter
-    def opaqueOffsets(self, arg0: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]]) -> None:
         ...
     @property
     def read(self) -> ChannelMapFilter.Read:
@@ -22036,8 +21992,7 @@ class MaterialCodes(ModMappedAssets):
     The ``component`` is the draw slot (``component6``) and the ``type`` names a code map role and what of it:
     ``<role>.<field>`` -- the bits a field of the code occupies (``propsDetail.flags.film``: ``0x10``;
     ``propsDetail.material``: ``0x0f``); ``<role>.<field>.<name>`` -- one code of a field (``pouchDetail.material.plain``:
-    ``15``); ``<role>.metalness.<material>`` -- what the part's shader adds to the mask's metalness for a material number, signed, in
-    255ths (no row: nothing). Values are numbers, decimal or ``0x`` hex -- see :meth:`ModType.getMaterialCode` :raw-html:`<br />` :raw-html:`<br />`
+    ``15``). Values are numbers, decimal or ``0x`` hex -- see :meth:`ModType.getMaterialCode` :raw-html:`<br />` :raw-html:`<br />`
     
     A game update that renumbers a character's materials is new rows at the new version, not an edit to a filter
     
@@ -26407,6 +26362,8 @@ class RabbitFX:
         Every method is static; the class holds nothing
         
     """
+    CutoutKey: typing.ClassVar[str] = 'Resource\\RabbitFX\\Cutoutmap'
+    DiffuseKey: typing.ClassVar[str] = 'Resource\\RabbitFX\\Diffuse'
     FlagKeys: typing.ClassVar[list] = ['x187', 'y187', 'z187', 'w187']
     GlowMapKey: typing.ClassVar[str] = 'Resource\\RabbitFX\\GlowMap'
     Name: typing.ClassVar[str] = 'RabbitFX'
@@ -38726,78 +38683,6 @@ class WWMIList:
         """
         What a step of the fixer list is built from: the run and its two characters
         """
-        def besides(self, component: str, role: str, other: str) -> collections.abc.Callable:
-            """
-            For an edit of role 'role' of component 'component' that reads another of its textures: what gives, for the file being edited,
-            the file of role 'other' drawn beside it -- the mod's (its own or a linked .ini's) under the same condition, else her game texture
-            the fix fetches; empty where neither is there. A file drawn beside several takes the first
-            
-            Returns
-            -------
-            Callable[[:class:`str`], :class:`str`]
-                The file beside a file
-            """
-        def carryMetalness(self, component: str, mask: str, codes: str, numbers: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> collections.abc.Callable:
-            """
-            For an edit of a mask whose green is metalness: what gives each texel the metalness the source's shader adds to it for its material
-            (``<codes>.metalness.<material>`` in ``MaterialCodes``; no row: nothing), less what the target's shader adds for the material's new number
-            
-            Parameters
-            ----------
-            component: :class:`str`
-                The source's component
-            
-            mask: :class:`str`
-                The mask's role
-            
-            codes: :class:`str`
-                The role of the code map drawn beside it
-            
-            numbers: List[:class:`int`]
-                The target's number of each of the 16 materials
-            
-            Raises
-            ------
-            :class:`ValueError`
-                If the main pass's list of 'component' binds no 'codes'
-            
-            Returns
-            -------
-            Callable[[:class:`CppTextureFile`], None]
-                The filter
-            """
-        def carryShade(self, component: str, codes: str, material: typing.SupportsInt | typing.SupportsIndex, number: typing.SupportsInt | typing.SupportsIndex) -> collections.abc.Callable:
-            """
-            For an edit of the shade ramp drawn beside a code map: what makes the target's shader shade a material as the source's does
-            
-            A body shader shades cloth by a colour of its own (``<codes>.shade`` in ``MaterialColours``) mixed with one of the ramp's five rows:
-            ``<codes>.ramp.<material>`` in ``MaterialCodes`` is the row, ``<codes>.ramp.<material>.percent`` how much of it. The row the target's
-            shader reads for 'number' becomes the one that mixes to the source's shade, as near as a colour can: 0 to 255
-            
-            Parameters
-            ----------
-            component: :class:`str`
-                The source's component
-            
-            codes: :class:`str`
-                The role of the code map drawn beside the ramp
-            
-            material: :class:`int`
-                The source's material
-            
-            number: :class:`int`
-                The target's number of it
-            
-            Raises
-            ------
-            :class:`ValueError`
-                If the main pass's list of 'component' binds no 'codes'
-            
-            Returns
-            -------
-            Callable[[:class:`CppTextureFile`], None]
-                The filter
-            """
         @property
         def fromVersion(self) -> FixRaidenBoss2.core.Version | None:
             """
@@ -39125,22 +39010,9 @@ class WWMIList:
         
         filter: Callable[[:class:`WWMIList.FixerRun`], Callable[[:class:`CppTextureFile`], None]]
             Builds the edit's filter from the run's tables
-        
-        component: :class:`str`
-            The one component whose binding of the role it edits; empty: every one
-        
-            **Default**: ``""``
             
         """
-        def __init__(self, name: str, filter: typing.Any, component: str = '') -> None:
-            ...
-        @property
-        def component(self) -> str:
-            """
-            :class:`str`: the one component whose binding of the role it edits; empty: every one
-            """
-        @component.setter
-        def component(self, arg0: str) -> None:
+        def __init__(self, name: str, filter: typing.Any) -> None:
             ...
         @property
         def filter(self) -> collections.abc.Callable:

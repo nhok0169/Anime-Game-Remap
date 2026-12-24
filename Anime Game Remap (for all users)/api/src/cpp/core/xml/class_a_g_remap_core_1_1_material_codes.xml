@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/assets/MaterialCodes.h" line="51" column="22" bodyfile="src/model/assets/MaterialCodes.cpp" bodystart="48" bodyend="51"/>
+        <location file="include/AGRemapCore/model/assets/MaterialCodes.h" line="50" column="22" bodyfile="src/model/assets/MaterialCodes.cpp" bodystart="48" bodyend="51"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mod_mapped_assets_1a6e95cdb3162613cf5bb5530cea603d1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -903,8 +903,7 @@ positionally, in that order. A lookup at a version answers with the newest row a
 The ``component`` is the draw slot (``component6``) and the ``type`` names a code map role and what of it:
 ``&lt;role&gt;.&lt;field&gt;`` -- the bits a field of the code occupies (``propsDetail.flags.film``: ``0x10``;
 ``propsDetail.material``: ``0x0f``); ``&lt;role&gt;.&lt;field&gt;.&lt;name&gt;`` -- one code of a field (``pouchDetail.material.plain``:
-``15``); ``&lt;role&gt;.metalness.&lt;material&gt;`` -- what the part&apos;s shader adds to the mask&apos;s metalness for a material number, signed, in
-255ths (no row: nothing). Values are numbers, decimal or ``0x`` hex -- see :cpp:func:`ModType::getMaterialCode` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+``15``). Values are numbers, decimal or ``0x`` hex -- see :cpp:func:`ModType::getMaterialCode` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 A game update that renumbers a character&apos;s materials is new rows at the new version, not an edit to a filter
 </verbatim> </para>
@@ -940,7 +939,7 @@ A game update that renumbers a character&apos;s materials is new rows at the new
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/assets/MaterialCodes.h" line="44" column="5" bodyfile="include/AGRemapCore/model/assets/MaterialCodes.h" bodystart="44" bodyend="52"/>
+    <location file="include/AGRemapCore/model/assets/MaterialCodes.h" line="43" column="5" bodyfile="include/AGRemapCore/model/assets/MaterialCodes.h" bodystart="43" bodyend="51"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1af01ebd5fb65cfaa3e967c46d84aa450e" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialCodes</scope><name>addMap</name></member>
       <member refid="class_a_g_remap_core_1_1_mod_mapped_assets_1a6e95cdb3162613cf5bb5530cea603d1a" prot="public" virt="non-virtual"><scope>AGRemapCore::MaterialCodes</scope><name>addRepoRows</name></member>

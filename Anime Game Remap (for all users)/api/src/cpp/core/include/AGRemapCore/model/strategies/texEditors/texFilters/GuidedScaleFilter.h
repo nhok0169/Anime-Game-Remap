@@ -35,8 +35,8 @@ namespace AGRemapCore {
 
      With #linear the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB (one
      :cpp:func:`TextureFile::getGamma` is set for), and the result is encoded back. Results are rounded and clamped
-     to 0-255. #offsets then adds to each channel, alpha included, of the value a shader reads (decoded by the same 2.2, where stored sRGB). A guide that is not there (#guide
-     empty, or a file that does not open) leaves the texture as it is
+     to 0-255. Alpha is untouched. A guide that is not there (#guide empty, or a file that does not open) leaves the
+     texture as it is
      @endrst
      */
     class GuidedScaleFilter: public BaseTexFilter {
@@ -67,45 +67,11 @@ namespace AGRemapCore {
             std::vector<std::array<double, 3>> factors;
 
             /**
-             * @brief The RGBA amount added after the factor, in 255ths, for each value of the guide's channel: 256 entries, or empty to add nothing. **Default**: empty
-             */
-            std::vector<std::array<double, 4>> offsets;
-
-            /**
-             * @brief
-             @rst
-             The amounts of a texel whose alpha (#opacity's) is 128 or more, in place of #offsets: 256 entries, or empty for
-             #offsets on every texel. For a guide whose value names two materials and a texture whose alpha says which of them
-             a texel is. **Default**: empty
-             @endrst
-             */
-            std::vector<std::array<double, 4>> opaqueOffsets;
-
-            /**
-             * @brief The file of the texture whose alpha chooses between #offsets and #opaqueOffsets, at the same UV. Empty, or a
-             * file that does not open: the edited texture's own. **Default**: empty
-             */
-            std::string opacity;
-
-            /**
              * @brief Whether to scale the colour decoded from sRGB, for a texture stored sRGB. **Default**: ``false``
              */
             bool linear = false;
 
             void transform(TextureFile &texFile) override;
-
-            /**
-             * @brief
-             @rst
-             A filter whose guide is a WuWa material code map (:cpp:func:`ChannelMapFilter::codeMap`): each texel gets the amount
-             of its material, the map's second one where the texel's alpha (#opacity's) says so and the map has one
-             @endrst
-             *
-             * @param amounts The RGBA amount of each of the 16 material numbers, in 255ths
-             *
-             * @return The filter, its guide still empty
-             */
-            static GuidedScaleFilter byMaterial(const std::vector<std::array<double, 4>>& amounts);
     };
 }
 

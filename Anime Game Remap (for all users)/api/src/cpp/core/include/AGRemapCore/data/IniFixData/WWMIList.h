@@ -138,7 +138,6 @@ namespace AGRemapCore {
                  * @brief The edit's filter, built from the run's tables
                  */
                 std::function<std::function<void(TextureFile&)>(const FixerRun&)> filter;
-                std::string component;      //!< the one component whose binding of the role it edits; empty: every one
             };
 
             template <typename V>
@@ -256,69 +255,6 @@ namespace AGRemapCore {
                  * @brief The list after which the own lists of component 'c''s section run
                  */
                 const std::string& afterSharedList(const std::string& c) const;
-
-                /**
-                 * @brief
-                 @rst
-                 For an edit of role 'role' of component 'component' that reads another of its textures: what gives, for the file
-                 being edited, the file of role 'other' drawn beside it -- the mod's (its own or a linked .ini's) under the same
-                 condition, else her game texture the fix fetches; empty where neither is there. A file drawn beside several takes the
-                 first
-                 @endrst
-                 */
-                std::function<std::string(const std::string&)> besides(const std::string& component, const std::string& role, const std::string& other) const;
-
-                /**
-                 * @brief
-                 @rst
-                 For an edit of a mask whose green is metalness: what gives each texel the metalness the source's shader adds to it for
-                 its material (``<codes>.metalness.<material>`` in ``MaterialCodes``; no row: nothing), less what the target's shader adds
-                 for the material's new number. It throws if the main pass's list of 'component' binds no 'codes'
-                 @endrst
-                 * @param component The source's component
-                 * @param mask The mask's role
-                 * @param codes The role of the code map drawn beside it
-                 * @param numbers The target's number of each of the 16 materials
-                 * @return The filter
-                 */
-                std::function<void(TextureFile&)> carryMetalness(const std::string& component, const std::string& mask, const std::string& codes,
-                                                                const std::vector<std::uint8_t>& numbers) const;
-
-                /**
-                 * @brief
-                 @rst
-                 For an edit of a normal map whose alpha is roughness: what gives each texel the roughness the source's shader adds to it
-                 for its material (``<codes>.roughness.<material>`` in ``MaterialCodes``; no row: nothing), less what the target's shader
-                 adds for the material's new number. It throws if the main pass's list of 'component' binds no 'codes'
-                 @endrst
-                 * @param component The source's component
-                 * @param normal The normal map's role
-                 * @param mask The role of the mask drawn beside it, whose alpha says which of the code map's two materials a texel is
-                 * @param codes The role of the code map drawn beside it
-                 * @param numbers The target's number of each of the 16 materials
-                 * @return The filter
-                 */
-                std::function<void(TextureFile&)> carryRoughness(const std::string& component, const std::string& normal, const std::string& mask,
-                                                                 const std::string& codes, const std::vector<std::uint8_t>& numbers) const;
-
-                /**
-                 * @brief
-                 @rst
-                 For an edit of the shade ramp drawn beside a code map: what makes the target's shader shade a material as the source's
-                 does :raw-html:`<br />` :raw-html:`<br />`
-
-                 A body shader shades cloth by a colour of its own (``<codes>.shade`` in ``MaterialColours``) mixed with one of the
-                 ramp's five rows: ``<codes>.ramp.<material>`` in ``MaterialCodes`` is the row, ``<codes>.ramp.<material>.percent``
-                 how much of it. The row the target's shader reads for 'number' becomes the one that mixes to the source's shade,
-                 as near as a colour can: 0 to 255. It throws if the main pass's list of 'component' binds no 'codes'
-                 @endrst
-                 * @param component The source's component
-                 * @param codes The role of the code map drawn beside the ramp
-                 * @param material The source's material
-                 * @param number The target's number of it
-                 * @return The filter
-                 */
-                std::function<void(TextureFile&)> carryShade(const std::string& component, const std::string& codes, long long material, long long number) const;
 
                 /**
                  * @brief 'step', owned by the fixer, named 'name'

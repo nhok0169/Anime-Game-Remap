@@ -44,24 +44,17 @@ namespace AGRemapCore {
             return mod->required(&ModType::getMaterialCode, "getMaterialCode", component, name, version);
         }
 
-        // the number on the skin of each of a code map's 16 materials, from its number on her
-        std::vector<std::uint8_t> numbers(const std::function<long long(long long)>& rule) {
-            std::vector<std::uint8_t> table;
-            for (long long material = 0; material < 16; ++material) {
-                table.push_back(static_cast<std::uint8_t>(rule(material)));
-            }
-            return table;
-        }
-
         // her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte
-        // on both, as on her coat), whatever else is its cloth
+        // on both), whatever else is its cloth
         std::function<void(TextureFile&)> propsCodes(const L::FixerRun& fix) {
             const auto hers = [&fix](const std::string& part) { return code(fix.source, "component7", "propsDetail.material" + part, fix.from); };
             const long long gold = hers(".gold"), silver = hers(".silver"), last = hers(".last");
             const long long metal = code(fix.target, "component4", "lowerDetail.material.metal", fix.to), cloth = code(fix.target, "component4", "lowerDetail.material.cloth", fix.to);
-            return run(ChannelMapFilter::codeMap(numbers([=](long long material) {
-                return material == gold || material == silver ? metal : material > last ? material : cloth;
-            })));
+            std::vector<std::uint8_t> numbers;
+            for (long long material = 0; material < 16; ++material) {
+                numbers.push_back(static_cast<std::uint8_t>(material == gold || material == silver ? metal : material > last ? material : cloth));
+            }
+            return run(ChannelMapFilter::codeMap(numbers));
         }
 
         std::function<void(TextureFile&)> alphaClamp(const L::FixerRun&) {
@@ -135,7 +128,7 @@ namespace AGRemapCore {
         t.created = {{"NoSnow", {16, 16, "component6", "stockingSnow.none"}}};     // her veil's UVs are not the stockings'
         // her body and her coat are drawn by her own shaders (her DrawPasses' `main.gameShader`): the skin's reflect every material in
         // grey, where hers reflect cloth in colour. What the skin's slot has no register for is bound at hers
-        t.overlayRoles = {{"component3", {"upperGlow", "upperLines"}}, {"component5", {"lowerFacets", "sheerNoise"}}};
+        t.overlayRoles = {{"component3", {"upperGlow", "upperLines"}}, {"component5", {"lowerFacets"}}};
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
         // her accessories' diffuse's alpha glows on the skin's boots past her normal band, where her own shader glows only where her glow

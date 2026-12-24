@@ -160,52 +160,6 @@ class GuidedScaleFilterTest(BaseUnitTest):
         expected = math.floor(math.pow(math.pow(200 / 255, 2.2) * 0.5, 1 / 2.2) * 255 + 0.5)
         self.assertEqual(pixelsOf(tf)[0][:3], (expected, expected, expected))
 
-    def test_offsets_addToEveryChannel_andClamp(self):
-        guide = self.guide([(1, 0, 0, 255), (2, 0, 0, 255)])
-        offsets = [(0.0, 0.0, 0.0, 0.0)] * 256
-        offsets[1] = (0.0, 50.0, -200.0, 5.0)
-        tf = texOf([(100, 100, 100, 7), (100, 100, 100, 7)])
-        FRB.GuidedScaleFilter(guide, 0, offsets = offsets).transform(tf)
-        self.assertEqual(pixelsOf(tf), [(100, 150, 0, 12), (100, 100, 100, 7)])
-
-    def test_opaqueOffsets_replaceTheOffsets_whereTheTexelsOwnAlphaIsHigh(self):
-        guide = self.guide([(1, 0, 0, 255)])
-        tf = texOf([(10, 10, 10, 127), (10, 10, 10, 128)])
-        FRB.GuidedScaleFilter(guide, 0, offsets = [(1.0, 0.0, 0.0, 0.0)] * 256, opaqueOffsets = [(0.0, 2.0, 0.0, 0.0)] * 256).transform(tf)
-        self.assertEqual(pixelsOf(tf), [(11, 10, 10, 127), (10, 12, 10, 128)])
-
-    def test_offsets_addToTheValueAShaderReads_ofAnSRGBTexture(self):
-        guide = self.guide([(1, 0, 0, 255)])
-        tf = texOf([(128, 128, 128, 128)])
-        tf.gamma = 2.2
-        FRB.GuidedScaleFilter(guide, 0, offsets = [(0.0, 50.0, 0.0, 50.0)] * 256).transform(tf)
-        self.assertEqual(pixelsOf(tf), [(128, 171, 128, 178)])
-
-    def test_byMaterial_addsTheMaterialsAmount_theSecondWhereTheAlphaSaysSo(self):
-        amounts = [(0.0, float(material), 0.0, 0.0) for material in range(16)]
-        guide = self.guide([(0x32, 0, 0, 255), (0x32, 0, 0, 255), (0x02, 0, 0, 255), (0x00, 0, 0, 255)])
-        tf = texOf([(10, 10, 10, 0), (10, 10, 10, 255), (10, 10, 10, 255), (10, 10, 10, 255)])
-        filter = FRB.GuidedScaleFilter.byMaterial(amounts)
-        filter.guide = guide
-        filter.transform(tf)
-        self.assertEqual(pixelsOf(tf), [(10, 12, 10, 0), (10, 13, 10, 255), (10, 12, 10, 255), (10, 10, 10, 255)])
-        with self.assertRaises(ValueError):
-            FRB.GuidedScaleFilter.byMaterial(amounts[:3])
-
-    def test_byMaterial_withAnOpacityTexture_readsItsAlphaInstead(self):
-        guide = self.guide([(0x32, 0, 0, 255), (0x32, 0, 0, 255)])
-        opacity = os.path.join(self._folder.name, "opacity.dds")
-        texOf([(0, 0, 0, 255), (0, 0, 0, 0)], opacity).save(compress = False)
-        filter = FRB.GuidedScaleFilter.byMaterial([(0.0, 0.0, 0.0, float(material)) for material in range(16)])
-        filter.guide, filter.opacity = guide, opacity
-        tf = texOf([(10, 10, 10, 0), (10, 10, 10, 200)])
-        filter.transform(tf)
-        self.assertEqual(pixelsOf(tf), [(10, 10, 10, 3), (10, 10, 10, 202)])
-
-    def test_offsetsOfAnotherLength_raise(self):
-        with self.assertRaises(ValueError):
-            FRB.GuidedScaleFilter(self.guide([(1, 0, 0, 255)]), 0, offsets = [(1.0, 0.0, 0.0, 0.0)]).transform(texOf([(1, 1, 1, 1)]))
-
     def test_noGuide_leavesTheTexture(self):
         for guide in ("", os.path.join(self._folder.name, "missing.dds")):
             tf = texOf([(100, 100, 100, 255)])

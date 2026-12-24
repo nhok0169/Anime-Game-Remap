@@ -6,9 +6,10 @@
 # is read from the versioned asset tables at the run's versions.
 #
 # Mornye's merged skeleton is past 256 bones too. The skin draws three opaque parts where Mornye draws two, so her boots and
-# gloves are a second section on Mornye's body slot; her stockings go through Mornye's see-through veil slot. Her body and her
-# boots and gloves are drawn with her own shaders (`<pass>.gameShader`): their fur is loose cards her shader cuts into strands,
-# and their gold glows; the outline pass is Mornye's own shader with the fur cards left out.
+# gloves are a second section on Mornye's body slot; her stockings go through Mornye's see-through veil slot. Her body, her
+# boots and gloves and her coat are drawn with her own shaders (`<pass>.gameShader`): their fur is loose cards her shader cuts
+# into strands, their gold glows, and Mornye's coat shader shades the brown leather grey. The outline pass of the first two is
+# Mornye's own shader with the fur cards left out.
 #
 #   py -3 mornyePlushListTarget.py <mod folder> [--fromVersion X] [--version Y] [--download normal]
 #
@@ -47,7 +48,7 @@ SAME_FILE = ["component4"]
 MAIN = {"component0": [(role, role) for role in ("bangsMask", "bangsDiffuse", "bangsRamp", "hairShadeRamp", "bangsStrand")],
         "component1": [(role, role) for role in ("hairMask", "hairDiffuse", "hairRamp", "hairShadeRamp", "hairStrand")],
         "component2": [("faceMask", "faceMask"), ("faceDiffuse", "faceDiffuse"), ("ramp", "ramp")],
-        "component3": [*[(role, role) for role in ("upperNormal", "upperMask", "upperDetail", "upperDiffuse", "matcap", "ramp")]],
+        "component3": [(role, role) for role in ("upperNormal", "upperMask", "upperDetail", "upperDiffuse", "matcap", "ramp")],
         "component4": [("lowerNormal", "upperNormal"), ("lowerMask", "upperMask"), ("lowerDetail", "upperDetail"), ("lowerDiffuse", "upperDiffuse"),
                        ("matcap", "matcap"), ("ramp", "ramp")],
         "component5": [("coatNormal", "lowerNormal"), ("coatMask", "lowerMask"), ("coatDetail", "lowerDetail"), ("coatDiffuse", "lowerDiffuse"),
@@ -70,10 +71,7 @@ OTHER = {"component0": {"other": [("bangsDiffuse", "bangsDiffuse")]},
 # her roles Mornye's slot has no register for, bound at her own register for a draw with her own shader on the slot's main
 # passes ("Overlay")
 OVERLAY = {"component3": ["sparkle", "foil", "upperFur", "sheerNoise"], "component4": ["lowerCells", "lowerFlow", "lowerCloud", "sheerNoise"],
-           "component5": ["sparkle", "foil", "coatNoise", "sheerNoise"]}
-
-# the textures the fix makes: role -> (width, height, Mornye's slot, its colour)
-CREATED = {}
+           "component5": ["sparkle", "foil", "coatNoise"]}
 
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both characters
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
@@ -102,7 +100,7 @@ HASH_ONLY = [("", "boneData"), ("", "shapekeyOffsets"), ("", "shapekeyScale")]
 LINES = ([(c, kind, (SLOTS[c], layoutRole), role) for c, pairs in MAIN.items() for kind in ("", "game") for role, layoutRole in pairs]
          + [(c, kind, (SLOTS[c], layoutRole + "@" + kind), role) for c, passes in OTHER.items() for kind, pairs in passes.items() for role, layoutRole in pairs]
          + [(c, "Overlay", (c, role), role) for c, roles in OVERLAY.items() for role in roles])
-ROLES = list(dict.fromkeys((c, role) for c, _, _, role in LINES if role not in CREATED))
+ROLES = list(dict.fromkeys((c, role) for c, _, _, role in LINES))
 ROLE_NAMES = list(dict.fromkeys(role for _, role in ROLES))
 LISTS = list(dict.fromkeys((c, kind) for c, kind, _, _ in LINES))
 SUFFIX = {kind: "Pass" + str(int(kind[5:] or "1") - 1) if kind.startswith("other") else "Game" if kind == "game" else kind for _, kind in LISTS}
@@ -110,7 +108,6 @@ LIST_NAME = {(c, kind): N.getRemapFixName(K.CommandList + SOURCE + c[:1].upper()
 LINES_NAME = {(c, kind): N.getRemapFixName(K.CommandList + SOURCE + c[:1].upper() + c[1:] + "TextureLines" + SUFFIX[kind], TARGET) for c, kind in LISTS}
 REF_NAME = {role: K.Resource + N.getModSuffixedName(role[:1].upper() + role[1:], K.RemapRef, TARGET) for role in ROLE_NAMES}
 DOWNLOAD = {role: N.getRemapDLResourceName(SOURCE + role[:1].upper() + role[1:]) for role in ROLE_NAMES}
-MADE = {role: K.Resource + N.getRemapFixName(role, TARGET) for role in CREATED}
 TEXCOORD = K.Resource + N.getRemapFixName("TexcoordNoNaN", TARGET)
 SHAPE_KEYS = [("ShapeKeyVertexId", "DXGI_FORMAT_R32_UINT", "4", "vertexIds", K.WWMIShapeKeyVertexIdReg),
               ("ShapeKeyVertexOffset", "DXGI_FORMAT_R16_FLOAT", "2", "vertexOffsets", K.WWMIShapeKeyVertexOffsetReg),
@@ -292,7 +289,7 @@ def makeParser(iniFile, modTypeId):
             for r in (sorted(C.rowsOf(this, (TEXTURE, role), K.This),
                 key = lambda r: (-S.hashes.age(SOURCE, next((h.value.strip() for h in C.rowsOf(this, (TEXTURE, role), K.Hash) if h.section == r.section), "")),
                                  next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if checksTextures(rows, c) else []) + [r for r in C.rowsOf(rows, ("", c), list(regsOf[c]))
-                 if regsOf[c].get(r.key.strip().lower(), regsOf[c].get(r.key.strip())) == role]
+                 if next((ro for reg, ro in regsOf[c].items() if reg.lower() == r.key.strip().lower()), None) == role]
             for resource in [iniFile.resourceNamed(r.value)] if usable(role, resource)]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role and usable(role, resource)]
             or ([C.Row.conditioned(REF_NAME[role], None)] if (c, role) in linked else []) for c, role in ROLES}, "bindings"),
@@ -335,7 +332,7 @@ def makeFixer(parser, toModName, modTypeId):
     # her game textures: each role's hash at the run's version, fetched from its hash row's version folder
     HASH = {role: h for role in DOWNLOAD if role not in GAME_LEFT for h in [S.hashes.get([SOURCE, role], FROM, False)] if h is not None}
     FOLDER = {role: FRB.DownloadTools.versionFolder(S.hashes.versionOf(h, [SOURCE, role])) for role, h in HASH.items()}
-    STAND_IN = {**{role: DOWNLOAD[role] for role in HASH}, **MADE}
+    STAND_IN = {role: DOWNLOAD[role] for role in HASH}
     POSITION, VERTEX_VG = iniFile.resourcePath(K.WWMIPositionBuffer), iniFile.resourcePath(K.Resource + "BlendRemapVertexVGBuffer")
     SKIPS = FRB.ResRegCollect.skipsKeywords()
     namesFile = lambda value: iniFile.resourcePath(iniFile.resourceNamed(value)) is not None
@@ -382,7 +379,7 @@ def makeFixer(parser, toModName, modTypeId):
     OWN_MOVE = K.Resource + N.getRemapFixName("OwnShaderMove", TARGET)
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
-                  *[(0, "download", role) for role in HASH], *[(0, "created", role) for role in CREATED], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
+                  *[(0, "download", role) for role in HASH], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
                   *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else []), *[(0, "", "texEdit" + role) for role in EDITS], (0, "", "shapeKeyFiles")]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = W.removedLines()
@@ -656,11 +653,6 @@ def makeFixer(parser, toModName, modTypeId):
                   url = FRB.DownloadTools.url("WuWa", SOURCE, FOLDER[role], SOURCE, "Texture" + h, FRB.FileExt.DDS))})},
               resPredicates = {graph: lambda key, value, d, role = role: value.strip() == DOWNLOAD[role] for graph in BOUND_GRAPHS}))
           for role, h in HASH.items()],
-        *[named("createdTextures", FRB.ResRegCollect({(0, "list" + kind, c): lambda key: True for c, kind in LISTS},
-              {"created": FRB.TexCreate((0, "created", role), "", FRB.CppTexCreator(width, height, T.getMaterialColour(slot, colour, TO, required = True)),
-                                        files = {MADE[role]: N.getModSuffixedName(role, K.RemapTex, TARGET) + FRB.FileExt.DDS})},
-              resPredicates = {(0, "list" + kind, c): lambda key, value, d, role = role: value.strip() == MADE[role] for c, kind in LISTS}))
-          for role, (width, height, slot, colour) in CREATED.items()],
         # ---- a file the fix's list does not take is dropped from the mod's own lines, before an edit renames it
         named("strayLines", FRB.GraphGroupEdit([{("", c): [FRB.RegRemove([(reg, lambda ind, value, stray = stray: value.strip() in stray)
             for (c2, reg), stray in found["strayLines"].items() if c2 == c and stray])] for c in SLOTS}])),

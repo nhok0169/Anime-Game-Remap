@@ -588,15 +588,18 @@ Grading
        |
        | - Her face mask is repacked: the skin's face shader reads which texels are skin from another channel.
        |
-       | - Her clothes' material maps are rewritten in the skin's numbering, and her shape keys in the skin's order.
+       | - Her body and her coat are drawn by her OWN game shaders: the skin's reflect every material in grey, where
+       | hers reflect cloth in colour. Her accessories' material map is rewritten in the skin's numbering, and her
+       | shape keys in the skin's order.
        |
        | - **Limitation:** Plush Dream draws snowflakes and sparks over the legs. That is the skin's own effect, so a mod
        | of Mornye shows them too.
        |
-       | - **Limitation:** a mod whose material map is blank says nothing about which parts are skin, so its bare skin is
-       | shaded as cloth, with a slight sheen.
+       | - **Limitation:** a texture that a second ``.ini`` of the mod recolours is only carried over when that ``.ini``
+       | shares a file or a namespace with the mod's main one.
        |
-       | - No game shader ships with this direction.
+       | - **Update risk:** two of her game shaders ship with the fix (her body and her coat). A game update that rewrites
+       | those shader families can miscolour those parts until the fix is updated.
    * - | **MornyePlush --> Mornye**
      - | :greenBold:`4`
      - | Proposed; the grade is the maintainer's to set. The inverse of the pair above, and NOT its mirror
@@ -606,11 +609,12 @@ Grading
        | Mornye has no part for, are drawn as a second section on the body slot. Mornye's own see-through accessories
        | take nothing and are hidden.
        |
-       | - Her body and her boots and gloves are drawn by her OWN game shaders, outlines included. Their fur is made
-       | of loose cards those shaders cut into strands, and Mornye's draw the whole cards.
+       | - Her body, her boots and gloves and her coat are drawn by her OWN game shaders, and the outlines of the
+       | first two by a copy of Mornye's that leaves the fur out. Their fur is made of loose cards those shaders cut into strands, where Mornye's draw the whole
+       | cards, and Mornye's coat shader shades her brown leather grey.
        |
-       | - **Update risk:** three of her game shaders ship with the fix (her body, her boots and gloves, and the outline
-       | of both). A game update that rewrites those shader families can miscolour those parts, or show the fur as flat
+       | - **Update risk:** four shaders ship with the fix (her body, her boots and gloves, her coat, and the outline
+       | of the first two). A game update that rewrites those shader families can miscolour those parts, or show the fur as flat
        | cards, until the fix is updated.
    * - | **Neuvillette --> NeuvilletteMelusent**
      - | :greenBold:`4.5`

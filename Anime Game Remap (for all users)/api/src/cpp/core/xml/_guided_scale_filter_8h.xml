@@ -7,9 +7,6 @@
     <includes local="no">vector</includes>
     <includes refid="_base_tex_filter_8h" local="yes">AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h</includes>
     <includes refid="_channel_map_filter_8h" local="yes">AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h</includes>
-    <includedby refid="_mornye_list_8cpp" local="yes">src/data/IniFixData/Mornye/MornyeList.cpp</includedby>
-    <includedby refid="_mornye_plush_list_8cpp" local="yes">src/data/IniFixData/MornyePlush/MornyePlushList.cpp</includedby>
-    <includedby refid="_w_w_m_i_list_8cpp" local="yes">src/data/IniFixData/WWMIList.cpp</includedby>
     <includedby refid="_guided_scale_filter_8cpp" local="yes">src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp</includedby>
     <incdepgraph>
       <node id="5">
@@ -63,26 +60,8 @@
         <link refid="_guided_scale_filter_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/Mornye/MornyeList.cpp</label>
-        <link refid="_mornye_list_8cpp"/>
-      </node>
-      <node id="3">
-        <label>src/data/IniFixData/MornyePlush/MornyePlushList.cpp</label>
-        <link refid="_mornye_plush_list_8cpp"/>
-      </node>
-      <node id="4">
-        <label>src/data/IniFixData/WWMIList.cpp</label>
-        <link refid="_w_w_m_i_list_8cpp"/>
-      </node>
-      <node id="5">
         <label>src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp</label>
         <link refid="_guided_scale_filter_8cpp"/>
       </node>
@@ -131,19 +110,13 @@
 <codeline lineno="63"><highlight class="normal"></highlight></codeline>
 <codeline lineno="67" refid="class_a_g_remap_core_1_1_guided_scale_filter_1aac2b416be0749c0fa2b45ed4a6fab1f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::array&lt;double,<sp/>3&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1aac2b416be0749c0fa2b45ed4a6fab1f9" kindref="member">factors</ref>;</highlight></codeline>
 <codeline lineno="68"><highlight class="normal"></highlight></codeline>
-<codeline lineno="72" refid="class_a_g_remap_core_1_1_guided_scale_filter_1adc43941a57691b766eafe5675f74fa10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::array&lt;double,<sp/>4&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1adc43941a57691b766eafe5675f74fa10" kindref="member">offsets</ref>;</highlight></codeline>
+<codeline lineno="72" refid="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" kindref="member">linear</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="73"><highlight class="normal"></highlight></codeline>
-<codeline lineno="82" refid="class_a_g_remap_core_1_1_guided_scale_filter_1a4014e6fad84628b201d7c5f18e30368d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;std::array&lt;double,<sp/>4&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1a4014e6fad84628b201d7c5f18e30368d" kindref="member">opaqueOffsets</ref>;</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"></highlight></codeline>
-<codeline lineno="87" refid="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1abcc42cd06c66f1eaf8710f31a6b1df81" kindref="member">linear</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="88"><highlight class="normal"></highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1a47006b831e6c538314a32e9debfc64a5" kindref="member">transform</ref>(<ref refid="class_a_g_remap_core_1_1_texture_file" kindref="compound">TextureFile</ref><sp/>&amp;texFile)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter" kindref="compound">GuidedScaleFilter</ref><sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1a36d89997b7796c84eefa09a905967130" kindref="member">byMaterial</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;std::array&lt;double,<sp/>4&gt;&gt;&amp;<sp/>amounts);</highlight></codeline>
-<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="104"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="105"><highlight class="normal"></highlight></codeline>
-<codeline lineno="106"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_guided_scale_filter_1a47006b831e6c538314a32e9debfc64a5" kindref="member">transform</ref>(<ref refid="class_a_g_remap_core_1_1_texture_file" kindref="compound">TextureFile</ref><sp/>&amp;texFile)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h"/>
   </compounddef>

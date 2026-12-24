@@ -20,7 +20,6 @@
 #include <functional>
 #include <iterator>
 #include <set>
-#include <stdexcept>
 
 #include "AGRemapCore/constants/IniGraphModObjKeywords.h"
 #include "AGRemapCore/constants/IniKeywords.h"
@@ -31,8 +30,6 @@
 #include "AGRemapCore/model/IniSectionText.h"
 #include "AGRemapCore/model/buffers/SkeletonNumberingProbe.h"
 #include "AGRemapCore/model/files/IniFile.h"
-#include "AGRemapCore/model/files/TextureFile.h"
-#include "AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h"
 #include "AGRemapCore/model/textures/TexThumbprint.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCreate.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphFilter.h"
@@ -299,136 +296,6 @@ namespace AGRemapCore {
     const std::string& WWMIList::FixerRun::afterSharedList(const std::string& c) const {
         const auto own = afterSharedOf.find(c);
         return own == afterSharedOf.end() ? afterShared : own->second;
-    }
-
-
-    std::function<std::string(const std::string&)> WWMIList::FixerRun::besides(const std::string& component, const std::string& role, const std::string& other) const {
-        const auto& bindings = found<Bindings>("bindings");
-        const auto& linked = found<LinkedFiles>("linkedFiles");
-        const auto pathOf = [this, &linked, &component](const std::string& ro, const std::string& value) -> std::optional<std::string> {
-            const auto ref = names->refName.find(ro);
-            const auto rel = linked.find({component, ro});
-            if (ref != names->refName.end() && ref->second == value && rel != linked.end()) {
-                return FileService::absPathOfRelPath(rel->second, iniFile->getFolder());
-            }
-            return iniFile->resourcePath(value);
-        };
-        const auto rowsOf = [&bindings, &component](const std::string& ro) {
-            const auto rows = bindings.find({component, ro});
-            return rows == bindings.end() ? Rows{} : rows->second;
-        };
-        const auto gameFile = [this](const std::string& ro) {
-            return hash.count(ro) == 0 ? std::string() : FileService::absPathOfRelPath(DownloadTools::fixedFileName(names->source, upperFirst(ro), FileExt::DDS), iniFile->getFolder());
-        };
-
-        const Rows others = rowsOf(other);
-        const auto beside = [&](const std::optional<Z3Predicate>& condition) {
-            Rows held;
-            for (const Row& row : others) {
-                if (GraphCollect<>::anyUnder({row}, condition, z3)) {
-                    held.push_back(row);
-                }
-            }
-            return held.empty() ? gameFile(other) : pathOf(other, GraphCollect<>::valueUnder(held, "", condition, z3)).value_or("");
-        };
-        std::map<std::string, std::string> files;
-        for (const Row& row : rowsOf(role)) {
-            if (const std::optional<std::string> file = pathOf(role, row.value)) {
-                files.emplace(FileService::pathKey(*file), beside(row.condition));
-            }
-        }
-        if (const std::string game = gameFile(role); !game.empty()) {
-            files.emplace(FileService::pathKey(game), beside(std::nullopt));
-        }
-        return [files](const std::string& file) {
-            const auto it = files.find(FileService::pathKey(file));
-            return it == files.end() ? std::string() : it->second;
-        };
-    }
-
-
-    namespace {
-        // the target's component and role the main pass's list of 'component' binds its code map 'codes' as
-        const WWMIList::Names::Line& codeMapLine(const WWMIList::FixerRun& run, const std::string& component, const std::string& codes) {
-            const auto& lines = run.names->lines;
-            const auto line = std::find_if(lines.begin(), lines.end(), [&](const WWMIList::Names::Line& l) { return l.section == component && l.kind.empty() && l.role == codes; });
-            if (line == lines.end()) {
-                throw std::invalid_argument("no code map '" + codes + "' on the main pass of " + component);
-            }
-            return *line;
-        }
-
-        // what the source's shader adds to 'channel' for each material of the code map 'codes' (its ``<codes><what><material>``
-        // rows), less what the target's adds for the material's new number
-        GuidedScaleFilter carried(const WWMIList::FixerRun& run, const std::string& component, const std::string& codes, const std::string& what, std::size_t channel,
-                                  const std::vector<std::uint8_t>& numbers) {
-            const WWMIList::Names::Line& line = codeMapLine(run, component, codes);
-            const auto added = [&what](const ModType* mod, const std::string& slot, const std::string& map, std::size_t material, const std::optional<Version>& version) {
-                return static_cast<double>(mod->getMaterialCode(slot, map + what + std::to_string(material), version).value_or(0));
-            };
-            std::vector<std::array<double, 4>> amounts(numbers.size(), std::array<double, 4>{});
-            for (std::size_t material = 0; material < numbers.size(); ++material) {
-                amounts[material][channel] = added(run.source, component, codes, material, run.from) - added(run.target, line.component, line.onDraw, numbers[material], run.to);
-            }
-            return GuidedScaleFilter::byMaterial(amounts);
-        }
-    }
-
-
-    std::function<void(TextureFile&)> WWMIList::FixerRun::carryMetalness(const std::string& component, const std::string& mask, const std::string& codes,
-                                                                         const std::vector<std::uint8_t>& numbers) const {
-        return [filter = carried(*this, component, codes, ".metalness.", 1, numbers), codesOf = besides(component, mask, codes)](TextureFile& tex) mutable {
-            filter.guide = codesOf(tex.getSrc());
-            filter.transform(tex);
-        };
-    }
-
-
-    std::function<void(TextureFile&)> WWMIList::FixerRun::carryRoughness(const std::string& component, const std::string& normal, const std::string& mask,
-                                                                         const std::string& codes, const std::vector<std::uint8_t>& numbers) const {
-        return [filter = carried(*this, component, codes, ".roughness.", 3, numbers), codesOf = besides(component, normal, codes),
-                maskOf = besides(component, normal, mask)](TextureFile& tex) mutable {
-            filter.guide = codesOf(tex.getSrc());
-            filter.opacity = maskOf(tex.getSrc());
-            filter.transform(tex);
-        };
-    }
-
-
-    std::function<void(TextureFile&)> WWMIList::FixerRun::carryShade(const std::string& component, const std::string& codes, long long material, long long number) const {
-        struct Shade {
-            std::array<double, 3> tint;     // the shader's own colour, linear
-            long long row;                  // the ramp's row mixed into it
-            double share;                   // how much of that row
-        };
-        const auto shadeOf = [](const ModType* mod, const std::string& slot, const std::string& map, long long number, const std::optional<Version>& version) {
-            const auto [r, g, b, a] = mod->required(&ModType::getMaterialColour, "getMaterialColour", slot, map + ".shade", version).getTuple();
-            const std::string ramp = map + ".ramp." + std::to_string(number);
-            const auto code = [&](const std::string& name) { return mod->required(&ModType::getMaterialCode, "getMaterialCode", slot, name, version); };
-            return Shade{{r / 255.0, g / 255.0, b / 255.0}, code(ramp), code(ramp + ".percent") / 100.0};
-        };
-        const Names::Line& line = codeMapLine(*this, component, codes);
-        const Shade hers = shadeOf(source, component, codes, material, from), its = shadeOf(target, line.component, line.onDraw, number, to);
-
-        return [hers, its](TextureFile& tex) {
-            constexpr int Rows = 5;
-            const int w = tex.getWidth(), h = tex.getHeight();
-            const double power = tex.getGamma().has_value() ? 2.2 : 1.0;       // stored sRGB: the shader mixes decoded colours
-            std::vector<std::uint8_t> px = tex.getPixels();
-            const std::vector<std::uint8_t> read = px;
-            for (int y = static_cast<int>(its.row) * h / Rows; y < (static_cast<int>(its.row) + 1) * h / Rows; ++y) {
-                const int from = (2 * static_cast<int>(hers.row) + 1) * h / (2 * Rows);      // the middle of the row
-                for (int x = 0; x < w; ++x) {
-                    for (int k = 0; k < 3; ++k) {
-                        const double ramp = std::pow(read[(static_cast<std::size_t>(from) * w + x) * 4 + k] / 255.0, power);
-                        const double shade = (1 - hers.share) * hers.tint[k] + hers.share * ramp;
-                        const double needed = std::min(1.0, std::max(0.0, (shade - (1 - its.share) * its.tint[k]) / its.share));
-                        px[(static_cast<std::size_t>(y) * w + x) * 4 + k] = static_cast<std::uint8_t>(std::floor(std::pow(needed, 1 / power) * 255 + 0.5));
-                    }
-                }
-            }
-            tex.setPixels(std::move(px), w, h);
-        };
     }
 
 
@@ -992,12 +859,14 @@ namespace AGRemapCore {
                         return std::make_tuple(-S.hashes->age(SOURCE, hashOf(a)), priorityOf(a), a->section)
                             < std::make_tuple(-S.hashes->age(SOURCE, hashOf(b)), priorityOf(b), b->section);
                     });
-                    // the section's own lines have the last word, as 3DMigoto runs them: one after the check overwrites what
-                    // an override bound, and one before it leaves a texture of the mod's bound, which no override's hash matches
-                    // RabbitFX reads its Cutoutmap in place of a role wherever its Diffuse is set, none there being no texture at all
+                    // the last to bind has the word: the overrides, then RabbitFX's cut-out map, then the section's own lines.
+                    //   RabbitFX reads its Cutoutmap in place of a role wherever its Diffuse is set, none there being no texture at
+                    //   all: a Cutoutmap line of the section's own wins over that
                     const std::string* cutOutRole = roleAt(sourceRegs.at(c), RabbitFX::CutoutKey);
                     std::vector<const Row*> cutOut = cutOutRole != nullptr && *cutOutRole == role ? C::rowsOf(objRows, ModObj("", c), RabbitFX::DiffuseKey) : std::vector<const Row*>{};
                     ordered.insert(ordered.begin(), cutOut.begin(), cutOut.end());
+                    //   an own line after the check overwrites what an override bound, and one before it leaves a texture of the
+                    //   mod's bound, which no override's hash matches
                     ordered.insert(ordered.begin(), overriding.begin(), overriding.end());
                     const std::vector<Pair>& tags = passTags.at(c);
                     for (const Row* r : ordered) {
@@ -2045,15 +1914,14 @@ namespace AGRemapCore {
                 }
                 steps.push_back(named("ownEditedLines", std::make_unique<GraphGroupEdit<>>(std::vector<GraphGroupEdit<>::IniEdits>{std::move(ownEdited)})));
                 for (const auto& [edited, edit] : table.texEdits) {
-                    const GraphId made(0, "", "texEdit" + edited + edit.component);
-                    const auto takes = [&](const std::string& c, const std::string& role) { return role == edited && (edit.component.empty() || edit.component == c); };
+                    const GraphId made(0, "", "texEdit" + edited);
                     run.fixGraphs.push_back(made);
                     auto* replace = keep(std::make_unique<TexReplace<>>(made, std::make_shared<TexEditor>(std::vector<TexEditor::Filter>{edit.filter(run)}),
                                                                         TemplateFixer::resEditConfig(), "resourceRemapTexEdit", edit.name));
                     replace->modObj = edit.name;
                     auto collect = std::make_unique<ResRegCollect<>>(ResRegCollect<>::ByGraph<std::string>{}, tsl::ordered_map<std::string, ResRegCollect<>::ResEdit*>{{"texEdit", replace}});
                     for (const auto& [c, kind, reg, role] : lines) {
-                        if (takes(c, role)) {
+                        if (role == edited) {
                             const GraphId list(0, "list" + kind, c);
                             collect->extraSrcRegs[list].push_back(reg);
                             collect->resPredicates[list] = SKIPS;
@@ -2061,7 +1929,7 @@ namespace AGRemapCore {
                     }
                     for (const auto& [c, slot] : table.slots) {
                         for (const auto& [reg, role] : sourceRegs.at(c)) {
-                            if (takes(c, role) && run.move.at(c).count(reg)) {
+                            if (role == edited && run.move.at(c).count(reg)) {
                                 const GraphId own(0, "", c);
                                 collect->extraSrcRegs[own].push_back(reg);
                                 collect->resPredicates[own] = [namesFile](const std::string&, const std::string& value, const auto&) { return namesFile(value); };

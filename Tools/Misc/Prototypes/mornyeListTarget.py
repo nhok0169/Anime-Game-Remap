@@ -69,7 +69,7 @@ OTHER = {"component0": {"other": [("bangsDiffuse", "bangsDiffuse")]},
 
 # her roles the skin's slot has no register for, bound at her own register for a draw with her own shader on the slot's main
 # passes ("Overlay")
-OVERLAY = {"component3": ["upperGlow", "upperLines"], "component5": ["lowerFacets", "sheerNoise"]}
+OVERLAY = {"component3": ["upperGlow", "upperLines"], "component5": ["lowerFacets"]}
 
 # the textures the fix makes: role -> (width, height, the skin's slot, its colour): no snow on her veil, whose UVs
 # are not the stockings'
@@ -78,8 +78,8 @@ CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none")}
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both skins
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
 
-# the texture edits: (her role, the edit's name, which its file carries -- one file of a mod can play two roles that are edited
-# differently --, the one component whose binding it edits, or ""). Her face mask is packed the skin's way; the code map of her
+# the texture edits: her role -> the edit's name, which its file carries (one file of a mod can play two roles that are edited
+# differently). Her face mask is packed the skin's way; the code map of her
 # accessories is numbered the skin's way, and their diffuse's alpha is capped, since past her normal band it glows on the skin's
 # boots, where her own shader glows only where her glow map says so. (Her veil's alpha means the same on both)
 EDITS = {"faceMask": "FaceMaskRepack", "propsDetail": "PropsCodes", "propsDiffuse": "AlphaClamp"}
@@ -298,7 +298,7 @@ def makeParser(iniFile, modTypeId):
                                  next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if checksTextures(rows, c)]
                 # RabbitFX reads its Cutoutmap in place of a role wherever its Diffuse is set, none there being no texture at all
                 + [(r, True) for r in C.rowsOf(rows, ("", c), FRB.RabbitFX.DiffuseKey) if regsOf[c].get(FRB.RabbitFX.CutoutKey) == role]
-                + [(r, False) for r in C.rowsOf(rows, ("", c), list(regsOf[c])) if regsOf[c].get(r.key.strip().lower(), regsOf[c].get(r.key.strip())) == role])
+                + [(r, False) for r in C.rowsOf(rows, ("", c), list(regsOf[c])) if next((ro for reg, ro in regsOf[c].items() if reg.lower() == r.key.strip().lower()), None) == role])
             for resource in ["null" if none else iniFile.resourceNamed(r.value)] if none or usable(role, resource)]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role and usable(role, resource)]
             or ([C.Row.conditioned(REF_NAME[role], None)] if (c, role) in linked else []) for c, role in ROLES}, "bindings"),
@@ -501,7 +501,7 @@ def makeFixer(parser, toModName, modTypeId):
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
         FACE_MASK.setChannel(channel, MARKS, [round(other + (skin - other) * red / 255) for red in range(256)])
     # her accessories' code map, on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte on
-    # both, as on her coat), whatever else is its cloth
+    # both), whatever else is its cloth
     PROPS_LAST, *PROPS_METALS = (S.getMaterialCode("component7", "propsDetail.material" + part, FROM, required = True) for part in (".last", ".gold", ".silver"))
     BOOT_CLOTH, BOOT_METAL = (T.getMaterialCode("component4", "lowerDetail.material" + part, TO, required = True) for part in (".cloth", ".metal"))
     PROPS_CODES = FRB.ChannelMapFilter.codeMap([BOOT_METAL if material in PROPS_METALS else material if material > PROPS_LAST else BOOT_CLOTH for material in range(16)])

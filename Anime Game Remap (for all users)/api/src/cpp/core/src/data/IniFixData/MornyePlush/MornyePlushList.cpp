@@ -13,7 +13,7 @@
 
 #include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h"
 
-#include <array>
+#include <memory>
 #include <optional>
 #include <set>
 #include <unordered_map>
@@ -26,7 +26,6 @@
 #include "AGRemapCore/model/files/IbFile.h"
 #include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/files/TexcoordFile.h"
-#include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseData.h"
@@ -144,7 +143,7 @@ namespace AGRemapCore {
         // her body, her boots and gloves and her coat are drawn by her own shaders (her DrawPasses' `main.gameShader`): their fur is
         // loose cards those cut into strands, their gold glows, and Mornye's coat shader shades the brown leather grey. What Mornye's slot has no register for is bound at hers
         t.overlayRoles = {{"component3", {"sparkle", "foil", "upperFur", "sheerNoise"}}, {"component4", {"lowerCells", "lowerFlow", "lowerCloud", "sheerNoise"}},
-                          {"component5", {"sparkle", "foil", "coatNoise", "sheerNoise"}}};
+                          {"component5", {"sparkle", "foil", "coatNoise"}}};
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
         t.texEdits = {{"faceMask", {"FaceMaskRepack", MornyeList::faceMaskRepack}}};

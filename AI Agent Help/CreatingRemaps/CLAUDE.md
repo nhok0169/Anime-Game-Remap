@@ -7802,13 +7802,13 @@ Three faults on Plush Dream looked like three causes, and none was where it show
 
 * **Pale, washed-out stockings** were the coat's GLOW map (`lowerGlow` -> `coatGlow`, `ps-t9`), which holds a thin line down each
   leg. Mornye's coat shader multiplies the map by a colour that is ZERO on her card (`cb4[80]`, a state of hers lights it); the
-  skin's always lights it. The fix binds a black map (`NoGlow`). Its first version scaled the map to x0.06 "to match", which
+  skin's always lights it. A first fix scaled the map to x0.06 "to match", which
   hid the stocking line and left Mornye3's coat with cream crystal shapes on its back, the game's glow map at the mod's own UVs.
   **Read what the source's shader multiplies a glow by before tuning its strength**: an effect that is off has no strength to
   match. The stocking's own shader was blamed first; test a cause by switching it off, on, off and on again.
 * **A pale brown coat, then a flat grey one,** was the coat's code map. Material 0 is plain cloth on Mornye and LEATHER on the
-  skin. Sending it to the skin's cloth (1) cured the brown and lost her coat's purple and teal sheen: see the next section for
-  the number it gets now. The same number means a different thing per SLOT as well as per character: the upper body has a table
+  skin. Sending it to the skin's cloth (1) cured the brown and lost her coat's purple and teal sheen: her own
+  shader draws the coat now. The same number means a different thing per SLOT as well as per character: the upper body has a table
   of its own.
 * **A brown skirt on two mods only** was the fix overwriting its own file. A mod may bind ONE texture file for two roles
   (Mornye12 and Mornye14 use one code map for the bodice and the coat). Two edits of that file were written to one path,
@@ -7817,6 +7817,9 @@ Three faults on Plush Dream looked like three causes, and none was where it show
   folder by grouping the fix's `RemapTex` resources by `filename`: two edits on one file is this fault.
 
 ### A MATERIAL NUMBER ALSO PICKS THE REFLECTION: RAINBOW OR GREY (Mornye's coat, 2026-12-24)
+
+**Superseded as a fix (2026-12-24):** the source's own shaders draw these parts now ("WHEN A SHADER HAS TO BE IMITATED", below), so the edits
+and `MaterialCodes` rows named here are gone. What it says about finding the cause still holds.
 
 Mornye1's coat has a purple and teal sheen on her and was plain grey on Plush Dream, with the same textures. Both coat shaders
 read ONE reflection texture (`4bee4070`: `ps-t5` on her, `ps-t7` on the skin) that holds two pictures: a rainbow in its colour and
@@ -7831,6 +7834,9 @@ there; her metals keep their numbers.
 * The price of a number past the table is its highlight: it gets none.
 
 ### AND IT CARRIES A METALNESS OF ITS OWN (Mornye's belly, 2026-12-24)
+
+**Superseded as a fix (2026-12-24):** the source's own shaders draw these parts now ("WHEN A SHADER HAS TO BE IMITATED", below), so the edits
+and `MaterialCodes` rows named here are gone. What it says about finding the cause still holds.
 
 Each material number in a WuWa cloth shader has two constants of its own: an amount added to the mask's green (metalness)
 and one added to the normal map's alpha (roughness). They are compiled into each part's shader, so the same number means
@@ -7928,10 +7934,40 @@ file steps now. **Open, the maintainer's to decide:** Python runs an edited tabl
 steps of the pair's own, so an edited MornyePlush table loses `outlineAlpha`. All ten WWMI lists with an `own()` have the gap; a
 pair's `parser` / `fixer` taking an optional table would close it.
 
+**Epochs 4 to 6 (2026-12-24), no wrong binding.** Epoch 6 came after the source's own shaders replaced five texture edits, and what it
+found is what a removal leaves behind: an overlay role the target's slot does have a register for (bound twice), comments and
+guide sections describing deleted edits, a helper with one caller, unused includes. **After a removal, grep the guides and the twins
+for every deleted name, not only the sources.** It also found that both twins looked a RabbitFX key up by its exact case, where
+3DMigoto and the C++ ignore it.
+
 **A REFERENCE COPY CAN BE THE ONE THAT IS WRONG (2026-12-24).** Mornye2's bracelet was gold on the "original" and silver on the
 remap. The mod ships two files for that texture, under two old hashes, and only the newer one is recoloured; the script that gave
 the original its current hash had taken the untouched one. The remap was right. Before calling a colour a remap fault, look at
 every file the mod ships for that role and at which one the reference copy binds.
+
+**WHEN A SHADER HAS TO BE IMITATED BY SEVERAL TEXTURE EDITS, SHIP THE SHADER (2026-12-24).** Cloth came out grey and shiny on the
+other outfit, both ways. Each edit fixed one term and showed the next: material numbers, metalness, roughness, an overlaid colour,
+the shade ramp. The cause was in none of them: the two body shaders light a material by different rules (the skin's reflects every
+material in grey, Mornye's reflects cloth in colour). The source's own shader on those draws replaced all of it, some 600 lines and
+50 table rows. After the SECOND texture edit for one part, compare the two shaders' lighting before writing a third. Copying one:
+
+* **Compare the vertex shader's outputs with the pixel shader's inputs PER SLOT.** The skin's body slot passes a `COLOR0` and its
+  coat slot does not. A copy that declared it on both read every UV one register late on the coat, which came out violet.
+* **Samplers go to the target draw's registers, and the slot's culling may differ** (`<pass>.cull`).
+* **Capture the shader with RabbitFX parked.** With it loaded, 3DMigoto saves the version RabbitFX has patched, without HLSL.
+
+**RABBITFX REPLACES TEXTURES BY THEIR PLACE IN THE SHADER, AND A `CustomShader` DRAW IS NOT PATCHED (2026-12-24).** So the fix has to
+bind on such a draw what RabbitFX would have. On Mornye's body and coat its `Cutoutmap` stands in for the GLOW map wherever the mod
+sets `Diffuse`, and with no `Cutoutmap` set it reads no texture at all. Binding the game's glow map there turned a black vest dark
+red. The `<role>@rabbitfx` row with `Cutoutmap` says so, and the shared list then binds the mod's map, or `null`. To find the
+role, match RabbitFX's regex against the shader's `sample` lines in order.
+
+**A SIDE `.ini` THAT SHARES NOTHING WITH THE MAIN ONE IS NOT CARRIED (2026-12-24, a limitation).** Mornye7 recolours two material maps by
+texture hash in an `.ini` that names no file and no namespace of its `mod.ini`, so its cloth is shinier on the skin. Binding those two
+maps by hand made it match, which is how the cause was proven.
+
+**Open:** the shader that draws Mornye's see-through accessories (`8a1d8b6d`) was never compared with the skin's boots shader for
+metalness, roughness and ramp.
 
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 

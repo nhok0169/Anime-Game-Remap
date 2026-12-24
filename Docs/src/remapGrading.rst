@@ -580,6 +580,37 @@ Grading
        |
        | - Checked in game on five mods, including the character's own model as a mod, from every angle
        | and in every toggle state.
+   * - | **Mornye --> MornyePlush**
+     - | :greenBold:`4`
+     - | Proposed; the grade is the maintainer's to set. Both characters are ONE mesh drawn as several
+       | components over a merged skeleton of more than 256 bones, so the fix writes Wuthering Waves' blend-remap
+       | buffers itself.
+       |
+       | - Her face mask is repacked: the skin's face shader reads which texels are skin from another channel.
+       |
+       | - Her clothes' material maps are rewritten in the skin's numbering, and her shape keys in the skin's order.
+       |
+       | - **Limitation:** Plush Dream draws snowflakes and sparks over the legs. That is the skin's own effect, so a mod
+       | of Mornye shows them too.
+       |
+       | - **Limitation:** cloth whose author left its normal map empty takes a faint purple sheen.
+       |
+       | - No game shader ships with this direction.
+   * - | **MornyePlush --> Mornye**
+     - | :greenBold:`4`
+     - | Proposed; the grade is the maintainer's to set. The inverse of the pair above, and NOT its mirror
+       | image.
+       |
+       | - Her coat goes on Mornye's skirt slot and her stockings on Mornye's veil slot. Her boots and gloves, which
+       | Mornye has no part for, are drawn as a second section on the body slot. Mornye's own see-through accessories
+       | take nothing and are hidden.
+       |
+       | - Her body and her boots and gloves are drawn by her OWN game shaders, outlines included. Their fur is made
+       | of loose cards those shaders cut into strands, and Mornye's draw the whole cards.
+       |
+       | - **Update risk:** three of her game shaders ship with the fix (her body, her boots and gloves, and the outline
+       | of both). A game update that rewrites those shader families can miscolour those parts, or show the fur as flat
+       | cards, until the fix is updated.
    * - | **Neuvillette --> NeuvilletteMelusent**
      - | :greenBold:`4.5`
      - | Neuvillette is ONE mesh (``head``, ``body``, ``dress``) and NeuvilletteMelusent is FOUR components (an

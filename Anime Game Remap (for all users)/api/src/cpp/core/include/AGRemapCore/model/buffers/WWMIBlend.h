@@ -348,7 +348,8 @@ namespace AGRemapCore {
              * @param drawRanges source component -> the (index count, first index) of each of its draws, read with 'tables'
              *
              * @throws std::runtime_error also when 'row' maps to a bone a remap of
-             *      :cpp:member:`RemapSize` entries cannot name
+             *      :cpp:member:`RemapSize` entries cannot name, or with no 'tables' where a vertex needs a bone past the
+             *      :cpp:member:`LocalIds` one table serves
              */
             static void writeRemap(const std::string& blendPath, const std::string& fixedPath,
                                    const std::string& srcVertexVGPath, const std::string& positionPath,

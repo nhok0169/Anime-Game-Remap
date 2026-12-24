@@ -7802,14 +7802,15 @@ patches that are in no texture of the mod. In a restored copy, check every `ps-t
 And a thing drawn at the same place on EVERY mod is the target's, not the mod's: Plush Dream has a snowflake and gold spark
 effect attached to her legs, which shows on trousers and bare skin alike.
 
-### A LINE'S REGISTER MAY BE AN OLDER LAYOUT'S: TRUST THE MOD'S OWN HASHES (Mornye's prototype audit, 2026-12-23)
+### A MOD'S OWN `ps-tN` LINE IS CARRIED AS IT IS WRITTEN (Mornye's prototype audit, 2026-12-23)
 
-Found by a read-only review of the two prototypes, after every mod had looked right in game:
+A read-only review of the two prototypes proposed reassigning a line whose file the mod's own hashes name for another role:
+Mornye12 puts her veil's diffuse on `ps-t7`, where 4.0 keeps the veil's mask. The rule was built, and it was wrong. The 100-mod
+sweep showed it removing Lynae3's `$Wish` effect, which binds a diffuse on the code map's slot on purpose, and Mornye14's
+`Lightmap = <another file>` is likewise what the original shows. Narrowed until it hurt neither, it applied to no mod at all and
+was deleted. The original mod on her own outfit reads the same line at the same slot, so carrying it is what matches.
+From the same review:
 
-* **A mod's `ps-tN` line is read by the register table, and the table has one layout per version.** Mornye12's veil diffuse is
-  on `ps-t7`, where 4.0 keeps the veil's mask, and her vb0 is the same in both layouts, so the version cannot tell them apart. The
-  mod can: its `hash = ... / this = ...` overrides name the same file for ONE role of the component, and that role wins
-  (`playedRole` in `mornyeListTarget.py`). Mornye14's hair strand had been bound as her hair mask the same way, through RabbitFX.
 * **A refused line must also be removed** (`strayLines`): the mod's own line runs after the fix's list and binds the file again.
 * **A mask is refused as flat by its RED channel, and some masks keep red at 255.** Plush Dream's face mask is packed in alpha, so
   every author's face mask was replaced by the game's. Its `TextureKindData` kind is `SurfaceMask`, not `Mask`.

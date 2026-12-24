@@ -469,6 +469,14 @@ Below are the supported types of mods
      - GI
      - | NoMoraCN, BigHatCN
      - Mona Chinese mods
+   * - **Mornye**
+     - WuWa
+     - 
+     - Mornye mods
+   * - **MornyePlush**
+     - WuWa
+     - MornyePlushDream, MornyeSkin1, PlushDreamMornye, PlushMornye
+     - Mornye Plush Dream skin mods
    * - **Neuvillette**
      - GI
      - | ChiefJustice, HydroDragon, HydroSovereign, Iudex, Neuv

@@ -44,12 +44,13 @@ namespace AGRemapCore {
             const auto code = [&fix](const std::string& part) {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material" + part, fix.from); };
             const long long bits = code(""), cloth = code(".cloth"), last = code(".last");
+            const long long plain = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "lowerDetail.material.cloth", fix.to);
             ChannelMapFilter filter;
             filter.data = true;
             filter.channels[0].source = 0;
             for (long long v = 0; v < 256; ++v) {
                 const long long material = v & bits;
-                filter.channels[0].table.push_back(static_cast<std::uint8_t>(material == cloth || material > last ? 0 : material));
+                filter.channels[0].table.push_back(static_cast<std::uint8_t>(material == cloth || material > last ? plain : material));
             }
             return [filter](TextureFile& tex) mutable { filter.transform(tex); };
         }
@@ -61,7 +62,7 @@ namespace AGRemapCore {
         // her own shader cuts: Mornye's vertex shader passes no colour on. A mod without colours keeps every outline
         Files withColourAlpha(const L::FixerRun& fix, Files files) {
             IniFile* iniFile = fix.iniFile;
-            const std::optional<std::string> path = iniFile->resourcePath(K::WWMITexcoordBuffer), index = iniFile->resourcePath(K::WWMIIndexBuffer);
+            const std::optional<std::string> path = L::existing(iniFile, K::WWMITexcoordBuffer), index = L::existing(iniFile, K::WWMIIndexBuffer);
             if (!path.has_value() || !index.has_value()) {
                 return files;
             }
@@ -93,7 +94,7 @@ namespace AGRemapCore {
                 return files;
             }
             std::vector<double> colours;
-            if (const std::optional<std::string> colour = iniFile->resourcePath(K::WWMIColorBuffer)) {
+            if (const std::optional<std::string> colour = L::existing(iniFile, K::WWMIColorBuffer)) {
                 std::vector<std::unique_ptr<BufElementType>> elements;
                 elements.push_back(BufElementType::repeated("COLOR", 4, [] { return std::make_unique<BufUnorm>("UNorm8", 1); }));
                 colours = BufFile(*colour, std::move(elements)).column("COLOR", 3);

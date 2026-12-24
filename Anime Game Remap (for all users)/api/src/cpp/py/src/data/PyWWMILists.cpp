@@ -22,8 +22,14 @@
 #include "AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h"
 #include "AGRemapCore/data/IniFixData/Lynae/LynaeList.h"
 #include "AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h"
+#include "AGRemapCore/data/IniFixData/Mornye/MornyeList.h"
+#include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushList.h"
 #include "AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h"
 #include "AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h"
+#include "AGRemapCore/model/files/IniFile.h"
+#include "AGRemapCore/model/files/TextureFile.h"
+#include "AGRemapCore/model/strategies/ModType.h"
+#include "../model/strategies/texEditors/PyTexEditor.h"   // toTexFilter
 #include "PyGIMICharBuilders.h"   // PyIniParseFactory, PyIniFixFactory
 
 namespace py = pybind11;
@@ -31,6 +37,21 @@ namespace AGRC = AGRemapCore;
 
 
 namespace {
+    // the filter a Python callable builds for a run
+    std::function<AGRC::TexEditor::Filter(const AGRC::WWMIList::FixerRun&)> filterBuilder(const py::object& fn) {
+        if (!PyCallable_Check(fn.ptr())) {
+            throw py::type_error("A texture edit's filter must be callable, taking the run and returning the filter");
+        }
+        const std::shared_ptr<py::object> kept(new py::object(fn), [](py::object* object) {
+            py::gil_scoped_acquire gil;
+            delete object;
+        });
+        return [kept](const AGRC::WWMIList::FixerRun& run) {
+            py::gil_scoped_acquire gil;
+            return toTexFilter((*kept)(py::cast(&run, py::return_value_policy::reference)));
+        };
+    }
+
     // one WWMI pair's list: its table, its parser and its fixer
     template <typename List>
     void bindList(py::module_& m, const char* name, const char* doc) {
@@ -89,6 +110,33 @@ on texels of ``codeRole``'s code map carrying ``flag`` (``MaterialCodes``)
         .def_readwrite("share", &L::Reroute::share, ":class:`float`: the share of a draw's vertices on flagged texels that takes it")
         .def_readwrite("gameMap", &L::Reroute::gameMap, ":class:`bool`: whether her game code map stands in for a mod without one");
 
+    py::class_<L::FixerRun>(list, "FixerRun", "What a step of the fixer list is built from: the run and its two characters")
+        .def_property_readonly("iniFile", [](const L::FixerRun& run) { return run.iniFile; }, py::return_value_policy::reference, ":class:`IniFile`: the .ini being fixed")
+        .def_property_readonly("source", [](const L::FixerRun& run) { return const_cast<AGRC::ModType*>(run.source); }, py::return_value_policy::reference, ":class:`CppModType`: the source character")
+        .def_property_readonly("target", [](const L::FixerRun& run) { return const_cast<AGRC::ModType*>(run.target); }, py::return_value_policy::reference, ":class:`CppModType`: the target character")
+        .def_property_readonly("fromVersion", [](const L::FixerRun& run) { return run.from; }, "Optional[:class:`Version`]: the game version the mod is read at")
+        .def_property_readonly("toVersion", [](const L::FixerRun& run) { return run.to; }, "Optional[:class:`Version`]: the game version the fix is made for");
+
+    py::class_<L::TexEdit>(list, "TexEdit", R"doc(
+An edit of one of her textures, wherever a list or a line of the mod's binds it
+
+Parameters
+----------
+name: :class:`str`
+    The edit's name, in its resource and its file: a file two roles share is edited once for each
+
+filter: Callable[[:class:`WWMIList.FixerRun`], Callable[[:class:`CppTextureFile`], None]]
+    Builds the edit's filter from the run's tables
+    )doc")
+        .def(py::init([](std::string name, const py::object& filter) { return L::TexEdit{std::move(name), filterBuilder(filter)}; }), py::arg("name"), py::arg("filter"))
+        .def_readwrite("name", &L::TexEdit::name, ":class:`str`: the edit's name")
+        .def_property("filter", [](const L::TexEdit& edit) {
+                return py::cpp_function([build = edit.filter](const L::FixerRun& run) {
+                    return py::cpp_function([filter = build(run)](AGRC::TextureFile& texture) { filter(texture); });
+                });
+            }, [](L::TexEdit& edit, const py::object& filter) { edit.filter = filterBuilder(filter); },
+            "Callable[[:class:`WWMIList.FixerRun`], Callable[[:class:`CppTextureFile`], None]]: builds the edit's filter from the run's tables");
+
     py::class_<L::Table>(list, "Table", R"doc(
 The pair's own data: what it decides, never game data (that is read from the tables). A table keyed in its written order
 is a list of ``(key, value)`` pairs
@@ -110,6 +158,9 @@ is a list of ``(key, value)`` pairs
         .def_readwrite("influences", &L::Table::influences, ":class:`int`: the target's blend width (0: the mod's own) -- no table yet")
         .def_readwrite("anchorChains", &L::Table::anchorChains, "Dict[:class:`int`, List[:class:`int`]]: source bones whose chain is pinned to its root")
         .def_readwrite("currentPoseInCb3Only", &L::Table::currentPoseInCb3Only, ":class:`bool`: the target's draws read the current pose only from cb3 -- no table yet")
+        .def_readwrite("extraPoseWhereMarked", &L::Table::extraPoseWhereMarked, ":class:`bool`: the target has a see-through pass whose ``vs-cb3`` is its camera: a pose is bound there only over one -- no table yet")
+        .def_readwrite("texEdits", &L::Table::texEdits, "List[Tuple[:class:`str`, :class:`WWMIList.TexEdit`]]: her texture edits, by role")
+        .def_readwrite("shapeKeysReordered", &L::Table::shapeKeysReordered, ":class:`bool`: her shape keys are written in the target's order (``ShapeKeyRemaps``): the game drives them by slot")
         .def_readwrite("hiddenMeshes", &L::Table::hiddenMeshes, ":class:`list` [:class:`str`]: the target's own meshes (``HashData`` types) the mod's outfit replaces, skipped while the mod is enabled")
         .def_readwrite("targetLabels", &L::Table::targetLabels, "Dict[:class:`str`, :class:`str`]: each target slot's name in a hide section's comment");
 
@@ -149,6 +200,14 @@ Chisa -> ChisaParfait as the shared WWMI list over her table, with her own steps
     bindList<AGRC::ChisaParfaitList>(m, "ChisaParfaitList", R"doc(
 ChisaParfait -> Chisa as the shared WWMI list over her table, with her own steps (``ChisaParfaitList.cpp``).
 ``Tools/Misc/Prototypes/chisaParfaitListTarget.py`` is the same list in Python
+    )doc");
+    bindList<AGRC::MornyeList>(m, "MornyeList", R"doc(
+Mornye -> MornyePlush as the shared WWMI list over her table (``MornyeList.cpp``).
+``Tools/Misc/Prototypes/mornyeListTarget.py`` is the same list in Python
+    )doc");
+    bindList<AGRC::MornyePlushList>(m, "MornyePlushList", R"doc(
+MornyePlush -> Mornye as the shared WWMI list over her table, with her own step (``MornyePlushList.cpp``).
+``Tools/Misc/Prototypes/mornyePlushListTarget.py`` is the same list in Python
     )doc");
     bindList<AGRC::SanhuaList>(m, "SanhuaList", R"doc(
 Sanhua -> SanhuaExorcist as the shared WWMI list over her table, with her own steps (``SanhuaList.cpp``).

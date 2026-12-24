@@ -174,11 +174,12 @@ def makeParser(iniFile, modTypeId):
         path = usableFile(iniFile, resource)
         return path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
 
-    def playedRole(this, c, role, resource):
-        """the role a file plays on component 'c' at the register of 'role': that one, unless the mod's own overrides name the
-        file for one other role of the component (a line written for an older layout of her registers)"""
-        named = {ro for d, ro in ROLES if d == c and any(iniFile.resourceNamed(r.value) == resource for r in C.rowsOf(this, (TEXTURE, ro), K.This))}
-        return named.pop() if len(named) == 1 else role
+    def checksTextures(rows, c):
+        """whether component 'c' checks its textures' hashes (an override of one fires on its draw only there)"""
+        return any(r.value.strip().lower().startswith(K.TexRegPrefix) for r in C.rowsOf(rows, ("", c), K.CheckTextureOverride))
+
+    disabled = lambda ini: any(N.isDisabled(part) for part in re.split(r"[\\/]", ini.file or ""))
+    loaded = lambda linkedIni: linkedIni is not None and (disabled(iniFile) or not disabled(linkedIni))     # 3DMigoto loads no DISABLED file
 
     parser = R(iniFile, modObjs = classifier.objects, objTargetFuncs = [classifier], disjointModObjs = False, modTypeId = modTypeId,
                keysToTrack = {K.Hash, K.MatchFirstIndex, K.MatchIndexCount}, commandEdits = [
@@ -272,12 +273,13 @@ def makeParser(iniFile, modTypeId):
         #   .ini binds at a register of the role, showing at its start
         FRB.GraphVarApply([], lambda: {linkedIni.file: parser.parseData.startingValues(LINKED_SECTIONS + str(n), z3)
                                        for n, linkedIni in enumerate(iniFile.linkedInis())}, "linkedStart"),
-        FRB.GraphVarApply([LINKED, LINKED_THIS, "linkedStart", "sourceRegs"], lambda rows, this, start, regsOf: dict(reversed([*[((c, role), os.path.relpath(path, iniFile.folder))
+        FRB.GraphVarApply([ROWS, "drawing", LINKED, LINKED_THIS, "linkedStart", "sourceRegs"], lambda own, drawing, rows, this, start, regsOf: dict(reversed([*[((c, role), os.path.relpath(path, iniFile.folder))
             for c, regs in regsOf.items() for reg, role in regs.items() if (c, role) in ROLES
-            for row in C.rowsOf(rows, ("", c), reg) if row.iniFile is not None for path in [usableFile(row.iniFile, row.value)]
+            for row in C.rowsOf(rows, ("", c), reg) if loaded(row.iniFile) for path in [usableFile(row.iniFile, row.value)]
             if path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
             and C.anyUnder([row], start.get(row.iniFile.file), z3)], *[((c, role), os.path.relpath(path, iniFile.folder))
-            for c, role in ROLES for row in C.rowsOf(this, (TEXTURE, role), K.This) if row.iniFile is not None for path in [usableFile(row.iniFile, row.value)]
+            for c, role in ROLES if ("", c) in drawing and checksTextures(own, c)
+            for row in C.rowsOf(this, (TEXTURE, role), K.This) if loaded(row.iniFile) for path in [usableFile(row.iniFile, row.value)]
             if path is not None and not (role in MASKS and FRB.TexThumbprint.channelIsConstant(path, 0))
             and C.anyUnder([row], start.get(row.iniFile.file), z3)]])), "linkedFiles"),
         #   identified: a file that IS one of her game textures by its pixels -- of a texture override of a hash none of her roles
@@ -296,16 +298,15 @@ def makeParser(iniFile, modTypeId):
             for stage, tag in passTags[c] or [(K.WWMIObjectDetected, "1")]]))
             for r in (sorted(C.rowsOf(this, (TEXTURE, role), K.This),
                 key = lambda r: (-S.hashes.age(SOURCE, next((h.value.strip() for h in C.rowsOf(this, (TEXTURE, role), K.Hash) if h.section == r.section), "")),
-                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if any(t.value.strip().lower().startswith(K.TexRegPrefix) for t in C.rowsOf(rows, ("", c), K.CheckTextureOverride)) else []) + [r for r in C.rowsOf(rows, ("", c), list(regsOf[c]))
-                 if playedRole(this, c, regsOf[c].get(r.key.strip().lower(), regsOf[c].get(r.key.strip())), iniFile.resourceNamed(r.value)) == role]
+                                 next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if checksTextures(rows, c) else []) + [r for r in C.rowsOf(rows, ("", c), list(regsOf[c]))
+                 if regsOf[c].get(r.key.strip().lower(), regsOf[c].get(r.key.strip())) == role]
             for resource in [iniFile.resourceNamed(r.value)] if usable(role, resource)]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role and usable(role, resource)]
             or ([C.Row.conditioned(REF_NAME[role], None)] if (c, role) in linked else []) for c, role in ROLES}, "bindings"),
-        #   strayLines: per (component, register), the files its own lines bind there that the fix's list does not: a file that
-        #   plays another role, and a flat mask
-        FRB.GraphVarApply([ROWS, THIS, "sourceRegs"], lambda rows, this, regsOf: {(c, reg): {r.value.strip() for r in C.rowsOf(rows, ("", c), reg)
+        #   strayLines: per (component, register), the files its own lines bind there that the fix's list does not: a flat mask
+        FRB.GraphVarApply([ROWS, "sourceRegs"], lambda rows, regsOf: {(c, reg): {r.value.strip() for r in C.rowsOf(rows, ("", c), reg)
             for resource in [iniFile.resourceNamed(r.value)] if usableFile(iniFile, resource) is not None
-            and (playedRole(this, c, role, resource) != role or not usable(role, resource))}
+            and not usable(role, resource)}
             for c in SLOTS for reg, role in regsOf[c].items() if reg.lower().startswith(K.TexRegPrefix)}, "strayLines"),
         #   flatLeft: no role of hers is left to the game for a flat file
         FRB.GraphVarApply([], lambda: set(), "flatLeft"),
@@ -351,13 +352,13 @@ def makeFixer(parser, toModName, modTypeId):
     # resets detection); the merge lists; the blend remap; the list after which a section's own lists run
     # the blend remap's tables: one byte of a vertex names a bone, so where her row reaches more than 256 of the target's, each
     # component's draws get a table (and a gathered skeleton) of their own; else one table serves the mesh
-    INDEX = iniFile.resourcePath(K.WWMIIndexBuffer)
-    DRAWS = {NUMBER[c]: [r for row in C.rowsOf(parser.parseData.collected(ROWS), ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())]
-                         if r is not None] for c in SLOTS}
-    LEGACY = None if found["merged"] or not INDEX else FRB.WWMIBlend.LegacyLift(INDEX, DRAWS,
+    INDEX, BLEND = iniFile.resourcePath(K.WWMIIndexBuffer), iniFile.resourcePath(K.WWMIBlendBuffer)
+    DRAWS = {NUMBER[c]: [r for row in C.rowsOf(parser.parseData.collected(ROWS), ("", c), K.DrawIndexed) for r in [FRB.IniParseData.drawRangeOf(row.value.strip())
+                         or ((2 ** 32 - 1, 0) if row.value.strip().lower() == "auto" else None)] if r is not None] for c in SLOTS}     # auto: the whole buffer
+    LEGACY = None if found["merged"] or not (INDEX and BLEND and POSITION) else FRB.WWMIBlend.LegacyLift(INDEX, DRAWS,
         {NUMBER[c]: [to for _, to in sorted(S.getVGRemap(SOURCE, found["boneNumbering"], found["boneNumbering"], c, "", required = True).remap.items())] for c in SLOTS})
-    TABLES = FRB.WWMIBlend.remapTables(iniFile.resourcePath(K.WWMIBlendBuffer), VERTEX_VG or "", POSITION, ROW, INDEX, {n: draws for n, draws in DRAWS.items() if draws},
-                                       LEGACY) if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION and INDEX else {}
+    TABLES = FRB.WWMIBlend.remapTables(BLEND, VERTEX_VG or "", POSITION, ROW, INDEX, {n: draws for n, draws in DRAWS.items() if draws},
+                                       LEGACY) if BLEND and POSITION and INDEX else {}
     TABLE = {c: list(TABLES).index(NUMBER[c]) if NUMBER[c] in TABLES else 0 for c in SLOTS}
     # her see-through passes: the depth ones read the current pose from cb3 alone, the coloured ones their camera
     SKELETON = WS.Skeleton(name = lambda name: N.getRemapFixName(name, TARGET), cb4Hash = T.hashes.get([TARGET, "cb4"], TO),
@@ -516,7 +517,11 @@ def makeFixer(parser, toModName, modTypeId):
     EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
                           **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}
     OWN_EDITED = {(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] in EDITS]] if regs}
-    HAS_KEYS = all(parser.parseData.firstCollected(DECLARED, K.Resource + n + "Buffer", K.Filename) for n, *_ in SHAPE_KEYS)
+    # her shape keys are reordered where the mod's buffers are ones the order applies to; else its own stay
+    KEY_ORDER = S.getShapeKeyRemap(TARGET, FROM, TO, required = True)
+    KEY_FILES = FRB.WWMIShapeKeys.Files(*[iniFile.resourcePath(K.Resource + n + "Buffer") or "" for n in ("ShapeKeyOffset", "ShapeKeyVertexId", "ShapeKeyVertexOffset")])
+    HAS_KEYS = (all(parser.parseData.firstCollected(DECLARED, K.Resource + n + "Buffer", K.Filename) for n, *_ in SHAPE_KEYS)
+                and not FRB.WWMIShapeKeys.checkReorder(KEY_FILES, KEY_ORDER))
 
     fixer = W(parser, modsToFix = [toModName], copyPreamble = FRB.IniComments.GIMIObjMergerPreamble, hiddenModObjs = None, graphGroupEdits = [
         # ---- a file that declares no mesh has no fix of its own: its graphs go first
@@ -533,14 +538,13 @@ def makeFixer(parser, toModName, modTypeId):
         #   her shape keys in the skin's order: the game drives them by slot
         FRB.GraphVarApply([], lambda: {K.Resource + N.getRemapFixName(name + "Buffer", TARGET): FRB.FileAddCreate.File(
             keys = [(K.Type, K.Buffer), (K.Format, fmt), (K.Stride, stride)], file = posixpath.join(MESH_FOLDER, N.getRemapElementName("", name, TARGET) + ".buf"),
-            makeBytes = lambda field = field: getattr(FRB.WWMIShapeKeys.reordered(FRB.WWMIShapeKeys.Files(*[iniFile.resourcePath(K.Resource + n + "Buffer")
-                for n in ("ShapeKeyOffset", "ShapeKeyVertexId", "ShapeKeyVertexOffset")]), S.getShapeKeyRemap(TARGET, FROM, TO, required = True)), field))
+            makeBytes = lambda field = field: getattr(FRB.WWMIShapeKeys.reordered(KEY_FILES, KEY_ORDER), field))
             for name, fmt, stride, field, _ in SHAPE_KEYS} if HAS_KEYS else {}, "shapeKeyFiles"),
         FRB.GraphVarApply(["shapeKeyFiles"], bool, "shapeKeysReordered"),
         FRB.GraphVarApply([], lambda: FRB.WWMIBlend.RemapInputs(
             POSITION, VERTEX_VG or "", ROW, FRB.WWMIBlend.RemapFiles(*[BLEND_REMAP.remapFile(which) for which in ("VertexVG", "Forward", "Reverse")]),
             LEGACY, TABLES, INDEX or "", DRAWS)
-            if iniFile.resourcePath(K.WWMIBlendBuffer) and POSITION else None, "blendInputs"),
+            if BLEND and POSITION else None, "blendInputs"),
 
         # ---- per source component, after the shared list: the skeleton of its table, its slot's merge and the blend remap
         named("textureListCalls", FRB.GraphGroupEdit([{obj: [
@@ -642,6 +646,9 @@ def makeFixer(parser, toModName, modTypeId):
                                         files = {MADE[role]: N.getModSuffixedName(role, K.RemapTex, TARGET) + FRB.FileExt.DDS})},
               resPredicates = {(0, "list" + kind, c): lambda key, value, d, role = role: value.strip() == MADE[role] for c, kind in LISTS}))
           for role, (width, height, slot, colour) in CREATED.items()],
+        # ---- a file the fix's list does not take is dropped from the mod's own lines, before an edit renames it
+        named("strayLines", FRB.GraphGroupEdit([{("", c): [FRB.RegRemove([(reg, lambda ind, value, stray = stray: value.strip() in stray)
+            for (c2, reg), stray in found["strayLines"].items() if c2 == c and stray])] for c in SLOTS}])),
         named("ownEditedLines", FRB.GraphGroupEdit([{graph[1:]: [FRB.RegNewVals({reg: FRB.FromOldVal(lambda old, modType: iniFile.resourceNamed(old) if namesFile(old) else old)
                                                                                for reg in regs})]
                                                    for graph, regs in OWN_EDITED.items()}])),
@@ -671,7 +678,6 @@ def makeFixer(parser, toModName, modTypeId):
             FRB.RegRemove(UNDO),
             FRB.RegPartEdit(FRB.RegRemove([*[(reg, None) for reg in FRB.RabbitFX.TextureKeys], (K.Run, FRB.RegRemove.valueStartsWith(K.RabbitFXSetTexturesPath.lower()))]),
                             lambda section: True),
-            FRB.RegRemove([(reg, lambda ind, value, stray = stray: value.strip() in stray) for (c2, reg), stray in found["strayLines"].items() if c2 == c and stray]),
             FRB.RegRemove([(reg, None) for reg in found["texKeys"][c] if reg not in MOVE[c]
                            and (reg in found["sourceRegs"][c] or S.getTextureRole(c, reg.lower(), found["modVersion"]) is not None or any(c2 == c and r == reg for c2, _, r, _ in found["lines"]))]),
             FRB.RegRemap({reg: [to] for reg, to in MOVE[c].items()})] for c in SLOTS}], everyGroup = True)),

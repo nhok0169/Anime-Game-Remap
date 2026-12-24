@@ -74,6 +74,7 @@ namespace AGRemapCore {
             using Identified = std::vector<std::tuple<std::string, std::string, std::optional<Z3Predicate>>>;  //!< (role, resource, condition)
             using Bindings = std::map<Pair, Rows>;                              //!< (component, role) -> rows
             using FlatLines = std::map<Pair, std::set<std::string>>;            //!< (component, register) -> flat values
+            using StrayLines = std::map<Pair, std::set<std::string>>;           //!< (component, register) -> the values the lists do not take
             using PairSet = std::set<Pair>;                                     //!< flatLeft
             using LineRegs = std::vector<std::tuple<std::string, std::string, std::string, std::string>>;  //!< (section, kind, register, role)
             using ListLines = std::map<Pair, Rows>;                             //!< (section, kind) -> its lines
@@ -324,6 +325,11 @@ namespace AGRemapCore {
                  */
                 std::function<FixerHooks(FixerRun&)> fixer;
             };
+
+            /**
+             * @brief The file the resource 'resource' names, where it exists beside 'ini'
+             */
+            static std::optional<std::string> existing(IniFile* ini, const std::string& resource);
 
             /**
              * @brief The parser factory of 'table' with 'own''s steps

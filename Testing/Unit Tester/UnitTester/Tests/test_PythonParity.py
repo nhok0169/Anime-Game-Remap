@@ -380,7 +380,8 @@ class PythonParityTest(unittest.TestCase):
         ids, name = FRB.ModTypeId, FRB.ModTypeIdTools.getName
         pairs = [(ids.Sanhua, ids.SanhuaExorcist), (ids.SanhuaExorcist, ids.Sanhua), (ids.Chisa, ids.ChisaParfait),
                  (ids.ChisaParfait, ids.Chisa), (ids.Changli, ids.ChangliNymph), (ids.ChangliNymph, ids.Changli),
-                 (ids.Lynae, ids.LynaePeppermint), (ids.LynaePeppermint, ids.Lynae)]
+                 (ids.Lynae, ids.LynaePeppermint), (ids.LynaePeppermint, ids.Lynae),
+                 (ids.Mornye, ids.MornyePlush), (ids.MornyePlush, ids.Mornye)]
         for source, target in pairs:
             modType = FRB.ModTypes[name(source)].value
             self.assertIsInstance(modType.iniFixBuilder.factoryOf(name(source), name(target)), FRB.CppIniFixFactory, name(source))
@@ -390,6 +391,17 @@ class PythonParityTest(unittest.TestCase):
         # the shared list over a pair's table, without the pair's own steps, is a factory too
         self.assertIsInstance(FRB.WWMIList.fixer(FRB.SanhuaList.table()), FRB.CppIniFixFactory)
         self.assertIsInstance(FRB.WWMIList.parser(FRB.SanhuaList.table()), FRB.CppIniParseFactory)
+
+    def test_wwmiListTable_textureEdits_readAndReplaced(self):
+        table = FRB.MornyePlushList.table()
+        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "FaceMaskRepack"), ("coatDetail", "CoatCodes")])
+        self.assertTrue(table.shapeKeysReordered)
+
+        table.texEdits = [("faceMask", FRB.WWMIList.TexEdit("Blue", lambda run: lambda texture: None))]
+        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "Blue")])
+        self.assertIsInstance(FRB.WWMIList.fixer(table), FRB.CppIniFixFactory)
+        with self.assertRaises(TypeError):
+            FRB.WWMIList.TexEdit("Blue", 5)
 
     def test_steps_aGraphVarApplyIsNamedAfterItsVariable_withListTakesOnlyBoundEdits(self):
         apply = FRB.GraphVarApply(["a"], lambda a: a, "b")

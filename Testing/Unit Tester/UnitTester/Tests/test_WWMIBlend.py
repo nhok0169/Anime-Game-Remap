@@ -161,6 +161,23 @@ class WWMIBlendTest(BaseUnitTest):
         with self.assertRaises(RuntimeError):
             FRB.WWMIBlend.remapTables(blend, vg, position, row, index, {0: [(204, 0)]})
 
+    def test_remapTables_componentsSharingAVertex_oneTableOverTheBonesOfBoth(self):
+        blend, vg, position, row, index, _ = self._twoComponents()
+        # vertices 0-29 and 27-59: together 60 vertices of two bones each; vertices 100-129 are a third component's own
+        tables = FRB.WWMIBlend.remapTables(blend, vg, position, row, index, {0: [(30, 0)], 1: [(33, 27)], 2: [(30, 102)]})
+        self.assertEqual(tables, {0: list(range(50, 170)), 1: list(range(50, 170)), 2: list(range(250, 310))})
+
+    def test_remapTables_componentsSharingAVertexPastOneByte_raises(self):
+        blend, vg, position, row, index, _ = self._twoComponents()
+        with self.assertRaises(RuntimeError):
+            FRB.WWMIBlend.remapTables(blend, vg, position, row, index, {0: [(102, 0)], 1: [(103, 101)]})
+
+    def test_writeRemap_noTablesPastOneByte_raises(self):
+        blend, vg, position, row, _, _ = self._twoComponents()
+        out = FRB.WWMIBlend.RemapFiles(*[os.path.join(self.folder, name) for name in ("VG.buf", "Fwd.buf", "Rev.buf")])
+        with self.assertRaises(RuntimeError):
+            FRB.WWMIBlend.writeRemap(blend, os.path.join(self.folder, "Fixed.buf"), vg, position, row, out)
+
     def test_writeRemap_tables_everyVertexReachesItsBoneThroughItsOwnTable(self):
         blend, vg, position, row, index, draws = self._twoComponents()
         tables = FRB.WWMIBlend.remapTables(blend, vg, position, row, index, draws)

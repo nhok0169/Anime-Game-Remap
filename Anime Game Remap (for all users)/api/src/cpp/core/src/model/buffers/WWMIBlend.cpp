@@ -395,9 +395,33 @@ namespace AGRemapCore {
 
         const MappedIds mapped = mappedIdsOf(blendPath, srcVertexVGPath, positionPath, row, legacy);
         const std::size_t influences = mapped.shape.influences;
-        RemapTables result;
-        for (const auto& [component, vertices] : verticesOf(indexPath, drawRanges, mapped.shape.vertices)) {
-            std::set<std::uint16_t> bones;
+        const std::map<int, std::set<std::size_t>> drawn = verticesOf(indexPath, drawRanges, mapped.shape.vertices);
+
+        // A vertex names its bones once, so the components drawing one vertex read it through the same table: component -> the
+        // first of those it shares vertices with
+        std::map<int, int> sharing;
+        const auto firstOf = [&sharing](int component) {
+            while (sharing.at(component) != component) {
+                component = sharing.at(component);
+            }
+            return component;
+        };
+        std::vector<int> drawnBy(mapped.shape.vertices, -1);
+        for (const auto& [component, vertices] : drawn) {
+            sharing[component] = component;
+            for (const std::size_t vertex : vertices) {
+                if (drawnBy[vertex] < 0) {
+                    drawnBy[vertex] = component;
+                } else {
+                    const int a = firstOf(drawnBy[vertex]), b = firstOf(component);
+                    sharing[std::max(a, b)] = std::min(a, b);
+                }
+            }
+        }
+
+        std::map<int, std::set<std::uint16_t>> bonesOf;
+        for (const auto& [component, vertices] : drawn) {
+            std::set<std::uint16_t>& bones = bonesOf[firstOf(component)];
             for (const std::size_t vertex : vertices) {
                 for (std::size_t b = 0; b < influences; ++b) {
                     if (mapped.weights[vertex][b] != 0) {
@@ -405,7 +429,12 @@ namespace AGRemapCore {
                     }
                 }
             }
+        }
 
+        RemapTables result;
+        for (const auto& entry : drawn) {
+            const int component = entry.first;
+            const std::set<std::uint16_t>& bones = bonesOf.at(firstOf(component));
             if (bones.size() > LocalIds) {
                 throw std::runtime_error("component " + std::to_string(component) + " reaches " + std::to_string(bones.size())
                                          + " target bones, more than the " + std::to_string(LocalIds) + " a blend can name");
@@ -485,6 +514,16 @@ namespace AGRemapCore {
                 }
 
                 ++at;
+            }
+        }
+
+        // One table over a row past what a byte names: a vertex would read another bone
+        if (tables.empty() && used.size() > LocalIds) {
+            for (std::size_t at = 0; at < mapped.size(); ++at) {
+                if (ids.weights[at / influences][at % influences] != 0 && mapped[at] < RemapSize && reverse[mapped[at]] >= LocalIds) {
+                    throw std::runtime_error("the vertex group row reaches " + std::to_string(used.size()) + " target bones, more than the "
+                                             + std::to_string(LocalIds) + " a blend can name, and no draw says which component a vertex is of");
+                }
             }
         }
 

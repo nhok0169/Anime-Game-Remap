@@ -174,6 +174,13 @@ class GuidedScaleFilterTest(BaseUnitTest):
         FRB.GuidedScaleFilter(guide, 0, offsets = [(1.0, 0.0, 0.0, 0.0)] * 256, opaqueOffsets = [(0.0, 2.0, 0.0, 0.0)] * 256).transform(tf)
         self.assertEqual(pixelsOf(tf), [(11, 10, 10, 127), (10, 12, 10, 128)])
 
+    def test_offsets_addToTheValueAShaderReads_ofAnSRGBTexture(self):
+        guide = self.guide([(1, 0, 0, 255)])
+        tf = texOf([(128, 128, 128, 128)])
+        tf.gamma = 2.2
+        FRB.GuidedScaleFilter(guide, 0, offsets = [(0.0, 50.0, 0.0, 50.0)] * 256).transform(tf)
+        self.assertEqual(pixelsOf(tf), [(128, 171, 128, 178)])
+
     def test_byMaterial_addsTheMaterialsAmount_theSecondWhereTheAlphaSaysSo(self):
         amounts = [(0.0, float(material), 0.0, 0.0) for material in range(16)]
         guide = self.guide([(0x32, 0, 0, 255), (0x32, 0, 0, 255), (0x02, 0, 0, 255), (0x00, 0, 0, 255)])

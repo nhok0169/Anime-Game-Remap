@@ -108,10 +108,14 @@ namespace AGRemapCore {
                         px[i + k] = table[k][px[i + k]];
                     }
                 }
-                if (!added.empty()) {
-                    for (int k = 0; k < 4; ++k) {
-                        px[i + k] = static_cast<std::uint8_t>(std::floor(std::min(255.0, std::max(0.0, px[i + k] + added[v][k])) + 0.5));
+                for (int k = 0; !added.empty() && k < 4; ++k) {
+                    if (added[v][k] == 0) {
+                        continue;
                     }
+                    const bool encoded = k < 3 && texFile.getGamma().has_value();
+                    const double shaderValue = encoded ? std::pow(px[i + k] / 255.0, 2.2) * 255.0 : px[i + k];
+                    const double sum = std::min(255.0, std::max(0.0, shaderValue + added[v][k]));
+                    px[i + k] = static_cast<std::uint8_t>(std::floor((encoded ? std::pow(sum / 255.0, 1.0 / 2.2) * 255.0 : sum) + 0.5));
                 }
             }
         }

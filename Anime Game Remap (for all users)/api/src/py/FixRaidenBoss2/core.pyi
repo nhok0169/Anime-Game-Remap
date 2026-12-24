@@ -13660,8 +13660,8 @@ class GuidedScaleFilter(CppBaseTexFilter):
     alpha which shading band it sits in :raw-html:`<br />` :raw-html:`<br />`
     
     With :attr:`linear` the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB, and
-    the result is encoded back. Results are rounded and clamped to 0-255. :attr:`offsets` then adds to each channel of the
-    stored value, alpha included. A guide that is not there (:attr:`guide` empty, or a file that does not open) leaves the
+    the result is encoded back. Results are rounded and clamped to 0-255. :attr:`offsets` then adds to each channel, alpha
+    included, of the value a shader reads (decoded, where stored sRGB). A guide that is not there (:attr:`guide` empty, or a file that does not open) leaves the
     texture as it is
     
     Parameters

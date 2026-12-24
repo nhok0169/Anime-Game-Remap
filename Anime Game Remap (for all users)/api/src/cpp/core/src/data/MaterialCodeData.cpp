@@ -32,7 +32,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.cloth"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.plain"}, "15"},
         // what each body shader adds to the metalness its mask holds, by material, in 255ths (a material with no row: nothing;
-        // the skin's coat shader adds nothing to any)
+        // the skin's coat shader adds nothing to any; Mornye's accessories shader and the skin's boots' are not here, the first not read)
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.metalness.2"}, "-51"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.metalness.3"}, "77"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.metalness.4"}, "26"},

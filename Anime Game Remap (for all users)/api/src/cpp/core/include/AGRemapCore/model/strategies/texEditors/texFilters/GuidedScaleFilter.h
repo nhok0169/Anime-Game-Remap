@@ -35,7 +35,7 @@ namespace AGRemapCore {
 
      With #linear the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB (one
      :cpp:func:`TextureFile::getGamma` is set for), and the result is encoded back. Results are rounded and clamped
-     to 0-255. #offsets then adds to each channel of the stored value, alpha included. A guide that is not there (#guide
+     to 0-255. #offsets then adds to each channel, alpha included, of the value a shader reads (decoded, where stored sRGB). A guide that is not there (#guide
      empty, or a file that does not open) leaves the texture as it is
      @endrst
      */

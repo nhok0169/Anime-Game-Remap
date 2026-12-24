@@ -174,7 +174,7 @@ is. **Default**: empty
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="89" column="18" bodyfile="src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp" bodystart="43" bodyend="120"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h" line="89" column="18" bodyfile="src/model/strategies/texEditors/texFilters/GuidedScaleFilter.cpp" bodystart="43" bodyend="124"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -255,7 +255,7 @@ paints, a normal map&apos;s alpha which shading band it sits in :raw-html:`&lt;b
 
 With #linear the factor applies to the colour decoded from sRGB (2.2) when the texture is stored sRGB (one
 :cpp:func:`TextureFile::getGamma` is set for), and the result is encoded back. Results are rounded and clamped
-to 0-255. #offsets then adds to each channel of the stored value, alpha included. A guide that is not there (#guide
+to 0-255. #offsets then adds to each channel, alpha included, of the value a shader reads (decoded, where stored sRGB). A guide that is not there (#guide
 empty, or a file that does not open) leaves the texture as it is
 </verbatim> </para>
     </detaileddescription>

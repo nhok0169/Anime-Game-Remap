@@ -24,12 +24,9 @@
 #include <utility>
 #include <vector>
 
-#include "AGRemapCore/model/files/IniFile.h"
 #include "AGRemapCore/model/files/TextureFile.h"
-#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h"
-#include "AGRemapCore/tools/files/FileService.h"
 
 
 namespace AGRemapCore {
@@ -55,18 +52,21 @@ namespace AGRemapCore {
             return run(ChannelMapFilter::codeMap(std::move(table)));
         }
 
-        // her upper body's code map, on the skin's cloth:
-        //   - a cloth texel (her cloth is the skin's fur)
-        //   - every texel of a map with no material but skin: its author marked nothing, and the skin's shader warms cloth of its
-        //     skin code. Any other map keeps its skin: as cloth, skin shines where the mod's normal map is smooth
-        // every other material keeps its number: one neither character has gets no highlight from either shader, so it stays matte
+        // her upper body's: her cloth is the skin's fur, so it takes the number of the skin's cloth. Every other number stays: one
+        // neither character has gets no highlight from either shader, so it stays matte
+        Renumber upperMaterials(const L::FixerRun& fix) {
+            const long long cloth = fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.from);
+            const long long targetCloth = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.to);
+            return [=](long long material) { return material == cloth ? targetCloth : material; };
+        }
+
+        // a map with no material but skin is all the skin's cloth: its author marked nothing, and the skin's shader warms cloth of
+        // its skin code. Any other map keeps its skin: as cloth, skin shines where the mod's normal map is smooth
         std::function<void(TextureFile&)> upperCodes(const L::FixerRun& fix) {
-            const auto code = [&fix](const std::string& part) {
-                return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material" + part, fix.from); };
-            const long long skin = code(".skin"), cloth = code(".cloth");
+            const long long skin = fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.skin", fix.from);
             const long long targetCloth = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.to);
             const auto unmarked = codeMap([=](long long) { return targetCloth; });
-            const auto marked = codeMap([=](long long material) { return material == cloth ? targetCloth : material; });
+            const auto marked = codeMap(upperMaterials(fix));
             return [=](TextureFile& tex) {
                 const std::vector<std::uint8_t> codes = tex.shaderChannel(0);
                 (std::all_of(codes.begin(), codes.end(), [=](std::uint8_t code) { return code == skin; }) ? unmarked : marked)(tex);
@@ -87,47 +87,12 @@ namespace AGRemapCore {
             return codeMap(coatMaterials(fix));
         }
 
-        // a mask's metalness (green), by the materials of the code map the mod binds beside it: what her shader adds to it for
-        // each, less what the skin's adds for the material's new number. A texel is its second material where the mask's alpha says so
-        std::function<void(TextureFile&)> metalness(const L::FixerRun& fix, const std::string& component, const std::string& mask, const std::string& codes,
-                                                    const std::string& onSkin, const Renumber& renumber) {
-            GuidedScaleFilter filter;
-            filter.read = ChannelMapFilter::Read::ShaderCode;
-            std::array<double, 16> added{};
-            for (long long material = 0; material < 16; ++material) {
-                added[material] = static_cast<double>(fix.source->getMaterialCode(component, codes + ".metalness." + std::to_string(material), fix.from).value_or(0)
-                    - fix.target->getMaterialCode(component, onSkin + ".metalness." + std::to_string(renumber(material)), fix.to).value_or(0));
-            }
-            for (int code = 0; code < 256; ++code) {
-                const int second = code >> 4;
-                filter.offsets.push_back({0, added[code & 15], 0, 0});
-                filter.opaqueOffsets.push_back({0, added[second == 0 ? code & 15 : second], 0, 0});
-            }
-
-            // each mask file's code map: the one bound under the mask's own condition
-            const auto& bindings = fix.found<L::Bindings>("bindings");
-            std::map<std::string, std::string> codesOf;
-            for (const L::Row& row : bindings.at({component, mask})) {
-                const auto file = fix.iniFile->resourcePath(row.value);
-                const auto guide = fix.iniFile->resourcePath(GraphCollect<>::valueUnder(bindings.at({component, codes}), "", row.condition, fix.z3));
-                if (file.has_value() && guide.has_value()) {
-                    codesOf.emplace(FileService::pathKey(*file), *guide);
-                }
-            }
-            return [filter, codesOf](TextureFile& tex) mutable {
-                const auto guide = codesOf.find(FileService::pathKey(tex.getSrc()));
-                filter.guide = guide == codesOf.end() ? "" : guide->second;
-                filter.transform(tex);
-            };
-        }
-
         std::function<void(TextureFile&)> coatMetalness(const L::FixerRun& fix) {
-            return metalness(fix, "component5", "lowerMask", "lowerDetail", "coatDetail", coatMaterials(fix));
+            return MornyeList::metalness(fix, "component5", "lowerMask", "lowerDetail", "component5", "coatDetail", coatMaterials(fix));
         }
 
-        // her cloth's new number (and an unmarked map's) adds nothing on the skin, as its old one
         std::function<void(TextureFile&)> upperMetalness(const L::FixerRun& fix) {
-            return metalness(fix, "component3", "upperMask", "upperDetail", "upperDetail", [](long long material) { return material; });
+            return MornyeList::metalness(fix, "component3", "upperMask", "upperDetail", "component3", "upperDetail", upperMaterials(fix));
         }
 
         // her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte
@@ -230,6 +195,20 @@ namespace AGRemapCore {
         t.targetLabels = {{"component0", "bangs"}, {"component1", "hair"}, {"component2", "face"}, {"component3", "upper body"}, {"component4", "boots and gloves"},
                           {"component5", "coat"}, {"component6", "stockings"}, {"component7", "eyes"}};
         return t;
+    }
+
+
+    std::function<void(TextureFile&)> MornyeList::metalness(const L::FixerRun& run, const std::string& component, const std::string& mask, const std::string& codes,
+                                                            const std::string& slot, const std::string& onTarget, const std::function<long long(long long)>& renumber) {
+        std::vector<std::array<double, 4>> amounts;
+        for (long long material = 0; material < 16; ++material) {
+            amounts.push_back({0, static_cast<double>(run.source->getMaterialCode(component, codes + ".metalness." + std::to_string(material), run.from).value_or(0)
+                - run.target->getMaterialCode(slot, onTarget + ".metalness." + std::to_string(renumber(material)), run.to).value_or(0)), 0, 0});
+        }
+        return [filter = GuidedScaleFilter::byMaterial(amounts), codesOf = run.besides(component, mask, codes)](TextureFile& tex) mutable {
+            filter.guide = codesOf(tex.getSrc());
+            filter.transform(tex);
+        };
     }
 
 

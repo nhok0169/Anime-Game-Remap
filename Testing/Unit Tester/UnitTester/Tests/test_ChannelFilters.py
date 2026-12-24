@@ -174,6 +174,17 @@ class GuidedScaleFilterTest(BaseUnitTest):
         FRB.GuidedScaleFilter(guide, 0, offsets = [(1.0, 0.0, 0.0, 0.0)] * 256, opaqueOffsets = [(0.0, 2.0, 0.0, 0.0)] * 256).transform(tf)
         self.assertEqual(pixelsOf(tf), [(11, 10, 10, 127), (10, 12, 10, 128)])
 
+    def test_byMaterial_addsTheMaterialsAmount_theSecondWhereTheAlphaSaysSo(self):
+        amounts = [(0.0, float(material), 0.0, 0.0) for material in range(16)]
+        guide = self.guide([(0x32, 0, 0, 255), (0x32, 0, 0, 255), (0x02, 0, 0, 255), (0x00, 0, 0, 255)])
+        tf = texOf([(10, 10, 10, 0), (10, 10, 10, 255), (10, 10, 10, 255), (10, 10, 10, 255)])
+        filter = FRB.GuidedScaleFilter.byMaterial(amounts)
+        filter.guide = guide
+        filter.transform(tf)
+        self.assertEqual(pixelsOf(tf), [(10, 12, 10, 0), (10, 13, 10, 255), (10, 12, 10, 255), (10, 10, 10, 255)])
+        with self.assertRaises(ValueError):
+            FRB.GuidedScaleFilter.byMaterial(amounts[:3])
+
     def test_offsetsOfAnotherLength_raise(self):
         with self.assertRaises(ValueError):
             FRB.GuidedScaleFilter(self.guide([(1, 0, 0, 255)]), 0, offsets = [(1.0, 0.0, 0.0, 0.0)]).transform(texOf([(1, 1, 1, 1)]))

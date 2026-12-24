@@ -264,6 +264,20 @@ opaqueOffsets: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class
         }), py::arg("guide") = "", py::arg("channel") = 0, py::arg("factors") = std::vector<std::array<double, 3>>{},
             py::arg("read") = AGRC::ChannelMapFilter::Read::Raw, py::arg("linear") = false,
             py::arg("offsets") = std::vector<std::array<double, 4>>{}, py::arg("opaqueOffsets") = std::vector<std::array<double, 4>>{})
+        .def_static("byMaterial", &AGRC::GuidedScaleFilter::byMaterial, py::arg("amounts"), py::doc(R"doc(
+A filter whose guide is a WuWa material code map (:meth:`ChannelMapFilter.codeMap`): each texel gets the amount of its
+material, the map's second one where the texel's own alpha says so and the map has one
+
+Parameters
+----------
+amounts: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
+    The RGBA amount of each of the 16 material numbers, in 255ths
+
+Returns
+-------
+:class:`GuidedScaleFilter`
+    The filter, its guide still empty
+            )doc"))
         .def_readwrite("guide", &AGRC::GuidedScaleFilter::guide, py::doc(":class:`str`: The guide texture's file"))
         .def_readwrite("channel", &AGRC::GuidedScaleFilter::channel,
             py::doc(":class:`int`: The guide's channel that chooses the factor: 0 (R) to 3 (A)"))

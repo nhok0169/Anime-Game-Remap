@@ -18,11 +18,27 @@
 #include <cstdint>
 #include <optional>
 #include <stdexcept>
+#include <string>
 #include <utility>
 
 #include "AGRemapCore/model/files/TextureFile.h"
 
 namespace AGRemapCore {
+
+    GuidedScaleFilter GuidedScaleFilter::byMaterial(const std::vector<std::array<double, 4>>& amounts) {
+        if (amounts.size() != 16) {
+            throw std::invalid_argument("a code map names 16 materials: expected an amount for each, got " + std::to_string(amounts.size()));
+        }
+        GuidedScaleFilter filter;
+        filter.read = ChannelMapFilter::Read::ShaderCode;
+        for (std::size_t code = 0; code < 256; ++code) {
+            const std::size_t first = code & 15, second = code >> 4;
+            filter.offsets.push_back(amounts[first]);
+            filter.opaqueOffsets.push_back(amounts[second == 0 ? first : second]);
+        }
+        return filter;
+    }
+
 
     void GuidedScaleFilter::transform(TextureFile &texFile) {
         if (guide.empty() || (factors.empty() && offsets.empty() && opaqueOffsets.empty())) {

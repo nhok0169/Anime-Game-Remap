@@ -257,6 +257,17 @@ namespace AGRemapCore {
                 const std::string& afterSharedList(const std::string& c) const;
 
                 /**
+                 * @brief
+                 @rst
+                 For an edit of role 'role' of component 'component' that reads another of its textures: what gives, for the file
+                 being edited, the file of role 'other' drawn beside it -- the mod's (its own or a linked .ini's) under the same
+                 condition, else her game texture the fix fetches; empty where neither is there. A file drawn beside several takes the
+                 first
+                 @endrst
+                 */
+                std::function<std::string(const std::string&)> besides(const std::string& component, const std::string& role, const std::string& other) const;
+
+                /**
                  * @brief 'step', owned by the fixer, named 'name'
                  */
                 Step* named(const std::string& name, std::unique_ptr<Step> step);

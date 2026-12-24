@@ -395,7 +395,8 @@ def makeFixer(parser, toModName, modTypeId):
     # character has gets no highlight from either shader, so it stays matte
     BARE, CLOTH = (S.getMaterialCode("component3", "upperDetail.material" + part, FROM, required = True) for part in (".skin", ".cloth"))
     TARGET_CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
-    MARKED = FRB.ChannelMapFilter.codeMap([TARGET_CLOTH if material == CLOTH else material for material in range(16)])
+    UPPER_MATERIALS = [TARGET_CLOTH if material == CLOTH else material for material in range(16)]
+    MARKED = FRB.ChannelMapFilter.codeMap(UPPER_MATERIALS)
     UNMARKED = FRB.ChannelMapFilter.codeMap([TARGET_CLOTH] * 16)
     CODES = lambda tex: (UNMARKED if all(code == BARE for code in set(tex.shaderChannel(0))) else MARKED).transform(tex)
     # her coat's: her cloths, every number below her metal, reflect the matcap's rainbow, where the skin's coat reflects the matcap's
@@ -405,23 +406,35 @@ def makeFixer(parser, toModName, modTypeId):
     COAT_MATERIALS = [COAT_PLAIN if material < COAT_METAL else material for material in range(16)]
     COAT_CODES = FRB.ChannelMapFilter.codeMap(COAT_MATERIALS)
 
-    def metalness(component, mask, codes, onSkin, renumber):
-        """a mask's metalness (green), by the materials of the code map the mod binds beside it: what her shader adds to it for
-        each, less what the skin's adds for the material's new number. A texel is its second material where the mask's alpha says so"""
-        added = [(S.getMaterialCode(component, f"{codes}.metalness.{material}", FROM) or 0) - (T.getMaterialCode(component, f"{onSkin}.metalness.{renumber[material]}", TO) or 0)
-                 for material in range(16)]
-        filter = FRB.GuidedScaleFilter(read = FRB.ChannelMapFilter.Read.ShaderCode, offsets = [(0, added[code & 15], 0, 0) for code in range(256)],
-                                       opaqueOffsets = [(0, added[code >> 4 or code & 15], 0, 0) for code in range(256)])
-        # each mask file's code map: the one bound under the mask's own condition
+    def besides(component, role, other):
+        """what gives, for a file of 'role', the file of role 'other' drawn beside it: the mod's (its own or a linked .ini's) under
+        the same condition, else her game texture the fix fetches; empty where neither is there"""
         fileKey = lambda path: os.path.normcase(os.path.abspath(path))
-        codesOf = {}
-        for row in found["bindings"][(component, mask)]:
-            file, guide = iniFile.resourcePath(row.value), iniFile.resourcePath(C.valueUnder(found["bindings"][(component, codes)], "", row.condition, z3))
-            if file is not None and guide is not None:
-                codesOf.setdefault(fileKey(file), guide)
+        inFolder = lambda rel: os.path.join(iniFile.folder, rel)
+        pathOf = lambda ro, value: inFolder(found["linkedFiles"][(component, ro)]) if value == REF_NAME[ro] and (component, ro) in found["linkedFiles"] else iniFile.resourcePath(value)
+        gameFile = lambda ro: inFolder(FRB.DownloadTools.fixedFileName(SOURCE, ro[:1].upper() + ro[1:], FRB.FileExt.DDS)) if ro in HASH else ""
+
+        def beside(condition):
+            held = [row for row in found["bindings"].get((component, other), []) if C.anyUnder([row], condition, z3)]
+            return (pathOf(other, C.valueUnder(held, "", condition, z3)) or "") if held else gameFile(other)
+        files = {}
+        for row in found["bindings"].get((component, role), []):
+            file = pathOf(role, row.value)
+            if file is not None:
+                files.setdefault(fileKey(file), beside(row.condition))
+        if gameFile(role):
+            files.setdefault(fileKey(gameFile(role)), beside(None))
+        return lambda file: files.get(fileKey(file), "")
+
+    def metalness(component, mask, codes, slot, onTarget, renumber):
+        """a mask's metalness (green): each texel gets what her shader adds to it for its material, less what the target's adds for
+        the material's new number"""
+        filter = FRB.GuidedScaleFilter.byMaterial([(0, (S.getMaterialCode(component, f"{codes}.metalness.{material}", FROM) or 0)
+                                                    - (T.getMaterialCode(slot, f"{onTarget}.metalness.{renumber[material]}", TO) or 0), 0, 0) for material in range(16)])
+        codesOf = besides(component, mask, codes)
 
         def edit(tex):
-            filter.guide = codesOf.get(fileKey(tex.src), "")
+            filter.guide = codesOf(tex.src)
             filter.transform(tex)
         return edit
     # her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte on
@@ -432,9 +445,8 @@ def makeFixer(parser, toModName, modTypeId):
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
     FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA,
-              # (her cloth's new number, and an unmarked map's, adds nothing on the skin, as its old one)
-              "UpperMetalness": metalness("component3", "upperMask", "upperDetail", "upperDetail", range(16)),
-              "CoatMetalness": metalness("component5", "lowerMask", "lowerDetail", "coatDetail", COAT_MATERIALS)}
+              "UpperMetalness": metalness("component3", "upperMask", "upperDetail", "component3", "upperDetail", UPPER_MATERIALS),
+              "CoatMetalness": metalness("component5", "lowerMask", "lowerDetail", "component5", "coatDetail", COAT_MATERIALS)}
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
     EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
                           **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}

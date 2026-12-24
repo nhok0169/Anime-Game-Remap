@@ -115,7 +115,17 @@ on texels of ``codeRole``'s code map carrying ``flag`` (``MaterialCodes``)
         .def_property_readonly("source", [](const L::FixerRun& run) { return const_cast<AGRC::ModType*>(run.source); }, py::return_value_policy::reference, ":class:`CppModType`: the source character")
         .def_property_readonly("target", [](const L::FixerRun& run) { return const_cast<AGRC::ModType*>(run.target); }, py::return_value_policy::reference, ":class:`CppModType`: the target character")
         .def_property_readonly("fromVersion", [](const L::FixerRun& run) { return run.from; }, "Optional[:class:`Version`]: the game version the mod is read at")
-        .def_property_readonly("toVersion", [](const L::FixerRun& run) { return run.to; }, "Optional[:class:`Version`]: the game version the fix is made for");
+        .def_property_readonly("toVersion", [](const L::FixerRun& run) { return run.to; }, "Optional[:class:`Version`]: the game version the fix is made for")
+        .def("besides", &L::FixerRun::besides, py::arg("component"), py::arg("role"), py::arg("other"), R"doc(
+For an edit of role 'role' of component 'component' that reads another of its textures: what gives, for the file being edited,
+the file of role 'other' drawn beside it -- the mod's (its own or a linked .ini's) under the same condition, else her game texture
+the fix fetches; empty where neither is there. A file drawn beside several takes the first
+
+Returns
+-------
+Callable[[:class:`str`], :class:`str`]
+    The file beside a file
+        )doc");
 
     py::class_<L::TexEdit>(list, "TexEdit", R"doc(
 An edit of one of her textures, wherever a list or a line of the mod's binds it

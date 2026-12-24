@@ -79,7 +79,7 @@ GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap",
 
 # the texture edits: her role -> the edit's name in the file it writes. Her face mask is packed Mornye's way; the code map of her
 # coat is numbered Mornye's way
-EDITS = {"faceMask": "FaceMaskRepack", "coatDetail": "CoatCodes"}
+EDITS = {"faceMask": "FaceMaskRepack", "coatDetail": "CoatCodes", "coatMask": "CoatMetalness"}
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
 INFLUENCES = 8
@@ -534,7 +534,42 @@ def makeFixer(parser, toModName, modTypeId):
     # the code map of her coat: a cloth texel is Mornye's plain cloth; the rest keep their number
     COAT_CLOTH = S.getMaterialCode("component5", "coatDetail.material.cloth", FROM, required = True)
     PLAIN = T.getMaterialCode("component5", "lowerDetail.material.cloth", TO, required = True)
-    FILTER["CoatCodes"] = FRB.ChannelMapFilter.codeMap([PLAIN if material == COAT_CLOTH else material for material in range(16)])
+    COAT_MATERIALS = [PLAIN if material == COAT_CLOTH else material for material in range(16)]
+    FILTER["CoatCodes"] = FRB.ChannelMapFilter.codeMap(COAT_MATERIALS)
+
+    def besides(component, role, other):
+        """what gives, for a file of 'role', the file of role 'other' drawn beside it: the mod's (its own or a linked .ini's) under
+        the same condition, else her game texture the fix fetches; empty where neither is there"""
+        fileKey = lambda path: os.path.normcase(os.path.abspath(path))
+        inFolder = lambda rel: os.path.join(iniFile.folder, rel)
+        pathOf = lambda ro, value: inFolder(found["linkedFiles"][(component, ro)]) if value == REF_NAME[ro] and (component, ro) in found["linkedFiles"] else iniFile.resourcePath(value)
+        gameFile = lambda ro: inFolder(FRB.DownloadTools.fixedFileName(SOURCE, ro[:1].upper() + ro[1:], FRB.FileExt.DDS)) if ro in HASH else ""
+
+        def beside(condition):
+            held = [row for row in found["bindings"].get((component, other), []) if C.anyUnder([row], condition, z3)]
+            return (pathOf(other, C.valueUnder(held, "", condition, z3)) or "") if held else gameFile(other)
+        files = {}
+        for row in found["bindings"].get((component, role), []):
+            file = pathOf(role, row.value)
+            if file is not None:
+                files.setdefault(fileKey(file), beside(row.condition))
+        if gameFile(role):
+            files.setdefault(fileKey(gameFile(role)), beside(None))
+        return lambda file: files.get(fileKey(file), "")
+
+    def metalness(component, mask, codes, slot, onTarget, renumber):
+        """a mask's metalness (green): each texel gets what her shader adds to it for its material, less what the target's adds for
+        the material's new number"""
+        filter = FRB.GuidedScaleFilter.byMaterial([(0, (S.getMaterialCode(component, f"{codes}.metalness.{material}", FROM) or 0)
+                                                    - (T.getMaterialCode(slot, f"{onTarget}.metalness.{renumber[material]}", TO) or 0), 0, 0) for material in range(16)])
+        codesOf = besides(component, mask, codes)
+
+        def edit(tex):
+            filter.guide = codesOf(tex.src)
+            filter.transform(tex)
+        return edit
+    # (Mornye's coat shader adds a metalness of its own by material; the skin's adds none)
+    FILTER["CoatMetalness"] = metalness("component5", "coatMask", "coatDetail", "component5", "lowerDetail", COAT_MATERIALS)
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
     EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
                           **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}

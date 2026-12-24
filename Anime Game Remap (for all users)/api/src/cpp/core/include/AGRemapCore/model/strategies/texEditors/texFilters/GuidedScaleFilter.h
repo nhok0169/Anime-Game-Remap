@@ -87,6 +87,19 @@ namespace AGRemapCore {
             bool linear = false;
 
             void transform(TextureFile &texFile) override;
+
+            /**
+             * @brief
+             @rst
+             A filter whose guide is a WuWa material code map (:cpp:func:`ChannelMapFilter::codeMap`): each texel gets the amount
+             of its material, the map's second one where the texel's own alpha says so and the map has one
+             @endrst
+             *
+             * @param amounts The RGBA amount of each of the 16 material numbers, in 255ths
+             *
+             * @return The filter, its guide still empty
+             */
+            static GuidedScaleFilter byMaterial(const std::vector<std::array<double, 4>>& amounts);
     };
 }
 

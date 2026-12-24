@@ -298,6 +298,51 @@ namespace AGRemapCore {
     }
 
 
+    std::function<std::string(const std::string&)> WWMIList::FixerRun::besides(const std::string& component, const std::string& role, const std::string& other) const {
+        const auto& bindings = found<Bindings>("bindings");
+        const auto& linked = found<LinkedFiles>("linkedFiles");
+        const auto pathOf = [this, &linked, &component](const std::string& ro, const std::string& value) -> std::optional<std::string> {
+            const auto ref = names->refName.find(ro);
+            const auto rel = linked.find({component, ro});
+            if (ref != names->refName.end() && ref->second == value && rel != linked.end()) {
+                return FileService::absPathOfRelPath(rel->second, iniFile->getFolder());
+            }
+            return iniFile->resourcePath(value);
+        };
+        const auto rowsOf = [&bindings, &component](const std::string& ro) {
+            const auto rows = bindings.find({component, ro});
+            return rows == bindings.end() ? Rows{} : rows->second;
+        };
+        const auto gameFile = [this](const std::string& ro) {
+            return hash.count(ro) == 0 ? std::string() : FileService::absPathOfRelPath(DownloadTools::fixedFileName(names->source, upperFirst(ro), FileExt::DDS), iniFile->getFolder());
+        };
+
+        const Rows others = rowsOf(other);
+        const auto beside = [&](const std::optional<Z3Predicate>& condition) {
+            Rows held;
+            for (const Row& row : others) {
+                if (GraphCollect<>::anyUnder({row}, condition, z3)) {
+                    held.push_back(row);
+                }
+            }
+            return held.empty() ? gameFile(other) : pathOf(other, GraphCollect<>::valueUnder(held, "", condition, z3)).value_or("");
+        };
+        std::map<std::string, std::string> files;
+        for (const Row& row : rowsOf(role)) {
+            if (const std::optional<std::string> file = pathOf(role, row.value)) {
+                files.emplace(FileService::pathKey(*file), beside(row.condition));
+            }
+        }
+        if (const std::string game = gameFile(role); !game.empty()) {
+            files.emplace(FileService::pathKey(game), beside(std::nullopt));
+        }
+        return [files](const std::string& file) {
+            const auto it = files.find(FileService::pathKey(file));
+            return it == files.end() ? std::string() : it->second;
+        };
+    }
+
+
     // ======================================================================================================== the parser
 
     IniParseBuilder::Factory WWMIList::parser(Table table, Own own) {

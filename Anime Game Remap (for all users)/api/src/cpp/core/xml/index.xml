@@ -1874,6 +1874,7 @@
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a091956c0f569fbb9146ac497e849ef65" kind="variable"><name>moreRemaps</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a8cb4c5f3724a10c99a1b5656f9a52cec" kind="function"><name>found</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1a2afdeb938b60601a76a3a055269fd404" kind="function"><name>afterSharedList</name></member>
+    <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1af10ee4b5383b295dec66de165f7b5ced" kind="function"><name>besides</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1ab33692f2c6a0c0a1964b77acd78f673e" kind="function"><name>named</name></member>
     <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run_1aa6afddc0b938697a5ad57e4e4b18139b" kind="function"><name>keep</name></member>
   </compound>
@@ -3055,6 +3056,7 @@
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb" kind="function"><name>setGuide</name></member>
     <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a47006b831e6c538314a32e9debfc64a5" kind="function"><name>transform</name></member>
     <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" kind="function"><name>operator()</name></member>
+    <member refid="class_a_g_remap_core_1_1_guided_scale_filter_1a36d89997b7796c84eefa09a905967130" kind="function"><name>byMaterial</name></member>
   </compound>
   <compound refid="class_a_g_remap_core_1_1_hash128" kind="class"><name>AGRemapCore::Hash128</name>
     <member refid="class_a_g_remap_core_1_1_hash128_1a9efe7ed3839e773dc4715131ef1ec236" kind="function"><name>Hash128</name></member>
@@ -5740,6 +5742,7 @@
   <compound refid="class_a_g_remap_core_1_1_mornye_list" kind="class"><name>AGRemapCore::MornyeList</name>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a7d3db3b77805aa91b24e93ddce92a1ed" kind="function"><name>table</name></member>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a47b6afa33f176d46cb391dfef2b2ec0d" kind="function"><name>faceMaskRepack</name></member>
+    <member refid="class_a_g_remap_core_1_1_mornye_list_1aecd962d6e4c8f97b9f99af0ac7a648dc" kind="function"><name>metalness</name></member>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a684668ee99bf2a07ce55ec162c946b1d" kind="function"><name>parser</name></member>
     <member refid="class_a_g_remap_core_1_1_mornye_list_1a59d9ca1bde9fee1169ddb9d86a8c76c3" kind="function"><name>fixer</name></member>
   </compound>

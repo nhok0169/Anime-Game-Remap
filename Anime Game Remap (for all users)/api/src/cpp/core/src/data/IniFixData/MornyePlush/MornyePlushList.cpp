@@ -39,18 +39,24 @@ namespace AGRemapCore {
         using K = IniKeywords;
         using Files = std::unordered_map<std::string, FileAddCreate<>::File>;
 
-        // the code map of her coat: a cloth texel is Mornye's plain cloth; the rest keep their number
-        std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
-            const auto code = [&fix](const std::string& part) {
-                return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material" + part, fix.from); };
-            const long long cloth = code(".cloth");
+        // a coat material's number on Mornye, from its number on her: her cloth is Mornye's plain cloth. Every other number stays
+        std::function<long long(long long)> coatMaterials(const L::FixerRun& fix) {
+            const long long cloth = fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material.cloth", fix.from);
             const long long plain = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "lowerDetail.material.cloth", fix.to);
+            return [=](long long material) { return material == cloth ? plain : material; };
+        }
+
+        std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
+            const auto renumber = coatMaterials(fix);
             std::vector<std::uint8_t> table;
             for (long long material = 0; material < 16; ++material) {
-                table.push_back(static_cast<std::uint8_t>(material == cloth ? plain : material));
+                table.push_back(static_cast<std::uint8_t>(renumber(material)));
             }
-            ChannelMapFilter filter = ChannelMapFilter::codeMap(std::move(table));
-            return [filter](TextureFile& tex) mutable { filter.transform(tex); };
+            return [filter = ChannelMapFilter::codeMap(std::move(table))](TextureFile& tex) mutable { filter.transform(tex); };
+        }
+
+        std::function<void(TextureFile&)> coatMetalness(const L::FixerRun& fix) {
+            return MornyeList::metalness(fix, "component5", "coatMask", "coatDetail", "component5", "lowerDetail", coatMaterials(fix));
         }
 
         // the value of the fourth UV set the cut outlines read, which nothing else that draws those parts does
@@ -160,7 +166,8 @@ namespace AGRemapCore {
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
         t.texEdits = {{"faceMask", {"FaceMaskRepack", MornyeList::faceMaskRepack}},
-                      {"coatDetail", {"CoatCodes", coatCodes}}};
+                      {"coatDetail", {"CoatCodes", coatCodes}},
+                      {"coatMask", {"CoatMetalness", coatMetalness}}};
         t.shapeKeysReordered = true;
         // the influences a vertex Mornye's draws read (both write 8) -- no table yet
         t.influences = 8;

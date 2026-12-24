@@ -13703,6 +13703,22 @@ class GuidedScaleFilter(CppBaseTexFilter):
         **Default**: empty
         
     """
+    @staticmethod
+    def byMaterial(amounts: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]]) -> GuidedScaleFilter:
+        """
+        A filter whose guide is a WuWa material code map (:meth:`ChannelMapFilter.codeMap`): each texel gets the amount of its
+        material, the map's second one where the texel's own alpha says so and the map has one
+        
+        Parameters
+        ----------
+        amounts: List[Tuple[:class:`float`, :class:`float`, :class:`float`, :class:`float`]]
+            The RGBA amount of each of the 16 material numbers, in 255ths
+        
+        Returns
+        -------
+        :class:`GuidedScaleFilter`
+            The filter, its guide still empty
+        """
     def __init__(self, guide: str = '', channel: typing.SupportsInt | typing.SupportsIndex = 0, factors: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(3)"]] = [], read: ChannelMapFilter.Read = ..., linear: bool = False, offsets: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]] = [], opaqueOffsets: collections.abc.Sequence[typing.Annotated[collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], "FixedSize(4)"]] = []) -> None:
         ...
     def transform(self, texFile: typing.Any) -> None:
@@ -22020,7 +22036,8 @@ class MaterialCodes(ModMappedAssets):
     The ``component`` is the draw slot (``component6``) and the ``type`` names a code map role and what of it:
     ``<role>.<field>`` -- the bits a field of the code occupies (``propsDetail.flags.film``: ``0x10``;
     ``propsDetail.material``: ``0x0f``); ``<role>.<field>.<name>`` -- one code of a field (``pouchDetail.material.plain``:
-    ``15``). Values are numbers, decimal or ``0x`` hex -- see :meth:`ModType.getMaterialCode` :raw-html:`<br />` :raw-html:`<br />`
+    ``15``); ``<role>.metalness.<material>`` -- what the part's shader adds to the mask's metalness for a material number, signed, in
+    255ths (no row: nothing). Values are numbers, decimal or ``0x`` hex -- see :meth:`ModType.getMaterialCode` :raw-html:`<br />` :raw-html:`<br />`
     
     A game update that renumbers a character's materials is new rows at the new version, not an edit to a filter
     
@@ -38709,6 +38726,17 @@ class WWMIList:
         """
         What a step of the fixer list is built from: the run and its two characters
         """
+        def besides(self, component: str, role: str, other: str) -> ...:
+            """
+            For an edit of role 'role' of component 'component' that reads another of its textures: what gives, for the file being edited,
+            the file of role 'other' drawn beside it -- the mod's (its own or a linked .ini's) under the same condition, else her game texture
+            the fix fetches; empty where neither is there. A file drawn beside several takes the first
+            
+            Returns
+            -------
+            Callable[[:class:`str`], :class:`str`]
+                The file beside a file
+            """
         @property
         def fromVersion(self) -> FixRaidenBoss2.core.Version | None:
             """

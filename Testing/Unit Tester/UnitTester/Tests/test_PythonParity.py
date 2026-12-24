@@ -394,7 +394,7 @@ class PythonParityTest(unittest.TestCase):
 
     def test_wwmiListTable_textureEdits_readAndReplaced(self):
         table = FRB.MornyePlushList.table()
-        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "FaceMaskRepack"), ("coatDetail", "CoatCodes")])
+        self.assertEqual([(role, edit.name) for role, edit in table.texEdits], [("faceMask", "FaceMaskRepack"), ("coatDetail", "CoatCodes"), ("coatMask", "CoatMetalness")])
         self.assertTrue(table.shapeKeysReordered)
 
         table.texEdits = [("faceMask", FRB.WWMIList.TexEdit("Blue", lambda run: lambda texture: None))]

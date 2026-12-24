@@ -35,7 +35,8 @@ namespace AGRemapCore {
      The ``component`` is the draw slot (``component6``) and the ``type`` names a code map role and what of it:
      ``<role>.<field>`` -- the bits a field of the code occupies (``propsDetail.flags.film``: ``0x10``;
      ``propsDetail.material``: ``0x0f``); ``<role>.<field>.<name>`` -- one code of a field (``pouchDetail.material.plain``:
-     ``15``). Values are numbers, decimal or ``0x`` hex -- see :cpp:func:`ModType::getMaterialCode` :raw-html:`<br />` :raw-html:`<br />`
+     ``15``); ``<role>.metalness.<material>`` -- what the part's shader adds to the mask's metalness for a material number, signed, in
+     255ths (no row: nothing). Values are numbers, decimal or ``0x`` hex -- see :cpp:func:`ModType::getMaterialCode` :raw-html:`<br />` :raw-html:`<br />`
 
      A game update that renumbers a character's materials is new rows at the new version, not an edit to a filter
      @endrst

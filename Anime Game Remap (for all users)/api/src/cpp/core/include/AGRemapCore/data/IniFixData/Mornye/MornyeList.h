@@ -16,6 +16,7 @@
 
 #include "AGRemapCore/data/IniFixData/WWMIList.h"
 #include <functional>
+#include <string>
 
 
 namespace AGRemapCore {
@@ -42,6 +43,21 @@ namespace AGRemapCore {
              * @return The filter
              */
             static std::function<void(TextureFile&)> faceMaskRepack(const WWMIList::FixerRun& run);
+
+            /**
+             * @brief A filter for a mask of the pair's body shaders (green is metalness): each texel gets what the source's shader
+             * adds to it for its material (``<codes>.metalness.<material>``), less what the target's adds for the material's new number
+             * @param run The fix's run
+             * @param component The source's component
+             * @param mask The mask's role
+             * @param codes The role of the code map drawn beside it
+             * @param slot The target's slot it goes to
+             * @param onTarget The role of the code map there
+             * @param renumber A material's number on the target, from its number on the source
+             * @return The filter
+             */
+            static std::function<void(TextureFile&)> metalness(const WWMIList::FixerRun& run, const std::string& component, const std::string& mask, const std::string& codes,
+                                                               const std::string& slot, const std::string& onTarget, const std::function<long long(long long)>& renumber);
 
             /**
              * @brief Her parser: the shared list over her table

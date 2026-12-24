@@ -7841,7 +7841,10 @@ belly, painted as material 3, came out glossy white on the skin.
   `<role>.metalness.<number>` rows of `MaterialCodes`, in 255ths.
 * **The fix adds the difference** to the mask, texel by texel, with the code map as the guide: `GuidedScaleFilter`'s `offsets`
   (and `opaqueOffsets` for texels whose own alpha picks the map's second material). The mask and the code map must be the
-  ones bound under the same condition of the mod.
+  ones drawn together: `WWMIList::FixerRun::besides` gives the file of one role drawn beside a file of another, and **answers with
+  her game texture where the mod ships none**. The first version read only the mod's own rows, and most of the test mods' coats
+  (they carry no code map of their own) silently got no edit while every check passed.
+* **Do it in both directions.** The reverse subtracts the same amounts.
 * **Test it live before building it.** Edit the staged mask, reload, compare. The roughness amounts made no visible difference
   there, so they are not applied.
 * **Find the texel first.** Two wrong leads came from guessing which component drew the belly; its triangles' UVs said it in one

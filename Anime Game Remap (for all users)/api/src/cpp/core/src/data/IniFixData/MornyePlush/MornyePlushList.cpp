@@ -39,16 +39,16 @@ namespace AGRemapCore {
         using K = IniKeywords;
         using Files = std::unordered_map<std::string, FileAddCreate<>::File>;
 
-        // the code map of her coat: a cloth texel, or one of a material she has not, is Mornye's plain cloth; the rest keep their number
+        // the code map of her coat: a cloth texel is Mornye's plain cloth; the rest keep their number
         std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
             const auto code = [&fix](const std::string& part) {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material" + part, fix.from); };
-            const long long bits = code(""), cloth = code(".cloth"), last = code(".last");
+            const long long bits = code(""), cloth = code(".cloth");
             const long long plain = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "lowerDetail.material.cloth", fix.to);
             std::vector<std::uint8_t> table;
             for (long long v = 0; v < 256; ++v) {
                 const long long material = v & bits;
-                table.push_back(static_cast<std::uint8_t>(material == cloth || material > last ? plain : material));
+                table.push_back(static_cast<std::uint8_t>(material == cloth ? plain : material));
             }
             ChannelMapFilter filter = ChannelMapFilter::codeMap(std::move(table));
             return [filter](TextureFile& tex) mutable { filter.transform(tex); };

@@ -46,19 +46,20 @@ namespace AGRemapCore {
         }
 
         // her upper body's code map, on the skin's cloth:
-        //   - a cloth texel (her cloth is the skin's fur), or one of a material she has not
+        //   - a cloth texel (her cloth is the skin's fur)
         //   - every texel of a map with no material but skin: its author marked nothing, and the skin's shader warms cloth of its
         //     skin code. Any other map keeps its skin: as cloth, skin shines where the mod's normal map is smooth
-        // the codes between her cloth and her metal keep their number; no flags, which mean other effects on the skin
+        // every other material keeps its number: one neither character has gets no highlight from either shader, so it stays matte.
+        // No flags, which mean other effects on the skin
         std::function<void(TextureFile&)> upperCodes(const L::FixerRun& fix) {
             const auto code = [&fix](const std::string& part) {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material" + part, fix.from); };
-            const long long bits = code(""), skin = code(".skin"), cloth = code(".cloth"), metal = code(".metal");
+            const long long bits = code(""), skin = code(".skin"), cloth = code(".cloth");
             const long long targetCloth = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component3", "upperDetail.material.cloth", fix.to);
             const auto unmarked = codeMap([=](long long) { return targetCloth; });
             const auto marked = codeMap([=](long long v) {
                 const long long material = v & bits;
-                return material == cloth || material > metal ? targetCloth : material;
+                return material == cloth ? targetCloth : material;
             });
             return [=](TextureFile& tex) {
                 const std::vector<std::uint8_t> codes = tex.shaderChannel(0);
@@ -66,7 +67,8 @@ namespace AGRemapCore {
             };
         }
 
-        // her coat's: whatever is not metal is the skin's cloth (her plain cloth is the skin's leather); her metals keep their number, no flags
+        // her coat's: her cloths are the skin's cloth (her plain cloth is the skin's leather); her metals, and a number neither
+        // character has, keep theirs; no flags
         std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
             const auto code = [&fix](const std::string& part) {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "lowerDetail.material" + part, fix.from); };
@@ -74,7 +76,7 @@ namespace AGRemapCore {
             const long long cloth = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material.cloth", fix.to);
             return codeMap([=](long long v) {
                 const long long material = v & bits;
-                return material == metal || material == darkMetal ? material : cloth;
+                return material == metal || material >= darkMetal ? material : cloth;
             });
         }
 

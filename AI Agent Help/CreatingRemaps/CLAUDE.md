@@ -7764,8 +7764,10 @@ materials differently: Mornye's 1 is cloth, Plush Dream's 1 is FUR, which her sh
   material of each by eye. It takes minutes, and it is done for EVERY slot with a code map, not only the one reported.
 * The numbering belongs to the SLOT, not the character: 0 is skin on both upper bodies and plain cloth on both coats.
 * The fix is one `ChannelMapFilter::codeMap` (read from red, written to all three colours), its numbers `MaterialCodes` rows (`<role>.material`, a mask, and
-  `<role>.material.<name>`). Drop the flags, which mean other effects on the target, and send a number the source does not
-  use to plain cloth.
+  `<role>.material.<name>`). Drop the flags, which mean other effects on the target.
+* **Leave a number NEITHER character has as it is.** The shader takes each material's highlight strength from a small table (codes 0
+  to 4), and a number past it gets none. Mornye12's white dress is material 11, matte on her; sent to the skin's cloth it came
+  out as satin.
 * **A map with no material but skin says nothing about skin.** Mornye5's and Mornye14's are 0 everywhere, skin's number, so they would
   shade the whole outfit as skin: such a map becomes all cloth, and any other map keeps its
   0. Sending 0 to cloth always, the first version, made Mornye12's bare skin glossy.

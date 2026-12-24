@@ -2281,6 +2281,15 @@ the API fix on all the mods"): testing the compiled fix on every mod in game IS 
    again by the next epoch, which then checks nothing new. An item is either fixed, or -- only after every option
    is exhausted -- a LIMITATION, and a limitation goes in two places: the next epoch's brief (so the game agent
    knows it and stops re-flagging it) and that remap's row in `Docs/src/remapGrading.rst` (so users see it).
+   **Keep the flagged items in one list, and do not start the next epoch or report the pair done while a row is
+   empty** (2026-12-23). "Otherwise, you just wasted an epoch" (the maintainer). One row per item: epoch, mod, view,
+   what was seen, then exactly one outcome: FIXED (commit, and the re-shot pair on the final build), NOT THE REMAP'S
+   (the original showing the same), or LIMITATION (what was tried and measured, and its `remapGrading.rst` row).
+   "Slightly different", "proposal for the maintainer" and "glance at it later" are not outcomes. Carry the list
+   through every context summary: small items are what a summary loses. On Jinhsi <-> JinhsiBlossom this rule was
+   already written here and still missed. Reverse epoch 6 of 10 found a missing thigh ring and a shattered dress; both
+   were fixed, then only spot-checked by the agent that fixed them, and the pair was reported done. Four epochs were
+   unused, and a dark point at a cuff, a red speck at the hip and tighter skirt slits were never settled.
    **Set toggle state deterministically**, never by key presses: an original and its `Restored` copy keep
    separate persisted variables, and pressing the same keys on both left them in different states (Lynae14's
    "topless original vs white top on the remap" was that, not a fault). Rewrite each `global persist $x` to the

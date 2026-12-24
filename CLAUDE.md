@@ -124,6 +124,13 @@ with new bugs in every round; do not start an 11th. **Spend the budget on MECHAN
 magnitude yourself between epochs (prototype options, a few variants, `Tools/Misc/Diagnostics/cardSeries.py`), and
 make the game agent report the same NUMBERS every epoch -- its eye called a cape slit fixed that its own metric next
 epoch measured at twice his. See Creating Remaps' "RUNNING THE EPOCHS: what twenty on Aether taught".
+**USE EVERY EPOCH TO THE FULLEST: FIX EVERY BUG THE GAME AGENT FLAGGED, OR THE EPOCH WAS WASTED (the maintainer,
+2026-12-23).** Before the next epoch, and before you stop, every flagged item, small ones too, is fixed and re-shot, or
+shown not to be the remap's, or, with every option exhausted, a measured limitation. Never "left for the maintainer to
+decide" or "glance at later". Do not stop while epochs are left and the last one found something: its fixes need a
+whole new epoch by a game agent, not your own spot checks. Jinhsi <-> JinhsiBlossom was reported done with four reverse
+epochs unused, three flagged spots unsettled and no toggle pressed. Keep the flagged-item list in Creating Remaps'
+"THE IN-GAME AUDIT", step 4.
 **"CLEAN" MEANS THE EPOCH FOUND NOTHING -- AND A REMAP ADDS NO SHADER OR TEXTURE IT CAN DO WITHOUT (2026-10-17).**
 Filing an epoch's findings as limitations afterwards does not make that epoch clean; say which limitations are
 MEASURED to be out of reach and which only "cause not found", and hand the second kind over as open. Before starting

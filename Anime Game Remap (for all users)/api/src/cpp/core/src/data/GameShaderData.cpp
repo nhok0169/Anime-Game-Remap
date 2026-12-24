@@ -22,6 +22,8 @@
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomHairShader38.h"
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBangsShader38.h"
 #include "AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBangs2Shader38.h"
+#include "AGRemapCore/data/IniFixData/Mornye/MornyeLowerShader40.h"
+#include "AGRemapCore/data/IniFixData/Mornye/MornyeUpperShader40.h"
 #include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushLowerShader40.h"
 #include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushOutlineShader40.h"
 #include "AGRemapCore/data/IniFixData/MornyePlush/MornyePlushUpperShader40.h"
@@ -215,6 +217,10 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphSheer.ps-cb5"}, constantsOf(changliNymphSheerShader(), "ps-cb5")},
         // 4.0: the same shaders where 4.0 keeps what they read (their constants are the rows above, which serve 4.0 too).
         // Each reads its textures at the registers TextureRegisters gives its pass at 4.0
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "MornyeUpper"}, mornyeUpperShader40().ps},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "MornyeUpper.ps-cb4"}, constantsOf(mornyeUpperShader40(), "ps-cb4")},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "MornyeLower"}, mornyeLowerShader40().ps},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "MornyeLower.ps-cb4"}, constantsOf(mornyeLowerShader40(), "ps-cb4")},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushUpper"}, mornyePlushUpperShader40().ps},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushUpper.ps-cb4"}, constantsOf(mornyePlushUpperShader40(), "ps-cb4")},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushLower"}, mornyePlushLowerShader40().ps},

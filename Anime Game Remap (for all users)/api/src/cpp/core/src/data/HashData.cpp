@@ -2677,6 +2677,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getHashData
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "lowerDiffuse"}, "ad78bb96"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "lowerGlow"}, "1c8c931e"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "lowerFacets"}, "27216df6"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "sheerNoise"}, "308e6e5e"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "eyeIris"}, "c3b2fd1a"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "eyeMask"}, "20bb1b79"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "eyeShape"}, "a506a70d"},

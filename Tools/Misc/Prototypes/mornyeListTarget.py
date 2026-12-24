@@ -8,7 +8,8 @@
 #
 # The skin's merged skeleton is past 256 bones, so her merged skeleton is remapped once a frame and the blend goes through a
 # blend remap. Her veil goes through the skin's see-through stockings slot, and her accessories through its boots and gloves slot.
-# The two characters number their shape keys 16 slots apart and pack the face mask differently.
+# The two characters number their shape keys 16 slots apart and pack the face mask differently. Her body and her coat are drawn with
+# her own shaders (`<pass>.gameShader`): the skin's reflect every material in grey, where hers reflect cloth in colour.
 #
 #   py -3 mornyeListTarget.py <mod folder> [--fromVersion X] [--version Y] [--download normal]
 #
@@ -18,6 +19,7 @@ import operator
 import os
 import posixpath
 import re
+import struct
 
 import FixRaidenBoss2 as FRB
 
@@ -48,7 +50,7 @@ MAIN = {"component0": [(role, role) for role in ("bangsMask", "bangsDiffuse", "b
         "component4": [("veilNormal", "stockingNormal"), ("veilMask", "stockingMask"), ("veilDiffuse", "stockingDiffuse"), ("matcap", "matcap"),
                        ("NoSnow", "stockingSnow")],
         "component5": [("lowerNormal", "coatNormal"), ("lowerMask", "coatMask"), ("lowerDetail", "coatDetail"), ("lowerDiffuse", "coatDiffuse"),
-                       ("matcap", "matcap"), ("NoGlow", "coatGlow"), ("ramp", "ramp")],
+                       ("matcap", "matcap"), ("lowerGlow", "coatGlow"), ("ramp", "ramp")],
         "component6": [(role, role) for role in ("eyeIris", "eyeMask", "eyeDiffuse")],
         "component7": [("propsNormal", "lowerNormal"), ("propsMask", "lowerMask"), ("propsDetail", "lowerDetail"), ("propsDiffuse", "lowerDiffuse"),
                        ("matcap", "matcap")]}     # the boots' own shade ramp stays
@@ -65,23 +67,22 @@ OTHER = {"component0": {"other": [("bangsDiffuse", "bangsDiffuse")]},
          "component6": {"other": [("eyeHighlight", "eyeHighlight")]},
          "component7": {"other": [("propsDiffuse", "lowerDiffuse")]}}
 
+# her roles the skin's slot has no register for, bound at her own register for a draw with her own shader on the slot's main
+# passes ("Overlay")
+OVERLAY = {"component3": ["upperGlow", "upperLines"], "component5": ["lowerFacets", "sheerNoise"]}
+
 # the textures the fix makes: role -> (width, height, the skin's slot, its colour): no snow on her veil, whose UVs
-# are not the stockings'; no glow on her coat, whose glow map her own shader lights only in a state of hers and the skin's always
-CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none"), "NoGlow": (16, 16, "component5", "coatGlow.none")}
+# are not the stockings'
+CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none")}
 
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both skins
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
 
 # the texture edits: (her role, the edit's name, which its file carries -- one file of a mod can play two roles that are edited
-# differently --, the one component whose binding it edits, or ""). Her face mask is packed the skin's way; her upper body's code map is numbered the skin's way (her cloth is the skin's
-# fur), and so is her coat's (her plain cloth is the skin's leather) and her accessories'; the metalness and roughness her body shaders add by material go into her
-# masks and normal maps, and the glow her coat's adds into its diffuse; the row of her shade ramp the skin's shaders read is made what shades cloth as hers do; her diffuses' alpha is capped, since past her normal band it
-# glows on the skin, where Mornye's own shaders glow only where her glow map says so -- but not on its coat, and her veil's alpha means the same on
-# both
-EDITS = [("faceMask", "FaceMaskRepack", ""), ("upperDetail", "MaterialCodes", ""), ("lowerDetail", "CoatCodes", ""), ("propsDetail", "PropsCodes", ""),
-         ("upperMask", "UpperMetalness", ""), ("lowerMask", "CoatMetalness", ""), ("lowerDiffuse", "CoatGlow", ""),
-         ("upperNormal", "UpperRoughness", ""), ("lowerNormal", "CoatRoughness", ""),
-         ("upperDiffuse", "AlphaClamp", ""), ("propsDiffuse", "AlphaClamp", ""), ("ramp", "UpperRamp", "component3"), ("ramp", "CoatRamp", "component5")]
+# differently --, the one component whose binding it edits, or ""). Her face mask is packed the skin's way; the code map of her
+# accessories is numbered the skin's way, and their diffuse's alpha is capped, since past her normal band it glows on the skin's
+# boots, where her own shader glows only where her glow map says so. (Her veil's alpha means the same on both)
+EDITS = [("faceMask", "FaceMaskRepack", ""), ("propsDetail", "PropsCodes", ""), ("propsDiffuse", "AlphaClamp", "")]
 ALPHA_MAX = 111     # the top of the band both characters' body diffuses fill -- NO TABLE YET
 
 # the influences a vertex the skin's draws read (both write 8) -- NO TABLE YET; the blend remap's stride is two bytes each
@@ -100,9 +101,11 @@ TARGET_OBJS = list(dict.fromkeys(TARGET_OBJ.values()))
 HASH_ONLY = [("", "boneData"), ("", "shapekeyOffsets"), ("", "shapekeyScale")]
 
 # each list line: (component, list kind -- "" the main pass, "game" the main pass's draws before the mod's section binds,
-# else the other pass's name --, the target slot's name for the register, the mod's role)
+# "Overlay" a draw with her own shader, else the other pass's name --, the slot's name for the register -- the target slot's,
+# her own component's for an overlay --, the mod's role)
 LINES = ([(c, kind, (SLOTS[c], layoutRole), role) for c, pairs in MAIN.items() for kind in ("", "game") for role, layoutRole in pairs]
-         + [(c, kind, (SLOTS[c], layoutRole + "@" + kind), role) for c, passes in OTHER.items() for kind, pairs in passes.items() for role, layoutRole in pairs])
+         + [(c, kind, (SLOTS[c], layoutRole + "@" + kind), role) for c, passes in OTHER.items() for kind, pairs in passes.items() for role, layoutRole in pairs]
+         + [(c, "Overlay", (c, role), role) for c, roles in OVERLAY.items() for role in roles])
 ROLES = list(dict.fromkeys((c, role) for c, _, _, role in LINES if role not in CREATED))
 ROLE_NAMES = list(dict.fromkeys(role for _, role in ROLES))
 LISTS = list(dict.fromkeys((c, kind) for c, kind, _, _ in LINES))
@@ -132,8 +135,8 @@ def makeParser(iniFile, modTypeId):
     FROM, TO = iniFile.fromVersion, iniFile.toVersion       # the run's; none given: each table's newest row
     # the tables at the run's versions: each list line's register; which of her roles are masks (a flat one is refused); her
     # skeleton's numberings; her game textures' thumbprints
-    AT = [(c, kind, T.getTextureRegister(slot, layoutRole, TO, required = True), role)
-          for c, kind, (slot, layoutRole), role in LINES]
+    AT = [(c, kind, S.getTextureRegister(slot, layoutRole, FROM, required = True) if kind == "Overlay" else T.getTextureRegister(slot, layoutRole, TO, required = True), role)
+          for c, kind, (slot, layoutRole), role in LINES if kind != "Overlay" or S.getTextureRegister(slot, layoutRole, FROM) is not None]
     MASKS = {role for c, role in ROLES if S.getTextureKind(c, role, FROM) == "Mask"}
     NUMBERINGS = S.getSkeletonNumberings(FROM)
 
@@ -320,6 +323,13 @@ def makeFixer(parser, toModName, modTypeId):
     z3 = iniFile.z3Ctx
     FROM, TO = iniFile.fromVersion, iniFile.toVersion       # the run's; none given: each table's newest row
     found = parser.parseData.variables()          # what the parser decided (the fixer files its own decisions here too)
+    # her passes drawn with her own game shader (`<pass>.gameShader`); the names of the list each of such a component's draws
+    # runs and of the CustomShader per pass
+    gameShader = lambda c, p: S.getDrawPass(c, p + ".gameShader", FROM)
+    OWN_PASSES = {c: passes for c in sorted(SLOTS) for passes in [[p for kind in ("main", "other") for p in S.getDrawPassNames(c, kind, FROM) if gameShader(c, p)]] if passes}
+    drawId = lambda value: re.sub("[^A-Za-z0-9_]+", " ", value.replace("-", "m")).strip().replace(" ", "_")      # spelled as a section name can be
+    ownList = lambda c, value: K.CommandList + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + "_" + drawId(value), TARGET)
+    ownShader = lambda c, p, value: K.CustomShader + N.getRemapFixName("OwnShader" + c[0].upper() + c[1:] + p[0].upper() + p[1:] + "_" + drawId(value), TARGET)
     # the tables at the run's versions: the skin's slots; her vertex group row onto the skin's at the mod's numbering (the
     # blend remap's) and at her newest (the blend's)
     TARGET_SLOTS = [FRB.WWMINames.SlotPrefix + str(n) for n in range(T.getComponentCount(FRB.WWMINames.SlotPrefix, TO))]
@@ -366,12 +376,29 @@ def makeFixer(parser, toModName, modTypeId):
     # each register the mod's own lines bind, onto the skin's register of its role on the slot's main pass (none: dropped)
     MOVE = {c: {reg: to for reg, role in found["sourceRegs"][c].items() if reg.lower().startswith(K.TexRegPrefix)
                 for to in [next((r for c2, kind, r, ro in found["lines"] if (c2, kind, ro) == (c, "", role)), None)] if to is not None} for c in SLOTS}
+    # her game shaders' code and constant buffers, files beside the mod's mesh; the registers a CustomShader assigns are saved
+    # before it runs and put back after; the resource a cycle of register moves goes through
+    OWN_BUFFERS = {game: S.getGameShaderBuffers(game, FROM) for game in sorted({gameShader(c, p) for c, passes in OWN_PASSES.items() for p in passes})}
+    shaderFile = lambda game: posixpath.join(MESH_FOLDER, N.getRemapElementName("", game, TARGET) + ".hlsl")
+    bufferName = lambda game, reg: K.Resource + N.getRemapFixName(game + N.getRegTag(reg), TARGET)
+    backupName = lambda reg: K.Resource + N.getRemapFixName("Own" + FRB.WWMINames.ShaderBackup + N.getRegTag(reg), TARGET)
+    OWN_MOVE = K.Resource + N.getRemapFixName("OwnShaderMove", TARGET)
     # the graphs the remap writes into every file, and those a game texture may be bound in
     FIX_GRAPHS = [(0, "", "fixSections"), (0, "", "skeleton"), (0, "", "blendRemap"), *FILE_GRAPHS, *[(0, "list" + kind, c) for c, kind in LISTS],
                   *[(0, "download", role) for role in HASH], *[(0, "created", role) for role in CREATED], *dict.fromkeys((0, "ref", role) for _, role in ROLES),
-                  *[(0, "", "texEdit" + role + component) for role, _, component in EDITS], (0, "", "shapeKeyFiles")]
+                  *([(0, "", "ownShader"), (0, "", "ownShaderBuffers")] if OWN_BUFFERS else []), *[(0, "", "texEdit" + role + component) for role, _, component in EDITS], (0, "", "shapeKeyFiles")]
     BOUND_GRAPHS = [*[(0, "list" + kind, c) for c, kind in LISTS], *[(0, "", c) for c in SLOTS]]
     UNDO = W.removedLines()
+
+    def ownGuard(slot, p):
+        """the guard of a target slot's pass: its vertex shaders' tags, and its pixel shader's tag where it has one (a pass the
+        slot does not have: all its main passes)"""
+        if not any(p in T.getDrawPassNames(slot, kind, TO) for kind in ("main", "other")):
+            return W.passGuard(T, slot, "main", TO)
+        tags = T.getDrawPassTags(slot, p, TO)
+        vs = " || ".join("vs == " + tag for tag in tags)
+        psTag = T.getDrawPass(slot, p + ".psTag", TO)
+        return vs if psTag is None else ("(" + vs + ")" if len(tags) > 1 else vs) + " && ps == " + psTag
 
     def psTags():
         """each target pass's pixel shader with a tag (`<pass>.psTag`), the first tag of a shader two passes share"""
@@ -384,6 +411,85 @@ def makeFixer(parser, toModName, modTypeId):
                         tags.setdefault(ps, tag)
         return tags
 
+    def ownMoves(c, slot, game):
+        """the moves into her layout, read at her shader's version: each register of her pass reading a role the target's lists
+        bound at another register takes it from there (the table's role on the target, else the role of her name), in an order
+        that reads every register before it is written (a cycle through the move resource)"""
+        at = S.gameShaders.versionOf(S.getGameShader(game, FROM, required = True), [SOURCE, "", game])
+        pending = []
+        for i in range(128):
+            reg = "ps-t" + str(i)
+            role = S.getTextureRole(c, reg, at)
+            if not role:
+                continue
+            layout = next((l for r, l in MAIN.get(c, []) if r == role), None)
+            onTarget = T.getTextureRegister(slot, layout, TO) if layout is not None else None
+            if onTarget is None:
+                onTarget = T.getTextureRegister(slot, role, TO)
+            if onTarget is not None and onTarget != reg:
+                pending.append([reg, onTarget])
+        moves = []
+        while pending:
+            free = next((m for m in pending if not any(other[1] == m[0] for other in pending)), None)
+            if free is None:
+                saved = pending[0][0]
+                moves.append((OWN_MOVE, K.Ref + " " + saved))
+                for m in pending:
+                    if m[1] == saved:
+                        m[1] = OWN_MOVE
+                continue
+            moves.append((free[0], K.Ref + " " + free[1]))
+            pending.remove(free)
+        return moves
+
+    OWN_DRAWN = {c: [] for c in OWN_PASSES}
+
+    def replaceDraw(c, value):
+        """the list a draw of hers becomes, noted for `ownSections` wherever the draw is written: a list the component's section
+        calls has draws too"""
+        if value.lower() == "auto":
+            return None
+        if ownList(c, value) not in [ownList(c, v) for v in OWN_DRAWN[c]]:
+            OWN_DRAWN[c].append(value)
+        return [(K.Run, ownList(c, value))]
+
+    def ownSections():
+        sections, moved = [], False
+        backups = FRB.CustomShaderBackups(backupName)
+        for c, passes in OWN_PASSES.items():
+            slot = SLOTS[c]
+            for value in OWN_DRAWN[c]:
+                text, shaders = FRB.SectionText(z3, ownList(c, value)), []
+                for i, p in enumerate(passes):
+                    shader, game = ownShader(c, p, value), gameShader(c, p)
+                    runs, lines, assigned = [(K.Run, shader)], [(K.Ps, shaderFile(game))], []
+                    for reg in OWN_BUFFERS[game]:
+                        lines.append((reg, bufferName(game, reg)))
+                        assigned.append((reg, ""))
+                    for move in ownMoves(c, slot, game) if p.startswith("main") else []:
+                        lines.append(move)
+                        if move[0] == OWN_MOVE:
+                            moved = True
+                        else:
+                            assigned.append((move[0], ""))
+                    if p.startswith("main") and c in OVERLAY:      # each bound at her register for the role
+                        lines.append((K.Run, LIST_NAME[(c, "Overlay")]))
+                        assigned += [(S.getTextureRegister(c, role, FROM, required = True), "") for role in OVERLAY[c]]
+                    if assigned:
+                        runs = backups.wrap(runs, assigned)
+                    cull = S.getDrawPass(c, p + ".cull", FROM)      # the faces her pass culls, where the slot's differ
+                    if cull is not None:
+                        lines += [(K.RasterizerStateMerge, "true"), (K.Cull, cull)]
+                    lines.append((K.DrawIndexed, value))
+                    (text.open if i == 0 else text.orElseIf)(ownGuard(slot, p))
+                    text.keys(runs)
+                    shaders.append(FRB.SectionText(z3, shader).keys(lines).build())
+                sections.append(text.orElse().key(K.DrawIndexed, value).close().build())
+                sections += shaders
+        if moved:
+            sections.append(FRB.SectionText(z3, OWN_MOVE).build())
+        return sections + [backups.section(reg) for reg in backups.registers()]
+
     # the skin's face shader reads which texels are skin off the mask's alpha, hers off its red: her mask repacked into the skin's
     SKIN, OTHER_SKIN = (T.getMaterialColour("component2", "faceMask." + part, TO, required = True) for part in ("skin", "cloth"))
     #   the channel her mask tells skin from cloth in: from nothing to full
@@ -392,114 +498,14 @@ def makeFixer(parser, toModName, modTypeId):
     FACE_MASK = FRB.ChannelMapFilter(data = True)
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
         FACE_MASK.setChannel(channel, MARKS, [round(other + (skin - other) * red / 255) for red in range(256)])
-    # her upper body's code map: her skin keeps its number; every other material is the skin's plain cloth, whose shade the ramp's edit
-    # makes hers. A map with no material but skin is all cloth: its author marked nothing, and the skin's shader warms cloth of its
-    # skin code
-    BARE = S.getMaterialCode("component3", "upperDetail.material.skin", FROM, required = True)
-    CLOTH = T.getMaterialCode("component3", "upperDetail.material.cloth", TO, required = True)
-    UPPER_MATERIALS = [material if material == BARE else CLOTH for material in range(16)]
-    MARKED = FRB.ChannelMapFilter.codeMap(UPPER_MATERIALS)
-    ALL_CLOTH = [CLOTH] * 16
-    UNMARKED = FRB.ChannelMapFilter.codeMap(ALL_CLOTH)
-    isUnmarked = lambda tex: all(code == BARE for code in set(tex.shaderChannel(0)))
-    CODES = lambda tex: (UNMARKED if isUnmarked(tex) else MARKED).transform(tex)
-    # her coat's: her cloths, every number below her metal, are the skin's (its 0 is leather). Every other number stays
-    COAT_METAL = S.getMaterialCode("component5", "lowerDetail.material.metal", FROM, required = True)
-    COAT_CLOTH = T.getMaterialCode("component5", "coatDetail.material.cloth", TO, required = True)
-    COAT_MATERIALS = [COAT_CLOTH if material < COAT_METAL else material for material in range(16)]
-    COAT_CODES = FRB.ChannelMapFilter.codeMap(COAT_MATERIALS)
-
-    def besides(component, role, other):
-        """what gives, for a file of 'role', the file of role 'other' drawn beside it: the mod's (its own or a linked .ini's) under
-        the same condition, else her game texture the fix fetches; empty where neither is there"""
-        fileKey = lambda path: os.path.normcase(os.path.abspath(path))
-        inFolder = lambda rel: os.path.join(iniFile.folder, rel)
-        pathOf = lambda ro, value: inFolder(found["linkedFiles"][(component, ro)]) if value == REF_NAME[ro] and (component, ro) in found["linkedFiles"] else iniFile.resourcePath(value)
-        gameFile = lambda ro: inFolder(FRB.DownloadTools.fixedFileName(SOURCE, ro[:1].upper() + ro[1:], FRB.FileExt.DDS)) if ro in HASH else ""
-
-        def beside(condition):
-            held = [row for row in found["bindings"].get((component, other), []) if C.anyUnder([row], condition, z3)]
-            return (pathOf(other, C.valueUnder(held, "", condition, z3)) or "") if held else gameFile(other)
-        files = {}
-        for row in found["bindings"].get((component, role), []):
-            file = pathOf(role, row.value)
-            if file is not None:
-                files.setdefault(fileKey(file), beside(row.condition))
-        if gameFile(role):
-            files.setdefault(fileKey(gameFile(role)), beside(None))
-        return lambda file: files.get(fileKey(file), "")
-
-    def carried(component, role, codes, renumber, what, channel, mask = ""):
-        """an amount a body shader adds to a texture's channel by the material the code map drawn beside it names (metalness: a mask's
-        green, roughness: a normal map's alpha): each texel gets what her shader adds for its material, less what the target's adds
-        for the material's new number. 'mask': whose alpha says which of the code map's two materials a texel is, where not its own"""
-        slot, onTarget = next(onDraw for c, kind, onDraw, role in LINES if (c, kind, role) == (component, "", codes))
-        amounts = [(S.getMaterialCode(component, f"{codes}.{what}.{material}", FROM) or 0) - (T.getMaterialCode(slot, f"{onTarget}.{what}.{renumber[material]}", TO) or 0)
-                   for material in range(16)]
-        filter = FRB.GuidedScaleFilter.byMaterial([[amount if k == channel else 0 for k in range(4)] for amount in amounts])
-        codesOf, maskOf = besides(component, role, codes), besides(component, role, mask) if mask else lambda file: ""
-
-        def edit(tex):
-            filter.guide, filter.opacity = codesOf(tex.src), maskOf(tex.src)
-            filter.transform(tex)
-        return edit
-
-    def shade(component, codes, material, number):
-        """the shade ramp drawn beside a code map: a body shader shades cloth by a colour of its own mixed with one of the ramp's five
-        rows, and the row the skin's reads for 'number' becomes the one that mixes to the shade her own shader gives 'material'"""
-        slot, onTarget = next(onDraw for c, kind, onDraw, role in LINES if (c, kind, role) == (component, "", codes))
-
-        def ofShader(mod, component, codes, number, version):
-            row, percent = (mod.getMaterialCode(component, f"{codes}.ramp.{number}{part}", version, required = True) for part in ("", ".percent"))
-            return [v / 255 for v in mod.getMaterialColour(component, codes + ".shade", version, required = True).getTuple()[:3]], row, percent / 100
-        (tint, row, share), (onTint, onRow, onShare) = ofShader(S, component, codes, material, FROM), ofShader(T, slot, onTarget, number, TO)
-
-        def edit(tex):
-            w, h, px, power = tex.width, tex.height, bytearray(tex.getPixels()), 2.2 if tex.gamma is not None else 1
-            middle = (2 * row + 1) * h // 10
-            line = bytearray(px[middle * w * 4:(middle + 1) * w * 4])
-            for i, v in enumerate(line):
-                if i % 4 != 3:
-                    mixed = (1 - share) * tint[i % 4] + share * (v / 255) ** power
-                    needed = min(1, max(0, (mixed - (1 - onShare) * onTint[i % 4]) / onShare))
-                    line[i] = int(needed ** (1 / power) * 255 + 0.5)
-            for y in range(onRow * h // 5, (onRow + 1) * h // 5):
-                colours = bytearray(line)
-                colours[3::4] = px[y * w * 4 + 3:(y + 1) * w * 4:4]
-                px[y * w * 4:(y + 1) * w * 4] = colours
-            tex.setPixels(bytes(px), w, h)
-        return edit
-    OWN_CLOTH, OWN_COAT_CLOTH = (S.getMaterialCode(c, codes + ".material.cloth", FROM, required = True) for c, codes in (("component3", "upperDetail"), ("component5", "lowerDetail")))
-    # her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte on
+    # her accessories' code map, on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte on
     # both, as on her coat), whatever else is its cloth
     PROPS_LAST, *PROPS_METALS = (S.getMaterialCode("component7", "propsDetail.material" + part, FROM, required = True) for part in (".last", ".gold", ".silver"))
     BOOT_CLOTH, BOOT_METAL = (T.getMaterialCode("component4", "lowerDetail.material" + part, TO, required = True) for part in (".cloth", ".metal"))
     PROPS_CODES = FRB.ChannelMapFilter.codeMap([BOOT_METAL if material in PROPS_METALS else material if material > PROPS_LAST else BOOT_CLOTH for material in range(16)])
-    # her coat's shader adds a violet glow where its diffuse's alpha is near full, which the skin's does not: it goes into the colour
-    GLOW = S.getMaterialColour("component5", "lowerDiffuse.glow", FROM, required = True).getTuple()[:3]
-    GLOW_FROM, GLOW_PERCENT = (S.getMaterialCode("component5", "lowerDiffuse.glow" + part, FROM, required = True) for part in (".from", ".percent"))
-    COAT_GLOW = FRB.GuidedScaleFilter()
-    COAT_GLOW.channel, COAT_GLOW.linear = 3, True
-    COAT_GLOW.factors = [[1 + GLOW_PERCENT / 100 / 255 * max(0, (alpha - GLOW_FROM) / (255 - GLOW_FROM)) * v for v in GLOW] for alpha in range(256)]
-
-    def coatGlow(tex):
-        COAT_GLOW.guide = tex.src
-        COAT_GLOW.transform(tex)
     ALPHA = FRB.ChannelMapFilter()
     ALPHA.setChannel(3, 3, [min(v, ALPHA_MAX) for v in range(256)])
-    # her body shaders make cloth matte by material where the skin's do not, and an unmarked map's cloth too
-    ROUGH, ROUGH_UNMARKED = (carried("component3", "upperNormal", "upperDetail", numbers, "roughness", 3, "upperMask") for numbers in (UPPER_MATERIALS, ALL_CLOTH))
-    upperCodesOf = besides("component3", "upperNormal", "upperDetail")
-
-    def upperRoughness(tex):
-        codes = FRB.TextureFile(upperCodesOf(tex.src))
-        codes.open()
-        (ROUGH_UNMARKED if codes.hasImage() and isUnmarked(codes) else ROUGH)(tex)
-    FILTER = {"FaceMaskRepack": FACE_MASK, "MaterialCodes": CODES, "CoatCodes": COAT_CODES, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA,
-              "UpperMetalness": carried("component3", "upperMask", "upperDetail", UPPER_MATERIALS, "metalness", 1),
-              "CoatMetalness": carried("component5", "lowerMask", "lowerDetail", COAT_MATERIALS, "metalness", 1), "CoatGlow": coatGlow,
-              "UpperRoughness": upperRoughness, "CoatRoughness": carried("component5", "lowerNormal", "lowerDetail", COAT_MATERIALS, "roughness", 3, "lowerMask"),
-              "UpperRamp": shade("component3", "upperDetail", OWN_CLOTH, CLOTH), "CoatRamp": shade("component5", "lowerDetail", OWN_COAT_CLOTH, COAT_CLOTH)}
+    FILTER = {"FaceMaskRepack": FACE_MASK, "PropsCodes": PROPS_CODES, "AlphaClamp": ALPHA}
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
     EDIT_REGS = {edit: {**{(0, "list" + kind, c): regs for c, kind in LISTS if c == (edit[2] or c)
                            for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edit[0])]] if regs},
@@ -584,6 +590,7 @@ def makeFixer(parser, toModName, modTypeId):
                and drawnWhere.get(("", c)) is not None else [])
             for c, kind in LISTS}, "listLines"),
         *[named("textureLists", FRB.GraphCreate((0, "list" + kind, c), z3 = z3, onlyWith = ("", c), sectionsOf = lambda group, c = c, kind = kind: [
+              FRB.SectionText(z3, LIST_NAME[(c, kind)]).key(K.Run, LINES_NAME[(c, kind)]).build() if kind == "Overlay" else
               FRB.SectionText(z3, LIST_NAME[(c, kind)]).open(W.passGuard(T, SLOTS[c], "main" if kind in ("", "game") else kind, TO))
                   .key(K.Run, LINES_NAME[(c, kind)]).close().build(),
               C.templateOf(found["listLines"][(c, kind)], z3, LINES_NAME[(c, kind)])] if found["listLines"][(c, kind)] else None))
@@ -593,11 +600,32 @@ def makeFixer(parser, toModName, modTypeId):
         *[named("textureListCalls", FRB.GraphGroupEdit([{("", c): [FRB.RegSurroundedAdd([(K.Run, LIST_NAME[(c, "")])], beforeRegs = {K.MatchFirstIndex: lambda value: True})]}],
                                                        onlyWith = ("list", c))) for c in MAIN],
         *[named("textureListCalls", FRB.GraphGroupEdit([{("", c): [FRB.RegSurroundedAdd([(K.Run, LIST_NAME[(c, kind)])], runIs(AFTER_SHARED[c]), {}, False)]}],
-              onlyWith = ("list" + kind, c))) for c, kind in LISTS if kind],
+              onlyWith = ("list" + kind, c))) for c, kind in LISTS if kind not in ("", "Overlay")],
 
         # ---- the cleaned texcoords, where the clean changed anything: bound after the section's own lists, in every remapped section
         named("cleanTexcoords", FRB.GraphGroupEdit([{obj: [FRB.RegSurroundedAdd([(K.WWMITexcoordReg, TEXCOORD)], runIs(AFTER_SHARED[obj[1]]), {}, False)]
                                                      for obj in SOURCE_OBJS}], onlyWhen = "texcoordCleaned")),
+        # ---- a pass of hers drawn with her own game shader on the target (`<pass>.gameShader`). Each draw of such a component
+        #      runs a list that, on the target slot's pass of the same name (its vertex shaders' tags, and its pixel shader's
+        #      `<pass>.psTag` where it has one), draws it through a CustomShader with her shader (culling the target slot's faces, or
+        #      hers where the two differ: `<pass>.cull`) -- its code and constant buffers files beside the mod's mesh, the textures the lists bound at the
+        #      target's registers moved to hers (`ref`), a role of hers the target has no register for bound by her overlay list
+        #      -- and as it was on the slot's other passes. Every register a CustomShader assigns is saved before it runs and put
+        #      back after (a later draw reads it)
+        named("ownShader", FRB.GraphGroupEdit([{("", c): [FRB.RegAnchorAdd([K.DrawIndexed], lambda key, value, c = c: replaceDraw(c, value.strip()), FRB.RegAnchorAdd.Placement.Replace)]
+                                                for c in OWN_PASSES}])),
+        named("ownShader", FRB.GraphCreate((0, "", "ownShader"), z3 = z3, onlyWith = SOURCE_OBJS, sectionsOf = lambda group: ownSections())),
+        *([named("ownShader", FRB.ResRegCollect({(0, "", "ownShader"): list(dict.fromkeys(reg for buffers in OWN_BUFFERS.values() for reg in buffers))},
+                                                {"ownShaderBuffer": FRB.FileAddCreate((0, "", "ownShaderBuffers"), files = {bufferName(game, reg): FRB.FileAddCreate.File(
+                                                    keys = [(K.Type, K.Buffer), (K.Format, K.FormatR32G32B32A32FloatDxgi)],
+                                                    file = posixpath.join(MESH_FOLDER, N.getRemapElementName("", game + N.getRegTag(reg), TARGET) + ".buf"),
+                                                    bytes = struct.pack("<%dI" % len(words), *words)) for game, buffers in OWN_BUFFERS.items() for reg, words in buffers.items()})},
+                                                resPredicates = {(0, "", "ownShader"): SKIPS})),
+           named("ownShader", FRB.ResRegCollect({(0, "", "ownShader"): K.Ps},
+                                                {"ownShaderSource": FRB.FileRefAdd(files = {shaderFile(game): S.getGameShader(game, FROM, required = True).encode("utf-8")
+                                                                                             for game in OWN_BUFFERS})},
+                                                resPredicates = {(0, "", "ownShader"): SKIPS}))] if OWN_BUFFERS else []),
+
         # ---- the files: the cleaned texcoords; her game textures, wherever a list or a mod's own line binds one
         named("fixFiles", FRB.ResRegCollect({(0, *obj): K.WWMITexcoordReg for obj in SOURCE_OBJS}, {"texcoord": FRB.FileAddCreate(FILE_GRAPHS[0], files = "texcoordFile")},
                                             resPredicates = {(0, *obj): lambda reg, value, d: value.strip() == TEXCOORD for obj in SOURCE_OBJS})),

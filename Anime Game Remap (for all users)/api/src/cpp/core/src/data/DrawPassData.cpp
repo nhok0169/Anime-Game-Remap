@@ -1524,6 +1524,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "main"}, "18c4e150a202e5bd"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "main.ps"}, "8f1083dadd573f17"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "main.tags"}, "3381.651"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "main.gameShader"}, "MornyeUpper"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "main.cull"}, "back"},     // where the skin's body slot is drawn two-sided
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "other"}, "099489fc7a743808,1103e04cd33fc4bf"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "other.ps"}, "9b4b2d7158e99785"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "other.tags"}, "3381.73,3381.731"},
@@ -1539,6 +1541,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getDrawPass
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "main"}, "21c9d799890b390a"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "main.ps"}, "5237a8d20229427c"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "main.tags"}, "3381.644"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "main.gameShader"}, "MornyeLower"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "other"}, "099489fc7a743808,1103e04cd33fc4bf"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "other.ps"}, "9b4b2d7158e99785"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "other.tags"}, "3381.73,3381.731"},

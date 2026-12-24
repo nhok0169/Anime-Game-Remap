@@ -336,6 +336,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getTextureK
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDiffuse"}, "Diffuse"},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerGlow"}, "Glow"},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerFacets"}, "Facets"},
+        {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "sheerNoise"}, "Noise"},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component6", "eyeIris"}, "Iris"},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component6", "eyeMask"}, "Mask"},
         {{"3.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component6", "eyeShape"}, "Shape"},

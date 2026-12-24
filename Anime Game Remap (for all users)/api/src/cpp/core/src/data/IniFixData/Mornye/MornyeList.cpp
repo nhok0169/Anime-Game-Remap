@@ -26,7 +26,6 @@
 
 #include "AGRemapCore/model/files/TextureFile.h"
 #include "AGRemapCore/model/strategies/texEditors/texFilters/ChannelMapFilter.h"
-#include "AGRemapCore/model/strategies/texEditors/texFilters/GuidedScaleFilter.h"
 
 
 namespace AGRemapCore {
@@ -52,95 +51,6 @@ namespace AGRemapCore {
                 table.push_back(static_cast<std::uint8_t>(rule(material)));
             }
             return table;
-        }
-
-        // her upper body's: her skin keeps its number; every other material is the skin's plain cloth, whose shade upperRamp makes hers
-        std::vector<std::uint8_t> upperMaterials(const L::FixerRun& fix) {
-            const long long skin = code(fix.source, "component3", "upperDetail.material.skin", fix.from), cloth = code(fix.target, "component3", "upperDetail.material.cloth", fix.to);
-            return numbers([=](long long material) { return material == skin ? material : cloth; });
-        }
-
-        // a map with no material but skin is all cloth: its author marked nothing, and the skin's shader warms cloth of its
-        // skin code
-        std::vector<std::uint8_t> allCloth(const L::FixerRun& fix) {
-            return numbers([cloth = code(fix.target, "component3", "upperDetail.material.cloth", fix.to)](long long) { return cloth; });
-        }
-
-        std::function<bool(TextureFile&)> unmarkedMap(const L::FixerRun& fix) {
-            return [skin = code(fix.source, "component3", "upperDetail.material.skin", fix.from)](TextureFile& tex) {
-                const std::vector<std::uint8_t> codes = tex.shaderChannel(0);
-                return std::all_of(codes.begin(), codes.end(), [skin](std::uint8_t code) { return code == skin; });
-            };
-        }
-
-        std::function<void(TextureFile&)> upperCodes(const L::FixerRun& fix) {
-            const auto unmarked = run(ChannelMapFilter::codeMap(allCloth(fix)));
-            const auto marked = run(ChannelMapFilter::codeMap(upperMaterials(fix)));
-            return [=, isUnmarked = unmarkedMap(fix)](TextureFile& tex) { (isUnmarked(tex) ? unmarked : marked)(tex); };
-        }
-
-        // her coat's: her cloths, every number below her metal, are the skin's (its 0 is leather). Every other number stays
-        std::vector<std::uint8_t> coatMaterials(const L::FixerRun& fix) {
-            const long long metal = code(fix.source, "component5", "lowerDetail.material.metal", fix.from), cloth = code(fix.target, "component5", "coatDetail.material.cloth", fix.to);
-            return numbers([=](long long material) { return material < metal ? cloth : material; });
-        }
-
-        // the skin's shaders shade cloth dark brown, lightened by its own ramp, where hers shade it near white: the row of her ramp
-        // they read is made what shades it as hers do
-        std::function<void(TextureFile&)> upperRamp(const L::FixerRun& fix) {
-            const long long cloth = code(fix.source, "component3", "upperDetail.material.cloth", fix.from);
-            return fix.carryShade("component3", "upperDetail", cloth, code(fix.target, "component3", "upperDetail.material.cloth", fix.to));
-        }
-
-        std::function<void(TextureFile&)> coatRamp(const L::FixerRun& fix) {
-            const long long cloth = code(fix.source, "component5", "lowerDetail.material.cloth", fix.from);
-            return fix.carryShade("component5", "lowerDetail", cloth, code(fix.target, "component5", "coatDetail.material.cloth", fix.to));
-        }
-
-        std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
-            return run(ChannelMapFilter::codeMap(coatMaterials(fix)));
-        }
-
-        std::function<void(TextureFile&)> coatMetalness(const L::FixerRun& fix) {
-            return fix.carryMetalness("component5", "lowerMask", "lowerDetail", coatMaterials(fix));
-        }
-
-        // (a map upperCodes finds unmarked is all skin here: her shader adds nothing to skin, nor the skin's to cloth)
-        std::function<void(TextureFile&)> upperMetalness(const L::FixerRun& fix) {
-            return fix.carryMetalness("component3", "upperMask", "upperDetail", upperMaterials(fix));
-        }
-
-        // her body shaders make cloth matte by material where the skin's do not, and an unmarked map's cloth too
-        std::function<void(TextureFile&)> upperRoughness(const L::FixerRun& fix) {
-            const auto carried = [&fix](const std::vector<std::uint8_t>& numbers) { return fix.carryRoughness("component3", "upperNormal", "upperMask", "upperDetail", numbers); };
-            return [marked = carried(upperMaterials(fix)), unmarked = carried(allCloth(fix)), isUnmarked = unmarkedMap(fix),
-                    codesOf = fix.besides("component3", "upperNormal", "upperDetail")](TextureFile& tex) {
-                TextureFile codes(codesOf(tex.getSrc()));
-                codes.open();
-                (codes.hasImage() && isUnmarked(codes) ? unmarked : marked)(tex);
-            };
-        }
-
-        std::function<void(TextureFile&)> coatRoughness(const L::FixerRun& fix) {
-            return fix.carryRoughness("component5", "lowerNormal", "lowerMask", "lowerDetail", coatMaterials(fix));
-        }
-
-        // her coat's shader adds a violet glow where its diffuse's alpha is near full, which the skin's does not: it goes into the colour
-        std::function<void(TextureFile&)> coatGlow(const L::FixerRun& fix) {
-            const auto [r, g, b, a] = fix.source->required(&ModType::getMaterialColour, "getMaterialColour", "component5", "lowerDiffuse.glow", fix.from).getTuple();
-            const double from = static_cast<double>(code(fix.source, "component5", "lowerDiffuse.glow.from", fix.from));
-            const double strength = code(fix.source, "component5", "lowerDiffuse.glow.percent", fix.from) / 100.0 / 255.0;
-            GuidedScaleFilter filter;
-            filter.channel = 3;
-            filter.linear = true;
-            for (int alpha = 0; alpha < 256; ++alpha) {
-                const double lit = strength * std::max(0.0, (alpha - from) / (255 - from));
-                filter.factors.push_back({1 + lit * r, 1 + lit * g, 1 + lit * b});
-            }
-            return [filter](TextureFile& tex) mutable {
-                filter.guide = tex.getSrc();
-                filter.transform(tex);
-            };
         }
 
         // her accessories', on the skin's boots: her gold and silver are its metal, a number past her last material is kept (matte
@@ -207,7 +117,7 @@ namespace AGRemapCore {
                   {"component4", {T, "component6", {{"veilNormal", "stockingNormal"}, {"veilMask", "stockingMask"}, {"veilDiffuse", "stockingDiffuse"}, "matcap",
                                                     {"NoSnow", "stockingSnow"}}}},
                   {"component5", {T, "component5", {{"lowerNormal", "coatNormal"}, {"lowerMask", "coatMask"}, {"lowerDetail", "coatDetail"},
-                                                    {"lowerDiffuse", "coatDiffuse"}, "matcap", {"NoGlow", "coatGlow"}, "ramp"}}},
+                                                    {"lowerDiffuse", "coatDiffuse"}, "matcap", {"lowerGlow", "coatGlow"}, "ramp"}}},
                   {"component6", {T, "component7", {"eyeIris", "eyeMask", "eyeDiffuse"}}},
                   {"component7", {T, "component4", {{"propsNormal", "lowerNormal"}, {"propsMask", "lowerMask"}, {"propsDetail", "lowerDetail"},
                                                     {"propsDiffuse", "lowerDiffuse"}, "matcap"}}}};     // the boots' own shade ramp stays
@@ -222,19 +132,15 @@ namespace AGRemapCore {
                    {"component5", {{"other", {{"lowerDiffuse", "coatDiffuse"}}}}},
                    {"component6", {{"other", {"eyeHighlight"}}}},
                    {"component7", {{"other", {{"propsDiffuse", "lowerDiffuse"}}}}}};
-        t.created = {{"NoSnow", {16, 16, "component6", "stockingSnow.none"}},     // her veil's UVs are not the stockings'
-                     {"NoGlow", {16, 16, "component5", "coatGlow.none"}}};        // her own shader lights her coat's glow map only in a state of hers, the skin's always
+        t.created = {{"NoSnow", {16, 16, "component6", "stockingSnow.none"}}};     // her veil's UVs are not the stockings'
+        // her body and her coat are drawn by her own shaders (her DrawPasses' `main.gameShader`): the skin's reflect every material in
+        // grey, where hers reflect cloth in colour. What the skin's slot has no register for is bound at hers
+        t.overlayRoles = {{"component3", {"upperGlow", "upperLines"}}, {"component5", {"lowerFacets", "sheerNoise"}}};
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
-        // her diffuses' alpha glows on the skin past her normal band, where Mornye's own shaders glow only where her glow map says so
-        // -- but not on its coat, and her veil's alpha means the same on both
-        t.texEdits = {{"faceMask", {"FaceMaskRepack", faceMaskRepack}},
-                      {"upperDetail", {"MaterialCodes", upperCodes}}, {"lowerDetail", {"CoatCodes", coatCodes}},
-                      {"propsDetail", {"PropsCodes", propsCodes}},
-                      {"upperMask", {"UpperMetalness", upperMetalness}}, {"lowerMask", {"CoatMetalness", coatMetalness}}, {"lowerDiffuse", {"CoatGlow", coatGlow}},
-                      {"upperNormal", {"UpperRoughness", upperRoughness}}, {"lowerNormal", {"CoatRoughness", coatRoughness}},
-                      {"upperDiffuse", {"AlphaClamp", alphaClamp}}, {"propsDiffuse", {"AlphaClamp", alphaClamp}},
-                      {"ramp", {"UpperRamp", upperRamp, "component3"}}, {"ramp", {"CoatRamp", coatRamp, "component5"}}};
+        // her accessories' diffuse's alpha glows on the skin's boots past her normal band, where her own shader glows only where her glow
+        // map says so. (Her veil's alpha means the same on both)
+        t.texEdits = {{"faceMask", {"FaceMaskRepack", faceMaskRepack}}, {"propsDetail", {"PropsCodes", propsCodes}}, {"propsDiffuse", {"AlphaClamp", alphaClamp}}};
         t.shapeKeysReordered = true;
         // the influences a vertex the skin's draws read (both write 8) -- no table yet
         t.influences = 8;

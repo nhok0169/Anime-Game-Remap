@@ -487,32 +487,49 @@ def makeFixer(parser, toModName, modTypeId):
             sections.append(FRB.SectionText(z3, OWN_MOVE).build())
         return sections + [backups.section(reg) for reg in backups.registers()]
 
-    def remappedTexcoords(stride):
-        """the mod's texcoords cleaned for Mornye's passes and, on the parts whose outline her own shader cuts, each vertex
-        colour's alpha in the first value of the fourth UV set: Mornye's vertex shader passes no colour on, and nothing else that
-        draws those parts reads that value. A mod without colours keeps every outline. None: nothing changes"""
+    # the format and stride the mod declares its texcoords with
+    TEXCOORD_FORMAT, TEXCOORD_STRIDE = (next((r.value.strip() for r in [parser.parseData.firstCollected(DECLARED, K.WWMITexcoordBuffer, key)] if r), default)
+                                        for key, default in ((K.Format, K.FormatR16G16Float), (K.Stride, "16")))
+    texcoordFile = lambda data: {TEXCOORD: FRB.FileAddCreate.File(keys = [(K.Type, K.Buffer), (K.Format, TEXCOORD_FORMAT), (K.Stride, TEXCOORD_STRIDE)],
+                                                                  file = posixpath.join(MESH_FOLDER, TARGET + K.Remap + "Texcoord.buf"), bytes = data)}
+
+    def cleanedTexcoords():
+        """the mod's texcoords cleaned for Mornye's passes, where that changes something"""
+        path = iniFile.resourcePath(K.WWMITexcoordBuffer)
+        cleaned = FRB.TexcoordFile.cleanedBytes(path, int(TEXCOORD_STRIDE), INDEX) if path is not None and INDEX is not None else None
+        return texcoordFile(cleaned) if cleaned is not None else {}
+
+    def withColourAlpha(files):
+        """'files' (the cleaned texcoords, if the clean changed any) with, on the parts whose outline her own shader cuts, each
+        vertex colour's alpha in the first value of the fourth UV set: Mornye's vertex shader passes no colour on, and nothing
+        else that draws those parts reads that value. A mod without colours keeps every outline"""
         path, colours = usableFile(iniFile, K.WWMITexcoordBuffer), usableFile(iniFile, K.WWMIColorBuffer)
         if path is None or usableFile(iniFile, K.WWMIIndexBuffer) is None:
-            return None
-        texcoord, indices = FRB.TexcoordFile(path, FRB.TexcoordFile.halfElements(stride)), FRB.IbFile(INDEX).getIndices()
-        stats = texcoord.clean(texcoord.straddling(indices))
+            return files
+        texcoord = FRB.TexcoordFile(files[TEXCOORD].bytes if TEXCOORD in files else path, FRB.TexcoordFile.halfElements(int(TEXCOORD_STRIDE)))
+        indices = FRB.IbFile(INDEX).getIndices()
         columns = texcoord.decodeAll()
         alphas = columns.get((FRB.TexcoordFile.UVKey, 6))
-        cards = {v for c, passes in OWN_PASSES.items() if "other" in passes for count, first in DRAWS[NUMBER[c]] for v in indices[first : first + count]}
+        cards = {v for c, passes in OWN_PASSES.items() if "other" in passes 
+                 for row in C.rowsOf(parser.parseData.collected(ROWS), ("", c), K.DrawIndexed) for draw in [FRB.IniParseData.drawRangeOf(row.value.strip())] if draw is not None
+                 for v in indices[draw[1] : draw[1] + draw[0]]}
         if alphas is None or not cards:
-            return bytes(texcoord.data) if stats.cleared or stats.folded else None
+            return files
         colour = FRB.CppBufFile(colours, [FRB.BufElementType("COLOR", "R8G8B8A8_UNORM", [FRB.BufUnorm("UNorm8", 1)] * 4)]).column("COLOR", 3) if colours else []
         for v in cards:
             if v < len(alphas):
                 alphas[v] = colour[v] if v < len(colour) else 1
         texcoord.encodeAll(columns)
-        return bytes(texcoord.data)
+        return texcoordFile(bytes(texcoord.data))
 
     # Mornye's face shader reads which texels are skin off the mask's red, hers off its alpha: her mask repacked into Mornye's
     SKIN, OTHER_SKIN = (T.getMaterialColour("component2", "faceMask." + part, TO, required = True) for part in ("skin", "cloth"))
+    #   the channel her mask tells skin from cloth in: from nothing to full
+    OWN_SKIN, OWN_OTHER = (S.getMaterialColour("component2", "faceMask." + part, FROM, required = True).getTuple() for part in ("skin", "cloth"))
+    MARKS = next(channel for channel in range(4) if abs(OWN_SKIN[channel] - OWN_OTHER[channel]) == 255)
     FACE_MASK = FRB.ChannelMapFilter(data = True)
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
-        FACE_MASK.setChannel(channel, 3, [round(other + (skin - other) * alpha / 255) for alpha in range(256)])
+        FACE_MASK.setChannel(channel, MARKS, [round(other + (skin - other) * alpha / 255) for alpha in range(256)])
     FILTER = {"FaceMaskRepack": FACE_MASK}
     # the code map of her coat: a cloth texel is numbered as Mornye's plain cloth
     COAT, COAT_CLOTH, LAST = (S.getMaterialCode("component5", "coatDetail.material" + part, FROM, required = True) for part in ("", ".cloth", ".last"))
@@ -534,11 +551,8 @@ def makeFixer(parser, toModName, modTypeId):
         named("giveUp", FRB.GraphGroupRemove(onlyWhen = "noMesh")),
         # ---- the fix's files, each beside the mod's mesh: the texcoords for Mornye's passes, only where they change; what the
         #      blend remap reads besides the blend
-        FRB.GraphVarApply([], lambda: {TEXCOORD: FRB.FileAddCreate.File(
-            keys = [(K.Type, K.Buffer), (K.Format, fmt), (K.Stride, stride)], file = posixpath.join(MESH_FOLDER, TARGET + K.Remap + "Texcoord.buf"), bytes = remapped)
-            for fmt, stride in [tuple(next((r.value.strip() for r in [parser.parseData.firstCollected(DECLARED, K.WWMITexcoordBuffer, key)] if r), default)
-                                      for key, default in ((K.Format, K.FormatR16G16Float), (K.Stride, "16")))]
-            for remapped in [remappedTexcoords(int(stride))] if remapped is not None}, "texcoordFile"),
+        FRB.GraphVarApply([], cleanedTexcoords, "texcoordFile"),
+        named("outlineAlpha", FRB.GraphVarApply(["texcoordFile"], withColourAlpha, "texcoordFile")),
         FRB.GraphVarApply(["texcoordFile"], bool, "texcoordCleaned"),
         #   her shape keys in Mornye's order: the game drives them by slot
         FRB.GraphVarApply([], lambda: {K.Resource + N.getRemapFixName(name + "Buffer", TARGET): FRB.FileAddCreate.File(

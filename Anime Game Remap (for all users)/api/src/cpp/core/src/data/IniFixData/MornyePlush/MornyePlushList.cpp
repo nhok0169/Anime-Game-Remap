@@ -39,7 +39,7 @@ namespace AGRemapCore {
         using K = IniKeywords;
         using Files = std::unordered_map<std::string, FileAddCreate<>::File>;
 
-        // the code map of her coat: a cloth texel, or one of a material she has not, is Mornye's plain cloth
+        // the code map of her coat: a cloth texel, or one of a material she has not, is Mornye's plain cloth; the rest keep their number
         std::function<void(TextureFile&)> coatCodes(const L::FixerRun& fix) {
             const auto code = [&fix](const std::string& part) {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material" + part, fix.from); };
@@ -161,7 +161,7 @@ namespace AGRemapCore {
         t.overlayRoles = {{"component3", {"sparkle", "foil", "upperFur", "sheerNoise"}}, {"component4", {"lowerCells", "lowerFlow", "lowerCloud", "sheerNoise"}}};
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
-        t.texEdits = {{"faceMask", {"FaceMaskRepack", [](const L::FixerRun& fix) { return MornyeList::faceMaskRepack(fix, 3); }}},
+        t.texEdits = {{"faceMask", {"FaceMaskRepack", [](const L::FixerRun& fix) { return MornyeList::faceMaskRepack(fix); }}},
                       {"coatDetail", {"CoatCodes", coatCodes}}};
         t.shapeKeysReordered = true;
         // the influences a vertex Mornye's draws read (both write 8) -- no table yet
@@ -179,9 +179,9 @@ namespace AGRemapCore {
         own.fixer = [](L::FixerRun& run) {
             L::FixerHooks hooks;
             hooks.files = [&run](L::Steps& steps) {
-                steps.push_back(run.named("texcoordFile", GraphVarApply::of<Files>({"texcoordFile"},
+                steps.push_back(run.named("outlineAlpha", GraphVarApply::of<Files>({"texcoordFile"},
                     [&run](const Files& files) { return withColourAlpha(run, files); }, "texcoordFile")));
-                steps.push_back(run.named("texcoordCleaned", GraphVarApply::of<Files>({"texcoordFile"},
+                steps.push_back(run.named("outlineAlpha", GraphVarApply::of<Files>({"texcoordFile"},
                     [](const Files& files) { return !files.empty(); }, "texcoordCleaned")));
             };
             return hooks;

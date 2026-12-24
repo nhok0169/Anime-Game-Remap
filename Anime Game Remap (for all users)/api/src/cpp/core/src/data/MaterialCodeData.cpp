@@ -27,8 +27,6 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.skin"}, "0"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.cloth"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component3", "upperDetail.material.metal"}, "4"},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component3", "upperDetail.material"}, "0x0f"},
-        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component3", "upperDetail.material.fur"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component3", "upperDetail.material.cloth"}, "2"},
         // ...and their coats' too: 0 is plain cloth on hers and leather, which tints it pale brown, on the skin's
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component5", "lowerDetail.material"}, "0x0f"},

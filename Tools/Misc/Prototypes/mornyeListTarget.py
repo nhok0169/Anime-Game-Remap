@@ -491,9 +491,12 @@ def makeFixer(parser, toModName, modTypeId):
 
     # the skin's face shader reads which texels are skin off the mask's alpha, hers off its red: her mask repacked into the skin's
     SKIN, OTHER_SKIN = (T.getMaterialColour("component2", "faceMask." + part, TO, required = True) for part in ("skin", "cloth"))
+    #   the channel her mask tells skin from cloth in: from nothing to full
+    OWN_SKIN, OWN_OTHER = (S.getMaterialColour("component2", "faceMask." + part, FROM, required = True).getTuple() for part in ("skin", "cloth"))
+    MARKS = next(channel for channel in range(4) if abs(OWN_SKIN[channel] - OWN_OTHER[channel]) == 255)
     FACE_MASK = FRB.ChannelMapFilter(data = True)
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
-        FACE_MASK.setChannel(channel, 0, [round(other + (skin - other) * red / 255) for red in range(256)])
+        FACE_MASK.setChannel(channel, MARKS, [round(other + (skin - other) * red / 255) for red in range(256)])
     # her upper body's code map: a cloth texel, or one of a material she has not, is the skin's cloth, and so is a skin
     # texel -- skin is told by the mask on both, while the skin's shader warms cloth of its skin code; no flags, which mean other effects on
     # the skin

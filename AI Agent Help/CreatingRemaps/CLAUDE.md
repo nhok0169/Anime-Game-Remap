@@ -7842,6 +7842,17 @@ and gloves are drawn with her own shaders now (`main.gameShader`), and each of t
 picture is of the state before. And `AGREMAP_DOWNLOAD_FOLDER` takes a `file:///` URL: given a plain path, every download fails, the run
 goes on, and the fault looks like the shader's.
 
+### MORNYE <-> MORNYEPLUSH: THE CODE REVIEW EPOCHS (step 12)
+
+**Epoch 1 (2026-12-23), no wrong binding found.** Fixed, with every Mornye mod's output byte-identical before and after: the
+reverse's texcoord step shared its name with the shared list's (it is `outlineAlpha` now, so either can be taken out by name), and
+its twin did both jobs in one function and read `drawindexed = auto` as a range where the C++ skips it; the face mask's channel is
+read off the source's two `faceMask` colours instead of typed; two `MaterialCodes` rows nothing read are gone; the code-map rules
+say which numbers they keep. **Open, the maintainer's to decide:** the reverse writes each vertex colour's alpha into the texcoords
+in a function of its own, which wants a bound `TexcoordFile` capability; the alpha ceiling (111 here, 119 on ChisaParfait) wants a
+versioned table and one shared filter; `influences`, `currentPoseInCb3Only` and `extraPoseWhereMarked` are target facts with no
+table; `JinhsiBlossomList`'s own `ownMaskLines` / `texEdits` steps can move onto the shared `Table::texEdits`.
+
 ### A GHOST BODY SEEN ONLY IN MOTION IS THE SECOND SKELETON, `vs-cb3` (2026-10-02)
 
 Reported on ChisaParfait1 after the geometry was fixed: "a second body like a shadow, very close to

@@ -1072,7 +1072,7 @@ namespace AGRemapCore {
             // frame on a latch where the mod resets detection); the lists a drawing section runs to merge its bones (the
             // merge window, each slot's list); the blend remap; the list after which a section's own lists run (the blend
             // remap's past 256 bones, else the shared list)
-            // (past 256 bones) the blend remap's tables (`drawindexed = auto` draws the whole index buffer): one byte of a vertex names a bone, so where her row reaches more of
+            // (past 256 bones) the blend remap's tables: one byte of a vertex names a bone, so where her row reaches more of
             // the target's than that, each component's draws get a table, and a skeleton gathered for it, of their own
             std::map<int, std::vector<std::pair<long long, long long>>> DRAWS;
             for (const auto& [c, slot] : table.slots) {
@@ -1080,7 +1080,7 @@ namespace AGRemapCore {
                 for (const Row* r : C::rowsOf(parser->parseData().collected(Rows_), ModObj("", c), K::DrawIndexed)) {      // in a list it calls too: whose vertices these are
                     if (const std::optional<IniParseData::DrawRange> range = IniParseData::drawRangeOf(stripped(r->value))) {
                         ranges.push_back(*range);
-                    } else if (StringTools::toLower(stripped(r->value)) == "auto") {
+                    } else if (StringTools::toLower(stripped(r->value)) == "auto") {      // the whole index buffer
                         ranges.emplace_back(std::numeric_limits<std::uint32_t>::max(), 0);
                     }
                 }

@@ -4,7 +4,7 @@ C++ internal core of AGRemap
 from __future__ import annotations
 import collections.abc
 import typing
-__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChangliList', 'ChangliNymphList', 'ChannelMapFilter', 'ChisaList', 'ChisaParfaitList', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIFixer', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IbSplitConfig', 'IbSplitGroupResource', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'JinhsiBlossomList', 'JinhsiList', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeList', 'LynaePeppermintList', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SanhuaExorcistList', 'SanhuaList', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexFxLayout', 'TexRegLayout', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexColourFile', 'VertexCounts', 'WWMIBuilder', 'WWMIList', 'WWMINames', 'WWMISections', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap']
+__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChangliList', 'ChangliNymphList', 'ChannelMapFilter', 'ChisaList', 'ChisaParfaitList', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIFixer', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IbSplitConfig', 'IbSplitGroupResource', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'JinhsiBlossomList', 'JinhsiList', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeList', 'LynaePeppermintList', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MornyeList', 'MornyePlushList', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SanhuaExorcistList', 'SanhuaList', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexFxLayout', 'TexRegLayout', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexColourFile', 'VertexCounts', 'WWMIBuilder', 'WWMIList', 'WWMINames', 'WWMISections', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap']
 class BaseBufEditor:
     """
     
@@ -24983,6 +24983,50 @@ class ModTypeIdTools:
         modType: :class:`ModType`
             The :class:`ModType` to register
         """
+class MornyeList:
+    """
+    
+    Mornye -> MornyePlush as the shared WWMI list over her table (``MornyeList.cpp``).
+    ``Tools/Misc/Prototypes/mornyeListTarget.py`` is the same list in Python
+        
+    """
+    @staticmethod
+    def fixer() -> CppIniFixFactory:
+        """
+        :class:`CppIniFixFactory`: the fixer, for :meth:`CppStrategyOverrides.setFixer`
+        """
+    @staticmethod
+    def parser() -> CppIniParseFactory:
+        """
+        :class:`CppIniParseFactory`: the parser, for :meth:`CppStrategyOverrides.setParser`
+        """
+    @staticmethod
+    def table() -> WWMIList.Table:
+        """
+        :class:`WWMIList.Table`: the pair's table: what the pair decides
+        """
+class MornyePlushList:
+    """
+    
+    MornyePlush -> Mornye as the shared WWMI list over her table, with her own step (``MornyePlushList.cpp``).
+    ``Tools/Misc/Prototypes/mornyePlushListTarget.py`` is the same list in Python
+        
+    """
+    @staticmethod
+    def fixer() -> CppIniFixFactory:
+        """
+        :class:`CppIniFixFactory`: the fixer, for :meth:`CppStrategyOverrides.setFixer`
+        """
+    @staticmethod
+    def parser() -> CppIniParseFactory:
+        """
+        :class:`CppIniParseFactory`: the parser, for :meth:`CppStrategyOverrides.setParser`
+        """
+    @staticmethod
+    def table() -> WWMIList.Table:
+        """
+        :class:`WWMIList.Table`: the pair's table: what the pair decides
+        """
 class MultiModFixer(BaseIniFixer):
     """
     
@@ -38033,9 +38077,26 @@ class WWMIBlend:
         
         legacy: Optional[:class:`WWMIBlend.LegacyLift`]
             The mod's legacy lift, for a mod from before WWMI's merged skeleton. **Default**: ``None``
+        
+        tables: Dict[:class:`int`, List[:class:`int`]]
+            The remap's tables (:meth:`WWMIBlend.remapTables`); none for one table over the whole row. **Default**: ``{}``
+        
+        indexPath: :class:`str`
+            The mod's index buffer, read with ``tables``. **Default**: ``""``
+        
+        drawRanges: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]
+            source component -> the (index count, first index) of each of its draws, read with ``tables``. **Default**: ``{}``
             
         """
-        def __init__(self, positionPath: str, vertexVGPath: str, row: VGRemap, files: WWMIBlend.RemapFiles, legacy: FixRaidenBoss2.core.WWMIBlend.LegacyLift | None = None) -> None:
+        def __init__(self, positionPath: str, vertexVGPath: str, row: VGRemap, files: WWMIBlend.RemapFiles, legacy: FixRaidenBoss2.core.WWMIBlend.LegacyLift | None = None, tables: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]] = {}, indexPath: str = '', drawRanges: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]] = {}) -> None:
+            ...
+        @property
+        def drawRanges(self) -> dict[int, list[tuple[int, int]]]:
+            """
+            Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]: source component -> the (index count, first index) of each of its draws, read with :attr:`tables`
+            """
+        @drawRanges.setter
+        def drawRanges(self, arg0: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]]) -> None:
             ...
         @property
         def files(self) -> WWMIBlend.RemapFiles:
@@ -38044,6 +38105,14 @@ class WWMIBlend:
             """
         @files.setter
         def files(self, arg0: WWMIBlend.RemapFiles) -> None:
+            ...
+        @property
+        def indexPath(self) -> str:
+            """
+            :class:`str`: The mod's index buffer, read with :attr:`tables`
+            """
+        @indexPath.setter
+        def indexPath(self, arg0: str) -> None:
             ...
         @property
         def legacy(self) -> FixRaidenBoss2.core.WWMIBlend.LegacyLift | None:
@@ -38070,6 +38139,14 @@ class WWMIBlend:
         def row(self, arg0: VGRemap) -> None:
             ...
         @property
+        def tables(self) -> dict[int, list[int]]:
+            """
+            Dict[:class:`int`, List[:class:`int`]]: The remap's tables (:meth:`WWMIBlend.remapTables`); none for one table over the whole row
+            """
+        @tables.setter
+        def tables(self, arg0: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]]) -> None:
+            ...
+        @property
         def vertexVGPath(self) -> str:
             """
             :class:`str`: The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
@@ -38077,6 +38154,7 @@ class WWMIBlend:
         @vertexVGPath.setter
         def vertexVGPath(self, arg0: str) -> None:
             ...
+    LocalIds: typing.ClassVar[int] = 256
     MaxByteBone: typing.ClassVar[int] = 255
     PositionStride: typing.ClassVar[int] = 12
     RemapSize: typing.ClassVar[int] = 512
@@ -38232,6 +38310,48 @@ class WWMIBlend:
             The vertex group remap
         """
     @staticmethod
+    def remapTables(blendPath: str, srcVertexVGPath: str, positionPath: str, row: typing.Any, indexPath: str, drawRanges: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]], legacy: FixRaidenBoss2.core.WWMIBlend.LegacyLift | None = None) -> dict[int, list[int]]:
+        """
+        The tables a blend remap over ``row`` needs: none where one table serves the whole mesh, else one per source component, over
+        the target bones the vertices of its draws reach
+        
+        A vertex names its bones by one byte, so a table serves at most :attr:`LocalIds` target bones. A row onto more would wrap the
+        ids past that onto other bones, so each component gets a table of its own and its draw binds the skeleton gathered for it
+        
+        Parameters
+        ----------
+        blendPath: :class:`str`
+            The mod's ``Blend.buf``
+        
+        srcVertexVGPath: :class:`str`
+            The mod's own ``BlendRemapVertexVG.buf``, or ``""`` for none
+        
+        positionPath: :class:`str`
+            Its ``Position.buf``
+        
+        row: Union[:class:`VGRemap`, Dict[:class:`int`, :class:`int`]]
+            The vertex group remap
+        
+        indexPath: :class:`str`
+            The mod's index buffer
+        
+        drawRanges: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]
+            source component -> the (index count, first index) of each of its draws
+        
+        legacy: Optional[:class:`WWMIBlend.LegacyLift`]
+            The mod's legacy lift, for a mod from before WWMI's merged skeleton. **Default**: ``None``
+        
+        Raises
+        ------
+        :class:`RuntimeError`
+            When a buffer cannot be read, or one component alone reaches more than :attr:`LocalIds` target bones
+        
+        Returns
+        -------
+        Dict[:class:`int`, List[:class:`int`]]
+            source component -> its table's target bones, in ascending order
+        """
+    @staticmethod
     def remapThroughVertexVG(blendPath: str, fixedPath: str, vertexVGPath: str, positionPath: str, row: typing.Any) -> None:
         """
         Remaps the blend of a mod whose skeleton passes 256 bones: each weighted slot's id is read from its
@@ -38289,7 +38409,7 @@ class WWMIBlend:
             The elements
         """
     @staticmethod
-    def writeRemap(blendPath: str, fixedPath: str, srcVertexVGPath: str, positionPath: str, row: typing.Any, out: WWMIBlend.RemapFiles, legacy: FixRaidenBoss2.core.WWMIBlend.LegacyLift | None = None) -> None:
+    def writeRemap(blendPath: str, fixedPath: str, srcVertexVGPath: str, positionPath: str, row: typing.Any, out: WWMIBlend.RemapFiles, legacy: FixRaidenBoss2.core.WWMIBlend.LegacyLift | None = None, tables: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]] = {}, indexPath: str = '', drawRanges: collections.abc.Mapping[typing.SupportsInt | typing.SupportsIndex, collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]] = {}) -> None:
         """
         Remaps a blend ONTO a character whose merged skeleton passes 256 bones, writing WWMI's blend remap for it
         
@@ -38323,6 +38443,15 @@ class WWMIBlend:
             The mod's legacy lift, for a mod from before WWMI's merged skeleton :raw-html:`<br />` :raw-html:`<br />`
         
             **Default**: ``None``
+        
+        tables: Dict[:class:`int`, List[:class:`int`]]
+            The remap's tables (:meth:`WWMIBlend.remapTables`); none for one table over the whole row. **Default**: ``{}``
+        
+        indexPath: :class:`str`
+            The mod's index buffer, read with ``tables``. **Default**: ``""``
+        
+        drawRanges: Dict[:class:`int`, List[Tuple[:class:`int`, :class:`int`]]]
+            source component -> the (index count, first index) of each of its draws, read with ``tables``. **Default**: ``{}``
         
         Raises
         ------
@@ -38545,6 +38674,35 @@ class WWMIList:
         @width.setter
         def width(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
             ...
+    class FixerRun:
+        """
+        What a step of the fixer list is built from: the run and its two characters
+        """
+        @property
+        def fromVersion(self) -> FixRaidenBoss2.core.Version | None:
+            """
+            Optional[:class:`Version`]: the game version the mod is read at
+            """
+        @property
+        def iniFile(self) -> ...:
+            """
+            :class:`IniFile`: the .ini being fixed
+            """
+        @property
+        def source(self) -> ModType:
+            """
+            :class:`CppModType`: the source character
+            """
+        @property
+        def target(self) -> ModType:
+            """
+            :class:`CppModType`: the target character
+            """
+        @property
+        def toVersion(self) -> FixRaidenBoss2.core.Version | None:
+            """
+            Optional[:class:`Version`]: the game version the fix is made for
+            """
     class MainList:
         """
         A target section's texture list on its slot's main pass
@@ -38700,6 +38858,14 @@ class WWMIList:
         def extraDownloads(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
         @property
+        def extraPoseWhereMarked(self) -> bool:
+            """
+            :class:`bool`: the target has a see-through pass whose ``vs-cb3`` is its camera: a pose is bound there only over one -- no table yet
+            """
+        @extraPoseWhereMarked.setter
+        def extraPoseWhereMarked(self, arg0: bool) -> None:
+            ...
+        @property
         def flatLeft(self) -> list[str]:
             """
             List[:class:`str`]: roles a flat file of the mod's leaves to the game
@@ -38780,6 +38946,14 @@ class WWMIList:
         def sameFile(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
         @property
+        def shapeKeysReordered(self) -> bool:
+            """
+            :class:`bool`: her shape keys are written in the target's order (``ShapeKeyRemaps``): the game drives them by slot
+            """
+        @shapeKeysReordered.setter
+        def shapeKeysReordered(self, arg0: bool) -> None:
+            ...
+        @property
         def slots(self) -> list[tuple[str, str]]:
             """
             List[Tuple[:class:`str`, :class:`str`]]: each source component's target slot
@@ -38810,6 +38984,46 @@ class WWMIList:
             """
         @targetLabels.setter
         def targetLabels(self, arg0: collections.abc.Mapping[str, str]) -> None:
+            ...
+        @property
+        def texEdits(self) -> list[tuple[str, WWMIList.TexEdit]]:
+            """
+            List[Tuple[:class:`str`, :class:`WWMIList.TexEdit`]]: her texture edits, by role
+            """
+        @texEdits.setter
+        def texEdits(self, arg0: collections.abc.Sequence[tuple[str, WWMIList.TexEdit]]) -> None:
+            ...
+    class TexEdit:
+        """
+        
+        An edit of one of her textures, wherever a list or a line of the mod's binds it
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The edit's name, in its resource and its file: a file two roles share is edited once for each
+        
+        filter: Callable[[:class:`WWMIList.FixerRun`], Callable[[:class:`CppTextureFile`], None]]
+            Builds the edit's filter from the run's tables
+            
+        """
+        def __init__(self, name: str, filter: typing.Any) -> None:
+            ...
+        @property
+        def filter(self) -> collections.abc.Callable:
+            """
+            Callable[[:class:`WWMIList.FixerRun`], Callable[[:class:`CppTextureFile`], None]]: builds the edit's filter from the run's tables
+            """
+        @filter.setter
+        def filter(self, arg1: typing.Any) -> None:
+            ...
+        @property
+        def name(self) -> str:
+            """
+            :class:`str`: the edit's name
+            """
+        @name.setter
+        def name(self, arg0: str) -> None:
             ...
     @staticmethod
     def fixer(table: WWMIList.Table) -> CppIniFixFactory:
@@ -39130,6 +39344,14 @@ class WWMISections:
         @remapFile.setter
         def remapFile(self, arg0: collections.abc.Callable[[str], str]) -> None:
             ...
+        @property
+        def tables(self) -> int:
+            """
+            :class:`int`: How many tables the remap has (:meth:`WWMIBlend.remapTables`), each with a list and a remapped blend of its own
+            """
+        @tables.setter
+        def tables(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
     class Hide:
         """
         What :meth:`WWMISections.hideSection` writes -- each field can be given as a keyword argument
@@ -39357,6 +39579,14 @@ class WWMISections:
         def blendRemapForward(self, arg0: str) -> None:
             ...
         @property
+        def blendRemapTables(self) -> list[int]:
+            """
+            List[:class:`int`]: The bone count of each table of a blend remap of several (:meth:`WWMIBlend.remapTables`): the remap then gathers one skeleton per table, and a draw picks its own (:meth:`WWMISections.skeletonTable`). Empty for one table of :attr:`blendRemapBones`
+            """
+        @blendRemapTables.setter
+        def blendRemapTables(self, arg0: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> None:
+            ...
+        @property
         def cb4Hash(self) -> str:
             """
             :class:`str`: The hash of the game's bone-data constant buffer, which the merges are gated on
@@ -39371,6 +39601,14 @@ class WWMISections:
             """
         @currentPoseInCb3Only.setter
         def currentPoseInCb3Only(self, arg0: bool) -> None:
+            ...
+        @property
+        def extraPoseWhereMarked(self) -> bool:
+            """
+            :class:`bool`: Whether ``vs-cb3`` takes the previous pose only on a draw that reads bones there. A see-through pass reads its camera from ``vs-cb3``, and bones bound over it move the whole draw off the screen; otherwise it is bound on every draw
+            """
+        @extraPoseWhereMarked.setter
+        def extraPoseWhereMarked(self, arg0: bool) -> None:
             ...
         @property
         def latched(self) -> bool:
@@ -39413,7 +39651,7 @@ class WWMISections:
         def slotWindows(self, arg0: collections.abc.Sequence[tuple[str, str]]) -> None:
             ...
     @staticmethod
-    def blendRemapInitList(blendRemap: WWMISections.BlendRemap) -> str:
+    def blendRemapInitList(blendRemap: WWMISections.BlendRemap, table: typing.SupportsInt | typing.SupportsIndex = 0) -> str:
         """
         The list :meth:`blendRemapSections` runs WWMI's ``BlendRemapper`` from
         
@@ -39421,6 +39659,11 @@ class WWMISections:
         ----------
         blendRemap: :class:`WWMISections.BlendRemap`
             What the sections are named by
+        
+        table: :class:`int`
+            The table of the remap, where it has several :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``0``
         
         Returns
         -------
@@ -39598,7 +39841,7 @@ class WWMISections:
             The sections, in order
         """
     @staticmethod
-    def skeletonSections(z3: Z3Context, skeleton: WWMISections.Skeleton) -> list[IfTemplate]:
+    def skeletonSections(z3: Z3Context, skeleton: WWMISections.Skeleton, parksGameBones: bool = False) -> list[IfTemplate]:
         """
         The skeleton's sections: the merged skeleton and its read-write copies, the marker on the game's bone-data constant
         buffer, the remapped skeleton with the list that remaps it and the merge a hidden slot runs (for
@@ -39612,10 +39855,35 @@ class WWMISections:
         skeleton: :class:`WWMISections.Skeleton`
             What to write
         
+        parksGameBones: :class:`bool`
+            Whether the resources of :meth:`gameBones` are declared too: for a mod from before WWMI's merged skeleton, whose hidden
+            slots park the game's bone data :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
         Returns
         -------
         List[:class:`IfTemplate`]
             The sections, in order
+        """
+    @staticmethod
+    def skeletonTable(skeleton: WWMISections.Skeleton, table: typing.SupportsInt | typing.SupportsIndex) -> list[tuple[str, str]]:
+        """
+        The lines pointing the remapped skeleton the merge lists bind at the one gathered for a table of the blend remap, for a
+        draw to run before its slot's merge list. None where the remap has one table
+        
+        Parameters
+        ----------
+        skeleton: :class:`WWMISections.Skeleton`
+            What the sections are named by
+        
+        table: :class:`int`
+            The table
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            The lines
         """
 class WWMIShapeKeys:
     """

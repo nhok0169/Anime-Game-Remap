@@ -37,12 +37,11 @@ namespace AGRemapCore {
 
             /**
              * @brief A filter repacking the source's face mask the target's way: each character's face shader reads which texels
-             * are skin off a channel of its own
+             * are skin off a channel of its own, the one its ``faceMask.skin`` and ``faceMask.cloth`` colours differ by 255 in
              * @param run The fix's run
-             * @param channel The channel the source's mask marks skin in
              * @return The filter
              */
-            static std::function<void(TextureFile&)> faceMaskRepack(const WWMIList::FixerRun& run, int channel);
+            static std::function<void(TextureFile&)> faceMaskRepack(const WWMIList::FixerRun& run);
 
             /**
              * @brief Her parser: the shared list over her table

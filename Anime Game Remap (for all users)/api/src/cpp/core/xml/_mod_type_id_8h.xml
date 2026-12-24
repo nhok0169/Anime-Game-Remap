@@ -10,10 +10,9 @@
     <includes refid="_mod_type_8h" local="yes">AGRemapCore/model/strategies/ModType.h</includes>
     <includes refid="_game_type_id_8h" local="yes">AGRemapCore/constants/GameTypeId.h</includes>
     <includes refid="_base_aho_corasick_d_f_a_8h" local="yes">AGRemapCore/tools/tries/BaseAhoCorasickDFA.h</includes>
-    <includedby refid="_w_w_m_i_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/WWMIFixer.h</includedby>
+    <includedby refid="_w_w_m_i_list_8h" local="yes">include/AGRemapCore/data/IniFixData/WWMIList.h</includedby>
+    <includedby refid="_z_z_m_i_list_8h" local="yes">include/AGRemapCore/data/IniFixData/ZZMIList.h</includedby>
     <includedby refid="_g_i_m_i_classic_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/GIMIClassicParser.h</includedby>
-    <includedby refid="_w_w_m_i_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/WWMIParser.h</includedby>
-    <includedby refid="_w_w_m_i_texture_facts_8h" local="yes">include/AGRemapCore/data/WWMITextureFacts.h</includedby>
     <includedby refid="_remap_service_c_l_i_8cpp" local="yes">src/RemapServiceCLI.cpp</includedby>
     <includedby refid="_g_i_builder_8cpp" local="yes">src/constants/GIBuilder.cpp</includedby>
     <includedby refid="_global_ini_classifiers_8cpp" local="yes">src/constants/GlobalIniClassifiers.cpp</includedby>
@@ -32,23 +31,14 @@
     <includedby refid="_aether_heaven_fixer_8cpp" local="yes">src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp</includedby>
     <includedby refid="_bennett_fixer_8cpp" local="yes">src/data/IniFixData/Bennett/BennettFixer.cpp</includedby>
     <includedby refid="_bennett_adventure_fixer_8cpp" local="yes">src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp</includedby>
-    <includedby refid="_changli_fixer_8cpp" local="yes">src/data/IniFixData/Changli/ChangliFixer.cpp</includedby>
-    <includedby refid="_changli_nymph_fixer_8cpp" local="yes">src/data/IniFixData/ChangliNymph/ChangliNymphFixer.cpp</includedby>
     <includedby refid="_charlotte_fixer_8cpp" local="yes">src/data/IniFixData/Charlotte/CharlotteFixer.cpp</includedby>
     <includedby refid="_charlotte_hurlock_fixer_8cpp" local="yes">src/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp</includedby>
-    <includedby refid="_chisa_fixer_8cpp" local="yes">src/data/IniFixData/Chisa/ChisaFixer.cpp</includedby>
-    <includedby refid="_chisa_parfait_fixer_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</includedby>
     <includedby refid="_citlali_fixer_8cpp" local="yes">src/data/IniFixData/Citlali/CitlaliFixer.cpp</includedby>
     <includedby refid="_citlali_whisperof_stars_fixer_8cpp" local="yes">src/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.cpp</includedby>
     <includedby refid="_lumine_fixer_8cpp" local="yes">src/data/IniFixData/Lumine/LumineFixer.cpp</includedby>
     <includedby refid="_lumine_heaven_fixer_8cpp" local="yes">src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp</includedby>
-    <includedby refid="_lynae_fixer_8cpp" local="yes">src/data/IniFixData/Lynae/LynaeFixer.cpp</includedby>
-    <includedby refid="_lynae_peppermint_fixer_8cpp" local="yes">src/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.cpp</includedby>
     <includedby refid="_neuvillette_fixer_8cpp" local="yes">src/data/IniFixData/Neuvillette/NeuvilletteFixer.cpp</includedby>
     <includedby refid="_neuvillette_melusent_fixer_8cpp" local="yes">src/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp</includedby>
-    <includedby refid="_sanhua_fixer_8cpp" local="yes">src/data/IniFixData/Sanhua/SanhuaFixer.cpp</includedby>
-    <includedby refid="_sanhua_exorcist_fixer_8cpp" local="yes">src/data/IniFixData/SanhuaExorcist/SanhuaExorcistFixer.cpp</includedby>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
     <includedby refid="_yaoyao_fixer_8cpp" local="yes">src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp</includedby>
     <includedby refid="_yaoyao_bamboo_fixer_8cpp" local="yes">src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp</includedby>
     <includedby refid="_yelan_fixer_8cpp" local="yes">src/data/IniFixData/Yelan/YelanFixer.cpp</includedby>
@@ -65,13 +55,9 @@
     <includedby refid="_barbara_summertime_parser_8cpp" local="yes">src/data/IniParseData/BarbaraSummertime/BarbaraSummertimeParser.cpp</includedby>
     <includedby refid="_bennett_parser_8cpp" local="yes">src/data/IniParseData/Bennett/BennettParser.cpp</includedby>
     <includedby refid="_bennett_adventure_parser_8cpp" local="yes">src/data/IniParseData/BennettAdventure/BennettAdventureParser.cpp</includedby>
-    <includedby refid="_changli_parser_8cpp" local="yes">src/data/IniParseData/Changli/ChangliParser.cpp</includedby>
-    <includedby refid="_changli_nymph_parser_8cpp" local="yes">src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp</includedby>
     <includedby refid="_charlotte_parser_8cpp" local="yes">src/data/IniParseData/Charlotte/CharlotteParser.cpp</includedby>
     <includedby refid="_charlotte_hurlock_parser_8cpp" local="yes">src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp</includedby>
     <includedby refid="_cherry_hu_tao_parser_8cpp" local="yes">src/data/IniParseData/CherryHuTao/CherryHuTaoParser.cpp</includedby>
-    <includedby refid="_chisa_parser_8cpp" local="yes">src/data/IniParseData/Chisa/ChisaParser.cpp</includedby>
-    <includedby refid="_chisa_parfait_parser_8cpp" local="yes">src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp</includedby>
     <includedby refid="_citlali_parser_8cpp" local="yes">src/data/IniParseData/Citlali/CitlaliParser.cpp</includedby>
     <includedby refid="_citlali_whisperof_stars_parser_8cpp" local="yes">src/data/IniParseData/CitlaliWhisperofStars/CitlaliWhisperofStarsParser.cpp</includedby>
     <includedby refid="_diluc_parser_8cpp" local="yes">src/data/IniParseData/Diluc/DilucParser.cpp</includedby>
@@ -96,8 +82,6 @@
     <includedby refid="_lisa_student_parser_8cpp" local="yes">src/data/IniParseData/LisaStudent/LisaStudentParser.cpp</includedby>
     <includedby refid="_lumine_parser_8cpp" local="yes">src/data/IniParseData/Lumine/LumineParser.cpp</includedby>
     <includedby refid="_lumine_heaven_parser_8cpp" local="yes">src/data/IniParseData/LumineHeaven/LumineHeavenParser.cpp</includedby>
-    <includedby refid="_lynae_parser_8cpp" local="yes">src/data/IniParseData/Lynae/LynaeParser.cpp</includedby>
-    <includedby refid="_lynae_peppermint_parser_8cpp" local="yes">src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp</includedby>
     <includedby refid="_mona_parser_8cpp" local="yes">src/data/IniParseData/Mona/MonaParser.cpp</includedby>
     <includedby refid="_mona_c_n_parser_8cpp" local="yes">src/data/IniParseData/MonaCN/MonaCNParser.cpp</includedby>
     <includedby refid="_neuvillette_parser_8cpp" local="yes">src/data/IniParseData/Neuvillette/NeuvilletteParser.cpp</includedby>
@@ -108,11 +92,8 @@
     <includedby refid="_ningguang_orchid_parser_8cpp" local="yes">src/data/IniParseData/NingguangOrchid/NingguangOrchidParser.cpp</includedby>
     <includedby refid="_rosaria_parser_8cpp" local="yes">src/data/IniParseData/Rosaria/RosariaParser.cpp</includedby>
     <includedby refid="_rosaria_c_n_parser_8cpp" local="yes">src/data/IniParseData/RosariaCN/RosariaCNParser.cpp</includedby>
-    <includedby refid="_sanhua_parser_8cpp" local="yes">src/data/IniParseData/Sanhua/SanhuaParser.cpp</includedby>
-    <includedby refid="_sanhua_exorcist_parser_8cpp" local="yes">src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp</includedby>
     <includedby refid="_shenhe_parser_8cpp" local="yes">src/data/IniParseData/Shenhe/ShenheParser.cpp</includedby>
     <includedby refid="_shenhe_frost_flower_parser_8cpp" local="yes">src/data/IniParseData/ShenheFrostFlower/ShenheFrostFlowerParser.cpp</includedby>
-    <includedby refid="_w_w_m_i_parser_8cpp" local="yes">src/data/IniParseData/WWMIParser.cpp</includedby>
     <includedby refid="_xiangling_parser_8cpp" local="yes">src/data/IniParseData/Xiangling/XianglingParser.cpp</includedby>
     <includedby refid="_xiangling_cheer_parser_8cpp" local="yes">src/data/IniParseData/XianglingCheer/XianglingCheerParser.cpp</includedby>
     <includedby refid="_xingqiu_parser_8cpp" local="yes">src/data/IniParseData/Xingqiu/XingqiuParser.cpp</includedby>
@@ -138,34 +119,31 @@
     <includedby refid="_ini_file_8cpp" local="yes">src/model/files/IniFile.cpp</includedby>
     <includedby refid="_ini_file_remove_context_8cpp" local="yes">src/model/strategies/iniRemovers/IniFileRemoveContext.cpp</includedby>
     <incdepgraph>
-      <node id="62">
+      <node id="63">
         <label>Algo.tpp</label>
       </node>
-      <node id="132">
+      <node id="133">
         <label>BaseAhoCorasickDFA.tpp</label>
       </node>
-      <node id="118">
+      <node id="119">
         <label>BaseIniFixer.tpp</label>
       </node>
-      <node id="115">
+      <node id="116">
         <label>BaseIniGraphGroupEdit.tpp</label>
       </node>
-      <node id="117">
+      <node id="118">
         <label>BaseIniParser.tpp</label>
       </node>
-      <node id="66">
+      <node id="67">
         <label>BaseOrderedMultiMap.tpp</label>
       </node>
-      <node id="131">
+      <node id="132">
         <label>BaseTrie.tpp</label>
       </node>
-      <node id="129">
+      <node id="130">
         <label>BiMap.tpp</label>
       </node>
-      <node id="82">
-        <label>CallGraph.tpp</label>
-      </node>
-      <node id="124">
+      <node id="125">
         <label>AGRemapCore/constants/GameTypeId.h</label>
         <link refid="_game_type_id_8h"/>
         <childnode refid="2" relation="include">
@@ -177,7 +155,7 @@
         <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="86">
+      <node id="87">
         <label>AGRemapCore/constants/IfPredPartType.h</label>
         <link refid="_if_pred_part_type_8h"/>
         <childnode refid="2" relation="include">
@@ -185,7 +163,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="80">
+      <node id="81">
         <label>AGRemapCore/constants/LineUse.h</label>
         <link refid="_line_use_8h"/>
       </node>
@@ -204,17 +182,17 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="124" relation="include">
-        </childnode>
         <childnode refid="125" relation="include">
         </childnode>
+        <childnode refid="126" relation="include">
+        </childnode>
       </node>
-      <node id="81">
+      <node id="82">
         <label>AGRemapCore/model/CallGraph.h</label>
         <link refid="_call_graph_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
@@ -222,107 +200,107 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="82" relation="include">
+        <childnode refid="83" relation="include">
         </childnode>
       </node>
-      <node id="77">
+      <node id="78">
         <label>AGRemapCore/model/IniGraphGroup.h</label>
         <link refid="_ini_graph_group_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="104" relation="include">
+        </childnode>
+      </node>
+      <node id="79">
+        <label>AGRemapCore/model/IniSectionGraph.h</label>
+        <link refid="_ini_section_graph_8h"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
         <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="78" relation="include">
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+        <childnode refid="82" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="103" relation="include">
         </childnode>
       </node>
-      <node id="78">
-        <label>AGRemapCore/model/IniSectionGraph.h</label>
-        <link refid="_ini_section_graph_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
+      <node id="84">
+        <label>AGRemapCore/model/SectionIterData.h</label>
+        <link refid="_section_iter_data_8h"/>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
         </childnode>
         <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="3" relation="include">
+        <childnode refid="85" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="80" relation="include">
-        </childnode>
-        <childnode refid="81" relation="include">
-        </childnode>
-        <childnode refid="57" relation="include">
-        </childnode>
-        <childnode refid="83" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="84" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="98" relation="include">
-        </childnode>
-        <childnode refid="88" relation="include">
-        </childnode>
-        <childnode refid="89" relation="include">
-        </childnode>
-        <childnode refid="102" relation="include">
-        </childnode>
-      </node>
-      <node id="83">
-        <label>AGRemapCore/model/SectionIterData.h</label>
-        <link refid="_section_iter_data_8h"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="46" relation="include">
-        </childnode>
-        <childnode refid="84" relation="include">
-        </childnode>
-        <childnode refid="89" relation="include">
-        </childnode>
-        <childnode refid="97" relation="include">
         </childnode>
       </node>
       <node id="45">
         <label>AGRemapCore/model/VGRemap.h</label>
         <link refid="_v_g_remap_8h"/>
-        <childnode refid="16" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
@@ -336,17 +314,17 @@
       <node id="19">
         <label>AGRemapCore/model/Version.h</label>
         <link refid="_version_8h"/>
-        <childnode refid="16" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -360,7 +338,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="27">
@@ -372,7 +350,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="29">
@@ -384,21 +362,21 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
-      <node id="13">
+      <node id="14">
         <label>AGRemapCore/model/assets/Hashes.h</label>
         <link refid="_hashes_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="25">
@@ -410,7 +388,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="24">
@@ -422,7 +400,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="35">
@@ -434,7 +412,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="36">
@@ -446,7 +424,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
@@ -454,13 +432,13 @@
       <node id="33">
         <label>AGRemapCore/model/assets/ModAssets.h</label>
         <link refid="_mod_assets_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -474,13 +452,13 @@
       <node id="20">
         <label>AGRemapCore/model/assets/ModDictAssets.h</label>
         <link refid="_mod_dict_assets_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
@@ -493,22 +471,22 @@
         <childnode refid="22" relation="include">
         </childnode>
       </node>
-      <node id="15">
+      <node id="16">
         <label>AGRemapCore/model/assets/ModMappedAssets.h</label>
         <link refid="_mod_mapped_assets_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -536,7 +514,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="30">
@@ -548,7 +526,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="32">
@@ -568,7 +546,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="40">
@@ -580,7 +558,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="28">
@@ -592,7 +570,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="39">
@@ -604,7 +582,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="42">
@@ -616,7 +594,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="43">
@@ -628,7 +606,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="44">
@@ -649,104 +627,120 @@
         <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="50">
-        <label>AGRemapCore/model/iftemplate/IfContentPart.h</label>
-        <link refid="_if_content_part_8h"/>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
+      <node id="46">
+        <label>AGRemapCore/model/buffers/SkeletonNumberingProbe.h</label>
+        <link refid="_skeleton_numbering_probe_8h"/>
+        <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>AGRemapCore/model/iftemplate/IfContentPart.h</label>
+        <link refid="_if_content_part_8h"/>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
-        </childnode>
-        <childnode refid="67" relation="include">
-        </childnode>
-        <childnode refid="74" relation="include">
-        </childnode>
-      </node>
-      <node id="46">
-        <label>AGRemapCore/model/iftemplate/IfContentPartColour.h</label>
-        <link refid="_if_content_part_colour_8h"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
         <childnode refid="50" relation="include">
         </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
         <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
         </childnode>
         <childnode refid="75" relation="include">
         </childnode>
       </node>
-      <node id="85">
+      <node id="47">
+        <label>AGRemapCore/model/iftemplate/IfContentPartColour.h</label>
+        <link refid="_if_content_part_colour_8h"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+      </node>
+      <node id="86">
         <label>AGRemapCore/model/iftemplate/IfPredPart.h</label>
         <link refid="_if_pred_part_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="86" relation="include">
-        </childnode>
-        <childnode refid="53" relation="include">
-        </childnode>
         <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="88" relation="include">
         </childnode>
         <childnode refid="89" relation="include">
         </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
       </node>
-      <node id="84">
+      <node id="85">
         <label>AGRemapCore/model/iftemplate/IfTemplate.h</label>
         <link refid="_if_template_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
@@ -754,93 +748,93 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="49" relation="include">
         </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
         <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="85" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="94" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="87" relation="include">
+        <childnode refid="95" relation="include">
         </childnode>
         <childnode refid="88" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="96" relation="include">
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="97" relation="include">
         </childnode>
       </node>
-      <node id="90">
+      <node id="91">
         <label>AGRemapCore/model/iftemplate/IfTemplateNode.h</label>
         <link refid="_if_template_node_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="49" relation="include">
         </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
         <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="85" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
-        <childnode refid="93" relation="include">
+        <childnode refid="92" relation="include">
+        </childnode>
+        <childnode refid="94" relation="include">
         </childnode>
       </node>
-      <node id="53">
+      <node id="54">
         <label>AGRemapCore/model/iftemplate/IfTemplatePart.h</label>
         <link refid="_if_template_part_8h"/>
-        <childnode refid="16" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="55" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="58" relation="include">
         </childnode>
       </node>
-      <node id="94">
+      <node id="95">
         <label>AGRemapCore/model/iftemplate/IfTemplateTree.h</label>
         <link refid="_if_template_tree_8h"/>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
         <childnode refid="86" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="85" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
-        </childnode>
-        <childnode refid="88" relation="include">
-        </childnode>
-        <childnode refid="95" relation="include">
+        <childnode refid="96" relation="include">
         </childnode>
       </node>
       <node id="7">
@@ -856,15 +850,17 @@
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
@@ -906,22 +902,24 @@
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="59" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="76" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
-        <childnode refid="119" relation="include">
-        </childnode>
-        <childnode refid="105" relation="include">
+        <childnode refid="77" relation="include">
         </childnode>
         <childnode refid="120" relation="include">
         </childnode>
+        <childnode refid="106" relation="include">
+        </childnode>
         <childnode refid="121" relation="include">
         </childnode>
-        <childnode refid="123" relation="include">
+        <childnode refid="122" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
         </childnode>
       </node>
-      <node id="76">
+      <node id="77">
         <label>AGRemapCore/model/strategies/iniFixers/BaseIniFixer.h</label>
         <link refid="_base_ini_fixer_8h"/>
         <childnode refid="3" relation="include">
@@ -930,16 +928,16 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
-        <childnode refid="104" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
         <childnode refid="105" relation="include">
         </childnode>
-        <childnode refid="118" relation="include">
+        <childnode refid="106" relation="include">
+        </childnode>
+        <childnode refid="119" relation="include">
         </childnode>
       </node>
-      <node id="112">
+      <node id="113">
         <label>AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h</label>
         <link refid="_base_ini_part_edit_8h"/>
         <childnode refid="11" relation="include">
@@ -948,43 +946,43 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="107">
+      <node id="108">
         <label>AGRemapCore/model/strategies/iniFixers/GraphEditVariables.h</label>
         <link refid="_graph_edit_variables_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="108" relation="include">
-        </childnode>
         <childnode refid="109" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="110" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="84" relation="include">
+        <childnode refid="85" relation="include">
         </childnode>
       </node>
-      <node id="119">
+      <node id="120">
         <label>AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h</label>
         <link refid="_ini_fix_builder_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -994,7 +992,7 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -1002,10 +1000,10 @@
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="76" relation="include">
+        <childnode refid="77" relation="include">
         </childnode>
       </node>
-      <node id="104">
+      <node id="105">
         <label>AGRemapCore/model/strategies/iniFixers/IniFixingContext.h</label>
         <link refid="_ini_fixing_context_8h"/>
         <childnode refid="3" relation="include">
@@ -1013,52 +1011,52 @@
         <childnode refid="4" relation="include">
         </childnode>
       </node>
-      <node id="111">
+      <node id="112">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h</label>
         <link refid="_base_ini_graph_group_edit_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="112" relation="include">
-        </childnode>
         <childnode refid="113" relation="include">
         </childnode>
-        <childnode refid="115" relation="include">
+        <childnode refid="114" relation="include">
+        </childnode>
+        <childnode refid="116" relation="include">
         </childnode>
       </node>
-      <node id="110">
+      <node id="111">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h</label>
         <link refid="_graph_collect_row_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="111" relation="include">
+        <childnode refid="112" relation="include">
         </childnode>
-        <childnode refid="89" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
       </node>
-      <node id="113">
+      <node id="114">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IIniGraphGroups.h</label>
         <link refid="_i_ini_graph_groups_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -1066,41 +1064,41 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="77" relation="include">
-        </childnode>
         <childnode refid="78" relation="include">
         </childnode>
-        <childnode refid="84" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="85" relation="include">
         </childnode>
-        <childnode refid="114" relation="include">
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="115" relation="include">
         </childnode>
       </node>
-      <node id="105">
+      <node id="106">
         <label>AGRemapCore/model/strategies/iniParsers/BaseIniParser.h</label>
         <link refid="_base_ini_parser_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="77" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
-        <childnode refid="106" relation="include">
+        <childnode refid="107" relation="include">
         </childnode>
-        <childnode refid="117" relation="include">
+        <childnode refid="118" relation="include">
         </childnode>
       </node>
-      <node id="120">
+      <node id="121">
         <label>AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h</label>
         <link refid="_ini_parse_builder_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -1112,13 +1110,13 @@
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="105" relation="include">
+        <childnode refid="106" relation="include">
         </childnode>
       </node>
-      <node id="106">
+      <node id="107">
         <label>AGRemapCore/model/strategies/iniParsers/IniParseData.h</label>
         <link refid="_ini_parse_data_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
@@ -1126,24 +1124,24 @@
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="107" relation="include">
+        <childnode refid="108" relation="include">
         </childnode>
-        <childnode refid="110" relation="include">
+        <childnode refid="111" relation="include">
         </childnode>
-        <childnode refid="116" relation="include">
+        <childnode refid="117" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
       </node>
-      <node id="116">
+      <node id="117">
         <label>AGRemapCore/model/strategies/iniParsers/TextureRoles.h</label>
         <link refid="_texture_roles_8h"/>
         <childnode refid="10" relation="include">
@@ -1154,27 +1152,27 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="78" relation="include">
-        </childnode>
-      </node>
-      <node id="121">
-        <label>AGRemapCore/model/strategies/iniRemovers/BaseIniRemover.h</label>
-        <link refid="_base_ini_remover_8h"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="122" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
       </node>
       <node id="122">
+        <label>AGRemapCore/model/strategies/iniRemovers/BaseIniRemover.h</label>
+        <link refid="_base_ini_remover_8h"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="123" relation="include">
+        </childnode>
+      </node>
+      <node id="123">
         <label>AGRemapCore/model/strategies/iniRemovers/IniRemovalContext.h</label>
         <link refid="_ini_removal_context_8h"/>
       </node>
-      <node id="123">
+      <node id="124">
         <label>AGRemapCore/model/strategies/iniRemovers/IniRemoveBuilder.h</label>
         <link refid="_ini_remove_builder_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
@@ -1186,238 +1184,238 @@
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="121" relation="include">
+        <childnode refid="122" relation="include">
         </childnode>
       </node>
       <node id="37">
         <label>AGRemapCore/model/textures/Colour.h</label>
         <link refid="_colour_8h"/>
-        <childnode refid="16" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="60">
+      <node id="61">
         <label>AGRemapCore/tools/Algo.h</label>
         <link refid="_algo_8h"/>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="61" relation="include">
-        </childnode>
         <childnode refid="62" relation="include">
-        </childnode>
-      </node>
-      <node id="128">
-        <label>AGRemapCore/tools/BiMap.h</label>
-        <link refid="_bi_map_8h"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="129" relation="include">
-        </childnode>
-      </node>
-      <node id="98">
-        <label>AGRemapCore/tools/Generator.h</label>
-        <link refid="_generator_8h"/>
-        <childnode refid="99" relation="include">
-        </childnode>
-        <childnode refid="100" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="101" relation="include">
-        </childnode>
-      </node>
-      <node id="57">
-        <label>AGRemapCore/tools/ObjectLifetime.h</label>
-        <link refid="_object_lifetime_8h"/>
-      </node>
-      <node id="59">
-        <label>AGRemapCore/tools/Ranges.h</label>
-        <link refid="_ranges_8h"/>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="60" relation="include">
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
       </node>
-      <node id="130">
+      <node id="129">
+        <label>AGRemapCore/tools/BiMap.h</label>
+        <link refid="_bi_map_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="130" relation="include">
+        </childnode>
+      </node>
+      <node id="99">
+        <label>AGRemapCore/tools/Generator.h</label>
+        <link refid="_generator_8h"/>
+        <childnode refid="100" relation="include">
+        </childnode>
+        <childnode refid="101" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="102" relation="include">
+        </childnode>
+      </node>
+      <node id="58">
+        <label>AGRemapCore/tools/ObjectLifetime.h</label>
+        <link refid="_object_lifetime_8h"/>
+      </node>
+      <node id="60">
+        <label>AGRemapCore/tools/Ranges.h</label>
+        <link refid="_ranges_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+      </node>
+      <node id="131">
         <label>AGRemapCore/tools/StringHash.h</label>
         <link refid="_string_hash_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="127" relation="include">
+        <childnode refid="128" relation="include">
         </childnode>
       </node>
-      <node id="55">
+      <node id="56">
         <label>AGRemapCore/tools/idGenerator/BaseIdGenerator.h</label>
         <link refid="_base_id_generator_8h"/>
       </node>
-      <node id="54">
+      <node id="55">
         <label>AGRemapCore/tools/idGenerator/IncIdGenerator.h</label>
         <link refid="_inc_id_generator_8h"/>
-        <childnode refid="55" relation="include">
-        </childnode>
         <childnode refid="56" relation="include">
         </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
       </node>
-      <node id="91">
+      <node id="92">
         <label>AGRemapCore/tools/nodes/Node.h</label>
         <link refid="_node_8h"/>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
+        <childnode refid="93" relation="include">
         </childnode>
       </node>
-      <node id="64">
+      <node id="65">
         <label>AGRemapCore/tools/orderedMultiMap/BaseOrderedMultiMap.h</label>
         <link refid="_base_ordered_multi_map_8h"/>
-        <childnode refid="51" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="65" relation="include">
+        <childnode refid="66" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="59" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
         </childnode>
       </node>
-      <node id="58">
+      <node id="59">
         <label>AGRemapCore/tools/orderedMultiMap/IOrderedMultiMap.h</label>
         <link refid="_i_ordered_multi_map_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-      </node>
-      <node id="69">
-        <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMap.h</label>
-        <link refid="_ordered_multi_map_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+      </node>
+      <node id="70">
+        <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMap.h</label>
+        <link refid="_ordered_multi_map_8h"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
-        <childnode refid="64" relation="include">
-        </childnode>
-        <childnode refid="70" relation="include">
-        </childnode>
-      </node>
-      <node id="67">
-        <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapAdapter.h</label>
-        <link refid="_ordered_multi_map_adapter_8h"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="68" relation="include">
-        </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
         </childnode>
         <childnode refid="71" relation="include">
         </childnode>
       </node>
-      <node id="71">
-        <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapSqrt.h</label>
-        <link refid="_ordered_multi_map_sqrt_8h"/>
+      <node id="68">
+        <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapAdapter.h</label>
+        <link refid="_ordered_multi_map_adapter_8h"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
         <childnode refid="72" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+      </node>
+      <node id="72">
+        <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapSqrt.h</label>
+        <link refid="_ordered_multi_map_sqrt_8h"/>
+        <childnode refid="73" relation="include">
         </childnode>
-        <childnode refid="65" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="14" relation="include">
+        <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="68" relation="include">
+        <childnode refid="69" relation="include">
         </childnode>
-        <childnode refid="64" relation="include">
+        <childnode refid="65" relation="include">
         </childnode>
-        <childnode refid="73" relation="include">
+        <childnode refid="74" relation="include">
         </childnode>
       </node>
-      <node id="87">
+      <node id="88">
         <label>AGRemapCore/tools/parsing/ParseContext.h</label>
         <link refid="_parse_context_8h"/>
         <childnode refid="2" relation="include">
@@ -1427,24 +1425,24 @@
         <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="125">
+      <node id="126">
         <label>AGRemapCore/tools/tries/BaseAhoCorasickDFA.h</label>
         <link refid="_base_aho_corasick_d_f_a_8h"/>
-        <childnode refid="12" relation="include">
+        <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="126" relation="include">
+        <childnode refid="127" relation="include">
         </childnode>
-        <childnode refid="132" relation="include">
+        <childnode refid="133" relation="include">
         </childnode>
       </node>
-      <node id="126">
+      <node id="127">
         <label>AGRemapCore/tools/tries/BaseTrie.h</label>
         <link refid="_base_trie_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="127" relation="include">
+        <childnode refid="128" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
@@ -1458,63 +1456,68 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="128" relation="include">
+        <childnode refid="129" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
-        </childnode>
-        <childnode refid="130" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
         <childnode refid="131" relation="include">
         </childnode>
+        <childnode refid="132" relation="include">
+        </childnode>
       </node>
-      <node id="88">
+      <node id="89">
         <label>AGRemapCore/tools/z3/Z3Context.h</label>
         <link refid="_z3_context_8h"/>
         <childnode refid="11" relation="include">
         </childnode>
       </node>
-      <node id="89">
+      <node id="90">
         <label>AGRemapCore/tools/z3/Z3Predicate.h</label>
         <link refid="_z3_predicate_8h"/>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
         </childnode>
       </node>
-      <node id="101">
-        <label>Generator.tpp</label>
-      </node>
-      <node id="114">
-        <label>IIniGraphGroups.tpp</label>
-      </node>
-      <node id="74">
-        <label>IfContentPart.tpp</label>
-      </node>
-      <node id="75">
-        <label>IfContentPartColour.tpp</label>
-      </node>
-      <node id="96">
-        <label>IfTemplate.tpp</label>
-      </node>
-      <node id="93">
-        <label>IfTemplateNode.tpp</label>
-      </node>
-      <node id="95">
-        <label>IfTemplateTree.tpp</label>
-      </node>
-      <node id="56">
-        <label>IncIdGenerator.tpp</label>
-      </node>
-      <node id="103">
-        <label>IniGraphGroup.tpp</label>
+      <node id="83">
+        <label>CallGraph.tpp</label>
       </node>
       <node id="102">
+        <label>Generator.tpp</label>
+      </node>
+      <node id="115">
+        <label>IIniGraphGroups.tpp</label>
+      </node>
+      <node id="75">
+        <label>IfContentPart.tpp</label>
+      </node>
+      <node id="76">
+        <label>IfContentPartColour.tpp</label>
+      </node>
+      <node id="97">
+        <label>IfTemplate.tpp</label>
+      </node>
+      <node id="94">
+        <label>IfTemplateNode.tpp</label>
+      </node>
+      <node id="96">
+        <label>IfTemplateTree.tpp</label>
+      </node>
+      <node id="57">
+        <label>IncIdGenerator.tpp</label>
+      </node>
+      <node id="104">
+        <label>IniGraphGroup.tpp</label>
+      </node>
+      <node id="103">
         <label>IniSectionGraph.tpp</label>
       </node>
       <node id="34">
@@ -1526,49 +1529,49 @@
       <node id="23">
         <label>ModMappedAssets.tpp</label>
       </node>
-      <node id="92">
+      <node id="93">
         <label>Node.tpp</label>
       </node>
-      <node id="70">
+      <node id="71">
         <label>OrderedMultiMap.tpp</label>
       </node>
-      <node id="73">
+      <node id="74">
         <label>OrderedMultiMapSqrt.tpp</label>
       </node>
-      <node id="63">
+      <node id="64">
         <label>Ranges.tpp</label>
       </node>
-      <node id="97">
+      <node id="98">
         <label>SectionIterData.tpp</label>
       </node>
-      <node id="51">
+      <node id="52">
         <label>algorithm</label>
       </node>
       <node id="8">
         <label>array</label>
       </node>
-      <node id="72">
+      <node id="73">
         <label>cmath</label>
       </node>
-      <node id="99">
+      <node id="100">
         <label>coroutine</label>
       </node>
-      <node id="16">
+      <node id="17">
         <label>cstddef</label>
       </node>
       <node id="9">
         <label>cstdint</label>
       </node>
-      <node id="79">
+      <node id="80">
         <label>deque</label>
       </node>
-      <node id="100">
+      <node id="101">
         <label>exception</label>
       </node>
-      <node id="17">
+      <node id="18">
         <label>functional</label>
       </node>
-      <node id="65">
+      <node id="66">
         <label>list</label>
       </node>
       <node id="10">
@@ -1580,37 +1583,37 @@
       <node id="2">
         <label>optional</label>
       </node>
-      <node id="61">
+      <node id="62">
         <label>queue</label>
       </node>
-      <node id="47">
+      <node id="48">
         <label>set</label>
       </node>
-      <node id="18">
+      <node id="12">
         <label>stdexcept</label>
       </node>
       <node id="3">
         <label>string</label>
       </node>
-      <node id="127">
+      <node id="128">
         <label>string_view</label>
       </node>
-      <node id="49">
+      <node id="50">
         <label>tsl/ordered_map.h</label>
       </node>
-      <node id="68">
+      <node id="69">
         <label>tsl/ordered_set.h</label>
       </node>
-      <node id="12">
+      <node id="13">
         <label>tuple</label>
       </node>
-      <node id="52">
+      <node id="53">
         <label>type_traits</label>
       </node>
-      <node id="108">
+      <node id="109">
         <label>typeindex</label>
       </node>
-      <node id="109">
+      <node id="110">
         <label>typeinfo</label>
       </node>
       <node id="4">
@@ -1619,10 +1622,10 @@
       <node id="5">
         <label>unordered_set</label>
       </node>
-      <node id="14">
+      <node id="15">
         <label>utility</label>
       </node>
-      <node id="48">
+      <node id="49">
         <label>variant</label>
       </node>
       <node id="6">
@@ -1635,91 +1638,111 @@
         <link refid="_mod_type_id_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="114" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="131" relation="include">
+        <childnode refid="93" relation="include">
         </childnode>
-        <childnode refid="149" relation="include">
+        <childnode refid="94" relation="include">
         </childnode>
-        <childnode refid="150" relation="include">
+        <childnode refid="95" relation="include">
         </childnode>
-        <childnode refid="151" relation="include">
+        <childnode refid="96" relation="include">
         </childnode>
-        <childnode refid="152" relation="include">
+        <childnode refid="97" relation="include">
         </childnode>
-        <childnode refid="153" relation="include">
+        <childnode refid="98" relation="include">
         </childnode>
-        <childnode refid="154" relation="include">
+        <childnode refid="99" relation="include">
         </childnode>
-        <childnode refid="155" relation="include">
+        <childnode refid="100" relation="include">
         </childnode>
-        <childnode refid="156" relation="include">
+        <childnode refid="101" relation="include">
         </childnode>
-        <childnode refid="157" relation="include">
+        <childnode refid="102" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
+        <childnode refid="103" relation="include">
         </childnode>
-        <childnode refid="158" relation="include">
+        <childnode refid="104" relation="include">
         </childnode>
-        <childnode refid="159" relation="include">
-        </childnode>
-        <childnode refid="160" relation="include">
-        </childnode>
-        <childnode refid="161" relation="include">
-        </childnode>
-        <childnode refid="162" relation="include">
-        </childnode>
-        <childnode refid="163" relation="include">
-        </childnode>
-        <childnode refid="164" relation="include">
-        </childnode>
-        <childnode refid="165" relation="include">
+        <childnode refid="105" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="11" relation="include">
+        <childnode refid="106" relation="include">
         </childnode>
-        <childnode refid="166" relation="include">
+        <childnode refid="107" relation="include">
         </childnode>
-        <childnode refid="167" relation="include">
+        <childnode refid="108" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="109" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="110" relation="include">
         </childnode>
-        <childnode refid="168" relation="include">
+        <childnode refid="111" relation="include">
         </childnode>
-        <childnode refid="169" relation="include">
+        <childnode refid="112" relation="include">
         </childnode>
-        <childnode refid="170" relation="include">
+        <childnode refid="113" relation="include">
         </childnode>
-        <childnode refid="171" relation="include">
+        <childnode refid="114" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="115" relation="include">
+        </childnode>
+        <childnode refid="116" relation="include">
+        </childnode>
+        <childnode refid="117" relation="include">
+        </childnode>
+        <childnode refid="118" relation="include">
+        </childnode>
+        <childnode refid="119" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
+        </childnode>
+        <childnode refid="121" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
-        <childnode refid="172" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
-        <childnode refid="173" relation="include">
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
         </childnode>
         <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="174" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="175" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="176" relation="include">
-        </childnode>
-        <childnode refid="177" relation="include">
-        </childnode>
-        <childnode refid="178" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
         </childnode>
@@ -1743,19 +1766,11 @@
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
-        <childnode refid="116" relation="include">
-        </childnode>
-        <childnode refid="118" relation="include">
-        </childnode>
         <childnode refid="66" relation="include">
         </childnode>
         <childnode refid="67" relation="include">
         </childnode>
         <childnode refid="68" relation="include">
-        </childnode>
-        <childnode refid="120" relation="include">
-        </childnode>
-        <childnode refid="122" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
@@ -1768,6 +1783,8 @@
         <childnode refid="73" relation="include">
         </childnode>
         <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
         </childnode>
         <childnode refid="76" relation="include">
         </childnode>
@@ -1803,411 +1820,225 @@
         </childnode>
         <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="93" relation="include">
+        <childnode refid="122" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="123" relation="include">
+        </childnode>
+        <childnode refid="124" relation="include">
         </childnode>
         <childnode refid="125" relation="include">
         </childnode>
-        <childnode refid="94" relation="include">
-        </childnode>
-        <childnode refid="95" relation="include">
-        </childnode>
-        <childnode refid="96" relation="include">
-        </childnode>
-        <childnode refid="97" relation="include">
-        </childnode>
-        <childnode refid="98" relation="include">
-        </childnode>
-        <childnode refid="99" relation="include">
-        </childnode>
-        <childnode refid="100" relation="include">
-        </childnode>
-        <childnode refid="101" relation="include">
-        </childnode>
-        <childnode refid="102" relation="include">
-        </childnode>
-        <childnode refid="103" relation="include">
+        <childnode refid="126" relation="include">
         </childnode>
         <childnode refid="127" relation="include">
         </childnode>
+        <childnode refid="128" relation="include">
+        </childnode>
         <childnode refid="129" relation="include">
         </childnode>
-        <childnode refid="104" relation="include">
+        <childnode refid="130" relation="include">
         </childnode>
-        <childnode refid="105" relation="include">
+        <childnode refid="131" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="106" relation="include">
-        </childnode>
-        <childnode refid="107" relation="include">
-        </childnode>
-        <childnode refid="108" relation="include">
-        </childnode>
-        <childnode refid="109" relation="include">
-        </childnode>
-        <childnode refid="110" relation="include">
-        </childnode>
-        <childnode refid="111" relation="include">
-        </childnode>
-        <childnode refid="112" relation="include">
-        </childnode>
-        <childnode refid="113" relation="include">
-        </childnode>
-        <childnode refid="179" relation="include">
-        </childnode>
-        <childnode refid="180" relation="include">
-        </childnode>
-        <childnode refid="181" relation="include">
-        </childnode>
-        <childnode refid="182" relation="include">
-        </childnode>
-        <childnode refid="183" relation="include">
-        </childnode>
-        <childnode refid="184" relation="include">
-        </childnode>
-        <childnode refid="185" relation="include">
-        </childnode>
-        <childnode refid="186" relation="include">
-        </childnode>
-        <childnode refid="187" relation="include">
-        </childnode>
-        <childnode refid="188" relation="include">
-        </childnode>
-        <childnode refid="189" relation="include">
-        </childnode>
-        <childnode refid="190" relation="include">
-        </childnode>
-        <childnode refid="191" relation="include">
-        </childnode>
-        <childnode refid="192" relation="include">
-        </childnode>
-        <childnode refid="193" relation="include">
-        </childnode>
-        <childnode refid="194" relation="include">
-        </childnode>
-      </node>
-      <node id="3">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliFixer.h</label>
-        <link refid="_changli_fixer_8h"/>
-        <childnode refid="4" relation="include">
-        </childnode>
-      </node>
-      <node id="5">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliTattooShader.h</label>
-        <link refid="_changli_tattoo_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-      </node>
-      <node id="132">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliTextures.h</label>
-        <link refid="_changli_textures_8h"/>
-        <childnode refid="4" relation="include">
+        <childnode refid="132" relation="include">
         </childnode>
         <childnode refid="133" relation="include">
         </childnode>
-        <childnode refid="116" relation="include">
-        </childnode>
         <childnode refid="134" relation="include">
         </childnode>
+        <childnode refid="135" relation="include">
+        </childnode>
+        <childnode refid="136" relation="include">
+        </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
       </node>
-      <node id="8">
-        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h</label>
-        <link refid="_changli_upper_shader_8h"/>
+      <node id="3">
+        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliList.h</label>
+        <link refid="_changli_list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>include/AGRemapCore/data/IniFixData/Changli/ChangliSteps.h</label>
+        <link refid="_changli_steps_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="10">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphFixer.h</label>
-        <link refid="_changli_nymph_fixer_8h"/>
-        <childnode refid="11" relation="include">
+        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphList.h</label>
+        <link refid="_changli_nymph_list_8h"/>
+        <childnode refid="4" relation="include">
         </childnode>
-      </node>
-      <node id="12">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h</label>
-        <link refid="_changli_nymph_shawl_shader_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
       </node>
-      <node id="14">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h</label>
-        <link refid="_changli_nymph_sheer_shader_8h"/>
+      <node id="11">
+        <label>include/AGRemapCore/data/IniFixData/Chisa/ChisaList.h</label>
+        <link refid="_chisa_list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
       </node>
-      <node id="135">
-        <label>include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphTextures.h</label>
-        <link refid="_changli_nymph_textures_8h"/>
-        <childnode refid="11" relation="include">
+      <node id="13">
+        <label>include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h</label>
+        <link refid="_chisa_parfait_list_8h"/>
+        <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="136" relation="include">
+        <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="118" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>include/AGRemapCore/data/IniFixData/Chisa/ChisaFixer.h</label>
-        <link refid="_chisa_fixer_8h"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-      </node>
-      <node id="137">
-        <label>include/AGRemapCore/data/IniFixData/Chisa/ChisaTextures.h</label>
-        <link refid="_chisa_textures_8h"/>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="138" relation="include">
-        </childnode>
-        <childnode refid="120" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
-      <node id="18">
-        <label>include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitFixer.h</label>
-        <link refid="_chisa_parfait_fixer_8h"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-      </node>
-      <node id="139">
-        <label>include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitTextures.h</label>
-        <link refid="_chisa_parfait_textures_8h"/>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="140" relation="include">
-        </childnode>
-        <childnode refid="122" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
-      <node id="20">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h</label>
-        <link refid="_lynae_bangs_shader_8h"/>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
       </node>
-      <node id="22">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</label>
-        <link refid="_lynae_film_shader_8h"/>
+      <node id="15">
+        <label>include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiList.h</label>
+        <link refid="_jinhsi_list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+      </node>
+      <node id="17">
+        <label>include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.h</label>
+        <link refid="_jinhsi_blossom_list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h</label>
+        <link refid="_lynae_list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h</label>
+        <link refid="_lynae_peppermint_list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h</label>
+        <link refid="_miyabi_list_8h"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>include/AGRemapCore/data/IniFixData/Sanhua/SanhuaList.h</label>
+        <link refid="_sanhua_list_8h"/>
+        <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="6" relation="include">
         </childnode>
       </node>
-      <node id="26">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFixer.h</label>
-        <link refid="_lynae_fixer_8h"/>
+      <node id="25">
+        <label>include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.h</label>
+        <link refid="_sanhua_exorcist_list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>include/AGRemapCore/data/IniFixData/WWMIList.h</label>
+        <link refid="_w_w_m_i_list_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
         <childnode refid="27" relation="include">
         </childnode>
       </node>
       <node id="28">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h</label>
-        <link refid="_lynae_hair_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
+        <label>include/AGRemapCore/data/IniFixData/ZZMIList.h</label>
+        <link refid="_z_z_m_i_list_8h"/>
         <childnode refid="29" relation="include">
-        </childnode>
-      </node>
-      <node id="30">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h</label>
-        <link refid="_lynae_lower_shader_8h"/>
-        <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="141">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeTextures.h</label>
-        <link refid="_lynae_textures_8h"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="142" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
       <node id="32">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h</label>
-        <link refid="_lynae_upper_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
+        <label>include/AGRemapCore/data/IniParseData/GIMIClassicParser.h</label>
+        <link refid="_g_i_m_i_classic_parser_8h"/>
         <childnode refid="33" relation="include">
-        </childnode>
-      </node>
-      <node id="34">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.h</label>
-        <link refid="_lynae_peppermint_fixer_8h"/>
-        <childnode refid="35" relation="include">
-        </childnode>
-      </node>
-      <node id="36">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h</label>
-        <link refid="_lynae_peppermint_lower_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-      </node>
-      <node id="38">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h</label>
-        <link refid="_lynae_peppermint_sheer_coat_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="39" relation="include">
-        </childnode>
-      </node>
-      <node id="40">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h</label>
-        <link refid="_lynae_peppermint_sheer_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="41" relation="include">
-        </childnode>
-      </node>
-      <node id="42">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h</label>
-        <link refid="_lynae_peppermint_solid_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-      </node>
-      <node id="143">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.h</label>
-        <link refid="_lynae_peppermint_textures_8h"/>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="144" relation="include">
-        </childnode>
-        <childnode refid="125" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
-      <node id="44">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.h</label>
-        <link refid="_lynae_peppermint_upper_shader_8h"/>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="45" relation="include">
-        </childnode>
-      </node>
-      <node id="46">
-        <label>include/AGRemapCore/data/IniFixData/Sanhua/SanhuaFixer.h</label>
-        <link refid="_sanhua_fixer_8h"/>
-        <childnode refid="47" relation="include">
-        </childnode>
-      </node>
-      <node id="145">
-        <label>include/AGRemapCore/data/IniFixData/Sanhua/SanhuaTextures.h</label>
-        <link refid="_sanhua_textures_8h"/>
-        <childnode refid="47" relation="include">
-        </childnode>
-        <childnode refid="146" relation="include">
-        </childnode>
-        <childnode refid="127" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
-      <node id="48">
-        <label>include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistFixer.h</label>
-        <link refid="_sanhua_exorcist_fixer_8h"/>
-        <childnode refid="49" relation="include">
-        </childnode>
-      </node>
-      <node id="147">
-        <label>include/AGRemapCore/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.h</label>
-        <link refid="_sanhua_exorcist_textures_8h"/>
-        <childnode refid="49" relation="include">
-        </childnode>
-        <childnode refid="148" relation="include">
-        </childnode>
-        <childnode refid="129" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
-      <node id="2">
-        <label>include/AGRemapCore/data/IniFixData/WWMIFixer.h</label>
-        <link refid="_w_w_m_i_fixer_8h"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
         <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
         </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
         <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="42" relation="include">
         </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
         <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
         <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
         </childnode>
         <childnode refid="49" relation="include">
         </childnode>
@@ -2217,34 +2048,8 @@
         </childnode>
         <childnode refid="52" relation="include">
         </childnode>
-      </node>
-      <node id="115">
-        <label>include/AGRemapCore/data/IniParseData/Changli/ChangliParser.h</label>
-        <link refid="_changli_parser_8h"/>
-        <childnode refid="116" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
-      </node>
-      <node id="117">
-        <label>include/AGRemapCore/data/IniParseData/ChangliNymph/ChangliNymphParser.h</label>
-        <link refid="_changli_nymph_parser_8h"/>
-        <childnode refid="118" relation="include">
-        </childnode>
-      </node>
-      <node id="119">
-        <label>include/AGRemapCore/data/IniParseData/Chisa/ChisaParser.h</label>
-        <link refid="_chisa_parser_8h"/>
-        <childnode refid="120" relation="include">
-        </childnode>
-      </node>
-      <node id="121">
-        <label>include/AGRemapCore/data/IniParseData/ChisaParfait/ChisaParfaitParser.h</label>
-        <link refid="_chisa_parfait_parser_8h"/>
-        <childnode refid="122" relation="include">
-        </childnode>
-      </node>
-      <node id="53">
-        <label>include/AGRemapCore/data/IniParseData/GIMIClassicParser.h</label>
-        <link refid="_g_i_m_i_classic_parser_8h"/>
         <childnode refid="54" relation="include">
         </childnode>
         <childnode refid="55" relation="include">
@@ -2323,748 +2128,488 @@
         </childnode>
         <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="93" relation="include">
-        </childnode>
-        <childnode refid="94" relation="include">
-        </childnode>
-        <childnode refid="95" relation="include">
-        </childnode>
-        <childnode refid="96" relation="include">
-        </childnode>
-        <childnode refid="97" relation="include">
-        </childnode>
-        <childnode refid="98" relation="include">
-        </childnode>
-        <childnode refid="99" relation="include">
-        </childnode>
-        <childnode refid="100" relation="include">
-        </childnode>
-        <childnode refid="101" relation="include">
-        </childnode>
-        <childnode refid="102" relation="include">
-        </childnode>
-        <childnode refid="103" relation="include">
-        </childnode>
-        <childnode refid="104" relation="include">
-        </childnode>
-        <childnode refid="105" relation="include">
-        </childnode>
-        <childnode refid="106" relation="include">
-        </childnode>
-        <childnode refid="107" relation="include">
-        </childnode>
-        <childnode refid="108" relation="include">
-        </childnode>
-        <childnode refid="109" relation="include">
-        </childnode>
-        <childnode refid="110" relation="include">
-        </childnode>
-        <childnode refid="111" relation="include">
-        </childnode>
-        <childnode refid="112" relation="include">
-        </childnode>
-        <childnode refid="113" relation="include">
-        </childnode>
       </node>
-      <node id="123">
-        <label>include/AGRemapCore/data/IniParseData/Lynae/LynaeParser.h</label>
-        <link refid="_lynae_parser_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="124">
-        <label>include/AGRemapCore/data/IniParseData/LynaePeppermint/LynaePeppermintParser.h</label>
-        <link refid="_lynae_peppermint_parser_8h"/>
-        <childnode refid="125" relation="include">
-        </childnode>
-      </node>
-      <node id="126">
-        <label>include/AGRemapCore/data/IniParseData/Sanhua/SanhuaParser.h</label>
-        <link refid="_sanhua_parser_8h"/>
-        <childnode refid="127" relation="include">
-        </childnode>
-      </node>
-      <node id="128">
-        <label>include/AGRemapCore/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.h</label>
-        <link refid="_sanhua_exorcist_parser_8h"/>
-        <childnode refid="129" relation="include">
-        </childnode>
-      </node>
-      <node id="114">
-        <label>include/AGRemapCore/data/IniParseData/WWMIParser.h</label>
-        <link refid="_w_w_m_i_parser_8h"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="115" relation="include">
-        </childnode>
-        <childnode refid="117" relation="include">
-        </childnode>
-        <childnode refid="119" relation="include">
-        </childnode>
-        <childnode refid="121" relation="include">
-        </childnode>
-        <childnode refid="123" relation="include">
-        </childnode>
-        <childnode refid="124" relation="include">
-        </childnode>
-        <childnode refid="126" relation="include">
-        </childnode>
-        <childnode refid="128" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="116" relation="include">
-        </childnode>
-        <childnode refid="118" relation="include">
-        </childnode>
-        <childnode refid="120" relation="include">
-        </childnode>
-        <childnode refid="122" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="125" relation="include">
-        </childnode>
-        <childnode refid="127" relation="include">
-        </childnode>
-        <childnode refid="129" relation="include">
-        </childnode>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="130" relation="include">
-        </childnode>
-      </node>
-      <node id="131">
-        <label>include/AGRemapCore/data/WWMITextureFacts.h</label>
-        <link refid="_w_w_m_i_texture_facts_8h"/>
-        <childnode refid="132" relation="include">
-        </childnode>
-        <childnode refid="135" relation="include">
-        </childnode>
-        <childnode refid="137" relation="include">
-        </childnode>
-        <childnode refid="139" relation="include">
-        </childnode>
-        <childnode refid="141" relation="include">
-        </childnode>
-        <childnode refid="143" relation="include">
-        </childnode>
-        <childnode refid="145" relation="include">
-        </childnode>
-        <childnode refid="147" relation="include">
-        </childnode>
-        <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="114" relation="include">
-        </childnode>
-        <childnode refid="50" relation="include">
-        </childnode>
-        <childnode refid="134" relation="include">
-        </childnode>
-      </node>
-      <node id="149">
+      <node id="93">
         <label>src/RemapServiceCLI.cpp</label>
         <link refid="_remap_service_c_l_i_8cpp"/>
       </node>
-      <node id="150">
+      <node id="94">
         <label>src/constants/GIBuilder.cpp</label>
         <link refid="_g_i_builder_8cpp"/>
       </node>
-      <node id="151">
+      <node id="95">
         <label>src/constants/GlobalIniClassifiers.cpp</label>
         <link refid="_global_ini_classifiers_8cpp"/>
       </node>
-      <node id="152">
+      <node id="96">
         <label>src/constants/GlobalModTypes.cpp</label>
         <link refid="_global_mod_types_8cpp"/>
       </node>
-      <node id="153">
+      <node id="97">
         <label>src/constants/ModTypeId.cpp</label>
         <link refid="_mod_type_id_8cpp"/>
       </node>
-      <node id="154">
+      <node id="98">
         <label>src/constants/WWMIBuilder.cpp</label>
         <link refid="_w_w_m_i_builder_8cpp"/>
       </node>
-      <node id="155">
+      <node id="99">
         <label>src/constants/ZZMIBuilder.cpp</label>
         <link refid="_z_z_m_i_builder_8cpp"/>
       </node>
-      <node id="156">
+      <node id="100">
         <label>src/data/BoneCentroidData.cpp</label>
         <link refid="_bone_centroid_data_8cpp"/>
       </node>
-      <node id="157">
+      <node id="101">
         <label>src/data/DrawPassData.cpp</label>
         <link refid="_draw_pass_data_8cpp"/>
       </node>
-      <node id="6">
+      <node id="102">
         <label>src/data/GameShaderData.cpp</label>
         <link refid="_game_shader_data_8cpp"/>
       </node>
-      <node id="158">
+      <node id="103">
         <label>src/data/HashData.cpp</label>
         <link refid="_hash_data_8cpp"/>
       </node>
-      <node id="159">
+      <node id="104">
         <label>src/data/IndexCountData.cpp</label>
         <link refid="_index_count_data_8cpp"/>
       </node>
-      <node id="160">
+      <node id="105">
         <label>src/data/IndexData.cpp</label>
         <link refid="_index_data_8cpp"/>
       </node>
-      <node id="161">
+      <node id="4">
         <label>src/data/IniFixBuilderData.cpp</label>
         <link refid="_ini_fix_builder_data_8cpp"/>
       </node>
-      <node id="162">
+      <node id="106">
         <label>src/data/IniFixData/Aether/AetherFixer.cpp</label>
         <link refid="_aether_fixer_8cpp"/>
       </node>
-      <node id="163">
+      <node id="107">
         <label>src/data/IniFixData/AetherHeaven/AetherHeavenFixer.cpp</label>
         <link refid="_aether_heaven_fixer_8cpp"/>
       </node>
-      <node id="164">
+      <node id="108">
         <label>src/data/IniFixData/Bennett/BennettFixer.cpp</label>
         <link refid="_bennett_fixer_8cpp"/>
       </node>
-      <node id="165">
+      <node id="109">
         <label>src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp</label>
         <link refid="_bennett_adventure_fixer_8cpp"/>
       </node>
-      <node id="4">
-        <label>src/data/IniFixData/Changli/ChangliFixer.cpp</label>
-        <link refid="_changli_fixer_8cpp"/>
+      <node id="5">
+        <label>src/data/IniFixData/Changli/ChangliList.cpp</label>
+        <link refid="_changli_list_8cpp"/>
       </node>
-      <node id="7">
-        <label>src/data/IniFixData/Changli/ChangliTattooShader.cpp</label>
-        <link refid="_changli_tattoo_shader_8cpp"/>
-      </node>
-      <node id="133">
-        <label>src/data/IniFixData/Changli/ChangliTextures.cpp</label>
-        <link refid="_changli_textures_8cpp"/>
+      <node id="8">
+        <label>src/data/IniFixData/Changli/ChangliSteps.cpp</label>
+        <link refid="_changli_steps_8cpp"/>
       </node>
       <node id="9">
-        <label>src/data/IniFixData/Changli/ChangliUpperShader.cpp</label>
-        <link refid="_changli_upper_shader_8cpp"/>
+        <label>src/data/IniFixData/ChangliNymph/ChangliNymphList.cpp</label>
+        <link refid="_changli_nymph_list_8cpp"/>
       </node>
-      <node id="11">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphFixer.cpp</label>
-        <link refid="_changli_nymph_fixer_8cpp"/>
-      </node>
-      <node id="13">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.cpp</label>
-        <link refid="_changli_nymph_shawl_shader_8cpp"/>
-      </node>
-      <node id="15">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.cpp</label>
-        <link refid="_changli_nymph_sheer_shader_8cpp"/>
-      </node>
-      <node id="136">
-        <label>src/data/IniFixData/ChangliNymph/ChangliNymphTextures.cpp</label>
-        <link refid="_changli_nymph_textures_8cpp"/>
-      </node>
-      <node id="166">
+      <node id="110">
         <label>src/data/IniFixData/Charlotte/CharlotteFixer.cpp</label>
         <link refid="_charlotte_fixer_8cpp"/>
       </node>
-      <node id="167">
+      <node id="111">
         <label>src/data/IniFixData/CharlotteHurlock/CharlotteHurlockFixer.cpp</label>
         <link refid="_charlotte_hurlock_fixer_8cpp"/>
       </node>
-      <node id="17">
-        <label>src/data/IniFixData/Chisa/ChisaFixer.cpp</label>
-        <link refid="_chisa_fixer_8cpp"/>
+      <node id="12">
+        <label>src/data/IniFixData/Chisa/ChisaList.cpp</label>
+        <link refid="_chisa_list_8cpp"/>
       </node>
-      <node id="138">
-        <label>src/data/IniFixData/Chisa/ChisaTextures.cpp</label>
-        <link refid="_chisa_textures_8cpp"/>
+      <node id="14">
+        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</label>
+        <link refid="_chisa_parfait_list_8cpp"/>
       </node>
-      <node id="19">
-        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</label>
-        <link refid="_chisa_parfait_fixer_8cpp"/>
-      </node>
-      <node id="140">
-        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitTextures.cpp</label>
-        <link refid="_chisa_parfait_textures_8cpp"/>
-      </node>
-      <node id="168">
+      <node id="112">
         <label>src/data/IniFixData/Citlali/CitlaliFixer.cpp</label>
         <link refid="_citlali_fixer_8cpp"/>
       </node>
-      <node id="169">
+      <node id="113">
         <label>src/data/IniFixData/CitlaliWhisperofStars/CitlaliWhisperofStarsFixer.cpp</label>
         <link refid="_citlali_whisperof_stars_fixer_8cpp"/>
       </node>
-      <node id="54">
+      <node id="33">
         <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
-      <node id="170">
+      <node id="16">
+        <label>src/data/IniFixData/Jinhsi/JinhsiList.cpp</label>
+        <link refid="_jinhsi_list_8cpp"/>
+      </node>
+      <node id="18">
+        <label>src/data/IniFixData/JinhsiBlossom/JinhsiBlossomList.cpp</label>
+        <link refid="_jinhsi_blossom_list_8cpp"/>
+      </node>
+      <node id="114">
         <label>src/data/IniFixData/Lumine/LumineFixer.cpp</label>
         <link refid="_lumine_fixer_8cpp"/>
       </node>
-      <node id="171">
+      <node id="115">
         <label>src/data/IniFixData/LumineHeaven/LumineHeavenFixer.cpp</label>
         <link refid="_lumine_heaven_fixer_8cpp"/>
       </node>
-      <node id="21">
-        <label>src/data/IniFixData/Lynae/LynaeBangsShader.cpp</label>
-        <link refid="_lynae_bangs_shader_8cpp"/>
+      <node id="20">
+        <label>src/data/IniFixData/Lynae/LynaeList.cpp</label>
+        <link refid="_lynae_list_8cpp"/>
       </node>
-      <node id="23">
-        <label>src/data/IniFixData/Lynae/LynaeFilmShader.cpp</label>
-        <link refid="_lynae_film_shader_8cpp"/>
+      <node id="22">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp</label>
+        <link refid="_lynae_peppermint_list_8cpp"/>
       </node>
-      <node id="27">
-        <label>src/data/IniFixData/Lynae/LynaeFixer.cpp</label>
-        <link refid="_lynae_fixer_8cpp"/>
+      <node id="30">
+        <label>src/data/IniFixData/Miyabi/MiyabiList.cpp</label>
+        <link refid="_miyabi_list_8cpp"/>
       </node>
-      <node id="29">
-        <label>src/data/IniFixData/Lynae/LynaeHairShader.cpp</label>
-        <link refid="_lynae_hair_shader_8cpp"/>
-      </node>
-      <node id="31">
-        <label>src/data/IniFixData/Lynae/LynaeLowerShader.cpp</label>
-        <link refid="_lynae_lower_shader_8cpp"/>
-      </node>
-      <node id="24">
-        <label>src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp</label>
-        <link refid="_lynae_props_film_flags_8cpp"/>
-      </node>
-      <node id="142">
-        <label>src/data/IniFixData/Lynae/LynaeTextures.cpp</label>
-        <link refid="_lynae_textures_8cpp"/>
-      </node>
-      <node id="33">
-        <label>src/data/IniFixData/Lynae/LynaeUpperShader.cpp</label>
-        <link refid="_lynae_upper_shader_8cpp"/>
-      </node>
-      <node id="35">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintFixer.cpp</label>
-        <link refid="_lynae_peppermint_fixer_8cpp"/>
-      </node>
-      <node id="37">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp</label>
-        <link refid="_lynae_peppermint_lower_shader_8cpp"/>
-      </node>
-      <node id="39">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp</label>
-        <link refid="_lynae_peppermint_sheer_coat_shader_8cpp"/>
-      </node>
-      <node id="41">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp</label>
-        <link refid="_lynae_peppermint_sheer_shader_8cpp"/>
-      </node>
-      <node id="43">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp</label>
-        <link refid="_lynae_peppermint_solid_shader_8cpp"/>
-      </node>
-      <node id="144">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintTextures.cpp</label>
-        <link refid="_lynae_peppermint_textures_8cpp"/>
-      </node>
-      <node id="45">
-        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp</label>
-        <link refid="_lynae_peppermint_upper_shader_8cpp"/>
-      </node>
-      <node id="172">
+      <node id="116">
         <label>src/data/IniFixData/Neuvillette/NeuvilletteFixer.cpp</label>
         <link refid="_neuvillette_fixer_8cpp"/>
       </node>
-      <node id="173">
+      <node id="117">
         <label>src/data/IniFixData/NeuvilletteMelusent/NeuvilletteMelusentFixer.cpp</label>
         <link refid="_neuvillette_melusent_fixer_8cpp"/>
       </node>
-      <node id="47">
-        <label>src/data/IniFixData/Sanhua/SanhuaFixer.cpp</label>
-        <link refid="_sanhua_fixer_8cpp"/>
+      <node id="24">
+        <label>src/data/IniFixData/Sanhua/SanhuaList.cpp</label>
+        <link refid="_sanhua_list_8cpp"/>
       </node>
-      <node id="146">
-        <label>src/data/IniFixData/Sanhua/SanhuaTextures.cpp</label>
-        <link refid="_sanhua_textures_8cpp"/>
+      <node id="26">
+        <label>src/data/IniFixData/SanhuaExorcist/SanhuaExorcistList.cpp</label>
+        <link refid="_sanhua_exorcist_list_8cpp"/>
       </node>
-      <node id="49">
-        <label>src/data/IniFixData/SanhuaExorcist/SanhuaExorcistFixer.cpp</label>
-        <link refid="_sanhua_exorcist_fixer_8cpp"/>
+      <node id="27">
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
       </node>
-      <node id="148">
-        <label>src/data/IniFixData/SanhuaExorcist/SanhuaExorcistTextures.cpp</label>
-        <link refid="_sanhua_exorcist_textures_8cpp"/>
-      </node>
-      <node id="50">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
-      </node>
-      <node id="51">
-        <label>src/data/IniFixData/WWMIFixerConfigs.cpp</label>
-        <link refid="_w_w_m_i_fixer_configs_8cpp"/>
-      </node>
-      <node id="174">
+      <node id="118">
         <label>src/data/IniFixData/Yaoyao/YaoyaoFixer.cpp</label>
         <link refid="_yaoyao_fixer_8cpp"/>
       </node>
-      <node id="175">
+      <node id="119">
         <label>src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp</label>
         <link refid="_yaoyao_bamboo_fixer_8cpp"/>
       </node>
-      <node id="176">
+      <node id="120">
         <label>src/data/IniFixData/Yelan/YelanFixer.cpp</label>
         <link refid="_yelan_fixer_8cpp"/>
       </node>
-      <node id="177">
+      <node id="121">
         <label>src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp</label>
         <link refid="_yelan_tranquil_fixer_8cpp"/>
       </node>
-      <node id="178">
+      <node id="31">
+        <label>src/data/IniFixData/ZZMIList.cpp</label>
+        <link refid="_z_z_m_i_list_8cpp"/>
+      </node>
+      <node id="6">
         <label>src/data/IniParseBuilderData.cpp</label>
         <link refid="_ini_parse_builder_data_8cpp"/>
       </node>
-      <node id="55">
+      <node id="34">
         <label>src/data/IniParseData/Aether/AetherParser.cpp</label>
         <link refid="_aether_parser_8cpp"/>
       </node>
-      <node id="56">
+      <node id="35">
         <label>src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp</label>
         <link refid="_aether_heaven_parser_8cpp"/>
       </node>
-      <node id="57">
+      <node id="36">
         <label>src/data/IniParseData/Amber/AmberParser.cpp</label>
         <link refid="_amber_parser_8cpp"/>
       </node>
-      <node id="58">
+      <node id="37">
         <label>src/data/IniParseData/AmberCN/AmberCNParser.cpp</label>
         <link refid="_amber_c_n_parser_8cpp"/>
       </node>
-      <node id="59">
+      <node id="38">
         <label>src/data/IniParseData/Arlecchino/ArlecchinoParser.cpp</label>
         <link refid="_arlecchino_parser_8cpp"/>
       </node>
-      <node id="60">
+      <node id="39">
         <label>src/data/IniParseData/Ayaka/AyakaParser.cpp</label>
         <link refid="_ayaka_parser_8cpp"/>
       </node>
-      <node id="61">
+      <node id="40">
         <label>src/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.cpp</label>
         <link refid="_ayaka_springbloom_parser_8cpp"/>
       </node>
-      <node id="62">
+      <node id="41">
         <label>src/data/IniParseData/Barbara/BarbaraParser.cpp</label>
         <link refid="_barbara_parser_8cpp"/>
       </node>
-      <node id="63">
+      <node id="42">
         <label>src/data/IniParseData/BarbaraSummertime/BarbaraSummertimeParser.cpp</label>
         <link refid="_barbara_summertime_parser_8cpp"/>
       </node>
-      <node id="64">
+      <node id="43">
         <label>src/data/IniParseData/Bennett/BennettParser.cpp</label>
         <link refid="_bennett_parser_8cpp"/>
       </node>
-      <node id="65">
+      <node id="44">
         <label>src/data/IniParseData/BennettAdventure/BennettAdventureParser.cpp</label>
         <link refid="_bennett_adventure_parser_8cpp"/>
       </node>
-      <node id="116">
-        <label>src/data/IniParseData/Changli/ChangliParser.cpp</label>
-        <link refid="_changli_parser_8cpp"/>
-      </node>
-      <node id="118">
-        <label>src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp</label>
-        <link refid="_changli_nymph_parser_8cpp"/>
-      </node>
-      <node id="66">
+      <node id="45">
         <label>src/data/IniParseData/Charlotte/CharlotteParser.cpp</label>
         <link refid="_charlotte_parser_8cpp"/>
       </node>
-      <node id="67">
+      <node id="46">
         <label>src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp</label>
         <link refid="_charlotte_hurlock_parser_8cpp"/>
       </node>
-      <node id="68">
+      <node id="47">
         <label>src/data/IniParseData/CherryHuTao/CherryHuTaoParser.cpp</label>
         <link refid="_cherry_hu_tao_parser_8cpp"/>
       </node>
-      <node id="120">
-        <label>src/data/IniParseData/Chisa/ChisaParser.cpp</label>
-        <link refid="_chisa_parser_8cpp"/>
-      </node>
-      <node id="122">
-        <label>src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp</label>
-        <link refid="_chisa_parfait_parser_8cpp"/>
-      </node>
-      <node id="69">
+      <node id="48">
         <label>src/data/IniParseData/Citlali/CitlaliParser.cpp</label>
         <link refid="_citlali_parser_8cpp"/>
       </node>
-      <node id="70">
+      <node id="49">
         <label>src/data/IniParseData/CitlaliWhisperofStars/CitlaliWhisperofStarsParser.cpp</label>
         <link refid="_citlali_whisperof_stars_parser_8cpp"/>
       </node>
-      <node id="71">
+      <node id="50">
         <label>src/data/IniParseData/Diluc/DilucParser.cpp</label>
         <link refid="_diluc_parser_8cpp"/>
       </node>
-      <node id="72">
+      <node id="51">
         <label>src/data/IniParseData/DilucFlamme/DilucFlammeParser.cpp</label>
         <link refid="_diluc_flamme_parser_8cpp"/>
       </node>
-      <node id="73">
+      <node id="52">
         <label>src/data/IniParseData/Fischl/FischlParser.cpp</label>
         <link refid="_fischl_parser_8cpp"/>
       </node>
-      <node id="74">
+      <node id="53">
         <label>src/data/IniParseData/FischlHighness/FischlHighnessParser.cpp</label>
         <link refid="_fischl_highness_parser_8cpp"/>
       </node>
-      <node id="75">
+      <node id="54">
         <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
         <link refid="_g_i_m_i_classic_parser_8cpp"/>
       </node>
-      <node id="76">
+      <node id="55">
         <label>src/data/IniParseData/Ganyu/GanyuParser.cpp</label>
         <link refid="_ganyu_parser_8cpp"/>
       </node>
-      <node id="77">
+      <node id="56">
         <label>src/data/IniParseData/GanyuTwilight/GanyuTwilightParser.cpp</label>
         <link refid="_ganyu_twilight_parser_8cpp"/>
       </node>
-      <node id="78">
+      <node id="57">
         <label>src/data/IniParseData/HuTao/HuTaoParser.cpp</label>
         <link refid="_hu_tao_parser_8cpp"/>
       </node>
-      <node id="79">
+      <node id="58">
         <label>src/data/IniParseData/Jean/JeanParser.cpp</label>
         <link refid="_jean_parser_8cpp"/>
       </node>
-      <node id="80">
+      <node id="59">
         <label>src/data/IniParseData/JeanCN/JeanCNParser.cpp</label>
         <link refid="_jean_c_n_parser_8cpp"/>
       </node>
-      <node id="81">
+      <node id="60">
         <label>src/data/IniParseData/JeanSea/JeanSeaParser.cpp</label>
         <link refid="_jean_sea_parser_8cpp"/>
       </node>
-      <node id="82">
+      <node id="61">
         <label>src/data/IniParseData/Kaeya/KaeyaParser.cpp</label>
         <link refid="_kaeya_parser_8cpp"/>
       </node>
-      <node id="83">
+      <node id="62">
         <label>src/data/IniParseData/KaeyaSailwind/KaeyaSailwindParser.cpp</label>
         <link refid="_kaeya_sailwind_parser_8cpp"/>
       </node>
-      <node id="84">
+      <node id="63">
         <label>src/data/IniParseData/Keqing/KeqingParser.cpp</label>
         <link refid="_keqing_parser_8cpp"/>
       </node>
-      <node id="85">
+      <node id="64">
         <label>src/data/IniParseData/KeqingOpulent/KeqingOpulentParser.cpp</label>
         <link refid="_keqing_opulent_parser_8cpp"/>
       </node>
-      <node id="86">
+      <node id="65">
         <label>src/data/IniParseData/Kirara/KiraraParser.cpp</label>
         <link refid="_kirara_parser_8cpp"/>
       </node>
-      <node id="87">
+      <node id="66">
         <label>src/data/IniParseData/KiraraBoots/KiraraBootsParser.cpp</label>
         <link refid="_kirara_boots_parser_8cpp"/>
       </node>
-      <node id="88">
+      <node id="67">
         <label>src/data/IniParseData/Klee/KleeParser.cpp</label>
         <link refid="_klee_parser_8cpp"/>
       </node>
-      <node id="89">
+      <node id="68">
         <label>src/data/IniParseData/KleeBlossomingStarlight/KleeBlossomingStarlightParser.cpp</label>
         <link refid="_klee_blossoming_starlight_parser_8cpp"/>
       </node>
-      <node id="90">
+      <node id="69">
         <label>src/data/IniParseData/Lisa/LisaParser.cpp</label>
         <link refid="_lisa_parser_8cpp"/>
       </node>
-      <node id="91">
+      <node id="70">
         <label>src/data/IniParseData/LisaStudent/LisaStudentParser.cpp</label>
         <link refid="_lisa_student_parser_8cpp"/>
       </node>
-      <node id="92">
+      <node id="71">
         <label>src/data/IniParseData/Lumine/LumineParser.cpp</label>
         <link refid="_lumine_parser_8cpp"/>
       </node>
-      <node id="93">
+      <node id="72">
         <label>src/data/IniParseData/LumineHeaven/LumineHeavenParser.cpp</label>
         <link refid="_lumine_heaven_parser_8cpp"/>
       </node>
-      <node id="25">
-        <label>src/data/IniParseData/Lynae/LynaeParser.cpp</label>
-        <link refid="_lynae_parser_8cpp"/>
-      </node>
-      <node id="125">
-        <label>src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp</label>
-        <link refid="_lynae_peppermint_parser_8cpp"/>
-      </node>
-      <node id="94">
+      <node id="73">
         <label>src/data/IniParseData/Mona/MonaParser.cpp</label>
         <link refid="_mona_parser_8cpp"/>
       </node>
-      <node id="95">
+      <node id="74">
         <label>src/data/IniParseData/MonaCN/MonaCNParser.cpp</label>
         <link refid="_mona_c_n_parser_8cpp"/>
       </node>
-      <node id="96">
+      <node id="75">
         <label>src/data/IniParseData/Neuvillette/NeuvilletteParser.cpp</label>
         <link refid="_neuvillette_parser_8cpp"/>
       </node>
-      <node id="97">
+      <node id="76">
         <label>src/data/IniParseData/NeuvilletteMelusent/NeuvilletteMelusentParser.cpp</label>
         <link refid="_neuvillette_melusent_parser_8cpp"/>
       </node>
-      <node id="98">
+      <node id="77">
         <label>src/data/IniParseData/Nilou/NilouParser.cpp</label>
         <link refid="_nilou_parser_8cpp"/>
       </node>
-      <node id="99">
+      <node id="78">
         <label>src/data/IniParseData/NilouBreeze/NilouBreezeParser.cpp</label>
         <link refid="_nilou_breeze_parser_8cpp"/>
       </node>
-      <node id="100">
+      <node id="79">
         <label>src/data/IniParseData/Ningguang/NingguangParser.cpp</label>
         <link refid="_ningguang_parser_8cpp"/>
       </node>
-      <node id="101">
+      <node id="80">
         <label>src/data/IniParseData/NingguangOrchid/NingguangOrchidParser.cpp</label>
         <link refid="_ningguang_orchid_parser_8cpp"/>
       </node>
-      <node id="102">
+      <node id="81">
         <label>src/data/IniParseData/Rosaria/RosariaParser.cpp</label>
         <link refid="_rosaria_parser_8cpp"/>
       </node>
-      <node id="103">
+      <node id="82">
         <label>src/data/IniParseData/RosariaCN/RosariaCNParser.cpp</label>
         <link refid="_rosaria_c_n_parser_8cpp"/>
       </node>
-      <node id="127">
-        <label>src/data/IniParseData/Sanhua/SanhuaParser.cpp</label>
-        <link refid="_sanhua_parser_8cpp"/>
-      </node>
-      <node id="129">
-        <label>src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp</label>
-        <link refid="_sanhua_exorcist_parser_8cpp"/>
-      </node>
-      <node id="104">
+      <node id="83">
         <label>src/data/IniParseData/Shenhe/ShenheParser.cpp</label>
         <link refid="_shenhe_parser_8cpp"/>
       </node>
-      <node id="105">
+      <node id="84">
         <label>src/data/IniParseData/ShenheFrostFlower/ShenheFrostFlowerParser.cpp</label>
         <link refid="_shenhe_frost_flower_parser_8cpp"/>
       </node>
-      <node id="52">
-        <label>src/data/IniParseData/WWMIParser.cpp</label>
-        <link refid="_w_w_m_i_parser_8cpp"/>
-      </node>
-      <node id="130">
-        <label>src/data/IniParseData/WWMIParserConfigs.cpp</label>
-        <link refid="_w_w_m_i_parser_configs_8cpp"/>
-      </node>
-      <node id="106">
+      <node id="85">
         <label>src/data/IniParseData/Xiangling/XianglingParser.cpp</label>
         <link refid="_xiangling_parser_8cpp"/>
       </node>
-      <node id="107">
+      <node id="86">
         <label>src/data/IniParseData/XianglingCheer/XianglingCheerParser.cpp</label>
         <link refid="_xiangling_cheer_parser_8cpp"/>
       </node>
-      <node id="108">
+      <node id="87">
         <label>src/data/IniParseData/Xingqiu/XingqiuParser.cpp</label>
         <link refid="_xingqiu_parser_8cpp"/>
       </node>
-      <node id="109">
+      <node id="88">
         <label>src/data/IniParseData/XingqiuBamboo/XingqiuBambooParser.cpp</label>
         <link refid="_xingqiu_bamboo_parser_8cpp"/>
       </node>
-      <node id="110">
+      <node id="89">
         <label>src/data/IniParseData/Yaoyao/YaoyaoParser.cpp</label>
         <link refid="_yaoyao_parser_8cpp"/>
       </node>
-      <node id="111">
+      <node id="90">
         <label>src/data/IniParseData/YaoyaoBamboo/YaoyaoBambooParser.cpp</label>
         <link refid="_yaoyao_bamboo_parser_8cpp"/>
       </node>
-      <node id="112">
+      <node id="91">
         <label>src/data/IniParseData/Yelan/YelanParser.cpp</label>
         <link refid="_yelan_parser_8cpp"/>
       </node>
-      <node id="113">
+      <node id="92">
         <label>src/data/IniParseData/YelanTranquil/YelanTranquilParser.cpp</label>
         <link refid="_yelan_tranquil_parser_8cpp"/>
       </node>
-      <node id="179">
+      <node id="122">
         <label>src/data/IniRemoveBuilderData.cpp</label>
         <link refid="_ini_remove_builder_data_8cpp"/>
       </node>
-      <node id="180">
+      <node id="123">
         <label>src/data/MaterialCodeData.cpp</label>
         <link refid="_material_code_data_8cpp"/>
       </node>
-      <node id="181">
+      <node id="124">
         <label>src/data/MaterialColourData.cpp</label>
         <link refid="_material_colour_data_8cpp"/>
       </node>
-      <node id="182">
+      <node id="125">
         <label>src/data/ShapeKeyChecksumData.cpp</label>
         <link refid="_shape_key_checksum_data_8cpp"/>
       </node>
-      <node id="183">
+      <node id="126">
         <label>src/data/ShapeKeyDispatchSizeData.cpp</label>
         <link refid="_shape_key_dispatch_size_data_8cpp"/>
       </node>
-      <node id="184">
+      <node id="127">
         <label>src/data/ShapeKeyRemapData.cpp</label>
         <link refid="_shape_key_remap_data_8cpp"/>
       </node>
-      <node id="185">
+      <node id="128">
         <label>src/data/TextureDescData.cpp</label>
         <link refid="_texture_desc_data_8cpp"/>
       </node>
-      <node id="186">
+      <node id="129">
         <label>src/data/TextureKindData.cpp</label>
         <link refid="_texture_kind_data_8cpp"/>
       </node>
-      <node id="187">
+      <node id="130">
         <label>src/data/TextureRegisterData.cpp</label>
         <link refid="_texture_register_data_8cpp"/>
       </node>
-      <node id="188">
+      <node id="131">
         <label>src/data/TextureThumbprintData.cpp</label>
         <link refid="_texture_thumbprint_data_8cpp"/>
       </node>
-      <node id="189">
+      <node id="132">
         <label>src/data/VGCountData.cpp</label>
         <link refid="_v_g_count_data_8cpp"/>
       </node>
-      <node id="190">
+      <node id="133">
         <label>src/data/VGOffsetData.cpp</label>
         <link refid="_v_g_offset_data_8cpp"/>
       </node>
-      <node id="191">
+      <node id="134">
         <label>src/data/VGRemapData.cpp</label>
         <link refid="_v_g_remap_data_8cpp"/>
       </node>
-      <node id="192">
+      <node id="135">
         <label>src/data/VertexCountData.cpp</label>
         <link refid="_vertex_count_data_8cpp"/>
       </node>
-      <node id="134">
-        <label>src/data/WWMITextureFacts.cpp</label>
-        <link refid="_w_w_m_i_texture_facts_8cpp"/>
-      </node>
-      <node id="193">
+      <node id="136">
         <label>src/model/files/IniFile.cpp</label>
         <link refid="_ini_file_8cpp"/>
       </node>
-      <node id="194">
+      <node id="137">
         <label>src/model/strategies/iniRemovers/IniFileRemoveContext.cpp</label>
         <link refid="_ini_file_remove_context_8cpp"/>
       </node>
@@ -3318,63 +2863,67 @@
 <codeline lineno="670"><highlight class="normal"></highlight></codeline>
 <codeline lineno="674" refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa363d12e0acaec9ca086ee64567610cfb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa363d12e0acaec9ca086ee64567610cfb" kindref="member">MiyabiBlossomFace</ref>,</highlight></codeline>
 <codeline lineno="675"><highlight class="normal"></highlight></codeline>
-<codeline lineno="679" refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa5f8d77c88df4473701da385f1741453c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa5f8d77c88df4473701da385f1741453c" kindref="member">MiyabiBlossomHairShadow</ref></highlight></codeline>
-<codeline lineno="680"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="681"><highlight class="normal"></highlight></codeline>
-<codeline lineno="685" refid="class_a_g_remap_core_1_1_mod_type_id_tools" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools" kindref="compound">ModTypeIdTools</ref><sp/>{</highlight></codeline>
-<codeline lineno="686"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="687"><highlight class="normal"></highlight></codeline>
-<codeline lineno="699"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1aa244d22d15566f03f3e63192dfaeb159" kindref="member">getEnum</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>value);</highlight></codeline>
-<codeline lineno="700"><highlight class="normal"></highlight></codeline>
-<codeline lineno="711"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a73b87515b9acfb3b19234f8b4ebe9c9b" kindref="member">getName</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
-<codeline lineno="712"><highlight class="normal"></highlight></codeline>
-<codeline lineno="737"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;ModType&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1aee7d56b1c696efdaea722164b19eda9d" kindref="member">getModType</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>modTypeId);</highlight></codeline>
-<codeline lineno="738"><highlight class="normal"></highlight></codeline>
-<codeline lineno="751"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad7161ca8d4908f7c9aa0d1a6c7c5a8e5" kindref="member">registerModType</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref><sp/>&amp;modType);</highlight></codeline>
-<codeline lineno="752"><highlight class="normal"></highlight></codeline>
-<codeline lineno="769"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a905e32d0a9f31b61e3df227bc57fea20" kindref="member">registerModTypes</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;ModType&gt;<sp/>&amp;modTypes);</highlight></codeline>
-<codeline lineno="770"><highlight class="normal"></highlight></codeline>
-<codeline lineno="797"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ac1b5b4a67cb332ba516679975ce45443" kindref="member">findByName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>&amp;name,<sp/>std::optional&lt;GameTypeId&gt;<sp/>gameTypeId<sp/>=<sp/>std::nullopt);</highlight></codeline>
-<codeline lineno="798"><highlight class="normal"></highlight></codeline>
-<codeline lineno="810"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a52e631f033758e9dca14f1ad79e4731f" kindref="member">clear</ref>();</highlight></codeline>
-<codeline lineno="811"><highlight class="normal"></highlight></codeline>
-<codeline lineno="832"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1aab992f9ff6f0ec37367e622f98acde20" kindref="member">generation</ref>();</highlight></codeline>
+<codeline lineno="679" refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa5f8d77c88df4473701da385f1741453c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa5f8d77c88df4473701da385f1741453c" kindref="member">MiyabiBlossomHairShadow</ref>,</highlight></codeline>
+<codeline lineno="680"><highlight class="normal"></highlight></codeline>
+<codeline lineno="688" refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa903910915c151491a20bab14a78f4ce7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa903910915c151491a20bab14a78f4ce7" kindref="member">Jinhsi</ref>,</highlight></codeline>
+<codeline lineno="689"><highlight class="normal"></highlight></codeline>
+<codeline lineno="701" refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa066f4223a75577b5e5a57b310311072f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2fa066f4223a75577b5e5a57b310311072f" kindref="member">JinhsiBlossom</ref></highlight></codeline>
+<codeline lineno="702"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="703"><highlight class="normal"></highlight></codeline>
+<codeline lineno="707" refid="class_a_g_remap_core_1_1_mod_type_id_tools" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools" kindref="compound">ModTypeIdTools</ref><sp/>{</highlight></codeline>
+<codeline lineno="708"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="709"><highlight class="normal"></highlight></codeline>
+<codeline lineno="721"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1aa244d22d15566f03f3e63192dfaeb159" kindref="member">getEnum</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>value);</highlight></codeline>
+<codeline lineno="722"><highlight class="normal"></highlight></codeline>
+<codeline lineno="733"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::string<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a73b87515b9acfb3b19234f8b4ebe9c9b" kindref="member">getName</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
+<codeline lineno="734"><highlight class="normal"></highlight></codeline>
+<codeline lineno="759"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;ModType&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1aee7d56b1c696efdaea722164b19eda9d" kindref="member">getModType</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>modTypeId);</highlight></codeline>
+<codeline lineno="760"><highlight class="normal"></highlight></codeline>
+<codeline lineno="773"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad7161ca8d4908f7c9aa0d1a6c7c5a8e5" kindref="member">registerModType</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref><sp/>&amp;modType);</highlight></codeline>
+<codeline lineno="774"><highlight class="normal"></highlight></codeline>
+<codeline lineno="791"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a905e32d0a9f31b61e3df227bc57fea20" kindref="member">registerModTypes</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;ModType&gt;<sp/>&amp;modTypes);</highlight></codeline>
+<codeline lineno="792"><highlight class="normal"></highlight></codeline>
+<codeline lineno="819"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::optional&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ac1b5b4a67cb332ba516679975ce45443" kindref="member">findByName</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>&amp;name,<sp/>std::optional&lt;GameTypeId&gt;<sp/>gameTypeId<sp/>=<sp/>std::nullopt);</highlight></codeline>
+<codeline lineno="820"><highlight class="normal"></highlight></codeline>
+<codeline lineno="832"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a52e631f033758e9dca14f1ad79e4731f" kindref="member">clear</ref>();</highlight></codeline>
 <codeline lineno="833"><highlight class="normal"></highlight></codeline>
-<codeline lineno="854"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a4fb8ba441068345ac9208e45dd5a9bb2" kindref="member">getHashRemapTargets</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
+<codeline lineno="854"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1aab992f9ff6f0ec37367e622f98acde20" kindref="member">generation</ref>();</highlight></codeline>
 <codeline lineno="855"><highlight class="normal"></highlight></codeline>
-<codeline lineno="870"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a662e30ad3ff2f90e88ca7b8a800afb64" kindref="member">getIndexRemapTargets</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
-<codeline lineno="871"><highlight class="normal"></highlight></codeline>
-<codeline lineno="898"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a4730608469ef13c622c1799362dd3d9f" kindref="member">getComponentIds</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
-<codeline lineno="899"><highlight class="normal"></highlight></codeline>
-<codeline lineno="921"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a0b33ca653c4cf909d7ff8141a89ce4b3" kindref="member">getSectionKeywords</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
-<codeline lineno="922"><highlight class="normal"></highlight></codeline>
-<codeline lineno="923"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="924" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad7332d8ae69e363c97bef95d132f2ccd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::unordered_map&lt;int,<sp/>ModType&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad7332d8ae69e363c97bef95d132f2ccd" kindref="member">_modTypes</ref>;</highlight></codeline>
-<codeline lineno="925"><highlight class="normal"></highlight></codeline>
-<codeline lineno="926"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Bumped<sp/>by<sp/>clear().<sp/>See<sp/>generation()&apos;s<sp/>own<sp/>note<sp/>for<sp/>what<sp/>reads<sp/>it<sp/>and<sp/>why.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="927" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad53bae7c5d75eb71e8a8162611d1310b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad53bae7c5d75eb71e8a8162611d1310b" kindref="member">_generation</ref>;</highlight></codeline>
-<codeline lineno="928"><highlight class="normal"></highlight></codeline>
-<codeline lineno="929"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>name/alias<sp/>-&gt;<sp/>the<sp/>ModTypeIds<sp/>of<sp/>every<sp/>registered<sp/>ModType<sp/>sharing<sp/>that<sp/>exact<sp/>name/alias</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="930"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>(game-agnostic;<sp/>narrowed<sp/>down<sp/>to<sp/>a<sp/>specific<sp/>GameTypeId,<sp/>when<sp/>requested,<sp/>by</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="931"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>cross-referencing<sp/>each<sp/>candidate&apos;s<sp/>own<sp/>entry<sp/>in<sp/>&apos;_modTypes&apos;)</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="932" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a74b2d186127e34bbc8608cda906f4263" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_base_aho_corasick_d_f_a" kindref="compound">BaseAhoCorasickDFA&lt;std::unordered_set&lt;int&gt;</ref>&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a74b2d186127e34bbc8608cda906f4263" kindref="member">_nameDFA</ref>;</highlight></codeline>
-<codeline lineno="933"><highlight class="normal"></highlight></codeline>
-<codeline lineno="934"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>name/alias<sp/>-&gt;<sp/>the<sp/>GameTypeIds<sp/>of<sp/>every<sp/>registered<sp/>ModType<sp/>sharing<sp/>that<sp/>exact</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="935"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>name/alias<sp/>--<sp/>mirrors<sp/>IniClassifier&apos;s<sp/>&apos;keywordGameTypeIds&apos;,<sp/>used<sp/>the<sp/>same<sp/>way<sp/>to<sp/>build</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="936"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>a<sp/>KeywordPredicate<sp/>for<sp/>&apos;_nameDFA&apos;s<sp/>maximal-match<sp/>search</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="937" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a9e560338915af03c8f3d4438b50a31cd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::unordered_map&lt;std::string,<sp/>std::unordered_set&lt;int&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a9e560338915af03c8f3d4438b50a31cd" kindref="member">_nameGameTypeIds</ref>;</highlight></codeline>
-<codeline lineno="938"><highlight class="normal"></highlight></codeline>
-<codeline lineno="939"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Sets<sp/>up<sp/>&apos;_nameDFA&apos;s<sp/>duplicate-merging<sp/>behavior<sp/>exactly<sp/>once<sp/>(mirrors<sp/>what</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="940"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>IniClassifier&apos;s<sp/>constructor<sp/>does<sp/>for<sp/>its<sp/>own<sp/>&apos;sectionKeywordsDFA&apos;)<sp/>--<sp/>mutates</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="941"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>&apos;_nameDFA&apos;<sp/>in<sp/>place<sp/>via<sp/>&apos;setHandleDuplicate&apos;<sp/>rather<sp/>than<sp/>constructing-and-returning<sp/>a</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="942"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>whole<sp/>BaseAhoCorasickDFA<sp/>by<sp/>value,<sp/>since<sp/>that<sp/>type<sp/>holds<sp/>a<sp/>unique_ptr<sp/>member<sp/>and<sp/>so</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="943"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>has<sp/>no<sp/>copy/move<sp/>constructor<sp/>to<sp/>return<sp/>through.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="944"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a722dfa957f3eee3d2730d017f7f2e539" kindref="member">_setupNameDFA</ref>();</highlight></codeline>
-<codeline lineno="945" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a69e692f36072d7a30e87d9d929026a2c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a69e692f36072d7a30e87d9d929026a2c" kindref="member">_nameDFAInitialized</ref>;</highlight></codeline>
-<codeline lineno="946"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="947"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="948"><highlight class="normal"></highlight></codeline>
-<codeline lineno="949"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="876"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a4fb8ba441068345ac9208e45dd5a9bb2" kindref="member">getHashRemapTargets</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
+<codeline lineno="877"><highlight class="normal"></highlight></codeline>
+<codeline lineno="892"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a662e30ad3ff2f90e88ca7b8a800afb64" kindref="member">getIndexRemapTargets</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
+<codeline lineno="893"><highlight class="normal"></highlight></codeline>
+<codeline lineno="920"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;ModTypeId&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a4730608469ef13c622c1799362dd3d9f" kindref="member">getComponentIds</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
+<codeline lineno="921"><highlight class="normal"></highlight></codeline>
+<codeline lineno="943"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::vector&lt;std::string&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a0b33ca653c4cf909d7ff8141a89ce4b3" kindref="member">getSectionKeywords</ref>(<ref refid="namespace_a_g_remap_core_1aa5ba53a4a6662429047abb6750bbbd2f" kindref="member">ModTypeId</ref><sp/>value);</highlight></codeline>
+<codeline lineno="944"><highlight class="normal"></highlight></codeline>
+<codeline lineno="945"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="946" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad7332d8ae69e363c97bef95d132f2ccd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::unordered_map&lt;int,<sp/>ModType&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad7332d8ae69e363c97bef95d132f2ccd" kindref="member">_modTypes</ref>;</highlight></codeline>
+<codeline lineno="947"><highlight class="normal"></highlight></codeline>
+<codeline lineno="948"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Bumped<sp/>by<sp/>clear().<sp/>See<sp/>generation()&apos;s<sp/>own<sp/>note<sp/>for<sp/>what<sp/>reads<sp/>it<sp/>and<sp/>why.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="949" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad53bae7c5d75eb71e8a8162611d1310b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1ad53bae7c5d75eb71e8a8162611d1310b" kindref="member">_generation</ref>;</highlight></codeline>
+<codeline lineno="950"><highlight class="normal"></highlight></codeline>
+<codeline lineno="951"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>name/alias<sp/>-&gt;<sp/>the<sp/>ModTypeIds<sp/>of<sp/>every<sp/>registered<sp/>ModType<sp/>sharing<sp/>that<sp/>exact<sp/>name/alias</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="952"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>(game-agnostic;<sp/>narrowed<sp/>down<sp/>to<sp/>a<sp/>specific<sp/>GameTypeId,<sp/>when<sp/>requested,<sp/>by</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="953"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>cross-referencing<sp/>each<sp/>candidate&apos;s<sp/>own<sp/>entry<sp/>in<sp/>&apos;_modTypes&apos;)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="954" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a74b2d186127e34bbc8608cda906f4263" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_base_aho_corasick_d_f_a" kindref="compound">BaseAhoCorasickDFA&lt;std::unordered_set&lt;int&gt;</ref>&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a74b2d186127e34bbc8608cda906f4263" kindref="member">_nameDFA</ref>;</highlight></codeline>
+<codeline lineno="955"><highlight class="normal"></highlight></codeline>
+<codeline lineno="956"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>name/alias<sp/>-&gt;<sp/>the<sp/>GameTypeIds<sp/>of<sp/>every<sp/>registered<sp/>ModType<sp/>sharing<sp/>that<sp/>exact</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="957"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>name/alias<sp/>--<sp/>mirrors<sp/>IniClassifier&apos;s<sp/>&apos;keywordGameTypeIds&apos;,<sp/>used<sp/>the<sp/>same<sp/>way<sp/>to<sp/>build</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="958"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>a<sp/>KeywordPredicate<sp/>for<sp/>&apos;_nameDFA&apos;s<sp/>maximal-match<sp/>search</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="959" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a9e560338915af03c8f3d4438b50a31cd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>std::unordered_map&lt;std::string,<sp/>std::unordered_set&lt;int&gt;&gt;<sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a9e560338915af03c8f3d4438b50a31cd" kindref="member">_nameGameTypeIds</ref>;</highlight></codeline>
+<codeline lineno="960"><highlight class="normal"></highlight></codeline>
+<codeline lineno="961"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Sets<sp/>up<sp/>&apos;_nameDFA&apos;s<sp/>duplicate-merging<sp/>behavior<sp/>exactly<sp/>once<sp/>(mirrors<sp/>what</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="962"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>IniClassifier&apos;s<sp/>constructor<sp/>does<sp/>for<sp/>its<sp/>own<sp/>&apos;sectionKeywordsDFA&apos;)<sp/>--<sp/>mutates</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="963"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>&apos;_nameDFA&apos;<sp/>in<sp/>place<sp/>via<sp/>&apos;setHandleDuplicate&apos;<sp/>rather<sp/>than<sp/>constructing-and-returning<sp/>a</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="964"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>whole<sp/>BaseAhoCorasickDFA<sp/>by<sp/>value,<sp/>since<sp/>that<sp/>type<sp/>holds<sp/>a<sp/>unique_ptr<sp/>member<sp/>and<sp/>so</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="965"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>has<sp/>no<sp/>copy/move<sp/>constructor<sp/>to<sp/>return<sp/>through.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="966"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a722dfa957f3eee3d2730d017f7f2e539" kindref="member">_setupNameDFA</ref>();</highlight></codeline>
+<codeline lineno="967" refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a69e692f36072d7a30e87d9d929026a2c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type_id_tools_1a69e692f36072d7a30e87d9d929026a2c" kindref="member">_nameDFAInitialized</ref>;</highlight></codeline>
+<codeline lineno="968"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="969"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="970"><highlight class="normal"></highlight></codeline>
+<codeline lineno="971"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/constants/ModTypeId.h"/>
   </compounddef>

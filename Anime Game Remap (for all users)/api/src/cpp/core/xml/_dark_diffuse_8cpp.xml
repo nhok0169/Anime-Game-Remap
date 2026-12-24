@@ -55,7 +55,7 @@
         <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>AGRemapCore/model/strategies/texEditors/BaseTexEditor.h</label>
         <link refid="_base_tex_editor_8h"/>
         <childnode refid="6" relation="include">
@@ -68,9 +68,11 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
       </node>
       <node id="19">
@@ -153,6 +155,9 @@
       </node>
       <node id="12">
         <label>unordered_map</label>
+      </node>
+      <node id="22">
+        <label>utility</label>
       </node>
       <node id="7">
         <label>vector</label>

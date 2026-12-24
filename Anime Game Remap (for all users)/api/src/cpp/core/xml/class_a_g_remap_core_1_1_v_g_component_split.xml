@@ -858,7 +858,7 @@ A GIMI ``Texcoord.buf`` line (``COLOR`` R8G8B8A8, ``TEXCOORD`` float2, then an o
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="465" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="582" bodyend="953"/>
+        <location file="include/AGRemapCore/model/buffers/VGComponentSplit.h" line="465" column="32" bodyfile="src/model/buffers/VGComponentSplit.cpp" bodystart="582" bodyend="956"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_component_split_1a6565d5d61fb4574c590f6fbbcce352e4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>

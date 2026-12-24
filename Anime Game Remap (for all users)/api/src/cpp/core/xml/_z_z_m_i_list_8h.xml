@@ -51,9 +51,6 @@
       <node id="131">
         <label>BiMap.tpp</label>
       </node>
-      <node id="84">
-        <label>CallGraph.tpp</label>
-      </node>
       <node id="126">
         <label>AGRemapCore/constants/GameTypeId.h</label>
         <link refid="_game_type_id_8h"/>
@@ -1491,6 +1488,9 @@
         </childnode>
         <childnode refid="90" relation="include">
         </childnode>
+      </node>
+      <node id="84">
+        <label>CallGraph.tpp</label>
       </node>
       <node id="103">
         <label>Generator.tpp</label>

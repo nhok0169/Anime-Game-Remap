@@ -36,7 +36,7 @@ The 4.0 fix that remaps a Diluc mod onto DilucFlamme -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Diluc/DilucFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Diluc/DilucFixer.cpp" bodystart="110" bodyend="112"/>
+        <location file="include/AGRemapCore/data/IniFixData/Diluc/DilucFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Diluc/DilucFixer.cpp" bodystart="99" bodyend="101"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_diluc_fixer_1a37befe03a3231bed34bcd44272089f42" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -55,7 +55,7 @@ there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Diluc/DilucFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Diluc/DilucFixer.cpp" bodystart="133" bodyend="135"/>
+        <location file="include/AGRemapCore/data/IniFixData/Diluc/DilucFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Diluc/DilucFixer.cpp" bodystart="119" bodyend="121"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/Yaoyao/YaoyaoParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Yaoyao/YaoyaoParser.cpp" bodystart="58" bodyend="60"/>
+        <location file="include/AGRemapCore/data/IniParseData/Yaoyao/YaoyaoParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Yaoyao/YaoyaoParser.cpp" bodystart="61" bodyend="63"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

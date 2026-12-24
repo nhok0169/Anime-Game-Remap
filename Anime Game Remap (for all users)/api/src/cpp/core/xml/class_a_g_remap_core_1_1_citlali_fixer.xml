@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Citlali/CitlaliFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/Citlali/CitlaliFixer.cpp" bodystart="370" bodyend="372"/>
+        <location file="include/AGRemapCore/data/IniFixData/Citlali/CitlaliFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/Citlali/CitlaliFixer.cpp" bodystart="369" bodyend="371"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

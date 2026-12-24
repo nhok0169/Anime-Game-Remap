@@ -55,13 +55,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="src/model/iftemplate/Z3IfPredGenerator.cpp" line="53" column="9" bodyfile="src/model/iftemplate/Z3IfPredGenerator.cpp" bodystart="53" bodyend="53"/>
+        <location file="src/model/iftemplate/Z3IfPredGenerator.cpp" line="55" column="9" bodyfile="src/model/iftemplate/Z3IfPredGenerator.cpp" bodystart="55" bodyend="55"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="src/model/iftemplate/Z3IfPredGenerator.cpp" line="25" column="5"/>
+    <location file="src/model/iftemplate/Z3IfPredGenerator.cpp" line="27" column="5"/>
   </compounddef>
 </doxygen>

@@ -78,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="71" column="20" bodyfile="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" bodystart="71" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="75" column="20" bodyfile="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" bodystart="75" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1844,7 +1844,7 @@ split results.
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="56" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="36" bodyend="38"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="60" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="36" bodyend="38"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_if_template_part_1a4dffeac05f68b6d3105d50fc56631376" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>size_t</type>
@@ -1862,7 +1862,7 @@ split results.
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="63" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="40" bodyend="43"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="67" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="40" bodyend="43"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -1892,7 +1892,7 @@ split results.
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="69" column="27" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="26" bodyend="30"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="73" column="27" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="26" bodyend="30"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -2061,7 +2061,7 @@ Notable design points:
       <member refid="class_a_g_remap_core_1_1_if_content_part_1a9eaeaae57c84f5a4bf2e03e32df276bb" prot="public" virt="non-virtual"><scope>AGRemapCore::IfContentPart</scope><name>setValByInd</name></member>
       <member refid="class_a_g_remap_core_1_1_if_content_part_1a15bf6fcfcc56cfa614859cbd33fef5ea" prot="public" virt="non-virtual"><scope>AGRemapCore::IfContentPart</scope><name>size</name></member>
       <member refid="class_a_g_remap_core_1_1_if_content_part_1a044c7d890c4388efc5e8a8d774d7257b" prot="public" virt="non-virtual"><scope>AGRemapCore::IfContentPart</scope><name>splitByInds</name></member>
-      <member refid="class_a_g_remap_core_1_1_if_template_part_1abbc676258ffb94968ef1690bde3823c8" prot="public" virt="virtual"><scope>AGRemapCore::IfContentPart</scope><name>~IfTemplatePart</name></member>
+      <member refid="class_a_g_remap_core_1_1_if_template_part_1af6637df0ffb9a90f352096d691894c77" prot="public" virt="virtual"><scope>AGRemapCore::IfContentPart</scope><name>~IfTemplatePart</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

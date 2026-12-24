@@ -13,13 +13,9 @@
     <innerdir refid="dir_ff0aead556ccfcfff87e51c09c14a891">include/AGRemapCore/data/IniParseData/BarbaraSummertime</innerdir>
     <innerdir refid="dir_8f4b36c515683900182802782845bf84">include/AGRemapCore/data/IniParseData/Bennett</innerdir>
     <innerdir refid="dir_f71332cf529eabf47bac0dc890820406">include/AGRemapCore/data/IniParseData/BennettAdventure</innerdir>
-    <innerdir refid="dir_49a6dab1cbc6aacc737204e6ab93e74b">include/AGRemapCore/data/IniParseData/Changli</innerdir>
-    <innerdir refid="dir_b04afde4e55a1851a08609d5379b22e8">include/AGRemapCore/data/IniParseData/ChangliNymph</innerdir>
     <innerdir refid="dir_8dc1813e88be98cdcbe123cee056a73d">include/AGRemapCore/data/IniParseData/Charlotte</innerdir>
     <innerdir refid="dir_aa292778f582b17f3c6f56081a4516a3">include/AGRemapCore/data/IniParseData/CharlotteHurlock</innerdir>
     <innerdir refid="dir_ea91b886d191900dc774e3b6e624b24c">include/AGRemapCore/data/IniParseData/CherryHuTao</innerdir>
-    <innerdir refid="dir_ecdb3d8b6e52eb3d3566c6b43f61beef">include/AGRemapCore/data/IniParseData/Chisa</innerdir>
-    <innerdir refid="dir_57d405047f74674770c8ae208f4789e1">include/AGRemapCore/data/IniParseData/ChisaParfait</innerdir>
     <innerdir refid="dir_63c0eac684a079921f348167fc1005bf">include/AGRemapCore/data/IniParseData/Citlali</innerdir>
     <innerdir refid="dir_31b0d33c227aa470cf815f8d2fe90348">include/AGRemapCore/data/IniParseData/CitlaliWhisperofStars</innerdir>
     <innerdir refid="dir_ae45d0553da2ac40102f1bc13704901f">include/AGRemapCore/data/IniParseData/Diluc</innerdir>
@@ -44,9 +40,6 @@
     <innerdir refid="dir_dfab8aa5ba8cd30bb1663a8cb3a8b8e9">include/AGRemapCore/data/IniParseData/LisaStudent</innerdir>
     <innerdir refid="dir_df14a0b0601f572e0aab30fd6056d1d3">include/AGRemapCore/data/IniParseData/Lumine</innerdir>
     <innerdir refid="dir_3a094d1115296184c92cc59429858b74">include/AGRemapCore/data/IniParseData/LumineHeaven</innerdir>
-    <innerdir refid="dir_659d445bf50682b8ae33bc042de95787">include/AGRemapCore/data/IniParseData/Lynae</innerdir>
-    <innerdir refid="dir_97f4d848a33a89a72d3532b175ba6a5d">include/AGRemapCore/data/IniParseData/LynaePeppermint</innerdir>
-    <innerdir refid="dir_d38980a598ba81ded8167e51fbfbe691">include/AGRemapCore/data/IniParseData/Miyabi</innerdir>
     <innerdir refid="dir_504b10f3dae4b02b15cf78dfaec4fd46">include/AGRemapCore/data/IniParseData/Mona</innerdir>
     <innerdir refid="dir_2970c4f8f58992fe03449489402f452e">include/AGRemapCore/data/IniParseData/MonaCN</innerdir>
     <innerdir refid="dir_1fde9aebaf50842e760ea057960c63dc">include/AGRemapCore/data/IniParseData/Neuvillette</innerdir>
@@ -58,8 +51,6 @@
     <innerdir refid="dir_94ba6e7066ec85135a97e7354f5d89a1">include/AGRemapCore/data/IniParseData/Raiden</innerdir>
     <innerdir refid="dir_7d1c53dc97e8538dd018cdb2ca3e072d">include/AGRemapCore/data/IniParseData/Rosaria</innerdir>
     <innerdir refid="dir_7a35054c216e84c39600e9f3c201a29e">include/AGRemapCore/data/IniParseData/RosariaCN</innerdir>
-    <innerdir refid="dir_7e9aa8346a71e310680c1a2eb06a333f">include/AGRemapCore/data/IniParseData/Sanhua</innerdir>
-    <innerdir refid="dir_ada15d2b5de5d3ee14c6964f46fd5355">include/AGRemapCore/data/IniParseData/SanhuaExorcist</innerdir>
     <innerdir refid="dir_3302f69cfb14f119b57631ddc275a7f3">include/AGRemapCore/data/IniParseData/Shenhe</innerdir>
     <innerdir refid="dir_57b0b5a0fc1c85491b674b851ba81b9c">include/AGRemapCore/data/IniParseData/ShenheFrostFlower</innerdir>
     <innerdir refid="dir_9284f728596c9034c5c7da03f1cd7425">include/AGRemapCore/data/IniParseData/Xiangling</innerdir>
@@ -70,11 +61,10 @@
     <innerdir refid="dir_63cc90c7a7d3af36b9f0f294be8af7d3">include/AGRemapCore/data/IniParseData/YaoyaoBamboo</innerdir>
     <innerdir refid="dir_6f8c66ab580060f586334e13507f6714">include/AGRemapCore/data/IniParseData/Yelan</innerdir>
     <innerdir refid="dir_00a830b2d0a3714ea23f1ff25ad8c93d">include/AGRemapCore/data/IniParseData/YelanTranquil</innerdir>
-    <innerfile refid="_g_i_m_i_parse_steps_8h">GIMIParseSteps.h</innerfile>
-    <innerfile refid="_g_i_m_i_template_parser_8h">GIMITemplateParser.h</innerfile>
+    <innerfile refid="_g_i_m_i_classic_parser_8h">GIMIClassicParser.h</innerfile>
+    <innerfile refid="_g_i_m_i_parser_8h">GIMIParser.h</innerfile>
     <innerfile refid="_template_parser_8h">TemplateParser.h</innerfile>
     <innerfile refid="_w_w_m_i_parser_8h">WWMIParser.h</innerfile>
-    <innerfile refid="_z_z_m_i_parser_8h">ZZMIParser.h</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

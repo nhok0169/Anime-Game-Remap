@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="368" column="36" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="368" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="370" column="36" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="370" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a2ef42e6394f9a63ab18b69dc6fdc7d02" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt;</type>
@@ -35,7 +35,7 @@ skipping an ``if`` with no ``else`` (the part after a leading ``if``)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="377" column="29" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="377" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="379" column="29" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="379" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a95e49d6b5620181119b2b20f532c8528" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_section_graph_1ab8b844ae2352464ce159b212bf676df1" kindref="member">ContentPart</ref> * &gt;</type>
@@ -54,7 +54,7 @@ from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="387" column="29" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="387" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="389" column="29" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="389" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a7f7ea51e34fbcd928b279af96619f331" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -70,7 +70,7 @@ from
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="390" column="22" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="390" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/IniSectionGraph.h" line="392" column="22" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="392" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -78,7 +78,7 @@ from
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/IniSectionGraph.h" line="366" column="13" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="366" bodyend="391"/>
+    <location file="include/AGRemapCore/model/IniSectionGraph.h" line="368" column="13" bodyfile="include/AGRemapCore/model/IniSectionGraph.h" bodystart="368" bodyend="393"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a95e49d6b5620181119b2b20f532c8528" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph::SectionFlow</scope><name>ends</name></member>
       <member refid="struct_a_g_remap_core_1_1_ini_section_graph_1_1_section_flow_1a2ef42e6394f9a63ab18b69dc6fdc7d02" prot="public" virt="non-virtual"><scope>AGRemapCore::IniSectionGraph::SectionFlow</scope><name>entries</name></member>

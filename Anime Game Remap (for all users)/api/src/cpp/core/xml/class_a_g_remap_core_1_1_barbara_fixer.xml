@@ -36,7 +36,7 @@ The 4.0 fix that remaps a Barbara mod onto BarbaraSummertime -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Barbara/BarbaraFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Barbara/BarbaraFixer.cpp" bodystart="98" bodyend="100"/>
+        <location file="include/AGRemapCore/data/IniFixData/Barbara/BarbaraFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Barbara/BarbaraFixer.cpp" bodystart="91" bodyend="93"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_barbara_fixer_1a2d91413466dd79ad45f2cb22d235d799" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -55,7 +55,7 @@ there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Barbara/BarbaraFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Barbara/BarbaraFixer.cpp" bodystart="125" bodyend="127"/>
+        <location file="include/AGRemapCore/data/IniFixData/Barbara/BarbaraFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Barbara/BarbaraFixer.cpp" bodystart="117" bodyend="119"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

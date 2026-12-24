@@ -9,6 +9,7 @@
     <includes refid="_graph_collect_row_8h" local="yes">AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollectRow.h</includes>
     <includedby refid="_g_i_m_i_classic_fixer_8h" local="yes">include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h</includedby>
     <includedby refid="_g_i_m_i_fixer_8cpp" local="yes">src/data/IniFixData/GIMIFixer.cpp</includedby>
+    <includedby refid="_raiden_fixer_8cpp" local="yes">src/data/IniFixData/Raiden/RaidenFixer.cpp</includedby>
     <includedby refid="_g_i_m_i_classic_parser_8cpp" local="yes">src/data/IniParseData/GIMIClassicParser.cpp</includedby>
     <incdepgraph>
       <node id="33">
@@ -31,9 +32,6 @@
       </node>
       <node id="120">
         <label>BaseRegEdit.tpp</label>
-      </node>
-      <node id="66">
-        <label>CallGraph.tpp</label>
       </node>
       <node id="48">
         <label>AGRemapCore/constants/IfPredPartType.h</label>
@@ -1316,6 +1314,8 @@
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
         <childnode refid="13" relation="include">
         </childnode>
       </node>
@@ -1336,6 +1336,9 @@
         </childnode>
         <childnode refid="94" relation="include">
         </childnode>
+      </node>
+      <node id="66">
+        <label>CallGraph.tpp</label>
       </node>
       <node id="74">
         <label>Generator.tpp</label>
@@ -1629,6 +1632,8 @@
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
       </node>
       <node id="3">
         <label>src/data/IniFixData/Aether/AetherFixer.cpp</label>
@@ -1822,6 +1827,10 @@
         <label>src/data/IniFixData/NingguangOrchid/NingguangOrchidFixer.cpp</label>
         <link refid="_ningguang_orchid_fixer_8cpp"/>
       </node>
+      <node id="63">
+        <label>src/data/IniFixData/Raiden/RaidenFixer.cpp</label>
+        <link refid="_raiden_fixer_8cpp"/>
+      </node>
       <node id="50">
         <label>src/data/IniFixData/Rosaria/RosariaFixer.cpp</label>
         <link refid="_rosaria_fixer_8cpp"/>
@@ -1870,7 +1879,7 @@
         <label>src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp</label>
         <link refid="_yelan_tranquil_fixer_8cpp"/>
       </node>
-      <node id="63">
+      <node id="64">
         <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
         <link refid="_g_i_m_i_classic_parser_8cpp"/>
       </node>

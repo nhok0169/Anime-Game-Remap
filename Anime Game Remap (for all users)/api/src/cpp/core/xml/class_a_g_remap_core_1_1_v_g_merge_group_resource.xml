@@ -186,7 +186,7 @@ than a ``fix`` parameter; the reasoning is the same, and #fixFunc is the same ob
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="308" column="13" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="300" bodyend="302"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="308" column="13" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="297" bodyend="299"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_ini_grouped_resource_1ad9484a31db82da19d581cae76f33ce3d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -660,7 +660,7 @@ that. Read them through here, never off #resources
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="315" column="18" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="305" bodyend="307"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="315" column="18" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="302" bodyend="304"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

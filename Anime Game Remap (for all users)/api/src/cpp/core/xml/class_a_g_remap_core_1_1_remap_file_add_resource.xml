@@ -3,6 +3,7 @@
   <compounddef id="class_a_g_remap_core_1_1_remap_file_add_resource" kind="class" language="C++" prot="public">
     <compoundname>AGRemapCore::RemapFileAddResource</compoundname>
     <basecompoundref refid="class_a_g_remap_core_1_1_remap_ini_resource" prot="public" virt="non-virtual">AGRemapCore::RemapIniResource</basecompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_remap_buf_restride_resource" prot="public" virt="non-virtual">AGRemapCore::RemapBufRestrideResource</derivedcompoundref>
     <includes refid="_remap_file_resource_8h" local="no">RemapFileResource.h</includes>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_remap_file_add_resource_1a6f00b35b9b1157a6c083a49d4a7af1d0" prot="public" static="no" mutable="no">
@@ -18,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="58" column="25" bodyfile="include/AGRemapCore/model/iniresources/RemapFileResource.h" bodystart="58" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="61" column="25" bodyfile="include/AGRemapCore/model/iniresources/RemapFileResource.h" bodystart="61" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_remap_file_add_resource_1a6bae390397915dd6338cb9ab9326e4ce" prot="public" static="no" mutable="no">
         <type>std::function&lt; bool(<ref refid="class_a_g_remap_core_1_1_remap_file_add_resource_1a9c1c9a6491f13cfc109833ff98926380" kindref="member">RemapFileAddResource</ref> &amp;)&gt;</type>
@@ -33,7 +34,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="63" column="27" bodyfile="include/AGRemapCore/model/iniresources/RemapFileResource.h" bodystart="63" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="66" column="27" bodyfile="include/AGRemapCore/model/iniresources/RemapFileResource.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_remap_file_add_resource_1abe8e47c4a4e76101c1985ba3a53c4900" prot="public" static="no" mutable="no">
+        <type>std::function&lt; std::vector&lt; std::uint8_t &gt;()&gt;</type>
+        <definition>std::function&lt;std::vector&lt;std::uint8_t&gt;()&gt; AGRemapCore::RemapFileAddResource::makeBytes</definition>
+        <argsstring></argsstring>
+        <name>makeBytes</name>
+        <qualifiedname>AGRemapCore::RemapFileAddResource::makeBytes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The file&apos;s contents computed when it is WRITTEN rather than when the resource is built --
+eg. a buffer made from files the same run downloads first. Set, its result replaces #bytes
+at the start of #fix. **Default**: empty, #bytes as given
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="76" column="29" bodyfile="include/AGRemapCore/model/iniresources/RemapFileResource.h" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1a1a89276cd64472806d89e52ec4bed401" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -64,6 +84,24 @@
         <inbodydescription>
         </inbodydescription>
         <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="68" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::IniResource::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>AGRemapCore::IniResource::keys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format`` or ``stride`` -- where the
+edit that collected it knew that `section`_ (:cpp:class:`ResGroupCollect` fills them); empty otherwise
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="77" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_logger" kindref="compound">BaseLogger</ref> &gt;</type>
@@ -103,7 +141,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="99" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="99" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="108" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="108" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -183,7 +221,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="52" column="13" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="25" bodyend="28"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="55" column="13" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="26" bodyend="29"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_file_add_resource_1aa61f87523c3e636227b32dc41115cddb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -215,7 +253,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="65" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="30" bodyend="32"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="78" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="31" bodyend="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_file_add_resource_1a47e28a2110be747945bdddbd2e394a40" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -247,7 +285,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="66" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="34" bodyend="36"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="79" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="35" bodyend="37"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_file_add_resource_1acf6b4a951a703d0d6d3b2736c7b063f2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -279,7 +317,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="67" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="38" bodyend="40"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="80" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="39" bodyend="41"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_file_add_resource_1a061d7383c63a8cff0dd931c1bcd69476" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -311,7 +349,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="68" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="42" bodyend="44"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="81" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="43" bodyend="45"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_file_add_resource_1a3daf478dd488ce5defa20770d757f8ab" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -343,7 +381,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="69" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="46" bodyend="49"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="82" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="47" bodyend="50"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_file_add_resource_1ac9146809d98edac9a045af6480dfa685" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -361,7 +399,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="76" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="65" bodyend="75"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="89" column="18" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="66" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_ini_resource_1ae692ae425c1870f916320b252cbdc03b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -443,6 +481,7 @@ for exactly as long as this resource holds it
         <argsstring>()</argsstring>
         <name>_fix</name>
         <qualifiedname>AGRemapCore::RemapFileAddResource::_fix</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_remap_buf_restride_resource_1ac8b4da330c23b432dd11186792ba1107">_fix</reimplementedby>
         <briefdescription>
 <para>Writes <ref refid="class_a_g_remap_core_1_1_remap_file_add_resource_1a6f00b35b9b1157a6c083a49d4a7af1d0" kindref="member">bytes</ref> to the resource&apos;s path, creating its folder when it is missing. </para>
         </briefdescription>
@@ -453,7 +492,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="84" column="26" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="51" bodyend="63"/>
+        <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="97" column="26" bodyfile="src/model/iniresources/RemapFileResource.cpp" bodystart="52" bodyend="64"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -478,6 +517,12 @@ one path, which is both what it writes and what it is counted under in
       <node id="3">
         <label>AGRemapCore::IniResource</label>
         <link refid="class_a_g_remap_core_1_1_ini_resource"/>
+      </node>
+      <node id="5">
+        <label>AGRemapCore::RemapBufRestrideResource</label>
+        <link refid="class_a_g_remap_core_1_1_remap_buf_restride_resource"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
       </node>
       <node id="1">
         <label>AGRemapCore::RemapFileAddResource</label>
@@ -522,7 +567,7 @@ one path, which is both what it writes and what it is counted under in
         <link refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="43" column="5" bodyfile="include/AGRemapCore/model/iniresources/RemapFileResource.h" bodystart="43" bodyend="85"/>
+    <location file="include/AGRemapCore/model/iniresources/RemapFileResource.h" line="46" column="5" bodyfile="include/AGRemapCore/model/iniresources/RemapFileResource.h" bodystart="46" bodyend="98"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_remap_file_add_resource_1ad9d9bdb877ae206985d9ad1f1021d13b" prot="protected" virt="virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>_fix</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_file_add_resource_1a6f00b35b9b1157a6c083a49d4a7af1d0" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>bytes</name></member>
@@ -533,7 +578,9 @@ one path, which is both what it writes and what it is counted under in
       <member refid="class_a_g_remap_core_1_1_remap_file_add_resource_1a061d7383c63a8cff0dd931c1bcd69476" prot="public" virt="virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>fixIsFixed</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_1ae692ae425c1870f916320b252cbdc03b" prot="public" virt="virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>hasRequired</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_1afc90663901f0b75b66b12b3ecef924ca" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>IniResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>keys</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>logger</name></member>
+      <member refid="class_a_g_remap_core_1_1_remap_file_add_resource_1abe8e47c4a4e76101c1985ba3a53c4900" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>makeBytes</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_file_add_resource_1a9c1c9a6491f13cfc109833ff98926380" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>RemapFileAddResource</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_file_add_resource_1aa61f87523c3e636227b32dc41115cddb" prot="public" virt="virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>srcEncounteredError</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_file_add_resource_1a47e28a2110be747945bdddbd2e394a40" prot="public" virt="virtual"><scope>AGRemapCore::RemapFileAddResource</scope><name>srcIsFixed</name></member>

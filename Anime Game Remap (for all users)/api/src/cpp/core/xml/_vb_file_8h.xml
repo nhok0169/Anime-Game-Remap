@@ -10,7 +10,10 @@
     <includes refid="_buf_element_type_8h" local="yes">AGRemapCore/model/buffers/BufElementType.h</includes>
     <includes refid="_binary_file_8h" local="yes">AGRemapCore/model/files/BinaryFile.h</includes>
     <includes refid="_buf_file_8h" local="yes">AGRemapCore/model/files/BufFile.h</includes>
+    <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
+    <includedby refid="_draw_u_v_coverage_8cpp" local="yes">src/model/buffers/DrawUVCoverage.cpp</includedby>
     <includedby refid="_vb_file_8cpp" local="yes">src/model/files/VbFile.cpp</includedby>
+    <includedby refid="_ib_split_group_resource_8cpp" local="yes">src/model/iniresources/IbSplitGroupResource.cpp</includedby>
     <incdepgraph>
       <node id="6">
         <label>AGRemapCore/model/buffers/BufDataType.h</label>
@@ -87,6 +90,8 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
@@ -152,10 +157,28 @@
         <link refid="_vb_file_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
       </node>
       <node id="2">
+        <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
+        <link refid="_g_i_m_i_classic_fixer_8cpp"/>
+      </node>
+      <node id="3">
+        <label>src/model/buffers/DrawUVCoverage.cpp</label>
+        <link refid="_draw_u_v_coverage_8cpp"/>
+      </node>
+      <node id="4">
         <label>src/model/files/VbFile.cpp</label>
         <link refid="_vb_file_8cpp"/>
+      </node>
+      <node id="5">
+        <label>src/model/iniresources/IbSplitGroupResource.cpp</label>
+        <link refid="_ib_split_group_resource_8cpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="class_a_g_remap_core_1_1_vb_file" prot="public">AGRemapCore::VbFile</innerclass>

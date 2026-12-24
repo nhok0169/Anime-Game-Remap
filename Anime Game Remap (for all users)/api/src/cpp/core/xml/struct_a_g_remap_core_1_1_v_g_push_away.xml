@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="44" column="21" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="44" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="48" column="21" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_push_away_1ac35866357791eac94910e7a5ee53c4b9" prot="public" static="no" mutable="no">
         <type>std::array&lt; float, 3 &gt;</type>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="49" column="20" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="49" bodyend="49"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="53" column="20" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="53" bodyend="53"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_push_away_1a6135fcd2ba1a4fb58274e604f868154d" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="55" column="15" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="55" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="59" column="15" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="59" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_push_away_1ae8041ce3f70f6873248e9840d3d4e8e3" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -68,7 +68,7 @@ Only vertices on this side of x = 0: ``1`` for x &gt; 0, ``-1`` for x &lt; 0, ``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="63" column="13" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="63" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="67" column="13" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_push_away_1aa546762e7d1f8b847cc7b6ff0ffa5109" prot="public" static="no" mutable="no">
         <type>std::array&lt; float, 2 &gt;</type>
@@ -100,7 +100,7 @@ push stop before it reaches the parting, with no cost to what it was sized for.
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="85" column="20" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="85" bodyend="85"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="89" column="20" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="89" bodyend="89"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -134,7 +134,7 @@ SOURCE group indices of its blend line -- :cpp:member:`side`, :cpp:member:`fade`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="95" column="20" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="32" bodyend="58"/>
+        <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="99" column="20" bodyfile="src/model/iniresources/VGSplitGroupResource.cpp" bodystart="35" bodyend="61"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -147,7 +147,7 @@ cut component gets depends on what the negative-index components keep), and whic
 index buffers take part
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="40" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="40" bodyend="97"/>
+    <location file="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" line="44" column="5" bodyfile="include/AGRemapCore/model/iniresources/VGSplitGroupResource.h" bodystart="44" bodyend="101"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_v_g_push_away_1a63520e5f31997dd8dcc667fc9f34c5b9" prot="public" virt="non-virtual"><scope>AGRemapCore::VGPushAway</scope><name>displacement</name></member>
       <member refid="struct_a_g_remap_core_1_1_v_g_push_away_1a6135fcd2ba1a4fb58274e604f868154d" prot="public" virt="non-virtual"><scope>AGRemapCore::VGPushAway</scope><name>distance</name></member>

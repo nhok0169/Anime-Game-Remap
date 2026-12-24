@@ -36,7 +36,7 @@ The parser for a 4.0-era Nilou ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/Nilou/NilouParser.h" line="46" column="45" bodyfile="src/data/IniParseData/Nilou/NilouParser.cpp" bodystart="72" bodyend="74"/>
+        <location file="include/AGRemapCore/data/IniParseData/Nilou/NilouParser.h" line="46" column="45" bodyfile="src/data/IniParseData/Nilou/NilouParser.cpp" bodystart="73" bodyend="75"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_nilou_parser_1ae1432ac7c2c91544de0d484919405d12" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -54,7 +54,7 @@ The parser for a 5.7-era Nilou ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/Nilou/NilouParser.h" line="55" column="45" bodyfile="src/data/IniParseData/Nilou/NilouParser.cpp" bodystart="77" bodyend="79"/>
+        <location file="include/AGRemapCore/data/IniParseData/Nilou/NilouParser.h" line="55" column="45" bodyfile="src/data/IniParseData/Nilou/NilouParser.cpp" bodystart="78" bodyend="80"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

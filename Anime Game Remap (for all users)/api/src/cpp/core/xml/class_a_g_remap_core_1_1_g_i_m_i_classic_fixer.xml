@@ -145,7 +145,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="327" column="13"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="329" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -166,7 +166,7 @@ per claim, each further claim in a copy of the ``.ini`` file (see :cpp:class:`Gr
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="332" column="43" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2891" bodyend="2907"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="334" column="43" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2954" bodyend="2970"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a57edcedc7c6259bc9cd554337422fe41" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -189,7 +189,7 @@ The elements of a GI texcoord buffer of &apos;stride&apos; bytes a vertex, in or
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="342" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2882" bodyend="2888"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="344" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2945" bodyend="2951"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1ace31132c5a48d67ab3f39cf0e3e2c507" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref>(<ref refid="class_a_g_remap_core_1_1_template_fixer" kindref="compound">TemplateFixer</ref> &amp;<ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" kindref="member">fixer</ref>, <ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a8dc43da1698e5c62b855d2303c1f8791" kindref="member">Steps</ref> steps)&gt;</type>
@@ -210,7 +210,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="350" column="34" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2910" bodyend="2918"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="352" column="34" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2973" bodyend="2981"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a60c9780e4b96bb1386ccbdb111864eaf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a0f5ffa6be74f5a2db779078c13a82a19" kindref="member">Splits</ref></type>
@@ -229,7 +229,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="355" column="27" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2921" bodyend="2927"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="357" column="27" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2984" bodyend="2990"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a279ce32bd5d4c8e1e08f297347cd4070" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; std::string &gt;</type>
@@ -248,7 +248,7 @@ A list rewrite for :cpp:func:`TemplateFixer::withList`: the list without the ste
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="360" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2930" bodyend="2940"/>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="362" column="32" bodyfile="src/data/IniFixData/GIMIClassicFixer.cpp" bodystart="2993" bodyend="3003"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -308,7 +308,7 @@ table handed through :cpp:func:`TemplateFixer::withList` with :cpp:func:`without
 to the list is made. ``Tools/Misc/Prototypes/amberList.py`` is this list in `Python`_
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="95" column="5" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="95" bodyend="361"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="95" column="5" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="95" bodyend="363"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a82f3072bf150ca8b2eb338febe5f18bd" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>fixer</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1a6ef0a70016577c50c0a11fb399e8774c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer</scope><name>GIMIClassicFixer</name></member>

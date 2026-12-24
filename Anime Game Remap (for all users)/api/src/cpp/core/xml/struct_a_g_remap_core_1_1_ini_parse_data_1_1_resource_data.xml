@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="769" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="769" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="777" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="777" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a0f7a79cb0678a9baeffbfc2c4a3f6823" prot="public" static="no" mutable="no">
         <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a6cb548cc937d71c3706ea1ad617351aa" kindref="member">ModObj</ref>, std::vector&lt; <ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a87702ee8353e4dda137a5cee50d9dced" kindref="member">DrawRange</ref> &gt; &gt;</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="774" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="774" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="782" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="782" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1ac3ed52271e303ee79790fb423e28027e" prot="public" static="no" mutable="no">
         <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a6cb548cc937d71c3706ea1ad617351aa" kindref="member">ModObj</ref>, std::set&lt; std::size_t &gt; &gt;</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="779" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="779" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="787" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="787" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a9ff1556b0596febb72ace80f1a9b20fc" prot="public" static="no" mutable="no">
         <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a6cb548cc937d71c3706ea1ad617351aa" kindref="member">ModObj</ref>, std::set&lt; std::string &gt; &gt;</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="784" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="784" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="792" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="792" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a30e7626610937c75907baad089eedc52" prot="public" static="no" mutable="no">
         <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a6cb548cc937d71c3706ea1ad617351aa" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt; &gt;</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="789" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="789" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="797" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="797" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1aac6bd798c4a97858fc3582696f7ea3dd" prot="public" static="no" mutable="no">
         <type>std::map&lt; <ref refid="class_a_g_remap_core_1_1_ini_parse_data_1a6cb548cc937d71c3706ea1ad617351aa" kindref="member">ModObj</ref>, std::set&lt; std::string &gt; &gt;</type>
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="794" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="794" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="802" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="802" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a9c8d57f4c862712adf67052720703846" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -107,7 +107,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="799" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="799" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="807" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="807" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a88216da895dd16d3d26b88cc68908b37" prot="public" static="no" mutable="no">
         <type>std::set&lt; std::string &gt;</type>
@@ -122,7 +122,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="804" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="804" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="812" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="812" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a9e1be62f5ce2f5c088e8a6fc798a37b5" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -138,7 +138,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="809" column="22" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="809" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="817" column="22" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="817" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a0894fc41dc0f2eb30450a5ba555194c1" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -153,7 +153,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="814" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="814" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="822" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="822" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a2dda7075db08673772db8f5d8c61f01f" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, <ref refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_texture_toggle" kindref="compound">TextureToggle</ref> &gt;</type>
@@ -168,7 +168,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="819" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="819" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="827" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="827" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1ad0805da2a227260f5ac818493e21bad8" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, <ref refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_texture_toggle" kindref="compound">TextureToggle</ref> &gt;</type>
@@ -183,7 +183,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="824" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="824" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="832" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="832" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -195,7 +195,7 @@ The mod&apos;s resource data, as #resourceDataOf reads it off collected rows: on
 matches regardless of case are kept lowercased
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="765" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="765" bodyend="825"/>
+    <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" line="773" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseData.h" bodystart="773" bodyend="833"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1ac3ed52271e303ee79790fb423e28027e" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseData::ResourceData</scope><name>drawParts</name></member>
       <member refid="struct_a_g_remap_core_1_1_ini_parse_data_1_1_resource_data_1a0f7a79cb0678a9baeffbfc2c4a3f6823" prot="public" virt="non-virtual"><scope>AGRemapCore::IniParseData::ResourceData</scope><name>drawRanges</name></member>

@@ -232,26 +232,20 @@ Base class for a filter that edits some part of a ``.ini`` file :raw-html:`&lt;b
         <childnode refid="25" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="12">
+      <node id="11">
         <label>AGRemapCore::GraphCollect&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_collect"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="13">
+      <node id="12">
         <label>AGRemapCore::GraphCopy&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_copy"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="14">
+      <node id="13">
         <label>AGRemapCore::GraphCreate&lt; K, V, KeyHash, KeyEqual &gt;</label>
-        <link refid="class_a_g_remap_core_1_1_graph_create"/>
-        <childnode refid="8" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="9">
-        <label>AGRemapCore::Section&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_create"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
@@ -270,7 +264,7 @@ Base class for a filter that edits some part of a ``.ini`` file :raw-html:`&lt;b
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="15">
+      <node id="14">
         <label>AGRemapCore::GraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_group_edit"/>
         <childnode refid="8" relation="public-inheritance">
@@ -282,31 +276,31 @@ Base class for a filter that edits some part of a ``.ini`` file :raw-html:`&lt;b
         <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="16">
+      <node id="15">
         <label>AGRemapCore::GraphGroupRemap&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_group_remap"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="9">
         <label>AGRemapCore::GraphGroupRemove&lt; std::string, std::string &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_group_remove"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="17">
+      <node id="16">
         <label>AGRemapCore::GraphGroupRemove&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_group_remove"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="18">
+      <node id="17">
         <label>AGRemapCore::GraphInherit&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_inherit"/>
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="19">
+      <node id="18">
         <label>AGRemapCore::GraphRemove&lt; K, V, KeyHash, KeyEqual &gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_remove"/>
         <childnode refid="8" relation="public-inheritance">
@@ -318,10 +312,16 @@ Base class for a filter that edits some part of a ``.ini`` file :raw-html:`&lt;b
         <childnode refid="30" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="20">
+      <node id="19">
         <label>AGRemapCore::GraphVarApply&lt;&gt;</label>
         <link refid="class_a_g_remap_core_1_1_graph_var_apply"/>
         <childnode refid="8" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>AGRemapCore::GraphVarFilter</label>
+        <link refid="class_a_g_remap_core_1_1_graph_var_filter"/>
+        <childnode refid="19" relation="public-inheritance">
         </childnode>
       </node>
       <node id="32">
@@ -426,7 +426,7 @@ Base class for a filter that edits some part of a ``.ini`` file :raw-html:`&lt;b
         <childnode refid="8" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
+      <node id="10">
         <label>AGRemapCore::GraphId&lt; std::string, std::string, std::hash&lt; std::string &gt;, std::equal_to&lt; std::string &gt; &gt;</label>
         <link refid="class_a_g_remap_core_1_1_res_group_collect"/>
         <childnode refid="8" relation="public-inheritance">

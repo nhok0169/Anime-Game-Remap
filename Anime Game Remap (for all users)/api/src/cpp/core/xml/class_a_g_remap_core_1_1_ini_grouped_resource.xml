@@ -397,6 +397,7 @@ that. Read them through here, never off #resources
         <argsstring>()</argsstring>
         <name>_fix</name>
         <qualifiedname>AGRemapCore::IniGroupedResource::_fix</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_ib_split_group_resource_1a181e949594f62e83e50141f6370ab2b3">_fix</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_resource_1aa11c659d769f6c006d54ebb19a57a436">_fix</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_v_g_merge_group_resource_1a0d11b77152476bbf6f327f4c936bb0a5">_fix</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_v_g_split_group_resource_1a379cdbb292000313b31b99161b90cbf0">_fix</reimplementedby>
@@ -426,6 +427,12 @@ it&apos;s actually used directly/bare rather than through a dedicated leaf subcl
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
+      <node id="3">
+        <label>AGRemapCore::IbSplitGroupResource</label>
+        <link refid="class_a_g_remap_core_1_1_ib_split_group_resource"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="1">
         <label>AGRemapCore::IniGroupedResource</label>
         <link refid="class_a_g_remap_core_1_1_ini_grouped_resource"/>
@@ -436,19 +443,19 @@ it&apos;s actually used directly/bare rather than through a dedicated leaf subcl
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="3">
+      <node id="4">
         <label>AGRemapCore::TexGuideGroupResource</label>
         <link refid="class_a_g_remap_core_1_1_tex_guide_group_resource"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="4">
+      <node id="5">
         <label>AGRemapCore::VGMergeGroupResource</label>
         <link refid="class_a_g_remap_core_1_1_v_g_merge_group_resource"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="5">
+      <node id="6">
         <label>AGRemapCore::VGSplitGroupResource</label>
         <link refid="class_a_g_remap_core_1_1_v_g_split_group_resource"/>
         <childnode refid="2" relation="public-inheritance">

@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="35" column="14" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="35" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="36" column="14" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ib_split_config_1af5dccc4d0a2599f7268ad2487a0bb62b" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="40" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="40" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="41" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="41" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ib_split_config_1a97b991a1da6a48a1a4083bacf8e5a0f7" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -51,7 +51,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="45" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="45" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="46" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="46" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ib_split_config_1adfaea83cc54ed751027f30960d2cf906" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -69,7 +69,7 @@ eg. GIMI&apos;s ``{{&quot;COLOR&quot;, &quot;R8G8B8A8_UNORM&quot;}, {&quot;TEXCO
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="54" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="54" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="55" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="55" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ib_split_config_1a82de36e6a84d5550587139704d8583d8" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -86,7 +86,7 @@ eg. GIMI&apos;s ``{{&quot;COLOR&quot;, &quot;R8G8B8A8_UNORM&quot;}, {&quot;TEXCO
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="59" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="59" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="60" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="60" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ib_split_config_1a9a238dd148e1d90329f1856682af63c2" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -103,7 +103,7 @@ eg. GIMI&apos;s ``{{&quot;COLOR&quot;, &quot;R8G8B8A8_UNORM&quot;}, {&quot;TEXCO
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="64" column="13" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="64" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="65" column="13" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="65" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ib_split_config_1a2f510f8bf2341e761af8386850025967" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::uint8_t, std::uint8_t &gt; &gt;</type>
@@ -118,7 +118,7 @@ eg. GIMI&apos;s ``{{&quot;COLOR&quot;, &quot;R8G8B8A8_UNORM&quot;}, {&quot;TEXCO
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="69" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="69" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="70" column="21" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="70" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -126,7 +126,7 @@ eg. GIMI&apos;s ``{{&quot;COLOR&quot;, &quot;R8G8B8A8_UNORM&quot;}, {&quot;TEXCO
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="31" column="5" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="31" bodyend="70"/>
+    <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="32" column="5" bodyfile="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" bodystart="32" bodyend="71"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_ib_split_config_1a9a238dd148e1d90329f1856682af63c2" prot="public" virt="non-virtual"><scope>AGRemapCore::IbSplitConfig</scope><name>channel</name></member>
       <member refid="struct_a_g_remap_core_1_1_ib_split_config_1a2f510f8bf2341e761af8386850025967" prot="public" virt="non-virtual"><scope>AGRemapCore::IbSplitConfig</scope><name>ranges</name></member>

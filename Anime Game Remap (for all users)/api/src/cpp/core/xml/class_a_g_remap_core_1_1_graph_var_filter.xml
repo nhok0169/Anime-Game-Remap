@@ -71,6 +71,53 @@ equivalent of a `Python`_ ``Tuple[str, str]``
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="72" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="72" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="typedef" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" prot="public" static="no">
+        <type>std::vector&lt; std::pair&lt; <ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> *, <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a30be5f49718b8a5146e3441f32d7dac5" kindref="member">Graph</ref> * &gt; &gt;</type>
+        <definition>using AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::LinkedGraphs = std::vector&lt;std::pair&lt;IniFile*, Graph*&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>LinkedGraphs</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::LinkedGraphs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+An edit&apos;s gates on what the groups hold: whether &apos;onlyWith&apos; is empty or a graph of one of its objects is in a
+group, and no graph of an object of &apos;onlyWithout&apos; is -- see :cpp:member:`GraphCreate::onlyWith`
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>graphGroups</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The groups of graphs </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>onlyWith</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Objects one of which must have a graph somewhere; empty for no such gate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>onlyWithout</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Objects none of which may have a graph anywhere; empty for no such gate<verbatim>embed:rst 
+The graphs of one mod object in the ``.ini`` files linked to the one being edited: each linked file
+with the graph of that object&apos;s `sections`_ there
+</verbatim> </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="213" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_graph_var_filter_1a503144d6e8f7b4d74a329693c9dc9684" prot="public" static="no" mutable="no">
@@ -135,7 +182,7 @@ default) for a parser&apos;s, where the parser files it (:cpp:func:`fileInto`)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="69" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="69" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="73" column="32" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="73" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_graph_var_apply_1a45912d1cea67d2cd278dd3f3ef4c56c2" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -150,7 +197,7 @@ default) for a parser&apos;s, where the parser files it (:cpp:func:`fileInto`)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="74" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="74" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="78" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_graph_var_apply_1a83cd0e4532a492d892a0783989ce52c4" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_edit_variables_1a24b858d0a1842fed8be8a5c5593af962" kindref="member">GraphEditVariables::Apply</ref></type>
@@ -165,7 +212,7 @@ default) for a parser&apos;s, where the parser files it (:cpp:func:`fileInto`)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="79" column="39" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="79" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="83" column="39" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="83" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_graph_var_apply_1a100e2f875b886e3f4a0900b9911bf963" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -180,7 +227,26 @@ default) for a parser&apos;s, where the parser files it (:cpp:func:`fileInto`)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="84" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="84" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="88" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4d00e70fa9906d54c414628a2de8ae11" prot="public" static="no" mutable="no">
+        <type>std::function&lt; <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" kindref="member">LinkedGraphs</ref>(const <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" kindref="member">ModObj</ref> &amp;)&gt;</type>
+        <definition>std::function&lt;LinkedGraphs(const ModObj&amp;)&gt; AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::linkedGraphs</definition>
+        <argsstring></argsstring>
+        <name>linkedGraphs</name>
+        <qualifiedname>AGRemapCore::BaseIniGraphGroupEdit::linkedGraphs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The graphs of a mod object in the linked ``.ini`` files, classified as the edited file&apos;s own -- set by the
+parser whose list runs this edit (:cpp:func:`MigotoParser::linkedGraphsOf`), empty otherwise. Read by
+:cpp:member:`GraphCollect::linked`
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="223" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="223" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -199,7 +265,7 @@ The edit&apos;s name as a step of a fixer&apos;s list -- what a step of a user&a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="236" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="236" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="255" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="255" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
@@ -634,6 +700,85 @@ when its variable is missing or of another type
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_var_apply_1a8e5658b3051fd777d7f2efa43500e272" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>In</declname>
+            <defname>In</defname>
+          </param>
+          <param>
+            <type>typename Fn</type>
+          </param>
+        </templateparamlist>
+        <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_graph_var_apply_1ac98b3b762b7c216e96d0136e0b5057be" kindref="member">GraphVarApply</ref> &gt;</type>
+        <definition>static std::unique_ptr&lt; GraphVarApply &gt; AGRemapCore::GraphVarApply::of</definition>
+        <argsstring>(std::vector&lt; std::string &gt; inputs, Fn fn, std::string into)</argsstring>
+        <name>of</name>
+        <qualifiedname>AGRemapCore::GraphVarApply::of</qualifiedname>
+        <param>
+          <type>std::vector&lt; std::string &gt;</type>
+          <declname>inputs</declname>
+        </param>
+        <param>
+          <type>Fn</type>
+          <declname>fn</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>into</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The edit for a function of TYPED inputs: each variable of &apos;inputs&apos; reaches &apos;fn&apos; as the type of its
+parameter (``In...``, in order) -- a missing variable, or one of another type, as a default-made one -- and
+what &apos;fn&apos; returns is #into&apos;s new value; a ``std::optional`` result of ``std::nullopt`` leaves #into as it was.
+What :cpp:type:`GraphEditVariables::Apply` asks, without unpacking each input by hand
+</verbatim></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>In</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The inputs&apos; types, in the order of &apos;inputs&apos; </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>inputs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>See <ref refid="class_a_g_remap_core_1_1_graph_var_apply_1a45912d1cea67d2cd278dd3f3ef4c56c2" kindref="member">inputs</ref> </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fn</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The function of the inputs </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>into</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>See <ref refid="class_a_g_remap_core_1_1_graph_var_apply_1a100e2f875b886e3f4a0900b9911bf963" kindref="member">into</ref></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The edit </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="126" column="36" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="126" bodyend="131"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4140bb6e6cfe7929c6cd7d278af31ac6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a30be5f49718b8a5146e3441f32d7dac5" kindref="member">Graph</ref> *</type>
         <definition>static Graph * AGRemapCore::BaseIniGraphGroupEdit&lt; K, V, KeyHash, KeyEqual &gt;::getGraph</definition>
@@ -772,40 +917,10 @@ Non-owning -- the graph stays owned by &apos;graphGroups&apos;
         <briefdescription>
         </briefdescription>
         <detaileddescription>
-<para><verbatim>embed:rst 
-An edit&apos;s gates on what the groups hold: whether &apos;onlyWith&apos; is empty or a graph of one of its objects is in a
-group, and no graph of an object of &apos;onlyWithout&apos; is -- see :cpp:member:`GraphCreate::onlyWith`
-</verbatim></para>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>graphGroups</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The groups of graphs </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>onlyWith</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Objects one of which must have a graph somewhere; empty for no such gate </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>onlyWithout</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>Objects none of which may have a graph anywhere; empty for no such gate </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="206" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="225" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -866,7 +981,7 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="226" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="245" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1ab10d436ed1d28a7ac0e2ae01552c71d4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -914,7 +1029,122 @@ Whether the graph was added -- ``false`` if ``id.iniIndex`` is out of range for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="247" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="247" bodyend="250"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" line="266" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h" bodystart="266" bodyend="269"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_var_apply_1aa8fe9a50de018698bcca1e8af21451e4" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>const T &amp;</type>
+        <definition>static const T &amp; AGRemapCore::GraphVarApply::input</definition>
+        <argsstring>(const std::vector&lt; const GraphEditVariables::Value * &gt; &amp;values, std::size_t i)</argsstring>
+        <name>input</name>
+        <qualifiedname>AGRemapCore::GraphVarApply::input</qualifiedname>
+        <param>
+          <type>const std::vector&lt; const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables_1_1_value" kindref="compound">GraphEditVariables::Value</ref> * &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="135" column="28" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="135" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_var_apply_1aa467ecbb52deb661c3853dc2186d2eee" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>In</declname>
+            <defname>In</defname>
+          </param>
+          <param>
+            <type>typename Fn</type>
+          </param>
+          <param>
+            <type>std::size_t...</type>
+            <declname>I</declname>
+            <defname>I</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>static auto AGRemapCore::GraphVarApply::applied</definition>
+        <argsstring>(const Fn &amp;fn, const std::vector&lt; const GraphEditVariables::Value * &gt; &amp;values, std::index_sequence&lt; I... &gt;)</argsstring>
+        <name>applied</name>
+        <qualifiedname>AGRemapCore::GraphVarApply::applied</qualifiedname>
+        <param>
+          <type>const Fn &amp;</type>
+          <declname>fn</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; const <ref refid="class_a_g_remap_core_1_1_graph_edit_variables_1_1_value" kindref="compound">GraphEditVariables::Value</ref> * &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>std::index_sequence&lt; I... &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="142" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="142" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_var_apply_1a891b2b7221fccb86efd12d9ddca9508d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_graph_edit_variables_1_1_value" kindref="compound">GraphEditVariables::Value</ref> &gt;</type>
+        <definition>static std::optional&lt; GraphEditVariables::Value &gt; AGRemapCore::GraphVarApply::result</definition>
+        <argsstring>(std::optional&lt; T &gt; value)</argsstring>
+        <name>result</name>
+        <qualifiedname>AGRemapCore::GraphVarApply::result</qualifiedname>
+        <param>
+          <type>std::optional&lt; T &gt;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="147" column="34" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="147" bodyend="149"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_graph_var_apply_1aeed9d600138c0bb08fa85b01e9bfe7e8" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::optional&lt; <ref refid="class_a_g_remap_core_1_1_graph_edit_variables_1_1_value" kindref="compound">GraphEditVariables::Value</ref> &gt;</type>
+        <definition>static std::optional&lt; GraphEditVariables::Value &gt; AGRemapCore::GraphVarApply::result</definition>
+        <argsstring>(T value)</argsstring>
+        <name>result</name>
+        <qualifiedname>AGRemapCore::GraphVarApply::result</qualifiedname>
+        <param>
+          <type>T</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" line="152" column="34" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarApply.h" bodystart="152" bodyend="154"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1006,6 +1236,7 @@ parser&apos;s variables when the parser files it, or over a fixer&apos;s own (#v
     <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarFilter.h" line="43" column="5" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarFilter.h" bodystart="43" bodyend="116"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa875496a448b2eecf445f3b2ddd61a76" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>addGraph</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_var_apply_1aa467ecbb52deb661c3853dc2186d2eee" prot="private" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>applied</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a419698944996a3f19b7f9be96ae1e049" prot="public" virt="virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>clear</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_filter_1a3e880784eadb866018409691fa9dd9a1" prot="public" virt="virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>edit</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aeb78a73665d2349b841ff4eb54791591" prot="public" virt="virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>editFromIni</name></member>
@@ -1023,17 +1254,23 @@ parser&apos;s variables when the parser files it, or over a fixer&apos;s own (#v
       <member refid="class_a_g_remap_core_1_1_graph_var_filter_1a3a8ef6beced95f25b8bebf455c0f1469" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>GraphVarFilter</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_filter_1ae6779c5358685d634d262af05243977b" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>GraphVarFilter</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1aa5499f268d94ce57b6f04be6e74a868f" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>heldAnywhere</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_var_apply_1aa8fe9a50de018698bcca1e8af21451e4" prot="private" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>input</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_apply_1a45912d1cea67d2cd278dd3f3ef4c56c2" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>inputs</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_apply_1a100e2f875b886e3f4a0900b9911bf963" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>into</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_filter_1af194ed30c1e705852491057ade7e7d3b" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>Keep</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_filter_1a8d053496a4f0ce7e87274ae76f1f2f76" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>keep</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>LinkedGraphs</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a4d00e70fa9906d54c414628a2de8ae11" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>linkedGraphs</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a7fe51e0c915889261c77f70545193a87" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>ModObj</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a155ad46234ecc68c385c6126574a4edf" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>name</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1ab10d436ed1d28a7ac0e2ae01552c71d4" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>named</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_var_apply_1a8e5658b3051fd777d7f2efa43500e272" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>of</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1a9f56dab1d5e576a2d1e83f83b0ec3a4f" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>onlyWhen</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>onlyWhenKey</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_filter_1a2df869b01f4b49e7bff7772198fed126" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>operator=</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1acd8a85c8fe1c8c312205e797129d5c36" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>owned</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_var_apply_1a891b2b7221fccb86efd12d9ddca9508d" prot="private" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>result</name></member>
+      <member refid="class_a_g_remap_core_1_1_graph_var_apply_1aeed9d600138c0bb08fa85b01e9bfe7e8" prot="private" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>result</name></member>
       <member refid="class_a_g_remap_core_1_1_base_ini_part_edit_1af9dc6c03300e8dc69067668540ceaeb7" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>runVariables</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_filter_1a503144d6e8f7b4d74a329693c9dc9684" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>variable</name></member>
       <member refid="class_a_g_remap_core_1_1_graph_var_apply_1aef199a34079b4cfd5f0a44af4c68e4bb" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphVarFilter</scope><name>variables</name></member>

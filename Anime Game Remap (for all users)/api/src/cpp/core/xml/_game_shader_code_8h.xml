@@ -10,6 +10,14 @@
     <includedby refid="_changli_upper_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Changli/ChangliUpperShader.h</includedby>
     <includedby refid="_changli_nymph_shawl_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphShawlShader.h</includedby>
     <includedby refid="_changli_nymph_sheer_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/ChangliNymph/ChangliNymphSheerShader.h</includedby>
+    <includedby refid="_jinhsi_bangs2_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.h</includedby>
+    <includedby refid="_jinhsi_bangs_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangsShader38.h</includedby>
+    <includedby refid="_jinhsi_body_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBodyShader38.h</includedby>
+    <includedby refid="_jinhsi_hair_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiHairShader38.h</includedby>
+    <includedby refid="_jinhsi_skirt_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiSkirtShader38.h</includedby>
+    <includedby refid="_jinhsi_blossom_body_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.h</includedby>
+    <includedby refid="_jinhsi_blossom_dress_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.h</includedby>
+    <includedby refid="_jinhsi_blossom_sheer_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.h</includedby>
     <includedby refid="_lynae_bangs_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h</includedby>
     <includedby refid="_lynae_bangs_shader38_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader38.h</includedby>
     <includedby refid="_lynae_film_shader_8h" local="yes">include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</includedby>
@@ -93,6 +101,22 @@
         </childnode>
         <childnode refid="39" relation="include">
         </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
       </node>
       <node id="2">
         <label>include/AGRemapCore/data/IniFixData/Changli/ChangliTattooShader.h</label>
@@ -127,123 +151,187 @@
         </childnode>
       </node>
       <node id="11">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h</label>
-        <link refid="_lynae_bangs_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.h</label>
+        <link refid="_jinhsi_bangs2_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
       </node>
       <node id="13">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader38.h</label>
-        <link refid="_lynae_bangs_shader38_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBangsShader38.h</label>
+        <link refid="_jinhsi_bangs_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
       </node>
       <node id="15">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</label>
-        <link refid="_lynae_film_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiBodyShader38.h</label>
+        <link refid="_jinhsi_body_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="17">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader38.h</label>
-        <link refid="_lynae_film_shader38_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiHairShader38.h</label>
+        <link refid="_jinhsi_hair_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
       </node>
       <node id="19">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h</label>
-        <link refid="_lynae_hair_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Jinhsi/JinhsiSkirtShader38.h</label>
+        <link refid="_jinhsi_skirt_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
       </node>
       <node id="21">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader38.h</label>
-        <link refid="_lynae_hair_shader38_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.h</label>
+        <link refid="_jinhsi_blossom_body_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="23">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h</label>
-        <link refid="_lynae_lower_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.h</label>
+        <link refid="_jinhsi_blossom_dress_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
       </node>
       <node id="25">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader38.h</label>
-        <link refid="_lynae_lower_shader38_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.h</label>
+        <link refid="_jinhsi_blossom_sheer_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
       </node>
       <node id="27">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h</label>
-        <link refid="_lynae_upper_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader.h</label>
+        <link refid="_lynae_bangs_shader_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
       </node>
       <node id="29">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader38.h</label>
-        <link refid="_lynae_upper_shader38_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeBangsShader38.h</label>
+        <link refid="_lynae_bangs_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="31">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h</label>
-        <link refid="_lynae_peppermint_lower_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</label>
+        <link refid="_lynae_film_shader_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="32" relation="include">
         </childnode>
       </node>
       <node id="33">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h</label>
-        <link refid="_lynae_peppermint_sheer_coat_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader38.h</label>
+        <link refid="_lynae_film_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="34" relation="include">
         </childnode>
       </node>
       <node id="35">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h</label>
-        <link refid="_lynae_peppermint_sheer_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader.h</label>
+        <link refid="_lynae_hair_shader_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="36" relation="include">
         </childnode>
       </node>
       <node id="37">
-        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h</label>
-        <link refid="_lynae_peppermint_solid_shader_8h"/>
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeHairShader38.h</label>
+        <link refid="_lynae_hair_shader38_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
         </childnode>
       </node>
       <node id="39">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader.h</label>
+        <link refid="_lynae_lower_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeLowerShader38.h</label>
+        <link refid="_lynae_lower_shader38_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader.h</label>
+        <link refid="_lynae_upper_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeUpperShader38.h</label>
+        <link refid="_lynae_upper_shader38_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="47">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.h</label>
+        <link refid="_lynae_peppermint_lower_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+      </node>
+      <node id="49">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.h</label>
+        <link refid="_lynae_peppermint_sheer_coat_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="51">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.h</label>
+        <link refid="_lynae_peppermint_sheer_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="53">
+        <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.h</label>
+        <link refid="_lynae_peppermint_solid_shader_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+      </node>
+      <node id="55">
         <label>include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.h</label>
         <link refid="_lynae_peppermint_upper_shader_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
       </node>
       <node id="3">
@@ -267,62 +355,94 @@
         <link refid="_changli_nymph_sheer_shader_8cpp"/>
       </node>
       <node id="12">
+        <label>src/data/IniFixData/Jinhsi/JinhsiBangs2Shader38.cpp</label>
+        <link refid="_jinhsi_bangs2_shader38_8cpp"/>
+      </node>
+      <node id="14">
+        <label>src/data/IniFixData/Jinhsi/JinhsiBangsShader38.cpp</label>
+        <link refid="_jinhsi_bangs_shader38_8cpp"/>
+      </node>
+      <node id="16">
+        <label>src/data/IniFixData/Jinhsi/JinhsiBodyShader38.cpp</label>
+        <link refid="_jinhsi_body_shader38_8cpp"/>
+      </node>
+      <node id="18">
+        <label>src/data/IniFixData/Jinhsi/JinhsiHairShader38.cpp</label>
+        <link refid="_jinhsi_hair_shader38_8cpp"/>
+      </node>
+      <node id="20">
+        <label>src/data/IniFixData/Jinhsi/JinhsiSkirtShader38.cpp</label>
+        <link refid="_jinhsi_skirt_shader38_8cpp"/>
+      </node>
+      <node id="22">
+        <label>src/data/IniFixData/JinhsiBlossom/JinhsiBlossomBodyShader38.cpp</label>
+        <link refid="_jinhsi_blossom_body_shader38_8cpp"/>
+      </node>
+      <node id="24">
+        <label>src/data/IniFixData/JinhsiBlossom/JinhsiBlossomDressShader38.cpp</label>
+        <link refid="_jinhsi_blossom_dress_shader38_8cpp"/>
+      </node>
+      <node id="26">
+        <label>src/data/IniFixData/JinhsiBlossom/JinhsiBlossomSheerShader38.cpp</label>
+        <link refid="_jinhsi_blossom_sheer_shader38_8cpp"/>
+      </node>
+      <node id="28">
         <label>src/data/IniFixData/Lynae/LynaeBangsShader.cpp</label>
         <link refid="_lynae_bangs_shader_8cpp"/>
       </node>
-      <node id="14">
+      <node id="30">
         <label>src/data/IniFixData/Lynae/LynaeBangsShader38.cpp</label>
         <link refid="_lynae_bangs_shader38_8cpp"/>
       </node>
-      <node id="16">
+      <node id="32">
         <label>src/data/IniFixData/Lynae/LynaeFilmShader.cpp</label>
         <link refid="_lynae_film_shader_8cpp"/>
       </node>
-      <node id="18">
+      <node id="34">
         <label>src/data/IniFixData/Lynae/LynaeFilmShader38.cpp</label>
         <link refid="_lynae_film_shader38_8cpp"/>
       </node>
-      <node id="20">
+      <node id="36">
         <label>src/data/IniFixData/Lynae/LynaeHairShader.cpp</label>
         <link refid="_lynae_hair_shader_8cpp"/>
       </node>
-      <node id="22">
+      <node id="38">
         <label>src/data/IniFixData/Lynae/LynaeHairShader38.cpp</label>
         <link refid="_lynae_hair_shader38_8cpp"/>
       </node>
-      <node id="24">
+      <node id="40">
         <label>src/data/IniFixData/Lynae/LynaeLowerShader.cpp</label>
         <link refid="_lynae_lower_shader_8cpp"/>
       </node>
-      <node id="26">
+      <node id="42">
         <label>src/data/IniFixData/Lynae/LynaeLowerShader38.cpp</label>
         <link refid="_lynae_lower_shader38_8cpp"/>
       </node>
-      <node id="28">
+      <node id="44">
         <label>src/data/IniFixData/Lynae/LynaeUpperShader.cpp</label>
         <link refid="_lynae_upper_shader_8cpp"/>
       </node>
-      <node id="30">
+      <node id="46">
         <label>src/data/IniFixData/Lynae/LynaeUpperShader38.cpp</label>
         <link refid="_lynae_upper_shader38_8cpp"/>
       </node>
-      <node id="32">
+      <node id="48">
         <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintLowerShader.cpp</label>
         <link refid="_lynae_peppermint_lower_shader_8cpp"/>
       </node>
-      <node id="34">
+      <node id="50">
         <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerCoatShader.cpp</label>
         <link refid="_lynae_peppermint_sheer_coat_shader_8cpp"/>
       </node>
-      <node id="36">
+      <node id="52">
         <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSheerShader.cpp</label>
         <link refid="_lynae_peppermint_sheer_shader_8cpp"/>
       </node>
-      <node id="38">
+      <node id="54">
         <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintSolidShader.cpp</label>
         <link refid="_lynae_peppermint_solid_shader_8cpp"/>
       </node>
-      <node id="40">
+      <node id="56">
         <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintUpperShader.cpp</label>
         <link refid="_lynae_peppermint_upper_shader_8cpp"/>
       </node>

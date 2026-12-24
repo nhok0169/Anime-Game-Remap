@@ -9,15 +9,19 @@
     <includes local="no">vector</includes>
     <includes refid="_base_reg_edit_8h" local="yes">AGRemapCore/model/strategies/iniFixers/regEdits/BaseRegEdit.h</includes>
     <includes local="yes">RegAnchorAdd.tpp</includes>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
+    <includedby refid="_changli_steps_8cpp" local="yes">src/data/IniFixData/Changli/ChangliSteps.cpp</includedby>
+    <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
+    <includedby refid="_lynae_list_8cpp" local="yes">src/data/IniFixData/Lynae/LynaeList.cpp</includedby>
+    <includedby refid="_lynae_peppermint_list_8cpp" local="yes">src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp</includedby>
+    <includedby refid="_w_w_m_i_list_8cpp" local="yes">src/data/IniFixData/WWMIList.cpp</includedby>
     <incdepgraph>
-      <node id="28">
+      <node id="29">
         <label>Algo.tpp</label>
       </node>
-      <node id="34">
+      <node id="35">
         <label>BaseOrderedMultiMap.tpp</label>
       </node>
-      <node id="45">
+      <node id="46">
         <label>BaseRegEdit.tpp</label>
       </node>
       <node id="8">
@@ -49,11 +53,11 @@
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
       <node id="17">
@@ -65,16 +69,28 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-      </node>
-      <node id="43">
-        <label>AGRemapCore/model/strategies/iniFixers/BaseIniGraphPartEdit.h</label>
-        <link refid="_base_ini_graph_part_edit_8h"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
       </node>
       <node id="44">
+        <label>AGRemapCore/model/strategies/iniFixers/BaseIniGraphPartEdit.h</label>
+        <link refid="_base_ini_graph_part_edit_8h"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
         <label>AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h</label>
         <link refid="_base_ini_part_edit_8h"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
       </node>
       <node id="7">
         <label>AGRemapCore/model/strategies/iniFixers/regEdits/BaseRegEdit.h</label>
@@ -87,11 +103,11 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -109,27 +125,31 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
       </node>
-      <node id="25">
+      <node id="26">
         <label>AGRemapCore/tools/Algo.h</label>
         <link refid="_algo_8h"/>
-        <childnode refid="26" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
         <childnode refid="28" relation="include">
         </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
       </node>
-      <node id="23">
+      <node id="21">
+        <label>AGRemapCore/tools/ObjectLifetime.h</label>
+        <link refid="_object_lifetime_8h"/>
+      </node>
+      <node id="24">
         <label>AGRemapCore/tools/Ranges.h</label>
         <link refid="_ranges_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
@@ -137,9 +157,9 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="19">
@@ -154,24 +174,24 @@
         <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="30">
+      <node id="31">
         <label>AGRemapCore/tools/orderedMultiMap/BaseOrderedMultiMap.h</label>
         <link refid="_base_ordered_multi_map_8h"/>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
         <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="34" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
@@ -181,18 +201,18 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="34" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="22">
         <label>AGRemapCore/tools/orderedMultiMap/IOrderedMultiMap.h</label>
         <link refid="_i_ordered_multi_map_8h"/>
         <childnode refid="10" relation="include">
@@ -205,36 +225,36 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="37">
+      <node id="38">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMap.h</label>
         <link refid="_ordered_multi_map_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="38" relation="include">
+        <childnode refid="39" relation="include">
         </childnode>
       </node>
-      <node id="35">
+      <node id="36">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapAdapter.h</label>
         <link refid="_ordered_multi_map_adapter_8h"/>
         <childnode refid="2" relation="include">
@@ -251,74 +271,74 @@
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="39">
+      <node id="40">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapSqrt.h</label>
         <link refid="_ordered_multi_map_sqrt_8h"/>
-        <childnode refid="40" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
       </node>
-      <node id="42">
+      <node id="43">
         <label>IfContentPart.tpp</label>
       </node>
       <node id="20">
         <label>IncIdGenerator.tpp</label>
       </node>
-      <node id="38">
+      <node id="39">
         <label>OrderedMultiMap.tpp</label>
       </node>
-      <node id="41">
+      <node id="42">
         <label>OrderedMultiMapSqrt.tpp</label>
       </node>
-      <node id="29">
+      <node id="30">
         <label>Ranges.tpp</label>
       </node>
-      <node id="46">
+      <node id="47">
         <label>RegAnchorAdd.tpp</label>
       </node>
       <node id="9">
         <label>algorithm</label>
       </node>
-      <node id="40">
+      <node id="41">
         <label>cmath</label>
       </node>
       <node id="10">
         <label>cstddef</label>
       </node>
-      <node id="26">
+      <node id="27">
         <label>cstdint</label>
       </node>
       <node id="2">
         <label>functional</label>
       </node>
-      <node id="31">
+      <node id="32">
         <label>list</label>
       </node>
-      <node id="32">
+      <node id="33">
         <label>map</label>
       </node>
       <node id="11">
@@ -327,10 +347,10 @@
       <node id="3">
         <label>optional</label>
       </node>
-      <node id="27">
+      <node id="28">
         <label>queue</label>
       </node>
-      <node id="24">
+      <node id="25">
         <label>set</label>
       </node>
       <node id="12">
@@ -342,10 +362,10 @@
       <node id="16">
         <label>tsl/ordered_map.h</label>
       </node>
-      <node id="36">
+      <node id="37">
         <label>tsl/ordered_set.h</label>
       </node>
-      <node id="33">
+      <node id="34">
         <label>tuple</label>
       </node>
       <node id="13">
@@ -360,7 +380,7 @@
       <node id="5">
         <label>utility</label>
       </node>
-      <node id="22">
+      <node id="23">
         <label>variant</label>
       </node>
       <node id="6">
@@ -373,10 +393,34 @@
         <link refid="_reg_anchor_add_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
+        <label>src/data/IniFixData/Changli/ChangliSteps.cpp</label>
+        <link refid="_changli_steps_8cpp"/>
+      </node>
+      <node id="3">
+        <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
+        <link refid="_g_i_m_i_classic_fixer_8cpp"/>
+      </node>
+      <node id="4">
+        <label>src/data/IniFixData/Lynae/LynaeList.cpp</label>
+        <link refid="_lynae_list_8cpp"/>
+      </node>
+      <node id="5">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp</label>
+        <link refid="_lynae_peppermint_list_8cpp"/>
+      </node>
+      <node id="6">
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="class_a_g_remap_core_1_1_reg_anchor_add" prot="public">AGRemapCore::RegAnchorAdd</innerclass>

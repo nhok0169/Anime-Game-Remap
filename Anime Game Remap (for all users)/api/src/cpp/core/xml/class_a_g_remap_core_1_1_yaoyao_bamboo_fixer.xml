@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp" bodystart="48" bodyend="50"/>
+        <location file="include/AGRemapCore/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/YaoyaoBamboo/YaoyaoBambooFixer.cpp" bodystart="47" bodyend="49"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

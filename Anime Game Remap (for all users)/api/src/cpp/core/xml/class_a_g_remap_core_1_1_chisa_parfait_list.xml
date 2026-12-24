@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="34" column="36" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="100" bodyend="135"/>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="34" column="36" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="100" bodyend="133"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_chisa_parfait_list_1af8b7ee24a1ed3078eaf0b1bc1ab7a92e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="39" column="34" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="138" bodyend="380"/>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="39" column="34" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="136" bodyend="378"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_chisa_parfait_list_1a327976deb7041c68dfb19222352a9e84" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="44" column="45" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="383" bodyend="385"/>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="44" column="45" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="381" bodyend="383"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_chisa_parfait_list_1ab3134084ee7eccbc0aec455e421bf7ce" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="49" column="43" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="388" bodyend="390"/>
+        <location file="include/AGRemapCore/data/IniFixData/ChisaParfait/ChisaParfaitList.h" line="49" column="43" bodyfile="src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp" bodystart="386" bodyend="388"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

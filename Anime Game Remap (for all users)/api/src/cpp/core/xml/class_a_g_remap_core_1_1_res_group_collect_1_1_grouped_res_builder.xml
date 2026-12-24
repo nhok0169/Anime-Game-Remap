@@ -2,6 +2,8 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
   <compounddef id="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder" kind="class" language="C++" prot="public" abstract="yes">
     <compoundname>AGRemapCore::ResGroupCollect::GroupedResBuilder</compoundname>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_ib_split_group_res_builder" prot="public" virt="non-virtual">AGRemapCore::IbSplitGroupResBuilder</derivedcompoundref>
+    <derivedcompoundref refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder" prot="public" virt="non-virtual">AGRemapCore::TexGuideGroupResBuilder</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder" prot="public" virt="non-virtual">AGRemapCore::VGMergeGroupResBuilder</derivedcompoundref>
     <derivedcompoundref refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder" prot="public" virt="non-virtual">AGRemapCore::VGSplitGroupResBuilder</derivedcompoundref>
     <includes refid="_res_group_collect_8h" local="no">ResGroupCollect.h</includes>
@@ -26,6 +28,8 @@
         <argsstring>()=0</argsstring>
         <name>build</name>
         <qualifiedname>AGRemapCore::ResGroupCollect::GroupedResBuilder::build</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_ib_split_group_res_builder_1a557fc4fa0e3e8a384fb431e4c22700ce">build</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ab29f7b59258f8c42a78ad8a6c4b94a80">build</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder_1ae33164ce3573ba6053fa88bd2d7001fa">build</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder_1a70e7202b8345ffea120b80fc9478c593">build</reimplementedby>
         <briefdescription>
@@ -99,6 +103,8 @@ contexts is a full render/re-parse round trip
         <argsstring>(IniGroupedResource &amp;resource)=0</argsstring>
         <name>store</name>
         <qualifiedname>AGRemapCore::ResGroupCollect::GroupedResBuilder::store</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_ib_split_group_res_builder_1a41546d230667c1eaaa6e3faa6e1f71b2">store</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder_1ac66290786b5a4602d6b12b7d59b9e867">store</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder_1a625a04d7aa20c5ede695cf1747843e8a">store</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder_1ad8b3b59dc89f8eea1b60e45c20f56e00">store</reimplementedby>
         <param>
@@ -199,17 +205,29 @@ class to construct itself. A plain C++ caller implements this interface, and the
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
+      <node id="2">
+        <label>AGRemapCore::IbSplitGroupResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_ib_split_group_res_builder"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="1">
         <label>AGRemapCore::ResGroupCollect&lt; K, V, KeyHash, KeyEqual &gt;::GroupedResBuilder</label>
         <link refid="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder"/>
       </node>
-      <node id="2">
+      <node id="3">
+        <label>AGRemapCore::TexGuideGroupResBuilder</label>
+        <link refid="class_a_g_remap_core_1_1_tex_guide_group_res_builder"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
         <label>AGRemapCore::VGMergeGroupResBuilder</label>
         <link refid="class_a_g_remap_core_1_1_v_g_merge_group_res_builder"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="3">
+      <node id="5">
         <label>AGRemapCore::VGSplitGroupResBuilder</label>
         <link refid="class_a_g_remap_core_1_1_v_g_split_group_res_builder"/>
         <childnode refid="1" relation="public-inheritance">

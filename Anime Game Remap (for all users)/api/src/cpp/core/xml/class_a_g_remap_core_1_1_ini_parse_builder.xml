@@ -113,7 +113,7 @@ inclusive floor-match (see :cpp:func:`ModDictAssets::get`), which is what makes 
         <detaileddescription>
 <para><verbatim>embed:rst 
 The #Factory used when nothing else supplies one -- constructs a default-configured
-:cpp:class:`GIMIParser` reading the given file through its own
+:cpp:class:`MigotoParser` reading the given file through its own
 :cpp:class:`IniFileParseContext` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 Every fallback path in this class goes through this one function
@@ -132,7 +132,7 @@ Every fallback path in this class goes through this one function
         <name>IniParseBuilder</name>
         <qualifiedname>AGRemapCore::IniParseBuilder::IniParseBuilder</qualifiedname>
         <briefdescription>
-<para>Constructs a builder that always builds a default :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser" kindref="compound">GIMIParser</ref></computeroutput> <ndash/> see <ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1a9e03a36078c815d1ca3e2ab49e8b2a38" kindref="member">defaultFactory</ref>. </para>
+<para>Constructs a builder that always builds a default :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_migoto_parser" kindref="compound">MigotoParser</ref></computeroutput> <ndash/> see <ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1a9e03a36078c815d1ca3e2ab49e8b2a38" kindref="member">defaultFactory</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -296,7 +296,7 @@ fixed-factory builder
 <para><verbatim>embed:rst 
 The factory #build builds with for these keys, without building anything: a runtime override
 (:cpp:class:`StrategyOverrides`) first, then the fixed factory or the #getBuilderArgs row, else
-#defaultFactory. A shipped parser&apos;s config is read off it -- eg. :cpp:func:`WWMIParserConfig::ofFactory`
+#defaultFactory
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>

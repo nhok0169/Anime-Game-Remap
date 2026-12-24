@@ -9,6 +9,9 @@
     <includedby refid="_if_pred_part_8cpp" local="yes">src/model/iftemplate/IfPredPart.cpp</includedby>
     <includedby refid="_if_pred_z3_generator_8cpp" local="yes">src/model/iftemplate/IfPredZ3Generator.cpp</includedby>
     <incdepgraph>
+      <node id="26">
+        <label>Algo.tpp</label>
+      </node>
       <node id="1">
         <label>include/AGRemapCore/model/iftemplate/IfPredZ3Generator.h</label>
         <link refid="_if_pred_z3_generator_8h"/>
@@ -19,6 +22,36 @@
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>AGRemapCore/tools/Algo.h</label>
+        <link refid="_algo_8h"/>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>AGRemapCore/tools/Ranges.h</label>
+        <link refid="_ranges_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
         </childnode>
       </node>
       <node id="11">
@@ -82,6 +115,8 @@
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
         <childnode refid="16" relation="include">
         </childnode>
       </node>
@@ -94,6 +129,12 @@
       <node id="15">
         <label>ParseTree.tpp</label>
       </node>
+      <node id="27">
+        <label>Ranges.tpp</label>
+      </node>
+      <node id="24">
+        <label>cstdint</label>
+      </node>
       <node id="4">
         <label>functional</label>
       </node>
@@ -103,14 +144,26 @@
       <node id="10">
         <label>optional</label>
       </node>
+      <node id="25">
+        <label>queue</label>
+      </node>
+      <node id="20">
+        <label>set</label>
+      </node>
       <node id="5">
         <label>stdexcept</label>
       </node>
       <node id="2">
         <label>string</label>
       </node>
+      <node id="21">
+        <label>type_traits</label>
+      </node>
       <node id="6">
         <label>unordered_map</label>
+      </node>
+      <node id="22">
+        <label>unordered_set</label>
       </node>
       <node id="7">
         <label>utility</label>

@@ -60,7 +60,8 @@ value by a variable&apos;s name (eg. :cpp:member:`RegNewVals::fromVariables`). `
         <detaileddescription>
 <para><verbatim>embed:rst 
 The decision of the list that runs this edit: the name of a variable in #runVariables -- a ``bool``, true to
-run, or a set of objects (``std::set&lt;std::pair&lt;std::string, std::string&gt;&gt;``) that #onlyWhenKey must be in.
+run, or a set of objects that #onlyWhenKey must be in: ``std::set&lt;std::pair&lt;std::string, std::string&gt;&gt;``, or
+one per .ini group (``std::set&lt;std::tuple&lt;long long, std::string, std::string&gt;&gt;``, in it in any group).
 A list is the same for every mod and its decisions pick, per mod, which of its edits run -- eg. one fill per
 row of a pair&apos;s table, run only for the rows a decision kept. The parser or fixer running the list skips an
 edit whose gate is closed (#whenOpen). **Default**: empty, always runs
@@ -68,7 +69,7 @@ edit whose gate is closed (#whenOpen). **Default**: empty, always runs
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="80" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="80" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="81" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_base_ini_part_edit_1adb5d8acc65c5cb296474cb823b92c633" prot="public" static="no" mutable="no">
         <type>std::optional&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -86,7 +87,7 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="89" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="89" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="90" column="27" bodyfile="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" bodystart="90" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -108,7 +109,7 @@ What must be in the set #onlyWhen names for the edit to run; unused when #onlyWh
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="49" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="22" bodyend="22"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="49" column="26" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="24" bodyend="24"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_base_ini_part_edit_1a43ebf4101ebe256d8eca0551ae2dd89d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -129,7 +130,7 @@ when its variable is missing or of another type
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="100" column="18" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="24" bodyend="39"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/BaseIniPartEdit.h" line="101" column="18" bodyfile="src/model/strategies/iniFixers/BaseIniPartEdit.cpp" bodystart="26" bodyend="52"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

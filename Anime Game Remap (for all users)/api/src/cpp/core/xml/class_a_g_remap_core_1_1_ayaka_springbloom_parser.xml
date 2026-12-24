@@ -36,7 +36,7 @@ The parser for a 4.0-era AyakaSpringbloom ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.h" line="46" column="45" bodyfile="src/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.cpp" bodystart="83" bodyend="85"/>
+        <location file="include/AGRemapCore/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.h" line="46" column="45" bodyfile="src/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.cpp" bodystart="84" bodyend="86"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ayaka_springbloom_parser_1ac8b60541a4124bd79254f4660f73169b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -54,7 +54,7 @@ The parser for a 5.6-era AyakaSpringbloom ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.h" line="55" column="45" bodyfile="src/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.cpp" bodystart="88" bodyend="90"/>
+        <location file="include/AGRemapCore/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.h" line="55" column="45" bodyfile="src/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.cpp" bodystart="89" bodyend="91"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ayaka_springbloom_parser_1a0f719fa77dcda55733b41cdab0fcd3a9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -72,7 +72,7 @@ The parser for a 5.7-era AyakaSpringbloom ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.h" line="64" column="45" bodyfile="src/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.cpp" bodystart="93" bodyend="95"/>
+        <location file="include/AGRemapCore/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.h" line="64" column="45" bodyfile="src/data/IniParseData/AyakaSpringbloom/AyakaSpringbloomParser.cpp" bodystart="94" bodyend="96"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

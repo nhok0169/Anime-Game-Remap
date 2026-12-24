@@ -36,7 +36,7 @@ The fixer for a 6.1-era HuTao ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/HuTao/HuTaoFixer.h" line="47" column="43" bodyfile="src/data/IniFixData/HuTao/HuTaoFixer.cpp" bodystart="214" bodyend="216"/>
+        <location file="include/AGRemapCore/data/IniFixData/HuTao/HuTaoFixer.h" line="47" column="43" bodyfile="src/data/IniFixData/HuTao/HuTaoFixer.cpp" bodystart="184" bodyend="186"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

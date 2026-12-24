@@ -614,7 +614,7 @@ GIMI parser with no object awareness, which is genuinely the parser for the rows
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="374" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="41" bodyend="49"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="374" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="42" bodyend="50"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a2a2c464c3d071c5db498850094459e1c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1226,7 +1226,7 @@ layout. See ``data/IniParseData/Charlotte/CharlotteParser.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="717" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="51" bodyend="56"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="717" column="45" bodyfile="src/data/IniParseBuilderData.cpp" bodystart="52" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1ab65aa33de7a5fdb4f82fd51c47a1d892" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -1245,7 +1245,7 @@ own hash rows. See ``data/IniFixData/Miyabi/MiyabiList.cpp``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="727" column="45" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="78" bodyend="80"/>
+        <location file="include/AGRemapCore/data/IniParseBuilderData.h" line="727" column="45" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="86" bodyend="88"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a7d30d1abce22b6dc5f644d8ff225e123" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>

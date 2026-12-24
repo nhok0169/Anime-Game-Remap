@@ -7,10 +7,14 @@
     <includes local="no">string</includes>
     <includes refid="_buf_data_type_8h" local="yes">AGRemapCore/model/buffers/BufDataType.h</includes>
     <includes refid="_buf_value_8h" local="yes">AGRemapCore/model/buffers/BufValue.h</includes>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
+    <includedby refid="_chisa_list_8cpp" local="yes">src/data/IniFixData/Chisa/ChisaList.cpp</includedby>
+    <includedby refid="_chisa_parfait_list_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</includedby>
+    <includedby refid="_z_z_m_i_list_8cpp" local="yes">src/data/IniFixData/ZZMIList.cpp</includedby>
     <includedby refid="_buf_float_8cpp" local="yes">src/model/buffers/BufFloat.cpp</includedby>
+    <includedby refid="_skeleton_numbering_probe_8cpp" local="yes">src/model/buffers/SkeletonNumberingProbe.cpp</includedby>
     <includedby refid="_blend_file_8cpp" local="yes">src/model/files/BlendFile.cpp</includedby>
     <includedby refid="_position_file_8cpp" local="yes">src/model/files/PositionFile.cpp</includedby>
+    <includedby refid="_texcoord_file_8cpp" local="yes">src/model/files/TexcoordFile.cpp</includedby>
     <includedby refid="_vb_file_8cpp" local="yes">src/model/files/VbFile.cpp</includedby>
     <incdepgraph>
       <node id="5">
@@ -95,24 +99,48 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
+        <label>src/data/IniFixData/Chisa/ChisaList.cpp</label>
+        <link refid="_chisa_list_8cpp"/>
       </node>
       <node id="3">
+        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</label>
+        <link refid="_chisa_parfait_list_8cpp"/>
+      </node>
+      <node id="4">
+        <label>src/data/IniFixData/ZZMIList.cpp</label>
+        <link refid="_z_z_m_i_list_8cpp"/>
+      </node>
+      <node id="5">
         <label>src/model/buffers/BufFloat.cpp</label>
         <link refid="_buf_float_8cpp"/>
       </node>
-      <node id="4">
+      <node id="6">
+        <label>src/model/buffers/SkeletonNumberingProbe.cpp</label>
+        <link refid="_skeleton_numbering_probe_8cpp"/>
+      </node>
+      <node id="7">
         <label>src/model/files/BlendFile.cpp</label>
         <link refid="_blend_file_8cpp"/>
       </node>
-      <node id="5">
+      <node id="8">
         <label>src/model/files/PositionFile.cpp</label>
         <link refid="_position_file_8cpp"/>
       </node>
-      <node id="6">
+      <node id="9">
+        <label>src/model/files/TexcoordFile.cpp</label>
+        <link refid="_texcoord_file_8cpp"/>
+      </node>
+      <node id="10">
         <label>src/model/files/VbFile.cpp</label>
         <link refid="_vb_file_8cpp"/>
       </node>

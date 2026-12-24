@@ -36,7 +36,7 @@ The fixer for remapping a Nilou mod onto NilouBreeze -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Nilou/NilouFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/Nilou/NilouFixer.cpp" bodystart="125" bodyend="127"/>
+        <location file="include/AGRemapCore/data/IniFixData/Nilou/NilouFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/Nilou/NilouFixer.cpp" bodystart="96" bodyend="98"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

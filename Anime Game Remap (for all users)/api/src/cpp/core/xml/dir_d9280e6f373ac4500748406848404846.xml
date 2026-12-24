@@ -3,13 +3,16 @@
   <compounddef id="dir_d9280e6f373ac4500748406848404846" kind="dir">
     <compoundname>include/AGRemapCore/data/IniFixData/Lynae</compoundname>
     <innerfile refid="_lynae_bangs_shader_8h">LynaeBangsShader.h</innerfile>
+    <innerfile refid="_lynae_bangs_shader38_8h">LynaeBangsShader38.h</innerfile>
     <innerfile refid="_lynae_film_shader_8h">LynaeFilmShader.h</innerfile>
-    <innerfile refid="_lynae_fixer_8h">LynaeFixer.h</innerfile>
+    <innerfile refid="_lynae_film_shader38_8h">LynaeFilmShader38.h</innerfile>
     <innerfile refid="_lynae_hair_shader_8h">LynaeHairShader.h</innerfile>
+    <innerfile refid="_lynae_hair_shader38_8h">LynaeHairShader38.h</innerfile>
+    <innerfile refid="_lynae_list_8h">LynaeList.h</innerfile>
     <innerfile refid="_lynae_lower_shader_8h">LynaeLowerShader.h</innerfile>
-    <innerfile refid="_lynae_skin_codes_8h">LynaeSkinCodes.h</innerfile>
-    <innerfile refid="_lynae_textures_8h">LynaeTextures.h</innerfile>
+    <innerfile refid="_lynae_lower_shader38_8h">LynaeLowerShader38.h</innerfile>
     <innerfile refid="_lynae_upper_shader_8h">LynaeUpperShader.h</innerfile>
+    <innerfile refid="_lynae_upper_shader38_8h">LynaeUpperShader38.h</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

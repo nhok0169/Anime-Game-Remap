@@ -8,10 +8,10 @@
     <includes local="no">string</includes>
     <includes local="no">utility</includes>
     <includes local="no">vector</includes>
-    <includedby refid="_chisa_fixer_8cpp" local="yes">src/data/IniFixData/Chisa/ChisaFixer.cpp</includedby>
-    <includedby refid="_chisa_parfait_fixer_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</includedby>
+    <includedby refid="_chisa_list_8cpp" local="yes">src/data/IniFixData/Chisa/ChisaList.cpp</includedby>
+    <includedby refid="_chisa_parfait_list_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</includedby>
     <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
-    <includedby refid="_w_w_m_i_parser_configs_8cpp" local="yes">src/data/IniParseData/WWMIParserConfigs.cpp</includedby>
+    <includedby refid="_lynae_list_8cpp" local="yes">src/data/IniFixData/Lynae/LynaeList.cpp</includedby>
     <includedby refid="_draw_u_v_coverage_8cpp" local="yes">src/model/buffers/DrawUVCoverage.cpp</includedby>
     <includedby refid="_ib_split_group_resource_8cpp" local="yes">src/model/iniresources/IbSplitGroupResource.cpp</includedby>
     <incdepgraph>
@@ -68,20 +68,20 @@
         </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/Chisa/ChisaFixer.cpp</label>
-        <link refid="_chisa_fixer_8cpp"/>
+        <label>src/data/IniFixData/Chisa/ChisaList.cpp</label>
+        <link refid="_chisa_list_8cpp"/>
       </node>
       <node id="3">
-        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</label>
-        <link refid="_chisa_parfait_fixer_8cpp"/>
+        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</label>
+        <link refid="_chisa_parfait_list_8cpp"/>
       </node>
       <node id="4">
         <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
       <node id="5">
-        <label>src/data/IniParseData/WWMIParserConfigs.cpp</label>
-        <link refid="_w_w_m_i_parser_configs_8cpp"/>
+        <label>src/data/IniFixData/Lynae/LynaeList.cpp</label>
+        <link refid="_lynae_list_8cpp"/>
       </node>
       <node id="6">
         <label>src/model/buffers/DrawUVCoverage.cpp</label>

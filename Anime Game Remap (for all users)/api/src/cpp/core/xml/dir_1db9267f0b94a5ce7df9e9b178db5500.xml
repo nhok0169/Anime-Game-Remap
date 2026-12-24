@@ -4,12 +4,19 @@
     <compoundname>src/model/strategies/iniFixers/graphGroupEdits</compoundname>
     <innerdir refid="dir_51d61152b728a20cf5f80e90d8af17f6">src/model/strategies/iniFixers/graphGroupEdits/resEdits</innerdir>
     <innerfile refid="_base_ini_graph_group_edit_instantiation_8cpp">BaseIniGraphGroupEditInstantiation.cpp</innerfile>
+    <innerfile refid="_graph_collect_instantiation_8cpp">GraphCollectInstantiation.cpp</innerfile>
     <innerfile refid="_graph_group_edit_instantiation_8cpp">GraphGroupEditInstantiation.cpp</innerfile>
     <innerfile refid="_graph_group_remap_instantiation_8cpp">GraphGroupRemapInstantiation.cpp</innerfile>
+    <innerfile refid="_graph_var_apply_8cpp">GraphVarApply.cpp</innerfile>
+    <innerfile refid="_graph_var_filter_8cpp">GraphVarFilter.cpp</innerfile>
+    <innerfile refid="_graph_var_take_8cpp">GraphVarTake.cpp</innerfile>
+    <innerfile refid="_ib_split_group_res_builder_8cpp">IbSplitGroupResBuilder.cpp</innerfile>
     <innerfile refid="_i_ini_graph_groups_instantiation_8cpp">IIniGraphGroupsInstantiation.cpp</innerfile>
     <innerfile refid="_ini_file_res_edit_context_8cpp">IniFileResEditContext.cpp</innerfile>
+    <innerfile refid="_iter_graph_group_edit_instantiation_8cpp">IterGraphGroupEditInstantiation.cpp</innerfile>
     <innerfile refid="_res_group_collect_instantiation_8cpp">ResGroupCollectInstantiation.cpp</innerfile>
     <innerfile refid="_res_reg_collect_instantiation_8cpp">ResRegCollectInstantiation.cpp</innerfile>
+    <innerfile refid="_tex_guide_group_res_builder_8cpp">TexGuideGroupResBuilder.cpp</innerfile>
     <innerfile refid="_v_g_merge_group_res_builder_8cpp">VGMergeGroupResBuilder.cpp</innerfile>
     <innerfile refid="_v_g_split_group_res_builder_8cpp">VGSplitGroupResBuilder.cpp</innerfile>
     <briefdescription>

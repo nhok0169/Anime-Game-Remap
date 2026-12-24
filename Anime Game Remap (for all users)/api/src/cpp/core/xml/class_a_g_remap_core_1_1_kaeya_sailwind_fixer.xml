@@ -37,7 +37,7 @@ there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/KaeyaSailwind/KaeyaSailwindFixer.h" line="45" column="43" bodyfile="src/data/IniFixData/KaeyaSailwind/KaeyaSailwindFixer.cpp" bodystart="154" bodyend="156"/>
+        <location file="include/AGRemapCore/data/IniFixData/KaeyaSailwind/KaeyaSailwindFixer.h" line="45" column="43" bodyfile="src/data/IniFixData/KaeyaSailwind/KaeyaSailwindFixer.cpp" bodystart="93" bodyend="95"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

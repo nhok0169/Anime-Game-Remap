@@ -11,8 +11,8 @@
 #
 # Version: 1.0.0
 # Authors: Albert Gold#2696
-# Datetime Ran: Tuesday, October 27, 2026 12:13:03.862 PM UTC
-# Run Hash: f345a312-9ce0-42ab-be81-3b274ffd2340
+# Datetime Ran: Thursday, December 24, 2026 06:47:37.705 PM UTC
+# Run Hash: 1e59b764-1910-4bfb-8681-4304e5c79ee1
 # 
 # **********************************
 # ================
@@ -30,10 +30,10 @@
 #
 # ***** AG Remap Stats *****
 #
-# Version: 5.0.4
+# Version: 5.0.5
 # Authors: Albert Gold#2696, NK#1321
-# Datetime Compiled: Tuesday, October 27, 2026 12:13:03.862 PM UTC
-# Build Hash: 7715a6aa-a01b-4133-8f1c-0d54ac56bf45
+# Datetime Compiled: Thursday, December 24, 2026 06:47:37.705 PM UTC
+# Build Hash: c9416ce0-14f4-489c-95a0-655185503cfe
 #
 # **************************
 #

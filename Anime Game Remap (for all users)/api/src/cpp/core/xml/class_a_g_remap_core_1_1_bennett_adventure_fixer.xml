@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/BennettAdventure/BennettAdventureFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp" bodystart="43" bodyend="45"/>
+        <location file="include/AGRemapCore/data/IniFixData/BennettAdventure/BennettAdventureFixer.h" line="41" column="43" bodyfile="src/data/IniFixData/BennettAdventure/BennettAdventureFixer.cpp" bodystart="42" bodyend="44"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

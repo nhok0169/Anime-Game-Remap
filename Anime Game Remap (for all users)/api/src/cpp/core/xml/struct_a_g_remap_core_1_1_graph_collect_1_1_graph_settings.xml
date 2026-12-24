@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="310" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="310" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="577" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="577" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1a695647b559cf5d59a5be9380ec319060" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1aa042978dcc4bf3fb3dd9a21c66aba641" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_graph_collect_1ab049a2b6e6c6a9fb7b74aacca893dfc9" kindref="member">KeyMatch</ref> &gt;</type>
@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="311" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="311" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="578" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="578" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1a0ff23ba60ef5758718b7322d64dac5f7" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1aa042978dcc4bf3fb3dd9a21c66aba641" kindref="member">ByGraph</ref>&lt; std::vector&lt; K &gt; &gt;</type>
@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="312" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="312" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="579" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="579" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1a9a32d5c738ba590394ca445ac775a020" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1aa042978dcc4bf3fb3dd9a21c66aba641" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_graph_collect_1a038158d532306a8d24eaf4c0b113679b" kindref="member">PartPredicate</ref> &gt;</type>
@@ -57,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="313" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="313" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="580" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="580" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1a4d407242c3d859162ad4477f2fab783a" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1aa042978dcc4bf3fb3dd9a21c66aba641" kindref="member">ByGraph</ref>&lt; <ref refid="class_a_g_remap_core_1_1_graph_collect_1a8ac12024697fd21f67bae43d41cccc00" kindref="member">ValPredicate</ref> &gt;</type>
@@ -71,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="314" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="314" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="581" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="581" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1a30528e68a34d19dc5d95e6b440b20e53" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1aa042978dcc4bf3fb3dd9a21c66aba641" kindref="member">ByGraph</ref>&lt; bool &gt;</type>
@@ -85,7 +85,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="315" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="315" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="582" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="582" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1ad6a69d247081f777d43e060d277c9944" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_graph_collect_1aa042978dcc4bf3fb3dd9a21c66aba641" kindref="member">ByGraph</ref>&lt; std::optional&lt; <ref refid="class_a_g_remap_core_1_1_graph_collect_1a1f09b56b4e2bd709d6db8bd2a67a9ded" kindref="member">KeySet</ref> &gt; &gt;</type>
@@ -99,14 +99,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="316" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="316" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="583" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="583" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="309" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="309" bodyend="317"/>
+    <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" line="576" column="13" bodyfile="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h" bodystart="576" bodyend="584"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1a0ff23ba60ef5758718b7322d64dac5f7" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect::GraphSettings</scope><name>contextKeys</name></member>
       <member refid="struct_a_g_remap_core_1_1_graph_collect_1_1_graph_settings_1a695647b559cf5d59a5be9380ec319060" prot="public" virt="non-virtual"><scope>AGRemapCore::GraphCollect::GraphSettings</scope><name>keyMatches</name></member>

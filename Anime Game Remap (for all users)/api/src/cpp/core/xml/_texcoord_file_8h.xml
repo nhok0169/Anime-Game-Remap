@@ -11,7 +11,7 @@
     <includes refid="_binary_file_8h" local="yes">AGRemapCore/model/files/BinaryFile.h</includes>
     <includes refid="_buf_file_8h" local="yes">AGRemapCore/model/files/BufFile.h</includes>
     <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
+    <includedby refid="_w_w_m_i_list_8cpp" local="yes">src/data/IniFixData/WWMIList.cpp</includedby>
     <includedby refid="_draw_u_v_coverage_8cpp" local="yes">src/model/buffers/DrawUVCoverage.cpp</includedby>
     <includedby refid="_texcoord_file_8cpp" local="yes">src/model/files/TexcoordFile.cpp</includedby>
     <includedby refid="_ib_split_group_resource_8cpp" local="yes">src/model/iniresources/IbSplitGroupResource.cpp</includedby>
@@ -172,8 +172,8 @@
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
       <node id="3">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
       </node>
       <node id="4">
         <label>src/model/buffers/DrawUVCoverage.cpp</label>

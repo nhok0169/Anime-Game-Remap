@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/YelanTranquil/YelanTranquilFixer.h" line="40" column="43" bodyfile="src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp" bodystart="96" bodyend="98"/>
+        <location file="include/AGRemapCore/data/IniFixData/YelanTranquil/YelanTranquilFixer.h" line="40" column="43" bodyfile="src/data/IniFixData/YelanTranquil/YelanTranquilFixer.cpp" bodystart="95" bodyend="97"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -263,6 +263,21 @@
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="150" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="150" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aec3ceb1955a6e7124e4c62e8e2952782" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; AGRemapCore::WWMIList::Table::hiddenMeshes</definition>
+        <argsstring></argsstring>
+        <name>hiddenMeshes</name>
+        <qualifiedname>AGRemapCore::WWMIList::Table::hiddenMeshes</qualifiedname>
+        <briefdescription>
+<para>the target&apos;s own meshes (<computeroutput>HashData</computeroutput> types) the mod&apos;s outfit replaces, skipped while the mod is enabled </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="151" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="151" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a0acb1ba2eaff7501e0f7279d24044abf" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
         <definition>std::map&lt;std::string, std::string&gt; AGRemapCore::WWMIList::Table::targetLabels</definition>
@@ -276,7 +291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="151" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="151" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="152" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="152" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -284,7 +299,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="133" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="133" bodyend="152"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="133" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="133" bodyend="153"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a2fba3d448d01bf5956409966cd903515" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>anchorChains</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ab9f544f3d33ca0de067a17bdf5702e72" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>created</name></member>
@@ -293,6 +308,7 @@
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ae58f709ac5439ac4872fb8e30474fc7c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>flatLeft</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1ae8e1ddbbb14f80780617293cc721b2d0" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>gameLeft</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1af81e704cc7f8bd826ef3bb6bf361a673" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>gameOnly</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aec3ceb1955a6e7124e4c62e8e2952782" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>hiddenMeshes</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1aa53b696d94fa243bb6fe25ebac5d8c98" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>influences</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a58ed2eb12b88afe81b1ff6ffa5a2a999" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>main</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_table_1a92c51f96ed35f788ac72638471a54d07" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Table</scope><name>other</name></member>

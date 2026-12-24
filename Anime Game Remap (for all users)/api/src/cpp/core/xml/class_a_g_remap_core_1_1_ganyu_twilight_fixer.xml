@@ -36,7 +36,7 @@ The fixer for a 6.1-era GanyuTwilight ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/GanyuTwilight/GanyuTwilightFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/GanyuTwilight/GanyuTwilightFixer.cpp" bodystart="137" bodyend="139"/>
+        <location file="include/AGRemapCore/data/IniFixData/GanyuTwilight/GanyuTwilightFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/GanyuTwilight/GanyuTwilightFixer.cpp" bodystart="98" bodyend="100"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

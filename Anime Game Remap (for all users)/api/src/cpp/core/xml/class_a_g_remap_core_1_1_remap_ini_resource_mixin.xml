@@ -144,6 +144,7 @@
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_position_resource_1a670f70ea23c0af28d1a15896dd7fa181">fixIsFixed</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a58614ca86474a67a17051cdf3ac36970">fixIsFixed</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_edit_resource_1ae594c18d600de30d20c3d46a3f5b1889">fixIsFixed</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_resource_1a01cd26fdeae56f5be2306787c59e7616">fixIsFixed</reimplementedby>
         <param>
           <type>const <ref refid="class_a_g_remap_core_1_1_remap_stats" kindref="compound">RemapStats</ref> &amp;</type>
           <declname>stats</declname>
@@ -180,6 +181,7 @@
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_ini_fix_resource_1a9dd483f2278d47a391bed8f6ce9650db">fixExists</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_ini_resource_1a490ee356d15c7c5b896d949d90e91153">fixExists</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a8c7902eb77906d8172c3aa518907bd8b">fixExists</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_resource_1ac4f2e6edaedb429fa7ff2f60fcd841ef">fixExists</reimplementedby>
         <param>
           <type>const <ref refid="class_a_g_remap_core_1_1_remap_stats" kindref="compound">RemapStats</ref> &amp;</type>
           <declname>stats</declname>
@@ -244,22 +246,34 @@ override whichever of these actually apply to it :raw-html:`&lt;br /&gt;` :raw-h
 </verbatim> </para>
     </detaileddescription>
     <inheritancegraph>
+      <node id="7">
+        <label>AGRemapCore::IbSplitGroupResource</label>
+        <link refid="class_a_g_remap_core_1_1_ib_split_group_resource"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
       <node id="3">
         <label>AGRemapCore::RemapBlendResource</label>
         <link refid="class_a_g_remap_core_1_1_remap_blend_resource"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
-        <label>AGRemapCore::RemapFileAddResource</label>
-        <link refid="class_a_g_remap_core_1_1_remap_file_add_resource"/>
-        <childnode refid="9" relation="public-inheritance">
+      <node id="13">
+        <label>AGRemapCore::RemapBufRestrideResource</label>
+        <link refid="class_a_g_remap_core_1_1_remap_buf_restride_resource"/>
+        <childnode refid="12" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
+      <node id="12">
+        <label>AGRemapCore::RemapFileAddResource</label>
+        <link refid="class_a_g_remap_core_1_1_remap_file_add_resource"/>
+        <childnode refid="11" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="14">
         <label>AGRemapCore::RemapIniDownload</label>
         <link refid="class_a_g_remap_core_1_1_remap_ini_download"/>
-        <childnode refid="9" relation="public-inheritance">
+        <childnode refid="11" relation="public-inheritance">
         </childnode>
       </node>
       <node id="2">
@@ -274,7 +288,7 @@ override whichever of these actually apply to it :raw-html:`&lt;br /&gt;` :raw-h
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
+      <node id="11">
         <label>AGRemapCore::RemapIniResource</label>
         <link refid="class_a_g_remap_core_1_1_remap_ini_resource"/>
         <childnode refid="1" relation="public-inheritance">
@@ -290,10 +304,10 @@ override whichever of these actually apply to it :raw-html:`&lt;br /&gt;` :raw-h
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="12">
+      <node id="15">
         <label>AGRemapCore::RemapTexAddResource</label>
         <link refid="class_a_g_remap_core_1_1_remap_tex_add_resource"/>
-        <childnode refid="9" relation="public-inheritance">
+        <childnode refid="11" relation="public-inheritance">
         </childnode>
       </node>
       <node id="5">
@@ -302,13 +316,19 @@ override whichever of these actually apply to it :raw-html:`&lt;br /&gt;` :raw-h
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="7">
+      <node id="8">
+        <label>AGRemapCore::TexGuideGroupResource</label>
+        <link refid="class_a_g_remap_core_1_1_tex_guide_group_resource"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
         <label>AGRemapCore::VGMergeGroupResource</label>
         <link refid="class_a_g_remap_core_1_1_v_g_merge_group_resource"/>
         <childnode refid="6" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="8">
+      <node id="10">
         <label>AGRemapCore::VGSplitGroupResource</label>
         <link refid="class_a_g_remap_core_1_1_v_g_split_group_resource"/>
         <childnode refid="6" relation="public-inheritance">

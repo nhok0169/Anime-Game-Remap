@@ -40,7 +40,7 @@ the same arrangement :cpp:func:`IniFixBuilderFuncs::nilou5_7` has
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Arlecchino/ArlecchinoFixer.h" line="48" column="43" bodyfile="src/data/IniFixData/Arlecchino/ArlecchinoFixer.cpp" bodystart="120" bodyend="122"/>
+        <location file="include/AGRemapCore/data/IniFixData/Arlecchino/ArlecchinoFixer.h" line="48" column="43" bodyfile="src/data/IniFixData/Arlecchino/ArlecchinoFixer.cpp" bodystart="100" bodyend="102"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

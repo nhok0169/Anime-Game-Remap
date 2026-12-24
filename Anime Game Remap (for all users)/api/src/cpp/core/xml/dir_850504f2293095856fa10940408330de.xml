@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="dir_850504f2293095856fa10940408330de" kind="dir">
+    <compoundname>include/AGRemapCore/data/IniFixData/Miyabi</compoundname>
+    <innerfile refid="_miyabi_list_8h">MiyabiList.h</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/AGRemapCore/data/IniFixData/Miyabi/"/>
+  </compounddef>
+</doxygen>

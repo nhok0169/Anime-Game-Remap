@@ -4,10 +4,12 @@
     <compoundname>include/AGRemapCore/model/strategies/iniFixers/graphEdits</compoundname>
     <innerfile refid="_base_ini_graph_edit_8h">BaseIniGraphEdit.h</innerfile>
     <innerfile refid="_graph_rename_8h">GraphRename.h</innerfile>
+    <innerfile refid="_graph_var_rename_8h">GraphVarRename.h</innerfile>
     <innerfile refid="_reg_bottom_add_8h">RegBottomAdd.h</innerfile>
     <innerfile refid="_reg_branch_add_8h">RegBranchAdd.h</innerfile>
     <innerfile refid="_reg_delimited_add_8h">RegDelimitedAdd.h</innerfile>
     <innerfile refid="_reg_fill_missing_8h">RegFillMissing.h</innerfile>
+    <innerfile refid="_reg_if_template_add_8h">RegIfTemplateAdd.h</innerfile>
     <innerfile refid="_reg_surrounded_add_8h">RegSurroundedAdd.h</innerfile>
     <briefdescription>
     </briefdescription>

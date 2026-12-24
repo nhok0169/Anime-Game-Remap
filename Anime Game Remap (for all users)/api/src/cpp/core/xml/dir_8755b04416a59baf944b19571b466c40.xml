@@ -3,11 +3,15 @@
   <compounddef id="dir_8755b04416a59baf944b19571b466c40" kind="dir">
     <compoundname>src/model/strategies/iniParsers</compoundname>
     <innerfile refid="_base_ini_parser_instantiation_8cpp">BaseIniParserInstantiation.cpp</innerfile>
-    <innerfile refid="_g_i_m_i_parser_instantiation_8cpp">GIMIParserInstantiation.cpp</innerfile>
     <innerfile refid="_g_i_m_i_section_classifier_instantiation_8cpp">GIMISectionClassifierInstantiation.cpp</innerfile>
     <innerfile refid="_ini_file_parse_context_8cpp">IniFileParseContext.cpp</innerfile>
     <innerfile refid="_ini_parse_builder_8cpp">IniParseBuilder.cpp</innerfile>
+    <innerfile refid="_ini_parse_data_8cpp">IniParseData.cpp</innerfile>
+    <innerfile refid="_ini_parse_data_role_files_8cpp">IniParseDataRoleFiles.cpp</innerfile>
     <innerfile refid="_ini_parse_download_data_instantiation_8cpp">IniParseDownloadDataInstantiation.cpp</innerfile>
+    <innerfile refid="_migoto_parser_instantiation_8cpp">MigotoParserInstantiation.cpp</innerfile>
+    <innerfile refid="_texture_roles_8cpp">TextureRoles.cpp</innerfile>
+    <innerfile refid="_w_w_m_i_section_classifier_8cpp">WWMISectionClassifier.cpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="dir_8639d03102d1e132a947968ae021dccf" kind="dir">
+    <compoundname>src/data/IniFixData/JinhsiBlossom</compoundname>
+    <innerfile refid="_jinhsi_blossom_body_shader38_8cpp">JinhsiBlossomBodyShader38.cpp</innerfile>
+    <innerfile refid="_jinhsi_blossom_dress_shader38_8cpp">JinhsiBlossomDressShader38.cpp</innerfile>
+    <innerfile refid="_jinhsi_blossom_list_8cpp">JinhsiBlossomList.cpp</innerfile>
+    <innerfile refid="_jinhsi_blossom_sheer_shader38_8cpp">JinhsiBlossomSheerShader38.cpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/data/IniFixData/JinhsiBlossom/"/>
+  </compounddef>
+</doxygen>

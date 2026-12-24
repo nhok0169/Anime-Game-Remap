@@ -290,7 +290,7 @@ stripped and &apos;linePrefix&apos; is prepended instead :raw-html:`&lt;br /&gt;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="56" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="36" bodyend="38"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="60" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="36" bodyend="38"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_if_template_part_1a4dffeac05f68b6d3105d50fc56631376" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>size_t</type>
@@ -308,7 +308,7 @@ stripped and &apos;linePrefix&apos; is prepended instead :raw-html:`&lt;br /&gt;
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="63" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="40" bodyend="43"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="67" column="20" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="40" bodyend="43"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -454,7 +454,7 @@ underlying context) :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="71" column="20" bodyfile="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" bodystart="71" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="75" column="20" bodyfile="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" bodystart="75" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -470,7 +470,7 @@ underlying context) :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="69" column="27" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="26" bodyend="30"/>
+        <location file="include/AGRemapCore/model/iftemplate/IfTemplatePart.h" line="73" column="27" bodyfile="src/model/iftemplate/IfTemplatePart.cpp" bodystart="26" bodyend="30"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -528,7 +528,7 @@ query combination (``&amp;``/``|``/``~``/``simplify``/``isSatisfiable``, see
       <member refid="class_a_g_remap_core_1_1_if_pred_part_1af9178b1c44c94cb2522d7f11873e43c8" prot="public" virt="non-virtual"><scope>AGRemapCore::IfPredPart</scope><name>src</name></member>
       <member refid="class_a_g_remap_core_1_1_if_pred_part_1a974d497ba6e1e4d5833765bacadb8b2c" prot="public" virt="non-virtual"><scope>AGRemapCore::IfPredPart</scope><name>toStr</name></member>
       <member refid="class_a_g_remap_core_1_1_if_pred_part_1a310d42ad84fe7cbfc21f1ea552d711af" prot="public" virt="non-virtual"><scope>AGRemapCore::IfPredPart</scope><name>type</name></member>
-      <member refid="class_a_g_remap_core_1_1_if_template_part_1abbc676258ffb94968ef1690bde3823c8" prot="public" virt="virtual"><scope>AGRemapCore::IfPredPart</scope><name>~IfTemplatePart</name></member>
+      <member refid="class_a_g_remap_core_1_1_if_template_part_1af6637df0ffb9a90f352096d691894c77" prot="public" virt="virtual"><scope>AGRemapCore::IfPredPart</scope><name>~IfTemplatePart</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

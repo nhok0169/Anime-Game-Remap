@@ -4,6 +4,7 @@
     <compoundname>FileSuffixes.h</compoundname>
     <includes local="no">string</includes>
     <includedby refid="_remap_service_8cpp" local="yes">src/RemapService.cpp</includedby>
+    <includedby refid="_ini_naming_tools_8cpp" local="yes">src/model/IniNamingTools.cpp</includedby>
     <incdepgraph>
       <node id="1">
         <label>include/AGRemapCore/constants/FileSuffixes.h</label>
@@ -21,10 +22,16 @@
         <link refid="_file_suffixes_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
       </node>
       <node id="2">
         <label>src/RemapService.cpp</label>
         <link refid="_remap_service_8cpp"/>
+      </node>
+      <node id="3">
+        <label>src/model/IniNamingTools.cpp</label>
+        <link refid="_ini_naming_tools_8cpp"/>
       </node>
     </invincdepgraph>
     <innerclass refid="class_a_g_remap_core_1_1_file_suffixes" prot="public">AGRemapCore::FileSuffixes</innerclass>

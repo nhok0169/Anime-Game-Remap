@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="214" column="31" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="214" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="241" column="31" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="241" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_draw_state_1abf57745d5fe6bbf14e61e2a72954bb47" prot="public" static="no" mutable="no">
         <type>std::optional&lt; std::string &gt;</type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="215" column="31" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="215" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="242" column="31" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="242" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_draw_state_1aa2bcc144812cfffc9de72006c3a3d7d0" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_z_z_m_i_list_1a10164797dcc639824218d23aa2df5c9d" kindref="member">Range</ref></type>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="216" column="23" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="216" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="243" column="23" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="243" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -52,7 +52,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="213" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="213" bodyend="217"/>
+    <location file="include/AGRemapCore/data/IniFixData/ZZMIList.h" line="240" column="13" bodyfile="include/AGRemapCore/data/IniFixData/ZZMIList.h" bodystart="240" bodyend="244"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_draw_state_1af8e293832ae36fc778e6a2c9e090b0c4" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::DrawState</scope><name>ib</name></member>
       <member refid="struct_a_g_remap_core_1_1_z_z_m_i_list_1_1_draw_state_1aa2bcc144812cfffc9de72006c3a3d7d0" prot="public" virt="non-virtual"><scope>AGRemapCore::ZZMIList::DrawState</scope><name>range</name></member>

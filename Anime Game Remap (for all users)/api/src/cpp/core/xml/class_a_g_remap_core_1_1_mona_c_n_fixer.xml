@@ -36,7 +36,7 @@ The 4.0 fix that remaps a MonaCN mod onto Mona -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/MonaCN/MonaCNFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/MonaCN/MonaCNFixer.cpp" bodystart="58" bodyend="60"/>
+        <location file="include/AGRemapCore/data/IniFixData/MonaCN/MonaCNFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/MonaCN/MonaCNFixer.cpp" bodystart="56" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mona_c_n_fixer_1a2fa629ec07e96f5752e74304fc8293a0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -54,7 +54,7 @@ The fixer for a 6.1-era MonaCN ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/MonaCN/MonaCNFixer.h" line="52" column="43" bodyfile="src/data/IniFixData/MonaCN/MonaCNFixer.cpp" bodystart="76" bodyend="78"/>
+        <location file="include/AGRemapCore/data/IniFixData/MonaCN/MonaCNFixer.h" line="52" column="43" bodyfile="src/data/IniFixData/MonaCN/MonaCNFixer.cpp" bodystart="74" bodyend="76"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

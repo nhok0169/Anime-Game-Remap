@@ -6,10 +6,13 @@
     <innerdir refid="dir_1db9267f0b94a5ce7df9e9b178db5500">src/model/strategies/iniFixers/graphGroupEdits</innerdir>
     <innerfile refid="_base_ini_fixer_instantiation_8cpp">BaseIniFixerInstantiation.cpp</innerfile>
     <innerfile refid="_base_ini_part_edit_8cpp">BaseIniPartEdit.cpp</innerfile>
-    <innerfile refid="_g_i_m_i_fixer_instantiation_8cpp">GIMIFixerInstantiation.cpp</innerfile>
+    <innerfile refid="_custom_shader_backups_8cpp">CustomShaderBackups.cpp</innerfile>
+    <innerfile refid="_graph_edit_variables_8cpp">GraphEditVariables.cpp</innerfile>
     <innerfile refid="_ini_file_fix_context_8cpp">IniFileFixContext.cpp</innerfile>
     <innerfile refid="_ini_fix_builder_8cpp">IniFixBuilder.cpp</innerfile>
+    <innerfile refid="_migoto_fixer_instantiation_8cpp">MigotoFixerInstantiation.cpp</innerfile>
     <innerfile refid="_remap_ini_fix_context_instantiation_8cpp">RemapIniFixContextInstantiation.cpp</innerfile>
+    <innerfile refid="_shader_filter_tags_8cpp">ShaderFilterTags.cpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

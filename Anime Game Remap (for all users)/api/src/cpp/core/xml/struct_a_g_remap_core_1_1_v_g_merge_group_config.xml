@@ -235,7 +235,7 @@ declares ``DXGI_FORMAT_R16_UINT`` (:cpp:member:`IniResource::keys`). A path the 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="249" column="14" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="92" bodyend="126"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="249" column="14" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="92" bodyend="123"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_v_g_merge_group_config_1a8ee6da873116d1c32664092d2e4417ad" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>long long</type>
@@ -253,7 +253,7 @@ count, read off the file, else the component&apos;s :cpp:member:`VGMergeComponen
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="258" column="19" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="129" bodyend="143"/>
+        <location file="include/AGRemapCore/model/iniresources/VGMergeGroupResource.h" line="258" column="19" bodyfile="src/model/iniresources/VGMergeGroupResource.cpp" bodystart="126" bodyend="140"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

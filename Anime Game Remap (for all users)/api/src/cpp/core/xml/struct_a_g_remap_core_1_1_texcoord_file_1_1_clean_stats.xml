@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/TexcoordFile.h" line="58" column="29" bodyfile="include/AGRemapCore/model/files/TexcoordFile.h" bodystart="58" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/TexcoordFile.h" line="59" column="29" bodyfile="include/AGRemapCore/model/files/TexcoordFile.h" bodystart="59" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_texcoord_file_1_1_clean_stats_1a7ce0e06ce6435892fd16ecba6fdbad2e" prot="public" static="no" mutable="no">
         <type>std::size_t</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/TexcoordFile.h" line="63" column="29" bodyfile="include/AGRemapCore/model/files/TexcoordFile.h" bodystart="63" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/TexcoordFile.h" line="64" column="29" bodyfile="include/AGRemapCore/model/files/TexcoordFile.h" bodystart="64" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -42,7 +42,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/files/TexcoordFile.h" line="54" column="13" bodyfile="include/AGRemapCore/model/files/TexcoordFile.h" bodystart="54" bodyend="64"/>
+    <location file="include/AGRemapCore/model/files/TexcoordFile.h" line="55" column="13" bodyfile="include/AGRemapCore/model/files/TexcoordFile.h" bodystart="55" bodyend="65"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_texcoord_file_1_1_clean_stats_1af2d6b1c4389e3901758d6c67c282a112" prot="public" virt="non-virtual"><scope>AGRemapCore::TexcoordFile::CleanStats</scope><name>cleared</name></member>
       <member refid="struct_a_g_remap_core_1_1_texcoord_file_1_1_clean_stats_1a7ce0e06ce6435892fd16ecba6fdbad2e" prot="public" virt="non-virtual"><scope>AGRemapCore::TexcoordFile::CleanStats</scope><name>folded</name></member>

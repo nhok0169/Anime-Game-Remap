@@ -32,6 +32,8 @@
     <innerdir refid="dir_74d54c7a32a47143803c9d36719e25a9">include/AGRemapCore/data/IniFixData/Jean</innerdir>
     <innerdir refid="dir_75c1b3e7f285cde3741879908052ac6a">include/AGRemapCore/data/IniFixData/JeanCN</innerdir>
     <innerdir refid="dir_5272137dd65ff0a5fa8ef6d3cdb74a95">include/AGRemapCore/data/IniFixData/JeanSea</innerdir>
+    <innerdir refid="dir_d888d991740a87d133b535be03d2dca1">include/AGRemapCore/data/IniFixData/Jinhsi</innerdir>
+    <innerdir refid="dir_794935fe0eebbb495ba0271cca614bb3">include/AGRemapCore/data/IniFixData/JinhsiBlossom</innerdir>
     <innerdir refid="dir_dfa007c56161e9c527bbb16f1199a223">include/AGRemapCore/data/IniFixData/Kaeya</innerdir>
     <innerdir refid="dir_b150485d4d6d18843cba2e513238102b">include/AGRemapCore/data/IniFixData/KaeyaSailwind</innerdir>
     <innerdir refid="dir_af224d4ea180b8ffe0311d87e0fdb2a0">include/AGRemapCore/data/IniFixData/Keqing</innerdir>
@@ -71,7 +73,9 @@
     <innerdir refid="dir_4b23f89fa91d874fac459d33c91dc40b">include/AGRemapCore/data/IniFixData/Yelan</innerdir>
     <innerdir refid="dir_4161e81800e2d961cbbaa3c3b0108169">include/AGRemapCore/data/IniFixData/YelanTranquil</innerdir>
     <innerfile refid="_dark_diffuse_8h">DarkDiffuse.h</innerfile>
-    <innerfile refid="_g_i_m_i_char_fixer_8h">GIMICharFixer.h</innerfile>
+    <innerfile refid="_g_i_m_i_classic_fixer_8h">GIMIClassicFixer.h</innerfile>
+    <innerfile refid="_g_i_m_i_fixer_8h">GIMIFixer.h</innerfile>
+    <innerfile refid="_g_i_m_i_steps_8h">GIMISteps.h</innerfile>
     <innerfile refid="_jean_shading_8h">JeanShading.h</innerfile>
     <innerfile refid="_reg_val_checks_8h">RegValChecks.h</innerfile>
     <innerfile refid="_side_meshes_8h">SideMeshes.h</innerfile>
@@ -79,7 +83,9 @@
     <innerfile refid="_tex_fx_layout_8h">TexFxLayout.h</innerfile>
     <innerfile refid="_tex_reg_layout_8h">TexRegLayout.h</innerfile>
     <innerfile refid="_w_w_m_i_fixer_8h">WWMIFixer.h</innerfile>
-    <innerfile refid="_z_z_m_i_fixer_8h">ZZMIFixer.h</innerfile>
+    <innerfile refid="_w_w_m_i_list_8h">WWMIList.h</innerfile>
+    <innerfile refid="_w_w_m_i_sections_8h">WWMISections.h</innerfile>
+    <innerfile refid="_z_z_m_i_list_8h">ZZMIList.h</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

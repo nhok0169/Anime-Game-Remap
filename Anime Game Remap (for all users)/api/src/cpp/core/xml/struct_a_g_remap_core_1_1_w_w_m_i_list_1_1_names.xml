@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="160" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="160" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="161" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="161" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a03ae04f44106ac2cae1ab97539d84c1b" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="161" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="161" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="162" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="162" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a8c9279df722a2228b15f0e8b5cf6199d" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref> &gt;</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="163" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="163" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="164" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="164" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a1d219ff550a7207050cc6d45e2d77a9b" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" kindref="member">Ordered</ref>&lt; std::string &gt;</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="164" column="25" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="164" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="165" column="25" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="165" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a2f69bd2dbc443d519826bf6a4a4f988d" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="165" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="165" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="166" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="166" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a15060608cd52b89d799fd08e65f35537" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::vector&lt; std::string &gt; &gt;</type>
@@ -91,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="166" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="166" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="167" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="167" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a164beaf5e8f1dc893095ba5293fce354" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, int &gt;</type>
@@ -106,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="167" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="167" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="168" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="168" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a24b868fcc9a144b35b4600e4743a0db3" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref> &gt;</type>
@@ -120,7 +120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="168" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="168" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="169" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="169" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a878052971c148623d05f097db8e0a754" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref> &gt;</type>
@@ -134,7 +134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="169" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="169" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="170" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="170" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1ae92fb2feab4e15ea447a2b9ee995b567" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1aa140047ef17015f6708eb670b5e342fa" kindref="member">ModObj</ref> &gt;</type>
@@ -148,7 +148,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="170" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="170" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="171" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="171" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a63618e97c3284aa1fc4178222afb74a8" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1_1_line" kindref="compound">Line</ref> &gt;</type>
@@ -162,7 +162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="178" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="178" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="179" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="179" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1aa612baccfd58d9a203c8906bd4b702be" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -177,7 +177,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="179" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="179" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="180" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="180" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a9e911f862af1619097a43700688a6625" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
@@ -192,7 +192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="180" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="180" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="181" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="181" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a1e11d6d7ddf6c48ba92797efb049e5fd" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -206,7 +206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="181" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="181" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="182" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="182" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1aa1ab1d68971da6895f3af9330c919108" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::pair&lt; std::string, std::string &gt;, std::string &gt;</type>
@@ -220,7 +220,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="182" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="182" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="183" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="183" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a6a68607ee05ed7ebd86664d6656c6f46" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::pair&lt; std::string, std::string &gt;, std::string &gt;</type>
@@ -234,7 +234,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="183" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="183" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="184" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="184" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a7ecf61fb8bdd61546e7312089ac14de3" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -248,7 +248,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="184" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="184" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="185" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="185" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a92e28d73f27060ae2170bccc204e0020" prot="public" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1af1b753bb1bd6392907c6705a59f8d54b" kindref="member">Ordered</ref>&lt; std::string &gt;</type>
@@ -262,7 +262,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="185" column="25" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="185" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="186" column="25" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="186" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a33e930ca33d0e21334ad9838f26e6006" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -276,7 +276,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="186" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="186" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="187" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1ad79a133e73a5ac8d479e078ebbad33c4" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -290,7 +290,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="187" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="187" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="188" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="188" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1aff2871330f43efe75497b769a2f04ebc" prot="public" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string AGRemapCore::WWMIList::Names::colour</definition>
+        <argsstring></argsstring>
+        <name>colour</name>
+        <qualifiedname>AGRemapCore::WWMIList::Names::colour</qualifiedname>
+        <briefdescription>
+<para>the mod&apos;s vertex colours set where both game meshes agree </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="189" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="189" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1ae0306bf0f1d3409cab5f76895bcac95e" prot="public" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a6128893b6281fedea5fac464bac9697c" kindref="member">GraphId</ref> &gt;</type>
@@ -305,7 +320,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="188" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="188" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="190" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="190" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a284a39aece20c6103f9b92c22d70d87c" prot="public" static="no" mutable="no">
         <type>std::map&lt; std::string, std::string &gt;</type>
@@ -320,7 +335,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="189" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="189" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="191" column="26" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="191" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -340,7 +355,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="158" column="26" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="137" bodyend="225"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="159" column="26" bodyfile="src/data/IniFixData/WWMIList.cpp" bodystart="143" bodyend="235"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -348,8 +363,9 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="157" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="157" bodyend="190"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="158" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="158" bodyend="192"/>
     <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1aff2871330f43efe75497b769a2f04ebc" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Names</scope><name>colour</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1a92e28d73f27060ae2170bccc204e0020" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Names</scope><name>download</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1ae0306bf0f1d3409cab5f76895bcac95e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Names</scope><name>fileGraphs</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_names_1ae92fb2feab4e15ea447a2b9ee995b567" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Names</scope><name>hashOnly</name></member>

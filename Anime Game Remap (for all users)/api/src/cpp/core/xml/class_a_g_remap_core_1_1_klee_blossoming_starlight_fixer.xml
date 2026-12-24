@@ -55,7 +55,7 @@ documented there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.cpp" bodystart="104" bodyend="106"/>
+        <location file="include/AGRemapCore/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/KleeBlossomingStarlight/KleeBlossomingStarlightFixer.cpp" bodystart="97" bodyend="99"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

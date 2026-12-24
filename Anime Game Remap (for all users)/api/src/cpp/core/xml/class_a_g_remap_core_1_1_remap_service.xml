@@ -1308,7 +1308,7 @@ than saying nothing at all. With nothing left, this writes no line and does no w
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="782" column="18" bodyfile="src/RemapService.cpp" bodystart="999" bodyend="1174"/>
+        <location file="include/AGRemapCore/RemapService.h" line="782" column="18" bodyfile="src/RemapService.cpp" bodystart="999" bodyend="1181"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1ac00f29c2f3f2d3b2729446d4b8d0aed1" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1401,7 +1401,7 @@ folder whose subtree some earlier scan already enumerated
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="825" column="18" bodyfile="src/RemapService.cpp" bodystart="1363" bodyend="1379"/>
+        <location file="include/AGRemapCore/RemapService.h" line="825" column="18" bodyfile="src/RemapService.cpp" bodystart="1370" bodyend="1386"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a41de3f6301a6484968ef21525f399f5c" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1456,7 +1456,7 @@ including the ``.ini`` file&apos;s downloads :raw-html:`&lt;br /&gt;` :raw-html:
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="848" column="18" bodyfile="src/RemapService.cpp" bodystart="1381" bodyend="1385"/>
+        <location file="include/AGRemapCore/RemapService.h" line="848" column="18" bodyfile="src/RemapService.cpp" bodystart="1388" bodyend="1392"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a8603f77f178ca8343afb79398438bac9" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref> &gt;</type>
@@ -1498,7 +1498,7 @@ constructor parameter of its own
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="869" column="29" bodyfile="src/RemapService.cpp" bodystart="1387" bodyend="1406"/>
+        <location file="include/AGRemapCore/RemapService.h" line="869" column="29" bodyfile="src/RemapService.cpp" bodystart="1394" bodyend="1413"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a3bb54a8f496dc0b4ea5b1f47d716ff64" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1699,7 +1699,7 @@ when #compressTextures is **unset**. A no-op for any resource that writes no tex
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="977" column="18" bodyfile="src/RemapService.cpp" bodystart="1306" bodyend="1329"/>
+        <location file="include/AGRemapCore/RemapService.h" line="977" column="18" bodyfile="src/RemapService.cpp" bodystart="1313" bodyend="1336"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a07ac76ebea3ac1c6ca244a3b83ccfb11" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1737,7 +1737,7 @@ exactly right
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="994" column="18" bodyfile="src/RemapService.cpp" bodystart="1291" bodyend="1303"/>
+        <location file="include/AGRemapCore/RemapService.h" line="994" column="18" bodyfile="src/RemapService.cpp" bodystart="1298" bodyend="1310"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-func">
@@ -1830,7 +1830,7 @@ free to have it in its name and it is the one this fix appended that has to come
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="1032" column="18" bodyfile="src/RemapService.cpp" bodystart="1201" bodyend="1264"/>
+        <location file="include/AGRemapCore/RemapService.h" line="1032" column="18" bodyfile="src/RemapService.cpp" bodystart="1208" bodyend="1271"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a7805233f95ff856f8b40837c5d4b4b87" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1848,7 +1848,7 @@ free to have it in its name and it is the one this fix appended that has to come
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="1037" column="18" bodyfile="src/RemapService.cpp" bodystart="1267" bodyend="1288"/>
+        <location file="include/AGRemapCore/RemapService.h" line="1037" column="18" bodyfile="src/RemapService.cpp" bodystart="1274" bodyend="1295"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a0b22c3f663607f4d5975c4a844f8f5d0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1870,7 +1870,7 @@ free to have it in its name and it is the one this fix appended that has to come
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="1042" column="18" bodyfile="src/RemapService.cpp" bodystart="1177" bodyend="1198"/>
+        <location file="include/AGRemapCore/RemapService.h" line="1042" column="18" bodyfile="src/RemapService.cpp" bodystart="1184" bodyend="1205"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a7b0a6ba942eda851d5f3ca552b1f635e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1950,7 +1950,7 @@ free to have it in its name and it is the one this fix appended that has to come
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="1064" column="18" bodyfile="src/RemapService.cpp" bodystart="1355" bodyend="1361"/>
+        <location file="include/AGRemapCore/RemapService.h" line="1064" column="18" bodyfile="src/RemapService.cpp" bodystart="1362" bodyend="1368"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a133bf0cc70ed76cbe1881a60d71cac61" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1986,7 +1986,7 @@ free to have it in its name and it is the one this fix appended that has to come
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="1087" column="18" bodyfile="src/RemapService.cpp" bodystart="1408" bodyend="1419"/>
+        <location file="include/AGRemapCore/RemapService.h" line="1087" column="18" bodyfile="src/RemapService.cpp" bodystart="1415" bodyend="1426"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -2006,7 +2006,7 @@ free to have it in its name and it is the one this fix appended that has to come
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="1046" column="32" bodyfile="src/RemapService.cpp" bodystart="1332" bodyend="1341"/>
+        <location file="include/AGRemapCore/RemapService.h" line="1046" column="32" bodyfile="src/RemapService.cpp" bodystart="1339" bodyend="1348"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a477875482db3ac400e9cd1f7ffe326d5" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2024,7 +2024,7 @@ free to have it in its name and it is the one this fix appended that has to come
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="1060" column="32" bodyfile="src/RemapService.cpp" bodystart="1344" bodyend="1352"/>
+        <location file="include/AGRemapCore/RemapService.h" line="1060" column="32" bodyfile="src/RemapService.cpp" bodystart="1351" bodyend="1359"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_service_1a97bc79986b45219635341009f8cdea15" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

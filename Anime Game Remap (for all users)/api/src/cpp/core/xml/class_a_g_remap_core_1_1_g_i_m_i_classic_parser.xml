@@ -409,7 +409,7 @@ under the same names and in this order
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="383" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="910" bodyend="1484"/>
+        <location file="include/AGRemapCore/data/IniParseData/GIMIClassicParser.h" line="383" column="45" bodyfile="src/data/IniParseData/GIMIClassicParser.cpp" bodystart="910" bodyend="1528"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">

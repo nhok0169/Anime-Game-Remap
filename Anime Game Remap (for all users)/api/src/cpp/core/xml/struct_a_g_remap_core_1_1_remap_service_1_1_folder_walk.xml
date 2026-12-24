@@ -25,7 +25,7 @@ reported in, so taking them off the back instead would read each batch backwards
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="595" column="28" bodyfile="include/AGRemapCore/RemapService.h" bodystart="595" bodyend="-1"/>
+        <location file="include/AGRemapCore/RemapService.h" line="596" column="28" bodyfile="include/AGRemapCore/RemapService.h" bodystart="596" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_remap_service_1_1_folder_walk_1ac552d2f9e034fba385ab3e07cfdebc2d" prot="public" static="no" mutable="no">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -40,7 +40,7 @@ reported in, so taking them off the back instead would read each batch backwards
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="600" column="36" bodyfile="include/AGRemapCore/RemapService.h" bodystart="600" bodyend="-1"/>
+        <location file="include/AGRemapCore/RemapService.h" line="601" column="36" bodyfile="include/AGRemapCore/RemapService.h" bodystart="601" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_remap_service_1_1_folder_walk_1abdc8888d9cf48291ead5a72be21d0268" prot="public" static="no" mutable="no">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -55,7 +55,7 @@ reported in, so taking them off the back instead would read each batch backwards
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="605" column="36" bodyfile="include/AGRemapCore/RemapService.h" bodystart="605" bodyend="-1"/>
+        <location file="include/AGRemapCore/RemapService.h" line="606" column="36" bodyfile="include/AGRemapCore/RemapService.h" bodystart="606" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_remap_service_1_1_folder_walk_1aaa51d62e58d8ce392838008ca161398b" prot="public" static="no" mutable="no">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -70,7 +70,7 @@ reported in, so taking them off the back instead would read each batch backwards
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="610" column="36" bodyfile="include/AGRemapCore/RemapService.h" bodystart="610" bodyend="-1"/>
+        <location file="include/AGRemapCore/RemapService.h" line="611" column="36" bodyfile="include/AGRemapCore/RemapService.h" bodystart="611" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -104,7 +104,7 @@ queued
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/RemapService.h" line="621" column="22" bodyfile="src/RemapService.cpp" bodystart="95" bodyend="108"/>
+        <location file="include/AGRemapCore/RemapService.h" line="622" column="22" bodyfile="src/RemapService.cpp" bodystart="96" bodyend="109"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -125,7 +125,7 @@ queue and must not be queued twice, and a folder already in **gotNeighbours** ha
 already had the subtree beneath it enumerated by some earlier folder&apos;s recursive scan
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/RemapService.h" line="582" column="13" bodyfile="include/AGRemapCore/RemapService.h" bodystart="582" bodyend="622"/>
+    <location file="include/AGRemapCore/RemapService.h" line="583" column="13" bodyfile="include/AGRemapCore/RemapService.h" bodystart="583" bodyend="623"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_remap_service_1_1_folder_walk_1a7b8e8ba33afa18e0fc6fb139ca5a6d35" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapService::FolderWalk</scope><name>dirs</name></member>
       <member refid="struct_a_g_remap_core_1_1_remap_service_1_1_folder_walk_1aaa51d62e58d8ce392838008ca161398b" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapService::FolderWalk</scope><name>gotNeighbours</name></member>

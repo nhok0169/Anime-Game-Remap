@@ -98,7 +98,7 @@ without regard to case, as 3DMigoto reads it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="112" column="22" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="251" bodyend="259"/>
+        <location file="include/AGRemapCore/data/IniFixData/TexRegLayout.h" line="112" column="22" bodyfile="src/data/IniFixData/TexRegLayout.cpp" bodystart="260" bodyend="268"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

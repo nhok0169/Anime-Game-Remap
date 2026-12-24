@@ -40,7 +40,7 @@
         <detaileddescription>
 <para><verbatim>embed:rst 
 A parser&apos;s graphs and the sections it placed in each, in the parser&apos;s order: the shape of
-:cpp:func:`GIMIParser::sectionTargets` as a list
+:cpp:func:`MigotoParser::sectionTargets` as a list
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
@@ -229,7 +229,7 @@ A parser&apos;s graphs and their sections as a #SectionTargets list, in the orde
 <parametername>Targets</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>A map of a mod object to its sections, such as :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1a05990d79063feb8facae3fe02708a9a9" kindref="member">GIMIParser::sectionTargets</ref></computeroutput></para>
+<para>A map of a mod object to its sections, such as :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a36a207ee4f2bbaa2ee00e2eb3bf4a9e2" kindref="member">MigotoParser::sectionTargets</ref></computeroutput></para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -2116,7 +2116,7 @@ order it collected them: the variable of that name (see
 
 .. warning::
    The rows describe the graphs as they were when the collect ran (see :cpp:class:`GraphCollect`).
-   A collect among deferred :cpp:member:`GIMIParser::commandEdits` runs on the FIRST ask of this data, so
+   A collect among deferred :cpp:member:`MigotoParser::commandEdits` runs on the FIRST ask of this data, so
    that first ask has to come before any edit to the graphs it reads: a fixer asks in its constructor,
    before its edits run. Asked first after an edit, the rows are read from the edited graphs
 </verbatim></para>

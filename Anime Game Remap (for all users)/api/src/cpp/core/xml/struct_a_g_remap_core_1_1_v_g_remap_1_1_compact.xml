@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
+  <compounddef id="struct_a_g_remap_core_1_1_v_g_remap_1_1_compact" kind="struct" language="C++" prot="public">
+    <compoundname>AGRemapCore::VGRemap::Compact</compoundname>
+    <includes refid="_v_g_remap_8h" local="no">VGRemap.h</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_remap_1_1_compact_1a47db56b7519e732b799f17c9f35b74d4" prot="public" static="no" mutable="no">
+        <type>std::unordered_map&lt; long long, long long &gt;</type>
+        <definition>std::unordered_map&lt;long long, long long&gt; AGRemapCore::VGRemap::Compact::localRow</definition>
+        <argsstring></argsstring>
+        <name>localRow</name>
+        <qualifiedname>AGRemapCore::VGRemap::Compact::localRow</qualifiedname>
+        <briefdescription>
+<para>The row in local ids: source bone -&gt; the local id of its target (a target past the table is left out). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/VGRemap.h" line="71" column="36" bodyfile="include/AGRemapCore/model/VGRemap.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_remap_1_1_compact_1a84fd6534a99e7683fc2f0ebe8b1c6466" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::uint16_t &gt;</type>
+        <definition>std::vector&lt;std::uint16_t&gt; AGRemapCore::VGRemap::Compact::forward</definition>
+        <argsstring></argsstring>
+        <name>forward</name>
+        <qualifiedname>AGRemapCore::VGRemap::Compact::forward</qualifiedname>
+        <briefdescription>
+<para>&apos;size&apos; entries: local id -&gt; target bone; <computeroutput>0</computeroutput> past the last </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/VGRemap.h" line="76" column="29" bodyfile="include/AGRemapCore/model/VGRemap.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_v_g_remap_1_1_compact_1a7707c52e36bb0450004ffcc6d2bfd0c1" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::uint16_t &gt;</type>
+        <definition>std::vector&lt;std::uint16_t&gt; AGRemapCore::VGRemap::Compact::reverse</definition>
+        <argsstring></argsstring>
+        <name>reverse</name>
+        <qualifiedname>AGRemapCore::VGRemap::Compact::reverse</qualifiedname>
+        <briefdescription>
+<para>&apos;size&apos; entries: target bone -&gt; local id; <computeroutput>0</computeroutput> for a bone the row does not name </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/VGRemap.h" line="81" column="29" bodyfile="include/AGRemapCore/model/VGRemap.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para><verbatim>embed:rst 
+The row renumbered into a table of &apos;size&apos; entries: every distinct target bone below &apos;size&apos; it names gets a
+LOCAL id, in ascending order of the bone -- so a buffer can hold local ids no wider than the table, with the
+table to turn them back
+</verbatim> </para>
+    </detaileddescription>
+    <location file="include/AGRemapCore/model/VGRemap.h" line="67" column="13" bodyfile="include/AGRemapCore/model/VGRemap.h" bodystart="67" bodyend="82"/>
+    <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_v_g_remap_1_1_compact_1a84fd6534a99e7683fc2f0ebe8b1c6466" prot="public" virt="non-virtual"><scope>AGRemapCore::VGRemap::Compact</scope><name>forward</name></member>
+      <member refid="struct_a_g_remap_core_1_1_v_g_remap_1_1_compact_1a47db56b7519e732b799f17c9f35b74d4" prot="public" virt="non-virtual"><scope>AGRemapCore::VGRemap::Compact</scope><name>localRow</name></member>
+      <member refid="struct_a_g_remap_core_1_1_v_g_remap_1_1_compact_1a7707c52e36bb0450004ffcc6d2bfd0c1" prot="public" virt="non-virtual"><scope>AGRemapCore::VGRemap::Compact</scope><name>reverse</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

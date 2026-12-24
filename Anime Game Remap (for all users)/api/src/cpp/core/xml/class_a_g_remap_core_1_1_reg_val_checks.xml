@@ -170,7 +170,7 @@
     </briefdescription>
     <detaileddescription>
 <para><verbatim>embed:rst 
-The ready-made tests a :cpp:struct:`GIMISteps::RegRef` can be conditional on --
+The ready-made tests a :cpp:struct:`GIMIClassicFixer::RegRef` can be conditional on --
 &quot;is the thing bound to this register a lightmap?&quot;, and its four siblings
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 

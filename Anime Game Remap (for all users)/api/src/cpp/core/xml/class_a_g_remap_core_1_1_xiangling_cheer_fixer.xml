@@ -36,7 +36,7 @@ The fixer for a 6.1-era XianglingCheer ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/XianglingCheer/XianglingCheerFixer.h" line="46" column="43" bodyfile="src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp" bodystart="159" bodyend="161"/>
+        <location file="include/AGRemapCore/data/IniFixData/XianglingCheer/XianglingCheerFixer.h" line="46" column="43" bodyfile="src/data/IniFixData/XianglingCheer/XianglingCheerFixer.cpp" bodystart="124" bodyend="126"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

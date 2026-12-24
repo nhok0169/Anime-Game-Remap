@@ -593,7 +593,8 @@ Grading
        | - **Limitation:** Plush Dream draws snowflakes and sparks over the legs. That is the skin's own effect, so a mod
        | of Mornye shows them too.
        |
-       | - **Limitation:** cloth whose author left its normal map empty takes a faint purple sheen.
+       | - **Limitation:** a mod whose material map is blank says nothing about which parts are skin, so its bare skin is
+       | shaded as cloth, with a slight sheen.
        |
        | - No game shader ships with this direction.
    * - | **MornyePlush --> Mornye**

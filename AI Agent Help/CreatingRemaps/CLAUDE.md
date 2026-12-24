@@ -7763,9 +7763,14 @@ materials differently: Mornye's 1 is cloth, Plush Dream's 1 is FUR, which her sh
 * Print one picture per code: the diffuse masked to the texels of that code, for the source and for the target, and name the
   material of each by eye. It takes minutes, and it is done for EVERY slot with a code map, not only the one reported.
 * The numbering belongs to the SLOT, not the character: 0 is skin on both upper bodies and plain cloth on both coats.
-* The fix is one `ChannelMapFilter` over the red channel, its numbers `MaterialCodes` rows (`<role>.material`, a mask, and
+* The fix is one `ChannelMapFilter::codeMap` (read from red, written to all three colours), its numbers `MaterialCodes` rows (`<role>.material`, a mask, and
   `<role>.material.<name>`). Drop the flags, which mean other effects on the target, and send a number the source does not
   use to plain cloth.
+* **A map with no material but skin says nothing about skin.** Mornye5's and Mornye14's are 0 everywhere, skin's number, so they would
+  shade the whole outfit as skin: such a map becomes all cloth, and any other map keeps its
+  0. Sending 0 to cloth always, the first version, made Mornye12's bare skin glossy.
+* **Write the code to all three colour channels.** A mod may bind its maps for every pass (Mornye12), and the outline pass then reads
+  the code map as a colour: the untouched green and blue drew teal along the hood and hem.
 
 ### A PART GLOWS ON THE SKIN AND NOT ON HER: THE DIFFUSE'S ALPHA IS PAST HER NORMAL BAND (2026-12-23)
 
@@ -7774,6 +7779,19 @@ diffuses keep alpha at 96-111; above that Plush Dream's body glows, while Mornye
 allows, so the mod looked right on her. The fix caps alpha at 111 (0 is too dark). Compare the alpha histograms of the
 two characters' game diffuses with the mod's before blaming a mask: an all-255 code map in the same mod was blamed first, and
 one test with a flat map disproved it.
+
+### PICK A SLOT BY WHAT ITS SHADER READS, NOT BY ITS PASS (Mornye's accessories, 2026-12-24)
+
+Mornye's straps, bracelets and shoes are drawn in a see-through pass, so they went onto Plush Dream's only see-through slot, her
+stockings. Her purple back straps came out white, in several rounds of pictures of the game's own model, before anyone looked. That
+slot's shader has no code map: every texel is shaded as hose. The skin's boots and gloves slot, which nothing used, reads one.
+
+* List the ROLES of a source component's main pass (`TextureRegisters`) beside each target slot's. A source slot with a code map
+  needs a target slot with one.
+* Measure whether the part is see-through at all: sample its diffuse's alpha at its triangles. Of the 12 mods that draw them, 10 have at most 4% under 0.45, and none is cut out.
+* An alpha rule belongs to one shader. On both characters' sheer slots 0.5 and up is solid and above 0.9 glows, so the body's cap
+  (111 of 255) had made the veil 13% see-through; the veil has no cap now.
+* Compare the BACK of the identity mod with the original first. A small part behind the hair is easy to pass over.
 
 ### ONE PART'S COLOUR CAN COME FROM ANOTHER SLOT'S MAP: MORNYE'S COAT (2026-12-23)
 
@@ -7801,6 +7819,12 @@ enough. Most WWMI mods check `ps-t0` to `ps-t7` in `CommandListTriggerResourceOv
 `ps-t8` and her props diffuse at `ps-t9`. So Mornye1's and Mornye6's hose looked wrong on the skin, in opposite directions, while
 the remap drew the author's art and the REFERENCE drew the game's hose texture at the mod's UVs. The sign was gold and navy
 patches that are in no texture of the mod. In a restored copy, check every `ps-t` slot (0 to 19) as well as twinning the hashes.
+
+Two more ways an original misleads at 4.0. Parts whose vertex colour is plain white (255 in all four) are not drawn on Mornye, so
+Mornye12's hood, halo and corset are missing from its original while the remap rightly draws them. And a mod that paints a slot
+through RabbitFX can have the map left over from its previous slot read into this one: Mornye5's stockings are purple on her and
+silver on the skin, and Mornye2, the same stockings and textures bound without RabbitFX, is silver on both. Before calling a
+colour lost, look for another mod that draws the same texture on the original.
 
 And a thing drawn at the same place on EVERY mod is the target's, not the mod's: Plush Dream has a snowflake and gold spark
 effect attached to her legs, which shows on trousers and bare skin alike.

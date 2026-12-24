@@ -45,13 +45,12 @@ namespace AGRemapCore {
                 return fix.source->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "coatDetail.material" + part, fix.from); };
             const long long bits = code(""), cloth = code(".cloth"), last = code(".last");
             const long long plain = fix.target->required(&ModType::getMaterialCode, "getMaterialCode", "component5", "lowerDetail.material.cloth", fix.to);
-            ChannelMapFilter filter;
-            filter.data = true;
-            filter.channels[0].source = 0;
+            std::vector<std::uint8_t> table;
             for (long long v = 0; v < 256; ++v) {
                 const long long material = v & bits;
-                filter.channels[0].table.push_back(static_cast<std::uint8_t>(material == cloth || material > last ? plain : material));
+                table.push_back(static_cast<std::uint8_t>(material == cloth || material > last ? plain : material));
             }
+            ChannelMapFilter filter = ChannelMapFilter::codeMap(std::move(table));
             return [filter](TextureFile& tex) mutable { filter.transform(tex); };
         }
 

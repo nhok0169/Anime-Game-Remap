@@ -531,11 +531,10 @@ def makeFixer(parser, toModName, modTypeId):
     for channel, (skin, other) in enumerate(zip(SKIN.getTuple(), OTHER_SKIN.getTuple())):
         FACE_MASK.setChannel(channel, MARKS, [round(other + (skin - other) * alpha / 255) for alpha in range(256)])
     FILTER = {"FaceMaskRepack": FACE_MASK}
-    # the code map of her coat: a cloth texel is numbered as Mornye's plain cloth
+    # the code map of her coat: a cloth texel, or one of a material she has not, is Mornye's plain cloth; the rest keep their number
     COAT, COAT_CLOTH, LAST = (S.getMaterialCode("component5", "coatDetail.material" + part, FROM, required = True) for part in ("", ".cloth", ".last"))
     PLAIN = T.getMaterialCode("component5", "lowerDetail.material.cloth", TO, required = True)
-    FILTER["CoatCodes"] = FRB.ChannelMapFilter(data = True)
-    FILTER["CoatCodes"].setChannel(0, 0, [PLAIN if code & COAT == COAT_CLOTH or code & COAT > LAST else code & COAT for code in range(256)])
+    FILTER["CoatCodes"] = FRB.ChannelMapFilter.codeMap([PLAIN if code & COAT == COAT_CLOTH or code & COAT > LAST else code & COAT for code in range(256)])
     # where each edited role is bound: the lists' lines, and the mod's own that bind a file there
     EDIT_REGS = {edited: {**{(0, "list" + kind, c): regs for c, kind in LISTS for regs in [[reg for c2, kind2, reg, role in found["lines"] if (c2, kind2, role) == (c, kind, edited)]] if regs},
                           **{(0, "", c): regs for c in SLOTS for regs in [[reg for reg in MOVE[c] if found["sourceRegs"][c][reg] == edited]] if regs}} for edited in EDITS}

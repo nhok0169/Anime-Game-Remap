@@ -36,6 +36,12 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getMaterial
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material"}, "0x0f"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.cloth"}, "1"},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component5", "coatDetail.material.last"}, "4"},
+        // her accessories, and the skin's boots and gloves, where they go
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material"}, "0x0f"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material.gold"}, "2"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "component7", "propsDetail.material.silver"}, "3"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component4", "lowerDetail.material.cloth"}, "1"},
+        {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "component4", "lowerDetail.material.metal"}, "2"},
     };
     return rows;
 }

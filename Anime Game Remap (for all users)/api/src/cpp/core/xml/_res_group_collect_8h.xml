@@ -23,23 +23,21 @@
     <includes refid="_z3_context_8h" local="yes">AGRemapCore/tools/z3/Z3Context.h</includes>
     <includes refid="_z3_predicate_8h" local="yes">AGRemapCore/tools/z3/Z3Predicate.h</includes>
     <includes local="yes">ResGroupCollect.tpp</includes>
+    <includedby refid="_ib_split_group_res_builder_8h" local="yes">include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IbSplitGroupResBuilder.h</includedby>
+    <includedby refid="_tex_guide_group_res_builder_8h" local="yes">include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h</includedby>
     <includedby refid="_v_g_merge_group_res_builder_8h" local="yes">include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h</includedby>
     <includedby refid="_v_g_split_group_res_builder_8h" local="yes">include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGSplitGroupResBuilder.h</includedby>
     <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
-    <includedby refid="_g_i_m_i_component_fixer_8cpp" local="yes">src/data/IniFixData/GIMIComponentFixer.cpp</includedby>
     <includedby refid="_res_group_collect_instantiation_8cpp" local="yes">src/model/strategies/iniFixers/graphGroupEdits/ResGroupCollectInstantiation.cpp</includedby>
     <incdepgraph>
       <node id="31">
         <label>Algo.tpp</label>
       </node>
-      <node id="78">
+      <node id="79">
         <label>BaseIniGraphGroupEdit.tpp</label>
       </node>
       <node id="36">
         <label>BaseOrderedMultiMap.tpp</label>
-      </node>
-      <node id="71">
-        <label>CallGraph.tpp</label>
       </node>
       <node id="49">
         <label>AGRemapCore/constants/IfPredPartType.h</label>
@@ -49,11 +47,15 @@
         <childnode refid="9" relation="include">
         </childnode>
       </node>
-      <node id="82">
+      <node id="83">
         <label>AGRemapCore/constants/IniGraphReplaceMode.h</label>
         <link refid="_ini_graph_replace_mode_8h"/>
       </node>
       <node id="70">
+        <label>AGRemapCore/constants/LineUse.h</label>
+        <link refid="_line_use_8h"/>
+      </node>
+      <node id="71">
         <label>AGRemapCore/model/CallGraph.h</label>
         <link refid="_call_graph_8h"/>
         <childnode refid="2" relation="include">
@@ -68,7 +70,7 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="71" relation="include">
+        <childnode refid="72" relation="include">
         </childnode>
       </node>
       <node id="68">
@@ -90,7 +92,7 @@
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
-        <childnode refid="76" relation="include">
+        <childnode refid="77" relation="include">
         </childnode>
       </node>
       <node id="69">
@@ -122,6 +124,8 @@
         </childnode>
         <childnode refid="70" relation="include">
         </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
         <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
@@ -132,13 +136,13 @@
         </childnode>
         <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="72" relation="include">
+        <childnode refid="73" relation="include">
         </childnode>
         <childnode refid="51" relation="include">
         </childnode>
         <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="75" relation="include">
+        <childnode refid="76" relation="include">
         </childnode>
       </node>
       <node id="14">
@@ -404,10 +408,10 @@
         </childnode>
         <childnode refid="67" relation="include">
         </childnode>
-        <childnode refid="78" relation="include">
+        <childnode refid="79" relation="include">
         </childnode>
       </node>
-      <node id="79">
+      <node id="80">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupRemap.h</label>
         <link refid="_graph_group_remap_8h"/>
         <childnode refid="4" relation="include">
@@ -420,7 +424,7 @@
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
-        <childnode refid="80" relation="include">
+        <childnode refid="81" relation="include">
         </childnode>
       </node>
       <node id="67">
@@ -448,10 +452,10 @@
         </childnode>
         <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="77" relation="include">
+        <childnode refid="78" relation="include">
         </childnode>
       </node>
-      <node id="83">
+      <node id="84">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IniResEditContext.h</label>
         <link refid="_ini_res_edit_context_8h"/>
         <childnode refid="4" relation="include">
@@ -508,9 +512,9 @@
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
-        <childnode refid="79" relation="include">
+        <childnode refid="80" relation="include">
         </childnode>
-        <childnode refid="81" relation="include">
+        <childnode refid="82" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -518,10 +522,10 @@
         </childnode>
         <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="85" relation="include">
+        <childnode refid="86" relation="include">
         </childnode>
       </node>
-      <node id="81">
+      <node id="82">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/ResEdit.h</label>
         <link refid="_res_edit_8h"/>
         <childnode refid="2" relation="include">
@@ -538,13 +542,13 @@
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="82" relation="include">
+        <childnode refid="83" relation="include">
         </childnode>
         <childnode refid="65" relation="include">
         </childnode>
-        <childnode refid="83" relation="include">
-        </childnode>
         <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="85" relation="include">
         </childnode>
       </node>
       <node id="28">
@@ -559,10 +563,10 @@
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="72">
+      <node id="73">
         <label>AGRemapCore/tools/Generator.h</label>
         <link refid="_generator_8h"/>
-        <childnode refid="73" relation="include">
+        <childnode refid="74" relation="include">
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
@@ -570,7 +574,7 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="74" relation="include">
+        <childnode refid="75" relation="include">
         </childnode>
       </node>
       <node id="64">
@@ -774,6 +778,8 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
         <childnode refid="51" relation="include">
         </childnode>
       </node>
@@ -795,13 +801,16 @@
         <childnode refid="64" relation="include">
         </childnode>
       </node>
-      <node id="74">
+      <node id="72">
+        <label>CallGraph.tpp</label>
+      </node>
+      <node id="75">
         <label>Generator.tpp</label>
       </node>
-      <node id="80">
+      <node id="81">
         <label>GraphGroupRemap.tpp</label>
       </node>
-      <node id="77">
+      <node id="78">
         <label>IIniGraphGroups.tpp</label>
       </node>
       <node id="44">
@@ -822,10 +831,10 @@
       <node id="22">
         <label>IncIdGenerator.tpp</label>
       </node>
-      <node id="76">
+      <node id="77">
         <label>IniGraphGroup.tpp</label>
       </node>
-      <node id="75">
+      <node id="76">
         <label>IniSectionGraph.tpp</label>
       </node>
       <node id="55">
@@ -840,10 +849,10 @@
       <node id="32">
         <label>Ranges.tpp</label>
       </node>
-      <node id="84">
+      <node id="85">
         <label>ResEdit.tpp</label>
       </node>
-      <node id="85">
+      <node id="86">
         <label>ResGroupCollect.tpp</label>
       </node>
       <node id="60">
@@ -855,7 +864,7 @@
       <node id="42">
         <label>cmath</label>
       </node>
-      <node id="73">
+      <node id="74">
         <label>coroutine</label>
       </node>
       <node id="2">
@@ -926,61 +935,75 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
+      <node id="2">
+        <label>include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IbSplitGroupResBuilder.h</label>
+        <link refid="_ib_split_group_res_builder_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
       <node id="1">
         <label>include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h</label>
         <link refid="_res_group_collect_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
+        <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
       </node>
-      <node id="2">
+      <node id="5">
+        <label>include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.h</label>
+        <link refid="_tex_guide_group_res_builder_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
         <label>include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h</label>
         <link refid="_v_g_merge_group_res_builder_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
+        <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="6">
+      <node id="9">
         <label>include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGSplitGroupResBuilder.h</label>
         <link refid="_v_g_split_group_res_builder_8h"/>
-        <childnode refid="7" relation="include">
+        <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="8" relation="include">
+        <childnode refid="10" relation="include">
         </childnode>
       </node>
       <node id="3">
         <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
-      <node id="7">
-        <label>src/data/IniFixData/GIMIComponentFixer.cpp</label>
-        <link refid="_g_i_m_i_component_fixer_8cpp"/>
-      </node>
       <node id="4">
-        <label>src/data/IniFixData/GIMIMergeFixer.cpp</label>
-        <link refid="_g_i_m_i_merge_fixer_8cpp"/>
+        <label>src/model/strategies/iniFixers/graphGroupEdits/IbSplitGroupResBuilder.cpp</label>
+        <link refid="_ib_split_group_res_builder_8cpp"/>
       </node>
-      <node id="9">
+      <node id="11">
         <label>src/model/strategies/iniFixers/graphGroupEdits/ResGroupCollectInstantiation.cpp</label>
         <link refid="_res_group_collect_instantiation_8cpp"/>
       </node>
-      <node id="5">
+      <node id="6">
+        <label>src/model/strategies/iniFixers/graphGroupEdits/TexGuideGroupResBuilder.cpp</label>
+        <link refid="_tex_guide_group_res_builder_8cpp"/>
+      </node>
+      <node id="8">
         <label>src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp</label>
         <link refid="_v_g_merge_group_res_builder_8cpp"/>
       </node>
-      <node id="8">
+      <node id="10">
         <label>src/model/strategies/iniFixers/graphGroupEdits/VGSplitGroupResBuilder.cpp</label>
         <link refid="_v_g_split_group_res_builder_8cpp"/>
       </node>

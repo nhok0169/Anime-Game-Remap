@@ -76,8 +76,8 @@ caller, so a reader of one section&apos;s own lines keeps each line once
     </briefdescription>
     <detaileddescription>
 <para><verbatim>embed:rst 
-The names the standard row sets of a parser are filed under (:cpp:func:`IniParseData::collected`) -- the
-:cpp:class:`GraphCollect`\s :cpp:func:`GIMIParser::rowSteps` builds
+The names the standard row sets of a parser are filed under (:cpp:func:`IniParseData::collected`): the
+:cpp:class:`GraphCollect`\s a parser puts in its :cpp:member:`MigotoParser::commandEdits` to read the mod
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/model/strategies/iniParsers/IniParseRows.h" line="28" column="5" bodyfile="include/AGRemapCore/model/strategies/iniParsers/IniParseRows.h" bodystart="28" bodyend="52"/>

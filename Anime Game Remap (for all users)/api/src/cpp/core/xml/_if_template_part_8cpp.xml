@@ -13,6 +13,12 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AGRemapCore/tools/ObjectLifetime.h</label>
+        <link refid="_object_lifetime_8h"/>
       </node>
       <node id="6">
         <label>AGRemapCore/tools/idGenerator/BaseIdGenerator.h</label>

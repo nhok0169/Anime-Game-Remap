@@ -9,8 +9,8 @@
     <includes refid="_base_ini_graph_edit_8h" local="yes">AGRemapCore/model/strategies/iniFixers/graphEdits/BaseIniGraphEdit.h</includes>
     <includes local="yes">RegIfTemplateAdd.tpp</includes>
     <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
-    <includedby refid="_z_z_m_i_fixer_8cpp" local="yes">src/data/IniFixData/ZZMIFixer.cpp</includedby>
+    <includedby refid="_w_w_m_i_list_8cpp" local="yes">src/data/IniFixData/WWMIList.cpp</includedby>
+    <includedby refid="_z_z_m_i_list_8cpp" local="yes">src/data/IniFixData/ZZMIList.cpp</includedby>
     <includedby refid="_g_i_m_i_classic_parser_8cpp" local="yes">src/data/IniParseData/GIMIClassicParser.cpp</includedby>
     <incdepgraph>
       <node id="29">
@@ -21,9 +21,6 @@
       </node>
       <node id="35">
         <label>BaseOrderedMultiMap.tpp</label>
-      </node>
-      <node id="61">
-        <label>CallGraph.tpp</label>
       </node>
       <node id="45">
         <label>AGRemapCore/constants/IfPredPartType.h</label>
@@ -596,8 +593,13 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
         <childnode refid="47" relation="include">
         </childnode>
+      </node>
+      <node id="61">
+        <label>CallGraph.tpp</label>
       </node>
       <node id="69">
         <label>Generator.tpp</label>
@@ -735,12 +737,12 @@
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
       <node id="3">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
       </node>
       <node id="4">
-        <label>src/data/IniFixData/ZZMIFixer.cpp</label>
-        <link refid="_z_z_m_i_fixer_8cpp"/>
+        <label>src/data/IniFixData/ZZMIList.cpp</label>
+        <link refid="_z_z_m_i_list_8cpp"/>
       </node>
       <node id="5">
         <label>src/data/IniParseData/GIMIClassicParser.cpp</label>

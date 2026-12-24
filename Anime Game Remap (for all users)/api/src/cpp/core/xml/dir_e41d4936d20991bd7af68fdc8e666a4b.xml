@@ -2,8 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
   <compounddef id="dir_e41d4936d20991bd7af68fdc8e666a4b" kind="dir">
     <compoundname>src/data/IniFixData/ChisaParfait</compoundname>
-    <innerfile refid="_chisa_parfait_fixer_8cpp">ChisaParfaitFixer.cpp</innerfile>
-    <innerfile refid="_chisa_parfait_textures_8cpp">ChisaParfaitTextures.cpp</innerfile>
+    <innerfile refid="_chisa_parfait_list_8cpp">ChisaParfaitList.cpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

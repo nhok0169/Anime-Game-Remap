@@ -36,7 +36,7 @@ The 4.0 fix that remaps a AmberCN mod onto Amber -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/AmberCN/AmberCNFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/AmberCN/AmberCNFixer.cpp" bodystart="96" bodyend="98"/>
+        <location file="include/AGRemapCore/data/IniFixData/AmberCN/AmberCNFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/AmberCN/AmberCNFixer.cpp" bodystart="89" bodyend="91"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_amber_c_n_fixer_1a425d61fbc7fa85125711d8896715c6b2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -54,7 +54,7 @@ The fixer for a 6.1-era AmberCN ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/AmberCN/AmberCNFixer.h" line="52" column="43" bodyfile="src/data/IniFixData/AmberCN/AmberCNFixer.cpp" bodystart="114" bodyend="116"/>
+        <location file="include/AGRemapCore/data/IniFixData/AmberCN/AmberCNFixer.h" line="52" column="43" bodyfile="src/data/IniFixData/AmberCN/AmberCNFixer.cpp" bodystart="106" bodyend="108"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

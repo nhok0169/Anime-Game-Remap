@@ -156,9 +156,10 @@
         <qualifiedname>AGRemapCore::WWMINames::Overlay</qualifiedname>
         <initializer>= &quot;Overlay&quot;</initializer>
         <briefdescription>
-<para>A component&apos;s overlay draw (:cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_source_component_1a49ea6e78342da26cd86589215c79f92f" kindref="member">WWMIFixerConfig::SourceComponent::overlay</ref></computeroutput>). </para>
+<para>A component&apos;s overlay draw (a pair&apos;s own step, eg. </para>
         </briefdescription>
         <detaileddescription>
+<para>:cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_changli_steps" kindref="compound">ChangliSteps</ref></computeroutput>) </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -172,9 +173,10 @@
         <qualifiedname>AGRemapCore::WWMINames::Mark</qualifiedname>
         <initializer>= &quot;Mark&quot;</initializer>
         <briefdescription>
-<para>A component&apos;s mark lines (:cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_fixer_config_1_1_source_component_1ad3cbe49caf6f7fa16e8769b31459820d" kindref="member">WWMIFixerConfig::SourceComponent::markLines</ref></computeroutput>). </para>
+<para>A component&apos;s mark lines (a pair&apos;s own step, eg. </para>
         </briefdescription>
         <detaileddescription>
+<para>:cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_lynae_peppermint_list" kindref="compound">LynaePeppermintList</ref></computeroutput>) </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -356,6 +358,38 @@
         </inbodydescription>
         <location file="include/AGRemapCore/constants/WWMINames.h" line="136" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="136" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1ad89da3dcf036a47a3c2b240b8b260f12" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::WWMINames::OwnMeshBlend</definition>
+        <argsstring></argsstring>
+        <name>OwnMeshBlend</name>
+        <qualifiedname>AGRemapCore::WWMINames::OwnMeshBlend</qualifiedname>
+        <initializer>= &quot;OwnMeshBlend&quot;</initializer>
+        <briefdescription>
+<para>The file that remapped blend is written to (<computeroutput>&lt;target&gt;Remap&lt;<ref refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1ad89da3dcf036a47a3c2b240b8b260f12" kindref="member">OwnMeshBlend</ref>&gt;&lt;component&gt;.buf</computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="139" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1abd162c730f4d744c745b8ec94d38daaf" prot="public" static="yes" mutable="no">
+        <type>const std::string</type>
+        <definition>const std::string AGRemapCore::WWMINames::RabbitFXPin</definition>
+        <argsstring></argsstring>
+        <name>RabbitFXPin</name>
+        <qualifiedname>AGRemapCore::WWMINames::RabbitFXPin</qualifiedname>
+        <initializer>= &quot;RabbitFXPin&quot;</initializer>
+        <briefdescription>
+<para>The list that pins <ref refid="class_a_g_remap_core_1_1_rabbit_f_x" kindref="compound">RabbitFX</ref>&apos;s routing flags on a component&apos;s passes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="142" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1abfcf7a52e6fd3589dbc309f2c0cb069b" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
         <definition>const std::string AGRemapCore::WWMINames::Stash</definition>
@@ -370,7 +404,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="139" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="139" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="145" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="145" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1a24415c0b1a4aada5e5996104d7f6c9f1" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -386,7 +420,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="142" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="142" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="148" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="148" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1a922c3148f624c91529af58eef4c198cd" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -402,7 +436,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="145" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="145" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="151" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="151" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1a11dc7016faa69aadb92d3758eb2c627f" prot="public" static="yes" mutable="no">
         <type>const int</type>
@@ -418,7 +452,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="148" column="33" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="148" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="154" column="33" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="154" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1aec30d5e77c6e85895b506ceddbea875f" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -434,7 +468,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="151" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="151" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="157" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="157" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1a1a23a3e7bc44df05199f26235e8ae5b9" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -450,7 +484,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="154" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="154" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="160" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="160" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1aecec552c2db24a4277bfb249518232d3" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -466,7 +500,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="157" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="157" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="163" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="163" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1a709ad7882b0185192210f3e46c75c0a5" prot="public" static="yes" mutable="no">
         <type>const int</type>
@@ -482,7 +516,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="160" column="33" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="160" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="166" column="33" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="166" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1ac49706c994fe7d2aa4fb4c64aefaee43" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -498,7 +532,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="163" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="163" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="169" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="169" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1adefea7dfc79b32e809b24ad89071bb9c" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -514,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="166" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="166" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="172" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="172" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1a0b1d8708dd128f0631171486b4c07e8b" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -530,7 +564,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="169" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="169" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="175" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="175" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1a0a0d8423e9b4503e0c38f82fd45768ed" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -546,7 +580,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="172" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="172" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="178" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="178" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1aa20cc8f44c98fafd9aaa0ad45696e03c" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -562,7 +596,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="177" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="177" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="183" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="183" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1acace6d0b105d537863b3313ef9b6c250" prot="public" static="yes" mutable="no">
         <type>const std::string</type>
@@ -578,7 +612,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="182" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="182" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="188" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="188" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1afe9e6bb9c6a93ad01b47cde9f18ea508" prot="public" static="yes" mutable="no">
         <type>const std::string &amp;</type>
@@ -594,7 +628,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="190" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="190" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="196" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="196" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_names_1aa0839c22a0a7036e38acfb4cf7ceccaf" prot="public" static="yes" mutable="no">
         <type>const std::string &amp;</type>
@@ -610,7 +644,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/constants/WWMINames.h" line="195" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="195" bodyend="-1"/>
+        <location file="include/AGRemapCore/constants/WWMINames.h" line="201" column="41" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="201" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -622,7 +656,7 @@ the parts of the sections and files its fixer names, and the words of its own sm
 parser or fixer built from `Python`_ spells them as the compiled ones do
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/constants/WWMINames.h" line="31" column="5" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="31" bodyend="199"/>
+    <location file="include/AGRemapCore/constants/WWMINames.h" line="31" column="5" bodyfile="include/AGRemapCore/constants/WWMINames.h" bodystart="31" bodyend="205"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1aa20cc8f44c98fafd9aaa0ad45696e03c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>BlendRemap</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1a922c3148f624c91529af58eef4c198cd" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>BoneDataFilter</name></member>
@@ -645,8 +679,10 @@ parser or fixer built from `Python`_ spells them as the compiled ones do
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1aa0839c22a0a7036e38acfb4cf7ceccaf" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>OldSuffix</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1af28342946bdcd698d039723e3281c68e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>Overlay</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1a1a23a3e7bc44df05199f26235e8ae5b9" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>OverrideSharedResourcesList</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1ad89da3dcf036a47a3c2b240b8b260f12" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>OwnMeshBlend</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1a9ff72ad7a7c598936d4781fd5942c752" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>OwnMeshSkin</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1ab1cfe76823107832aca1ca405ccd87dc" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>Pass</name></member>
+      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1abd162c730f4d744c745b8ec94d38daaf" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>RabbitFXPin</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1acaa51e67d880281f4a622765f6fe61ff" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>RemapMergedSkeletonList</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1a1c9257657954f05c521d1078a2492c8c" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>Reroute</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_names_1a24415c0b1a4aada5e5996104d7f6c9f1" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMINames</scope><name>ShaderBackup</name></member>

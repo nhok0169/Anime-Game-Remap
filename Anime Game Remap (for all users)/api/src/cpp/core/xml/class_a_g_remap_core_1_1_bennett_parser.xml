@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/Bennett/BennettParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Bennett/BennettParser.cpp" bodystart="55" bodyend="57"/>
+        <location file="include/AGRemapCore/data/IniParseData/Bennett/BennettParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Bennett/BennettParser.cpp" bodystart="57" bodyend="59"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -2,9 +2,9 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
   <compounddef id="dir_122d05555e927dbafb3083c1b4e445f5" kind="dir">
     <compoundname>src/data/IniFixData/Changli</compoundname>
-    <innerfile refid="_changli_fixer_8cpp">ChangliFixer.cpp</innerfile>
+    <innerfile refid="_changli_list_8cpp">ChangliList.cpp</innerfile>
+    <innerfile refid="_changli_steps_8cpp">ChangliSteps.cpp</innerfile>
     <innerfile refid="_changli_tattoo_shader_8cpp">ChangliTattooShader.cpp</innerfile>
-    <innerfile refid="_changli_textures_8cpp">ChangliTextures.cpp</innerfile>
     <innerfile refid="_changli_upper_shader_8cpp">ChangliUpperShader.cpp</innerfile>
     <briefdescription>
     </briefdescription>

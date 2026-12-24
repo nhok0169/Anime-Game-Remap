@@ -556,7 +556,7 @@ GIMI fixer with no object awareness, which is genuinely the fix for the rows tha
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="281" column="43" bodyfile="src/data/IniFixBuilderData.cpp" bodystart="44" bodyend="54"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="281" column="43" bodyfile="src/data/IniFixBuilderData.cpp" bodystart="45" bodyend="55"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ad71c8d270d0c43342b7e152524242765" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -571,7 +571,7 @@ GIMI fixer with no object awareness, which is genuinely the fix for the rows tha
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="286" column="43" bodyfile="src/data/IniFixBuilderData.cpp" bodystart="38" bodyend="42"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="286" column="43" bodyfile="src/data/IniFixBuilderData.cpp" bodystart="39" bodyend="43"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a15e387714e3a8e9dc0b5c6ca720a540a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -590,7 +590,7 @@ GIMI fixer with no object awareness, which is genuinely the fix for the rows tha
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="296" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="83" bodyend="85"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="296" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="91" bodyend="93"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1ab66fae41a4e6e6472429187ea2c4d33f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -605,7 +605,7 @@ GIMI fixer with no object awareness, which is genuinely the fix for the rows tha
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="301" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="88" bodyend="90"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="301" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="96" bodyend="98"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a42c528d204b10a5b2e6a27d46ae3f9dd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -620,7 +620,7 @@ GIMI fixer with no object awareness, which is genuinely the fix for the rows tha
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="306" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="93" bodyend="95"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="306" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="101" bodyend="103"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1aa501ca1df36d28bedc109025e4ea6816" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -635,7 +635,7 @@ GIMI fixer with no object awareness, which is genuinely the fix for the rows tha
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="311" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="98" bodyend="100"/>
+        <location file="include/AGRemapCore/data/IniFixBuilderData.h" line="311" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="106" bodyend="108"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_fix_builder_funcs_1a16960ce595eb8499137893f38dc3c4af" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>

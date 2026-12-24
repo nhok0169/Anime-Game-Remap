@@ -246,6 +246,7 @@
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_position_resource_1a670f70ea23c0af28d1a15896dd7fa181">fixIsFixed</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_add_resource_1a58614ca86474a67a17051cdf3ac36970">fixIsFixed</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_remap_tex_edit_resource_1ae594c18d600de30d20c3d46a3f5b1889">fixIsFixed</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_tex_guide_group_resource_1a01cd26fdeae56f5be2306787c59e7616">fixIsFixed</reimplementedby>
         <param>
           <type>const <ref refid="class_a_g_remap_core_1_1_remap_stats" kindref="compound">RemapStats</ref> &amp;</type>
           <declname>stats</declname>
@@ -286,7 +287,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="127" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="127" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="136" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="136" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1a1a89276cd64472806d89e52ec4bed401" prot="public" static="no" mutable="no">
         <type>std::string</type>
@@ -317,6 +318,24 @@
         <inbodydescription>
         </inbodydescription>
         <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="68" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::IniResource::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>AGRemapCore::IniResource::keys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format`` or ``stride`` -- where the
+edit that collected it knew that `section`_ (:cpp:class:`ResGroupCollect` fills them); empty otherwise
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="77" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_logger" kindref="compound">BaseLogger</ref> &gt;</type>
@@ -356,7 +375,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="99" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="99" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="108" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="108" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -443,6 +462,7 @@ Base class for some resource to fix in a .ini file that&apos;s used by the overa
       <member refid="class_a_g_remap_core_1_1_remap_ini_fix_resource_1ab3e243f4ef62ea99c38095373d7f940f" prot="public" virt="virtual"><scope>AGRemapCore::RemapIniFixResource</scope><name>hasRequired</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_fix_resource_1a937e1e64d43384b1ee81e234f0f0a035" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniFixResource</scope><name>IniFixResource</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1afc90663901f0b75b66b12b3ecef924ca" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniFixResource</scope><name>IniResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniFixResource</scope><name>keys</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniFixResource</scope><name>logger</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a9acac27178b78b45048a4069138ee623" prot="public" virt="virtual"><scope>AGRemapCore::RemapIniFixResource</scope><name>srcEncounteredError</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_mixin_1a6206223d798977172f9b26c4e880b027" prot="public" virt="virtual"><scope>AGRemapCore::RemapIniFixResource</scope><name>srcIsFixed</name></member>

@@ -55,7 +55,7 @@ documented there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Klee/KleeFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Klee/KleeFixer.cpp" bodystart="122" bodyend="124"/>
+        <location file="include/AGRemapCore/data/IniFixData/Klee/KleeFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Klee/KleeFixer.cpp" bodystart="118" bodyend="120"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

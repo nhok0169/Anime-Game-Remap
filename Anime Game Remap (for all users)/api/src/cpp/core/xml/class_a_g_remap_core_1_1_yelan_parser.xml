@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/Yelan/YelanParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Yelan/YelanParser.cpp" bodystart="46" bodyend="48"/>
+        <location file="include/AGRemapCore/data/IniParseData/Yelan/YelanParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Yelan/YelanParser.cpp" bodystart="48" bodyend="50"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -124,11 +124,11 @@ version)* -&gt; *(target mod at a target version)* pair
         <detaileddescription>
 <para><verbatim>embed:rst 
 The #Factory used when nothing else supplies one -- constructs a
-:cpp:class:`GIMIFixer` over an :cpp:class:`IniFileFixContext`, rendering through
+:cpp:class:`MigotoFixer` over an :cpp:class:`IniFileFixContext`, rendering through
 :cpp:func:`renderIfTemplate` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-It is handed a renderer because a ``GIMIFixer`` without one builds its groups
-correctly and then renders **nothing** -- see :cpp:type:`GIMIFixer::SectionToStr`
+It is handed a renderer because a ``MigotoFixer`` without one builds its groups
+correctly and then renders **nothing** -- see :cpp:type:`MigotoFixer::SectionToStr`
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
@@ -144,7 +144,7 @@ correctly and then renders **nothing** -- see :cpp:type:`GIMIFixer::SectionToStr
         <name>IniFixBuilder</name>
         <qualifiedname>AGRemapCore::IniFixBuilder::IniFixBuilder</qualifiedname>
         <briefdescription>
-<para>Constructs a builder that always builds the fixer <ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1a7b86e57c1f1580b945dc7ee6a08e14c8" kindref="member">defaultFactory</ref> builds (a :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_g_i_m_i_fixer" kindref="compound">GIMIFixer</ref></computeroutput>). </para>
+<para>Constructs a builder that always builds the fixer <ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1a7b86e57c1f1580b945dc7ee6a08e14c8" kindref="member">defaultFactory</ref> builds (a :cpp:class:<computeroutput><ref refid="class_a_g_remap_core_1_1_migoto_fixer" kindref="compound">MigotoFixer</ref></computeroutput>). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -301,7 +301,7 @@ fixed-factory builder
 <para><verbatim>embed:rst 
 The factory #build builds with for these keys, without building anything: a runtime override
 (:cpp:class:`StrategyOverrides`) first, then the fixed factory or the #getBuilderArgs row, else
-#defaultFactory. A shipped fix&apos;s config is read off it -- eg. :cpp:func:`WWMIFixerConfig::ofFactory`
+#defaultFactory
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>

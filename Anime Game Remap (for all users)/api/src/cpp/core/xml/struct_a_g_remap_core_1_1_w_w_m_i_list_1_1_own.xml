@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="299" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="299" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="301" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="301" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own_1a0ad51c878a459367e2ff8627c18d278b" prot="public" static="no" mutable="no">
         <type>std::function&lt; void(<ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run" kindref="compound">ParserRun</ref> &amp;, <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1a6013fc3b6efcca6256ec091d5187c9" kindref="member">Steps</ref> &amp;)&gt;</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="300" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="300" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="302" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="302" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own_1a2f1a797a9fd1b0acc27e93d4a424724f" prot="public" static="no" mutable="no">
         <type>std::function&lt; void(<ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run" kindref="compound">ParserRun</ref> &amp;, <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1a6013fc3b6efcca6256ec091d5187c9" kindref="member">Steps</ref> &amp;)&gt;</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="301" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="301" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="303" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="303" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own_1ad4861d5afeedefedb182c46a851a0f0e" prot="public" static="no" mutable="no">
         <type>std::function&lt; void(<ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_parser_run" kindref="compound">ParserRun</ref> &amp;, <ref refid="class_a_g_remap_core_1_1_w_w_m_i_list_1a1a6013fc3b6efcca6256ec091d5187c9" kindref="member">Steps</ref> &amp;)&gt;</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="302" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="302" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="304" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="304" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own_1a5c981f2389ec7f3b5c7795afaccd4de5" prot="public" static="no" mutable="no">
         <type>std::function&lt; <ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_hooks" kindref="compound">FixerHooks</ref>(<ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_fixer_run" kindref="compound">FixerRun</ref> &amp;)&gt;</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="307" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="307" bodyend="-1"/>
+        <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="309" column="31" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="309" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -87,7 +87,7 @@
 A pair&apos;s own steps, each inserted at one named place of the shared list -- empty, none
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="298" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="298" bodyend="308"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMIList.h" line="300" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMIList.h" bodystart="300" bodyend="310"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own_1a65d60878de614b6e2bf98289c49f1599" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Own</scope><name>derive</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own_1a5c981f2389ec7f3b5c7795afaccd4de5" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMIList::Own</scope><name>fixer</name></member>

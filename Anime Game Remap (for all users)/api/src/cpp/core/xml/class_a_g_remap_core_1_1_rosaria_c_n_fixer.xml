@@ -36,7 +36,7 @@ The 4.0 fix that remaps a RosariaCN mod onto Rosaria -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/RosariaCN/RosariaCNFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp" bodystart="60" bodyend="62"/>
+        <location file="include/AGRemapCore/data/IniFixData/RosariaCN/RosariaCNFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp" bodystart="58" bodyend="60"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_rosaria_c_n_fixer_1a786d0e3b2a4c369caac7eb12f7857014" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -54,7 +54,7 @@ The fixer for a 6.1-era RosariaCN ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/RosariaCN/RosariaCNFixer.h" line="52" column="43" bodyfile="src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp" bodystart="78" bodyend="80"/>
+        <location file="include/AGRemapCore/data/IniFixData/RosariaCN/RosariaCNFixer.h" line="52" column="43" bodyfile="src/data/IniFixData/RosariaCN/RosariaCNFixer.cpp" bodystart="76" bodyend="78"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

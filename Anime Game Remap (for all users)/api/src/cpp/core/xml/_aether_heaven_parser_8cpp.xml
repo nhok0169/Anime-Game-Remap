@@ -11,13 +11,13 @@
       <node id="40">
         <label>Algo.tpp</label>
       </node>
-      <node id="134">
+      <node id="135">
         <label>BaseAhoCorasickDFA.tpp</label>
       </node>
-      <node id="121">
+      <node id="122">
         <label>BaseIniFixer.tpp</label>
       </node>
-      <node id="153">
+      <node id="154">
         <label>BaseIniGraphEdit.tpp</label>
       </node>
       <node id="88">
@@ -29,19 +29,16 @@
       <node id="46">
         <label>BaseOrderedMultiMap.tpp</label>
       </node>
-      <node id="161">
+      <node id="162">
         <label>BaseRegEdit.tpp</label>
       </node>
-      <node id="133">
+      <node id="134">
         <label>BaseTrie.tpp</label>
       </node>
-      <node id="131">
+      <node id="132">
         <label>BiMap.tpp</label>
       </node>
-      <node id="55">
-        <label>CallGraph.tpp</label>
-      </node>
-      <node id="126">
+      <node id="127">
         <label>AGRemapCore/constants/GameTypeId.h</label>
         <link refid="_game_type_id_8h"/>
         <childnode refid="6" relation="include">
@@ -61,7 +58,7 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="142">
+      <node id="143">
         <label>AGRemapCore/constants/IniBoilerPlate.h</label>
         <link refid="_ini_boiler_plate_8h"/>
         <childnode refid="9" relation="include">
@@ -69,22 +66,24 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="141">
+      <node id="142">
         <label>AGRemapCore/constants/IniGraphModObjKeywords.h</label>
         <link refid="_ini_graph_mod_obj_keywords_8h"/>
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="167">
+      <node id="168">
         <label>AGRemapCore/constants/IniGraphReplaceMode.h</label>
         <link refid="_ini_graph_replace_mode_8h"/>
       </node>
-      <node id="139">
+      <node id="140">
         <label>AGRemapCore/constants/IniKeywords.h</label>
         <link refid="_ini_keywords_8h"/>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
         </childnode>
       </node>
       <node id="26">
@@ -106,12 +105,12 @@
         </childnode>
         <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="126" relation="include">
-        </childnode>
         <childnode refid="127" relation="include">
         </childnode>
+        <childnode refid="128" relation="include">
+        </childnode>
       </node>
-      <node id="137">
+      <node id="138">
         <label>AGRemapCore/data/IniFixData/GIMISteps.h</label>
         <link refid="_g_i_m_i_steps_8h"/>
         <childnode refid="6" relation="include">
@@ -122,10 +121,10 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="138" relation="include">
+        <childnode refid="139" relation="include">
         </childnode>
       </node>
-      <node id="138">
+      <node id="139">
         <label>AGRemapCore/data/IniFixData/TemplateFixer.h</label>
         <link refid="_template_fixer_8h"/>
         <childnode refid="4" relation="include">
@@ -148,34 +147,36 @@
         </childnode>
         <childnode refid="59" relation="include">
         </childnode>
-        <childnode refid="139" relation="include">
-        </childnode>
         <childnode refid="140" relation="include">
         </childnode>
-        <childnode refid="122" relation="include">
+        <childnode refid="141" relation="include">
+        </childnode>
+        <childnode refid="123" relation="include">
         </childnode>
         <childnode refid="80" relation="include">
         </childnode>
-        <childnode refid="149" relation="include">
-        </childnode>
         <childnode refid="150" relation="include">
         </childnode>
-        <childnode refid="155" relation="include">
+        <childnode refid="151" relation="include">
         </childnode>
-        <childnode refid="157" relation="include">
+        <childnode refid="156" relation="include">
         </childnode>
-        <childnode refid="159" relation="include">
+        <childnode refid="83" relation="include">
         </childnode>
-        <childnode refid="163" relation="include">
+        <childnode refid="158" relation="include">
+        </childnode>
+        <childnode refid="160" relation="include">
         </childnode>
         <childnode refid="164" relation="include">
         </childnode>
-        <childnode refid="166" relation="include">
+        <childnode refid="165" relation="include">
+        </childnode>
+        <childnode refid="167" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
       </node>
-      <node id="135">
+      <node id="136">
         <label>AGRemapCore/data/IniParseBuilderData.h</label>
         <link refid="_ini_parse_builder_data_8h"/>
         <childnode refid="5" relation="include">
@@ -189,7 +190,7 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
-      <node id="136">
+      <node id="137">
         <label>AGRemapCore/data/IniParseData/GIMIClassicParser.h</label>
         <link refid="_g_i_m_i_classic_parser_8h"/>
         <childnode refid="4" relation="include">
@@ -204,7 +205,7 @@
         </childnode>
         <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="137" relation="include">
+        <childnode refid="138" relation="include">
         </childnode>
         <childnode refid="84" relation="include">
         </childnode>
@@ -653,6 +654,22 @@
         <childnode refid="13" relation="include">
         </childnode>
       </node>
+      <node id="119">
+        <label>AGRemapCore/model/buffers/SkeletonNumberingProbe.h</label>
+        <link refid="_skeleton_numbering_probe_8h"/>
+        <childnode refid="93" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
       <node id="28">
         <label>AGRemapCore/model/iftemplate/IfContentPart.h</label>
         <link refid="_if_content_part_8h"/>
@@ -847,7 +864,7 @@
         <childnode refid="70" relation="include">
         </childnode>
       </node>
-      <node id="169">
+      <node id="170">
         <label>AGRemapCore/model/iniresources/IniResource.h</label>
         <link refid="_ini_resource_8h"/>
         <childnode refid="4" relation="include">
@@ -862,7 +879,7 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="170" relation="include">
+        <childnode refid="171" relation="include">
         </childnode>
       </node>
       <node id="92">
@@ -877,6 +894,8 @@
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -926,24 +945,26 @@
         </childnode>
         <childnode refid="117" relation="include">
         </childnode>
+        <childnode refid="119" relation="include">
+        </childnode>
         <childnode refid="57" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="119" relation="include">
+        <childnode refid="120" relation="include">
         </childnode>
-        <childnode refid="122" relation="include">
+        <childnode refid="123" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="123" relation="include">
+        <childnode refid="124" relation="include">
         </childnode>
-        <childnode refid="125" relation="include">
+        <childnode refid="126" relation="include">
         </childnode>
       </node>
-      <node id="119">
+      <node id="120">
         <label>AGRemapCore/model/strategies/iniFixers/BaseIniFixer.h</label>
         <link refid="_base_ini_fixer_8h"/>
         <childnode refid="7" relation="include">
@@ -954,14 +975,14 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="120" relation="include">
+        <childnode refid="121" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="121" relation="include">
+        <childnode refid="122" relation="include">
         </childnode>
       </node>
-      <node id="152">
+      <node id="153">
         <label>AGRemapCore/model/strategies/iniFixers/BaseIniGraphPartEdit.h</label>
         <link refid="_base_ini_graph_part_edit_8h"/>
         <childnode refid="85" relation="include">
@@ -979,56 +1000,6 @@
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
-        </childnode>
-      </node>
-      <node id="140">
-        <label>AGRemapCore/model/strategies/iniFixers/GIMIFixer.h</label>
-        <link refid="_g_i_m_i_fixer_8h"/>
-        <childnode refid="44" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="141" relation="include">
-        </childnode>
-        <childnode refid="139" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="59" relation="include">
-        </childnode>
-        <childnode refid="142" relation="include">
-        </childnode>
-        <childnode refid="119" relation="include">
-        </childnode>
-        <childnode refid="143" relation="include">
-        </childnode>
-        <childnode refid="144" relation="include">
-        </childnode>
-        <childnode refid="145" relation="include">
-        </childnode>
-        <childnode refid="84" relation="include">
-        </childnode>
-        <childnode refid="147" relation="include">
-        </childnode>
-        <childnode refid="79" relation="include">
-        </childnode>
-        <childnode refid="148" relation="include">
         </childnode>
       </node>
       <node id="80">
@@ -1059,7 +1030,7 @@
         <childnode refid="59" relation="include">
         </childnode>
       </node>
-      <node id="163">
+      <node id="164">
         <label>AGRemapCore/model/strategies/iniFixers/IniFileFixContext.h</label>
         <link refid="_ini_file_fix_context_8h"/>
         <childnode refid="9" relation="include">
@@ -1076,12 +1047,12 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="145" relation="include">
+        <childnode refid="146" relation="include">
         </childnode>
         <childnode refid="86" relation="include">
         </childnode>
       </node>
-      <node id="122">
+      <node id="123">
         <label>AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h</label>
         <link refid="_ini_fix_builder_8h"/>
         <childnode refid="4" relation="include">
@@ -1102,10 +1073,10 @@
         </childnode>
         <childnode refid="106" relation="include">
         </childnode>
-        <childnode refid="119" relation="include">
+        <childnode refid="120" relation="include">
         </childnode>
       </node>
-      <node id="144">
+      <node id="145">
         <label>AGRemapCore/model/strategies/iniFixers/IniFixContext.h</label>
         <link refid="_ini_fix_context_8h"/>
         <childnode refid="9" relation="include">
@@ -1125,7 +1096,7 @@
         <childnode refid="86" relation="include">
         </childnode>
       </node>
-      <node id="120">
+      <node id="121">
         <label>AGRemapCore/model/strategies/iniFixers/IniFixingContext.h</label>
         <link refid="_ini_fixing_context_8h"/>
         <childnode refid="7" relation="include">
@@ -1133,7 +1104,57 @@
         <childnode refid="15" relation="include">
         </childnode>
       </node>
-      <node id="145">
+      <node id="141">
+        <label>AGRemapCore/model/strategies/iniFixers/MigotoFixer.h</label>
+        <link refid="_migoto_fixer_8h"/>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="142" relation="include">
+        </childnode>
+        <childnode refid="140" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="143" relation="include">
+        </childnode>
+        <childnode refid="120" relation="include">
+        </childnode>
+        <childnode refid="144" relation="include">
+        </childnode>
+        <childnode refid="145" relation="include">
+        </childnode>
+        <childnode refid="146" relation="include">
+        </childnode>
+        <childnode refid="84" relation="include">
+        </childnode>
+        <childnode refid="148" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="149" relation="include">
+        </childnode>
+      </node>
+      <node id="146">
         <label>AGRemapCore/model/strategies/iniFixers/RemapIniFixContext.h</label>
         <link refid="_remap_ini_fix_context_8h"/>
         <childnode refid="4" relation="include">
@@ -1144,14 +1165,14 @@
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="139" relation="include">
+        <childnode refid="140" relation="include">
         </childnode>
-        <childnode refid="144" relation="include">
+        <childnode refid="145" relation="include">
         </childnode>
-        <childnode refid="146" relation="include">
+        <childnode refid="147" relation="include">
         </childnode>
       </node>
-      <node id="151">
+      <node id="152">
         <label>AGRemapCore/model/strategies/iniFixers/graphEdits/BaseIniGraphEdit.h</label>
         <link refid="_base_ini_graph_edit_8h"/>
         <childnode refid="4" relation="include">
@@ -1166,14 +1187,14 @@
         </childnode>
         <childnode refid="56" relation="include">
         </childnode>
-        <childnode refid="152" relation="include">
+        <childnode refid="153" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="153" relation="include">
+        <childnode refid="154" relation="include">
         </childnode>
       </node>
-      <node id="150">
+      <node id="151">
         <label>AGRemapCore/model/strategies/iniFixers/graphEdits/GraphRename.h</label>
         <link refid="_graph_rename_8h"/>
         <childnode refid="4" relation="include">
@@ -1182,9 +1203,9 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="151" relation="include">
+        <childnode refid="152" relation="include">
         </childnode>
-        <childnode refid="154" relation="include">
+        <childnode refid="155" relation="include">
         </childnode>
       </node>
       <node id="84">
@@ -1227,7 +1248,7 @@
         <childnode refid="64" relation="include">
         </childnode>
       </node>
-      <node id="155">
+      <node id="156">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCreate.h</label>
         <link refid="_graph_create_8h"/>
         <childnode refid="9" relation="include">
@@ -1238,7 +1259,7 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="139" relation="include">
+        <childnode refid="140" relation="include">
         </childnode>
         <childnode refid="59" relation="include">
         </childnode>
@@ -1246,10 +1267,10 @@
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
-        <childnode refid="156" relation="include">
+        <childnode refid="157" relation="include">
         </childnode>
       </node>
-      <node id="164">
+      <node id="165">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphGroupRemove.h</label>
         <link refid="_graph_group_remove_8h"/>
         <childnode refid="9" relation="include">
@@ -1264,10 +1285,10 @@
         </childnode>
         <childnode refid="84" relation="include">
         </childnode>
-        <childnode refid="165" relation="include">
+        <childnode refid="166" relation="include">
         </childnode>
       </node>
-      <node id="157">
+      <node id="158">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphRemove.h</label>
         <link refid="_graph_remove_8h"/>
         <childnode refid="4" relation="include">
@@ -1278,10 +1299,10 @@
         </childnode>
         <childnode refid="84" relation="include">
         </childnode>
-        <childnode refid="158" relation="include">
+        <childnode refid="159" relation="include">
         </childnode>
       </node>
-      <node id="149">
+      <node id="150">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphVarTake.h</label>
         <link refid="_graph_var_take_8h"/>
         <childnode refid="6" relation="include">
@@ -1325,7 +1346,7 @@
         <childnode refid="87" relation="include">
         </childnode>
       </node>
-      <node id="168">
+      <node id="169">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IniResEditContext.h</label>
         <link refid="_ini_res_edit_context_8h"/>
         <childnode refid="4" relation="include">
@@ -1342,14 +1363,14 @@
         </childnode>
         <childnode refid="59" relation="include">
         </childnode>
-        <childnode refid="169" relation="include">
+        <childnode refid="170" relation="include">
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
-        <childnode refid="170" relation="include">
+        <childnode refid="171" relation="include">
         </childnode>
       </node>
-      <node id="166">
+      <node id="167">
         <label>AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/ResEdit.h</label>
         <link refid="_res_edit_8h"/>
         <childnode refid="9" relation="include">
@@ -1366,16 +1387,16 @@
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="167" relation="include">
+        <childnode refid="168" relation="include">
         </childnode>
         <childnode refid="84" relation="include">
         </childnode>
-        <childnode refid="168" relation="include">
+        <childnode refid="169" relation="include">
         </childnode>
-        <childnode refid="171" relation="include">
+        <childnode refid="172" relation="include">
         </childnode>
       </node>
-      <node id="160">
+      <node id="161">
         <label>AGRemapCore/model/strategies/iniFixers/regEdits/BaseRegEdit.h</label>
         <link refid="_base_reg_edit_8h"/>
         <childnode refid="4" relation="include">
@@ -1386,14 +1407,14 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="152" relation="include">
+        <childnode refid="153" relation="include">
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="161" relation="include">
+        <childnode refid="162" relation="include">
         </childnode>
       </node>
-      <node id="159">
+      <node id="160">
         <label>AGRemapCore/model/strategies/iniFixers/regEdits/RegAssetRemap.h</label>
         <link refid="_reg_asset_remap_8h"/>
         <childnode refid="6" relation="include">
@@ -1408,9 +1429,9 @@
         </childnode>
         <childnode refid="95" relation="include">
         </childnode>
-        <childnode refid="160" relation="include">
+        <childnode refid="161" relation="include">
         </childnode>
-        <childnode refid="162" relation="include">
+        <childnode refid="163" relation="include">
         </childnode>
       </node>
       <node id="18">
@@ -1429,7 +1450,7 @@
         <childnode refid="90" relation="include">
         </childnode>
       </node>
-      <node id="147">
+      <node id="148">
         <label>AGRemapCore/model/strategies/iniParsers/IParseResult.h</label>
         <link refid="_i_parse_result_8h"/>
       </node>
@@ -1493,21 +1514,21 @@
         <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="123">
+      <node id="124">
         <label>AGRemapCore/model/strategies/iniRemovers/BaseIniRemover.h</label>
         <link refid="_base_ini_remover_8h"/>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="124" relation="include">
+        <childnode refid="125" relation="include">
         </childnode>
       </node>
-      <node id="124">
+      <node id="125">
         <label>AGRemapCore/model/strategies/iniRemovers/IniRemovalContext.h</label>
         <link refid="_ini_removal_context_8h"/>
       </node>
-      <node id="125">
+      <node id="126">
         <label>AGRemapCore/model/strategies/iniRemovers/IniRemoveBuilder.h</label>
         <link refid="_ini_remove_builder_8h"/>
         <childnode refid="4" relation="include">
@@ -1522,7 +1543,7 @@
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="123" relation="include">
+        <childnode refid="124" relation="include">
         </childnode>
       </node>
       <node id="110">
@@ -1547,7 +1568,7 @@
         <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="130">
+      <node id="131">
         <label>AGRemapCore/tools/BiMap.h</label>
         <link refid="_bi_map_8h"/>
         <childnode refid="15" relation="include">
@@ -1558,7 +1579,7 @@
         </childnode>
         <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="131" relation="include">
+        <childnode refid="132" relation="include">
         </childnode>
       </node>
       <node id="73">
@@ -1575,7 +1596,7 @@
         <childnode refid="76" relation="include">
         </childnode>
       </node>
-      <node id="143">
+      <node id="144">
         <label>AGRemapCore/tools/Heading.h</label>
         <link refid="_heading_8h"/>
         <childnode refid="9" relation="include">
@@ -1605,12 +1626,12 @@
         <childnode refid="41" relation="include">
         </childnode>
       </node>
-      <node id="132">
+      <node id="133">
         <label>AGRemapCore/tools/StringHash.h</label>
         <link refid="_string_hash_8h"/>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="129" relation="include">
+        <childnode refid="130" relation="include">
         </childnode>
       </node>
       <node id="33">
@@ -1771,24 +1792,24 @@
         <childnode refid="12" relation="include">
         </childnode>
       </node>
-      <node id="127">
+      <node id="128">
         <label>AGRemapCore/tools/tries/BaseAhoCorasickDFA.h</label>
         <link refid="_base_aho_corasick_d_f_a_8h"/>
         <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="128" relation="include">
+        <childnode refid="129" relation="include">
         </childnode>
-        <childnode refid="134" relation="include">
+        <childnode refid="135" relation="include">
         </childnode>
       </node>
-      <node id="128">
+      <node id="129">
         <label>AGRemapCore/tools/tries/BaseTrie.h</label>
         <link refid="_base_trie_8h"/>
         <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="129" relation="include">
+        <childnode refid="130" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
@@ -1806,13 +1827,13 @@
         </childnode>
         <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="130" relation="include">
+        <childnode refid="131" relation="include">
         </childnode>
         <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="132" relation="include">
-        </childnode>
         <childnode refid="133" relation="include">
+        </childnode>
+        <childnode refid="134" relation="include">
         </childnode>
       </node>
       <node id="63">
@@ -1828,10 +1849,12 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
         <childnode refid="63" relation="include">
         </childnode>
       </node>
-      <node id="170">
+      <node id="171">
         <label>AGRemapCore/view/BaseLogger.h</label>
         <link refid="_base_logger_8h"/>
         <childnode refid="9" relation="include">
@@ -1846,7 +1869,7 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="143" relation="include">
+        <childnode refid="144" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -1858,27 +1881,27 @@
         </childnode>
         <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="135" relation="include">
-        </childnode>
         <childnode refid="136" relation="include">
         </childnode>
+        <childnode refid="137" relation="include">
+        </childnode>
       </node>
-      <node id="148">
-        <label>GIMIFixer.tpp</label>
+      <node id="55">
+        <label>CallGraph.tpp</label>
       </node>
       <node id="76">
         <label>Generator.tpp</label>
       </node>
-      <node id="156">
+      <node id="157">
         <label>GraphCreate.tpp</label>
       </node>
-      <node id="165">
+      <node id="166">
         <label>GraphGroupRemove.tpp</label>
       </node>
-      <node id="158">
+      <node id="159">
         <label>GraphRemove.tpp</label>
       </node>
-      <node id="154">
+      <node id="155">
         <label>GraphRename.tpp</label>
       </node>
       <node id="87">
@@ -1908,6 +1931,9 @@
       <node id="77">
         <label>IniSectionGraph.tpp</label>
       </node>
+      <node id="149">
+        <label>MigotoFixer.tpp</label>
+      </node>
       <node id="107">
         <label>ModAssets.tpp</label>
       </node>
@@ -1929,13 +1955,13 @@
       <node id="41">
         <label>Ranges.tpp</label>
       </node>
-      <node id="162">
+      <node id="163">
         <label>RegAssetRemap.tpp</label>
       </node>
-      <node id="146">
+      <node id="147">
         <label>RemapIniFixContext.tpp</label>
       </node>
-      <node id="171">
+      <node id="172">
         <label>ResEdit.tpp</label>
       </node>
       <node id="72">
@@ -1992,7 +2018,7 @@
       <node id="7">
         <label>string</label>
       </node>
-      <node id="129">
+      <node id="130">
         <label>string_view</label>
       </node>
       <node id="20">
@@ -2094,15 +2120,14 @@
 <codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Aether<sp/>draws<sp/>every<sp/>object<sp/>on<sp/>the<sp/>PLAIN<sp/>shader<sp/>(diffuse,<sp/>light<sp/>map,<sp/>no<sp/>normal<sp/>map)<sp/>under<sp/>NNFix,<sp/>and<sp/>a<sp/>slot&apos;s<sp/>bindings</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>go<sp/>where<sp/>their<sp/>NAMES<sp/>say</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>config.targetNormalMap<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>config.texRegsByName<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>config.sideMeshes<sp/>=<sp/>{</highlight><highlight class="stringliteral">&quot;ib_face&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;ib_headupper&quot;</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>P::componentParser(std::move(config));</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"></highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref><sp/><ref refid="class_a_g_remap_core_1_1_aether_heaven_parser_1a1646def9f3bc613ea8d45e7334d5db85" kindref="member">AetherHeavenParser::v6_3</ref>()<sp/>{</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a18a10b24025f17addd5c7a300a68c923" kindref="member">IniParseBuilderFuncs::aetherHeaven6_3</ref>();</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="68"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>config.sideMeshes<sp/>=<sp/>{</highlight><highlight class="stringliteral">&quot;ib_face&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;ib_headupper&quot;</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>P::componentParser(std::move(config));</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref><sp/><ref refid="class_a_g_remap_core_1_1_aether_heaven_parser_1a1646def9f3bc613ea8d45e7334d5db85" kindref="member">AetherHeavenParser::v6_3</ref>()<sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_funcs_1a18a10b24025f17addd5c7a300a68c923" kindref="member">IniParseBuilderFuncs::aetherHeaven6_3</ref>();</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="67"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp"/>
   </compounddef>

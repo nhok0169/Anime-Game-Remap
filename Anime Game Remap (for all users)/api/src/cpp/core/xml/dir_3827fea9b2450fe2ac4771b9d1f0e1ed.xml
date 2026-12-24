@@ -3,14 +3,16 @@
   <compounddef id="dir_3827fea9b2450fe2ac4771b9d1f0e1ed" kind="dir">
     <compoundname>src/data/IniFixData/Lynae</compoundname>
     <innerfile refid="_lynae_bangs_shader_8cpp">LynaeBangsShader.cpp</innerfile>
+    <innerfile refid="_lynae_bangs_shader38_8cpp">LynaeBangsShader38.cpp</innerfile>
     <innerfile refid="_lynae_film_shader_8cpp">LynaeFilmShader.cpp</innerfile>
-    <innerfile refid="_lynae_fixer_8cpp">LynaeFixer.cpp</innerfile>
+    <innerfile refid="_lynae_film_shader38_8cpp">LynaeFilmShader38.cpp</innerfile>
     <innerfile refid="_lynae_hair_shader_8cpp">LynaeHairShader.cpp</innerfile>
+    <innerfile refid="_lynae_hair_shader38_8cpp">LynaeHairShader38.cpp</innerfile>
+    <innerfile refid="_lynae_list_8cpp">LynaeList.cpp</innerfile>
     <innerfile refid="_lynae_lower_shader_8cpp">LynaeLowerShader.cpp</innerfile>
-    <innerfile refid="_lynae_props_film_flags_8cpp">LynaePropsFilmFlags.cpp</innerfile>
-    <innerfile refid="_lynae_skin_codes_8cpp">LynaeSkinCodes.cpp</innerfile>
-    <innerfile refid="_lynae_textures_8cpp">LynaeTextures.cpp</innerfile>
+    <innerfile refid="_lynae_lower_shader38_8cpp">LynaeLowerShader38.cpp</innerfile>
     <innerfile refid="_lynae_upper_shader_8cpp">LynaeUpperShader.cpp</innerfile>
+    <innerfile refid="_lynae_upper_shader38_8cpp">LynaeUpperShader38.cpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

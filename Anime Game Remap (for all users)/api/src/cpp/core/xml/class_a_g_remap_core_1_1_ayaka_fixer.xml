@@ -36,7 +36,7 @@ The fixer for remapping an Ayaka mod onto AyakaSpringbloom -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Ayaka/AyakaFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Ayaka/AyakaFixer.cpp" bodystart="301" bodyend="303"/>
+        <location file="include/AGRemapCore/data/IniFixData/Ayaka/AyakaFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Ayaka/AyakaFixer.cpp" bodystart="256" bodyend="258"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

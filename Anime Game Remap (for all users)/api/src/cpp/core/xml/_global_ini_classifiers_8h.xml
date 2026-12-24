@@ -5,7 +5,7 @@
     <includes local="no">string</includes>
     <includes refid="_ini_classifier_8h" local="yes">AGRemapCore/model/strategies/iniClassifiers/IniClassifier.h</includes>
     <includedby refid="_global_ini_classifiers_8cpp" local="yes">src/constants/GlobalIniClassifiers.cpp</includedby>
-    <includedby refid="_g_i_m_i_char_parser_8cpp" local="yes">src/data/IniParseData/GIMICharParser.cpp</includedby>
+    <includedby refid="_g_i_m_i_classic_parser_8cpp" local="yes">src/data/IniParseData/GIMIClassicParser.cpp</includedby>
     <includedby refid="_ini_file_8cpp" local="yes">src/model/files/IniFile.cpp</includedby>
     <incdepgraph>
       <node id="30">
@@ -249,8 +249,8 @@
         <link refid="_global_ini_classifiers_8cpp"/>
       </node>
       <node id="3">
-        <label>src/data/IniParseData/GIMICharParser.cpp</label>
-        <link refid="_g_i_m_i_char_parser_8cpp"/>
+        <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
+        <link refid="_g_i_m_i_classic_parser_8cpp"/>
       </node>
       <node id="4">
         <label>src/model/files/IniFile.cpp</label>

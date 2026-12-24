@@ -90,6 +90,24 @@ copy -- correct, just wasteful. See \ref DownloadCache
         </inbodydescription>
         <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="68" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="68" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt;</type>
+        <definition>std::vector&lt;std::pair&lt;std::string, std::string&gt; &gt; AGRemapCore::IniResource::keys</definition>
+        <argsstring></argsstring>
+        <name>keys</name>
+        <qualifiedname>AGRemapCore::IniResource::keys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The `KVPs`_ of the `section`_ that declares the resource -- eg. its ``format`` or ``stride`` -- where the
+edit that collected it knew that `section`_ (:cpp:class:`ResGroupCollect` fills them); empty otherwise
+</verbatim> </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="77" column="25" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" static="no" mutable="no">
         <type>std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_base_logger" kindref="compound">BaseLogger</ref> &gt;</type>
         <definition>std::shared_ptr&lt;BaseLogger&gt; AGRemapCore::IniResource::logger</definition>
@@ -128,7 +146,7 @@ for exactly as long as this resource holds it
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="99" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="99" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/iniresources/IniResource.h" line="108" column="29" bodyfile="include/AGRemapCore/model/iniresources/IniResource.h" bodystart="108" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -402,7 +420,7 @@ and get this file&quot;
           <defval>std::nullopt</defval>
         </param>
         <briefdescription>
-<para><ref refid="class_a_g_remap_core_1_1_g_i_m_i_parser" kindref="compound">Downloads</ref> the resource <ndash/> calls <ref refid="class_a_g_remap_core_1_1_remap_ini_download_1a51f4013b1e88a8c456928cf3facad8fc" kindref="member">fixFunc</ref> if set, otherwise <ref refid="class_a_g_remap_core_1_1_remap_ini_download_1a1e1cb58368e12f4b6ed79bb173ab0813" kindref="member">_fix</ref>. </para>
+<para><ref refid="class_a_g_remap_core_1_1_migoto_parser" kindref="compound">Downloads</ref> the resource <ndash/> calls <ref refid="class_a_g_remap_core_1_1_remap_ini_download_1a51f4013b1e88a8c456928cf3facad8fc" kindref="member">fixFunc</ref> if set, otherwise <ref refid="class_a_g_remap_core_1_1_remap_ini_download_1a1e1cb58368e12f4b6ed79bb173ab0813" kindref="member">_fix</ref>. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -706,6 +724,7 @@ Class for some download resource in a .ini file that&apos;s used by the overall 
       <member refid="class_a_g_remap_core_1_1_remap_ini_download_1a472ec8c72649da923abfab155629b064" prot="public" virt="virtual"><scope>AGRemapCore::RemapIniDownload</scope><name>fixIsFixed</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_1ae692ae425c1870f916320b252cbdc03b" prot="public" virt="virtual"><scope>AGRemapCore::RemapIniDownload</scope><name>hasRequired</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_resource_1afc90663901f0b75b66b12b3ecef924ca" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniDownload</scope><name>IniResource</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_resource_1acd8ed73a4b95be839e98fb0ac3920fb2" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniDownload</scope><name>keys</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_resource_1af3227dca50052425c7a215be3ab41e84" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniDownload</scope><name>logger</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_download_1a9783946ca97152054d9984f7a9be3053" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniDownload</scope><name>remapFix</name></member>
       <member refid="class_a_g_remap_core_1_1_remap_ini_download_1ac21ee68a2b59405636910259756f1686" prot="public" virt="non-virtual"><scope>AGRemapCore::RemapIniDownload</scope><name>RemapIniDownload</name></member>

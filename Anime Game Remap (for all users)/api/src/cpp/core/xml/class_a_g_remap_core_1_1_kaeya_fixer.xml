@@ -37,7 +37,7 @@ there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Kaeya/KaeyaFixer.h" line="45" column="43" bodyfile="src/data/IniFixData/Kaeya/KaeyaFixer.cpp" bodystart="134" bodyend="136"/>
+        <location file="include/AGRemapCore/data/IniFixData/Kaeya/KaeyaFixer.h" line="45" column="43" bodyfile="src/data/IniFixData/Kaeya/KaeyaFixer.cpp" bodystart="113" bodyend="115"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

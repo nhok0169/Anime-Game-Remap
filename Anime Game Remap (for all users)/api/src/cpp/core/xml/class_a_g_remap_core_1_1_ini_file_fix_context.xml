@@ -385,7 +385,7 @@ concrete class for the same reason \ref modTypeHashes is
 The names of the mods this ``.ini`` file should be fixed to, empty when the ``.ini``
 file was never classified :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-Only consulted when :cpp:member:`GIMIFixer::modsToFix` was not set explicitly
+Only consulted when :cpp:member:`MigotoFixer::modsToFix` was not set explicitly
 </verbatim> </para>
         </detaileddescription>
         <inbodydescription>
@@ -933,7 +933,7 @@ counterpart of :cpp:class:`IniFileRemoveContext`, and built to the same shape
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 This is what lets :cpp:func:`IniFixBuilder::defaultFactory` build a real
-:cpp:class:`GIMIFixer` rather than the do-nothing :cpp:class:`BaseIniFixer`
+:cpp:class:`MigotoFixer` rather than the do-nothing :cpp:class:`BaseIniFixer`
 
 :raw-html:`&lt;br /&gt;`
 

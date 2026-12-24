@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/assets/ModMappedAssets.h" line="300" column="25" bodyfile="include/AGRemapCore/model/assets/ModMappedAssets.h" bodystart="300" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/assets/ModMappedAssets.h" line="319" column="25" bodyfile="include/AGRemapCore/model/assets/ModMappedAssets.h" bodystart="319" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_mod_mapped_assets_1_1_internal_keys_result_1aed489e2893ebbf6e5b2f44bfaec4dcb9" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::vector&lt; K &gt; &gt;</type>
@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/assets/ModMappedAssets.h" line="301" column="29" bodyfile="include/AGRemapCore/model/assets/ModMappedAssets.h" bodystart="301" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/assets/ModMappedAssets.h" line="320" column="29" bodyfile="include/AGRemapCore/model/assets/ModMappedAssets.h" bodystart="320" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -59,7 +59,7 @@
         <link refid="struct_a_g_remap_core_1_1_version_1_1_pre_post_dev_bound"/>
       </node>
     </collaborationgraph>
-    <location file="include/AGRemapCore/model/assets/ModMappedAssets.h" line="299" column="13" bodyfile="include/AGRemapCore/model/assets/ModMappedAssets.h" bodystart="299" bodyend="302"/>
+    <location file="include/AGRemapCore/model/assets/ModMappedAssets.h" line="318" column="13" bodyfile="include/AGRemapCore/model/assets/ModMappedAssets.h" bodystart="318" bodyend="321"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_mod_mapped_assets_1_1_internal_keys_result_1aed489e2893ebbf6e5b2f44bfaec4dcb9" prot="public" virt="non-virtual"><scope>AGRemapCore::ModMappedAssets::InternalKeysResult</scope><name>keys</name></member>
       <member refid="struct_a_g_remap_core_1_1_mod_mapped_assets_1_1_internal_keys_result_1a95723a384c18d36c3b30432a2b8bc16b" prot="public" virt="non-virtual"><scope>AGRemapCore::ModMappedAssets::InternalKeysResult</scope><name>version</name></member>

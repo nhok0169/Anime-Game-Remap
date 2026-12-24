@@ -182,35 +182,18 @@
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="222" column="29" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="222" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ad68228d7ea957441c204951c8f10f866" prot="public" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool AGRemapCore::WWMISections::Hide::mergeOnly</definition>
-        <argsstring></argsstring>
-        <name>mergeOnly</name>
-        <qualifiedname>AGRemapCore::WWMISections::Hide::mergeOnly</qualifiedname>
-        <initializer>= false</initializer>
-        <briefdescription>
-<para>Only merge the slot&apos;s window (<ref refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8d3a3d6d8716404179ad1e044925bf91" kindref="member">mergeWindowList</ref>), for a file whose skeleton needs the bones of a slot another file draws: no <computeroutput>$object_detected</computeroutput> and no skip. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="228" column="22" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="228" bodyend="-1"/>
-      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>What hideSection writes. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="171" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="171" bodyend="229"/>
+    <location file="include/AGRemapCore/data/IniFixData/WWMISections.h" line="171" column="13" bodyfile="include/AGRemapCore/data/IniFixData/WWMISections.h" bodystart="171" bodyend="223"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a7c6e533786c8a09a83ee568dde49e54e" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>comment</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ab602fe0db638c8d7a98f46dafc27b426" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>indexCount</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ab61a2c3177dd8ee7c18526421062e0c3" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>indexOffset</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a679634e22841ce3ffce009b86f21756f" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>legacyMergeList</name></member>
-      <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ad68228d7ea957441c204951c8f10f866" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>mergeOnly</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8e6140f513e903ac6a027f8b69d13761" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>mergeSkeletonList</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1a8d3a3d6d8716404179ad1e044925bf91" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>mergeWindowList</name></member>
       <member refid="struct_a_g_remap_core_1_1_w_w_m_i_sections_1_1_hide_1ace091a06702da6b6d9f0a98aa498e046" prot="public" virt="non-virtual"><scope>AGRemapCore::WWMISections::Hide</scope><name>name</name></member>

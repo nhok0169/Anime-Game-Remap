@@ -4,7 +4,7 @@ C++ internal core of AGRemap
 from __future__ import annotations
 import collections.abc
 import typing
-__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChangliList', 'ChangliNymphList', 'ChannelMapFilter', 'ChisaList', 'ChisaParfaitList', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicParser', 'GIMIFixer', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCreate', 'GraphEditVariables', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IbSplitConfig', 'IbSplitGroupResource', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'JinhsiBlossomList', 'JinhsiList', 'KeyRemapData', 'ListValue', 'Logger', 'LynaeList', 'LynaePeppermintList', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'Ranges', 'RangesInt', 'RegAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RemapBlendReplace', 'RemapBlendResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SanhuaExorcistList', 'SanhuaList', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexFxLayout', 'TexRegLayout', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureRoles', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexColourFile', 'VertexCounts', 'WWMIBuilder', 'WWMIList', 'WWMINames', 'WWMISections', 'Z3Context', 'Z3Predicate', 'appendAllToOrderedMultiMap']
+__all__: list[str] = ['BaseBufEditor', 'BaseDFA', 'BaseIniClassifier', 'BaseIniFixer', 'BaseIniGraphEdit', 'BaseIniGraphGroupEdit', 'BaseIniGraphPartEdit', 'BaseIniParser', 'BaseIniPartEdit', 'BaseIniRemover', 'BaseLogger', 'BaseRegEdit', 'BaseResEdit', 'BaseSLR1Parser', 'BaseTokenizer', 'BiMap', 'BinaryFile', 'BlendFile', 'BoneCentroids', 'BufBaseFloat', 'BufBaseInt', 'BufDataType', 'BufEditor', 'BufElementType', 'BufFloat', 'BufFloat16', 'BufFloat16Rounding', 'BufReplace', 'BufRestrideReplace', 'BufSignedInt', 'BufType', 'BufUnSignedInt', 'BufUnorm', 'CachedFileStats', 'CallGraph', 'ChangliList', 'ChangliNymphList', 'ChannelMapFilter', 'ChisaList', 'ChisaParfaitList', 'ColourRanges', 'Colours', 'CoolGlowFilter', 'CppAhoCorasickDFA', 'CppAlgo', 'CppBaseIniFixer', 'CppBaseIniParser', 'CppBaseIniRemover', 'CppBasePixelTransform', 'CppBaseTexEditor', 'CppBaseTexFilter', 'CppBufFile', 'CppColour', 'CppColourRange', 'CppColourReplace', 'CppColourReplaceFilter', 'CppCorrectGamma', 'CppGammaFilter', 'CppGlobalModTypes', 'CppHashTools', 'CppHighlightShadow', 'CppHueAdjust', 'CppIniFixBuilderArgs', 'CppIniFixFactory', 'CppIniParseBuilderArgs', 'CppIniParseFactory', 'CppIniRemoveBuilderArgs', 'CppInvertAlpha', 'CppInvertAlphaFilter', 'CppListTools', 'CppMaterialBandRemapFilter', 'CppPixelFilter', 'CppRemapServiceCLI', 'CppStrategyOverrides', 'CppTempControl', 'CppTexCreator', 'CppTexEditor', 'CppTextureFile', 'CppTintTransform', 'CppTransparency', 'CppTransparencyAdjustFilter', 'CppTrie', 'CustomShaderBackups', 'DFA', 'DownloadData', 'DownloadMode', 'DownloadModeTools', 'DownloadTools', 'DrawPasses', 'DrawUVCoverage', 'EditScope', 'FileAddCreate', 'FileDownload', 'FileDownloadCreate', 'FileExt', 'FilePrefixes', 'FileRefAdd', 'FileStats', 'FileTypes', 'FilteredTokenizer', 'FromOldVal', 'GIBuilder', 'GIMIClassicFixer', 'GIMIClassicParser', 'GIMIFixer', 'GIMIObjPartFilter', 'GIMIParser', 'GIMISectionClassifier', 'GIMISteps', 'GameShaders', 'GameTypeId', 'GameTypeIdTools', 'GlobalIniClassifiers', 'GlobalRemapIniRemover', 'GraphCollect', 'GraphCopy', 'GraphCreate', 'GraphEditVariables', 'GraphFilter', 'GraphGroupEdit', 'GraphGroupRemap', 'GraphGroupRemove', 'GraphInherit', 'GraphRemove', 'GraphRename', 'GraphTools', 'GraphVarApply', 'GraphVarFilter', 'GraphVarRename', 'GraphVarTake', 'GuidedScaleFilter', 'Hash128', 'Hash64', 'Hashes', 'IOrderedMultiMap', 'IParseResult', 'IbFile', 'IbSplitConfig', 'IbSplitGroupResource', 'IfContentPart', 'IfContentPartColourChange', 'IfContentPartColouring', 'IfPredParser', 'IfPredPart', 'IfPredPartType', 'IfPredPartTypeTools', 'IfPredTokenizer', 'IfTemplate', 'IfTemplateNode', 'IfTemplatePart', 'IfTemplateTree', 'IndexCounts', 'Indices', 'IniClassifier', 'IniClassifyStats', 'IniComments', 'IniDownloadModel', 'IniFile', 'IniFixBuilder', 'IniFixResource', 'IniFixResourceModel', 'IniFixingContext', 'IniGraphGroup', 'IniGraphModObjKeywords', 'IniGraphReplaceMode', 'IniGroupedResource', 'IniKeywords', 'IniNamingTools', 'IniParseBuilder', 'IniParseData', 'IniParseDownloadData', 'IniParseRows', 'IniRemovalContext', 'IniRemoveBuilder', 'IniResource', 'IniResourceModel', 'IniSectionGraph', 'IniSectionGraphSectionIterator', 'IniSharedState', 'IniSrcResourceModel', 'IniTexModel', 'InnerLayerOutline', 'IntTools', 'IterGraphGroupEdit', 'JinhsiBlossomList', 'JinhsiList', 'KeyRemapData', 'LineUse', 'ListValue', 'Logger', 'LogicTools', 'LynaeList', 'LynaePeppermintList', 'MaterialCodes', 'MaterialColours', 'MigotoFixer', 'MigotoParser', 'MiyabiList', 'ModAssets', 'ModDictAssets', 'ModMappedAssets', 'ModType', 'ModTypeId', 'ModTypeIdData', 'ModTypeIdTools', 'MultiModFixer', 'OrderedMultiMap', 'OrderedMultiMapIterator', 'OrderedMultiMapSqrt', 'OrderedMultiMapSqrtIterator', 'ParseContext', 'ParseNode', 'ParseTree', 'PositionFile', 'RabbitFX', 'Ranges', 'RangesInt', 'RegAdd', 'RegAnchorAdd', 'RegAssetRemap', 'RegBottomAdd', 'RegBranchAdd', 'RegDelimitedAdd', 'RegDelimitedAddMode', 'RegFillMissing', 'RegFillMissingMode', 'RegIfTemplateAdd', 'RegNewVals', 'RegPartEdit', 'RegRemap', 'RegRemove', 'RegRestrict', 'RegSurroundedAdd', 'RegValChecks', 'RegionFilter', 'RemapBlendReplace', 'RemapBlendResource', 'RemapBufRestrideResource', 'RemapFileAddResource', 'RemapIniDownload', 'RemapIniFixResource', 'RemapIniGroupedResource', 'RemapIniRemover', 'RemapIniResource', 'RemapIniResourceMixin', 'RemapService', 'RemapStats', 'RemapTexAddResource', 'RemapTexEditResource', 'RemappedKeyData', 'ReplaceIf', 'ReplaceList', 'ResCreate', 'ResGroupCollect', 'ResIdentity', 'ResRegCollect', 'ResReplace', 'SanhuaExorcistList', 'SanhuaList', 'SectionIterData', 'SectionIterDataIterator', 'SectionIterQueryData', 'SectionIterQueryDataIterator', 'SectionText', 'ShaderFilterTags', 'ShapeKeyChecksums', 'ShapeKeyDispatchSizes', 'ShapeKeyRemaps', 'SideMeshes', 'SkeletonNumberingProbe', 'SympyParser', 'SympyTokenizer', 'TexCache', 'TexCreate', 'TexFxLayout', 'TexGuideGroupResource', 'TexRegLayout', 'TexReplace', 'TexThumbprint', 'TexcoordFile', 'TextureDescs', 'TextureKinds', 'TextureRegisters', 'TextureRoles', 'TextureThumbprints', 'Token', 'VGComponentBuffers', 'VGComponentMerge', 'VGComponentMergeStats', 'VGComponentSpec', 'VGComponentSplit', 'VGComponentSplitStats', 'VGCounts', 'VGMergeComponent', 'VGMergeComponentFiles', 'VGMergeComponentSpec', 'VGMergeDraw', 'VGMergeGroupResource', 'VGMergeObject', 'VGOffsets', 'VGPushAway', 'VGRemap', 'VGRemapBlendReplace', 'VGRemaps', 'VGSplitGroupResource', 'VbFile', 'Version', 'VersionSet', 'VertexColourFile', 'VertexCounts', 'WWMIBlend', 'WWMIBuilder', 'WWMIFixer', 'WWMIList', 'WWMINames', 'WWMIParser', 'WWMISectionClassifier', 'WWMISections', 'WWMIShapeKeys', 'Z3Context', 'Z3Predicate', 'ZZMIBuilder', 'ZZMIList', 'appendAllToOrderedMultiMap']
 class BaseBufEditor:
     """
     
@@ -6894,7 +6894,6 @@ class DownloadData(IniParseDownloadData):
         """
         List[Tuple[:class:`str`, :class:`str`]]: The `KVPs`_ added before the file path in the resource `section`_
         """
-
 class DownloadMode:
     """
     
@@ -7463,7 +7462,6 @@ class DrawUVCoverage:
         List[List[:class:`int`]]
             The triangles, each as its three vertices
         """
-
 class EditScope:
     """
     
@@ -7627,7 +7625,6 @@ class FileAddCreate(BaseResEdit):
     @filesVariable.setter
     def filesVariable(self, arg0: str) -> None:
         ...
-
 class FileDownload:
     """
     
@@ -7828,8 +7825,6 @@ class FileDownloadCreate(BaseResEdit):
     @files.setter
     def files(self, arg0: collections.abc.Mapping[str, FileDownloadCreate.File]) -> None:
         ...
-
-
 class FileExt:
     """
     
@@ -7894,8 +7889,6 @@ class FileRefAdd(BaseResEdit):
     @filesVariable.setter
     def filesVariable(self, arg0: str) -> None:
         ...
-
-
 class FileStats:
     """
     
@@ -8767,6 +8760,14 @@ class GIMIClassicFixer:
         def __init__(self, name: str = '', target: str = '', **kwargs) -> None:
             ...
         @property
+        def donor(self) -> tuple[str, str]:
+            """
+            Tuple[:class:`str`, :class:`str`]: ``(component, slot)`` whose textures it draws with when it has none of its own (the parser's slot's): where it binds nothing but those and is drawn through its donor's target object, it keeps them unedited (``ownTextures``); empty, none
+            """
+        @donor.setter
+        def donor(self, arg0: tuple[str, str]) -> None:
+            ...
+        @property
         def name(self) -> str:
             """
             :class:`str`: The slot, eg. ``A``
@@ -9227,6 +9228,14 @@ class GIMIClassicFixer:
             """
         @splitTexcoordLine.setter
         def splitTexcoordLine(self, arg1: typing.Any) -> None:
+            ...
+        @property
+        def splitUnreadSaysNothing(self) -> bool:
+            """
+            :class:`bool`: :attr:`splitInto`: a mod's binding named as a metal map or a shadow ramp says nothing of its section's layout (:meth:`TexRegLayout.readRows`' 'unreadSaysNothing') -- a source whose older exports bind them at ``ps-t2`` / ``ps-t3``; off, anything at ``ps-t2`` says the normal-map layout, whatever it is named
+            """
+        @splitUnreadSaysNothing.setter
+        def splitUnreadSaysNothing(self, arg0: bool) -> None:
             ...
         @property
         def splits(self) -> list[tuple[str, list[str]]]:
@@ -11126,7 +11135,6 @@ class GlobalRemapIniRemover(RemapIniRemover):
     @iniFile.setter
     def iniFile(self, arg0: typing.Any) -> None:
         ...
-
 class GraphCollect(BaseIniGraphGroupEdit, IParseResult):
     """
     
@@ -11857,7 +11865,6 @@ class GraphCopy(BaseIniGraphGroupEdit):
     @srcId.setter
     def srcId(self, arg1: typing.Any) -> None:
         ...
-
 class GraphCreate(BaseIniGraphGroupEdit):
     """
     
@@ -12390,7 +12397,6 @@ class GraphFilter(BaseIniGraphGroupEdit):
     @removeEmptied.setter
     def removeEmptied(self, arg0: bool) -> None:
         ...
-
 class GraphGroupEdit(BaseIniGraphGroupEdit):
     """
     
@@ -13222,186 +13228,6 @@ class GraphRename(BaseIniGraphEdit):
     @renameFunc.setter
     def renameFunc(self, arg1: typing.Any) -> None:
         ...
-class GraphVarFilter(GraphVarApply):
-    """
-    
-    This class inherits from :class:`GraphVarApply`
-    
-    Keeps the items of a list variable that pass a test: each item of the variable :attr:`variable` is handed to
-    :attr:`keep` with the values of the variables named :attr:`filterInputs`, and the items it keeps, in order, replace the
-    variable :raw-html:`<br />` :raw-html:`<br />`
-    
-    A rule of a parse is then one visible step: "a file the mod already binds on the object is not downloaded" is a filter of
-    the files variable over the collected rows. A variable that does not exist is left as it is; one that holds something
-    other than a list raises when the filter runs. Like :class:`GraphVarApply`, it runs over a parser's variables when the
-    parser files it, or over a fixer's own (``variables``) when the edit runs
-    
-    :example:
-    
-    .. code-block:: python
-    
-        import FixRaidenBoss2 as FRB
-    
-        # keep the files no row of the mod binds already
-        FRB.GraphVarFilter("files", ["Bindings"], lambda file, rows: all(row.value != file[1] for row in rows or []))
-    
-    Parameters
-    ----------
-    variable: :class:`str`
-        The name of the list variable filtered (and written)
-    
-    filterInputs: List[:class:`str`]
-        The names of the variables :attr:`keep` reads, in the order it is given them
-    
-    keep: Callable[..., :class:`bool`]
-        The test of one item: given the item and the values of :attr:`filterInputs` (``None`` for a missing one), whether the
-        item is kept
-    
-    variables: Optional[:class:`GraphEditVariables`]
-        A fixer's variables, which the filter runs over when the edit runs; ``None`` (the default) for a parser's, where the
-        parser files it
-        
-    """
-    def __init__(self, variable: str, filterInputs: collections.abc.Sequence[str], keep: typing.Any, variables: GraphEditVariables = None) -> None:
-        ...
-    def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
-        """
-        Returns
-        -------
-        List[:class:`IniGraphGroup`]
-            The same list that was passed in
-        """
-    def editFromIni(self, graphGroups: list, ini: typing.Any, modType: typing.Any, modName: str = '') -> list:
-        """
-        Returns
-        -------
-        List[:class:`IniGraphGroup`]
-            The same list that was passed in
-        """
-    @property
-    def filterInputs(self) -> list[str]:
-        """
-        The names of the variables :attr:`keep` reads, in the order it is given them
-        
-        :type: List[:class:`str`]
-        """
-    @filterInputs.setter
-    def filterInputs(self, arg0: collections.abc.Sequence[str]) -> None:
-        ...
-    @property
-    def keep(self) -> typing.Any:
-        """
-        The test of one item
-        
-        :type: Callable[..., :class:`bool`]
-        """
-    @keep.setter
-    def keep(self, arg1: typing.Any) -> None:
-        ...
-    @property
-    def variable(self) -> str:
-        """
-        The name of the list variable filtered (and written)
-        
-        :type: :class:`str`
-        """
-    @variable.setter
-    def variable(self, arg0: str) -> None:
-        ...
-class GraphVarRename(BaseIniGraphEdit):
-    """
-    
-    This class inherits from :class:`BaseIniGraphEdit`
-    
-    Renames `3DMigoto`_ variables everywhere in the `sections`_ of some caller/callee graph of :class:`IniSectionGraph`:
-    in each key (``global persist $x``, ``post $x``), each value and each ``if`` / ``else if`` condition. Which
-    ``$name`` count is :meth:`IniNamingTools.varsIn`'s answer -- a namespaced reference names another file's variable
-    and is left alone
-    
-    For a `section`_ copied out of another ``.ini`` whose conditions read that file's own variables: a file with no
-    ``namespace`` names its variables after its PATH, so another file cannot read them, and the copy reads a variable
-    of its own under a name no other file uses
-    
-    Parameters
-    ----------
-    renames: Dict[:class:`str`, :class:`str`]
-        A variable's lower-cased name -> its new name, both without the ``$`` :raw-html:`<br />` :raw-html:`<br />`
-    
-        **Default**: ``{}``
-    
-    z3: Optional[:class:`Z3Context`]
-        The `Z3`_ context every condition of an edited `section`_ is parsed again in, so a renamed one reads its new names
-        and a `section`_ copied from another ``.ini`` shares the context of the `sections`_ it now sits beside; ``None`` to
-        rename only the conditions' text. Kept alive as long as this edit :raw-html:`<br />` :raw-html:`<br />`
-    
-        **Default**: ``None``
-        
-    """
-    @staticmethod
-    def renameIn(section: IfTemplate, renames: collections.abc.Mapping[str, str], z3: Z3Context = None) -> None:
-        """
-        Renames the variables of one `section`_, as :meth:`edit` does each `section`_ of a graph
-        
-        Parameters
-        ----------
-        section: :class:`IfTemplate`
-            The `section`_, modified in place
-        
-        renames: Dict[:class:`str`, :class:`str`]
-            A variable's lower-cased name -> its new name, both without the ``$``
-        
-        z3: Optional[:class:`Z3Context`]
-            The `Z3`_ context every condition is parsed again in, or ``None`` to rename only their text :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``None``
-        """
-    def __init__(self, renames: collections.abc.Mapping[str, str] = {}, z3: Z3Context = None) -> None:
-        ...
-    def edit(self, graph: typing.Any, modType: typing.Any, modName: str = '', partFilter: typing.Any = None, trackKeys: bool = False, keysToTrack: typing.Any = None) -> typing.Any:
-        """
-        Renames the variables of every `section`_ of 'graph' by :attr:`renames`
-        
-        Parameters
-        ----------
-        graph: :class:`IniSectionGraph`
-            The graph to edit
-        
-        modType: Optional[:class:`ModType`]
-            The type of mod to fix. Unused by this edit
-        
-        modName: :class:`str`
-            The name of the mod to fix to. Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``""``
-        
-        partFilter: Optional[Callable[[:class:`SectionIterData`, Optional[:class:`ModType`], Optional[:class:`IniFile`]], :class:`Ranges`]]
-            Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``None``
-        
-        trackKeys: :class:`bool`
-            Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``False``
-        
-        keysToTrack: Optional[Set[:class:`str`]]
-            Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``None``
-        
-        Returns
-        -------
-        :class:`IniSectionGraph`
-            The same graph that was passed in
-        """
-    @property
-    def renames(self) -> dict[str, str]:
-        """
-        Dict[:class:`str`, :class:`str`]: A variable's lower-cased name -> its new name, both without the ``$``
-        """
-    @renames.setter
-    def renames(self, arg0: collections.abc.Mapping[str, str]) -> None:
-        ...
 class GraphTools:
     """
     
@@ -13591,6 +13417,186 @@ class GraphVarApply(BaseIniGraphGroupEdit, IParseResult):
         """
     @into.setter
     def into(self, arg0: str) -> None:
+        ...
+class GraphVarFilter(GraphVarApply):
+    """
+    
+    This class inherits from :class:`GraphVarApply`
+    
+    Keeps the items of a list variable that pass a test: each item of the variable :attr:`variable` is handed to
+    :attr:`keep` with the values of the variables named :attr:`filterInputs`, and the items it keeps, in order, replace the
+    variable :raw-html:`<br />` :raw-html:`<br />`
+    
+    A rule of a parse is then one visible step: "a file the mod already binds on the object is not downloaded" is a filter of
+    the files variable over the collected rows. A variable that does not exist is left as it is; one that holds something
+    other than a list raises when the filter runs. Like :class:`GraphVarApply`, it runs over a parser's variables when the
+    parser files it, or over a fixer's own (``variables``) when the edit runs
+    
+    :example:
+    
+    .. code-block:: python
+    
+        import FixRaidenBoss2 as FRB
+    
+        # keep the files no row of the mod binds already
+        FRB.GraphVarFilter("files", ["Bindings"], lambda file, rows: all(row.value != file[1] for row in rows or []))
+    
+    Parameters
+    ----------
+    variable: :class:`str`
+        The name of the list variable filtered (and written)
+    
+    filterInputs: List[:class:`str`]
+        The names of the variables :attr:`keep` reads, in the order it is given them
+    
+    keep: Callable[..., :class:`bool`]
+        The test of one item: given the item and the values of :attr:`filterInputs` (``None`` for a missing one), whether the
+        item is kept
+    
+    variables: Optional[:class:`GraphEditVariables`]
+        A fixer's variables, which the filter runs over when the edit runs; ``None`` (the default) for a parser's, where the
+        parser files it
+        
+    """
+    def __init__(self, variable: str, filterInputs: collections.abc.Sequence[str], keep: typing.Any, variables: GraphEditVariables = None) -> None:
+        ...
+    def edit(self, graphGroups: list, modType: typing.Any, modName: str = '') -> list:
+        """
+        Returns
+        -------
+        List[:class:`IniGraphGroup`]
+            The same list that was passed in
+        """
+    def editFromIni(self, graphGroups: list, ini: typing.Any, modType: typing.Any, modName: str = '') -> list:
+        """
+        Returns
+        -------
+        List[:class:`IniGraphGroup`]
+            The same list that was passed in
+        """
+    @property
+    def filterInputs(self) -> list[str]:
+        """
+        The names of the variables :attr:`keep` reads, in the order it is given them
+        
+        :type: List[:class:`str`]
+        """
+    @filterInputs.setter
+    def filterInputs(self, arg0: collections.abc.Sequence[str]) -> None:
+        ...
+    @property
+    def keep(self) -> typing.Any:
+        """
+        The test of one item
+        
+        :type: Callable[..., :class:`bool`]
+        """
+    @keep.setter
+    def keep(self, arg1: typing.Any) -> None:
+        ...
+    @property
+    def variable(self) -> str:
+        """
+        The name of the list variable filtered (and written)
+        
+        :type: :class:`str`
+        """
+    @variable.setter
+    def variable(self, arg0: str) -> None:
+        ...
+class GraphVarRename(BaseIniGraphEdit):
+    """
+    
+    This class inherits from :class:`BaseIniGraphEdit`
+    
+    Renames `3DMigoto`_ variables everywhere in the `sections`_ of some caller/callee graph of :class:`IniSectionGraph`:
+    in each key (``global persist $x``, ``post $x``), each value and each ``if`` / ``else if`` condition. Which
+    ``$name`` count is :meth:`IniNamingTools.varsIn`'s answer -- a namespaced reference names another file's variable
+    and is left alone
+    
+    For a `section`_ copied out of another ``.ini`` whose conditions read that file's own variables: a file with no
+    ``namespace`` names its variables after its PATH, so another file cannot read them, and the copy reads a variable
+    of its own under a name no other file uses
+    
+    Parameters
+    ----------
+    renames: Dict[:class:`str`, :class:`str`]
+        A variable's lower-cased name -> its new name, both without the ``$`` :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``{}``
+    
+    z3: Optional[:class:`Z3Context`]
+        The `Z3`_ context every condition of an edited `section`_ is parsed again in, so a renamed one reads its new names
+        and a `section`_ copied from another ``.ini`` shares the context of the `sections`_ it now sits beside; ``None`` to
+        rename only the conditions' text. Kept alive as long as this edit :raw-html:`<br />` :raw-html:`<br />`
+    
+        **Default**: ``None``
+        
+    """
+    @staticmethod
+    def renameIn(section: IfTemplate, renames: collections.abc.Mapping[str, str], z3: Z3Context = None) -> None:
+        """
+        Renames the variables of one `section`_, as :meth:`edit` does each `section`_ of a graph
+        
+        Parameters
+        ----------
+        section: :class:`IfTemplate`
+            The `section`_, modified in place
+        
+        renames: Dict[:class:`str`, :class:`str`]
+            A variable's lower-cased name -> its new name, both without the ``$``
+        
+        z3: Optional[:class:`Z3Context`]
+            The `Z3`_ context every condition is parsed again in, or ``None`` to rename only their text :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        """
+    def __init__(self, renames: collections.abc.Mapping[str, str] = {}, z3: Z3Context = None) -> None:
+        ...
+    def edit(self, graph: typing.Any, modType: typing.Any, modName: str = '', partFilter: typing.Any = None, trackKeys: bool = False, keysToTrack: typing.Any = None) -> typing.Any:
+        """
+        Renames the variables of every `section`_ of 'graph' by :attr:`renames`
+        
+        Parameters
+        ----------
+        graph: :class:`IniSectionGraph`
+            The graph to edit
+        
+        modType: Optional[:class:`ModType`]
+            The type of mod to fix. Unused by this edit
+        
+        modName: :class:`str`
+            The name of the mod to fix to. Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``""``
+        
+        partFilter: Optional[Callable[[:class:`SectionIterData`, Optional[:class:`ModType`], Optional[:class:`IniFile`]], :class:`Ranges`]]
+            Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        trackKeys: :class:`bool`
+            Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
+        keysToTrack: Optional[Set[:class:`str`]]
+            Unused by this edit :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        Returns
+        -------
+        :class:`IniSectionGraph`
+            The same graph that was passed in
+        """
+    @property
+    def renames(self) -> dict[str, str]:
+        """
+        Dict[:class:`str`, :class:`str`]: A variable's lower-cased name -> its new name, both without the ``$``
+        """
+    @renames.setter
+    def renames(self, arg0: collections.abc.Mapping[str, str]) -> None:
         ...
 class GraphVarTake(BaseIniGraphGroupEdit):
     """
@@ -14060,1704 +14066,6 @@ class Hashes(ModMappedAssets):
         :class:`int`
             The age
         """
-class IniParseData:
-    """
-    
-    What a parser learned about a .ini file that a fixer needs and cannot read off the `sections`_ it is
-    handed -- the classification data a parser keeps, whatever the game
-    
-    Every parser owns one (:attr:`CppBaseIniParser.parseData`): the parser fills it while it parses, and a
-    fixer reads it through the parser it is given. A parser that fills nothing leaves the defaults, which
-    say "everything is there": the file has something to remap, no mod object is undrawn, and no texture
-    has a known role
-    
-    A mod object is ``(component, object)``, as the parser's graphs are keyed -- eg. ``("Body", "C")`` for a
-    slot of a GI component, ``("", "component3")`` for a Wuthering Waves draw slot
-        
-    """
-    class LinkedLine:
-        """
-        
-        A line a LINKED ``.ini`` sets on one of this file's draws, as :meth:`IniParseData.roleFilesOf` carries it: a line of
-        :attr:`IniParseData.RoleFileRules.carriedRows` wherever it sits, or a register of
-        :attr:`IniParseData.RoleFileRules.registerRoles` set under a condition. On the mod's own character both files fire on
-        the draw; remapped, the linked file's section never does, so a fix that wants the line writes it itself
-            
-        """
-        def __init__(self) -> None:
-            ...
-        @property
-        def condition(self) -> str:
-            """
-            :class:`str`: The condition the line sits under, as one ``.ini`` condition (:meth:`IfPredPart.getIfPredStr`), or empty
-            for none. It may read the linked file's own variables
-            """
-        @condition.setter
-        def condition(self, arg0: str) -> None:
-            ...
-        @property
-        def file(self) -> str:
-            """
-            :class:`str`: The file the value's resource names
-            """
-        @file.setter
-        def file(self, arg0: str) -> None:
-            ...
-        @property
-        def ini(self) -> str:
-            """
-            :class:`str`: The linked ``.ini`` the line is in
-            """
-        @ini.setter
-        def ini(self, arg0: str) -> None:
-            ...
-        @property
-        def key(self) -> str:
-            """
-            :class:`str`: The line's key, for a line of :attr:`IniParseData.RoleFileRules.carriedRows`; empty for a role's register
-            """
-        @key.setter
-        def key(self, arg0: str) -> None:
-            ...
-        @property
-        def obj(self) -> tuple[str, str]:
-            """
-            Tuple[:class:`str`, :class:`str`]: The mod object of this file the line is set on
-            """
-        @obj.setter
-        def obj(self, arg0: tuple[str, str]) -> None:
-            ...
-        @property
-        def role(self) -> str:
-            """
-            :class:`str`: The role the register binds, for a register of :attr:`IniParseData.RoleFileRules.registerRoles`; empty otherwise
-            """
-        @role.setter
-        def role(self, arg0: str) -> None:
-            ...
-        @property
-        def value(self) -> str:
-            """
-            :class:`str`: The line's value as written, eg. ``ref ResourceGlow``
-            """
-        @value.setter
-        def value(self, arg0: str) -> None:
-            ...
-    class Rejection:
-        """
-        
-        A file refused for a role -- see :meth:`IniParseData.rejections`
-            
-        """
-        @property
-        def file(self) -> str:
-            """
-            :class:`str`: The file
-            """
-        @property
-        def role(self) -> str:
-            """
-            :class:`str`: The role it was refused FOR
-            """
-        @property
-        def why(self) -> str:
-            """
-            :class:`str`: Why, as a sentence about the file
-            """
-    class ResourceData:
-        """
-        
-        The mod's resource data, as :meth:`IniParseData.resourceDataOf` reads it off collected rows: one value, held in the
-        variable :attr:`IniParseData.ResourceDataVar`, which :meth:`IniParseData.isUndrawn`, :meth:`IniParseData.drawRanges`,
-        :meth:`IniParseData.resourceFile` and the other getters of it read. Keys a getter matches regardless of case are kept
-        lowercased
-        
-        Each attribute is a copy: change one by assigning it whole
-            
-        """
-        def __init__(self) -> None:
-            ...
-        @property
-        def drawParts(self) -> dict[tuple[str, str], set[int]]:
-            """
-            Dict[Tuple[:class:`str`, :class:`str`], Set[:class:`int`]]: The parts each mod object's draws sit in -- see :meth:`IniParseData.drawParts`
-            """
-        @drawParts.setter
-        def drawParts(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Set[typing.SupportsInt | typing.SupportsIndex]]) -> None:
-            ...
-        @property
-        def drawRanges(self) -> dict[tuple[str, str], list[tuple[int, int]]]:
-            """
-            Dict[Tuple[:class:`str`, :class:`str`], List[Tuple[:class:`int`, :class:`int`]]]: Each mod object's numbered draws -- see :meth:`IniParseData.drawRanges`
-            """
-        @drawRanges.setter
-        def drawRanges(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]]) -> None:
-            ...
-        @property
-        def lateBindings(self) -> dict[tuple[str, str], list[str]]:
-            """
-            Dict[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]: The texture registers each mod object binds only after it has drawn -- see :meth:`IniParseData.lateBindings`
-            """
-        @lateBindings.setter
-        def lateBindings(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Sequence[str]]) -> None:
-            ...
-        @property
-        def libraries(self) -> dict[tuple[str, str], set[str]]:
-            """
-            Dict[Tuple[:class:`str`, :class:`str`], Set[:class:`str`]]: The libraries each mod object names -- see :meth:`IniParseData.libraries`
-            """
-        @libraries.setter
-        def libraries(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Set[str]]) -> None:
-            ...
-        @property
-        def registerToggles(self) -> dict[str, ...]:
-            """
-            Dict[:class:`str`, :class:`IniParseData.TextureToggle`]: ``lowercased resource -> toggle`` -- see :meth:`IniParseData.registerToggleOf`
-            """
-        @registerToggles.setter
-        def registerToggles(self, arg0: collections.abc.Mapping[str, ...]) -> None:
-            ...
-        @property
-        def replacesTexturesByHash(self) -> bool:
-            """
-            :class:`bool`: Whether the mod replaces a game texture by hash -- see :meth:`IniParseData.replacesTexturesByHash`
-            """
-        @replacesTexturesByHash.setter
-        def replacesTexturesByHash(self, arg0: bool) -> None:
-            ...
-        @property
-        def resourceFiles(self) -> dict[str, str]:
-            """
-            Dict[:class:`str`, :class:`str`]: ``lowercased resource section -> filename`` -- see :meth:`IniParseData.resourceFiles`
-            """
-        @resourceFiles.setter
-        def resourceFiles(self, arg0: collections.abc.Mapping[str, str]) -> None:
-            ...
-        @property
-        def thisBound(self) -> set[str]:
-            """
-            Set[:class:`str`]: Every resource a ``this =`` binds, lowercased -- see :meth:`IniParseData.isThisBound`
-            """
-        @thisBound.setter
-        def thisBound(self, arg0: collections.abc.Set[str]) -> None:
-            ...
-        @property
-        def thisOverrides(self) -> dict[str, str]:
-            """
-            Dict[:class:`str`, :class:`str`]: ``lowercased hash -> resource``, each texture override's ``this =`` -- see :meth:`IniParseData.thisOverrideOf`
-            """
-        @thisOverrides.setter
-        def thisOverrides(self, arg0: collections.abc.Mapping[str, str]) -> None:
-            ...
-        @property
-        def thisToggles(self) -> dict[str, ...]:
-            """
-            Dict[:class:`str`, :class:`IniParseData.TextureToggle`]: ``lowercased resource -> toggle`` -- see :meth:`IniParseData.thisToggleOf`
-            """
-        @thisToggles.setter
-        def thisToggles(self, arg0: collections.abc.Mapping[str, ...]) -> None:
-            ...
-        @property
-        def toggledBindings(self) -> dict[tuple[str, str], set[str]]:
-            """
-            Dict[Tuple[:class:`str`, :class:`str`], Set[:class:`str`]]: The texture resources each mod object binds only under a toggle, lowercased -- see :meth:`IniParseData.toggledBindings`
-            """
-        @toggledBindings.setter
-        def toggledBindings(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Set[str]]) -> None:
-            ...
-        @property
-        def undrawn(self) -> set[tuple[str, str]]:
-            """
-            Set[Tuple[:class:`str`, :class:`str`]]: The mod objects the mod leaves undrawn -- see :meth:`IniParseData.isUndrawn`
-            """
-        @undrawn.setter
-        def undrawn(self, arg0: collections.abc.Set[tuple[str, str]]) -> None:
-            ...
-    class ResourceDataRules:
-        """
-        
-        What :meth:`IniParseData.resourceDataOf` reads, and the rules a game reads it by
-            
-        """
-        def __init__(self) -> None:
-            ...
-        @property
-        def libraries(self) -> list[tuple[str, collections.abc.Callable[[str], bool]]]:
-            """
-            List[Tuple[:class:`str`, Callable[[:class:`str`], :class:`bool`]]]: The libraries to record (:meth:`IniParseData.libraries`),
-            each by whether a key or value names it
-            """
-        @libraries.setter
-        def libraries(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Callable[[str], bool]]]) -> None:
-            ...
-        @property
-        def log(self) -> collections.abc.Callable[[str], None]:
-            """
-            Optional[Callable[[:class:`str`], None]]: Where a draw range that cannot be read is reported, or ``None``
-            """
-        @log.setter
-        def log(self, arg0: collections.abc.Callable[[str], None]) -> None:
-            ...
-        @property
-        def noneUndrawnWhenAll(self) -> bool:
-            """
-            :class:`bool`: When EVERY object read looks hidden (draws nothing and skips the game's draw), record none of them as
-            undrawn: a mod the reading does not understand. **Default**: ``False``
-            """
-        @noneUndrawnWhenAll.setter
-        def noneUndrawnWhenAll(self, arg0: bool) -> None:
-            ...
-        @property
-        def notToggles(self) -> list[str]:
-            """
-            List[:class:`str`]: The conditions that do not make a toggle, lowercased and without spaces -- eg. a condition every
-            section of a game's mods is wrapped in. **Default**: none
-            """
-        @notToggles.setter
-        def notToggles(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-        @property
-        def resources(self) -> str:
-            """
-            :class:`str`: The collect whose rows name each bound resource's ``filename`` -- see :attr:`IniParseRows.Resources` -- or
-            empty for none
-            """
-        @resources.setter
-        def resources(self, arg0: str) -> None:
-            ...
-        @property
-        def roots(self) -> list[tuple[tuple[str, str], list[str]]]:
-            """
-            List[Tuple[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]]: The objects to read, each with its root `sections`_ in
-            the order they are written
-            """
-        @roots.setter
-        def roots(self, arg0: collections.abc.Sequence[tuple[tuple[str, str], collections.abc.Sequence[str]]]) -> None:
-            ...
-        @property
-        def rows(self) -> str:
-            """
-            :class:`str`: The collect whose rows it reads: every key each object's `sections`_ reach -- see :attr:`IniParseRows.Objs`
-            """
-        @rows.setter
-        def rows(self, arg0: str) -> None:
-            ...
-        @property
-        def runDraws(self) -> collections.abc.Callable[[str], bool]:
-            """
-            Optional[Callable[[:class:`str`], :class:`bool`]]: Whether a ``run =`` of a `section`_ counts as a draw -- eg. one of a
-            library this file does not hold. **Default**: none does
-            """
-        @runDraws.setter
-        def runDraws(self, arg0: collections.abc.Callable[[str], bool]) -> None:
-            ...
-        @property
-        def sections(self) -> str:
-            """
-            :class:`str`: The collect whose rows hold every key of every `section`_ -- see :attr:`IniParseRows.Sections` -- for
-            :meth:`IniParseData.thisOverrideOf` and :meth:`IniParseData.isThisBound`, or empty for none
-            """
-        @sections.setter
-        def sections(self, arg0: str) -> None:
-            ...
-        @property
-        def texRegPrefix(self) -> str:
-            """
-            :class:`str`: The register family a mod binds its textures with. **Default**: ``"ps-t"``
-            """
-        @texRegPrefix.setter
-        def texRegPrefix(self, arg0: str) -> None:
-            ...
-        @property
-        def textureRoots(self) -> list[tuple[tuple[str, str], list[str]]]:
-            """
-            List[Tuple[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]]: The texture objects whose `sections`_ may choose
-            among the mod's textures, each with its root `sections`_: a ``this =`` toggle is read in these, and a register toggle
-            in these and in :attr:`roots`
-            """
-        @textureRoots.setter
-        def textureRoots(self, arg0: collections.abc.Sequence[tuple[tuple[str, str], collections.abc.Sequence[str]]]) -> None:
-            ...
-        @property
-        def toggles(self) -> str:
-            """
-            :class:`str`: The collect whose rows hold each texture override's ``this =`` and texture register lines, with the
-            conditions they sit under, for :meth:`IniParseData.thisToggleOf` and :meth:`IniParseData.registerToggleOf` -- or
-            empty for none
-            """
-        @toggles.setter
-        def toggles(self, arg0: str) -> None:
-            ...
-        @property
-        def togglesIn(self) -> collections.abc.Callable[[str], bool]:
-            """
-            Optional[Callable[[:class:`str`], :class:`bool`]]: Which `sections`_ may hold a toggle. **Default**: ``None``, every
-            `section`_ named ``TextureOverride...``
-            """
-        @togglesIn.setter
-        def togglesIn(self, arg0: collections.abc.Callable[[str], bool]) -> None:
-            ...
-    class ResourceRole:
-        """
-        
-        One role the parser chose a file for, on one mod object -- see :meth:`IniParseData.rolesOfResource`
-            
-        """
-        @property
-        def modObj(self) -> tuple[str, str]:
-            """
-            Tuple[:class:`str`, :class:`str`]: The mod object it was chosen for
-            """
-        @property
-        def role(self) -> str:
-            """
-            :class:`str`: The role
-            """
-    class RoleFile:
-        """
-        
-        The file a mod object takes for a role -- see :meth:`IniParseData.roleFile`
-        
-        Parameters
-        ----------
-        file: :class:`str`
-            The file
-        
-        how: :class:`str`
-            How it was found, for the log
-        
-        tiedFile: :class:`str`
-            Another file ranked EQUALLY good for the role, or empty: only a measurement can say which is right,
-            so a fixer should say so
-        
-        tiedHow: :class:`str`
-            How :attr:`tiedFile` was found
-            
-        """
-        def __init__(self, file: str, how: str = '', tiedFile: str = '', tiedHow: str = '') -> None:
-            ...
-        @property
-        def file(self) -> str:
-            """
-            :class:`str`: The file
-            """
-        @file.setter
-        def file(self, arg0: str) -> None:
-            ...
-        @property
-        def how(self) -> str:
-            """
-            :class:`str`: How it was found, for the log
-            """
-        @how.setter
-        def how(self, arg0: str) -> None:
-            ...
-        @property
-        def tiedFile(self) -> str:
-            """
-            :class:`str`: Another file ranked equally good, or empty
-            """
-        @tiedFile.setter
-        def tiedFile(self, arg0: str) -> None:
-            ...
-        @property
-        def tiedHow(self) -> str:
-            """
-            :class:`str`: How :attr:`tiedFile` was found
-            """
-        @tiedHow.setter
-        def tiedHow(self, arg0: str) -> None:
-            ...
-        @property
-        def variants(self) -> list[str]:
-            """
-            List[:class:`str`]: The files of the toggle :attr:`file` is a variant of, in the order the toggle names them
-            (:attr:`file` among them), or empty when it is no toggle's. Each plays the same role on the same object
-            """
-        @variants.setter
-        def variants(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-    class RoleFileData:
-        """
-        
-        Which file each mod object takes for each texture role, as :meth:`IniParseData.roleFilesOf` chooses it: one value, held
-        in the variable :attr:`IniParseData.RoleFilesVar`, which :meth:`IniParseData.textureRoles`,
-        :meth:`IniParseData.roleCandidates`, :meth:`IniParseData.roleFile`, :meth:`IniParseData.rejections` and the other
-        getters of it read
-        
-        Each attribute is a copy: change one by assigning it whole
-            
-        """
-        def __init__(self) -> None:
-            ...
-        @property
-        def candidates(self) -> dict[str, list[tuple[str, str]]]:
-            """
-            Dict[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]: ``role -> (file, how)`` -- see :meth:`IniParseData.roleCandidates`
-            """
-        @candidates.setter
-        def candidates(self, arg0: collections.abc.Mapping[str, collections.abc.Sequence[tuple[str, str]]]) -> None:
-            ...
-        @property
-        def carried(self) -> list[IniParseData.LinkedLine]:
-            """
-            List[:class:`IniParseData.LinkedLine`]: What the linked ``.ini`` files set on this file's draws, in the order read --
-            see :meth:`IniParseData.linkedLines`
-            """
-        @carried.setter
-        def carried(self, arg0: collections.abc.Sequence[IniParseData.LinkedLine]) -> None:
-            ...
-        @property
-        def fileResources(self) -> dict[str, str]:
-            """
-            Dict[:class:`str`, :class:`str`]: ``file -> the resource the mod uses for it`` -- see :meth:`IniParseData.resourceOfFile`
-            """
-        @fileResources.setter
-        def fileResources(self, arg0: collections.abc.Mapping[str, str]) -> None:
-            ...
-        @property
-        def registerToggles(self) -> dict[str, ...]:
-            """
-            Dict[:class:`str`, :class:`IniParseData.TextureToggle`]: ``lowercased resource -> toggle``: the register toggles found
-            only through ``run =``, which :meth:`IniParseData.registerToggleOf` reads after :attr:`ResourceData.registerToggles`
-            """
-        @registerToggles.setter
-        def registerToggles(self, arg0: collections.abc.Mapping[str, ...]) -> None:
-            ...
-        @property
-        def rejections(self) -> list[...]:
-            """
-            List[:class:`IniParseData.Rejection`]: Every file refused for a role, in the order refused -- see :meth:`IniParseData.rejections`
-            """
-        @rejections.setter
-        def rejections(self, arg0: collections.abc.Sequence[...]) -> None:
-            ...
-        @property
-        def roleFiles(self) -> dict[tuple[str, tuple[str, str]], ...]:
-            """
-            Dict[Tuple[:class:`str`, Tuple[:class:`str`, :class:`str`]], :class:`IniParseData.RoleFile`]: ``(role, mod object) -> the file it takes`` -- see :meth:`IniParseData.roleFile`
-            """
-        @roleFiles.setter
-        def roleFiles(self, arg0: collections.abc.Mapping[tuple[str, tuple[str, str]], ...]) -> None:
-            ...
-        @property
-        def roles(self) -> FixRaidenBoss2.core.TextureRoles | None:
-            """
-            Optional[:class:`TextureRoles`]: What role each texture plays, or ``None`` for none recorded -- see :meth:`IniParseData.textureRoles`
-            """
-        @roles.setter
-        def roles(self, arg0: FixRaidenBoss2.core.TextureRoles | None) -> None:
-            ...
-        @property
-        def textureResources(self) -> dict[str, str]:
-            """
-            Dict[:class:`str`, :class:`str`]: ``lowercased resource -> the texture file it names`` -- see :meth:`IniParseData.rolesOfResource`
-            """
-        @textureResources.setter
-        def textureResources(self, arg0: collections.abc.Mapping[str, str]) -> None:
-            ...
-    class RoleFileRules:
-        """
-        
-        How :meth:`IniParseData.roleFilesOf` reads which file each mod object takes for each role
-            
-        """
-        class Linked:
-            """
-            
-            Another .ini of the mod, linked to this one, whose parse is read too -- see :attr:`IniParseData.RoleFileRules.linked`
-                
-            """
-            def __init__(self, data: IniParseData, folder: str, name: str = '', path: str = '') -> None:
-                ...
-            @property
-            def folder(self) -> str:
-                """
-                :class:`str`: Its folder, which its resources' files are relative to
-                """
-            @folder.setter
-            def folder(self, arg0: str) -> None:
-                ...
-            @property
-            def name(self) -> str:
-                """
-                :class:`str`: Its file name, for the log
-                """
-            @name.setter
-            def name(self, arg0: str) -> None:
-                ...
-            @property
-            def path(self) -> str:
-                """
-                :class:`str`: Its path -- :attr:`IniParseData.LinkedLine.ini` of a line read from it
-                """
-            @path.setter
-            def path(self, arg0: str) -> None:
-                ...
-        def __init__(self) -> None:
-            ...
-        @property
-        def carriedRows(self) -> str:
-            """
-            :class:`str`: The collect, with conditions, of the rows a LINKED file sets on an object's draw that
-            :meth:`IniParseData.roleFilesOf` carries as they are (:attr:`IniParseData.RoleFileData.carried`) -- eg. RabbitFX's glow
-            map. Empty for none
-            """
-        @carriedRows.setter
-        def carriedRows(self, arg0: str) -> None:
-            ...
-        @property
-        def declared(self) -> str:
-            """
-            :class:`str`: The collect of every `section`_'s declaration (:attr:`IniParseRows.Declared`), whose ``filename`` names a resource's file
-            """
-        @declared.setter
-        def declared(self, arg0: str) -> None:
-            ...
-        @property
-        def fixSection(self) -> collections.abc.Callable[[str], bool]:
-            """
-            Optional[Callable[[:class:`str`], :class:`bool`]]: Whether a `section`_ was written by a previous fix, so what it binds is not the mod's use
-            """
-        @fixSection.setter
-        def fixSection(self, arg0: collections.abc.Callable[[str], bool]) -> None:
-            ...
-        @property
-        def folder(self) -> str:
-            """
-            :class:`str`: The .ini's folder, which its resources' files are relative to
-            """
-        @folder.setter
-        def folder(self, arg0: str) -> None:
-            ...
-        @property
-        def hashAge(self) -> collections.abc.Callable[[str], int]:
-            """
-            Optional[Callable[[:class:`str`], :class:`int`]]: How old a hash of the character is, lower being newer -- when the mod declares
-            a role by two different hashes, the newest is the one the game binds now. ``None``: every hash is as new as any other
-            """
-        @hashAge.setter
-        def hashAge(self, arg0: collections.abc.Callable[[str], int]) -> None:
-            ...
-        @property
-        def identify(self) -> collections.abc.Callable[[str], str | None]:
-            """
-            Optional[Callable[[:class:`str`], Optional[:class:`str`]]]: Which game texture a file IS, by its pixels, or ``None`` -- asked only
-            of a ``.dds`` no hash and no register places. ``None``: no file is identified that way
-            """
-        @identify.setter
-        def identify(self, arg0: collections.abc.Callable[[str], str | None]) -> None:
-            ...
-        @property
-        def iniPath(self) -> str:
-            """
-            :class:`str`: The .ini's path, which :meth:`IniParseData.textureRoles` files its resources under
-            """
-        @iniPath.setter
-        def iniPath(self, arg0: str) -> None:
-            ...
-        @property
-        def isFlat(self) -> collections.abc.Callable[[str], bool]:
-            """
-            Optional[Callable[[:class:`str`], :class:`bool`]]: Whether a file is flat -- see :attr:`regionRoles`. ``None``: its channel 0 is constant
-            """
-        @isFlat.setter
-        def isFlat(self, arg0: collections.abc.Callable[[str], bool]) -> None:
-            ...
-        @property
-        def linked(self) -> list[IniParseData.RoleFileRules.Linked]:
-            """
-            List[:class:`IniParseData.RoleFileRules.Linked`]: The other .ini files of the mod linked to this one -- see :meth:`IniFile.linkedInis`
-            """
-        @linked.setter
-        def linked(self, arg0: collections.abc.Sequence[IniParseData.RoleFileRules.Linked]) -> None:
-            ...
-        @property
-        def log(self) -> collections.abc.Callable[[str], None]:
-            """
-            Optional[Callable[[:class:`str`], None]]: Where what was found is reported, or ``None``
-            """
-        @log.setter
-        def log(self, arg0: collections.abc.Callable[[str], None]) -> None:
-            ...
-        @property
-        def notToggles(self) -> list[str]:
-            """
-            List[:class:`str`]: A condition that is not a toggle, lowercased with no spaces -- see :attr:`ResourceDataRules.notToggles`
-            """
-        @notToggles.setter
-        def notToggles(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-        @property
-        def objRows(self) -> str:
-            """
-            :class:`str`: The collect of every key of each object's graph, whose OWN `sections`_ say what the object binds
-            """
-        @objRows.setter
-        def objRows(self, arg0: str) -> None:
-            ...
-        @property
-        def objs(self) -> list[tuple[tuple[str, str], list[str]]]:
-            """
-            List[Tuple[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]]: The objects a file is chosen for, each with its root `sections`_
-            """
-        @objs.setter
-        def objs(self, arg0: collections.abc.Sequence[tuple[tuple[str, str], collections.abc.Sequence[str]]]) -> None:
-            ...
-        @property
-        def overrides(self) -> str:
-            """
-            :class:`str`: The collect of each texture override's ``hash``, ``this`` and ``match_priority``
-            """
-        @overrides.setter
-        def overrides(self, arg0: str) -> None:
-            ...
-        @property
-        def regionRoles(self) -> set[str]:
-            """
-            Set[:class:`str`]: The roles whose texture marks regions, refused when flat or bound as a second role of one object
-            """
-        @regionRoles.setter
-        def regionRoles(self, arg0: collections.abc.Set[str]) -> None:
-            ...
-        @property
-        def registerRoles(self) -> dict[tuple[str, str], dict[str, str]]:
-            """
-            Dict[Tuple[:class:`str`, :class:`str`], Dict[:class:`str`, :class:`str`]]: Which role each register an object binds plays,
-            as ``object -> {register -> role}``
-            """
-        @registerRoles.setter
-        def registerRoles(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Mapping[str, str]]) -> None:
-            ...
-        @property
-        def roleOfHash(self) -> collections.abc.Callable[[str], str | None]:
-            """
-            Optional[Callable[[:class:`str`], Optional[:class:`str`]]]: The role a game texture hash of the character plays, or ``None``
-            """
-        @roleOfHash.setter
-        def roleOfHash(self, arg0: collections.abc.Callable[[str], str | None]) -> None:
-            ...
-        @property
-        def roleRows(self) -> str:
-            """
-            :class:`str`: The collect, with conditions, of the rows that STATE a role: a ``this`` in a role's texture graph (mod object
-            ``(IniGraphModObjKeywords.Texture, <role>)``), and a register of :attr:`registerRoles` in an object's graph, through ``run =``
-            """
-        @roleRows.setter
-        def roleRows(self, arg0: str) -> None:
-            ...
-        @property
-        def sections(self) -> str:
-            """
-            :class:`str`: The collect of every key of every `section`_ (:attr:`IniParseRows.Sections`), which orders the `sections`_ as written
-            """
-        @sections.setter
-        def sections(self, arg0: str) -> None:
-            ...
-    class TextureToggle:
-        """
-        
-        A toggle that chooses among several of the mod's texture resources
-        
-        Parameters
-        ----------
-        section: :class:`str`
-            The `section`_ that chooses (for a register toggle, ``<section> <register>``)
-        
-        variants: List[:class:`str`]
-            Every resource it chooses among, in the order the `section`_ names them
-        
-        single: :class:`bool`
-            Whether it binds ONE resource under a real condition -- off, the original draws with the game's own
-            texture
-        
-        graph: Tuple[:class:`str`, :class:`str`]
-            The parser's graph holding the `section`_, as ``(component, mod object)`` -- see
-            :attr:`IniGraphModObjKeywords.Texture`. Empty for a register toggle
-            
-        """
-        def __init__(self, section: str, variants: collections.abc.Sequence[str], single: bool = False, graph: tuple[str, str] = ('', '')) -> None:
-            ...
-        @property
-        def graph(self) -> tuple[str, str]:
-            """
-            Tuple[:class:`str`, :class:`str`]: The parser's graph holding the section
-            """
-        @graph.setter
-        def graph(self, arg0: tuple[str, str]) -> None:
-            ...
-        @property
-        def section(self) -> str:
-            """
-            :class:`str`: The section that chooses
-            """
-        @section.setter
-        def section(self, arg0: str) -> None:
-            ...
-        @property
-        def single(self) -> bool:
-            """
-            :class:`bool`: Whether it binds one resource under a real condition
-            """
-        @single.setter
-        def single(self, arg0: bool) -> None:
-            ...
-        @property
-        def variants(self) -> list[str]:
-            """
-            List[:class:`str`]: Every resource it chooses among
-            """
-        @variants.setter
-        def variants(self, arg0: collections.abc.Sequence[str]) -> None:
-            ...
-    BlendVersion: typing.ClassVar[str] = 'BlendVersion'
-    ResourceDataVar: typing.ClassVar[str] = 'ResourceData'
-    RoleFilesVar: typing.ClassVar[str] = 'RoleFiles'
-    @staticmethod
-    def drawRangeOf(value: str, zeroBase: bool = False) -> tuple[int, int] | None:
-        """
-        The (count, first) of a ``drawindexed = <count>, <first>, <base>[, ...]`` value, every field a whole number
-        (:meth:`ListValue.numbers`) -- or ``None`` for ``auto``, a field that is not a number, or a negative count or first
-        
-        Parameters
-        ----------
-        value: :class:`str`
-            The value
-        
-        zeroBase: :class:`bool`
-            Whether only a value of exactly those three fields with a base of 0 is a range :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``False``
-        
-        Returns
-        -------
-        Optional[Tuple[:class:`int`, :class:`int`]]
-            The range, or ``None``
-        """
-    @staticmethod
-    def resourceDataOf(rules: ..., rows: GraphEditVariables, start: FixRaidenBoss2.core.IniParseData.ResourceData | None = None) -> IniParseData.ResourceData:
-        """
-        Reads the mod's resource data off collected rows: each resource's file (:meth:`resourceFiles`), and for each
-        object its numbered draws (:meth:`drawRanges`) and the parts they sit in (:meth:`drawParts`), the texture registers it
-        binds only after it has drawn (:meth:`lateBindings`, unless :meth:`replacesTexturesByHash`), the libraries it names
-        (:meth:`libraries`), and whether it is hidden -- its `sections`_ draw nothing and skip the game's draw
-        (:meth:`isUndrawn`). Only the rows in an object's own root `sections`_ count, except that a draw or a ``run =``
-        anywhere it reaches counts as drawing
-        
-        Given :attr:`ResourceDataRules.toggles`, also the toggles that choose among the mod's textures:
-        
-        * **a ``this =`` toggle** (:meth:`thisToggleOf`): a texture override binding several resources on its branches, or
-          ONE under a condition that is not in :attr:`ResourceDataRules.notToggles` (off, the original draws with the game's
-          texture). When two `sections`_ bind one resource, the one that declares more of its own variants as `sections`_
-          keeps it
-        * **a register toggle** (:meth:`registerToggleOf`): a texture override binding one texture register to several
-          resources on its branches, per `section`_ and register
-        
-        Parameters
-        ----------
-        rules: :class:`IniParseData.ResourceDataRules`
-            What to read, and how
-        
-        rows: :class:`GraphEditVariables`
-            The variables it reads: the rows of each collect 'rules' names, by its name (see :meth:`variables`)
-        
-        start: Optional[:class:`IniParseData.ResourceData`]
-            What it adds to -- eg. :attr:`ResourceData.replacesTexturesByHash`, which decides :meth:`lateBindings`.
-            ``None`` starts from nothing :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``None``
-        
-        Returns
-        -------
-        :class:`IniParseData.ResourceData`
-            The resource data, which the getters read from the variable :attr:`ResourceDataVar`
-        """
-    @staticmethod
-    def resourceFilesOf(rows: collections.abc.Sequence[GraphCollect.Row]) -> dict[str, str]:
-        """
-        The resource files that rows of ``filename`` keys name (the rows of :attr:`IniParseRows.Resources`), as
-        :meth:`resourceFiles` holds them: each `section`_'s first, its value stripped
-        
-        Parameters
-        ----------
-        rows: List[:class:`GraphCollect.Row`]
-            The rows
-        
-        Returns
-        -------
-        Dict[:class:`str`, :class:`str`]
-            lowercased `section`_ name -> its ``filename =``
-        """
-    @staticmethod
-    def roleFilesOf(rules: ..., rows: GraphEditVariables) -> IniParseData.RoleFileData:
-        """
-        Reads which file each mod object takes for each texture role: :meth:`textureRoles`, :meth:`roleCandidates`,
-        :meth:`rejections`, :meth:`roleFile`, and each texture resource's file (:meth:`rolesOfResource`, :meth:`resourceOfFile`)
-        
-        A file is a candidate for a role when the .ini states it: a texture override's own ``hash =`` names a game texture of the
-        role, an object's `section`_ binds it at a register of the role, a linked .ini recolours that texture or binds it on the
-        same draw, or -- for a ``.dds`` nothing states -- its pixels are the game texture's (:attr:`RoleFileRules.identify`). A
-        file the folder does not hold, or one a previous fix wrote (``RemapDL`` / ``RemapTex``), is none. A flat file, or one an
-        object binds for a second role too, is refused for a region role (:attr:`RoleFileRules.regionRoles`)
-        
-        Each object then takes, in this order:
-        
-        #. a file not declared by its hash as ANOTHER role
-        #. the file bound only on this object, then on it and others, then on none, then only on others
-        #. a file declared by its hash, then one bound at a register, then one known by its pixels
-        #. of two hashes of one role, the newest (:attr:`RoleFileRules.hashAge`)
-        #. of two `sections`_ of one hash, the one 3DMigoto applies last: the higher ``match_priority``, then the `section`_
-           name later in order
-        #. the file whose resource is declared first -- reported as a tie (:attr:`RoleFile.tiedFile`)
-        
-        The variants of one toggle are not ranked against each other: the toggle's first-named variant among the candidates is
-        chosen, and all of them recorded (:attr:`RoleFile.variants`). A toggle is a ``this =`` or register toggle
-        (:meth:`thisToggleOf`, :meth:`registerToggleOf`), or one register an object's graph -- through ``run =``, or in a linked
-        .ini -- binds to several resources under conditions
-        
-        Parameters
-        ----------
-        rules: :class:`IniParseData.RoleFileRules`
-            What to read, and how
-        
-        rows: :class:`GraphEditVariables`
-            The variables it reads: the rows of each collect 'rules' names, by its name, and the
-            :class:`IniParseData.ResourceData` under :attr:`ResourceDataVar` (its toggles and resource files)
-        
-        Returns
-        -------
-        :class:`IniParseData.RoleFileData`
-            What it chose, which the getters read from the variable :attr:`RoleFilesVar`
-        """
-    def __init__(self) -> None:
-        ...
-    def addDrawPart(self, modObj: tuple[str, str], part: typing.SupportsInt | typing.SupportsIndex) -> None:
-        """
-        Records one of :meth:`drawParts`
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        part: :class:`int`
-            The part
-        """
-    def addDrawRange(self, modObj: tuple[str, str], range: tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]) -> None:
-        """
-        Records one of :meth:`drawRanges`
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        range: Tuple[:class:`int`, :class:`int`]
-            The draw's ``(index count, first index)``
-        """
-    def addLibrary(self, modObj: tuple[str, str], library: str) -> None:
-        """
-        Records one of :meth:`libraries`
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        library: :class:`str`
-            The library's name
-        """
-    def addThisBound(self, resource: str) -> None:
-        """
-        Records that a `section`_ binds 'resource' with ``this =`` -- see :meth:`isThisBound`
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource, in any case
-        """
-    def addUndrawn(self, modObj: tuple[str, str]) -> None:
-        """
-        Records that the mod leaves ``modObj`` undrawn
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        """
-    def blendVersion(self) -> str | None:
-        """
-        The game version whose skeleton numbering the mod's blend gives its bone ids in, when the parser could tell
-        from the mod's geometry -- a mod's hashes may name one version while its bone ids are another's: the string the
-        variable :attr:`BlendVersion` holds. ``None`` when the parser did not ask or could not tell
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The version
-        """
-    def buffersBoundBy(self, sections: str, section: str) -> list[str]:
-        """
-        The mesh buffer registers a `section`_ binds -- ``ib`` and ``vb<n>``, lowercased, each once, as written. A line that
-        binds a RESOURCE to one of them (``ResourceBypassVB0 = ref vb0``) binds no register and is not one
-        
-        Parameters
-        ----------
-        sections: :class:`str`
-            The collect of every key of every `section`_ (:attr:`IniParseRows.Sections`)
-        
-        section: :class:`str`
-            The `section`_
-        
-        Returns
-        -------
-        List[:class:`str`]
-            The registers
-        """
-    def clear(self) -> None:
-        """
-        Resets everything to the defaults
-        """
-    def clearUndrawn(self) -> None:
-        """
-        Forgets every mod object :meth:`addUndrawn` recorded
-        """
-    def collected(self, name: str) -> list[GraphCollect.Row]:
-        """
-        The rows of the :class:`GraphCollect` filing into 'name' in a parser's or a fixer's list, in the order
-        it collected them. Empty for a name nothing filed
-        
-        .. warning::
-            The rows describe the graphs as they were when the collect ran (see :class:`GraphCollect`). A collect among
-            deferred :attr:`MigotoParser.commandEdits` runs on the FIRST ask of this data, so that first ask has to come
-            before any edit to the graphs it reads. Asked first after an edit, the rows are read from the edited graphs
-        
-        Parameters
-        ----------
-        name: :class:`str`
-            The collect's :attr:`GraphCollect.into`
-        
-        Returns
-        -------
-        List[:class:`GraphCollect.Row`]
-            The rows
-        """
-    def collectedSections(self, name: str) -> list[str]:
-        """
-        The `sections`_ the :class:`GraphCollect` filing into 'name' has rows in, in the order they are written in the .ini file
-        
-        Parameters
-        ----------
-        name: :class:`str`
-            The collect's :attr:`GraphCollect.into`
-        
-        Returns
-        -------
-        List[:class:`str`]
-            The sections
-        """
-    def defer(self, fill: typing.Any) -> None:
-        """
-        Fills the texture data -- :meth:`textureRoles`, :meth:`roleCandidates`, :meth:`roleFile`,
-        :meth:`rejections` -- on the first ask of any of them, rather than now. Sorting a mod's textures may
-        open every one of them, and a parser is built for every .ini a run classifies, most of which no fixer
-        asks about
-        
-        Parameters
-        ----------
-        fill: Optional[Callable[[:class:`IniParseData`], None]]
-            What fills them, or ``None`` for nothing
-        """
-    def drawParts(self, modObj: tuple[str, str]) -> set[int]:
-        """
-        Which parts of the mod object's `sections`_ hold a ``drawindexed``, counted from 1 over every part of a
-        `section`_ (an ``if`` line is a part too). Draws all in one part are draws under one condition
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        Returns
-        -------
-        Set[:class:`int`]
-            The parts
-        """
-    def drawRanges(self, modObj: tuple[str, str]) -> list[tuple[int, int]]:
-        """
-        The draws the mod's own `sections`_ of a mod object make with numbers, in the order they are written -- not
-        ``drawindexed = auto``, which draws the whole of whatever is bound
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        Returns
-        -------
-        List[Tuple[:class:`int`, :class:`int`]]
-            Each draw's ``(index count, first index)``
-        """
-    def firstCollected(self, name: str, section: str, key: str) -> FixRaidenBoss2.core.GraphCollect.Row | None:
-        """
-        The first row of the :class:`GraphCollect` filing into 'name' that holds 'key' in 'section' itself -- not in a section it
-        ``run =``\\s -- in the order the collect found them. 'section' is matched regardless of case, as 3DMigoto matches a
-        section's name; 'key' exactly
-        
-        Parameters
-        ----------
-        name: :class:`str`
-            The collect's :attr:`GraphCollect.into`
-        
-        section: :class:`str`
-            The `section`_
-        
-        key: :class:`str`
-            The key
-        
-        Returns
-        -------
-        Optional[:class:`GraphCollect.Row`]
-            The row, or ``None`` when there is none
-        """
-    def hasRemappableContent(self) -> bool:
-        """
-        Whether the .ini file carries anything to remap. ``False`` for a file that only WATCHES the character
-        -- eg. a help overlay whose one section matches the position hash to know she is on screen, which
-        remapped like a mod would draw a second copy of her :raw-html:`<br />` :raw-html:`<br />`
-        
-        **Default**: ``True``
-        
-        Returns
-        -------
-        :class:`bool`
-            Whether there is anything to remap
-        """
-    def isThisBound(self, resource: str) -> bool:
-        """
-        Whether any `section`_ binds 'resource' with ``this =``
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource, in any case
-        
-        Returns
-        -------
-        :class:`bool`
-            Whether it is
-        """
-    def isUndrawn(self, modObj: tuple[str, str]) -> bool:
-        """
-        Whether the mod leaves a mod object UNDRAWN -- on its own character the game never draws it, so a fix
-        must not draw a download of it over the mod's own buffers
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        Returns
-        -------
-        :class:`bool`
-            Whether it is undrawn
-        """
-    def lateBindings(self, modObj: tuple[str, str]) -> list[str]:
-        """
-        The texture registers a mod object's `sections`_ bind only AFTER they have drawn, in the order first bound.
-        A draw before them renders with whatever the game had bound
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        Returns
-        -------
-        List[:class:`str`]
-            The registers
-        """
-    def libraries(self, modObj: tuple[str, str]) -> set[str]:
-        """
-        The external libraries a mod object's `sections`_ name on any of their lines (eg. ``RabbitFX``), by the
-        name the parser gives each
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        Returns
-        -------
-        Set[:class:`str`]
-            The libraries
-        """
-    def linkedLines(self) -> list[IniParseData.LinkedLine]:
-        """
-        What the linked ``.ini`` files set on this file's draws -- see :class:`IniParseData.LinkedLine`
-        
-        Returns
-        -------
-        List[:class:`IniParseData.LinkedLine`]
-            The lines, in the order read
-        """
-    def refusedRoleOf(self, resource: str) -> str | None:
-        """
-        The role the parser REFUSED the resource's file for (the first of :meth:`rejections`), or ``None``
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource `section`_, in any case
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The role
-        """
-    def registerToggleOf(self, resource: str) -> ...:
-        """
-        The register toggle that chooses a resource, or ``None`` -- one `section`_ binding one register to several
-        resources on its branches
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource, lowercased
-        
-        Returns
-        -------
-        Optional[:class:`IniParseData.TextureToggle`]
-            The toggle
-        """
-    def reject(self, file: str, role: str, why: str) -> None:
-        """
-        Records that ``file`` was refused for ``role``
-        
-        Parameters
-        ----------
-        file: :class:`str`
-            The file
-        
-        role: :class:`str`
-            The role it was refused FOR -- it may still serve another
-        
-        why: :class:`str`
-            Why, as a sentence about the file, eg. ``is a flat hairMask, which marks no regions``
-        """
-    def rejections(self) -> list[...]:
-        """
-        Every file refused for a role, in the order they were refused
-        
-        Returns
-        -------
-        List[:class:`IniParseData.Rejection`]
-            The refusals
-        """
-    def replacesTexturesByHash(self) -> bool:
-        """
-        Whether the mod replaces a game texture BY HASH anywhere -- a texture override with a ``hash`` and a
-        ``this =`` -- so its art reaches every draw that binds that texture, whatever the draw's own `section`_ binds
-        
-        Returns
-        -------
-        :class:`bool`
-            Whether it does
-        """
-    def resourceFile(self, section: str) -> str | None:
-        """
-        The ``filename =`` of one of the mod's resource `sections`_, found without regard to the case of its name,
-        or ``None``. The value is the .ini's own (a Windows path, relative to the .ini)
-        
-        Parameters
-        ----------
-        section: :class:`str`
-            The resource `section`_
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The file
-        """
-    def resourceFiles(self) -> dict[str, str]:
-        """
-        Every resource `section`_ of the mod that names a file
-        
-        Returns
-        -------
-        Dict[:class:`str`, :class:`str`]
-            lowercased `section`_ name -> its ``filename =``
-        """
-    def resourceOfFile(self, file: str) -> str | None:
-        """
-        The resource `section`_ that names ``file`` as the mod USES it, or ``None`` -- one file may be declared by several
-        resources, and the one a section of the mod binds is the one that reaches the draws. Recorded by the parser with
-        :meth:`setFileResource`
-        
-        Parameters
-        ----------
-        file: :class:`str`
-            The file, as :meth:`roleFile` names it
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The resource `section`_
-        """
-    def roleCandidates(self, role: str) -> list[tuple[str, str]]:
-        """
-        The files left for a role once the ones that cannot serve it are refused, in the order they were found
-        
-        Parameters
-        ----------
-        role: :class:`str`
-            The role
-        
-        Returns
-        -------
-        List[Tuple[:class:`str`, :class:`str`]]
-            ``(file, how it was found)`` for each; empty when nothing serves the role
-        """
-    def roleFile(self, role: str, modObj: tuple[str, str]) -> ...:
-        """
-        The file a mod object takes for a role, or ``None`` when no file of the mod serves the role. The choice
-        among :meth:`roleCandidates` is per mod object, since a file a mod binds on one object is the better
-        answer for that object
-        
-        Parameters
-        ----------
-        role: :class:`str`
-            The role
-        
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        Returns
-        -------
-        Optional[:class:`IniParseData.RoleFile`]
-            The file it takes
-        """
-    def roleOfResource(self, resource: str, own: tuple[str, str], accepts: collections.abc.Callable[[...], bool]) -> str | None:
-        """
-        The one role a texture line binding 'resource' is for: among :meth:`rolesOfResource`, the role 'accepts' takes on
-        'own' (the last, in that order), else the first it takes on another mod object -- else the role the parser REFUSED
-        the file for (:meth:`refusedRoleOf`), since a file chosen for nothing may have been refused precisely for this one
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource `section`_, in any case
-        
-        own: Tuple[:class:`str`, :class:`str`]
-            The mod object whose role wins, eg. the component the line belongs to
-        
-        accepts: Callable[[:class:`IniParseData.ResourceRole`], :class:`bool`]
-            Which ``(role, mod object)`` pairs count, eg. the roles a fix binds on the components it draws
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The role
-        """
-    def rolesOfResource(self, resource: str) -> list[...]:
-        """
-        What a texture line binding ``resource`` binds: every ``(role, mod object)`` the parser chose the resource's
-        file for (:meth:`roleFile`), by role and then by mod object. Empty for a resource naming no texture, or one
-        chosen for nothing
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource `section`_, in any case
-        
-        Returns
-        -------
-        List[:class:`IniParseData.ResourceRole`]
-            The roles
-        """
-    def sectionRows(self, name: str, section: str) -> list[GraphCollect.Row]:
-        """
-        The rows of the :class:`GraphCollect` filing into 'name' in 'section', in the order they are written: each line once however
-        many graphs reached it, and a key's rows among the section's others rather than grouped by key as a collect files
-        them. Empty for a section with none
-        
-        Parameters
-        ----------
-        name: :class:`str`
-            The collect's :attr:`GraphCollect.into`
-        
-        section: :class:`str`
-            The `section`_, as the file names it
-        
-        Returns
-        -------
-        List[:class:`GraphCollect.Row`]
-            The rows
-        """
-    def setCollected(self, name: str, rows: collections.abc.Sequence[GraphCollect.Row]) -> None:
-        """
-        Files 'rows' under 'name', replacing what was filed there -- see :meth:`collected`
-        
-        Parameters
-        ----------
-        name: :class:`str`
-            The name
-        
-        rows: List[:class:`GraphCollect.Row`]
-            The rows
-        """
-    def setFileResource(self, file: str, resource: str) -> None:
-        """
-        Records that the mod uses the resource `section`_ ``resource`` for ``file`` -- see :meth:`resourceOfFile`
-        
-        Parameters
-        ----------
-        file: :class:`str`
-            The file
-        
-        resource: :class:`str`
-            The resource `section`_
-        """
-    def setLateBindings(self, modObj: tuple[str, str], regs: collections.abc.Sequence[str]) -> None:
-        """
-        Sets :meth:`lateBindings`
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        regs: List[:class:`str`]
-            The registers
-        """
-    def setRegisterToggle(self, resource: str, toggle: ...) -> None:
-        """
-        Records the register toggle that chooses ``resource``
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource, lowercased
-        
-        toggle: :class:`IniParseData.TextureToggle`
-            The toggle
-        """
-    def setRemappableContent(self, remappable: bool) -> None:
-        """
-        Sets :meth:`hasRemappableContent`
-        
-        Parameters
-        ----------
-        remappable: :class:`bool`
-            Whether the file carries anything to remap
-        """
-    def setReplacesTexturesByHash(self, replaces: bool) -> None:
-        """
-        Sets :meth:`replacesTexturesByHash`
-        
-        Parameters
-        ----------
-        replaces: :class:`bool`
-            Whether it does
-        """
-    def setResourceFile(self, section: str, file: str) -> None:
-        """
-        Records one of :meth:`resourceFiles`
-        
-        Parameters
-        ----------
-        section: :class:`str`
-            The resource `section`_
-        
-        file: :class:`str`
-            Its ``filename =``
-        """
-    def setRoleCandidates(self, role: str, candidates: collections.abc.Sequence[tuple[str, str]]) -> None:
-        """
-        Sets :meth:`roleCandidates` for a role
-        
-        Parameters
-        ----------
-        role: :class:`str`
-            The role
-        
-        candidates: List[Tuple[:class:`str`, :class:`str`]]
-            ``(file, how)`` for each
-        """
-    def setRoleFile(self, role: str, modObj: tuple[str, str], file: ...) -> None:
-        """
-        Sets :meth:`roleFile`
-        
-        Parameters
-        ----------
-        role: :class:`str`
-            The role
-        
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object
-        
-        file: :class:`IniParseData.RoleFile`
-            The file it takes
-        """
-    def setTextureResource(self, resource: str, file: str) -> None:
-        """
-        Records that the .ini's resource `section`_ ``resource`` names the texture ``file``
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource `section`_
-        
-        file: :class:`str`
-            The file, as :meth:`roleFile` and :meth:`rejections` name it
-        """
-    def setTextureRoles(self, roles: TextureRoles) -> None:
-        """
-        Sets the texture roles
-        
-        Parameters
-        ----------
-        roles: :class:`TextureRoles`
-            The roles
-        """
-    def setThisOverride(self, hash: str, resource: str) -> None:
-        """
-        Sets :meth:`thisOverrideOf`, unless a resource is already recorded for 'hash'
-        
-        Parameters
-        ----------
-        hash: :class:`str`
-            The texture's hash, in any case
-        
-        resource: :class:`str`
-            The resource
-        """
-    def setThisToggle(self, resource: str, toggle: ...) -> None:
-        """
-        Records the ``this =`` toggle that chooses ``resource``
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource, lowercased
-        
-        toggle: :class:`IniParseData.TextureToggle`
-            The toggle
-        """
-    def setToggledBindings(self, modObj: tuple[str, str], resources: collections.abc.Set[str]) -> None:
-        """
-        Sets :meth:`toggledBindings`
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        resources: Set[:class:`str`]
-            The resources, lowercased
-        """
-    def startingValues(self, sections: str, z3Ctx: Z3Context) -> FixRaidenBoss2.core.Z3Predicate | None:
-        """
-        The values the .ini's variables start at, as one condition: ``$x == <value>`` for every variable its ``[Constants]``
-        declares (``global``, ``local``, ``persist`` alike; one declared with no value starts at ``0``) -- or ``None`` when it
-        declares none
-        
-        Which of several values a toggle shows before anyone presses a key is the one whose condition can hold together with
-        this (:meth:`GraphCollect.valueUnder`). A variable another file declares is left free
-        
-        Parameters
-        ----------
-        sections: :class:`str`
-            The collect of every key of every `section`_ (:attr:`IniParseRows.Sections`)
-        
-        z3Ctx: :class:`Z3Context`
-            The context the condition is built in
-        
-        Returns
-        -------
-        Optional[:class:`Z3Predicate`]
-            The condition
-        """
-    def textureRoles(self) -> TextureRoles:
-        """
-        What role each texture of the .ini plays, or ``None`` when the parser records none -- every role the
-        .ini binds a file for, since one atlas can serve two objects
-        
-        Returns
-        -------
-        Optional[:class:`TextureRoles`]
-            The roles
-        """
-    def thisOverrideOf(self, hash: str) -> str | None:
-        """
-        The resource a ``TextureOverride`` `section`_ with ``hash`` 'hash' puts in the texture's place with ``this =``, as
-        written -- the first such section's -- or ``None``
-        
-        Parameters
-        ----------
-        hash: :class:`str`
-            The texture's hash, in any case
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The resource
-        """
-    def thisToggleOf(self, resource: str) -> ...:
-        """
-        The ``this =`` toggle that chooses a resource, or ``None`` -- a texture override
-        ``hash = <a texture> / if ... this = A / else this = B`` the mod writes to swap one texture for another
-        
-        Parameters
-        ----------
-        resource: :class:`str`
-            The resource, lowercased
-        
-        Returns
-        -------
-        Optional[:class:`IniParseData.TextureToggle`]
-            The toggle
-        """
-    def toggledBindings(self, modObj: tuple[str, str]) -> set[str]:
-        """
-        The texture resources a mod object's own `sections`_ bind ONLY under a toggle, lowercased: every line binding one sits
-        in a branch that no draw of the object sits in, at a register no line reaching a draw binds. The game's own texture is
-        what those draws render with whenever the toggle is off
-        
-        Parameters
-        ----------
-        modObj: Tuple[:class:`str`, :class:`str`]
-            The mod object, ``(component, object)``
-        
-        Returns
-        -------
-        Set[:class:`str`]
-            The resources
-        """
-    def undrawnObjs(self) -> set[tuple[str, str]]:
-        """
-        Every mod object the mod leaves undrawn
-        
-        Returns
-        -------
-        Set[Tuple[:class:`str`, :class:`str`]]
-            The mod objects
-        """
-    def variables(self) -> GraphEditVariables:
-        """
-        The variables of the parse: what the parser's edits save for later ones to read. Each :class:`GraphCollect` files its
-        rows in the variable its :attr:`GraphCollect.into` names (a list of :class:`GraphCollect.Row`, read by :meth:`collected`), and a
-        :class:`GraphVarApply` makes a variable from others. Asking for them runs the steps deferred to the first ask, like
-        every other read of this data
-        
-        Returns
-        -------
-        :class:`GraphEditVariables`
-            The variables
-        """
-
-class IniParseDownloadData:
-    """
-    
-    A file a mod is missing and has to download, as a parser asks for it -- how a `section`_ references it, the resource
-    `section`_ that names the file, and the download itself
-    
-    Subclass it to download something :class:`DownloadData` cannot express: override all six methods (``name`` and
-    ``refToSection`` included, which :class:`DownloadData` holds as data instead). A parser builds
-    the resource `section`_ and the download with :meth:`createResSection` and :meth:`createFileDownload`, and registers
-    what they return with the .ini file itself
-        
-    """
-    def __init__(self) -> None:
-        ...
-    def addToPart(self, part: IfContentPart, key: str, val: str) -> None:
-        """
-        Adds a reference to the download into 'part'
-        
-        Parameters
-        ----------
-        part: :class:`IfContentPart`
-            The part to add the reference to
-        
-        key: :class:`str`
-            The key of the download reference `KVP`_
-        
-        val: :class:`str`
-            The value of the download reference `KVP`_
-        """
-    def addToSection(self, section: IfTemplate, key: str, val: str) -> None:
-        """
-        Adds a reference to the download to the front of 'section'
-        
-        Parameters
-        ----------
-        section: :class:`IfTemplate`
-            The `section`_ to add the reference to
-        
-        key: :class:`str`
-            The key of the download reference `KVP`_
-        
-        val: :class:`str`
-            The value of the download reference `KVP`_
-        """
-    def createFileDownload(self, iniFolder: str) -> IniResource:
-        """
-        Builds the download of the file
-        
-        Parameters
-        ----------
-        iniFolder: :class:`str`
-            The folder the .ini file lives in
-        
-        Returns
-        -------
-        Optional[:class:`IniResource`]
-            The download, or ``None`` if there is nothing to download
-        """
-    def createResSection(self, sectionName: str) -> IfTemplate:
-        """
-        Builds the `section`_ that holds the download's resource
-        
-        Parameters
-        ----------
-        sectionName: :class:`str`
-            The name of the `section`_
-        
-        Returns
-        -------
-        :class:`IfTemplate`
-            The built `section`_
-        """
-    def name(self) -> str:
-        """
-        The name of the download resource in the .ini file
-        
-        Returns
-        -------
-        :class:`str`
-            The name
-        """
-    def refToSection(self) -> bool:
-        """
-        Whether the download is referenced once from the top of each `section`_ that needs it, rather than from each of
-        the section's parts
-        
-        Returns
-        -------
-        :class:`bool`
-            ``True`` to reference it from the top of the `section`_
-        """
-
-class IniParseRows:
-    """
-    
-    The names the standard row sets of a parser are filed under (:meth:`IniParseData.collected`)
-        
-    """
-    Declared: typing.ClassVar[str] = 'IniParseRows.declared'
-    Objs: typing.ClassVar[str] = 'IniParseRows.objs'
-    Resources: typing.ClassVar[str] = 'IniParseRows.resources'
-    Sections: typing.ClassVar[str] = 'IniParseRows.sections'
 class IOrderedMultiMap:
     """
     
@@ -15918,7 +14226,6 @@ class IOrderedMultiMap:
         """
         Splits this map into several smaller maps at the given indices; see :meth:`OrderedMultiMap.splitByInds` for the full semantics
         """
-
 class IParseResult:
     """
     
@@ -19214,7 +17521,7 @@ class IniFile:
         :class:`IniFile.VarState`
             The state
         """
-    def variableBounds(self) -> Z3Predicate | None:
+    def variableBounds(self) -> FixRaidenBoss2.core.Z3Predicate | None:
         """
         The values this file's variables can take, as one condition in :attr:`z3Ctx` -- what tells a check that an ``if`` chain
         covering every value a key cycles through leaves no state for an ``else``. Built from the file's own lines on the first
@@ -19234,7 +17541,7 @@ class IniFile:
         Each variable is :meth:`Z3Predicate.valuesOf` its values (runs of three or more as a range, the rest as equalities), for
         every spelling the file writes it in (`Z3`_ names are case-sensitive, 3DMigoto's are not), and the result is the AND
         over them. A variable gets NO constraint when any line assigns it something other than a literal integer
-        (``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another namespace (``$\\ns\\x``) is never one of this file's.
+        (``$x = $x + 1``, ``$x = $y``, ``1.5``); a variable of another namespace (``$\\\\ns\\\\x``) is never one of this file's.
         Not a background assumption of :attr:`z3Ctx`: a check that wants it ANDs it in
         
         Returns
@@ -20555,6 +18862,1702 @@ class IniParseBuilder:
         
         :class:`bool`
         """
+class IniParseData:
+    """
+    
+    What a parser learned about a .ini file that a fixer needs and cannot read off the `sections`_ it is
+    handed -- the classification data a parser keeps, whatever the game
+    
+    Every parser owns one (:attr:`CppBaseIniParser.parseData`): the parser fills it while it parses, and a
+    fixer reads it through the parser it is given. A parser that fills nothing leaves the defaults, which
+    say "everything is there": the file has something to remap, no mod object is undrawn, and no texture
+    has a known role
+    
+    A mod object is ``(component, object)``, as the parser's graphs are keyed -- eg. ``("Body", "C")`` for a
+    slot of a GI component, ``("", "component3")`` for a Wuthering Waves draw slot
+        
+    """
+    class LinkedLine:
+        """
+        
+        A line a LINKED ``.ini`` sets on one of this file's draws, as :meth:`IniParseData.roleFilesOf` carries it: a line of
+        :attr:`IniParseData.RoleFileRules.carriedRows` wherever it sits, or a register of
+        :attr:`IniParseData.RoleFileRules.registerRoles` set under a condition. On the mod's own character both files fire on
+        the draw; remapped, the linked file's section never does, so a fix that wants the line writes it itself
+            
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def condition(self) -> str:
+            """
+            :class:`str`: The condition the line sits under, as one ``.ini`` condition (:meth:`IfPredPart.getIfPredStr`), or empty
+            for none. It may read the linked file's own variables
+            """
+        @condition.setter
+        def condition(self, arg0: str) -> None:
+            ...
+        @property
+        def file(self) -> str:
+            """
+            :class:`str`: The file the value's resource names
+            """
+        @file.setter
+        def file(self, arg0: str) -> None:
+            ...
+        @property
+        def ini(self) -> str:
+            """
+            :class:`str`: The linked ``.ini`` the line is in
+            """
+        @ini.setter
+        def ini(self, arg0: str) -> None:
+            ...
+        @property
+        def key(self) -> str:
+            """
+            :class:`str`: The line's key, for a line of :attr:`IniParseData.RoleFileRules.carriedRows`; empty for a role's register
+            """
+        @key.setter
+        def key(self, arg0: str) -> None:
+            ...
+        @property
+        def obj(self) -> tuple[str, str]:
+            """
+            Tuple[:class:`str`, :class:`str`]: The mod object of this file the line is set on
+            """
+        @obj.setter
+        def obj(self, arg0: tuple[str, str]) -> None:
+            ...
+        @property
+        def role(self) -> str:
+            """
+            :class:`str`: The role the register binds, for a register of :attr:`IniParseData.RoleFileRules.registerRoles`; empty otherwise
+            """
+        @role.setter
+        def role(self, arg0: str) -> None:
+            ...
+        @property
+        def value(self) -> str:
+            """
+            :class:`str`: The line's value as written, eg. ``ref ResourceGlow``
+            """
+        @value.setter
+        def value(self, arg0: str) -> None:
+            ...
+    class Rejection:
+        """
+        
+        A file refused for a role -- see :meth:`IniParseData.rejections`
+            
+        """
+        @property
+        def file(self) -> str:
+            """
+            :class:`str`: The file
+            """
+        @property
+        def role(self) -> str:
+            """
+            :class:`str`: The role it was refused FOR
+            """
+        @property
+        def why(self) -> str:
+            """
+            :class:`str`: Why, as a sentence about the file
+            """
+    class ResourceData:
+        """
+        
+        The mod's resource data, as :meth:`IniParseData.resourceDataOf` reads it off collected rows: one value, held in the
+        variable :attr:`IniParseData.ResourceDataVar`, which :meth:`IniParseData.isUndrawn`, :meth:`IniParseData.drawRanges`,
+        :meth:`IniParseData.resourceFile` and the other getters of it read. Keys a getter matches regardless of case are kept
+        lowercased
+        
+        Each attribute is a copy: change one by assigning it whole
+            
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def drawParts(self) -> dict[tuple[str, str], set[int]]:
+            """
+            Dict[Tuple[:class:`str`, :class:`str`], Set[:class:`int`]]: The parts each mod object's draws sit in -- see :meth:`IniParseData.drawParts`
+            """
+        @drawParts.setter
+        def drawParts(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Set[typing.SupportsInt | typing.SupportsIndex]]) -> None:
+            ...
+        @property
+        def drawRanges(self) -> dict[tuple[str, str], list[tuple[int, int]]]:
+            """
+            Dict[Tuple[:class:`str`, :class:`str`], List[Tuple[:class:`int`, :class:`int`]]]: Each mod object's numbered draws -- see :meth:`IniParseData.drawRanges`
+            """
+        @drawRanges.setter
+        def drawRanges(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Sequence[tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]]]) -> None:
+            ...
+        @property
+        def lateBindings(self) -> dict[tuple[str, str], list[str]]:
+            """
+            Dict[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]: The texture registers each mod object binds only after it has drawn -- see :meth:`IniParseData.lateBindings`
+            """
+        @lateBindings.setter
+        def lateBindings(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Sequence[str]]) -> None:
+            ...
+        @property
+        def libraries(self) -> dict[tuple[str, str], set[str]]:
+            """
+            Dict[Tuple[:class:`str`, :class:`str`], Set[:class:`str`]]: The libraries each mod object names -- see :meth:`IniParseData.libraries`
+            """
+        @libraries.setter
+        def libraries(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Set[str]]) -> None:
+            ...
+        @property
+        def registerToggles(self) -> dict[str, ...]:
+            """
+            Dict[:class:`str`, :class:`IniParseData.TextureToggle`]: ``lowercased resource -> toggle`` -- see :meth:`IniParseData.registerToggleOf`
+            """
+        @registerToggles.setter
+        def registerToggles(self, arg0: collections.abc.Mapping[str, ...]) -> None:
+            ...
+        @property
+        def replacesTexturesByHash(self) -> bool:
+            """
+            :class:`bool`: Whether the mod replaces a game texture by hash -- see :meth:`IniParseData.replacesTexturesByHash`
+            """
+        @replacesTexturesByHash.setter
+        def replacesTexturesByHash(self, arg0: bool) -> None:
+            ...
+        @property
+        def resourceFiles(self) -> dict[str, str]:
+            """
+            Dict[:class:`str`, :class:`str`]: ``lowercased resource section -> filename`` -- see :meth:`IniParseData.resourceFiles`
+            """
+        @resourceFiles.setter
+        def resourceFiles(self, arg0: collections.abc.Mapping[str, str]) -> None:
+            ...
+        @property
+        def thisBound(self) -> set[str]:
+            """
+            Set[:class:`str`]: Every resource a ``this =`` binds, lowercased -- see :meth:`IniParseData.isThisBound`
+            """
+        @thisBound.setter
+        def thisBound(self, arg0: collections.abc.Set[str]) -> None:
+            ...
+        @property
+        def thisOverrides(self) -> dict[str, str]:
+            """
+            Dict[:class:`str`, :class:`str`]: ``lowercased hash -> resource``, each texture override's ``this =`` -- see :meth:`IniParseData.thisOverrideOf`
+            """
+        @thisOverrides.setter
+        def thisOverrides(self, arg0: collections.abc.Mapping[str, str]) -> None:
+            ...
+        @property
+        def thisToggles(self) -> dict[str, ...]:
+            """
+            Dict[:class:`str`, :class:`IniParseData.TextureToggle`]: ``lowercased resource -> toggle`` -- see :meth:`IniParseData.thisToggleOf`
+            """
+        @thisToggles.setter
+        def thisToggles(self, arg0: collections.abc.Mapping[str, ...]) -> None:
+            ...
+        @property
+        def toggledBindings(self) -> dict[tuple[str, str], set[str]]:
+            """
+            Dict[Tuple[:class:`str`, :class:`str`], Set[:class:`str`]]: The texture resources each mod object binds only under a toggle, lowercased -- see :meth:`IniParseData.toggledBindings`
+            """
+        @toggledBindings.setter
+        def toggledBindings(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Set[str]]) -> None:
+            ...
+        @property
+        def undrawn(self) -> set[tuple[str, str]]:
+            """
+            Set[Tuple[:class:`str`, :class:`str`]]: The mod objects the mod leaves undrawn -- see :meth:`IniParseData.isUndrawn`
+            """
+        @undrawn.setter
+        def undrawn(self, arg0: collections.abc.Set[tuple[str, str]]) -> None:
+            ...
+    class ResourceDataRules:
+        """
+        
+        What :meth:`IniParseData.resourceDataOf` reads, and the rules a game reads it by
+            
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def libraries(self) -> list[tuple[str, collections.abc.Callable[[str], bool]]]:
+            """
+            List[Tuple[:class:`str`, Callable[[:class:`str`], :class:`bool`]]]: The libraries to record (:meth:`IniParseData.libraries`),
+            each by whether a key or value names it
+            """
+        @libraries.setter
+        def libraries(self, arg0: collections.abc.Sequence[tuple[str, collections.abc.Callable[[str], bool]]]) -> None:
+            ...
+        @property
+        def log(self) -> collections.abc.Callable[[str], None]:
+            """
+            Optional[Callable[[:class:`str`], None]]: Where a draw range that cannot be read is reported, or ``None``
+            """
+        @log.setter
+        def log(self, arg0: collections.abc.Callable[[str], None]) -> None:
+            ...
+        @property
+        def noneUndrawnWhenAll(self) -> bool:
+            """
+            :class:`bool`: When EVERY object read looks hidden (draws nothing and skips the game's draw), record none of them as
+            undrawn: a mod the reading does not understand. **Default**: ``False``
+            """
+        @noneUndrawnWhenAll.setter
+        def noneUndrawnWhenAll(self, arg0: bool) -> None:
+            ...
+        @property
+        def notToggles(self) -> list[str]:
+            """
+            List[:class:`str`]: The conditions that do not make a toggle, lowercased and without spaces -- eg. a condition every
+            section of a game's mods is wrapped in. **Default**: none
+            """
+        @notToggles.setter
+        def notToggles(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def resources(self) -> str:
+            """
+            :class:`str`: The collect whose rows name each bound resource's ``filename`` -- see :attr:`IniParseRows.Resources` -- or
+            empty for none
+            """
+        @resources.setter
+        def resources(self, arg0: str) -> None:
+            ...
+        @property
+        def roots(self) -> list[tuple[tuple[str, str], list[str]]]:
+            """
+            List[Tuple[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]]: The objects to read, each with its root `sections`_ in
+            the order they are written
+            """
+        @roots.setter
+        def roots(self, arg0: collections.abc.Sequence[tuple[tuple[str, str], collections.abc.Sequence[str]]]) -> None:
+            ...
+        @property
+        def rows(self) -> str:
+            """
+            :class:`str`: The collect whose rows it reads: every key each object's `sections`_ reach -- see :attr:`IniParseRows.Objs`
+            """
+        @rows.setter
+        def rows(self, arg0: str) -> None:
+            ...
+        @property
+        def runDraws(self) -> collections.abc.Callable[[str], bool]:
+            """
+            Optional[Callable[[:class:`str`], :class:`bool`]]: Whether a ``run =`` of a `section`_ counts as a draw -- eg. one of a
+            library this file does not hold. **Default**: none does
+            """
+        @runDraws.setter
+        def runDraws(self, arg0: collections.abc.Callable[[str], bool]) -> None:
+            ...
+        @property
+        def sections(self) -> str:
+            """
+            :class:`str`: The collect whose rows hold every key of every `section`_ -- see :attr:`IniParseRows.Sections` -- for
+            :meth:`IniParseData.thisOverrideOf` and :meth:`IniParseData.isThisBound`, or empty for none
+            """
+        @sections.setter
+        def sections(self, arg0: str) -> None:
+            ...
+        @property
+        def texRegPrefix(self) -> str:
+            """
+            :class:`str`: The register family a mod binds its textures with. **Default**: ``"ps-t"``
+            """
+        @texRegPrefix.setter
+        def texRegPrefix(self, arg0: str) -> None:
+            ...
+        @property
+        def textureRoots(self) -> list[tuple[tuple[str, str], list[str]]]:
+            """
+            List[Tuple[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]]: The texture objects whose `sections`_ may choose
+            among the mod's textures, each with its root `sections`_: a ``this =`` toggle is read in these, and a register toggle
+            in these and in :attr:`roots`
+            """
+        @textureRoots.setter
+        def textureRoots(self, arg0: collections.abc.Sequence[tuple[tuple[str, str], collections.abc.Sequence[str]]]) -> None:
+            ...
+        @property
+        def toggles(self) -> str:
+            """
+            :class:`str`: The collect whose rows hold each texture override's ``this =`` and texture register lines, with the
+            conditions they sit under, for :meth:`IniParseData.thisToggleOf` and :meth:`IniParseData.registerToggleOf` -- or
+            empty for none
+            """
+        @toggles.setter
+        def toggles(self, arg0: str) -> None:
+            ...
+        @property
+        def togglesIn(self) -> collections.abc.Callable[[str], bool]:
+            """
+            Optional[Callable[[:class:`str`], :class:`bool`]]: Which `sections`_ may hold a toggle. **Default**: ``None``, every
+            `section`_ named ``TextureOverride...``
+            """
+        @togglesIn.setter
+        def togglesIn(self, arg0: collections.abc.Callable[[str], bool]) -> None:
+            ...
+    class ResourceRole:
+        """
+        
+        One role the parser chose a file for, on one mod object -- see :meth:`IniParseData.rolesOfResource`
+            
+        """
+        @property
+        def modObj(self) -> tuple[str, str]:
+            """
+            Tuple[:class:`str`, :class:`str`]: The mod object it was chosen for
+            """
+        @property
+        def role(self) -> str:
+            """
+            :class:`str`: The role
+            """
+    class RoleFile:
+        """
+        
+        The file a mod object takes for a role -- see :meth:`IniParseData.roleFile`
+        
+        Parameters
+        ----------
+        file: :class:`str`
+            The file
+        
+        how: :class:`str`
+            How it was found, for the log
+        
+        tiedFile: :class:`str`
+            Another file ranked EQUALLY good for the role, or empty: only a measurement can say which is right,
+            so a fixer should say so
+        
+        tiedHow: :class:`str`
+            How :attr:`tiedFile` was found
+            
+        """
+        def __init__(self, file: str, how: str = '', tiedFile: str = '', tiedHow: str = '') -> None:
+            ...
+        @property
+        def file(self) -> str:
+            """
+            :class:`str`: The file
+            """
+        @file.setter
+        def file(self, arg0: str) -> None:
+            ...
+        @property
+        def how(self) -> str:
+            """
+            :class:`str`: How it was found, for the log
+            """
+        @how.setter
+        def how(self, arg0: str) -> None:
+            ...
+        @property
+        def tiedFile(self) -> str:
+            """
+            :class:`str`: Another file ranked equally good, or empty
+            """
+        @tiedFile.setter
+        def tiedFile(self, arg0: str) -> None:
+            ...
+        @property
+        def tiedHow(self) -> str:
+            """
+            :class:`str`: How :attr:`tiedFile` was found
+            """
+        @tiedHow.setter
+        def tiedHow(self, arg0: str) -> None:
+            ...
+        @property
+        def variants(self) -> list[str]:
+            """
+            List[:class:`str`]: The files of the toggle :attr:`file` is a variant of, in the order the toggle names them
+            (:attr:`file` among them), or empty when it is no toggle's. Each plays the same role on the same object
+            """
+        @variants.setter
+        def variants(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+    class RoleFileData:
+        """
+        
+        Which file each mod object takes for each texture role, as :meth:`IniParseData.roleFilesOf` chooses it: one value, held
+        in the variable :attr:`IniParseData.RoleFilesVar`, which :meth:`IniParseData.textureRoles`,
+        :meth:`IniParseData.roleCandidates`, :meth:`IniParseData.roleFile`, :meth:`IniParseData.rejections` and the other
+        getters of it read
+        
+        Each attribute is a copy: change one by assigning it whole
+            
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def candidates(self) -> dict[str, list[tuple[str, str]]]:
+            """
+            Dict[:class:`str`, List[Tuple[:class:`str`, :class:`str`]]]: ``role -> (file, how)`` -- see :meth:`IniParseData.roleCandidates`
+            """
+        @candidates.setter
+        def candidates(self, arg0: collections.abc.Mapping[str, collections.abc.Sequence[tuple[str, str]]]) -> None:
+            ...
+        @property
+        def carried(self) -> list[IniParseData.LinkedLine]:
+            """
+            List[:class:`IniParseData.LinkedLine`]: What the linked ``.ini`` files set on this file's draws, in the order read --
+            see :meth:`IniParseData.linkedLines`
+            """
+        @carried.setter
+        def carried(self, arg0: collections.abc.Sequence[IniParseData.LinkedLine]) -> None:
+            ...
+        @property
+        def fileResources(self) -> dict[str, str]:
+            """
+            Dict[:class:`str`, :class:`str`]: ``file -> the resource the mod uses for it`` -- see :meth:`IniParseData.resourceOfFile`
+            """
+        @fileResources.setter
+        def fileResources(self, arg0: collections.abc.Mapping[str, str]) -> None:
+            ...
+        @property
+        def registerToggles(self) -> dict[str, ...]:
+            """
+            Dict[:class:`str`, :class:`IniParseData.TextureToggle`]: ``lowercased resource -> toggle``: the register toggles found
+            only through ``run =``, which :meth:`IniParseData.registerToggleOf` reads after :attr:`ResourceData.registerToggles`
+            """
+        @registerToggles.setter
+        def registerToggles(self, arg0: collections.abc.Mapping[str, ...]) -> None:
+            ...
+        @property
+        def rejections(self) -> list[...]:
+            """
+            List[:class:`IniParseData.Rejection`]: Every file refused for a role, in the order refused -- see :meth:`IniParseData.rejections`
+            """
+        @rejections.setter
+        def rejections(self, arg0: collections.abc.Sequence[...]) -> None:
+            ...
+        @property
+        def roleFiles(self) -> dict[tuple[str, tuple[str, str]], ...]:
+            """
+            Dict[Tuple[:class:`str`, Tuple[:class:`str`, :class:`str`]], :class:`IniParseData.RoleFile`]: ``(role, mod object) -> the file it takes`` -- see :meth:`IniParseData.roleFile`
+            """
+        @roleFiles.setter
+        def roleFiles(self, arg0: collections.abc.Mapping[tuple[str, tuple[str, str]], ...]) -> None:
+            ...
+        @property
+        def roles(self) -> FixRaidenBoss2.core.TextureRoles | None:
+            """
+            Optional[:class:`TextureRoles`]: What role each texture plays, or ``None`` for none recorded -- see :meth:`IniParseData.textureRoles`
+            """
+        @roles.setter
+        def roles(self, arg0: FixRaidenBoss2.core.TextureRoles | None) -> None:
+            ...
+        @property
+        def textureResources(self) -> dict[str, str]:
+            """
+            Dict[:class:`str`, :class:`str`]: ``lowercased resource -> the texture file it names`` -- see :meth:`IniParseData.rolesOfResource`
+            """
+        @textureResources.setter
+        def textureResources(self, arg0: collections.abc.Mapping[str, str]) -> None:
+            ...
+    class RoleFileRules:
+        """
+        
+        How :meth:`IniParseData.roleFilesOf` reads which file each mod object takes for each role
+            
+        """
+        class Linked:
+            """
+            
+            Another .ini of the mod, linked to this one, whose parse is read too -- see :attr:`IniParseData.RoleFileRules.linked`
+                
+            """
+            def __init__(self, data: IniParseData, folder: str, name: str = '', path: str = '') -> None:
+                ...
+            @property
+            def folder(self) -> str:
+                """
+                :class:`str`: Its folder, which its resources' files are relative to
+                """
+            @folder.setter
+            def folder(self, arg0: str) -> None:
+                ...
+            @property
+            def name(self) -> str:
+                """
+                :class:`str`: Its file name, for the log
+                """
+            @name.setter
+            def name(self, arg0: str) -> None:
+                ...
+            @property
+            def path(self) -> str:
+                """
+                :class:`str`: Its path -- :attr:`IniParseData.LinkedLine.ini` of a line read from it
+                """
+            @path.setter
+            def path(self, arg0: str) -> None:
+                ...
+        def __init__(self) -> None:
+            ...
+        @property
+        def carriedRows(self) -> str:
+            """
+            :class:`str`: The collect, with conditions, of the rows a LINKED file sets on an object's draw that
+            :meth:`IniParseData.roleFilesOf` carries as they are (:attr:`IniParseData.RoleFileData.carried`) -- eg. RabbitFX's glow
+            map. Empty for none
+            """
+        @carriedRows.setter
+        def carriedRows(self, arg0: str) -> None:
+            ...
+        @property
+        def declared(self) -> str:
+            """
+            :class:`str`: The collect of every `section`_'s declaration (:attr:`IniParseRows.Declared`), whose ``filename`` names a resource's file
+            """
+        @declared.setter
+        def declared(self, arg0: str) -> None:
+            ...
+        @property
+        def fixSection(self) -> collections.abc.Callable[[str], bool]:
+            """
+            Optional[Callable[[:class:`str`], :class:`bool`]]: Whether a `section`_ was written by a previous fix, so what it binds is not the mod's use
+            """
+        @fixSection.setter
+        def fixSection(self, arg0: collections.abc.Callable[[str], bool]) -> None:
+            ...
+        @property
+        def folder(self) -> str:
+            """
+            :class:`str`: The .ini's folder, which its resources' files are relative to
+            """
+        @folder.setter
+        def folder(self, arg0: str) -> None:
+            ...
+        @property
+        def hashAge(self) -> collections.abc.Callable[[str], int]:
+            """
+            Optional[Callable[[:class:`str`], :class:`int`]]: How old a hash of the character is, lower being newer -- when the mod declares
+            a role by two different hashes, the newest is the one the game binds now. ``None``: every hash is as new as any other
+            """
+        @hashAge.setter
+        def hashAge(self, arg0: collections.abc.Callable[[str], int]) -> None:
+            ...
+        @property
+        def identify(self) -> collections.abc.Callable[[str], str | None]:
+            """
+            Optional[Callable[[:class:`str`], Optional[:class:`str`]]]: Which game texture a file IS, by its pixels, or ``None`` -- asked only
+            of a ``.dds`` no hash and no register places. ``None``: no file is identified that way
+            """
+        @identify.setter
+        def identify(self, arg0: collections.abc.Callable[[str], str | None]) -> None:
+            ...
+        @property
+        def iniPath(self) -> str:
+            """
+            :class:`str`: The .ini's path, which :meth:`IniParseData.textureRoles` files its resources under
+            """
+        @iniPath.setter
+        def iniPath(self, arg0: str) -> None:
+            ...
+        @property
+        def isFlat(self) -> collections.abc.Callable[[str], bool]:
+            """
+            Optional[Callable[[:class:`str`], :class:`bool`]]: Whether a file is flat -- see :attr:`regionRoles`. ``None``: its channel 0 is constant
+            """
+        @isFlat.setter
+        def isFlat(self, arg0: collections.abc.Callable[[str], bool]) -> None:
+            ...
+        @property
+        def linked(self) -> list[IniParseData.RoleFileRules.Linked]:
+            """
+            List[:class:`IniParseData.RoleFileRules.Linked`]: The other .ini files of the mod linked to this one -- see :meth:`IniFile.linkedInis`
+            """
+        @linked.setter
+        def linked(self, arg0: collections.abc.Sequence[IniParseData.RoleFileRules.Linked]) -> None:
+            ...
+        @property
+        def log(self) -> collections.abc.Callable[[str], None]:
+            """
+            Optional[Callable[[:class:`str`], None]]: Where what was found is reported, or ``None``
+            """
+        @log.setter
+        def log(self, arg0: collections.abc.Callable[[str], None]) -> None:
+            ...
+        @property
+        def notToggles(self) -> list[str]:
+            """
+            List[:class:`str`]: A condition that is not a toggle, lowercased with no spaces -- see :attr:`ResourceDataRules.notToggles`
+            """
+        @notToggles.setter
+        def notToggles(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+        @property
+        def objRows(self) -> str:
+            """
+            :class:`str`: The collect of every key of each object's graph, whose OWN `sections`_ say what the object binds
+            """
+        @objRows.setter
+        def objRows(self, arg0: str) -> None:
+            ...
+        @property
+        def objs(self) -> list[tuple[tuple[str, str], list[str]]]:
+            """
+            List[Tuple[Tuple[:class:`str`, :class:`str`], List[:class:`str`]]]: The objects a file is chosen for, each with its root `sections`_
+            """
+        @objs.setter
+        def objs(self, arg0: collections.abc.Sequence[tuple[tuple[str, str], collections.abc.Sequence[str]]]) -> None:
+            ...
+        @property
+        def overrides(self) -> str:
+            """
+            :class:`str`: The collect of each texture override's ``hash``, ``this`` and ``match_priority``
+            """
+        @overrides.setter
+        def overrides(self, arg0: str) -> None:
+            ...
+        @property
+        def regionRoles(self) -> set[str]:
+            """
+            Set[:class:`str`]: The roles whose texture marks regions, refused when flat or bound as a second role of one object
+            """
+        @regionRoles.setter
+        def regionRoles(self, arg0: collections.abc.Set[str]) -> None:
+            ...
+        @property
+        def registerRoles(self) -> dict[tuple[str, str], dict[str, str]]:
+            """
+            Dict[Tuple[:class:`str`, :class:`str`], Dict[:class:`str`, :class:`str`]]: Which role each register an object binds plays,
+            as ``object -> {register -> role}``
+            """
+        @registerRoles.setter
+        def registerRoles(self, arg0: collections.abc.Mapping[tuple[str, str], collections.abc.Mapping[str, str]]) -> None:
+            ...
+        @property
+        def roleOfHash(self) -> collections.abc.Callable[[str], str | None]:
+            """
+            Optional[Callable[[:class:`str`], Optional[:class:`str`]]]: The role a game texture hash of the character plays, or ``None``
+            """
+        @roleOfHash.setter
+        def roleOfHash(self, arg0: collections.abc.Callable[[str], str | None]) -> None:
+            ...
+        @property
+        def roleRows(self) -> str:
+            """
+            :class:`str`: The collect, with conditions, of the rows that STATE a role: a ``this`` in a role's texture graph (mod object
+            ``(IniGraphModObjKeywords.Texture, <role>)``), and a register of :attr:`registerRoles` in an object's graph, through ``run =``
+            """
+        @roleRows.setter
+        def roleRows(self, arg0: str) -> None:
+            ...
+        @property
+        def sections(self) -> str:
+            """
+            :class:`str`: The collect of every key of every `section`_ (:attr:`IniParseRows.Sections`), which orders the `sections`_ as written
+            """
+        @sections.setter
+        def sections(self, arg0: str) -> None:
+            ...
+    class TextureToggle:
+        """
+        
+        A toggle that chooses among several of the mod's texture resources
+        
+        Parameters
+        ----------
+        section: :class:`str`
+            The `section`_ that chooses (for a register toggle, ``<section> <register>``)
+        
+        variants: List[:class:`str`]
+            Every resource it chooses among, in the order the `section`_ names them
+        
+        single: :class:`bool`
+            Whether it binds ONE resource under a real condition -- off, the original draws with the game's own
+            texture
+        
+        graph: Tuple[:class:`str`, :class:`str`]
+            The parser's graph holding the `section`_, as ``(component, mod object)`` -- see
+            :attr:`IniGraphModObjKeywords.Texture`. Empty for a register toggle
+            
+        """
+        def __init__(self, section: str, variants: collections.abc.Sequence[str], single: bool = False, graph: tuple[str, str] = ('', '')) -> None:
+            ...
+        @property
+        def graph(self) -> tuple[str, str]:
+            """
+            Tuple[:class:`str`, :class:`str`]: The parser's graph holding the section
+            """
+        @graph.setter
+        def graph(self, arg0: tuple[str, str]) -> None:
+            ...
+        @property
+        def section(self) -> str:
+            """
+            :class:`str`: The section that chooses
+            """
+        @section.setter
+        def section(self, arg0: str) -> None:
+            ...
+        @property
+        def single(self) -> bool:
+            """
+            :class:`bool`: Whether it binds one resource under a real condition
+            """
+        @single.setter
+        def single(self, arg0: bool) -> None:
+            ...
+        @property
+        def variants(self) -> list[str]:
+            """
+            List[:class:`str`]: Every resource it chooses among
+            """
+        @variants.setter
+        def variants(self, arg0: collections.abc.Sequence[str]) -> None:
+            ...
+    BlendVersion: typing.ClassVar[str] = 'BlendVersion'
+    ResourceDataVar: typing.ClassVar[str] = 'ResourceData'
+    RoleFilesVar: typing.ClassVar[str] = 'RoleFiles'
+    @staticmethod
+    def drawRangeOf(value: str, zeroBase: bool = False) -> tuple[int, int] | None:
+        """
+        The (count, first) of a ``drawindexed = <count>, <first>, <base>[, ...]`` value, every field a whole number
+        (:meth:`ListValue.numbers`) -- or ``None`` for ``auto``, a field that is not a number, or a negative count or first
+        
+        Parameters
+        ----------
+        value: :class:`str`
+            The value
+        
+        zeroBase: :class:`bool`
+            Whether only a value of exactly those three fields with a base of 0 is a range :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``False``
+        
+        Returns
+        -------
+        Optional[Tuple[:class:`int`, :class:`int`]]
+            The range, or ``None``
+        """
+    @staticmethod
+    def resourceDataOf(rules: ..., rows: GraphEditVariables, start: FixRaidenBoss2.core.IniParseData.ResourceData | None = None) -> IniParseData.ResourceData:
+        """
+        Reads the mod's resource data off collected rows: each resource's file (:meth:`resourceFiles`), and for each
+        object its numbered draws (:meth:`drawRanges`) and the parts they sit in (:meth:`drawParts`), the texture registers it
+        binds only after it has drawn (:meth:`lateBindings`, unless :meth:`replacesTexturesByHash`), the libraries it names
+        (:meth:`libraries`), and whether it is hidden -- its `sections`_ draw nothing and skip the game's draw
+        (:meth:`isUndrawn`). Only the rows in an object's own root `sections`_ count, except that a draw or a ``run =``
+        anywhere it reaches counts as drawing
+        
+        Given :attr:`ResourceDataRules.toggles`, also the toggles that choose among the mod's textures:
+        
+        * **a ``this =`` toggle** (:meth:`thisToggleOf`): a texture override binding several resources on its branches, or
+          ONE under a condition that is not in :attr:`ResourceDataRules.notToggles` (off, the original draws with the game's
+          texture). When two `sections`_ bind one resource, the one that declares more of its own variants as `sections`_
+          keeps it
+        * **a register toggle** (:meth:`registerToggleOf`): a texture override binding one texture register to several
+          resources on its branches, per `section`_ and register
+        
+        Parameters
+        ----------
+        rules: :class:`IniParseData.ResourceDataRules`
+            What to read, and how
+        
+        rows: :class:`GraphEditVariables`
+            The variables it reads: the rows of each collect 'rules' names, by its name (see :meth:`variables`)
+        
+        start: Optional[:class:`IniParseData.ResourceData`]
+            What it adds to -- eg. :attr:`ResourceData.replacesTexturesByHash`, which decides :meth:`lateBindings`.
+            ``None`` starts from nothing :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        Returns
+        -------
+        :class:`IniParseData.ResourceData`
+            The resource data, which the getters read from the variable :attr:`ResourceDataVar`
+        """
+    @staticmethod
+    def resourceFilesOf(rows: collections.abc.Sequence[GraphCollect.Row]) -> dict[str, str]:
+        """
+        The resource files that rows of ``filename`` keys name (the rows of :attr:`IniParseRows.Resources`), as
+        :meth:`resourceFiles` holds them: each `section`_'s first, its value stripped
+        
+        Parameters
+        ----------
+        rows: List[:class:`GraphCollect.Row`]
+            The rows
+        
+        Returns
+        -------
+        Dict[:class:`str`, :class:`str`]
+            lowercased `section`_ name -> its ``filename =``
+        """
+    @staticmethod
+    def roleFilesOf(rules: ..., rows: GraphEditVariables) -> IniParseData.RoleFileData:
+        """
+        Reads which file each mod object takes for each texture role: :meth:`textureRoles`, :meth:`roleCandidates`,
+        :meth:`rejections`, :meth:`roleFile`, and each texture resource's file (:meth:`rolesOfResource`, :meth:`resourceOfFile`)
+        
+        A file is a candidate for a role when the .ini states it: a texture override's own ``hash =`` names a game texture of the
+        role, an object's `section`_ binds it at a register of the role, a linked .ini recolours that texture or binds it on the
+        same draw, or -- for a ``.dds`` nothing states -- its pixels are the game texture's (:attr:`RoleFileRules.identify`). A
+        file the folder does not hold, or one a previous fix wrote (``RemapDL`` / ``RemapTex``), is none. A flat file, or one an
+        object binds for a second role too, is refused for a region role (:attr:`RoleFileRules.regionRoles`)
+        
+        Each object then takes, in this order:
+        
+        #. a file not declared by its hash as ANOTHER role
+        #. the file bound only on this object, then on it and others, then on none, then only on others
+        #. a file declared by its hash, then one bound at a register, then one known by its pixels
+        #. of two hashes of one role, the newest (:attr:`RoleFileRules.hashAge`)
+        #. of two `sections`_ of one hash, the one 3DMigoto applies last: the higher ``match_priority``, then the `section`_
+           name later in order
+        #. the file whose resource is declared first -- reported as a tie (:attr:`RoleFile.tiedFile`)
+        
+        The variants of one toggle are not ranked against each other: the toggle's first-named variant among the candidates is
+        chosen, and all of them recorded (:attr:`RoleFile.variants`). A toggle is a ``this =`` or register toggle
+        (:meth:`thisToggleOf`, :meth:`registerToggleOf`), or one register an object's graph -- through ``run =``, or in a linked
+        .ini -- binds to several resources under conditions
+        
+        Parameters
+        ----------
+        rules: :class:`IniParseData.RoleFileRules`
+            What to read, and how
+        
+        rows: :class:`GraphEditVariables`
+            The variables it reads: the rows of each collect 'rules' names, by its name, and the
+            :class:`IniParseData.ResourceData` under :attr:`ResourceDataVar` (its toggles and resource files)
+        
+        Returns
+        -------
+        :class:`IniParseData.RoleFileData`
+            What it chose, which the getters read from the variable :attr:`RoleFilesVar`
+        """
+    def __init__(self) -> None:
+        ...
+    def addDrawPart(self, modObj: tuple[str, str], part: typing.SupportsInt | typing.SupportsIndex) -> None:
+        """
+        Records one of :meth:`drawParts`
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        part: :class:`int`
+            The part
+        """
+    def addDrawRange(self, modObj: tuple[str, str], range: tuple[typing.SupportsInt | typing.SupportsIndex, typing.SupportsInt | typing.SupportsIndex]) -> None:
+        """
+        Records one of :meth:`drawRanges`
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        range: Tuple[:class:`int`, :class:`int`]
+            The draw's ``(index count, first index)``
+        """
+    def addLibrary(self, modObj: tuple[str, str], library: str) -> None:
+        """
+        Records one of :meth:`libraries`
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        library: :class:`str`
+            The library's name
+        """
+    def addThisBound(self, resource: str) -> None:
+        """
+        Records that a `section`_ binds 'resource' with ``this =`` -- see :meth:`isThisBound`
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource, in any case
+        """
+    def addUndrawn(self, modObj: tuple[str, str]) -> None:
+        """
+        Records that the mod leaves ``modObj`` undrawn
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        """
+    def blendVersion(self) -> str | None:
+        """
+        The game version whose skeleton numbering the mod's blend gives its bone ids in, when the parser could tell
+        from the mod's geometry -- a mod's hashes may name one version while its bone ids are another's: the string the
+        variable :attr:`BlendVersion` holds. ``None`` when the parser did not ask or could not tell
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The version
+        """
+    def buffersBoundBy(self, sections: str, section: str) -> list[str]:
+        """
+        The mesh buffer registers a `section`_ binds -- ``ib`` and ``vb<n>``, lowercased, each once, as written. A line that
+        binds a RESOURCE to one of them (``ResourceBypassVB0 = ref vb0``) binds no register and is not one
+        
+        Parameters
+        ----------
+        sections: :class:`str`
+            The collect of every key of every `section`_ (:attr:`IniParseRows.Sections`)
+        
+        section: :class:`str`
+            The `section`_
+        
+        Returns
+        -------
+        List[:class:`str`]
+            The registers
+        """
+    def clear(self) -> None:
+        """
+        Resets everything to the defaults
+        """
+    def clearUndrawn(self) -> None:
+        """
+        Forgets every mod object :meth:`addUndrawn` recorded
+        """
+    def collected(self, name: str) -> list[GraphCollect.Row]:
+        """
+        The rows of the :class:`GraphCollect` filing into 'name' in a parser's or a fixer's list, in the order
+        it collected them. Empty for a name nothing filed
+        
+        .. warning::
+            The rows describe the graphs as they were when the collect ran (see :class:`GraphCollect`). A collect among
+            deferred :attr:`MigotoParser.commandEdits` runs on the FIRST ask of this data, so that first ask has to come
+            before any edit to the graphs it reads. Asked first after an edit, the rows are read from the edited graphs
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The collect's :attr:`GraphCollect.into`
+        
+        Returns
+        -------
+        List[:class:`GraphCollect.Row`]
+            The rows
+        """
+    def collectedSections(self, name: str) -> list[str]:
+        """
+        The `sections`_ the :class:`GraphCollect` filing into 'name' has rows in, in the order they are written in the .ini file
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The collect's :attr:`GraphCollect.into`
+        
+        Returns
+        -------
+        List[:class:`str`]
+            The sections
+        """
+    def defer(self, fill: typing.Any) -> None:
+        """
+        Fills the texture data -- :meth:`textureRoles`, :meth:`roleCandidates`, :meth:`roleFile`,
+        :meth:`rejections` -- on the first ask of any of them, rather than now. Sorting a mod's textures may
+        open every one of them, and a parser is built for every .ini a run classifies, most of which no fixer
+        asks about
+        
+        Parameters
+        ----------
+        fill: Optional[Callable[[:class:`IniParseData`], None]]
+            What fills them, or ``None`` for nothing
+        """
+    def drawParts(self, modObj: tuple[str, str]) -> set[int]:
+        """
+        Which parts of the mod object's `sections`_ hold a ``drawindexed``, counted from 1 over every part of a
+        `section`_ (an ``if`` line is a part too). Draws all in one part are draws under one condition
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        Returns
+        -------
+        Set[:class:`int`]
+            The parts
+        """
+    def drawRanges(self, modObj: tuple[str, str]) -> list[tuple[int, int]]:
+        """
+        The draws the mod's own `sections`_ of a mod object make with numbers, in the order they are written -- not
+        ``drawindexed = auto``, which draws the whole of whatever is bound
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        Returns
+        -------
+        List[Tuple[:class:`int`, :class:`int`]]
+            Each draw's ``(index count, first index)``
+        """
+    def firstCollected(self, name: str, section: str, key: str) -> FixRaidenBoss2.core.GraphCollect.Row | None:
+        """
+        The first row of the :class:`GraphCollect` filing into 'name' that holds 'key' in 'section' itself -- not in a section it
+        ``run =``\\s -- in the order the collect found them. 'section' is matched regardless of case, as 3DMigoto matches a
+        section's name; 'key' exactly
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The collect's :attr:`GraphCollect.into`
+        
+        section: :class:`str`
+            The `section`_
+        
+        key: :class:`str`
+            The key
+        
+        Returns
+        -------
+        Optional[:class:`GraphCollect.Row`]
+            The row, or ``None`` when there is none
+        """
+    def hasRemappableContent(self) -> bool:
+        """
+        Whether the .ini file carries anything to remap. ``False`` for a file that only WATCHES the character
+        -- eg. a help overlay whose one section matches the position hash to know she is on screen, which
+        remapped like a mod would draw a second copy of her :raw-html:`<br />` :raw-html:`<br />`
+        
+        **Default**: ``True``
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether there is anything to remap
+        """
+    def isThisBound(self, resource: str) -> bool:
+        """
+        Whether any `section`_ binds 'resource' with ``this =``
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource, in any case
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether it is
+        """
+    def isUndrawn(self, modObj: tuple[str, str]) -> bool:
+        """
+        Whether the mod leaves a mod object UNDRAWN -- on its own character the game never draws it, so a fix
+        must not draw a download of it over the mod's own buffers
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether it is undrawn
+        """
+    def lateBindings(self, modObj: tuple[str, str]) -> list[str]:
+        """
+        The texture registers a mod object's `sections`_ bind only AFTER they have drawn, in the order first bound.
+        A draw before them renders with whatever the game had bound
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        Returns
+        -------
+        List[:class:`str`]
+            The registers
+        """
+    def libraries(self, modObj: tuple[str, str]) -> set[str]:
+        """
+        The external libraries a mod object's `sections`_ name on any of their lines (eg. ``RabbitFX``), by the
+        name the parser gives each
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        Returns
+        -------
+        Set[:class:`str`]
+            The libraries
+        """
+    def linkedLines(self) -> list[IniParseData.LinkedLine]:
+        """
+        What the linked ``.ini`` files set on this file's draws -- see :class:`IniParseData.LinkedLine`
+        
+        Returns
+        -------
+        List[:class:`IniParseData.LinkedLine`]
+            The lines, in the order read
+        """
+    def refusedRoleOf(self, resource: str) -> str | None:
+        """
+        The role the parser REFUSED the resource's file for (the first of :meth:`rejections`), or ``None``
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource `section`_, in any case
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The role
+        """
+    def registerToggleOf(self, resource: str) -> ...:
+        """
+        The register toggle that chooses a resource, or ``None`` -- one `section`_ binding one register to several
+        resources on its branches
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource, lowercased
+        
+        Returns
+        -------
+        Optional[:class:`IniParseData.TextureToggle`]
+            The toggle
+        """
+    def reject(self, file: str, role: str, why: str) -> None:
+        """
+        Records that ``file`` was refused for ``role``
+        
+        Parameters
+        ----------
+        file: :class:`str`
+            The file
+        
+        role: :class:`str`
+            The role it was refused FOR -- it may still serve another
+        
+        why: :class:`str`
+            Why, as a sentence about the file, eg. ``is a flat hairMask, which marks no regions``
+        """
+    def rejections(self) -> list[...]:
+        """
+        Every file refused for a role, in the order they were refused
+        
+        Returns
+        -------
+        List[:class:`IniParseData.Rejection`]
+            The refusals
+        """
+    def replacesTexturesByHash(self) -> bool:
+        """
+        Whether the mod replaces a game texture BY HASH anywhere -- a texture override with a ``hash`` and a
+        ``this =`` -- so its art reaches every draw that binds that texture, whatever the draw's own `section`_ binds
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether it does
+        """
+    def resourceFile(self, section: str) -> str | None:
+        """
+        The ``filename =`` of one of the mod's resource `sections`_, found without regard to the case of its name,
+        or ``None``. The value is the .ini's own (a Windows path, relative to the .ini)
+        
+        Parameters
+        ----------
+        section: :class:`str`
+            The resource `section`_
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The file
+        """
+    def resourceFiles(self) -> dict[str, str]:
+        """
+        Every resource `section`_ of the mod that names a file
+        
+        Returns
+        -------
+        Dict[:class:`str`, :class:`str`]
+            lowercased `section`_ name -> its ``filename =``
+        """
+    def resourceOfFile(self, file: str) -> str | None:
+        """
+        The resource `section`_ that names ``file`` as the mod USES it, or ``None`` -- one file may be declared by several
+        resources, and the one a section of the mod binds is the one that reaches the draws. Recorded by the parser with
+        :meth:`setFileResource`
+        
+        Parameters
+        ----------
+        file: :class:`str`
+            The file, as :meth:`roleFile` names it
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The resource `section`_
+        """
+    def roleCandidates(self, role: str) -> list[tuple[str, str]]:
+        """
+        The files left for a role once the ones that cannot serve it are refused, in the order they were found
+        
+        Parameters
+        ----------
+        role: :class:`str`
+            The role
+        
+        Returns
+        -------
+        List[Tuple[:class:`str`, :class:`str`]]
+            ``(file, how it was found)`` for each; empty when nothing serves the role
+        """
+    def roleFile(self, role: str, modObj: tuple[str, str]) -> ...:
+        """
+        The file a mod object takes for a role, or ``None`` when no file of the mod serves the role. The choice
+        among :meth:`roleCandidates` is per mod object, since a file a mod binds on one object is the better
+        answer for that object
+        
+        Parameters
+        ----------
+        role: :class:`str`
+            The role
+        
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        Returns
+        -------
+        Optional[:class:`IniParseData.RoleFile`]
+            The file it takes
+        """
+    def roleOfResource(self, resource: str, own: tuple[str, str], accepts: collections.abc.Callable[[...], bool]) -> str | None:
+        """
+        The one role a texture line binding 'resource' is for: among :meth:`rolesOfResource`, the role 'accepts' takes on
+        'own' (the last, in that order), else the first it takes on another mod object -- else the role the parser REFUSED
+        the file for (:meth:`refusedRoleOf`), since a file chosen for nothing may have been refused precisely for this one
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource `section`_, in any case
+        
+        own: Tuple[:class:`str`, :class:`str`]
+            The mod object whose role wins, eg. the component the line belongs to
+        
+        accepts: Callable[[:class:`IniParseData.ResourceRole`], :class:`bool`]
+            Which ``(role, mod object)`` pairs count, eg. the roles a fix binds on the components it draws
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The role
+        """
+    def rolesOfResource(self, resource: str) -> list[...]:
+        """
+        What a texture line binding ``resource`` binds: every ``(role, mod object)`` the parser chose the resource's
+        file for (:meth:`roleFile`), by role and then by mod object. Empty for a resource naming no texture, or one
+        chosen for nothing
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource `section`_, in any case
+        
+        Returns
+        -------
+        List[:class:`IniParseData.ResourceRole`]
+            The roles
+        """
+    def sectionRows(self, name: str, section: str) -> list[GraphCollect.Row]:
+        """
+        The rows of the :class:`GraphCollect` filing into 'name' in 'section', in the order they are written: each line once however
+        many graphs reached it, and a key's rows among the section's others rather than grouped by key as a collect files
+        them. Empty for a section with none
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The collect's :attr:`GraphCollect.into`
+        
+        section: :class:`str`
+            The `section`_, as the file names it
+        
+        Returns
+        -------
+        List[:class:`GraphCollect.Row`]
+            The rows
+        """
+    def setCollected(self, name: str, rows: collections.abc.Sequence[GraphCollect.Row]) -> None:
+        """
+        Files 'rows' under 'name', replacing what was filed there -- see :meth:`collected`
+        
+        Parameters
+        ----------
+        name: :class:`str`
+            The name
+        
+        rows: List[:class:`GraphCollect.Row`]
+            The rows
+        """
+    def setFileResource(self, file: str, resource: str) -> None:
+        """
+        Records that the mod uses the resource `section`_ ``resource`` for ``file`` -- see :meth:`resourceOfFile`
+        
+        Parameters
+        ----------
+        file: :class:`str`
+            The file
+        
+        resource: :class:`str`
+            The resource `section`_
+        """
+    def setLateBindings(self, modObj: tuple[str, str], regs: collections.abc.Sequence[str]) -> None:
+        """
+        Sets :meth:`lateBindings`
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        regs: List[:class:`str`]
+            The registers
+        """
+    def setRegisterToggle(self, resource: str, toggle: ...) -> None:
+        """
+        Records the register toggle that chooses ``resource``
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource, lowercased
+        
+        toggle: :class:`IniParseData.TextureToggle`
+            The toggle
+        """
+    def setRemappableContent(self, remappable: bool) -> None:
+        """
+        Sets :meth:`hasRemappableContent`
+        
+        Parameters
+        ----------
+        remappable: :class:`bool`
+            Whether the file carries anything to remap
+        """
+    def setReplacesTexturesByHash(self, replaces: bool) -> None:
+        """
+        Sets :meth:`replacesTexturesByHash`
+        
+        Parameters
+        ----------
+        replaces: :class:`bool`
+            Whether it does
+        """
+    def setResourceFile(self, section: str, file: str) -> None:
+        """
+        Records one of :meth:`resourceFiles`
+        
+        Parameters
+        ----------
+        section: :class:`str`
+            The resource `section`_
+        
+        file: :class:`str`
+            Its ``filename =``
+        """
+    def setRoleCandidates(self, role: str, candidates: collections.abc.Sequence[tuple[str, str]]) -> None:
+        """
+        Sets :meth:`roleCandidates` for a role
+        
+        Parameters
+        ----------
+        role: :class:`str`
+            The role
+        
+        candidates: List[Tuple[:class:`str`, :class:`str`]]
+            ``(file, how)`` for each
+        """
+    def setRoleFile(self, role: str, modObj: tuple[str, str], file: ...) -> None:
+        """
+        Sets :meth:`roleFile`
+        
+        Parameters
+        ----------
+        role: :class:`str`
+            The role
+        
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object
+        
+        file: :class:`IniParseData.RoleFile`
+            The file it takes
+        """
+    def setTextureResource(self, resource: str, file: str) -> None:
+        """
+        Records that the .ini's resource `section`_ ``resource`` names the texture ``file``
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource `section`_
+        
+        file: :class:`str`
+            The file, as :meth:`roleFile` and :meth:`rejections` name it
+        """
+    def setTextureRoles(self, roles: TextureRoles) -> None:
+        """
+        Sets the texture roles
+        
+        Parameters
+        ----------
+        roles: :class:`TextureRoles`
+            The roles
+        """
+    def setThisOverride(self, hash: str, resource: str) -> None:
+        """
+        Sets :meth:`thisOverrideOf`, unless a resource is already recorded for 'hash'
+        
+        Parameters
+        ----------
+        hash: :class:`str`
+            The texture's hash, in any case
+        
+        resource: :class:`str`
+            The resource
+        """
+    def setThisToggle(self, resource: str, toggle: ...) -> None:
+        """
+        Records the ``this =`` toggle that chooses ``resource``
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource, lowercased
+        
+        toggle: :class:`IniParseData.TextureToggle`
+            The toggle
+        """
+    def setToggledBindings(self, modObj: tuple[str, str], resources: collections.abc.Set[str]) -> None:
+        """
+        Sets :meth:`toggledBindings`
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        resources: Set[:class:`str`]
+            The resources, lowercased
+        """
+    def startingValues(self, sections: str, z3Ctx: Z3Context) -> FixRaidenBoss2.core.Z3Predicate | None:
+        """
+        The values the .ini's variables start at, as one condition: ``$x == <value>`` for every variable its ``[Constants]``
+        declares (``global``, ``local``, ``persist`` alike; one declared with no value starts at ``0``) -- or ``None`` when it
+        declares none
+        
+        Which of several values a toggle shows before anyone presses a key is the one whose condition can hold together with
+        this (:meth:`GraphCollect.valueUnder`). A variable another file declares is left free
+        
+        Parameters
+        ----------
+        sections: :class:`str`
+            The collect of every key of every `section`_ (:attr:`IniParseRows.Sections`)
+        
+        z3Ctx: :class:`Z3Context`
+            The context the condition is built in
+        
+        Returns
+        -------
+        Optional[:class:`Z3Predicate`]
+            The condition
+        """
+    def textureRoles(self) -> TextureRoles:
+        """
+        What role each texture of the .ini plays, or ``None`` when the parser records none -- every role the
+        .ini binds a file for, since one atlas can serve two objects
+        
+        Returns
+        -------
+        Optional[:class:`TextureRoles`]
+            The roles
+        """
+    def thisOverrideOf(self, hash: str) -> str | None:
+        """
+        The resource a ``TextureOverride`` `section`_ with ``hash`` 'hash' puts in the texture's place with ``this =``, as
+        written -- the first such section's -- or ``None``
+        
+        Parameters
+        ----------
+        hash: :class:`str`
+            The texture's hash, in any case
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The resource
+        """
+    def thisToggleOf(self, resource: str) -> ...:
+        """
+        The ``this =`` toggle that chooses a resource, or ``None`` -- a texture override
+        ``hash = <a texture> / if ... this = A / else this = B`` the mod writes to swap one texture for another
+        
+        Parameters
+        ----------
+        resource: :class:`str`
+            The resource, lowercased
+        
+        Returns
+        -------
+        Optional[:class:`IniParseData.TextureToggle`]
+            The toggle
+        """
+    def toggledBindings(self, modObj: tuple[str, str]) -> set[str]:
+        """
+        The texture resources a mod object's own `sections`_ bind ONLY under a toggle, lowercased: every line binding one sits
+        in a branch that no draw of the object sits in, at a register no line reaching a draw binds. The game's own texture is
+        what those draws render with whenever the toggle is off
+        
+        Parameters
+        ----------
+        modObj: Tuple[:class:`str`, :class:`str`]
+            The mod object, ``(component, object)``
+        
+        Returns
+        -------
+        Set[:class:`str`]
+            The resources
+        """
+    def undrawnObjs(self) -> set[tuple[str, str]]:
+        """
+        Every mod object the mod leaves undrawn
+        
+        Returns
+        -------
+        Set[Tuple[:class:`str`, :class:`str`]]
+            The mod objects
+        """
+    def variables(self) -> GraphEditVariables:
+        """
+        The variables of the parse: what the parser's edits save for later ones to read. Each :class:`GraphCollect` files its
+        rows in the variable its :attr:`GraphCollect.into` names (a list of :class:`GraphCollect.Row`, read by :meth:`collected`), and a
+        :class:`GraphVarApply` makes a variable from others. Asking for them runs the steps deferred to the first ask, like
+        every other read of this data
+        
+        Returns
+        -------
+        :class:`GraphEditVariables`
+            The variables
+        """
+class IniParseDownloadData:
+    """
+    
+    A file a mod is missing and has to download, as a parser asks for it -- how a `section`_ references it, the resource
+    `section`_ that names the file, and the download itself
+    
+    Subclass it to download something :class:`DownloadData` cannot express: override all six methods (``name`` and
+    ``refToSection`` included, which :class:`DownloadData` holds as data instead). A parser builds
+    the resource `section`_ and the download with :meth:`createResSection` and :meth:`createFileDownload`, and registers
+    what they return with the .ini file itself
+        
+    """
+    def __init__(self) -> None:
+        ...
+    def addToPart(self, part: IfContentPart, key: str, val: str) -> None:
+        """
+        Adds a reference to the download into 'part'
+        
+        Parameters
+        ----------
+        part: :class:`IfContentPart`
+            The part to add the reference to
+        
+        key: :class:`str`
+            The key of the download reference `KVP`_
+        
+        val: :class:`str`
+            The value of the download reference `KVP`_
+        """
+    def addToSection(self, section: IfTemplate, key: str, val: str) -> None:
+        """
+        Adds a reference to the download to the front of 'section'
+        
+        Parameters
+        ----------
+        section: :class:`IfTemplate`
+            The `section`_ to add the reference to
+        
+        key: :class:`str`
+            The key of the download reference `KVP`_
+        
+        val: :class:`str`
+            The value of the download reference `KVP`_
+        """
+    def createFileDownload(self, iniFolder: str) -> IniResource:
+        """
+        Builds the download of the file
+        
+        Parameters
+        ----------
+        iniFolder: :class:`str`
+            The folder the .ini file lives in
+        
+        Returns
+        -------
+        Optional[:class:`IniResource`]
+            The download, or ``None`` if there is nothing to download
+        """
+    def createResSection(self, sectionName: str) -> IfTemplate:
+        """
+        Builds the `section`_ that holds the download's resource
+        
+        Parameters
+        ----------
+        sectionName: :class:`str`
+            The name of the `section`_
+        
+        Returns
+        -------
+        :class:`IfTemplate`
+            The built `section`_
+        """
+    def name(self) -> str:
+        """
+        The name of the download resource in the .ini file
+        
+        Returns
+        -------
+        :class:`str`
+            The name
+        """
+    def refToSection(self) -> bool:
+        """
+        Whether the download is referenced once from the top of each `section`_ that needs it, rather than from each of
+        the section's parts
+        
+        Returns
+        -------
+        :class:`bool`
+            ``True`` to reference it from the top of the `section`_
+        """
+class IniParseRows:
+    """
+    
+    The names the standard row sets of a parser are filed under (:meth:`IniParseData.collected`)
+        
+    """
+    Declared: typing.ClassVar[str] = 'IniParseRows.declared'
+    Objs: typing.ClassVar[str] = 'IniParseRows.objs'
+    Resources: typing.ClassVar[str] = 'IniParseRows.resources'
+    Sections: typing.ClassVar[str] = 'IniParseRows.sections'
 class IniRemovalContext:
     """
     
@@ -21540,10 +21543,10 @@ class IterGraphGroupEdit(BaseIniGraphGroupEdit):
         ...
 class JinhsiBlossomList:
     """
-
+    
     JinhsiBlossom -> Jinhsi as the shared WWMI list over her table (``JinhsiBlossomList.cpp``).
     ``Tools/Misc/Prototypes/jinhsiBlossomListTarget.py`` is the same list in Python
-
+        
     """
     @staticmethod
     def fixer() -> CppIniFixFactory:
@@ -21562,10 +21565,10 @@ class JinhsiBlossomList:
         """
 class JinhsiList:
     """
-
+    
     Jinhsi -> JinhsiBlossom as the shared WWMI list over her table (``JinhsiList.cpp``).
     ``Tools/Misc/Prototypes/jinhsiListTarget.py`` is the same list in Python
-
+        
     """
     @staticmethod
     def fixer() -> CppIniFixFactory:
@@ -21796,7 +21799,6 @@ class ListValue:
         """
         :class:`list` [:class:`str`]: Every field, in order, without its surrounding whitespace
         """
-
 class Logger(BaseLogger):
     """
     
@@ -26435,7 +26437,6 @@ class RabbitFX:
         :class:`int`
             The tag
         """
-
 class Ranges:
     """
     
@@ -27538,7 +27539,6 @@ class RegAnchorAdd(BaseRegEdit):
     @skipExisting.setter
     def skipExisting(self, arg0: bool) -> None:
         ...
-
 class RegAssetRemap(BaseRegEdit):
     """
     
@@ -28168,7 +28168,6 @@ class RegDelimitedAddMode:
     @property
     def value(self) -> int:
         ...
-
 class RegFillMissing(BaseIniGraphEdit):
     """
     
@@ -28314,7 +28313,7 @@ class RegFillMissing(BaseIniGraphEdit):
             The same graph that was passed in, with its roots covered
         """
     @staticmethod
-    def addMissingElses(graph: typing.Any, reg: str, where: Z3Predicate | None = None) -> bool:
+    def addMissingElses(graph: typing.Any, reg: str, where: FixRaidenBoss2.core.Z3Predicate | None = None) -> bool:
         """
         Gives an empty ``else`` to every ``if`` chain, in every section of 'graph', that has no ``else`` and sets 'reg' in one
         of its branches (in the branch's own lines, or in a nested chain that sets it) -- the step
@@ -28918,7 +28917,6 @@ class RegIfTemplateAdd(BaseIniGraphEdit):
     @value.setter
     def value(self, arg0: str | None) -> None:
         ...
-
 class RegNewVals(BaseRegEdit):
     """
     
@@ -33082,7 +33080,6 @@ class SectionText:
         :class:`str`
             The text
         """
-
 class ShaderFilterTags:
     """
     
@@ -33478,7 +33475,6 @@ class SkeletonNumberingProbe:
             The answer, or ``None`` when fewer than two numberings are given, a buffer cannot be read or its size
             does not fit the others, or fewer than :attr:`MinVertices` vertices sit on disputed bones
         """
-
 class SympyParser:
     """
     
@@ -33723,278 +33719,6 @@ class SympyTokenizer(FilteredTokenizer):
     """
     def __init__(self, setup: bool = True) -> None:
         ...
-class TexThumbprint:
-    """
-    
-    A texture's thumbprint: its image boxed down to a small grayscale grid, so a file can be told for one of a character's
-    own textures by what it looks like rather than by its name or hash -- a file dumped straight out of the game carries
-    neither
-    
-    .. note::
-        Every method is static; the class holds nothing
-        
-    """
-    @staticmethod
-    def channelIsConstant(path: str, channel: typing.SupportsInt | typing.SupportsIndex) -> bool:
-        """
-        Whether one channel of the image at ``path`` is the same value everywhere
-        
-        Parameters
-        ----------
-        path: :class:`str`
-            The image to read
-        
-        channel: :class:`int`
-            Which channel -- 0 is red, 3 is alpha
-        
-        Returns
-        -------
-        :class:`bool`
-            Whether the channel is constant
-        """
-    @staticmethod
-    def correlation(thumb: collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], stored: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> float:
-        """
-        How alike two thumbprints are: their correlation, in [-1, 1]
-        
-        Parameters
-        ----------
-        thumb: List[:class:`float`]
-            A thumbprint, as :meth:`of` returns it
-        
-        stored: List[:class:`int`]
-            A stored thumbprint, one byte a cell
-        
-        Returns
-        -------
-        :class:`float`
-            The correlation, or ``0`` if the two are different lengths, empty, or flat
-        """
-    @staticmethod
-    def identify(thumb: collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], table: collections.abc.Mapping[str, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]], minScore: typing.SupportsFloat | typing.SupportsIndex, maxRunnerUp: typing.SupportsFloat | typing.SupportsIndex) -> str | None:
-        """
-        Which entry of ``table`` a thumbprint is: the one it correlates with best, when that correlation is at least
-        ``minScore`` and every other entry's is at most ``maxRunnerUp``
-        
-        Parameters
-        ----------
-        thumb: List[:class:`float`]
-            The thumbprint to identify
-        
-        table: Dict[:class:`str`, List[:class:`int`]]
-            The stored thumbprints to identify it among, by name
-        
-        minScore: :class:`float`
-            How well the best match must correlate
-        
-        maxRunnerUp: :class:`float`
-            How poorly every other entry must correlate
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The winning entry's name, or ``None`` if nothing won cleanly
-        """
-    @staticmethod
-    def identifyFile(path: str, table: collections.abc.Mapping[str, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]], size: typing.SupportsInt | typing.SupportsIndex, minScore: typing.SupportsFloat | typing.SupportsIndex, maxRunnerUp: typing.SupportsFloat | typing.SupportsIndex) -> str | None:
-        """
-        :meth:`of` followed by :meth:`identify` -- which entry of ``table`` the image at ``path`` is
-        
-        Parameters
-        ----------
-        path: :class:`str`
-            The image to identify
-        
-        table: Dict[:class:`str`, List[:class:`int`]]
-            The stored thumbprints to identify it among
-        
-        size: :class:`int`
-            The grid's side, which must be the one ``table`` was built at
-        
-        minScore: :class:`float`
-            How well the best match must correlate
-        
-        maxRunnerUp: :class:`float`
-            How poorly every other entry must correlate
-        
-        Returns
-        -------
-        Optional[:class:`str`]
-            The winning entry's name, or ``None`` if the file will not read or nothing won cleanly
-        """
-    @staticmethod
-    def of(path: str, size: typing.SupportsInt | typing.SupportsIndex) -> list[float] | None:
-        """
-        The thumbprint of the image at ``path``: a ``size`` x ``size`` grid of grayscale box averages
-        
-        Parameters
-        ----------
-        path: :class:`str`
-            The image to read
-        
-        size: :class:`int`
-            The grid's side
-        
-        Returns
-        -------
-        Optional[List[:class:`float`]]
-            The thumbprint, or ``None`` if the file will not open or holds no image
-        """
-class TexcoordFile(CppBufFile):
-    """
-    
-    This class inherits from :class:`CppBufFile`
-    
-    Used for handling ``Texcoord.buf`` files: one element of UV values a vertex (:meth:`uvElement`), whose first two values
-    are the vertex's U and V, beside any others the layout declares
-    
-    A mod's UVs can carry two things a draw does not expect: a value that is not a number, and a U past ``1`` that relies on
-    the sampler WRAPPING -- a part UV'd into the ``[1, 2)`` tile. :meth:`clean` sets the first to ``0`` and folds the second
-    back into ``[0, 1)``, which selects the same texel wherever the pass wraps and keeps the part right where it does not
-        
-    """
-    class CleanStats:
-        """
-        What :meth:`TexcoordFile.clean` changed
-        """
-        def __init__(self) -> None:
-            ...
-        @property
-        def cleared(self) -> int:
-            """
-            :class:`int`: How many values that were not a number it set to ``0``
-            """
-        @cleared.setter
-        def cleared(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
-            ...
-        @property
-        def folded(self) -> int:
-            """
-            :class:`int`: How many U values it folded into ``[0, 1)``
-            """
-        @folded.setter
-        def folded(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
-            ...
-    UVKey: typing.ClassVar[str] = 'TEXCOORD'
-    @staticmethod
-    def cleanedBytes(path: str | None, stride: typing.SupportsInt | typing.SupportsIndex, ibPath: str | None) -> typing.Any:
-        """
-        A texcoord buffer cleaned for another character's passes: the file at 'path' read in :meth:`halfElements` of 'stride',
-        :meth:`clean` -ed except at the corners :meth:`straddling` marks over the index buffer at 'ibPath' -- or ``None`` when the
-        clean changes nothing, or either file is missing
-        
-        Parameters
-        ----------
-        path: Optional[:class:`str`]
-            The texcoord buffer
-        
-        stride: :class:`int`
-            The bytes of one of its vertices
-        
-        ibPath: Optional[:class:`str`]
-            The mesh's index buffer, 4 bytes an index
-        
-        Returns
-        -------
-        Optional[:class:`bytes`]
-            The cleaned bytes
-        """
-    @staticmethod
-    def halfElements(stride: typing.SupportsInt | typing.SupportsIndex) -> list:
-        """
-        One element, :attr:`UVKey`, of 'stride' / 2 16-bit halves, encoded to the nearest half (ties to even) -- the rounding a
-        folded U needs
-        
-        Parameters
-        ----------
-        stride: :class:`int`
-            The bytes of one vertex
-        
-        Returns
-        -------
-        List[:class:`BufElementType`]
-            The elements
-        """
-    def __init__(self, src: typing.Any, elements: typing.Any = None, uvElement: str = 'TEXCOORD') -> None:
-        """
-        Constructs a new texcoord file and immediately reads it
-        
-        Parameters
-        ----------
-        src: Union[:class:`str`, :class:`bytes`]
-            The source file or bytes for the ``.buf`` file
-        
-        elements: Optional[List[:class:`BufElementType`]]
-            The sequence of elements within the ``.buf`` file. If this is ``None`` or empty, uses :meth:`halfElements` of a
-            4-byte stride :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: ``None``
-        
-        uvElement: :class:`str`
-            The element holding the UVs, U first :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: :attr:`UVKey`
-        
-        Raises
-        ------
-        :class:`BadBufData`
-            If the bytes are not a whole number of vertices
-        """
-    def clean(self, keep: collections.abc.Sequence[bool] = []) -> TexcoordFile.CleanStats:
-        """
-        In place: sets every value of the UV element that is not a number to ``0``, and folds each U at or above ``1`` into
-        ``[0, 1)`` (its fractional part), except at a vertex 'keep' marks. A U below ``0`` is left alone: that is the edge bleed
-        an authoring tool leaves around a UV island, which a clamping sampler is meant to extend, and folded it would sample the
-        far side of the atlas
-        
-        Parameters
-        ----------
-        keep: List[:class:`bool`]
-            For each vertex, whether to leave its U alone -- eg. :meth:`straddling`. A vertex past the list's end is folded
-            :raw-html:`<br />` :raw-html:`<br />`
-        
-            **Default**: none is kept
-        
-        Returns
-        -------
-        :class:`TexcoordFile.CleanStats`
-            What it changed
-        """
-    def straddling(self, indices: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> list[bool]:
-        """
-        For each vertex, whether it is a corner of a triangle whose corners sit in DIFFERENT U tiles. Folding one corner of such
-        a triangle would widen its U span from a few hundredths to nearly ``1`` and interpolate it backwards across the atlas,
-        so :meth:`clean` leaves those vertices alone -- which also protects deliberate tiling
-        
-        Parameters
-        ----------
-        indices: List[:class:`int`]
-            The mesh's index list, three to a triangle -- see :meth:`IbFile.getIndices`. An index past the last vertex skips its
-            triangle
-        
-        Returns
-        -------
-        List[:class:`bool`]
-            One entry a vertex
-        """
-    def us(self) -> list[float]:
-        """
-        Each vertex's U, with a value that is not a number read as the ``0`` :meth:`clean` makes it
-        
-        Returns
-        -------
-        List[:class:`float`]
-            The U values
-        """
-    def uvElement(self) -> str:
-        """
-        The element holding the UVs
-        
-        Returns
-        -------
-        :class:`str`
-            Its name
-        """
 class TexCache:
     """
     
@@ -34829,21 +34553,23 @@ class TexRegLayout:
         :returns: :class:`str`
         """
     @staticmethod
-    def read(bindings: collections.abc.Sequence[tuple[str, str]], normalMapByDefault: bool) -> TexRegLayout.Reading:
+    def read(bindings: collections.abc.Sequence[tuple[str, str]], normalMapByDefault: bool, unreadSaysNothing: bool = True) -> TexRegLayout.Reading:
         """
         How a draw's textures are bound, read off its first binding at each register. The normal-map layout where it binds a
         register only that layout has (``ps-t2``) or names a role where only that layout puts it (a diffuse at ``ps-t1``); the
-        plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. A binding whose name says
-        a texture neither layout reads -- a metal map or a shadow ramp, which an older GIMI export binds at ``ps-t2`` / ``ps-t3``
-        -- says nothing of the layout. The names can be believed where every binding names one role and no two the same. A register is read stripped and without regard to case, as
+        plain one where it names a role where only the plain layout puts it; else 'normalMapByDefault'. With 'unreadSaysNothing',
+        a binding whose name says a texture neither layout reads -- a metal map or a shadow ramp, which an older GIMI export binds
+        at ``ps-t2`` / ``ps-t3`` -- says nothing of the layout; without it, every binding at a register only the normal-map layout
+        has says that layout, whatever it is named (a mod may name its textures one role off). The names can be believed where every binding names one role and no two the same. A register is read stripped and without regard to case, as
         3DMigoto reads it, and :attr:`Reading.regs` holds it so
         
         :param bindings: List[Tuple[:class:`str`, :class:`str`]]: Each register the draw binds and the resource its first binding there names
         :param normalMapByDefault: :class:`bool`: The layout where the bindings do not say
+        :param unreadSaysNothing: :class:`bool`: Whether a binding named as a metal map or a shadow ramp says nothing of the layout. **Default**: ``True``
         :returns: :class:`TexRegLayout.Reading`
         """
     @staticmethod
-    def readRows(rows: collections.abc.Sequence[GraphCollect.Row], obj: tuple[str, str], regs: collections.abc.Sequence[str], normalMapByDefault: bool, placedRoles: collections.abc.Mapping[str, str] = {}, donor: tuple[str, str] | None = None, donorNormalMapByDefault: bool | None = None) -> TexRegLayout.Reading:
+    def readRows(rows: collections.abc.Sequence[GraphCollect.Row], obj: tuple[str, str], regs: collections.abc.Sequence[str], normalMapByDefault: bool, placedRoles: collections.abc.Mapping[str, str] = {}, donor: tuple[str, str] | None = None, donorNormalMapByDefault: bool | None = None, unreadSaysNothing: bool = True) -> TexRegLayout.Reading:
         """
         How mod object 'obj' binds its textures, read off collected rows (:meth:`GraphCollect.rowsOf`): its first binding at each
         of 'regs', the resource it names, handed to :meth:`read`. An object that binds none of 'regs' (an empty
@@ -34869,6 +34595,8 @@ class TexRegLayout:
             none of its own, or ``None`` for none. **Default**: ``None``
         :param donorNormalMapByDefault: Optional[:class:`bool`]: The layout where the donor's bindings do not say, or ``None``
             for 'normalMapByDefault'. **Default**: ``None``
+        :param unreadSaysNothing: :class:`bool`: Whether a binding named as a metal map or a shadow ramp says nothing of the
+            layout (see :meth:`read`). **Default**: ``True``
         :returns: :class:`TexRegLayout.Reading`
         """
     @staticmethod
@@ -35015,7 +34743,278 @@ class TexReplace(BaseResEdit):
     @texEditor.setter
     def texEditor(self, arg1: typing.Any) -> None:
         ...
-
+class TexThumbprint:
+    """
+    
+    A texture's thumbprint: its image boxed down to a small grayscale grid, so a file can be told for one of a character's
+    own textures by what it looks like rather than by its name or hash -- a file dumped straight out of the game carries
+    neither
+    
+    .. note::
+        Every method is static; the class holds nothing
+        
+    """
+    @staticmethod
+    def channelIsConstant(path: str, channel: typing.SupportsInt | typing.SupportsIndex) -> bool:
+        """
+        Whether one channel of the image at ``path`` is the same value everywhere
+        
+        Parameters
+        ----------
+        path: :class:`str`
+            The image to read
+        
+        channel: :class:`int`
+            Which channel -- 0 is red, 3 is alpha
+        
+        Returns
+        -------
+        :class:`bool`
+            Whether the channel is constant
+        """
+    @staticmethod
+    def correlation(thumb: collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], stored: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> float:
+        """
+        How alike two thumbprints are: their correlation, in [-1, 1]
+        
+        Parameters
+        ----------
+        thumb: List[:class:`float`]
+            A thumbprint, as :meth:`of` returns it
+        
+        stored: List[:class:`int`]
+            A stored thumbprint, one byte a cell
+        
+        Returns
+        -------
+        :class:`float`
+            The correlation, or ``0`` if the two are different lengths, empty, or flat
+        """
+    @staticmethod
+    def identify(thumb: collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex], table: collections.abc.Mapping[str, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]], minScore: typing.SupportsFloat | typing.SupportsIndex, maxRunnerUp: typing.SupportsFloat | typing.SupportsIndex) -> str | None:
+        """
+        Which entry of ``table`` a thumbprint is: the one it correlates with best, when that correlation is at least
+        ``minScore`` and every other entry's is at most ``maxRunnerUp``
+        
+        Parameters
+        ----------
+        thumb: List[:class:`float`]
+            The thumbprint to identify
+        
+        table: Dict[:class:`str`, List[:class:`int`]]
+            The stored thumbprints to identify it among, by name
+        
+        minScore: :class:`float`
+            How well the best match must correlate
+        
+        maxRunnerUp: :class:`float`
+            How poorly every other entry must correlate
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The winning entry's name, or ``None`` if nothing won cleanly
+        """
+    @staticmethod
+    def identifyFile(path: str, table: collections.abc.Mapping[str, collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]], size: typing.SupportsInt | typing.SupportsIndex, minScore: typing.SupportsFloat | typing.SupportsIndex, maxRunnerUp: typing.SupportsFloat | typing.SupportsIndex) -> str | None:
+        """
+        :meth:`of` followed by :meth:`identify` -- which entry of ``table`` the image at ``path`` is
+        
+        Parameters
+        ----------
+        path: :class:`str`
+            The image to identify
+        
+        table: Dict[:class:`str`, List[:class:`int`]]
+            The stored thumbprints to identify it among
+        
+        size: :class:`int`
+            The grid's side, which must be the one ``table`` was built at
+        
+        minScore: :class:`float`
+            How well the best match must correlate
+        
+        maxRunnerUp: :class:`float`
+            How poorly every other entry must correlate
+        
+        Returns
+        -------
+        Optional[:class:`str`]
+            The winning entry's name, or ``None`` if the file will not read or nothing won cleanly
+        """
+    @staticmethod
+    def of(path: str, size: typing.SupportsInt | typing.SupportsIndex) -> list[float] | None:
+        """
+        The thumbprint of the image at ``path``: a ``size`` x ``size`` grid of grayscale box averages
+        
+        Parameters
+        ----------
+        path: :class:`str`
+            The image to read
+        
+        size: :class:`int`
+            The grid's side
+        
+        Returns
+        -------
+        Optional[List[:class:`float`]]
+            The thumbprint, or ``None`` if the file will not open or holds no image
+        """
+class TexcoordFile(CppBufFile):
+    """
+    
+    This class inherits from :class:`CppBufFile`
+    
+    Used for handling ``Texcoord.buf`` files: one element of UV values a vertex (:meth:`uvElement`), whose first two values
+    are the vertex's U and V, beside any others the layout declares
+    
+    A mod's UVs can carry two things a draw does not expect: a value that is not a number, and a U past ``1`` that relies on
+    the sampler WRAPPING -- a part UV'd into the ``[1, 2)`` tile. :meth:`clean` sets the first to ``0`` and folds the second
+    back into ``[0, 1)``, which selects the same texel wherever the pass wraps and keeps the part right where it does not
+        
+    """
+    class CleanStats:
+        """
+        What :meth:`TexcoordFile.clean` changed
+        """
+        def __init__(self) -> None:
+            ...
+        @property
+        def cleared(self) -> int:
+            """
+            :class:`int`: How many values that were not a number it set to ``0``
+            """
+        @cleared.setter
+        def cleared(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+        @property
+        def folded(self) -> int:
+            """
+            :class:`int`: How many U values it folded into ``[0, 1)``
+            """
+        @folded.setter
+        def folded(self, arg0: typing.SupportsInt | typing.SupportsIndex) -> None:
+            ...
+    UVKey: typing.ClassVar[str] = 'TEXCOORD'
+    @staticmethod
+    def cleanedBytes(path: str | None, stride: typing.SupportsInt | typing.SupportsIndex, ibPath: str | None) -> typing.Any:
+        """
+        A texcoord buffer cleaned for another character's passes: the file at 'path' read in :meth:`halfElements` of 'stride',
+        :meth:`clean` -ed except at the corners :meth:`straddling` marks over the index buffer at 'ibPath' -- or ``None`` when the
+        clean changes nothing, or either file is missing
+        
+        Parameters
+        ----------
+        path: Optional[:class:`str`]
+            The texcoord buffer
+        
+        stride: :class:`int`
+            The bytes of one of its vertices
+        
+        ibPath: Optional[:class:`str`]
+            The mesh's index buffer, 4 bytes an index
+        
+        Returns
+        -------
+        Optional[:class:`bytes`]
+            The cleaned bytes
+        """
+    @staticmethod
+    def halfElements(stride: typing.SupportsInt | typing.SupportsIndex) -> list:
+        """
+        One element, :attr:`UVKey`, of 'stride' / 2 16-bit halves, encoded to the nearest half (ties to even) -- the rounding a
+        folded U needs
+        
+        Parameters
+        ----------
+        stride: :class:`int`
+            The bytes of one vertex
+        
+        Returns
+        -------
+        List[:class:`BufElementType`]
+            The elements
+        """
+    def __init__(self, src: typing.Any, elements: typing.Any = None, uvElement: str = 'TEXCOORD') -> None:
+        """
+        Constructs a new texcoord file and immediately reads it
+        
+        Parameters
+        ----------
+        src: Union[:class:`str`, :class:`bytes`]
+            The source file or bytes for the ``.buf`` file
+        
+        elements: Optional[List[:class:`BufElementType`]]
+            The sequence of elements within the ``.buf`` file. If this is ``None`` or empty, uses :meth:`halfElements` of a
+            4-byte stride :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: ``None``
+        
+        uvElement: :class:`str`
+            The element holding the UVs, U first :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: :attr:`UVKey`
+        
+        Raises
+        ------
+        :class:`BadBufData`
+            If the bytes are not a whole number of vertices
+        """
+    def clean(self, keep: collections.abc.Sequence[bool] = []) -> TexcoordFile.CleanStats:
+        """
+        In place: sets every value of the UV element that is not a number to ``0``, and folds each U at or above ``1`` into
+        ``[0, 1)`` (its fractional part), except at a vertex 'keep' marks. A U below ``0`` is left alone: that is the edge bleed
+        an authoring tool leaves around a UV island, which a clamping sampler is meant to extend, and folded it would sample the
+        far side of the atlas
+        
+        Parameters
+        ----------
+        keep: List[:class:`bool`]
+            For each vertex, whether to leave its U alone -- eg. :meth:`straddling`. A vertex past the list's end is folded
+            :raw-html:`<br />` :raw-html:`<br />`
+        
+            **Default**: none is kept
+        
+        Returns
+        -------
+        :class:`TexcoordFile.CleanStats`
+            What it changed
+        """
+    def straddling(self, indices: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex]) -> list[bool]:
+        """
+        For each vertex, whether it is a corner of a triangle whose corners sit in DIFFERENT U tiles. Folding one corner of such
+        a triangle would widen its U span from a few hundredths to nearly ``1`` and interpolate it backwards across the atlas,
+        so :meth:`clean` leaves those vertices alone -- which also protects deliberate tiling
+        
+        Parameters
+        ----------
+        indices: List[:class:`int`]
+            The mesh's index list, three to a triangle -- see :meth:`IbFile.getIndices`. An index past the last vertex skips its
+            triangle
+        
+        Returns
+        -------
+        List[:class:`bool`]
+            One entry a vertex
+        """
+    def us(self) -> list[float]:
+        """
+        Each vertex's U, with a value that is not a number read as the ``0`` :meth:`clean` makes it
+        
+        Returns
+        -------
+        List[:class:`float`]
+            The U values
+        """
+    def uvElement(self) -> str:
+        """
+        The element holding the UVs
+        
+        Returns
+        -------
+        :class:`str`
+            Its name
+        """
 class TextureDescs(ModMappedAssets):
     """
     
@@ -35228,7 +35227,6 @@ class TextureRoles:
         Dict[:class:`str`, List[:class:`TextureRoles.Role`]]
             file -> its roles
         """
-
 class TextureThumbprints(ModMappedAssets):
     """
     
@@ -36765,8 +36763,6 @@ class VGRemapBlendReplace(BaseResEdit):
     @toVersion.setter
     def toVersion(self, arg0: FixRaidenBoss2.core.Version | None) -> None:
         ...
-
-
 class VGRemaps:
     """
     
@@ -38323,7 +38319,6 @@ class WWMIBlend:
         :class:`RuntimeError`
             Also when ``row`` maps to a bone a remap of :attr:`RemapSize` entries cannot name
         """
-
 class WWMIBuilder:
     """
     
@@ -39787,7 +39782,6 @@ class WWMIShapeKeys:
         :class:`WWMIShapeKeys.Bytes`
             The reordered buffers
         """
-
 class Z3Context:
     """
     
@@ -40019,21 +40013,6 @@ class Z3Predicate:
         :class:`Z3Predicate`
             The predicate
         """
-def appendAllToOrderedMultiMap(target: IOrderedMultiMap, items: collections.abc.Sequence[tuple[typing.Any, typing.Any]]) -> None:
-    """
-    Appends every ``(key, value)`` pair to any :class:`IOrderedMultiMap` implementation, in order --
-    a small example of code written once against the interface, working identically whether
-    'target' is :class:`OrderedMultiMap`/:class:`OrderedMultiMapSqrt` (via their
-    ``asInterface()``) or a user's own Python subclass of :class:`IOrderedMultiMap`.
-    
-    Parameters
-    ----------
-    target: :class:`IOrderedMultiMap`
-        The map to append to
-    
-    items: List[Tuple[Any, Any]]
-        The key-value pairs to append, in order
-    """
 class ZZMIBuilder:
     """
     
@@ -40414,3 +40393,18 @@ class ZZMIList:
         """
         Dict[:class:`str`, :class:`str`]: the element a widened texcoord fills each new element from
         """
+def appendAllToOrderedMultiMap(target: IOrderedMultiMap, items: collections.abc.Sequence[tuple[typing.Any, typing.Any]]) -> None:
+    """
+    Appends every ``(key, value)`` pair to any :class:`IOrderedMultiMap` implementation, in order --
+    a small example of code written once against the interface, working identically whether
+    'target' is :class:`OrderedMultiMap`/:class:`OrderedMultiMapSqrt` (via their
+    ``asInterface()``) or a user's own Python subclass of :class:`IOrderedMultiMap`.
+    
+    Parameters
+    ----------
+    target: :class:`IOrderedMultiMap`
+        The map to append to
+    
+    items: List[Tuple[Any, Any]]
+        The key-value pairs to append, in order
+    """

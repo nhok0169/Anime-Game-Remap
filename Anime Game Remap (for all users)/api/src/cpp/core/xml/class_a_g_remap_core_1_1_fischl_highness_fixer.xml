@@ -55,7 +55,7 @@ there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/FischlHighness/FischlHighnessFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/FischlHighness/FischlHighnessFixer.cpp" bodystart="130" bodyend="132"/>
+        <location file="include/AGRemapCore/data/IniFixData/FischlHighness/FischlHighnessFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/FischlHighness/FischlHighnessFixer.cpp" bodystart="111" bodyend="113"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

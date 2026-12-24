@@ -1411,7 +1411,7 @@ Rather than deleting whatever matches a set of name patterns, it *derives* what 
 The :cpp:class:`BaseIniRemover` specialization to inherit from :raw-html:`&lt;br /&gt;`
 :raw-html:`&lt;br /&gt;`
 
-Spliced in as a template parameter for the same reason :cpp:class:`GIMIParser`&apos;s own
+Spliced in as a template parameter for the same reason :cpp:class:`MigotoParser`&apos;s own
 ``ParserBase`` is: the `pybind11`_ layer&apos;s base (``PyBaseIniRemover``) carries `Python`_ state
 that has no core equivalent, and passing it here makes
 ``py::class_&lt;PyRemapIniRemover, PyBaseIniRemover&gt;`` genuine C++ inheritance rather than something

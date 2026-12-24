@@ -68,7 +68,7 @@
         <link refid="_base_tokenizer_8h"/>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
       <node id="13">
@@ -76,9 +76,9 @@
         <link refid="_filtered_tokenizer_8h"/>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="16" relation="include">
+        <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
       <node id="14">
@@ -87,6 +87,8 @@
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
         </childnode>
       </node>
       <node id="3">
@@ -97,22 +99,22 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="16">
+      <node id="17">
         <label>include/AGRemapCore/tools/parsing/SympyTokenizer.h</label>
         <link refid="_sympy_tokenizer_8h"/>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
-      <node id="20">
+      <node id="21">
         <label>include/AGRemapCore/tools/parsing/SyntaxErr.h</label>
         <link refid="_syntax_err_8h"/>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -126,9 +128,9 @@
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -147,27 +149,31 @@
         <label>src/model/iftemplate/SympyParser.cpp</label>
         <link refid="_sympy_parser_8cpp"/>
       </node>
-      <node id="19">
+      <node id="15">
+        <label>src/model/iftemplate/Z3IfPredGenerator.cpp</label>
+        <link refid="_z3_if_pred_generator_8cpp"/>
+      </node>
+      <node id="20">
         <label>src/tools/parsing/BaseTokenizer.cpp</label>
         <link refid="_base_tokenizer_8cpp"/>
       </node>
-      <node id="18">
+      <node id="19">
         <label>src/tools/parsing/FilteredTokenizer.cpp</label>
         <link refid="_filtered_tokenizer_8cpp"/>
       </node>
-      <node id="15">
+      <node id="16">
         <label>src/tools/parsing/IfPredTokenizer.cpp</label>
         <link refid="_if_pred_tokenizer_8cpp"/>
       </node>
-      <node id="17">
+      <node id="18">
         <label>src/tools/parsing/SympyTokenizer.cpp</label>
         <link refid="_sympy_tokenizer_8cpp"/>
       </node>
-      <node id="21">
+      <node id="22">
         <label>src/tools/parsing/SyntaxErr.cpp</label>
         <link refid="_syntax_err_8cpp"/>
       </node>
-      <node id="22">
+      <node id="23">
         <label>src/tools/parsing/Token.cpp</label>
         <link refid="_token_8cpp"/>
       </node>

@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/TextureFile.h" line="222" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="222" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/TextureFile.h" line="243" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="243" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_texture_file_1_1_d_d_s_header_1ad388cc531052f5b6293cf2694d405b8d" prot="public" static="no" mutable="no">
         <type>std::uint32_t</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/TextureFile.h" line="227" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="227" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/TextureFile.h" line="248" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="248" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_texture_file_1_1_d_d_s_header_1a1554793a241bf575452737ea09f98ef3" prot="public" static="no" mutable="no">
         <type>std::uint32_t</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/TextureFile.h" line="232" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="232" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/TextureFile.h" line="253" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="253" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_texture_file_1_1_d_d_s_header_1ae0d2f8d3a93d0545c1d57acbf54a9906" prot="public" static="no" mutable="no">
         <type>std::uint32_t</type>
@@ -70,7 +70,7 @@ legacy header ``61`` (``R8_UNORM``) for one 8-bit red channel and ``87``
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/TextureFile.h" line="242" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="242" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/TextureFile.h" line="263" column="31" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="263" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -78,7 +78,7 @@ legacy header ``61`` (``R8_UNORM``) for one 8-bit red channel and ``87``
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/files/TextureFile.h" line="218" column="13" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="218" bodyend="243"/>
+    <location file="include/AGRemapCore/model/files/TextureFile.h" line="239" column="13" bodyfile="include/AGRemapCore/model/files/TextureFile.h" bodystart="239" bodyend="264"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_texture_file_1_1_d_d_s_header_1ae0d2f8d3a93d0545c1d57acbf54a9906" prot="public" virt="non-virtual"><scope>AGRemapCore::TextureFile::DDSHeader</scope><name>dxgiFormat</name></member>
       <member refid="struct_a_g_remap_core_1_1_texture_file_1_1_d_d_s_header_1ad388cc531052f5b6293cf2694d405b8d" prot="public" virt="non-virtual"><scope>AGRemapCore::TextureFile::DDSHeader</scope><name>height</name></member>

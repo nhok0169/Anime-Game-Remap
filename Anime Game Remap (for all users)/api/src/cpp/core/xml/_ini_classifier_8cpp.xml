@@ -41,6 +41,8 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
       </node>
       <node id="10">
         <label>AGRemapCore/model/strategies/ModTypeIdData.h</label>
@@ -515,7 +517,7 @@
 <codeline lineno="239"><highlight class="normal"></highlight></codeline>
 <codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>IniClassifier::readLine(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string&amp;<sp/>line,<sp/>IniClassifyStats&amp;<sp/>stats,<sp/>GameTypeIdFilter<sp/>gameTypeIds)<sp/>{</highlight></codeline>
 <codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::string_view<sp/>hashPrefix<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;hash&quot;</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::string_view<sp/>wwmiPrefix<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;$\\WWMIv1&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string_view<sp/>wwmiPrefix<sp/>=<sp/>IniKeywords::WWMINamespace;</highlight></codeline>
 <codeline lineno="243"><highlight class="normal"></highlight></codeline>
 <codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>A<sp/>previously-fixed<sp/>.ini<sp/>file<sp/>has<sp/>its<sp/>original<sp/>section<sp/>commented<sp/>out<sp/>this<sp/>way<sp/>--<sp/>every</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>line<sp/>of<sp/>it<sp/>(including<sp/>the<sp/>section<sp/>header)<sp/>individually<sp/>prefixed,<sp/>glued<sp/>directly<sp/>onto<sp/>the</highlight><highlight class="normal"></highlight></codeline>

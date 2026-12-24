@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="40" column="34" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="208" bodyend="817"/>
+        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="40" column="34" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="208" bodyend="822"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_list_1a2a91322fe91498f5e4bcfc9cb81d98ea" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="45" column="45" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="820" bodyend="822"/>
+        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="45" column="45" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="825" bodyend="827"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_list_1a917e3c2bc75aaf2290a35fa5d1458c15" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="50" column="43" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="825" bodyend="827"/>
+        <location file="include/AGRemapCore/data/IniFixData/Lynae/LynaeList.h" line="50" column="43" bodyfile="src/data/IniFixData/Lynae/LynaeList.cpp" bodystart="830" bodyend="832"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

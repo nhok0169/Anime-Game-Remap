@@ -7,6 +7,9 @@
     <includedby refid="_if_pred_part_8cpp" local="yes">src/model/iftemplate/IfPredPart.cpp</includedby>
     <includedby refid="_z3_if_pred_generator_8cpp" local="yes">src/model/iftemplate/Z3IfPredGenerator.cpp</includedby>
     <incdepgraph>
+      <node id="15">
+        <label>Algo.tpp</label>
+      </node>
       <node id="1">
         <label>include/AGRemapCore/model/iftemplate/Z3IfPredGenerator.h</label>
         <link refid="_z3_if_pred_generator_8h"/>
@@ -15,7 +18,37 @@
         <childnode refid="3" relation="include">
         </childnode>
       </node>
+      <node id="11">
+        <label>AGRemapCore/tools/Algo.h</label>
+        <link refid="_algo_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
       <node id="5">
+        <label>AGRemapCore/tools/Ranges.h</label>
+        <link refid="_ranges_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
         <label>AGRemapCore/tools/z3/Z3Context.h</label>
         <link refid="_z3_context_8h"/>
         <childnode refid="4" relation="include">
@@ -30,12 +63,41 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>Ranges.tpp</label>
+      </node>
+      <node id="12">
+        <label>cstdint</label>
       </node>
       <node id="4">
         <label>memory</label>
       </node>
+      <node id="6">
+        <label>optional</label>
+      </node>
+      <node id="14">
+        <label>queue</label>
+      </node>
+      <node id="7">
+        <label>set</label>
+      </node>
       <node id="2">
         <label>string</label>
+      </node>
+      <node id="8">
+        <label>type_traits</label>
+      </node>
+      <node id="9">
+        <label>unordered_set</label>
+      </node>
+      <node id="10">
+        <label>utility</label>
+      </node>
+      <node id="13">
+        <label>vector</label>
       </node>
     </incdepgraph>
     <invincdepgraph>

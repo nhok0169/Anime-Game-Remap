@@ -23,7 +23,7 @@ its ``hash``, ``match_...`` and ``condition`` lines. An ``if`` block left empty 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="962" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="962" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="978" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="978" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1a047b0f88e0288f5f650d5b9d1905152f" prot="public" static="no" mutable="no">
         <type>std::set&lt; std::string &gt;</type>
@@ -41,7 +41,7 @@ an ``if`` it sits under -- to the closure. Lowercased, as :cpp:func:`IniNamingTo
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="971" column="26" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="971" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="987" column="26" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="987" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1a4b9a52155f4220fee19c8f2906df57f8" prot="public" static="no" mutable="no">
         <type>std::set&lt; std::string &gt;</type>
@@ -58,7 +58,7 @@ The #vars no ``[Constants]`` of the file declares -- 3DMigoto starts such a vari
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="979" column="26" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="979" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="995" column="26" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="995" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -74,7 +74,7 @@ The #vars no ``[Constants]`` of the file declares -- 3DMigoto starts such a vari
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="946" column="17"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="962" column="17"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1a6509866496f8afdb9cefe02636e84b03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -91,7 +91,7 @@ The #vars no ``[Constants]`` of the file declares -- 3DMigoto starts such a vari
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="947" column="17"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="963" column="17"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1addd7c0bf3bf2614dccd915845a587c92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1aaf9126cbac31d5ee93509d978db5dcc5" kindref="member">VarState</ref> &amp;</type>
@@ -108,7 +108,7 @@ The #vars no ``[Constants]`` of the file declares -- 3DMigoto starts such a vari
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="948" column="26"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="964" column="26"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1a19850a1ad146b117b80c8d2ca163b3ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -125,7 +125,7 @@ The #vars no ``[Constants]`` of the file declares -- 3DMigoto starts such a vari
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="949" column="17"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="965" column="17"/>
       </memberdef>
       <memberdef kind="function" id="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1ad818897ffe4764a75cd1481dc75319bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1aaf9126cbac31d5ee93509d978db5dcc5" kindref="member">VarState</ref> &amp;</type>
@@ -142,7 +142,7 @@ The #vars no ``[Constants]`` of the file declares -- 3DMigoto starts such a vari
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="950" column="26"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="966" column="26"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -153,7 +153,7 @@ The state this file keeps for some of its variables, as another file reading the
 #varState
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/files/IniFile.h" line="945" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="945" bodyend="980"/>
+    <location file="include/AGRemapCore/model/files/IniFile.h" line="961" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="961" bodyend="996"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1addd7c0bf3bf2614dccd915845a587c92" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::VarState</scope><name>operator=</name></member>
       <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_var_state_1ad818897ffe4764a75cd1481dc75319bd" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::VarState</scope><name>operator=</name></member>

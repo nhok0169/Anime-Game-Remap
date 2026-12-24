@@ -2,6 +2,7 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
   <compounddef id="dir_70cd955a10cdbce8711890749dc9fb74" kind="dir">
     <compoundname>src/model/iniresources</compoundname>
+    <innerfile refid="_ib_split_group_resource_8cpp">IbSplitGroupResource.cpp</innerfile>
     <innerfile refid="_ini_download_model_8cpp">IniDownloadModel.cpp</innerfile>
     <innerfile refid="_ini_fix_resource_model_8cpp">IniFixResourceModel.cpp</innerfile>
     <innerfile refid="_ini_resource_8cpp">IniResource.cpp</innerfile>

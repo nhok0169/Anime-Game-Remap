@@ -36,7 +36,7 @@ The fix that remaps a Lisa mod onto LisaStudent at 6.1 -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Lisa/LisaFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Lisa/LisaFixer.cpp" bodystart="237" bodyend="239"/>
+        <location file="include/AGRemapCore/data/IniFixData/Lisa/LisaFixer.h" line="44" column="43" bodyfile="src/data/IniFixData/Lisa/LisaFixer.cpp" bodystart="199" bodyend="201"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

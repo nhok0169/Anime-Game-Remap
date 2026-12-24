@@ -36,7 +36,7 @@ The fixer for remapping a Kirara mod onto KiraraBoots -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Kirara/KiraraFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/Kirara/KiraraFixer.cpp" bodystart="181" bodyend="183"/>
+        <location file="include/AGRemapCore/data/IniFixData/Kirara/KiraraFixer.h" line="43" column="43" bodyfile="src/data/IniFixData/Kirara/KiraraFixer.cpp" bodystart="162" bodyend="164"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

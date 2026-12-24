@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/AetherHeaven/AetherHeavenParser.h" line="40" column="45" bodyfile="src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp" bodystart="65" bodyend="67"/>
+        <location file="include/AGRemapCore/data/IniParseData/AetherHeaven/AetherHeavenParser.h" line="40" column="45" bodyfile="src/data/IniParseData/AetherHeaven/AetherHeavenParser.cpp" bodystart="64" bodyend="66"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

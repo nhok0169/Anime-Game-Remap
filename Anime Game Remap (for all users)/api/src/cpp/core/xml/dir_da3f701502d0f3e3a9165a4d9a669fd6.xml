@@ -3,12 +3,17 @@
   <compounddef id="dir_da3f701502d0f3e3a9165a4d9a669fd6" kind="dir">
     <compoundname>include/AGRemapCore/model/strategies/iniParsers</compoundname>
     <innerfile refid="_base_ini_parser_8h">BaseIniParser.h</innerfile>
-    <innerfile refid="_g_i_m_i_parser_8h">GIMIParser.h</innerfile>
     <innerfile refid="_g_i_m_i_section_classifier_8h">GIMISectionClassifier.h</innerfile>
     <innerfile refid="_ini_file_parse_context_8h">IniFileParseContext.h</innerfile>
     <innerfile refid="_ini_parse_builder_8h">IniParseBuilder.h</innerfile>
     <innerfile refid="_ini_parse_context_8h">IniParseContext.h</innerfile>
+    <innerfile refid="_ini_parse_data_8h">IniParseData.h</innerfile>
     <innerfile refid="_ini_parse_download_data_8h">IniParseDownloadData.h</innerfile>
+    <innerfile refid="_ini_parse_rows_8h">IniParseRows.h</innerfile>
+    <innerfile refid="_i_parse_result_8h">IParseResult.h</innerfile>
+    <innerfile refid="_migoto_parser_8h">MigotoParser.h</innerfile>
+    <innerfile refid="_texture_roles_8h">TextureRoles.h</innerfile>
+    <innerfile refid="_w_w_m_i_section_classifier_8h">WWMISectionClassifier.h</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

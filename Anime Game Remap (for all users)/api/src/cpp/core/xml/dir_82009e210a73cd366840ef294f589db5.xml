@@ -32,6 +32,8 @@
     <innerdir refid="dir_3660df427fda42f2f46b018932ca46f4">src/data/IniFixData/Jean</innerdir>
     <innerdir refid="dir_616cdd4918254823149926bf467552b0">src/data/IniFixData/JeanCN</innerdir>
     <innerdir refid="dir_8fb47c6eef11ec1b7d36037b7e8efbb7">src/data/IniFixData/JeanSea</innerdir>
+    <innerdir refid="dir_f04b489f325297464c492edb7beedca3">src/data/IniFixData/Jinhsi</innerdir>
+    <innerdir refid="dir_8639d03102d1e132a947968ae021dccf">src/data/IniFixData/JinhsiBlossom</innerdir>
     <innerdir refid="dir_f192b6adc38974e43e5f8f79334cae0b">src/data/IniFixData/Kaeya</innerdir>
     <innerdir refid="dir_eea8f7fc611c960749f35f122780cd2d">src/data/IniFixData/KaeyaSailwind</innerdir>
     <innerdir refid="dir_fa2b931b33a016de924fa64cf91d77ad">src/data/IniFixData/Keqing</innerdir>
@@ -71,7 +73,9 @@
     <innerdir refid="dir_f035f484004152963d202b9cb1390d08">src/data/IniFixData/Yelan</innerdir>
     <innerdir refid="dir_e31a1f38e0294e2911de92e9c3b15e07">src/data/IniFixData/YelanTranquil</innerdir>
     <innerfile refid="_dark_diffuse_8cpp">DarkDiffuse.cpp</innerfile>
-    <innerfile refid="_g_i_m_i_char_fixer_8cpp">GIMICharFixer.cpp</innerfile>
+    <innerfile refid="_g_i_m_i_classic_fixer_8cpp">GIMIClassicFixer.cpp</innerfile>
+    <innerfile refid="_g_i_m_i_fixer_8cpp">GIMIFixer.cpp</innerfile>
+    <innerfile refid="_g_i_m_i_steps_8cpp">GIMISteps.cpp</innerfile>
     <innerfile refid="_jean_shading_8cpp">JeanShading.cpp</innerfile>
     <innerfile refid="_reg_val_checks_8cpp">RegValChecks.cpp</innerfile>
     <innerfile refid="_side_meshes_8cpp">SideMeshes.cpp</innerfile>
@@ -79,7 +83,9 @@
     <innerfile refid="_tex_fx_layout_8cpp">TexFxLayout.cpp</innerfile>
     <innerfile refid="_tex_reg_layout_8cpp">TexRegLayout.cpp</innerfile>
     <innerfile refid="_w_w_m_i_fixer_8cpp">WWMIFixer.cpp</innerfile>
-    <innerfile refid="_z_z_m_i_fixer_8cpp">ZZMIFixer.cpp</innerfile>
+    <innerfile refid="_w_w_m_i_list_8cpp">WWMIList.cpp</innerfile>
+    <innerfile refid="_w_w_m_i_sections_8cpp">WWMISections.cpp</innerfile>
+    <innerfile refid="_z_z_m_i_list_8cpp">ZZMIList.cpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

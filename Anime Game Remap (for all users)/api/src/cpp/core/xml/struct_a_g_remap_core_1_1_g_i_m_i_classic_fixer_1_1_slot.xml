@@ -80,6 +80,21 @@
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="177" column="29" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="177" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a8d66aff2852be444748ebf12cd0f397e" prot="public" static="no" mutable="no">
+        <type>std::pair&lt; std::string, std::string &gt;</type>
+        <definition>std::pair&lt;std::string, std::string&gt; AGRemapCore::GIMIClassicFixer::Slot::donor</definition>
+        <argsstring></argsstring>
+        <name>donor</name>
+        <qualifiedname>AGRemapCore::GIMIClassicFixer::Slot::donor</qualifiedname>
+        <briefdescription>
+<para><computeroutput>(component, slot)</computeroutput> whose textures it draws with when it has none of its own (the parser&apos;s slot&apos;s, :cpp:member:<computeroutput><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_parser_1_1_slot_1a64d01f33cb292f42f29c96fedc2b1a15" kindref="member">GIMIClassicParser::Slot::donor</ref></computeroutput>): where it binds nothing but those and is drawn through its donor&apos;s target object, it keeps them unedited (<computeroutput>ownTextures</computeroutput>); empty, none </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="178" column="27" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="178" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>A texture made from nothing and bound at one object&apos;s register (a <computeroutput>texAdd</computeroutput> step). </para>
@@ -87,8 +102,9 @@
     <detaileddescription>
 <para>One slot of a component of a skin, and the target object it is drawn through </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="172" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="172" bodyend="178"/>
+    <location file="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" line="172" column="13" bodyfile="include/AGRemapCore/data/IniFixData/GIMIClassicFixer.h" bodystart="172" bodyend="179"/>
     <listofallmembers>
+      <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a8d66aff2852be444748ebf12cd0f397e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Slot</scope><name>donor</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a368d12c60a94e59735db14ae98fed4c6" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Slot</scope><name>name</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1adcf22d1674cd1ef0029a153ed876c19c" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Slot</scope><name>splitFrom</name></member>
       <member refid="struct_a_g_remap_core_1_1_g_i_m_i_classic_fixer_1_1_slot_1a90067bd301dd71a38383502b8e69ba94" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIClassicFixer::Slot</scope><name>splitRanges</name></member>

@@ -858,8 +858,7 @@ then no way to turn a `section`_ into text at all :raw-html:`&lt;br /&gt;` :raw-
 
 Virtual so a fixer can see what its own edits actually produced: a graph edit that
 cannot reach a line adds and rewrites nothing and says nothing about it, and the text
-is the only place that shows it (:cpp:func:`makeWWMIFixer`&apos;s fixer checks every
-remapped section against what it meant to write here)
+is the only place that shows it
 </verbatim></para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
@@ -874,7 +873,7 @@ remapped section against what it meant to write here)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="481" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="480" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a5bd68b41f642f8c6542a91924fa913fa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::string</type>
@@ -934,7 +933,7 @@ Where that group will be written, or ``std::nullopt`` when there is nowhere -- s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="510" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="509" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a45c153328f19eefcb37fe2e777af2a43" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -973,7 +972,7 @@ more than one target to tell apart. See
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="529" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="528" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a97c974fb5766766c570c7f9e22d44d91" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -1017,7 +1016,7 @@ only the remap. Empty until #graphGroups has been built
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="564" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="563" column="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a3531d8f2f7517bb6ca2bada43499ded1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -1042,7 +1041,7 @@ been built
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="580" column="32"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="579" column="32"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -1526,7 +1525,7 @@ Whether a fixer that gave up also clears the downloads the parser registered on 
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="626" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="626" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="625" column="29" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="625" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1ae3567ebaba5e32cd8e1e8b831dbb1f01" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; tsl::ordered_map&lt; <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a2e4447034a63cf84a6c3c96ea18601f9" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_migoto_fixer_1aed58693ab27558efde3399d14e991598" kindref="member">ModObjHash</ref> &gt; &gt;</type>
@@ -1552,7 +1551,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="643" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="643" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="642" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="642" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a5eb975921d9c3c346ca0b4db94793ec9" prot="protected" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a8dea3c93bbafe9452eff35a74cea7001" kindref="member">FixTargets</ref></type>
@@ -1567,7 +1566,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="648" column="24" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="648" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="647" column="24" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="647" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a85aadd3e37f5dfb785e158dec760ed6f" prot="protected" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1582,7 +1581,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="653" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="653" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="652" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="652" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -1698,7 +1697,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="656" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="656" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="655" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="655" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_fixer_1a679d8d279e4babc9e42cd1e04ce7d230" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::shared_ptr&lt; void &gt; &gt;</type>
@@ -1712,7 +1711,7 @@ the fix
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="657" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="657" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="656" column="25" bodyfile="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" bodystart="656" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -2256,7 +2255,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="613" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="612" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_fixer_1a4270e49bf6a83fe5c20f20a5fa217161" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_fixer_1a683175c8f8614eb771da90434e562035" kindref="member">FixResult</ref></type>
@@ -2298,7 +2297,7 @@ comments out nothing
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="615" column="23"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/MigotoFixer.h" line="614" column="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-func">

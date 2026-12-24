@@ -4,6 +4,10 @@
     <compoundname>include/AGRemapCore/data</compoundname>
     <innerdir refid="dir_a5a0c61a355e4e836464b9c4059f7aff">include/AGRemapCore/data/IniFixData</innerdir>
     <innerdir refid="dir_f84cfb36ef4ce5c21d7f7dc4baa85c19">include/AGRemapCore/data/IniParseData</innerdir>
+    <innerfile refid="_bone_centroid_data_8h">BoneCentroidData.h</innerfile>
+    <innerfile refid="_draw_pass_data_8h">DrawPassData.h</innerfile>
+    <innerfile refid="_game_shader_code_8h">GameShaderCode.h</innerfile>
+    <innerfile refid="_game_shader_data_8h">GameShaderData.h</innerfile>
     <innerfile refid="_hash_data_8h">HashData.h</innerfile>
     <innerfile refid="_hash_to_mod_obj_data_8h">HashToModObjData.h</innerfile>
     <innerfile refid="_index_count_data_8h">IndexCountData.h</innerfile>
@@ -11,14 +15,21 @@
     <innerfile refid="_ini_fix_builder_data_8h">IniFixBuilderData.h</innerfile>
     <innerfile refid="_ini_parse_builder_data_8h">IniParseBuilderData.h</innerfile>
     <innerfile refid="_ini_remove_builder_data_8h">IniRemoveBuilderData.h</innerfile>
+    <innerfile refid="_material_code_data_8h">MaterialCodeData.h</innerfile>
+    <innerfile refid="_material_colour_data_8h">MaterialColourData.h</innerfile>
     <innerfile refid="_mod_data_assets_8h">ModDataAssets.h</innerfile>
+    <innerfile refid="_rabbit_f_x_8h">RabbitFX.h</innerfile>
     <innerfile refid="_shape_key_checksum_data_8h">ShapeKeyChecksumData.h</innerfile>
+    <innerfile refid="_shape_key_dispatch_size_data_8h">ShapeKeyDispatchSizeData.h</innerfile>
+    <innerfile refid="_shape_key_remap_data_8h">ShapeKeyRemapData.h</innerfile>
+    <innerfile refid="_texture_desc_data_8h">TextureDescData.h</innerfile>
+    <innerfile refid="_texture_kind_data_8h">TextureKindData.h</innerfile>
+    <innerfile refid="_texture_register_data_8h">TextureRegisterData.h</innerfile>
+    <innerfile refid="_texture_thumbprint_data_8h">TextureThumbprintData.h</innerfile>
     <innerfile refid="_vertex_count_data_8h">VertexCountData.h</innerfile>
     <innerfile refid="_v_g_count_data_8h">VGCountData.h</innerfile>
     <innerfile refid="_v_g_offset_data_8h">VGOffsetData.h</innerfile>
     <innerfile refid="_v_g_remap_data_8h">VGRemapData.h</innerfile>
-    <innerfile refid="_w_w_m_i_texture_facts_8h">WWMITextureFacts.h</innerfile>
-    <innerfile refid="_w_w_m_i_texture_roles_8h">WWMITextureRoles.h</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

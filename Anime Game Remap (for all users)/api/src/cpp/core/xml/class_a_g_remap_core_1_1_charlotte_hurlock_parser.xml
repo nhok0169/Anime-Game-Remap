@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.h" line="40" column="45" bodyfile="src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp" bodystart="66" bodyend="68"/>
+        <location file="include/AGRemapCore/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.h" line="40" column="45" bodyfile="src/data/IniParseData/CharlotteHurlock/CharlotteHurlockParser.cpp" bodystart="65" bodyend="67"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -603,7 +603,7 @@
 <codeline lineno="461"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="462"><highlight class="normal"></highlight></codeline>
 <codeline lineno="463"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::error_code<sp/>copyError;</highlight></codeline>
-<codeline lineno="464"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::filesystem::copy_file(FileService::strToPath(*source),<sp/>resolvedFilename,<sp/>std::filesystem::copy_options::overwrite_existing,<sp/>copyError);</highlight></codeline>
+<codeline lineno="464"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::filesystem::copy_file(FileService::strToPath(*source),<sp/>FileService::strToPath(resolvedFilename),<sp/>std::filesystem::copy_options::overwrite_existing,<sp/>copyError);</highlight></codeline>
 <codeline lineno="465"><highlight class="normal"></highlight></codeline>
 <codeline lineno="466"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(copyError)<sp/>{</highlight></codeline>
 <codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>remembered<sp/>file<sp/>is<sp/>gone<sp/>(or<sp/>unreadable).<sp/>Go<sp/>to<sp/>the<sp/>network<sp/>and<sp/>re-remember<sp/>--</highlight><highlight class="normal"></highlight></codeline>

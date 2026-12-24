@@ -903,7 +903,7 @@ positionally, in that order. A lookup at a version answers with the newest row a
 The ``component`` is the draw slot the role is bound on (``component3``), or ``&quot;&quot;`` for a role no one slot owns;
 the ``type`` is the role (``upperDiffuse``); the value is its KIND (``Diffuse``), or ``&quot;&quot;`` for a role with no kind
 (a game texture such as ``ramp``). Two roles of one kind stand in for each other where a fix binds by kind --
-see :cpp:func:`ModType::getTextureKind` and :cpp:member:`WWMIFixerConfig::roleKinds` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
+see :cpp:func:`ModType::getTextureKind` :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 Kinds are one vocabulary across characters: ``Diffuse`` on one character is the same thing as on another
 </verbatim> </para>

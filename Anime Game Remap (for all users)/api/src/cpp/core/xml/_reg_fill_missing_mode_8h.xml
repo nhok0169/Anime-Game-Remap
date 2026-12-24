@@ -3,16 +3,11 @@
   <compounddef id="_reg_fill_missing_mode_8h" kind="file" language="C++">
     <compoundname>RegFillMissingMode.h</compoundname>
     <includedby refid="_reg_fill_missing_8h" local="yes">include/AGRemapCore/model/strategies/iniFixers/graphEdits/RegFillMissing.h</includedby>
-    <includedby refid="_g_i_m_i_component_fixer_8cpp" local="yes">src/data/IniFixData/GIMIComponentFixer.cpp</includedby>
     <invincdepgraph>
       <node id="1">
         <label>include/AGRemapCore/constants/RegFillMissingMode.h</label>
         <link refid="_reg_fill_missing_mode_8h"/>
         <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
         </childnode>
       </node>
       <node id="2">
@@ -28,16 +23,16 @@
         </childnode>
       </node>
       <node id="3">
-        <label>src/data/IniFixData/GIMICharFixer.cpp</label>
-        <link refid="_g_i_m_i_char_fixer_8cpp"/>
+        <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
+        <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
       <node id="4">
-        <label>src/data/IniFixData/GIMIComponentFixer.cpp</label>
-        <link refid="_g_i_m_i_component_fixer_8cpp"/>
+        <label>src/data/IniFixData/GIMISteps.cpp</label>
+        <link refid="_g_i_m_i_steps_8cpp"/>
       </node>
       <node id="5">
-        <label>src/data/IniFixData/GIMIMergeFixer.cpp</label>
-        <link refid="_g_i_m_i_merge_fixer_8cpp"/>
+        <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
+        <link refid="_g_i_m_i_classic_parser_8cpp"/>
       </node>
       <node id="6">
         <label>src/model/strategies/iniFixers/graphEdits/RegFillMissingInstantiation.cpp</label>
@@ -74,11 +69,13 @@
 <codeline lineno="35"><highlight class="normal"></highlight></codeline>
 <codeline lineno="44" refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106a5f661b94a3970374f336519a3c5c854f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106a5f661b94a3970374f336519a3c5c854f" kindref="member">TopdownCover</ref>,</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="60" refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106a34ffd1ec30d863b48aae5ff2d7ee1137" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106a34ffd1ec30d863b48aae5ff2d7ee1137" kindref="member">BottomCover</ref></highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="62"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"></highlight></codeline>
-<codeline lineno="64"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="60" refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106a34ffd1ec30d863b48aae5ff2d7ee1137" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106a34ffd1ec30d863b48aae5ff2d7ee1137" kindref="member">BottomCover</ref>,</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75" refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106ae8d41c3f5e85c94ded9c6ac426a16f53" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_a_g_remap_core_1a043889bb7d2a0c441b50eb826acc6106ae8d41c3f5e85c94ded9c6ac426a16f53" kindref="member">FillMissingElse</ref></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="77"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/constants/RegFillMissingMode.h"/>
   </compounddef>

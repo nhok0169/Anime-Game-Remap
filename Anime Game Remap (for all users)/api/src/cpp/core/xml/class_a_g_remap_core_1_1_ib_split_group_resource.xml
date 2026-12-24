@@ -162,7 +162,7 @@ than a ``fix`` parameter; the reasoning is the same, and #fixFunc is the same ob
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="108" column="13" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="64" bodyend="66"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="108" column="13" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="54" bodyend="56"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_remap_ini_grouped_resource_1ad9484a31db82da19d581cae76f33ce3d" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -661,7 +661,7 @@ Splits the source index buffer of &apos;members&apos; by &apos;config&apos; -- s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="127" column="34" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="69" bodyend="140"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="127" column="34" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="59" bodyend="130"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -682,7 +682,7 @@ Splits the source index buffer of &apos;members&apos; by &apos;config&apos; -- s
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="135" column="18" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="143" bodyend="145"/>
+        <location file="include/AGRemapCore/model/iniresources/IbSplitGroupResource.h" line="135" column="18" bodyfile="src/model/iniresources/IbSplitGroupResource.cpp" bodystart="133" bodyend="135"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -1091,6 +1091,21 @@ The remover for the ``yaoyaoBamboo4_0`` row -- returns
         </inbodydescription>
         <location file="include/AGRemapCore/data/IniRemoveBuilderData.h" line="585" column="46" bodyfile="src/data/IniRemoveBuilderData.cpp" bodystart="89" bodyend="89"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_ini_remove_builder_funcs_1a30d73a35e1ac18d2ef62101cfe8fd54d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_ini_remove_builder_1a51a386e289c8f9f294957421e6cd8a03" kindref="member">IniRemoveBuilder::Factory</ref></type>
+        <definition>IniRemoveBuilder::Factory AGRemapCore::IniRemoveBuilderFuncs::zzmiStub</definition>
+        <argsstring>()</argsstring>
+        <name>zzmiStub</name>
+        <qualifiedname>AGRemapCore::IniRemoveBuilderFuncs::zzmiStub</qualifiedname>
+        <briefdescription>
+<para>The remover every ZZZ row points at <ndash/> :cpp:func:<computeroutput><ref refid="class_a_g_remap_core_1_1_ini_remove_builder_1a57ca105f17d5c53f7a53d0ad9d9e154e" kindref="member">IniRemoveBuilder::defaultFactory</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/data/IniRemoveBuilderData.h" line="590" column="46" bodyfile="src/data/IniRemoveBuilderData.cpp" bodystart="90" bodyend="90"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
@@ -1123,7 +1138,7 @@ One static method per mod, each returning the :cpp:type:`IniRemoveBuilder::Facto
    exactly as on the parse and fix sides
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniRemoveBuilderData.h" line="54" column="5" bodyfile="include/AGRemapCore/data/IniRemoveBuilderData.h" bodystart="54" bodyend="587"/>
+    <location file="include/AGRemapCore/data/IniRemoveBuilderData.h" line="54" column="5" bodyfile="include/AGRemapCore/data/IniRemoveBuilderData.h" bodystart="54" bodyend="592"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_ini_remove_builder_funcs_1a24381e2c40bc33ee5c4eee0fc88651a0" prot="public" virt="non-virtual"><scope>AGRemapCore::IniRemoveBuilderFuncs</scope><name>aether4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_remove_builder_funcs_1ad77b6cbe62234b188c1dbaaa4376b342" prot="public" virt="non-virtual"><scope>AGRemapCore::IniRemoveBuilderFuncs</scope><name>aetherHeaven4_0</name></member>
@@ -1186,6 +1201,7 @@ One static method per mod, each returning the :cpp:type:`IniRemoveBuilder::Facto
       <member refid="class_a_g_remap_core_1_1_ini_remove_builder_funcs_1a9e6f3ebb0fd2e01830711f52bb5b76de" prot="public" virt="non-virtual"><scope>AGRemapCore::IniRemoveBuilderFuncs</scope><name>yaoyaoBamboo4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_remove_builder_funcs_1ad6717b3404c06ac4a8c15a186a190d6f" prot="public" virt="non-virtual"><scope>AGRemapCore::IniRemoveBuilderFuncs</scope><name>yelan4_0</name></member>
       <member refid="class_a_g_remap_core_1_1_ini_remove_builder_funcs_1a09b13f7819b6dfe511fccc8b81fea923" prot="public" virt="non-virtual"><scope>AGRemapCore::IniRemoveBuilderFuncs</scope><name>yelanTranquil4_0</name></member>
+      <member refid="class_a_g_remap_core_1_1_ini_remove_builder_funcs_1a30d73a35e1ac18d2ef62101cfe8fd54d" prot="public" virt="non-virtual"><scope>AGRemapCore::IniRemoveBuilderFuncs</scope><name>zzmiStub</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

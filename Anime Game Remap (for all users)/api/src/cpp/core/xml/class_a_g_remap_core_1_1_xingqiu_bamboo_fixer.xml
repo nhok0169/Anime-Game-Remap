@@ -36,7 +36,7 @@ The fixer for a 6.1-era XingqiuBamboo ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.h" line="46" column="43" bodyfile="src/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.cpp" bodystart="87" bodyend="89"/>
+        <location file="include/AGRemapCore/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.h" line="46" column="43" bodyfile="src/data/IniFixData/XingqiuBamboo/XingqiuBambooFixer.cpp" bodystart="80" bodyend="82"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

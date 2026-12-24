@@ -28,6 +28,7 @@
         <qualifiedname>AGRemapCore::IParseResult::fileInto</qualifiedname>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_collect_1a99ba0c97ac25300c4bd25271d2ddaf4e">fileInto</reimplementedby>
         <reimplementedby refid="class_a_g_remap_core_1_1_graph_var_apply_1afdd70491bb170b754c7a21a6980442c1">fileInto</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_graph_var_filter_1a8ae87f4ea5dcfc66c78b85907931e3d7">fileInto</reimplementedby>
         <param>
           <type><ref refid="class_a_g_remap_core_1_1_ini_parse_data" kindref="compound">IniParseData</ref> &amp;</type>
           <declname>data</declname>
@@ -56,7 +57,7 @@
     </briefdescription>
     <detaileddescription>
 <para><verbatim>embed:rst 
-An edit with a result a parser keeps: after running an edit of :cpp:member:`GIMIParser::commandEdits`, the parser hands its :cpp:class:`IniParseData` to the edit&apos;s
+An edit with a result a parser keeps: after running an edit of :cpp:member:`MigotoParser::commandEdits`, the parser hands its :cpp:class:`IniParseData` to the edit&apos;s
 #fileInto when the edit implements this :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
 :cpp:class:`GraphCollect` files its rows this way
@@ -73,6 +74,12 @@ An edit with a result a parser keeps: after running an edit of :cpp:member:`GIMI
         <label>AGRemapCore::GraphVarApply</label>
         <link refid="class_a_g_remap_core_1_1_graph_var_apply"/>
         <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AGRemapCore::GraphVarFilter</label>
+        <link refid="class_a_g_remap_core_1_1_graph_var_filter"/>
+        <childnode refid="3" relation="public-inheritance">
         </childnode>
       </node>
       <node id="1">

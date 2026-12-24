@@ -55,7 +55,7 @@ there
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/DilucFlamme/DilucFlammeFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/DilucFlamme/DilucFlammeFixer.cpp" bodystart="162" bodyend="164"/>
+        <location file="include/AGRemapCore/data/IniFixData/DilucFlamme/DilucFlammeFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/DilucFlamme/DilucFlammeFixer.cpp" bodystart="153" bodyend="155"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

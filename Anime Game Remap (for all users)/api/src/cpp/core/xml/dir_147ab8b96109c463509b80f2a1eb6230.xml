@@ -2,14 +2,25 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
   <compounddef id="dir_147ab8b96109c463509b80f2a1eb6230" kind="dir">
     <compoundname>include/AGRemapCore/model/assets</compoundname>
+    <innerfile refid="_bone_centroids_8h">BoneCentroids.h</innerfile>
+    <innerfile refid="_draw_passes_8h">DrawPasses.h</innerfile>
+    <innerfile refid="_game_shaders_8h">GameShaders.h</innerfile>
     <innerfile refid="_hashes_8h">Hashes.h</innerfile>
     <innerfile refid="_index_counts_8h">IndexCounts.h</innerfile>
     <innerfile refid="_indices_8h">Indices.h</innerfile>
+    <innerfile refid="_material_codes_8h">MaterialCodes.h</innerfile>
+    <innerfile refid="_material_colours_8h">MaterialColours.h</innerfile>
     <innerfile refid="_mod_assets_8h">ModAssets.h</innerfile>
     <innerfile refid="_mod_dict_assets_8h">ModDictAssets.h</innerfile>
     <innerfile refid="_mod_mapped_assets_8h">ModMappedAssets.h</innerfile>
     <innerfile refid="_row_8h">Row.h</innerfile>
     <innerfile refid="_shape_key_checksums_8h">ShapeKeyChecksums.h</innerfile>
+    <innerfile refid="_shape_key_dispatch_sizes_8h">ShapeKeyDispatchSizes.h</innerfile>
+    <innerfile refid="_shape_key_remaps_8h">ShapeKeyRemaps.h</innerfile>
+    <innerfile refid="_texture_descs_8h">TextureDescs.h</innerfile>
+    <innerfile refid="_texture_kinds_8h">TextureKinds.h</innerfile>
+    <innerfile refid="_texture_registers_8h">TextureRegisters.h</innerfile>
+    <innerfile refid="_texture_thumbprints_8h">TextureThumbprints.h</innerfile>
     <innerfile refid="_vertex_counts_8h">VertexCounts.h</innerfile>
     <innerfile refid="_v_g_counts_8h">VGCounts.h</innerfile>
     <innerfile refid="_v_g_offsets_8h">VGOffsets.h</innerfile>

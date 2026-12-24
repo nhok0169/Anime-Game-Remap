@@ -11,10 +11,7 @@
     <includes refid="_i_ini_graph_groups_8h" local="yes">AGRemapCore/model/strategies/iniFixers/graphGroupEdits/IIniGraphGroups.h</includes>
     <includes refid="_ini_parse_context_8h" local="yes">AGRemapCore/model/strategies/iniParsers/IniParseContext.h</includes>
     <includedby refid="_template_parser_8h" local="yes">include/AGRemapCore/data/IniParseData/TemplateParser.h</includedby>
-    <includedby refid="_z_z_m_i_fixer_8cpp" local="yes">src/data/IniFixData/ZZMIFixer.cpp</includedby>
     <includedby refid="_g_i_m_i_classic_parser_8cpp" local="yes">src/data/IniParseData/GIMIClassicParser.cpp</includedby>
-    <includedby refid="_w_w_m_i_parser_8cpp" local="yes">src/data/IniParseData/WWMIParser.cpp</includedby>
-    <includedby refid="_z_z_m_i_parser_8cpp" local="yes">src/data/IniParseData/ZZMIParser.cpp</includedby>
     <includedby refid="_ini_file_parse_context_8cpp" local="yes">src/model/strategies/iniParsers/IniFileParseContext.cpp</includedby>
     <includedby refid="_ini_parse_builder_8cpp" local="yes">src/model/strategies/iniParsers/IniParseBuilder.cpp</includedby>
     <incdepgraph>
@@ -899,42 +896,6 @@
       </node>
     </incdepgraph>
     <invincdepgraph>
-      <node id="10">
-        <label>include/AGRemapCore/data/IniFixData/Lynae/LynaeFilmShader.h</label>
-        <link refid="_lynae_film_shader_8h"/>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-      </node>
-      <node id="15">
-        <label>include/AGRemapCore/data/IniParseData/Changli/ChangliParser.h</label>
-        <link refid="_changli_parser_8h"/>
-        <childnode refid="16" relation="include">
-        </childnode>
-      </node>
-      <node id="17">
-        <label>include/AGRemapCore/data/IniParseData/ChangliNymph/ChangliNymphParser.h</label>
-        <link refid="_changli_nymph_parser_8h"/>
-        <childnode refid="18" relation="include">
-        </childnode>
-      </node>
-      <node id="19">
-        <label>include/AGRemapCore/data/IniParseData/Chisa/ChisaParser.h</label>
-        <link refid="_chisa_parser_8h"/>
-        <childnode refid="20" relation="include">
-        </childnode>
-      </node>
-      <node id="21">
-        <label>include/AGRemapCore/data/IniParseData/ChisaParfait/ChisaParfaitParser.h</label>
-        <link refid="_chisa_parfait_parser_8h"/>
-        <childnode refid="22" relation="include">
-        </childnode>
-      </node>
       <node id="3">
         <label>include/AGRemapCore/data/IniParseData/GIMIParser.h</label>
         <link refid="_g_i_m_i_parser_8h"/>
@@ -949,30 +910,6 @@
         <childnode refid="8" relation="include">
         </childnode>
       </node>
-      <node id="23">
-        <label>include/AGRemapCore/data/IniParseData/Lynae/LynaeParser.h</label>
-        <link refid="_lynae_parser_8h"/>
-        <childnode refid="14" relation="include">
-        </childnode>
-      </node>
-      <node id="24">
-        <label>include/AGRemapCore/data/IniParseData/LynaePeppermint/LynaePeppermintParser.h</label>
-        <link refid="_lynae_peppermint_parser_8h"/>
-        <childnode refid="25" relation="include">
-        </childnode>
-      </node>
-      <node id="26">
-        <label>include/AGRemapCore/data/IniParseData/Sanhua/SanhuaParser.h</label>
-        <link refid="_sanhua_parser_8h"/>
-        <childnode refid="27" relation="include">
-        </childnode>
-      </node>
-      <node id="28">
-        <label>include/AGRemapCore/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.h</label>
-        <link refid="_sanhua_exorcist_parser_8h"/>
-        <childnode refid="29" relation="include">
-        </childnode>
-      </node>
       <node id="2">
         <label>include/AGRemapCore/data/IniParseData/TemplateParser.h</label>
         <link refid="_template_parser_8h"/>
@@ -980,13 +917,21 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="34" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
       <node id="9">
@@ -994,45 +939,7 @@
         <link refid="_w_w_m_i_parser_8h"/>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="17" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
-        </childnode>
-        <childnode refid="24" relation="include">
-        </childnode>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
-        <childnode refid="31" relation="include">
-        </childnode>
-        <childnode refid="16" relation="include">
-        </childnode>
-        <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="20" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="14" relation="include">
-        </childnode>
-        <childnode refid="25" relation="include">
-        </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
-        </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="33" relation="include">
+        <childnode refid="11" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -1040,66 +947,48 @@
         <link refid="_ini_file_parse_context_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
-        </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
-        </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="38" relation="include">
+        <childnode refid="20" relation="include">
         </childnode>
       </node>
-      <node id="11">
-        <label>src/data/GameShaderData.cpp</label>
-        <link refid="_game_shader_data_8cpp"/>
+      <node id="12">
+        <label>src/data/IniFixData/Changli/ChangliSteps.cpp</label>
+        <link refid="_changli_steps_8cpp"/>
+      </node>
+      <node id="13">
+        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</label>
+        <link refid="_chisa_parfait_list_8cpp"/>
       </node>
       <node id="4">
         <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
         <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
-      <node id="12">
-        <label>src/data/IniFixData/Lynae/LynaeFilmShader.cpp</label>
-        <link refid="_lynae_film_shader_8cpp"/>
+      <node id="14">
+        <label>src/data/IniFixData/Lynae/LynaeList.cpp</label>
+        <link refid="_lynae_list_8cpp"/>
       </node>
-      <node id="13">
-        <label>src/data/IniFixData/Lynae/LynaePropsFilmFlags.cpp</label>
-        <link refid="_lynae_props_film_flags_8cpp"/>
+      <node id="15">
+        <label>src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp</label>
+        <link refid="_lynae_peppermint_list_8cpp"/>
       </node>
       <node id="5">
         <label>src/data/IniFixData/Raiden/RaidenFixer.cpp</label>
         <link refid="_raiden_fixer_8cpp"/>
       </node>
-      <node id="30">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
-      </node>
-      <node id="31">
-        <label>src/data/IniFixData/WWMIFixerConfigs.cpp</label>
-        <link refid="_w_w_m_i_fixer_configs_8cpp"/>
-      </node>
-      <node id="36">
-        <label>src/data/IniFixData/ZZMIFixer.cpp</label>
-        <link refid="_z_z_m_i_fixer_8cpp"/>
-      </node>
       <node id="16">
-        <label>src/data/IniParseData/Changli/ChangliParser.cpp</label>
-        <link refid="_changli_parser_8cpp"/>
+        <label>src/data/IniFixData/Sanhua/SanhuaList.cpp</label>
+        <link refid="_sanhua_list_8cpp"/>
       </node>
-      <node id="18">
-        <label>src/data/IniParseData/ChangliNymph/ChangliNymphParser.cpp</label>
-        <link refid="_changli_nymph_parser_8cpp"/>
+      <node id="10">
+        <label>src/data/IniFixData/WWMIList.cpp</label>
+        <link refid="_w_w_m_i_list_8cpp"/>
       </node>
-      <node id="20">
-        <label>src/data/IniParseData/Chisa/ChisaParser.cpp</label>
-        <link refid="_chisa_parser_8cpp"/>
-      </node>
-      <node id="22">
-        <label>src/data/IniParseData/ChisaParfait/ChisaParfaitParser.cpp</label>
-        <link refid="_chisa_parfait_parser_8cpp"/>
+      <node id="17">
+        <label>src/data/IniFixData/ZZMIList.cpp</label>
+        <link refid="_z_z_m_i_list_8cpp"/>
       </node>
       <node id="6">
         <label>src/data/IniParseData/GIMIClassicParser.cpp</label>
@@ -1109,47 +998,23 @@
         <label>src/data/IniParseData/GIMIParser.cpp</label>
         <link refid="_g_i_m_i_parser_8cpp"/>
       </node>
-      <node id="14">
-        <label>src/data/IniParseData/Lynae/LynaeParser.cpp</label>
-        <link refid="_lynae_parser_8cpp"/>
-      </node>
-      <node id="25">
-        <label>src/data/IniParseData/LynaePeppermint/LynaePeppermintParser.cpp</label>
-        <link refid="_lynae_peppermint_parser_8cpp"/>
-      </node>
       <node id="8">
         <label>src/data/IniParseData/Raiden/RaidenParser.cpp</label>
         <link refid="_raiden_parser_8cpp"/>
       </node>
-      <node id="27">
-        <label>src/data/IniParseData/Sanhua/SanhuaParser.cpp</label>
-        <link refid="_sanhua_parser_8cpp"/>
-      </node>
-      <node id="29">
-        <label>src/data/IniParseData/SanhuaExorcist/SanhuaExorcistParser.cpp</label>
-        <link refid="_sanhua_exorcist_parser_8cpp"/>
-      </node>
-      <node id="34">
+      <node id="18">
         <label>src/data/IniParseData/TemplateParser.cpp</label>
         <link refid="_template_parser_8cpp"/>
       </node>
-      <node id="32">
+      <node id="11">
         <label>src/data/IniParseData/WWMIParser.cpp</label>
         <link refid="_w_w_m_i_parser_8cpp"/>
       </node>
-      <node id="33">
-        <label>src/data/IniParseData/WWMIParserConfigs.cpp</label>
-        <link refid="_w_w_m_i_parser_configs_8cpp"/>
-      </node>
-      <node id="35">
-        <label>src/data/IniParseData/ZZMIParser.cpp</label>
-        <link refid="_z_z_m_i_parser_8cpp"/>
-      </node>
-      <node id="37">
+      <node id="19">
         <label>src/model/strategies/iniParsers/IniFileParseContext.cpp</label>
         <link refid="_ini_file_parse_context_8cpp"/>
       </node>
-      <node id="38">
+      <node id="20">
         <label>src/model/strategies/iniParsers/IniParseBuilder.cpp</label>
         <link refid="_ini_parse_builder_8cpp"/>
       </node>

@@ -321,7 +321,7 @@ Files the result of &apos;edit&apos; in &apos;data&apos; when it implements :cpp
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="687" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="702" column="25"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1097,6 +1097,42 @@ hands them to :cpp:func:`IniParseData::defer` to run the same way
         </inbodydescription>
         <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="666" column="18"/>
       </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1a886071794eb7027334049020fc5c63b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" kindref="member">GroupEdit::LinkedGraphs</ref></type>
+        <definition>GroupEdit::LinkedGraphs AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::linkedGraphsOf</definition>
+        <argsstring>(const ModObj &amp;modObj)</argsstring>
+        <name>linkedGraphsOf</name>
+        <qualifiedname>AGRemapCore::MigotoParser::linkedGraphsOf</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref> &amp;</type>
+          <declname>modObj</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+The graphs of a mod object in each ``.ini`` file linked to this one (:cpp:func:`IniParseContext::linkedInis`):
+the linked file&apos;s `sections`_ classified by this parser&apos;s own classification (its object target functions
+over the file&apos;s `KVPs`_, as #getSectionTargets classifies this file&apos;s), one graph per file that has
+any. Built on the first ask and kept until #clear; the graphs live in the context&apos;s graph groups
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>modObj</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The mod object</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Each linked file with the graph of the object&apos;s <computeroutput>sections</computeroutput>_ in it </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="681" column="46"/>
+      </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1ac56b6e6552ebae9521da9826bebfe939" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::readDeclaredResources</definition>
@@ -1113,7 +1149,7 @@ before the first edit runs, so a section a download added is among them
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="675" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="690" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1a1ec86c89998c57efe5612f932eac76a3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a83b458b92e4b80dc1444623f7498dccf" kindref="member">GraphGroup</ref> &gt;</type>
@@ -1161,7 +1197,7 @@ This is the same group ``MigotoFixer`` builds by hand out of those two members t
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="725" column="33"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="740" column="33"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1a80ecb7403f4648235523ec63f6338ec2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a83b458b92e4b80dc1444623f7498dccf" kindref="member">GraphGroup</ref> &gt;</type>
@@ -1184,7 +1220,7 @@ apply #commandEdits (#editCommands)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="739" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="754" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1aef3fa4daa59522736ccdf3e640199b81" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1205,7 +1241,7 @@ Public rather than protected because the `Python`_ API exposes it as
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="751" column="26"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="766" column="26"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
@@ -1572,7 +1608,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="755" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="755" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="770" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="770" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1a6aaf638f4548e18ebc50896030c3f465" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::string &gt;</type>
@@ -1586,7 +1622,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="756" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="756" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="771" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="771" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1a58624ae8ef362e789f28435389c3bc7e" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a85914ba09b83413fdecae0d6ffb56d74" kindref="member">ResourceGraphs</ref></type>
@@ -1600,7 +1636,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="757" column="28" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="757" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="772" column="28" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="772" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1a511b50038ec83a64a41457877d3055f3" prot="private" static="no" mutable="no">
         <type>tsl::ordered_map&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref> &gt;</type>
@@ -1614,7 +1650,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="758" column="30" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="758" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="773" column="30" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="773" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1a55a4b964aaa1bc1cde3557414eb6bef1" prot="private" static="no" mutable="no">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a7d47989a9226ada2c7ba5fede75a93d9" kindref="member">Graph</ref> *</type>
@@ -1628,7 +1664,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="759" column="19" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="759" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="774" column="19" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="774" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1a59974eebda36b4c3fd4e32d8ef69d89d" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -1642,7 +1678,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="760" column="18" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="760" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="775" column="18" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="775" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1aafc33d663d3c6c447aad8a4c7dbe326a" prot="private" static="no" mutable="no">
         <type>std::unordered_map&lt; std::string, std::string &gt;</type>
@@ -1656,7 +1692,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="763" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="763" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="778" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="778" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1ad3a9e5e2d129bfbb4dc5640b18cb12fe" prot="private" static="no" mutable="no">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -1670,7 +1706,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="768" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="768" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="783" column="32" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="783" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1afcc73bf7f814b0ae199cc55aa1a81530" prot="private" static="no" mutable="no">
         <type><ref refid="struct_a_g_remap_core_1_1_migoto_parser_1_1_parser_config" kindref="compound">ParserConfig</ref></type>
@@ -1684,7 +1720,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="769" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="769" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="784" column="26" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="784" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1a677d7145065ebbc9430d681e318691c5" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1af534f0e0c63de25ce0f1f2fce53aecd8" kindref="member">NameClassifier</ref> &gt;</type>
@@ -1698,7 +1734,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="801" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="801" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="816" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="816" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1aabfaea851aa2334ac33929bad291b8a1" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref> &gt;</type>
@@ -1712,7 +1748,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="802" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="802" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="817" column="25" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="817" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1acb27fdd71c1407e1e94ff4eaa352949f" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a88ba856ecbe21af895e08604112f13f2" kindref="member">Classifier</ref> &gt;</type>
@@ -1726,7 +1762,21 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="806" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="806" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="821" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="821" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_g_remap_core_1_1_migoto_parser_1ad093285f70dcd9d2e81c0cf84fbeb874" prot="private" static="no" mutable="no">
+        <type>std::optional&lt; tsl::ordered_map&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>, typename <ref refid="class_a_g_remap_core_1_1_base_ini_graph_group_edit_1a768b019adad065a4180cc023190d4d44" kindref="member">GroupEdit::LinkedGraphs</ref>, <ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref> &gt; &gt;</type>
+        <definition>std::optional&lt;tsl::ordered_map&lt;ModObj, typename GroupEdit::LinkedGraphs, ModObjHash&gt; &gt; AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::linkedGraphs_</definition>
+        <argsstring></argsstring>
+        <name>linkedGraphs_</name>
+        <qualifiedname>AGRemapCore::MigotoParser::linkedGraphs_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="832" column="27" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="832" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-type">
@@ -1742,7 +1792,7 @@ other entry carries the mod object its search text stands for
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="808" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="808" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="823" column="13" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="823" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-attrib">
@@ -1952,7 +2002,7 @@ RECOGNISE a section are exactly the ones an invented section has to CARRY
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="798" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="798" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="813" column="29" bodyfile="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" bodystart="813" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1968,7 +2018,7 @@ RECOGNISE a section are exactly the ones an invented section has to CARRY
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="810" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="825" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1aa4aeeda4cb26765aa4d877ac227ba826" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_migoto_parser_1af534f0e0c63de25ce0f1f2fce53aecd8" kindref="member">NameClassifier</ref> &amp;</type>
@@ -1986,7 +2036,7 @@ RECOGNISE a section are exactly the ones an invented section has to CARRY
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="811" column="28"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="826" column="28"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1a59e57ebab6f53c8ec345a5c5c73fe009" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a58d272623996482b80d7f6b5256b416b" kindref="member">ObjTargetFunc</ref> &gt;</type>
@@ -2004,7 +2054,7 @@ RECOGNISE a section are exactly the ones an invented section has to CARRY
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="812" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="827" column="25"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1aed79262fe590dff59430e37a62088c1f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2022,7 +2072,7 @@ RECOGNISE a section are exactly the ones an invented section has to CARRY
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="813" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="828" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1a1d59d7f9f6c567c94f0ea06653ca335b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2040,7 +2090,33 @@ RECOGNISE a section are exactly the ones an invented section has to CARRY
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="814" column="18"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="829" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1a09f126076fae8b7e6bf5713e5b83a0d4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AGRemapCore::MigotoParser&lt; K, V, KeyHash, KeyEqual, ParserBase &gt;::classifyByKVPs</definition>
+        <argsstring>(Graph &amp;graph, const std::vector&lt; ObjTargetFunc &gt; &amp;funcs, tsl::ordered_map&lt; ModObj, std::vector&lt; std::string &gt;, ModObjHash &gt; &amp;result)</argsstring>
+        <name>classifyByKVPs</name>
+        <qualifiedname>AGRemapCore::MigotoParser::classifyByKVPs</qualifiedname>
+        <param>
+          <type><ref refid="class_a_g_remap_core_1_1_migoto_parser_1a7d47989a9226ada2c7ba5fede75a93d9" kindref="member">Graph</ref> &amp;</type>
+          <declname>graph</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a58d272623996482b80d7f6b5256b416b" kindref="member">ObjTargetFunc</ref> &gt; &amp;</type>
+          <declname>funcs</declname>
+        </param>
+        <param>
+          <type>tsl::ordered_map&lt; <ref refid="class_a_g_remap_core_1_1_migoto_parser_1a2485a335b16613163d30b25db3f9d7dc" kindref="member">ModObj</ref>, std::vector&lt; std::string &gt;, <ref refid="class_a_g_remap_core_1_1_migoto_parser_1aed74380146e5a525a79185d41fe5eb94" kindref="member">ModObjHash</ref> &gt; &amp;</type>
+          <declname>result</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="830" column="18"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_migoto_parser_1ad645e2215bf9abed803f636cd488c7ea" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::string</type>
@@ -2134,7 +2210,7 @@ graph that asked for it :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="842" column="25"/>
+        <location file="include/AGRemapCore/model/strategies/iniParsers/MigotoParser.h" line="860" column="25"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -2265,6 +2341,7 @@ what only a GI mod has to answer: whether a ``.ini`` binds some of a character&a
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1ae4239794ce261cd135230e598802c34e" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>buildGlobalGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a88ba856ecbe21af895e08604112f13f2" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>Classifier</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1a2f48807a2a489d9c2574678e1c476f20" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>classifiers_</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_parser_1a09f126076fae8b7e6bf5713e5b83a0d4" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>classifyByKVPs</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1acad371ba2eb27b5588da2ac4109b6618" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>classifyByTextureOverrideName</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1ac9d3bb7edd62022dcf9312936c2c499d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>clear</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a1ec86c89998c57efe5612f932eac76a3" prot="public" virt="virtual"><scope>AGRemapCore::GIMIParser</scope><name>collectParseResult</name></member>
@@ -2313,6 +2390,8 @@ what only a GI mod has to answer: whether a ``.ini`` binds some of a character&a
       <member refid="class_a_g_remap_core_1_1_template_parser_1ababbc2c26e0f1b93c50aa35a0ace9218" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>keepAlive</name></member>
       <member refid="class_a_g_remap_core_1_1_template_parser_1add36ce816a46357011677f029752ed53" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>kept_</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1afc9bb7edc6e6c001a489793bb6007230" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>keysToTrack</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_parser_1ad093285f70dcd9d2e81c0cf84fbeb874" prot="private" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>linkedGraphs_</name></member>
+      <member refid="class_a_g_remap_core_1_1_migoto_parser_1a886071794eb7027334049020fc5c63b1" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>linkedGraphsOf</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a73227d8f1a0ed8a9cde6dc662505c902" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>makeGlobalGraph</name></member>
       <member refid="class_a_g_remap_core_1_1_g_i_m_i_parser_1ace308c1d0c0ffca249b95933dcdd0a4d" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>meshKeys</name></member>
       <member refid="class_a_g_remap_core_1_1_migoto_parser_1a91aa22b869c6e9cabcb725046d5b19af" prot="public" virt="non-virtual"><scope>AGRemapCore::GIMIParser</scope><name>MigotoParser</name></member>

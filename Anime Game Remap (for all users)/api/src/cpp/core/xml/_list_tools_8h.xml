@@ -5,7 +5,7 @@
     <includes local="no">algorithm</includes>
     <includes local="no">vector</includes>
     <includes local="no">cstddef</includes>
-    <includedby refid="_w_w_m_i_fixer_8cpp" local="yes">src/data/IniFixData/WWMIFixer.cpp</includedby>
+    <includedby refid="_ini_parse_data_8cpp" local="yes">src/model/strategies/iniParsers/IniParseData.cpp</includedby>
     <includedby refid="_list_tools_8cpp" local="yes">src/tools/ListTools.cpp</includedby>
     <incdepgraph>
       <node id="1">
@@ -38,8 +38,8 @@
         </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/WWMIFixer.cpp</label>
-        <link refid="_w_w_m_i_fixer_8cpp"/>
+        <label>src/model/strategies/iniParsers/IniParseData.cpp</label>
+        <link refid="_ini_parse_data_8cpp"/>
       </node>
       <node id="3">
         <label>src/tools/ListTools.cpp</label>

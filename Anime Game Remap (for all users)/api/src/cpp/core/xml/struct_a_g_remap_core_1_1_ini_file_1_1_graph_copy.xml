@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="656" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="656" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="657" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="657" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy_1a10e39621d23747e085d146634f1a9d54" prot="public" static="no" mutable="no">
         <type>std::vector&lt; std::pair&lt; std::string, std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &gt; &gt;</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/files/IniFile.h" line="661" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="661" bodyend="-1"/>
+        <location file="include/AGRemapCore/model/files/IniFile.h" line="662" column="29" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="662" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -40,7 +40,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="include/AGRemapCore/model/files/IniFile.h" line="652" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="652" bodyend="662"/>
+    <location file="include/AGRemapCore/model/files/IniFile.h" line="653" column="13" bodyfile="include/AGRemapCore/model/files/IniFile.h" bodystart="653" bodyend="663"/>
     <listofallmembers>
       <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy_1a10e39621d23747e085d146634f1a9d54" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::GraphCopy</scope><name>resources</name></member>
       <member refid="struct_a_g_remap_core_1_1_ini_file_1_1_graph_copy_1ad601feab22b7e7ff682bd5d14c6a28bb" prot="public" virt="non-virtual"><scope>AGRemapCore::IniFile::GraphCopy</scope><name>sections</name></member>

@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniParseData/Lumine/LumineParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Lumine/LumineParser.cpp" bodystart="58" bodyend="60"/>
+        <location file="include/AGRemapCore/data/IniParseData/Lumine/LumineParser.h" line="40" column="45" bodyfile="src/data/IniParseData/Lumine/LumineParser.cpp" bodystart="63" bodyend="65"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

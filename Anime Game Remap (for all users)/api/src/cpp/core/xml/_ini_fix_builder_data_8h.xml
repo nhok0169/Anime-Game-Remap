@@ -85,9 +85,6 @@
       <node id="45">
         <label>BaseOrderedMultiMap.tpp</label>
       </node>
-      <node id="54">
-        <label>CallGraph.tpp</label>
-      </node>
       <node id="60">
         <label>AGRemapCore/constants/IfPredPartType.h</label>
         <link refid="_if_pred_part_type_8h"/>
@@ -897,6 +894,9 @@
         </childnode>
         <childnode refid="62" relation="include">
         </childnode>
+      </node>
+      <node id="54">
+        <label>CallGraph.tpp</label>
       </node>
       <node id="75">
         <label>Generator.tpp</label>

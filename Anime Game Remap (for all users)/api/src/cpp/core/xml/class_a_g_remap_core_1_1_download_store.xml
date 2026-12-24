@@ -16,10 +16,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/DownloadTools.h" line="242" column="13" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="242" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/DownloadTools.h" line="265" column="13" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="265" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_download_store_1a21b3ee93cdbac137aafbc26225fc1784" prot="public" static="no">
-        <type><ref refid="class_a_g_remap_core_1_1_download_tools_1a2ad5bea3df3528ae8f035f142603eabc" kindref="member">DownloadTools::ModObj</ref></type>
+        <type><ref refid="class_a_g_remap_core_1_1_download_tools_1a199bdd9c16a546b53b6bb41a8b186d87" kindref="member">DownloadTools::ModObj</ref></type>
         <definition>using AGRemapCore::DownloadStore::ModObj = DownloadTools::ModObj</definition>
         <argsstring></argsstring>
         <name>ModObj</name>
@@ -30,10 +30,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/DownloadTools.h" line="243" column="13" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="243" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/DownloadTools.h" line="266" column="13" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="266" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="class_a_g_remap_core_1_1_download_store_1aef749f36d9cbd766d2f73faa1afdd747" prot="public" static="no">
-        <type><ref refid="class_a_g_remap_core_1_1_download_tools_1a7c194a329029017164e9fa0377c1f753" kindref="member">DownloadTools::Downloads</ref></type>
+        <type><ref refid="class_a_g_remap_core_1_1_download_tools_1a217c183d0b467da13c80c5834d854981" kindref="member">DownloadTools::Downloads</ref></type>
         <definition>using AGRemapCore::DownloadStore::Downloads = DownloadTools::Downloads</definition>
         <argsstring></argsstring>
         <name>Downloads</name>
@@ -44,7 +44,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/DownloadTools.h" line="244" column="13" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="244" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/DownloadTools.h" line="267" column="13" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="267" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -60,7 +60,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/DownloadTools.h" line="258" column="25" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="258" bodyend="-1"/>
+        <location file="include/AGRemapCore/tools/DownloadTools.h" line="281" column="25" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="281" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -127,7 +127,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/tools/DownloadTools.h" line="254" column="18" bodyfile="src/tools/DownloadTools.cpp" bodystart="122" bodyend="126"/>
+        <location file="include/AGRemapCore/tools/DownloadTools.h" line="277" column="18" bodyfile="src/tools/DownloadTools.cpp" bodystart="141" bodyend="145"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -137,12 +137,12 @@
 Owns the :cpp:class:`DownloadData` objects a parser hands out by pointer
 :raw-html:`&lt;br /&gt;` :raw-html:`&lt;br /&gt;`
 
-:cpp:member:`GIMIParser::downloads` holds **borrowed** pointers, so something has to keep the
+:cpp:member:`MigotoParser::downloads` holds **borrowed** pointers, so something has to keep the
 objects alive for exactly as long as the parser. Hold one of these as a parser member,
 declared **before** anything that reads ``downloads``, and add through it
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/tools/DownloadTools.h" line="240" column="5" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="240" bodyend="259"/>
+    <location file="include/AGRemapCore/tools/DownloadTools.h" line="263" column="5" bodyfile="include/AGRemapCore/tools/DownloadTools.h" bodystart="263" bodyend="282"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_download_store_1a01b3700a6b480e8bff2e81578bdac7da" prot="public" virt="non-virtual"><scope>AGRemapCore::DownloadStore</scope><name>add</name></member>
       <member refid="class_a_g_remap_core_1_1_download_store_1af8df0b06fb0125911df83d521c8cff7b" prot="public" virt="non-virtual"><scope>AGRemapCore::DownloadStore</scope><name>Download</name></member>

@@ -372,7 +372,7 @@ the edit finishes
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h" line="98" column="18" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp" bodystart="72" bodyend="89"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h" line="98" column="18" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp" bodystart="72" bodyend="95"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_v_g_merge_group_res_builder_1af948aab3935bd4b8330a99526f630eb2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::shared_ptr&lt; <ref refid="class_a_g_remap_core_1_1_v_g_merge_group_resource" kindref="compound">VGMergeGroupResource</ref> &gt; &gt; &amp;</type>
@@ -387,7 +387,7 @@ the edit finishes
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h" line="103" column="31" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp" bodystart="92" bodyend="94"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.h" line="103" column="31" bodyfile="src/model/strategies/iniFixers/graphGroupEdits/VGMergeGroupResBuilder.cpp" bodystart="98" bodyend="100"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_res_group_collect_1_1_grouped_res_builder_1a826316b4f5b2e90beff9381ac9c884e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
         <type>void</type>
@@ -449,7 +449,7 @@ the implementation&apos;s business
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="246" column="34"/>
+        <location file="include/AGRemapCore/model/strategies/iniFixers/graphGroupEdits/ResGroupCollect.h" line="253" column="34"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -3,12 +3,16 @@
   <compounddef id="dir_d24cb22d0d11575c92c849683a42f274" kind="dir">
     <compoundname>src/model/strategies/texEditors/texFilters</compoundname>
     <innerfile refid="_base_tex_filter_8cpp">BaseTexFilter.cpp</innerfile>
+    <innerfile refid="_channel_map_filter_8cpp">ChannelMapFilter.cpp</innerfile>
     <innerfile refid="_colour_replace_filter_8cpp">ColourReplaceFilter.cpp</innerfile>
+    <innerfile refid="_cool_glow_filter_8cpp">CoolGlowFilter.cpp</innerfile>
     <innerfile refid="_gamma_filter_8cpp">GammaFilter.cpp</innerfile>
+    <innerfile refid="_guided_scale_filter_8cpp">GuidedScaleFilter.cpp</innerfile>
     <innerfile refid="_hue_adjust_8cpp">HueAdjust.cpp</innerfile>
     <innerfile refid="_invert_alpha_filter_8cpp">InvertAlphaFilter.cpp</innerfile>
     <innerfile refid="_material_band_remap_filter_8cpp">MaterialBandRemapFilter.cpp</innerfile>
     <innerfile refid="_pixel_filter_8cpp">PixelFilter.cpp</innerfile>
+    <innerfile refid="_region_filter_8cpp">RegionFilter.cpp</innerfile>
     <innerfile refid="_transparency_adjust_filter_8cpp">TransparencyAdjustFilter.cpp</innerfile>
     <briefdescription>
     </briefdescription>

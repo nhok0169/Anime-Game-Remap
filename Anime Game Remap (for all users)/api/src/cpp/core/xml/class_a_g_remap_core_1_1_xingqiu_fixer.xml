@@ -54,7 +54,7 @@ The fixer for a 6.1-era Xingqiu ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Xingqiu/XingqiuFixer.h" line="55" column="43" bodyfile="src/data/IniFixData/Xingqiu/XingqiuFixer.cpp" bodystart="90" bodyend="92"/>
+        <location file="include/AGRemapCore/data/IniFixData/Xingqiu/XingqiuFixer.h" line="55" column="43" bodyfile="src/data/IniFixData/Xingqiu/XingqiuFixer.cpp" bodystart="83" bodyend="85"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

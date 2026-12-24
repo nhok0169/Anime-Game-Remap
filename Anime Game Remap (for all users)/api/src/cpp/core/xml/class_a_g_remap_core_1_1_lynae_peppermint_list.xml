@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="35" column="36" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="135" bodyend="171"/>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="35" column="36" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="133" bodyend="171"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_peppermint_list_1a34fb63bfa997ec59524ec923856e7906" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_a_g_remap_core_1_1_w_w_m_i_list_1_1_own" kindref="compound">WWMIList::Own</ref></type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="40" column="34" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="176" bodyend="561"/>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="40" column="34" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="176" bodyend="546"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_peppermint_list_1ad10a724bb6f6171f66ab2f5688d977ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="45" column="45" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="564" bodyend="566"/>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="45" column="45" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="549" bodyend="551"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_lynae_peppermint_list_1a042e1bab5f2a774736cefaf60b35b84c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="50" column="43" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="569" bodyend="571"/>
+        <location file="include/AGRemapCore/data/IniFixData/LynaePeppermint/LynaePeppermintList.h" line="50" column="43" bodyfile="src/data/IniFixData/LynaePeppermint/LynaePeppermintList.cpp" bodystart="554" bodyend="556"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

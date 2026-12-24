@@ -36,7 +36,7 @@ The fixer for a 6.1-era CherryHuTao ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/CherryHuTao/CherryHuTaoFixer.h" line="48" column="43" bodyfile="src/data/IniFixData/CherryHuTao/CherryHuTaoFixer.cpp" bodystart="193" bodyend="195"/>
+        <location file="include/AGRemapCore/data/IniFixData/CherryHuTao/CherryHuTaoFixer.h" line="48" column="43" bodyfile="src/data/IniFixData/CherryHuTao/CherryHuTaoFixer.cpp" bodystart="165" bodyend="167"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -51,7 +51,7 @@ Pair this with :cpp:class:`CherryHuTaoParser`, and read it next to :cpp:class:`H
 
 The most involved fix here: a MERGE of four objects onto two, three texture edits,
 reflection sections to strip, and a register shift that belongs to only half the
-copies -- see :cpp:func:`GIMISteps::srcRemapRegs`
+copies -- see ``srcRemapRegs`` (:cpp:class:`GIMIClassicFixer`)
 </verbatim> </para>
     </detaileddescription>
     <location file="include/AGRemapCore/data/IniFixData/CherryHuTao/CherryHuTaoFixer.h" line="36" column="5" bodyfile="include/AGRemapCore/data/IniFixData/CherryHuTao/CherryHuTaoFixer.h" bodystart="36" bodyend="49"/>

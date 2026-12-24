@@ -6,13 +6,15 @@
     <includes local="no">memory</includes>
     <includes local="no">vector</includes>
     <includes refid="_base_tex_filter_8h" local="yes">AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h</includes>
-    <includedby refid="_chisa_fixer_8cpp" local="yes">src/data/IniFixData/Chisa/ChisaFixer.cpp</includedby>
-    <includedby refid="_chisa_parfait_fixer_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</includedby>
+    <includedby refid="_chisa_list_8cpp" local="yes">src/data/IniFixData/Chisa/ChisaList.cpp</includedby>
+    <includedby refid="_chisa_parfait_list_8cpp" local="yes">src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</includedby>
     <includedby refid="_region_filter_8cpp" local="yes">src/model/strategies/texEditors/texFilters/RegionFilter.cpp</includedby>
     <incdepgraph>
       <node id="5">
         <label>AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h</label>
         <link refid="_base_tex_filter_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
       </node>
       <node id="1">
         <label>include/AGRemapCore/model/strategies/texEditors/texFilters/RegionFilter.h</label>
@@ -32,6 +34,9 @@
       <node id="3">
         <label>memory</label>
       </node>
+      <node id="6">
+        <label>string</label>
+      </node>
       <node id="4">
         <label>vector</label>
       </node>
@@ -48,12 +53,12 @@
         </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/Chisa/ChisaFixer.cpp</label>
-        <link refid="_chisa_fixer_8cpp"/>
+        <label>src/data/IniFixData/Chisa/ChisaList.cpp</label>
+        <link refid="_chisa_list_8cpp"/>
       </node>
       <node id="3">
-        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitFixer.cpp</label>
-        <link refid="_chisa_parfait_fixer_8cpp"/>
+        <label>src/data/IniFixData/ChisaParfait/ChisaParfaitList.cpp</label>
+        <link refid="_chisa_parfait_list_8cpp"/>
       </node>
       <node id="4">
         <label>src/model/strategies/texEditors/texFilters/RegionFilter.cpp</label>

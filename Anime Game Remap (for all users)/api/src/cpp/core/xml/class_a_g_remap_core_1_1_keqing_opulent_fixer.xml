@@ -54,7 +54,7 @@ The fixer for a 6.1-era KeqingOpulent ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.h" line="53" column="43" bodyfile="src/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.cpp" bodystart="127" bodyend="129"/>
+        <location file="include/AGRemapCore/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.h" line="53" column="43" bodyfile="src/data/IniFixData/KeqingOpulent/KeqingOpulentFixer.cpp" bodystart="125" bodyend="127"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

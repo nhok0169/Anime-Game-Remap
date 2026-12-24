@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="33" column="36" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="20" bodyend="65"/>
+        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="33" column="36" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="20" bodyend="73"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_miyabi_list_1aa770740e7f43470e5e5fb16e440d5fcd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="38" column="45" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="68" bodyend="70"/>
+        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="38" column="45" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="76" bodyend="78"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_miyabi_list_1aa781ad08785d5c96f250f350db6eed11" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="43" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="73" bodyend="75"/>
+        <location file="include/AGRemapCore/data/IniFixData/Miyabi/MiyabiList.h" line="43" column="43" bodyfile="src/data/IniFixData/Miyabi/MiyabiList.cpp" bodystart="81" bodyend="83"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -42,7 +42,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/iftemplate/Z3IfPredGenerator.h" line="59" column="32" bodyfile="src/model/iftemplate/Z3IfPredGenerator.cpp" bodystart="381" bodyend="383"/>
+        <location file="include/AGRemapCore/model/iftemplate/Z3IfPredGenerator.h" line="59" column="32" bodyfile="src/model/iftemplate/Z3IfPredGenerator.cpp" bodystart="384" bodyend="386"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

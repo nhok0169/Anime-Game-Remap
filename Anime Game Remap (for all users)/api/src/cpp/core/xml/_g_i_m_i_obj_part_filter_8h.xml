@@ -15,17 +15,17 @@
     <includes refid="_if_content_part_colour_8h" local="yes">AGRemapCore/model/iftemplate/IfContentPartColour.h</includes>
     <includes refid="_ranges_8h" local="yes">AGRemapCore/tools/Ranges.h</includes>
     <includes local="yes">GIMIObjPartFilter.tpp</includes>
-    <includedby refid="_g_i_m_i_char_fixer_8cpp" local="yes">src/data/IniFixData/GIMICharFixer.cpp</includedby>
-    <includedby refid="_g_i_m_i_component_fixer_8cpp" local="yes">src/data/IniFixData/GIMIComponentFixer.cpp</includedby>
+    <includedby refid="_g_i_m_i_classic_fixer_8cpp" local="yes">src/data/IniFixData/GIMIClassicFixer.cpp</includedby>
+    <includedby refid="_g_i_m_i_steps_8cpp" local="yes">src/data/IniFixData/GIMISteps.cpp</includedby>
     <includedby refid="_raiden_fixer_8cpp" local="yes">src/data/IniFixData/Raiden/RaidenFixer.cpp</includedby>
     <incdepgraph>
-      <node id="29">
+      <node id="30">
         <label>Algo.tpp</label>
       </node>
-      <node id="35">
+      <node id="36">
         <label>BaseOrderedMultiMap.tpp</label>
       </node>
-      <node id="48">
+      <node id="49">
         <label>AGRemapCore/constants/IfPredPartType.h</label>
         <link refid="_if_pred_part_type_8h"/>
         <childnode refid="3" relation="include">
@@ -40,6 +40,8 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
       <node id="9">
         <label>AGRemapCore/model/SectionIterData.h</label>
@@ -52,21 +54,21 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
-        <childnode refid="51" relation="include">
+        <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="59" relation="include">
+        <childnode refid="60" relation="include">
         </childnode>
       </node>
-      <node id="60">
+      <node id="61">
         <label>AGRemapCore/model/Version.h</label>
         <link refid="_version_8h"/>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
@@ -79,7 +81,7 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="62">
+      <node id="63">
         <label>AGRemapCore/model/assets/ModDictAssets.h</label>
         <link refid="_mod_dict_assets_8h"/>
         <childnode refid="12" relation="include">
@@ -94,14 +96,14 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="63" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
         <childnode refid="64" relation="include">
         </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
       </node>
-      <node id="61">
+      <node id="62">
         <label>AGRemapCore/model/assets/ModMappedAssets.h</label>
         <link refid="_mod_mapped_assets_8h"/>
         <childnode refid="12" relation="include">
@@ -120,16 +122,16 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
-        <childnode refid="62" relation="include">
+        <childnode refid="61" relation="include">
         </childnode>
         <childnode refid="63" relation="include">
         </childnode>
-        <childnode refid="65" relation="include">
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
         </childnode>
       </node>
-      <node id="63">
+      <node id="64">
         <label>AGRemapCore/model/assets/Row.h</label>
         <link refid="_row_8h"/>
         <childnode refid="7" relation="include">
@@ -164,14 +166,14 @@
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="22" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="44">
+      <node id="45">
         <label>AGRemapCore/model/iftemplate/IfContentPartColour.h</label>
         <link refid="_if_content_part_colour_8h"/>
         <childnode refid="2" relation="include">
@@ -180,7 +182,7 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
@@ -190,7 +192,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -198,30 +200,30 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
-      <node id="47">
+      <node id="48">
         <label>AGRemapCore/model/iftemplate/IfPredPart.h</label>
         <link refid="_if_pred_part_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="50" relation="include">
         </childnode>
         <childnode refid="51" relation="include">
         </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
       </node>
-      <node id="46">
+      <node id="47">
         <label>AGRemapCore/model/iftemplate/IfTemplate.h</label>
         <link refid="_if_template_8h"/>
         <childnode refid="12" relation="include">
@@ -232,7 +234,7 @@
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
@@ -242,28 +244,32 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="56" relation="include">
-        </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
         <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="58" relation="include">
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
         </childnode>
       </node>
-      <node id="52">
+      <node id="53">
         <label>AGRemapCore/model/iftemplate/IfTemplateNode.h</label>
         <link refid="_if_template_node_8h"/>
         <childnode refid="12" relation="include">
@@ -276,7 +282,7 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
@@ -284,11 +290,11 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
-        <childnode refid="55" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
       </node>
       <node id="18">
@@ -300,27 +306,29 @@
         </childnode>
         <childnode refid="19" relation="include">
         </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
       </node>
-      <node id="56">
+      <node id="57">
         <label>AGRemapCore/model/iftemplate/IfTemplateTree.h</label>
         <link refid="_if_template_tree_8h"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
         <childnode refid="18" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="57" relation="include">
+        <childnode refid="58" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -342,35 +350,39 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="60" relation="include">
-        </childnode>
         <childnode refid="61" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="62" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="66" relation="include">
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>AGRemapCore/tools/Algo.h</label>
         <link refid="_algo_8h"/>
-        <childnode refid="27" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
       </node>
-      <node id="24">
+      <node id="22">
+        <label>AGRemapCore/tools/ObjectLifetime.h</label>
+        <link refid="_object_lifetime_8h"/>
+      </node>
+      <node id="25">
         <label>AGRemapCore/tools/Ranges.h</label>
         <link refid="_ranges_8h"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -378,9 +390,9 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="30" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
       </node>
       <node id="20">
@@ -395,32 +407,32 @@
         <childnode refid="21" relation="include">
         </childnode>
       </node>
-      <node id="53">
+      <node id="54">
         <label>AGRemapCore/tools/nodes/Node.h</label>
         <link refid="_node_8h"/>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="55" relation="include">
         </childnode>
       </node>
-      <node id="31">
+      <node id="32">
         <label>AGRemapCore/tools/orderedMultiMap/BaseOrderedMultiMap.h</label>
         <link refid="_base_ordered_multi_map_8h"/>
         <childnode refid="11" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
         <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="34" relation="include">
+        <childnode refid="35" relation="include">
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
@@ -430,18 +442,18 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="35" relation="include">
+        <childnode refid="36" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="23">
         <label>AGRemapCore/tools/orderedMultiMap/IOrderedMultiMap.h</label>
         <link refid="_i_ordered_multi_map_8h"/>
         <childnode refid="12" relation="include">
@@ -454,36 +466,36 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="24" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
-      <node id="38">
+      <node id="39">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMap.h</label>
         <link refid="_ordered_multi_map_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="36">
+      <node id="37">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapAdapter.h</label>
         <link refid="_ordered_multi_map_adapter_8h"/>
         <childnode refid="2" relation="include">
@@ -500,38 +512,38 @@
         </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-        <childnode refid="37" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
         <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
         </childnode>
       </node>
-      <node id="40">
+      <node id="41">
         <label>AGRemapCore/tools/orderedMultiMap/OrderedMultiMapSqrt.h</label>
         <link refid="_ordered_multi_map_sqrt_8h"/>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="2" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
-      <node id="49">
+      <node id="50">
         <label>AGRemapCore/tools/parsing/ParseContext.h</label>
         <link refid="_parse_context_8h"/>
         <childnode refid="3" relation="include">
@@ -541,83 +553,85 @@
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="50">
+      <node id="51">
         <label>AGRemapCore/tools/z3/Z3Context.h</label>
         <link refid="_z3_context_8h"/>
         <childnode refid="13" relation="include">
         </childnode>
       </node>
-      <node id="51">
+      <node id="52">
         <label>AGRemapCore/tools/z3/Z3Predicate.h</label>
         <link refid="_z3_predicate_8h"/>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
         </childnode>
       </node>
-      <node id="66">
+      <node id="67">
         <label>GIMIObjPartFilter.tpp</label>
       </node>
-      <node id="43">
+      <node id="44">
         <label>IfContentPart.tpp</label>
       </node>
-      <node id="45">
+      <node id="46">
         <label>IfContentPartColour.tpp</label>
       </node>
-      <node id="58">
+      <node id="59">
         <label>IfTemplate.tpp</label>
       </node>
-      <node id="55">
+      <node id="56">
         <label>IfTemplateNode.tpp</label>
       </node>
-      <node id="57">
+      <node id="58">
         <label>IfTemplateTree.tpp</label>
       </node>
       <node id="21">
         <label>IncIdGenerator.tpp</label>
       </node>
-      <node id="64">
+      <node id="65">
         <label>ModDictAssets.tpp</label>
       </node>
-      <node id="65">
+      <node id="66">
         <label>ModMappedAssets.tpp</label>
       </node>
-      <node id="54">
+      <node id="55">
         <label>Node.tpp</label>
       </node>
-      <node id="39">
+      <node id="40">
         <label>OrderedMultiMap.tpp</label>
       </node>
-      <node id="42">
+      <node id="43">
         <label>OrderedMultiMapSqrt.tpp</label>
       </node>
-      <node id="30">
+      <node id="31">
         <label>Ranges.tpp</label>
       </node>
-      <node id="59">
+      <node id="60">
         <label>SectionIterData.tpp</label>
       </node>
       <node id="11">
         <label>algorithm</label>
       </node>
-      <node id="41">
+      <node id="42">
         <label>cmath</label>
       </node>
       <node id="12">
         <label>cstddef</label>
       </node>
-      <node id="27">
+      <node id="28">
         <label>cstdint</label>
       </node>
       <node id="2">
         <label>functional</label>
       </node>
-      <node id="32">
+      <node id="33">
         <label>list</label>
       </node>
-      <node id="33">
+      <node id="34">
         <label>map</label>
       </node>
       <node id="13">
@@ -626,10 +640,10 @@
       <node id="3">
         <label>optional</label>
       </node>
-      <node id="28">
+      <node id="29">
         <label>queue</label>
       </node>
-      <node id="25">
+      <node id="26">
         <label>set</label>
       </node>
       <node id="14">
@@ -641,10 +655,10 @@
       <node id="17">
         <label>tsl/ordered_map.h</label>
       </node>
-      <node id="37">
+      <node id="38">
         <label>tsl/ordered_set.h</label>
       </node>
-      <node id="34">
+      <node id="35">
         <label>tuple</label>
       </node>
       <node id="15">
@@ -659,7 +673,7 @@
       <node id="6">
         <label>utility</label>
       </node>
-      <node id="23">
+      <node id="24">
         <label>variant</label>
       </node>
       <node id="7">
@@ -676,22 +690,16 @@
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
       </node>
       <node id="2">
-        <label>src/data/IniFixData/GIMICharFixer.cpp</label>
-        <link refid="_g_i_m_i_char_fixer_8cpp"/>
+        <label>src/data/IniFixData/GIMIClassicFixer.cpp</label>
+        <link refid="_g_i_m_i_classic_fixer_8cpp"/>
       </node>
       <node id="3">
-        <label>src/data/IniFixData/GIMIComponentFixer.cpp</label>
-        <link refid="_g_i_m_i_component_fixer_8cpp"/>
+        <label>src/data/IniFixData/GIMISteps.cpp</label>
+        <link refid="_g_i_m_i_steps_8cpp"/>
       </node>
       <node id="4">
-        <label>src/data/IniFixData/GIMIMergeFixer.cpp</label>
-        <link refid="_g_i_m_i_merge_fixer_8cpp"/>
-      </node>
-      <node id="5">
         <label>src/data/IniFixData/Raiden/RaidenFixer.cpp</label>
         <link refid="_raiden_fixer_8cpp"/>
       </node>
@@ -758,48 +766,54 @@
 <codeline lineno="114"><highlight class="normal"></highlight></codeline>
 <codeline lineno="124" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a49d66dc814cb18e79fdc9aea22229689" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a49d66dc814cb18e79fdc9aea22229689" kindref="member">PartFilter</ref><sp/>=<sp/>std::function&lt;<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a955089b66a5d2dcf4040ee7cfaf18341" kindref="member">OrderRanges</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a23c1e03b801efbfd7106481f3adebee2" kindref="member">IterData</ref>&amp;,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_mod_type" kindref="compound">ModType</ref>*,<sp/><ref refid="class_a_g_remap_core_1_1_ini_file" kindref="compound">IniFile</ref>*)&gt;;</highlight></codeline>
 <codeline lineno="125"><highlight class="normal"></highlight></codeline>
-<codeline lineno="135" refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref><sp/>{</highlight></codeline>
-<codeline lineno="139" refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a1550f9a75bb8f206765c778193c9b118" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>K<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a1550f9a75bb8f206765c778193c9b118" kindref="member">hashKey</ref>;</highlight></codeline>
-<codeline lineno="140"><highlight class="normal"></highlight></codeline>
-<codeline lineno="144" refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a5449b9bf89f1ad435f323170be2d774e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>K<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a5449b9bf89f1ad435f323170be2d774e" kindref="member">matchFirstIndexKey</ref>;</highlight></codeline>
-<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="146"><highlight class="normal"></highlight></codeline>
-<codeline lineno="150" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1abafbd622358f571ecc28b97f4f039860" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1abafbd622358f571ecc28b97f4f039860" kindref="member">defaultConfig</ref>();</highlight></codeline>
-<codeline lineno="151"><highlight class="normal"></highlight></codeline>
-<codeline lineno="171" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1afdaa04a532573ac733570693c93af389" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1afdaa04a532573ac733570693c93af389" kindref="member">GIMIObjPartFilter</ref>(<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad2e48ff088d7c36fb2572266ae3c4bc4" kindref="member">hashes</ref>,<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a09683e9de1accc2625007338b51aea45" kindref="member">indices</ref>,<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4a979f36fa36f0000e6d02da20b4dbae" kindref="member">KeySet</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a5b1e6809f0bcca6d630d4249c0ce83bd" kindref="member">indexHashKeys</ref><sp/>=<sp/>{},</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::optional&lt;Version&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a929db72c8a7c0864f219900b9583749e" kindref="member">version</ref><sp/>=<sp/>std::nullopt,</highlight></codeline>
-<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FilterConfig<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7ce8d69e8b638bc3ad5fad5ae3eba242" kindref="member">config</ref><sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1abafbd622358f571ecc28b97f4f039860" kindref="member">defaultConfig</ref>());</highlight></codeline>
-<codeline lineno="174"><highlight class="normal"></highlight></codeline>
-<codeline lineno="178" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a5b1e6809f0bcca6d630d4249c0ce83bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4a979f36fa36f0000e6d02da20b4dbae" kindref="member">KeySet</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a5b1e6809f0bcca6d630d4249c0ce83bd" kindref="member">indexHashKeys</ref>;</highlight></codeline>
-<codeline lineno="179"><highlight class="normal"></highlight></codeline>
-<codeline lineno="183" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a929db72c8a7c0864f219900b9583749e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::optional&lt;Version&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a929db72c8a7c0864f219900b9583749e" kindref="member">version</ref>;</highlight></codeline>
-<codeline lineno="184"><highlight class="normal"></highlight></codeline>
-<codeline lineno="188" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad2e48ff088d7c36fb2572266ae3c4bc4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad2e48ff088d7c36fb2572266ae3c4bc4" kindref="member">hashes</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="189"><highlight class="normal"></highlight></codeline>
-<codeline lineno="193" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a9042179a0175455c49f6d1df877ca8ee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a9042179a0175455c49f6d1df877ca8ee" kindref="member">setHashes</ref>(<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/>newHashes);</highlight></codeline>
-<codeline lineno="194"><highlight class="normal"></highlight></codeline>
-<codeline lineno="198" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a09683e9de1accc2625007338b51aea45" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a09683e9de1accc2625007338b51aea45" kindref="member">indices</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="199"><highlight class="normal"></highlight></codeline>
-<codeline lineno="203" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a88d6dda9e76eaf5cfb4326c36118399f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a88d6dda9e76eaf5cfb4326c36118399f" kindref="member">setIndices</ref>(<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/>newIndices);</highlight></codeline>
-<codeline lineno="204"><highlight class="normal"></highlight></codeline>
-<codeline lineno="208" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7ce8d69e8b638bc3ad5fad5ae3eba242" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref>&amp;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7ce8d69e8b638bc3ad5fad5ae3eba242" kindref="member">config</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="209"><highlight class="normal"></highlight></codeline>
-<codeline lineno="220" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4b42cb02ebf0ce7a70d2a8d96d5d79ed" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4a979f36fa36f0000e6d02da20b4dbae" kindref="member">KeySet</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4b42cb02ebf0ce7a70d2a8d96d5d79ed" kindref="member">keysToTrack</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="221"><highlight class="normal"></highlight></codeline>
-<codeline lineno="240" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a74259db1860fe732ff5277c74a22228a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a955089b66a5d2dcf4040ee7cfaf18341" kindref="member">OrderRanges</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a74259db1860fe732ff5277c74a22228a" kindref="member">window</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a6e6a12f1ee625755c775ac695c707876" kindref="member">ModObj</ref>&amp;<sp/>modObj,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a32362ba442ac7b6fbb17dbc0a24247eb" kindref="member">Colouring</ref>&amp;<sp/>colouring)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="241"><highlight class="normal"></highlight></codeline>
-<codeline lineno="258" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a295d40e2bc8a7ed474ee7f9860e6ded4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a49d66dc814cb18e79fdc9aea22229689" kindref="member">PartFilter</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a295d40e2bc8a7ed474ee7f9860e6ded4" kindref="member">filter</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a6e6a12f1ee625755c775ac695c707876" kindref="member">ModObj</ref>&amp;<sp/>modObj)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="259"><highlight class="normal"></highlight></codeline>
-<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
-<codeline lineno="261" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a45fc048dda71f91bf531782fc8c2c7d2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a45fc048dda71f91bf531782fc8c2c7d2" kindref="member">hashes_</ref>;</highlight></codeline>
-<codeline lineno="262" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7359608f120ce96cce55dbc189c5676b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7359608f120ce96cce55dbc189c5676b" kindref="member">indices_</ref>;</highlight></codeline>
-<codeline lineno="263" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ae9ed46b56275b608174dd9029f2673b0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ae9ed46b56275b608174dd9029f2673b0" kindref="member">config_</ref>;</highlight></codeline>
-<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="265"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="266"><highlight class="normal"></highlight></codeline>
-<codeline lineno="267"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;GIMIObjPartFilter.tpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="133" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7e22027c76725f3e7b1ffc26f15f4c5a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7e22027c76725f3e7b1ffc26f15f4c5a" kindref="member">PartPredicate</ref><sp/>=<sp/>std::function&lt;<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a955089b66a5d2dcf4040ee7cfaf18341" kindref="member">OrderRanges</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a23c1e03b801efbfd7106481f3adebee2" kindref="member">IterData</ref>&amp;)&gt;;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144" refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref><sp/>{</highlight></codeline>
+<codeline lineno="148" refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a1550f9a75bb8f206765c778193c9b118" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>K<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a1550f9a75bb8f206765c778193c9b118" kindref="member">hashKey</ref>;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153" refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a5449b9bf89f1ad435f323170be2d774e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>K<sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config_1a5449b9bf89f1ad435f323170be2d774e" kindref="member">matchFirstIndexKey</ref>;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1abafbd622358f571ecc28b97f4f039860" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1abafbd622358f571ecc28b97f4f039860" kindref="member">defaultConfig</ref>();</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="180" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1afdaa04a532573ac733570693c93af389" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1afdaa04a532573ac733570693c93af389" kindref="member">GIMIObjPartFilter</ref>(<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad2e48ff088d7c36fb2572266ae3c4bc4" kindref="member">hashes</ref>,<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a09683e9de1accc2625007338b51aea45" kindref="member">indices</ref>,<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4a979f36fa36f0000e6d02da20b4dbae" kindref="member">KeySet</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a5b1e6809f0bcca6d630d4249c0ce83bd" kindref="member">indexHashKeys</ref><sp/>=<sp/>{},</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::optional&lt;Version&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a929db72c8a7c0864f219900b9583749e" kindref="member">version</ref><sp/>=<sp/>std::nullopt,</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FilterConfig<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7ce8d69e8b638bc3ad5fad5ae3eba242" kindref="member">config</ref><sp/>=<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1abafbd622358f571ecc28b97f4f039860" kindref="member">defaultConfig</ref>());</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a5b1e6809f0bcca6d630d4249c0ce83bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4a979f36fa36f0000e6d02da20b4dbae" kindref="member">KeySet</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a5b1e6809f0bcca6d630d4249c0ce83bd" kindref="member">indexHashKeys</ref>;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a929db72c8a7c0864f219900b9583749e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::optional&lt;Version&gt;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a929db72c8a7c0864f219900b9583749e" kindref="member">version</ref>;</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad2e48ff088d7c36fb2572266ae3c4bc4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad2e48ff088d7c36fb2572266ae3c4bc4" kindref="member">hashes</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a9042179a0175455c49f6d1df877ca8ee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a9042179a0175455c49f6d1df877ca8ee" kindref="member">setHashes</ref>(<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/>newHashes);</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a09683e9de1accc2625007338b51aea45" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a09683e9de1accc2625007338b51aea45" kindref="member">indices</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"></highlight></codeline>
+<codeline lineno="212" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a88d6dda9e76eaf5cfb4326c36118399f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a88d6dda9e76eaf5cfb4326c36118399f" kindref="member">setIndices</ref>(<ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/>newIndices);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="217" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7ce8d69e8b638bc3ad5fad5ae3eba242" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref>&amp;<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7ce8d69e8b638bc3ad5fad5ae3eba242" kindref="member">config</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="229" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4b42cb02ebf0ce7a70d2a8d96d5d79ed" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4a979f36fa36f0000e6d02da20b4dbae" kindref="member">KeySet</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a4b42cb02ebf0ce7a70d2a8d96d5d79ed" kindref="member">keysToTrack</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight></codeline>
+<codeline lineno="249" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a74259db1860fe732ff5277c74a22228a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a955089b66a5d2dcf4040ee7cfaf18341" kindref="member">OrderRanges</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a74259db1860fe732ff5277c74a22228a" kindref="member">window</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a6e6a12f1ee625755c775ac695c707876" kindref="member">ModObj</ref>&amp;<sp/>modObj,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a32362ba442ac7b6fbb17dbc0a24247eb" kindref="member">Colouring</ref>&amp;<sp/>colouring)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"></highlight></codeline>
+<codeline lineno="267" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a295d40e2bc8a7ed474ee7f9860e6ded4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a49d66dc814cb18e79fdc9aea22229689" kindref="member">PartFilter</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a295d40e2bc8a7ed474ee7f9860e6ded4" kindref="member">filter</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a6e6a12f1ee625755c775ac695c707876" kindref="member">ModObj</ref>&amp;<sp/>modObj)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="268"><highlight class="normal"></highlight></codeline>
-<codeline lineno="269"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+<codeline lineno="287" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ae588b24f994660fe331fcbf68ac7d34c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a955089b66a5d2dcf4040ee7cfaf18341" kindref="member">OrderRanges</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ae588b24f994660fe331fcbf68ac7d34c" kindref="member">hashTypeWindow</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>K&amp;<sp/>hashType,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a32362ba442ac7b6fbb17dbc0a24247eb" kindref="member">Colouring</ref>&amp;<sp/>colouring)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"></highlight></codeline>
+<codeline lineno="302" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a3c8f75f6bcf7b0c04a3430281f60ea77" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7e22027c76725f3e7b1ffc26f15f4c5a" kindref="member">PartPredicate</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a3c8f75f6bcf7b0c04a3430281f60ea77" kindref="member">hashTypeParts</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>K&amp;<sp/>hashType)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="305" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a45fc048dda71f91bf531782fc8c2c7d2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a45fc048dda71f91bf531782fc8c2c7d2" kindref="member">hashes_</ref>;</highlight></codeline>
+<codeline lineno="306" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7359608f120ce96cce55dbc189c5676b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ad5ee6cb48afd2fbb416ac10c34fd5b24" kindref="member">Assets</ref>*<sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1a7359608f120ce96cce55dbc189c5676b" kindref="member">indices_</ref>;</highlight></codeline>
+<codeline lineno="307" refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ae9ed46b56275b608174dd9029f2673b0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1_1_filter_config" kindref="compound">FilterConfig</ref><sp/><ref refid="class_a_g_remap_core_1_1_g_i_m_i_obj_part_filter_1ae9ed46b56275b608174dd9029f2673b0" kindref="member">config_</ref>;</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="309"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"></highlight></codeline>
+<codeline lineno="311"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;GIMIObjPartFilter.tpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
     </programlisting>
     <location file="include/AGRemapCore/model/strategies/iniFixers/GIMIObjPartFilter.h"/>
   </compounddef>

@@ -54,7 +54,7 @@ The fixer for a 6.1-era Shenhe ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Shenhe/ShenheFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Shenhe/ShenheFixer.cpp" bodystart="101" bodyend="103"/>
+        <location file="include/AGRemapCore/data/IniFixData/Shenhe/ShenheFixer.h" line="54" column="43" bodyfile="src/data/IniFixData/Shenhe/ShenheFixer.cpp" bodystart="94" bodyend="96"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

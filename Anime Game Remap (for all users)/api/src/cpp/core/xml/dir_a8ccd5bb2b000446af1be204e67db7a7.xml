@@ -2,10 +2,9 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.17.0" xml:lang="en-US">
   <compounddef id="dir_a8ccd5bb2b000446af1be204e67db7a7" kind="dir">
     <compoundname>include/AGRemapCore/data/IniFixData/ChangliNymph</compoundname>
-    <innerfile refid="_changli_nymph_fixer_8h">ChangliNymphFixer.h</innerfile>
+    <innerfile refid="_changli_nymph_list_8h">ChangliNymphList.h</innerfile>
     <innerfile refid="_changli_nymph_shawl_shader_8h">ChangliNymphShawlShader.h</innerfile>
     <innerfile refid="_changli_nymph_sheer_shader_8h">ChangliNymphSheerShader.h</innerfile>
-    <innerfile refid="_changli_nymph_textures_8h">ChangliNymphTextures.h</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

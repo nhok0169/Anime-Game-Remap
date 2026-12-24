@@ -175,7 +175,41 @@ The specific colours to have their transparency adjusted. If this is
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="36" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="38" column="18" bodyfile="src/model/strategies/texEditors/texFilters/BaseTexFilter.cpp" bodystart="18" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AGRemapCore::BaseTexFilter::setGuide</definition>
+        <argsstring>(const std::string &amp;path)</argsstring>
+        <name>setGuide</name>
+        <qualifiedname>AGRemapCore::BaseTexFilter::setGuide</qualifiedname>
+        <reimplementedby refid="class_a_g_remap_core_1_1_guided_scale_filter_1a7e8430fd635ba7ff78f28db016c4decb">setGuide</reimplementedby>
+        <reimplementedby refid="class_a_g_remap_core_1_1_material_band_remap_filter_1a8d636a0775a290025d79fce3cdc05d7a">setGuide</reimplementedby>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><verbatim>embed:rst 
+Takes the file of the texture this filter is guided by -- eg. the diffuse a light map&apos;s bands are gated by
+(:cpp:member:`MaterialBandRemapFilter::diffusePath`). No-op by default, for a filter guided by nothing
+</verbatim></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The guide&apos;s file </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" line="56" column="26" bodyfile="include/AGRemapCore/model/strategies/texEditors/texFilters/BaseTexFilter.h" bodystart="56" bodyend="56"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -218,6 +252,7 @@ underlying per-pixel adjustment
       <member refid="class_a_g_remap_core_1_1_transparency_adjust_filter_1ab5fe73c35842cc8247b39fce60867e36" prot="public" virt="non-virtual"><scope>AGRemapCore::TransparencyAdjustFilter</scope><name>alphaChange</name></member>
       <member refid="class_a_g_remap_core_1_1_transparency_adjust_filter_1aba849ff045519728c1a552ce7d36a819" prot="public" virt="non-virtual"><scope>AGRemapCore::TransparencyAdjustFilter</scope><name>coloursToFilter</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a7380f6c35e0b7641018c1b8e9b82ed1f" prot="public" virt="non-virtual"><scope>AGRemapCore::TransparencyAdjustFilter</scope><name>operator()</name></member>
+      <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a1382c9cb2be0492aef111992ebceadf1" prot="public" virt="virtual"><scope>AGRemapCore::TransparencyAdjustFilter</scope><name>setGuide</name></member>
       <member refid="class_a_g_remap_core_1_1_transparency_adjust_filter_1a011e8521f6eccc5952f26fe5a9bbc636" prot="public" virt="virtual"><scope>AGRemapCore::TransparencyAdjustFilter</scope><name>transform</name></member>
       <member refid="class_a_g_remap_core_1_1_transparency_adjust_filter_1a608ed002691e773ce134720fca5a06dd" prot="public" virt="non-virtual"><scope>AGRemapCore::TransparencyAdjustFilter</scope><name>TransparencyAdjustFilter</name></member>
       <member refid="class_a_g_remap_core_1_1_base_tex_filter_1a3c6cf0921cb9288dbffedfd8239187bf" prot="public" virt="virtual"><scope>AGRemapCore::TransparencyAdjustFilter</scope><name>~BaseTexFilter</name></member>

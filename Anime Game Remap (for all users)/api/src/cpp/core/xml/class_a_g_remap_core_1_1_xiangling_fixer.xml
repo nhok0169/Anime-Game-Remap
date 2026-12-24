@@ -36,7 +36,7 @@ The fixer for a 4.0-era Xiangling ``.ini`` file -- what
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Xiangling/XianglingFixer.h" line="49" column="43" bodyfile="src/data/IniFixData/Xiangling/XianglingFixer.cpp" bodystart="152" bodyend="154"/>
+        <location file="include/AGRemapCore/data/IniFixData/Xiangling/XianglingFixer.h" line="49" column="43" bodyfile="src/data/IniFixData/Xiangling/XianglingFixer.cpp" bodystart="146" bodyend="148"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

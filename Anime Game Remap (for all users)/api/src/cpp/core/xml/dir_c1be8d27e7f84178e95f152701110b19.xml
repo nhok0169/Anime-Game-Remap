@@ -4,6 +4,9 @@
     <compoundname>src/data</compoundname>
     <innerdir refid="dir_82009e210a73cd366840ef294f589db5">src/data/IniFixData</innerdir>
     <innerdir refid="dir_df0b2e46aa21082a50857c608f6eb4fd">src/data/IniParseData</innerdir>
+    <innerfile refid="_bone_centroid_data_8cpp">BoneCentroidData.cpp</innerfile>
+    <innerfile refid="_draw_pass_data_8cpp">DrawPassData.cpp</innerfile>
+    <innerfile refid="_game_shader_data_8cpp">GameShaderData.cpp</innerfile>
     <innerfile refid="_hash_data_8cpp">HashData.cpp</innerfile>
     <innerfile refid="_hash_to_mod_obj_data_8cpp">HashToModObjData.cpp</innerfile>
     <innerfile refid="_index_count_data_8cpp">IndexCountData.cpp</innerfile>
@@ -11,13 +14,21 @@
     <innerfile refid="_ini_fix_builder_data_8cpp">IniFixBuilderData.cpp</innerfile>
     <innerfile refid="_ini_parse_builder_data_8cpp">IniParseBuilderData.cpp</innerfile>
     <innerfile refid="_ini_remove_builder_data_8cpp">IniRemoveBuilderData.cpp</innerfile>
+    <innerfile refid="_material_code_data_8cpp">MaterialCodeData.cpp</innerfile>
+    <innerfile refid="_material_colour_data_8cpp">MaterialColourData.cpp</innerfile>
     <innerfile refid="_mod_data_assets_8cpp">ModDataAssets.cpp</innerfile>
+    <innerfile refid="_rabbit_f_x_8cpp">RabbitFX.cpp</innerfile>
     <innerfile refid="_shape_key_checksum_data_8cpp">ShapeKeyChecksumData.cpp</innerfile>
+    <innerfile refid="_shape_key_dispatch_size_data_8cpp">ShapeKeyDispatchSizeData.cpp</innerfile>
+    <innerfile refid="_shape_key_remap_data_8cpp">ShapeKeyRemapData.cpp</innerfile>
+    <innerfile refid="_texture_desc_data_8cpp">TextureDescData.cpp</innerfile>
+    <innerfile refid="_texture_kind_data_8cpp">TextureKindData.cpp</innerfile>
+    <innerfile refid="_texture_register_data_8cpp">TextureRegisterData.cpp</innerfile>
+    <innerfile refid="_texture_thumbprint_data_8cpp">TextureThumbprintData.cpp</innerfile>
     <innerfile refid="_vertex_count_data_8cpp">VertexCountData.cpp</innerfile>
     <innerfile refid="_v_g_count_data_8cpp">VGCountData.cpp</innerfile>
     <innerfile refid="_v_g_offset_data_8cpp">VGOffsetData.cpp</innerfile>
     <innerfile refid="_v_g_remap_data_8cpp">VGRemapData.cpp</innerfile>
-    <innerfile refid="_w_w_m_i_texture_roles_8cpp">WWMITextureRoles.cpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

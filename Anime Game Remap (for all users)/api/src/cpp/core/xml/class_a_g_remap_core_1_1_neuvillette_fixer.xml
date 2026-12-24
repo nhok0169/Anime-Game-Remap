@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Neuvillette/NeuvilletteFixer.h" line="42" column="43" bodyfile="src/data/IniFixData/Neuvillette/NeuvilletteFixer.cpp" bodystart="156" bodyend="158"/>
+        <location file="include/AGRemapCore/data/IniFixData/Neuvillette/NeuvilletteFixer.h" line="42" column="43" bodyfile="src/data/IniFixData/Neuvillette/NeuvilletteFixer.cpp" bodystart="155" bodyend="157"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -39,7 +39,8 @@ namespace AGRemapCore {
         using K = IniKeywords;
         using Files = std::unordered_map<std::string, FileAddCreate<>::File>;
 
-        // the value of the fourth UV set the cut outlines read, which nothing else that draws those parts does
+        // the value of the fourth UV set the cut outlines read (MornyePlushOutlineShader40's TEXCOORD3.x), which nothing else that
+        // draws those parts does
         constexpr std::size_t ColourAlphaValue = 6;
 
         // 'files' (the cleaned texcoords, if the clean changed any) with each vertex colour's alpha of the parts whose outline
@@ -51,11 +52,6 @@ namespace AGRemapCore {
                 return files;
             }
             const IniParseData& data = fix.parser->parseData();
-            const auto declared = [&data](const std::string& key, const std::string& otherwise) {
-                const auto* row = data.firstCollected(IniParseRows::Declared, K::WWMITexcoordBuffer, key);
-                return row == nullptr ? otherwise : std::string(StringTools::strip(row->value));
-            };
-            const std::string stride = declared(K::Stride, "16");
 
             const std::vector<long long> indices = IbFile(*index).getIndices();
             std::set<std::size_t> cards;
@@ -72,7 +68,7 @@ namespace AGRemapCore {
             }
 
             const auto cleaned = files.find(fix.names->texcoord);
-            TexcoordFile texcoord(cleaned == files.end() ? BinarySrc(*path) : BinarySrc(cleaned->second.bytes), TexcoordFile::halfElements(std::stoul(stride)));
+            TexcoordFile texcoord(cleaned == files.end() ? BinarySrc(*path) : BinarySrc(cleaned->second.bytes), TexcoordFile::halfElements(std::stoul(fix.texcoordStride())));
             std::vector<double> alphas = texcoord.column(TexcoordFile::UVKey, ColourAlphaValue);
             if (alphas.empty() || cards.empty()) {
                 return files;
@@ -96,11 +92,7 @@ namespace AGRemapCore {
             }
             texcoord.encodeAll(columns);
 
-            FileAddCreate<>::File file;
-            file.keys = {{K::Type, K::Buffer}, {K::Format, declared(K::Format, K::FormatR16G16Float)}, {K::Stride, stride}};
-            file.file = (fix.meshFolder.empty() ? "" : fix.meshFolder + "/") + fix.names->target + K::Remap + "Texcoord.buf";
-            file.bytes = texcoord.read();
-            files[fix.names->texcoord] = std::move(file);
+            files[fix.names->texcoord] = fix.texcoordFile(texcoord.read());
             return files;
         }
     }

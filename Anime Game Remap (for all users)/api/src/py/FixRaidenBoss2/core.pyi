@@ -26362,8 +26362,6 @@ class RabbitFX:
         Every method is static; the class holds nothing
         
     """
-    CutoutKey: typing.ClassVar[str] = 'Resource\\RabbitFX\\Cutoutmap'
-    DiffuseKey: typing.ClassVar[str] = 'Resource\\RabbitFX\\Diffuse'
     FlagKeys: typing.ClassVar[list] = ['x187', 'y187', 'z187', 'w187']
     GlowMapKey: typing.ClassVar[str] = 'Resource\\RabbitFX\\GlowMap'
     Name: typing.ClassVar[str] = 'RabbitFX'
@@ -38917,6 +38915,14 @@ class WWMIList:
             """
         @main.setter
         def main(self, arg0: collections.abc.Sequence[tuple[str, WWMIList.MainList]]) -> None:
+            ...
+        @property
+        def noneWhereMissing(self) -> list[str]:
+            """
+            List[:class:`str`]: roles bound to no texture where the mod overrides her current one with a file that is not there, as 3DMigoto does where the mod checks for that texture (on any register: game updates move them)
+            """
+        @noneWhereMissing.setter
+        def noneWhereMissing(self, arg0: collections.abc.Sequence[str]) -> None:
             ...
         @property
         def other(self) -> list[tuple[str, list[tuple[str, list[WWMIList.Role]]]]]:

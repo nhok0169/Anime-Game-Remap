@@ -151,6 +151,7 @@ is a list of ``(key, value)`` pairs
         .def_readwrite("overlayRoles", &L::Table::overlayRoles, "List[Tuple[:class:`str`, List[:class:`str`]]]: a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them")
         .def_readwrite("created", &L::Table::created, "List[Tuple[:class:`str`, :class:`WWMIList.Created`]]: the roles the fix makes")
         .def_readwrite("gameOnly", &L::Table::gameOnly, "List[:class:`str`]: roles left to the game whatever the mod binds")
+        .def_readwrite("noneWhereMissing", &L::Table::noneWhereMissing, "List[:class:`str`]: roles bound to no texture where the mod overrides her current one with a file that is not there, as 3DMigoto does where the mod checks for that texture (on any register: game updates move them)")
         .def_readwrite("gameLeft", &L::Table::gameLeft, "List[:class:`str`]: roles with no stand-in (the target draws its own)")
         .def_readwrite("flatLeft", &L::Table::flatLeft, "List[:class:`str`]: roles a flat file of the mod's leaves to the game")
         .def_readwrite("extraDownloads", &L::Table::extraDownloads, "List[:class:`str`]: her game textures a step reads besides the lists'")

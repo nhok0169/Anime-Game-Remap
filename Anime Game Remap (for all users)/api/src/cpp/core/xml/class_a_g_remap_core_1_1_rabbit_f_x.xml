@@ -68,38 +68,6 @@
         </inbodydescription>
         <location file="include/AGRemapCore/data/RabbitFX.h" line="58" column="45" bodyfile="include/AGRemapCore/data/RabbitFX.h" bodystart="58" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_rabbit_f_x_1a61672fd76877244ecc2f4cf625f08bdc" prot="public" static="yes" mutable="no">
-        <type>const std::string</type>
-        <definition>const std::string AGRemapCore::RabbitFX::DiffuseKey</definition>
-        <argsstring></argsstring>
-        <name>DiffuseKey</name>
-        <qualifiedname>AGRemapCore::RabbitFX::DiffuseKey</qualifiedname>
-        <initializer>= std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Diffuse&quot;</initializer>
-        <briefdescription>
-<para>The key a mod sets a part&apos;s diffuse with. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="63" column="45" bodyfile="include/AGRemapCore/data/RabbitFX.h" bodystart="63" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_a_g_remap_core_1_1_rabbit_f_x_1a54a4c99c5ff47871c1d5e24b683ad774" prot="public" static="yes" mutable="no">
-        <type>const std::string</type>
-        <definition>const std::string AGRemapCore::RabbitFX::CutoutKey</definition>
-        <argsstring></argsstring>
-        <name>CutoutKey</name>
-        <qualifiedname>AGRemapCore::RabbitFX::CutoutKey</qualifiedname>
-        <initializer>= std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Cutoutmap&quot;</initializer>
-        <briefdescription>
-<para>The key a mod sets a part&apos;s cut-out map with, which <ref refid="class_a_g_remap_core_1_1_rabbit_f_x" kindref="compound">RabbitFX</ref> reads in place of the game&apos;s wherever <ref refid="class_a_g_remap_core_1_1_rabbit_f_x_1a61672fd76877244ecc2f4cf625f08bdc" kindref="member">DiffuseKey</ref> is set <ndash/> nothing where the mod sets none. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="69" column="45" bodyfile="include/AGRemapCore/data/RabbitFX.h" bodystart="69" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="variable" id="class_a_g_remap_core_1_1_rabbit_f_x_1aa00cb041ab944c9444acbaf0245f9606" prot="public" static="yes" mutable="no">
         <type>const std::array&lt; std::string, 6 &gt;</type>
         <definition>const std::array&lt;std::string, 6&gt; AGRemapCore::RabbitFX::TextureKeys</definition>
@@ -107,11 +75,11 @@
         <name>TextureKeys</name>
         <qualifiedname>AGRemapCore::RabbitFX::TextureKeys</qualifiedname>
         <initializer>                                       = {
-<ref refid="class_a_g_remap_core_1_1_rabbit_f_x_1a61672fd76877244ecc2f4cf625f08bdc" kindref="member">DiffuseKey</ref>,
+std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Diffuse&quot;,
 std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Lightmap&quot;,
 std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Normalmap&quot;,
 std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Materialmap&quot;,
-<ref refid="class_a_g_remap_core_1_1_rabbit_f_x_1a54a4c99c5ff47871c1d5e24b683ad774" kindref="member">CutoutKey</ref>,
+std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Cutoutmap&quot;,
 std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) + &quot;Specialmap&quot;}</initializer>
         <briefdescription>
 <para>The keys <ref refid="class_a_g_remap_core_1_1_rabbit_f_x" kindref="compound">RabbitFX</ref>&apos;s <computeroutput>SetTextures</computeroutput> reads a part&apos;s textures from (<computeroutput>Resource\<ref refid="class_a_g_remap_core_1_1_rabbit_f_x" kindref="compound">RabbitFX</ref>\Diffuse</computeroutput>, ...). </para>
@@ -120,7 +88,7 @@ std::string(&quot;Resource&quot;) + char(92) + &quot;RabbitFX&quot; + char(92) +
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="74" column="44" bodyfile="include/AGRemapCore/data/RabbitFX.h" bodystart="74" bodyend="80"/>
+        <location file="include/AGRemapCore/data/RabbitFX.h" line="63" column="44" bodyfile="include/AGRemapCore/data/RabbitFX.h" bodystart="63" bodyend="69"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -161,7 +129,7 @@ header: ``3`` for ``filter_index = 1718.3`` .. ``6`` for ``1718.6``, ``0`` for n
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="98" column="24" bodyfile="src/data/RabbitFX.cpp" bodystart="26" bodyend="32"/>
+        <location file="include/AGRemapCore/data/RabbitFX.h" line="87" column="24" bodyfile="src/data/RabbitFX.cpp" bodystart="26" bodyend="32"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_rabbit_f_x_1a7c958f4ccc45125a0a1fc531fb4acf2e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -231,7 +199,7 @@ that is not on disk -- a game texture&apos;s :cpp:class:`TextureDescs` row, say)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="114" column="24" bodyfile="src/data/RabbitFX.cpp" bodystart="43" bodyend="66"/>
+        <location file="include/AGRemapCore/data/RabbitFX.h" line="103" column="24" bodyfile="src/data/RabbitFX.cpp" bodystart="43" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_rabbit_f_x_1a1f9d6511821728a8503c23aeed113f1e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -298,7 +266,7 @@ that is not on disk -- a game texture&apos;s :cpp:class:`TextureDescs` row, say)
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="126" column="24" bodyfile="src/data/RabbitFX.cpp" bodystart="34" bodyend="41"/>
+        <location file="include/AGRemapCore/data/RabbitFX.h" line="115" column="24" bodyfile="src/data/RabbitFX.cpp" bodystart="34" bodyend="41"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_rabbit_f_x_1ac74c6108b22de6d1a3c049c3e1620adc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::array&lt; int, 4 &gt;</type>
@@ -333,7 +301,7 @@ can know; it is ``0`` here
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="140" column="31" bodyfile="src/data/RabbitFX.cpp" bodystart="68" bodyend="80"/>
+        <location file="include/AGRemapCore/data/RabbitFX.h" line="129" column="31" bodyfile="src/data/RabbitFX.cpp" bodystart="68" bodyend="80"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_rabbit_f_x_1ad8c161164f1abf7e2bd5d12a09834a25" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -362,7 +330,7 @@ can know; it is ``0`` here
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="147" column="25" bodyfile="src/data/RabbitFX.cpp" bodystart="82" bodyend="84"/>
+        <location file="include/AGRemapCore/data/RabbitFX.h" line="136" column="25" bodyfile="src/data/RabbitFX.cpp" bodystart="82" bodyend="84"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_rabbit_f_x_1a7c34bf70df98798eff673071afa293c5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -406,7 +374,7 @@ Whether a `KVP`_ is one of RabbitFX&apos;s own: a resource under
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/RabbitFX.h" line="159" column="25" bodyfile="src/data/RabbitFX.cpp" bodystart="86" bodyend="90"/>
+        <location file="include/AGRemapCore/data/RabbitFX.h" line="148" column="25" bodyfile="src/data/RabbitFX.cpp" bodystart="86" bodyend="90"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -424,10 +392,8 @@ from the source&apos;s textures (:cpp:func:`textureTag`, :cpp:func:`routingFlags
 the call (:cpp:member:`FlagKeys`)
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/RabbitFX.h" line="38" column="5" bodyfile="include/AGRemapCore/data/RabbitFX.h" bodystart="38" bodyend="160"/>
+    <location file="include/AGRemapCore/data/RabbitFX.h" line="38" column="5" bodyfile="include/AGRemapCore/data/RabbitFX.h" bodystart="38" bodyend="149"/>
     <listofallmembers>
-      <member refid="class_a_g_remap_core_1_1_rabbit_f_x_1a54a4c99c5ff47871c1d5e24b683ad774" prot="public" virt="non-virtual"><scope>AGRemapCore::RabbitFX</scope><name>CutoutKey</name></member>
-      <member refid="class_a_g_remap_core_1_1_rabbit_f_x_1a61672fd76877244ecc2f4cf625f08bdc" prot="public" virt="non-virtual"><scope>AGRemapCore::RabbitFX</scope><name>DiffuseKey</name></member>
       <member refid="class_a_g_remap_core_1_1_rabbit_f_x_1a7db3af6ee18fb7741818ac5813a78f93" prot="public" virt="non-virtual"><scope>AGRemapCore::RabbitFX</scope><name>FlagKeys</name></member>
       <member refid="class_a_g_remap_core_1_1_rabbit_f_x_1acd69e0a602c81d9323cd1c7f37472ba5" prot="public" virt="non-virtual"><scope>AGRemapCore::RabbitFX</scope><name>GlowMapKey</name></member>
       <member refid="class_a_g_remap_core_1_1_rabbit_f_x_1a7c34bf70df98798eff673071afa293c5" prot="public" virt="non-virtual"><scope>AGRemapCore::RabbitFX</scope><name>isOwnKVP</name></member>

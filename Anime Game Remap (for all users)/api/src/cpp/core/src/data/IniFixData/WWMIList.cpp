@@ -293,6 +293,29 @@ namespace AGRemapCore {
     }
 
 
+    namespace {
+        // what the mod declares for its texcoord buffer's 'key', else 'otherwise'
+        std::string texcoordDeclared(const WWMIList::FixerRun& run, const std::string& key, const std::string& otherwise) {
+            const auto* row = run.parser->parseData().firstCollected(IniParseRows::Declared, IniKeywords::WWMITexcoordBuffer, key);
+            return row == nullptr ? otherwise : stripped(row->value);
+        }
+    }
+
+    std::string WWMIList::FixerRun::texcoordStride() const {
+        return texcoordDeclared(*this, IniKeywords::Stride, "16");
+    }
+
+
+    FileAddCreate<>::File WWMIList::FixerRun::texcoordFile(std::vector<std::uint8_t> bytes) const {
+        FileAddCreate<>::File file;
+        file.keys = {{IniKeywords::Type, IniKeywords::Buffer}, {IniKeywords::Format, texcoordDeclared(*this, IniKeywords::Format, IniKeywords::FormatR16G16Float)},
+                     {IniKeywords::Stride, texcoordStride()}};
+        file.file = (meshFolder.empty() ? "" : meshFolder + "/") + names->target + IniKeywords::Remap + "Texcoord.buf";
+        file.bytes = std::move(bytes);
+        return file;
+    }
+
+
     const std::string& WWMIList::FixerRun::afterSharedList(const std::string& c) const {
         const auto own = afterSharedOf.find(c);
         return own == afterSharedOf.end() ? afterShared : own->second;
@@ -704,13 +727,12 @@ namespace AGRemapCore {
             }, "boneNumbering")));
             steps.back()->name = "boneNumbering";
 
-            // ---- what binds each of her roles in the mod, in the order 3DMigoto runs it, each under its own `if`: what the
-            //      component binds at the role's register, then -- where the component checks its textures
-            //      (CheckTextureOverride = ps-tN) -- the mod's overrides of the role's hashes, oldest hash first
-            //      (only the game's current one fires, so the newest a mod overrides has the last word) and one hash's
-            //      sections as 3DMigoto runs them all, by match_priority then section name -- the last `this` has the last
-            //      word where it fires -- a resource the mod could use only (its file in the folder and, for a mask, not
-            //      flat); else a file that IS one of her game textures by its pixels (a mask not flat either); where this
+            // ---- what binds each of her roles in the mod, the last to bind having the word, each under its own `if`: -- where the
+            //      component checks its textures (CheckTextureOverride = ps-tN) -- the mod's overrides of the role's hashes,
+            //      oldest hash first (only the game's current one fires, so the newest a mod overrides has the last word) and
+            //      one hash's sections as 3DMigoto runs them all, by match_priority then section name, then what the component
+            //      binds at the role's register -- a resource the mod could use only (its file in the folder and, for a mask, not
+            //      flat; a `noneWhereMissing` role's override of her current hash with no file binds `null`); else a file that IS one of her game textures by its pixels (a mask not flat either); where this
             //      file binds none, what a LINKED .ini binds on the component's draw at that file's starting values, its
             //      file declared by the fix. A role left to the game is bound by nothing
             //   drawnWhere: the states each component draws in, which the bindings are asked to cover -- WWMI runs a mod's
@@ -820,7 +842,7 @@ namespace AGRemapCore {
             }, "identified")));
             steps.push_back(apply(Apply::of<Rows, Rows, L::LinkedFiles, L::Identified, L::PassTags, L::SourceRegs>(
                     {Rows_, This, "linkedFiles", "identified", "passTags", "sourceRegs"},
-                    [&S, &n, table, SOURCE, iniFile, masks](const Rows& objRows, const Rows& textures, const L::LinkedFiles& linked, const L::Identified& identified,
+                    [&S, &n, table, SOURCE, FROM, iniFile, masks](const Rows& objRows, const Rows& textures, const L::LinkedFiles& linked, const L::Identified& identified,
                                                             const L::PassTags& passTags, const L::SourceRegs& sourceRegs) {
                 const auto usable = [&](const std::string& role, const std::string& resource) {
                     const std::optional<std::string> path = existing(iniFile, resource);
@@ -859,19 +881,17 @@ namespace AGRemapCore {
                         return std::make_tuple(-S.hashes->age(SOURCE, hashOf(a)), priorityOf(a), a->section)
                             < std::make_tuple(-S.hashes->age(SOURCE, hashOf(b)), priorityOf(b), b->section);
                     });
-                    // the last to bind has the word: the overrides, then RabbitFX's cut-out map, then the section's own lines.
-                    //   RabbitFX reads its Cutoutmap in place of a role wherever its Diffuse is set, none there being no texture at
-                    //   all: a Cutoutmap line of the section's own wins over that
-                    const std::string* cutOutRole = roleAt(sourceRegs.at(c), RabbitFX::CutoutKey);
-                    std::vector<const Row*> cutOut = cutOutRole != nullptr && *cutOutRole == role ? C::rowsOf(objRows, ModObj("", c), RabbitFX::DiffuseKey) : std::vector<const Row*>{};
-                    ordered.insert(ordered.begin(), cutOut.begin(), cutOut.end());
-                    //   an own line after the check overwrites what an override bound, and one before it leaves a texture of the
-                    //   mod's bound, which no override's hash matches
+                    // the section's own lines have the last word, as 3DMigoto runs them: one after the check overwrites what
+                    // an override bound, and one before it leaves a texture of the mod's bound, which no override's hash matches
                     ordered.insert(ordered.begin(), overriding.begin(), overriding.end());
                     const std::vector<Pair>& tags = passTags.at(c);
                     for (const Row* r : ordered) {
-                        const bool none = contains(cutOut, r);
-                        const std::string resource = none ? "null" : iniFile->resourceNamed(r->value);
+                        // an override of her current texture with a file that is not there binds no texture at all
+                        const std::string named = iniFile->resourceNamed(r->value);
+                        const bool none = contains(table.noneWhereMissing, role) && contains(overriding, r)
+                            && StringTools::equalsIgnoreCase(hashOf(r), S.hashes->get({SOURCE, role}, FROM, false).value_or(""))
+                            && iniFile->resourcePath(named).has_value() && !existing(iniFile, named).has_value();
+                        const std::string resource = none ? "null" : named;
                         if (!none && !usable(role, resource)) {
                             continue;
                         }
@@ -1237,23 +1257,15 @@ namespace AGRemapCore {
             //      something; what the blend remap reads besides the blend (the vertex group row of the mod's numbering, and
             //      -- a mod from before the merged skeleton -- its components lifted into her merged skeleton: VGRemaps
             //      component -> "", at the mod's numbering)
-            steps.push_back(apply(Apply::of<>({}, [iniFile, parser, &n, join, MESH_FOLDER, TARGET]() {
+            steps.push_back(apply(Apply::of<>({}, [iniFile, &n, &run]() {
                 std::unordered_map<std::string, FileAddCreate<>::File> files;
                 const std::optional<std::string> texcoord = iniFile->resourcePath(K::WWMITexcoordBuffer), index = iniFile->resourcePath(K::WWMIIndexBuffer);
                 if (!texcoord.has_value() || !index.has_value()) {
                     return files;
                 }
-                const auto* format = parser->parseData().firstCollected(Declared, K::WWMITexcoordBuffer, K::Format);
-                const auto* stride = parser->parseData().firstCollected(Declared, K::WWMITexcoordBuffer, K::Stride);
-                const std::string fmt = format == nullptr ? K::FormatR16G16Float : stripped(format->value);
-                const std::string strideStr = stride == nullptr ? "16" : stripped(stride->value);
-                std::optional<std::vector<std::uint8_t>> cleaned = TexcoordFile::cleanedBytes(*texcoord, std::stoul(strideStr), *index);
+                std::optional<std::vector<std::uint8_t>> cleaned = TexcoordFile::cleanedBytes(*texcoord, std::stoul(run.texcoordStride()), *index);
                 if (cleaned.has_value()) {
-                    FileAddCreate<>::File file;
-                    file.keys = {{K::Type, K::Buffer}, {K::Format, fmt}, {K::Stride, strideStr}};
-                    file.file = join(MESH_FOLDER, TARGET + K::Remap + "Texcoord.buf");
-                    file.bytes = std::move(*cleaned);
-                    files[n.texcoord] = std::move(file);
+                    files[n.texcoord] = run.texcoordFile(std::move(*cleaned));
                 }
                 return files;
             }, "texcoordFile")));

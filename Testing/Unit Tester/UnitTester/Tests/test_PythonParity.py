@@ -404,27 +404,29 @@ class PythonParityTest(unittest.TestCase):
         with self.assertRaises(TypeError):
             FRB.WWMIList.TexEdit("Blue", 5)
 
-    def test_wwmiFix_rabbitFXsCutoutMap_standsInForTheGlow(self):
-        # RabbitFX reads its cut-out map in place of her body's glow map: the mod's where it sets one, no texture where it sets none
-        for cutout, bound in (("", "null"), ("    Resource\\RabbitFX\\Cutoutmap = ref ResourceGlow\n", "ResourceGlow")):
-            temp = tempfile.TemporaryDirectory(prefix = "AGRemapRabbitFX")
+    def test_wwmiFix_overrideOfAMissingFile_bindsNoTexture(self):
+        # the mod overrides her current glow map: its file where it is there, no texture where it is not, the game's for an old hash
+        for hash, file, bound in (("2dd3d65d", "Glow", r"(ref )?ResourceGlow\b"), ("2dd3d65d", "Gone", r"null\b"), ("75ce0c21", "Gone", r"(ref )?ResourceMornyeUpperGlow")):
+            temp = tempfile.TemporaryDirectory(prefix = "AGRemapMissingFile")
             self.addCleanup(temp.cleanup)
             folder = temp.name
-            with open(os.path.join(folder, "Position.buf"), "wb") as file:
-                file.write(bytes(36))
+            with open(os.path.join(folder, "Position.buf"), "wb") as buffer:
+                buffer.write(bytes(36))
             for name in ("Diffuse", "Glow"):
                 texture = FRB.CppTextureFile(os.path.join(folder, name + ".dds"))
                 texture.setPixels(bytes(range(64)), 4, 4)
                 texture.save(compress = False)
-            with open(os.path.join(folder, "mod.ini"), "w", encoding = "utf-8") as file:
-                file.write("[TextureOverrideComponent3]\nhash = 691e4f5f\nmatch_first_index = 76869\nmatch_index_count = 83982\nhandling = skip\n"
-                           "if $object_detected\n    Resource\\RabbitFX\\Diffuse = ref ResourceDiffuse\n" + cutout + "    run = CommandList\\RabbitFX\\SetTextures\n    drawindexed = 3, 0, 0\nendif\n\n"
-                           "[ResourcePositionBuffer]\ntype = Buffer\nstride = 12\nfilename = Position.buf\n\n[ResourceDiffuse]\nfilename = Diffuse.dds\n\n[ResourceGlow]\nfilename = Glow.dds\n")
+            with open(os.path.join(folder, "mod.ini"), "w", encoding = "utf-8") as ini:
+                ini.write("[TextureOverrideComponent3]\nhash = 691e4f5f\nmatch_first_index = 76869\nmatch_index_count = 83982\nhandling = skip\n"
+                          "if $object_detected\n    run = CommandListTriggerResourceOverrides\n    ps-t3 = ResourceDiffuse\n    drawindexed = 3, 0, 0\nendif\n\n"
+                          "[CommandListTriggerResourceOverrides]\nCheckTextureOverride = ps-t6\n\n"
+                          "[TextureOverrideGlow]\nhash = " + hash + "\nthis = ResourceGlow\n\n"
+                          "[ResourcePositionBuffer]\ntype = Buffer\nstride = 12\nfilename = Position.buf\n\n[ResourceDiffuse]\nfilename = Diffuse.dds\n\n[ResourceGlow]\nfilename = " + file + ".dds\n")
             service = FRB.RemapService(path = folder, downloadMode = FRB.DownloadMode.Disabled, toModTypeIds = {FRB.ModTypeId.MornyePlush})
             service.fix()
             self.assertEqual({k: str(v) for k, v in dict(service.stats.ini.skipped).items()}, {})
-            with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as file:
-                self.assertRegex(file.read(), r"ps-t6 = (ref )?" + bound + r"\b")
+            with open(os.path.join(folder, "mod.ini"), encoding = "utf-8") as ini:
+                self.assertRegex(ini.read(), r"ps-t6 = " + bound)
 
     def test_steps_aGraphVarApplyIsNamedAfterItsVariable_withListTakesOnlyBoundEdits(self):
         apply = FRB.GraphVarApply(["a"], lambda a: a, "b")

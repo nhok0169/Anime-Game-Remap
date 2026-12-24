@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="37" column="36" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="171" bodyend="224"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="36" column="36" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="95" bodyend="147"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_list_1a47b6afa33f176d46cb391dfef2b2ec0d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::function&lt; void(<ref refid="class_a_g_remap_core_1_1_texture_file" kindref="compound">TextureFile</ref> &amp;)&gt;</type>
@@ -48,7 +48,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="45" column="34" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="147" bodyend="168"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="44" column="34" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="71" bodyend="92"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_list_1a684668ee99bf2a07ce55ec162c946b1d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_parse_builder_1aa16d5125331092cce85d54a4a89ad8c9" kindref="member">IniParseBuilder::Factory</ref></type>
@@ -63,7 +63,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="50" column="45" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="227" bodyend="229"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="49" column="45" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="150" bodyend="152"/>
       </memberdef>
       <memberdef kind="function" id="class_a_g_remap_core_1_1_mornye_list_1a59d9ca1bde9fee1169ddb9d86a8c76c3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="class_a_g_remap_core_1_1_ini_fix_builder_1adca50bda5796b1908b419c6a25964e50" kindref="member">IniFixBuilder::Factory</ref></type>
@@ -78,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="55" column="43" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="232" bodyend="234"/>
+        <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="54" column="43" bodyfile="src/data/IniFixData/Mornye/MornyeList.cpp" bodystart="155" bodyend="157"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -89,7 +89,7 @@ Mornye -&gt; MornyePlush (WuWa) as the shared :cpp:class:`WWMIList` over her tab
 stockings slot, and her accessories on its boots and gloves slot. ``Tools/Misc/Prototypes/mornyeListTarget.py`` is the same in Python
 </verbatim> </para>
     </detaileddescription>
-    <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="32" column="5" bodyfile="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" bodystart="32" bodyend="56"/>
+    <location file="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" line="31" column="5" bodyfile="include/AGRemapCore/data/IniFixData/Mornye/MornyeList.h" bodystart="31" bodyend="55"/>
     <listofallmembers>
       <member refid="class_a_g_remap_core_1_1_mornye_list_1a47b6afa33f176d46cb391dfef2b2ec0d" prot="public" virt="non-virtual"><scope>AGRemapCore::MornyeList</scope><name>faceMaskRepack</name></member>
       <member refid="class_a_g_remap_core_1_1_mornye_list_1a59d9ca1bde9fee1169ddb9d86a8c76c3" prot="public" virt="non-virtual"><scope>AGRemapCore::MornyeList</scope><name>fixer</name></member>

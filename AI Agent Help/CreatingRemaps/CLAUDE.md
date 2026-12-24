@@ -7756,6 +7756,9 @@ unbinds its output (`cs-u5 = null`) after every run, so each table's run binds i
 
 ### A PART MISSING OR CUT INTO HOLES: THE CODE MAP'S MATERIAL NUMBERS MEAN OTHER MATERIALS ON THE SKIN (2026-12-23)
 
+**Superseded as a fix for the body and the coat (2026-12-24):** the source's own shaders draw them now ("WHEN A SHADER HAS TO BE IMITATED",
+below). Only the accessories keep a code map edit, which always sends 0 to cloth. What it says about finding the cause still holds.
+
 Mornye6's dress front was invisible on Plush Dream with the right mesh, bones and textures. Both characters read a code map
 (the `*Detail` role, one byte a texel: low four bits the material, high four bits a SECOND material the mask's alpha blends in, 0 being none), and they NUMBER the
 materials differently: Mornye's 1 is cloth, Plush Dream's 1 is FUR, which her shader cuts out by a fur map.
@@ -7776,6 +7779,9 @@ materials differently: Mornye's 1 is cloth, Plush Dream's 1 is FUR, which her sh
   the code map as a colour: the untouched green and blue drew teal along the hood and hem.
 
 ### A PART GLOWS ON THE SKIN AND NOT ON HER: THE DIFFUSE'S ALPHA IS PAST HER NORMAL BAND (2026-12-23)
+
+**Superseded as a fix for the body and the coat (2026-12-24):** the source's own shaders draw them now ("WHEN A SHADER HAS TO BE IMITATED",
+below). Only the accessories keep the alpha cap. What it says about finding the cause still holds.
 
 Mornye2's body shone on Plush Dream. Its diffuse is saved with alpha 255, as any image editor writes it. Both characters' game
 diffuses keep alpha at 96-111; above that Plush Dream's body glows, while Mornye's own shader glows only where her glow map
@@ -7835,8 +7841,8 @@ there; her metals keep their numbers.
 
 ### AND IT CARRIES A METALNESS OF ITS OWN (Mornye's belly, 2026-12-24)
 
-**Superseded as a fix (2026-12-24):** the source's own shaders draw these parts now ("WHEN A SHADER HAS TO BE IMITATED", below), so the edits
-and `MaterialCodes` rows named here are gone. What it says about finding the cause still holds.
+**Superseded as a fix (2026-12-24):** the source's own shaders draw these parts now ("WHEN A SHADER HAS TO BE IMITATED", below), so the edits,
+the `MaterialCodes` rows, `GuidedScaleFilter`'s offsets and `FixerRun::besides` named here are gone. What it says about finding the cause still holds.
 
 Each material number in a WuWa cloth shader has two constants of its own: an amount added to the mask's green (metalness)
 and one added to the normal map's alpha (roughness). They are compiled into each part's shader, so the same number means
@@ -7940,6 +7946,18 @@ guide sections describing deleted edits, a helper with one caller, unused includ
 for every deleted name, not only the sources.** It also found that both twins looked a RabbitFX key up by its exact case, where
 3DMigoto and the C++ ignore it.
 
+**Epoch 7 (2026-12-24), one rule that would have switched itself off.** `noneWhereMissing` first asked for a hash of age 0, which any
+newer `HashData` row would have ended silently; it compares with the hash of the run's version now. Also fixed: a test case that could
+not fail, the texcoord file described twice (`FixerRun::texcoordStride` / `texcoordFile`), a bare 6 in the twin, stale comments.
+
+**Epoch 8 (2026-12-24), no wrong binding.** Fixed: two sections here described removed edits as the fix, a table comment stood over the
+wrong rows, and the comments on `noneWhereMissing` claimed the picture 4.0 draws where the rule gives what the author made. It
+questioned that rule's ignoring of registers; kept, for the reason given under "A MISSING FILE IS 'NO TEXTURE'" below.
+
+**Epoch 9 (2026-12-24), a feature the shaders dropped.** The five body and coat shaders did not carry RabbitFX's glow and cut-out, which
+Mornye12 uses; they do now. The reverse twin parked the game's bone data where the C++ does not (one drawn component). One finding was
+wrong, and came from a wrong sentence here: RabbitFX's `Cutoutmap` does not stand in for the skin's glow map either.
+
 **A REFERENCE COPY CAN BE THE ONE THAT IS WRONG (2026-12-24).** Mornye2's bracelet was gold on the "original" and silver on the
 remap. The mod ships two files for that texture, under two old hashes, and only the newer one is recoloured; the script that gave
 the original its current hash had taken the untouched one. The remap was right. Before calling a colour a remap fault, look at
@@ -7956,11 +7974,27 @@ material in grey, Mornye's reflects cloth in colour). The source's own shader on
 * **Samplers go to the target draw's registers, and the slot's culling may differ** (`<pass>.cull`).
 * **Capture the shader with RabbitFX parked.** With it loaded, 3DMigoto saves the version RabbitFX has patched, without HLSL.
 
-**RABBITFX REPLACES TEXTURES BY THEIR PLACE IN THE SHADER, AND A `CustomShader` DRAW IS NOT PATCHED (2026-12-24).** So the fix has to
-bind on such a draw what RabbitFX would have. On Mornye's body and coat its `Cutoutmap` stands in for the GLOW map wherever the mod
-sets `Diffuse`, and with no `Cutoutmap` set it reads no texture at all. Binding the game's glow map there turned a black vest dark
-red. The `<role>@rabbitfx` row with `Cutoutmap` says so, and the shared list then binds the mod's map, or `null`. To find the
-role, match RabbitFX's regex against the shader's `sample` lines in order.
+**A MISSING FILE IS "NO TEXTURE" TO 3DMIGOTO, NOT "THE GAME'S" (2026-12-24).** Mornye3 overrides 18 of her game textures by hash with
+files it does not ship. `this = ResourceX` then binds NOTHING, so on Mornye it draws with no glow map and no shade ramp, which is why its
+vest is black. The shared list treats a missing file as "the mod has none" and downloads the game's, and the vest came out dark red. A
+pair names the roles that follow 3DMigoto in `Table::noneWhereMissing` (her ramp and glow maps); only an override of the CURRENT hash
+counts, an old one matches nothing in game either. The register is NOT asked about: Mornye3 checks `ps-t0` to `ps-t8` and 4.0 has her
+coat's ramp at `ps-t9`, so unedited it draws there with the game's ramp today; the fix gives what its author made, and so must the
+reference copy (check `ps-t0` to `ps-t19` in it). Other pairs keep the game's texture (Sanhua3's `disabled` copy looks right that way).
+Before blaming a shader, check that every `filename =` of the ORIGINAL exists.
+
+**PROVE WHICH TEXTURES RABBITFX REPLACES, PER SHADER (2026-12-24).** RabbitFX finds them by their place in the shader, and a `CustomShader`
+draw is not patched, so the fix has to bind on it what RabbitFX would have. The first answer for that same red vest was that its
+`Cutoutmap` replaces Mornye's glow map, and it "worked" because the map was black. `wwmiRabbitFXSites.py` runs RabbitFX's own pattern
+over a shader's assembly and names each sample it replaces: only the first reads of `t0`-`t3` and the second of `t1` on Mornye's body and
+coat. On the skin's coat the `Cutoutmap` replaces the second reads of the sparkle and foil maps (`t2`, `t3`), her glow map neither.
+The lists then bind a mod's RabbitFX maps, and a copied shader still needs RabbitFX's GLOW (`GlowMap`, and `FXMap`'s cut-out), or
+it is lost: `wwmiShaderData.py --rabbitfx glow` writes it in (Mornye12 uses both; `--texcoord` is the UV's input register). A fix that makes one mod look right is not evidence for the rule behind it.
+
+**PARTS MISSING ON THE ORIGINAL AND PRESENT ON THE REMAP CAN BE THE ORIGINAL'S FAULT (2026-12-24).** Mornye12's veil and halo and Mornye2's
+hair bow never show on Mornye. In Mornye12 every part that is missing is weighted mostly to bones OUTSIDE its component's window (the
+halo and the veil 100%), and every part that shows is weighted inside it. List the draws of the section with the share of weight per
+window before changing the remap.
 
 **A SIDE `.ini` THAT SHARES NOTHING WITH THE MAIN ONE IS NOT CARRIED (2026-12-24, a limitation).** Mornye7 recolours two material maps by
 texture hash in an `.ini` that names no file and no namespace of its `mod.ini`, so its cloth is shinier on the skin. Binding those two

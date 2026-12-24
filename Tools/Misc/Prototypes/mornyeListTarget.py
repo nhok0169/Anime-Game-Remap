@@ -75,6 +75,9 @@ OVERLAY = {"component3": ["upperGlow", "upperLines"], "component5": ["lowerFacet
 # are not the stockings'
 CREATED = {"NoSnow": (16, 16, "component6", "stockingSnow.none")}
 
+# the roles bound to no texture where the mod overrides her current one with a file that is not there, as 3DMigoto does where the mod checks for that texture (on any register: game updates move them)
+NONE_WHERE_MISSING = ["ramp", "upperGlow", "lowerGlow"]
+
 # a role the mod has no texture for is her game texture, downloaded -- but these, the same textures on both skins
 GAME_LEFT = ["bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"]
 
@@ -256,10 +259,10 @@ def makeParser(iniFile, modTypeId):
             next((version for r in C.rowsOf(rows, SOURCE_OBJS, K.Hash) for vb0 in [S.hashes.versionOf(r.value.strip().lower(), [SOURCE, K.Vb0])]
                   if vb0 is not None for version in [vb0]), FRB.Version.parse(NUMBERINGS[0].version) if NUMBERINGS else FROM)), "boneNumbering")),
 
-        # ---- what binds each of her roles in the mod, in the order 3DMigoto runs it, each under its own `if`: what the component
-        #      binds at the role's register, then the mod's overrides of the role's hashes, oldest hash first, one hash's sections
-        #      by match_priority then section name -- a resource the mod could use only (its file in the folder and, for a mask,
-        #      not flat); else a file that IS one of her game textures by its pixels; where this file binds none, what a LINKED
+        # ---- what binds each of her roles in the mod, the last to bind having the word, each under its own `if`: the mod's overrides
+        #      of the role's hashes, oldest hash first, one hash's sections by match_priority then section name, then what the
+        #      component binds at the role's register -- a resource the mod could use only (its file in the folder and, for a mask,
+        #      not flat; a NONE_WHERE_MISSING role's override of her current hash with no file binds null); else a file that IS one of her game textures by its pixels; where this file binds none, what a LINKED
         #      .ini binds on the component's draw at that file's starting values, its file declared by the fix
         #   drawnWhere: the states each component draws in, which the bindings are asked to cover
         FRB.GraphVarApply([], lambda: {obj: where & FRB.Z3Predicate.valuesOf(z3, K.WWMIObjectDetected, FRB.Ranges([1]))
@@ -293,11 +296,11 @@ def makeParser(iniFile, modTypeId):
         FRB.GraphVarApply([ROWS, THIS, "linkedFiles", "identified", "passTags", "sourceRegs"], lambda rows, this, linked, identified, passTags, regsOf: {(c, role): [C.Row.conditioned(resource,
             r.condition if r.condition is None else functools.reduce(operator.or_, [r.condition.withValue(K.WWMIObjectDetected, "1").withValue(stage, tag)
             for stage, tag in passTags[c] or [(K.WWMIObjectDetected, "1")]]))
-            for r, none in ([(r, False) for r in sorted(C.rowsOf(this, (TEXTURE, role), K.This),
-                key = lambda r: (-S.hashes.age(SOURCE, next((h.value.strip() for h in C.rowsOf(this, (TEXTURE, role), K.Hash) if h.section == r.section), "")),
+            for hashOf in [lambda r, role = role: next((h.value.strip() for h in C.rowsOf(this, (TEXTURE, role), K.Hash) if h.section == r.section), "")]
+            for r, none in ([(r, role in NONE_WHERE_MISSING and hashOf(r).lower() == S.hashes.get([SOURCE, role], FROM, False) and iniFile.resourcePath(iniFile.resourceNamed(r.value)) is not None
+                                 and usableFile(iniFile, iniFile.resourceNamed(r.value)) is None)
+                             for r in sorted(C.rowsOf(this, (TEXTURE, role), K.This), key = lambda r: (-S.hashes.age(SOURCE, hashOf(r)),
                                  next((int(p.value) for p in C.rowsOf(this, (TEXTURE, role), K.MatchPriority) if p.section == r.section), 0), r.section)) if checksTextures(rows, c)]
-                # RabbitFX reads its Cutoutmap in place of a role wherever its Diffuse is set, none there being no texture at all
-                + [(r, True) for r in C.rowsOf(rows, ("", c), FRB.RabbitFX.DiffuseKey) if regsOf[c].get(FRB.RabbitFX.CutoutKey) == role]
                 + [(r, False) for r in C.rowsOf(rows, ("", c), list(regsOf[c])) if next((ro for reg, ro in regsOf[c].items() if reg.lower() == r.key.strip().lower()), None) == role])
             for resource in ["null" if none else iniFile.resourceNamed(r.value)] if none or usable(role, resource)]
             or [C.Row.conditioned(resource, condition) for idRole, resource, condition in identified if idRole == role and usable(role, resource)]

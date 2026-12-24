@@ -216,8 +216,7 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphShawl.ps-cb5"}, constantsOf(changliNymphShawlShader(), "ps-cb5")},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphSheer"}, changliNymphSheerShader().ps},
         {{"3.7", ModTypeIdTools::getName(ModTypeId::ChangliNymph), "", "ChangliNymphSheer.ps-cb5"}, constantsOf(changliNymphSheerShader(), "ps-cb5")},
-        // 4.0: the same shaders where 4.0 keeps what they read (their constants are the rows above, which serve 4.0 too).
-        // Each reads its textures at the registers TextureRegisters gives its pass at 4.0
+        // Mornye's and MornyePlush's game shaders at 4.0 (decompiled pixel shader, and the constants its draw read)
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "MornyeUpper"}, mornyeUpperShader40().ps},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "MornyeUpper.ps-cb4"}, constantsOf(mornyeUpperShader40(), "ps-cb4")},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Mornye), "", "MornyeLower"}, mornyeLowerShader40().ps},
@@ -229,6 +228,8 @@ const std::vector<std::pair<std::vector<std::string>, std::string>>& getGameShad
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushCoat"}, mornyePlushCoatShader40().ps},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushCoat.ps-cb4"}, constantsOf(mornyePlushCoatShader40(), "ps-cb4")},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::MornyePlush), "", "MornyePlushOutline"}, mornyePlushOutlineShader40().ps},
+        // 4.0: the same shaders where 4.0 keeps what they read (their constants are the rows above, which serve 4.0 too).
+        // Each reads its textures at the registers TextureRegisters gives its pass at 4.0
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeBangs"}, moved(lynaeBangsShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeFilm"}, moved(lynaeFilmShader38().ps, From38)},
         {{"4.0", ModTypeIdTools::getName(ModTypeId::Lynae), "", "LynaeHair"}, moved(lynaeHairShader38().ps, From38)},

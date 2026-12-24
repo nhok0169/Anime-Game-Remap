@@ -68,6 +68,10 @@ OTHER = {"component0": {"other": [("bangsDiffuse", "bangsDiffuse")]},
                         "other2": [("stockingNormal", "veilNormal"), ("stockingMask", "veilMask"), ("stockingDiffuse", "veilDiffuse"), ("matcap", "matcap")]},
          "component7": {"other": [("eyeHighlight", "eyeHighlight")]}}
 
+# the value of the fourth UV set the cut outlines read (MornyePlushOutlineShader40's TEXCOORD3.x), which nothing else that draws
+# those parts does
+COLOUR_ALPHA_VALUE = 6
+
 # her roles Mornye's slot has no register for, bound at her own register for a draw with her own shader on the slot's main
 # passes ("Overlay")
 OVERLAY = {"component3": ["sparkle", "foil", "upperFur", "sheerNoise"], "component4": ["lowerCells", "lowerFlow", "lowerCloud", "sheerNoise"],
@@ -249,9 +253,9 @@ def makeParser(iniFile, modTypeId):
             next((version for r in C.rowsOf(rows, SOURCE_OBJS, K.Hash) for vb0 in [S.hashes.versionOf(r.value.strip().lower(), [SOURCE, K.Vb0])]
                   if vb0 is not None for version in [vb0]), FRB.Version.parse(NUMBERINGS[0].version) if NUMBERINGS else FROM)), "boneNumbering")),
 
-        # ---- what binds each of her roles in the mod, in the order 3DMigoto runs it, each under its own `if`: what the component
-        #      binds at the role's register, then the mod's overrides of the role's hashes, oldest hash first, one hash's sections
-        #      by match_priority then section name -- a resource the mod could use only (its file in the folder and, for a mask,
+        # ---- what binds each of her roles in the mod, the last to bind having the word, each under its own `if`: the mod's overrides
+        #      of the role's hashes, oldest hash first, one hash's sections by match_priority then section name, then what the
+        #      component binds at the role's register -- a resource the mod could use only (its file in the folder and, for a mask,
         #      not flat); else a file that IS one of her game textures by its pixels; where this file binds none, what a LINKED
         #      .ini binds on the component's draw at that file's starting values, its file declared by the fix
         #   drawnWhere: the states each component draws in, which the bindings are asked to cover
@@ -362,8 +366,9 @@ def makeFixer(parser, toModName, modTypeId):
         remapFile = lambda which: posixpath.join(MESH_FOLDER, N.getRemapElementName("", "BlendRemap" + which, TARGET) + ".buf"),
         blendStride = BLEND_STRIDE, influences = INFLUENCES, blendReg = K.WWMIBlendReg, tables = max(len(TABLES), 1))
     AFTER_SHARED = {c: WS.blendRemapInitList(BLEND_REMAP, TABLE[c]) for c in SLOTS}
-    # where the shared list parks what the game bound: each buffer it rebinds, and the game's bone data
-    BONE_DATA = [K.WWMIBoneDataCb, K.WWMIExtraBoneDataCb]
+    # where the shared list parks what the game bound: each buffer it rebinds, and the game's bone data where
+    # more than one component draws (a table each)
+    BONE_DATA = [K.WWMIBoneDataCb, K.WWMIExtraBoneDataCb] if len(TABLES) > 1 else []
     PARKED = {reg: [(r, K.Resource + N.getRemapFixName("Bypass" + "".join(r.split("-")).capitalize(), TARGET)) for r in ([reg, *BONE_DATA] if reg == K.Ib else [reg])]
               for reg in found["bypassed"]}
     runIs = lambda name: {K.Run: lambda value: value.strip().lower() == name.lower()}
@@ -506,7 +511,7 @@ def makeFixer(parser, toModName, modTypeId):
         texcoord = FRB.TexcoordFile(files[TEXCOORD].bytes if TEXCOORD in files else path, FRB.TexcoordFile.halfElements(int(TEXCOORD_STRIDE)))
         indices = FRB.IbFile(INDEX).getIndices()
         columns = texcoord.decodeAll()
-        alphas = columns.get((FRB.TexcoordFile.UVKey, 6))
+        alphas = columns.get((FRB.TexcoordFile.UVKey, COLOUR_ALPHA_VALUE))
         cards = {v for c, passes in OWN_PASSES.items() if "other" in passes 
                  for row in C.rowsOf(parser.parseData.collected(ROWS), ("", c), K.DrawIndexed) for draw in [FRB.IniParseData.drawRangeOf(row.value.strip())] if draw is not None
                  for v in indices[draw[1] : draw[1] + draw[0]]}

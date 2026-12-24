@@ -129,6 +129,8 @@ namespace AGRemapCore {
         // her body and her coat are drawn by her own shaders (her DrawPasses' `main.gameShader`): the skin's reflect every material in
         // grey, where hers reflect cloth in colour. What the skin's slot has no register for is bound at hers
         t.overlayRoles = {{"component3", {"upperGlow", "upperLines"}}, {"component5", {"lowerFacets"}}};
+        // a mod may ship an override of her shade ramp or glow map without its file: she is drawn with neither
+        t.noneWhereMissing = {"ramp", "upperGlow", "lowerGlow"};
         // the same textures on both characters
         t.gameLeft = {"bangsMask", "bangsRamp", "hairShadeRamp", "bangsStrand", "matcap", "eyeIris", "eyeDiffuse", "eyeHighlight", "faceShadow"};
         // her accessories' diffuse's alpha glows on the skin's boots past her normal band, where her own shader glows only where her glow

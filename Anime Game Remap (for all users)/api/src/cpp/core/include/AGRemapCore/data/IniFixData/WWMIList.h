@@ -14,6 +14,7 @@
 
 // ##### EndCredits
 
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <memory>
@@ -27,6 +28,7 @@
 #include "AGRemapCore/model/strategies/iniFixers/IniFixBuilder.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/BaseIniGraphGroupEdit.h"
 #include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/GraphCollect.h"
+#include "AGRemapCore/model/strategies/iniFixers/graphGroupEdits/resEdits/FileAddEdit.h"
 #include "AGRemapCore/model/strategies/iniParsers/IniParseBuilder.h"
 #include "AGRemapCore/constants/ModTypeId.h"
 #include "AGRemapCore/model/strategies/ModType.h"
@@ -156,6 +158,7 @@ namespace AGRemapCore {
                 Ordered<std::vector<std::string>> overlayRoles;  //!< a component's roles bound at her own registers for a draw with her own shader (an overlay over its own draw, or a pass drawn with her game shader) where the target slot has no register for them
                 Ordered<Created> created;               //!< the roles the fix makes
                 std::vector<std::string> gameOnly;      //!< roles left to the game whatever the mod binds
+                std::vector<std::string> noneWhereMissing;   //!< roles bound to no texture where the mod overrides her current one with a file that is not there, as 3DMigoto does where the mod checks for that texture (on any register: game updates move them)
                 std::vector<std::string> gameLeft;      //!< roles with no stand-in (the target draws its own)
                 std::vector<std::string> flatLeft;      //!< roles a flat file of the mod's leaves to the game
                 std::vector<std::string> extraDownloads;   //!< her game textures a step reads besides the lists'
@@ -255,6 +258,16 @@ namespace AGRemapCore {
                  * @brief The list after which the own lists of component 'c''s section run
                  */
                 const std::string& afterSharedList(const std::string& c) const;
+
+                /**
+                 * @brief The stride the mod declares for its texcoord buffer
+                 */
+                std::string texcoordStride() const;
+
+                /**
+                 * @brief 'bytes' as her texcoord buffer on the target, declared as the mod's is and beside its meshes
+                 */
+                FileAddCreate<>::File texcoordFile(std::vector<std::uint8_t> bytes) const;
 
                 /**
                  * @brief 'step', owned by the fixer, named 'name'
